@@ -1,0 +1,198 @@
+{
+  "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+  "marketUpdated": "Tue, 8 Dec 2026 19:19:55 GMT",
+  "tooltips": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    }
+  ]
+}

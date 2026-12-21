@@ -1,0 +1,22 @@
+{
+  "equipment500": {
+    "profiles": 500,
+    "distinctMeasurements": 409,
+    "excessProfiles": 91,
+    "largestGroup": 5
+  },
+  "enhanced": {
+    "auction-candidate": {
+      "profiles": 458,
+      "distinctMeasurements": 244,
+      "excessProfiles": 214,
+      "largestGroup": 11
+    },
+    "auction-finalist": {
+      "profiles": 3,
+      "distinctMeasurements": 2,
+      "excessProfiles": 1,
+      "largestGroup": 2
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "revision": "bd69ed440",
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "fullText": "Search queue is full",
+      "activeText": "You already have an active search",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": false
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "fullText": "Search queue is full",
+      "activeText": "You already have an active search",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": false
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "fullText": "Search queue is full",
+      "activeText": "You already have an active search",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": false
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "fullText": "Search queue is full",
+      "activeText": "You already have an active search",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": false
+    }
+  ]
+}

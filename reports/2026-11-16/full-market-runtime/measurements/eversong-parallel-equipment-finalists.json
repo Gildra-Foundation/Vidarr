@@ -1,0 +1,44 @@
+{
+  "means": {
+    "control": {
+      "elapsedMs": 17248.9501355,
+      "finalMs": 9116.608857000003
+    },
+    "trial": {
+      "elapsedMs": 15314.0699885,
+      "finalMs": 6575.268035
+    }
+  },
+  "runs": [
+    {
+      "arm": "control",
+      "elapsedMs": 16902.725839,
+      "finalMs": 9220.148196000002,
+      "concurrent": 1,
+      "profiles": 24
+    },
+    {
+      "arm": "control",
+      "elapsedMs": 17595.174432,
+      "finalMs": 9013.069518000002,
+      "concurrent": 1,
+      "profiles": 24
+    },
+    {
+      "arm": "trial",
+      "elapsedMs": 14786.800920000001,
+      "finalMs": 6035.01374,
+      "concurrent": 2,
+      "profiles": 24
+    },
+    {
+      "arm": "trial",
+      "elapsedMs": 15841.339057,
+      "finalMs": 7115.52233,
+      "concurrent": 2,
+      "profiles": 24
+    }
+  ],
+  "equalPreciseResults": true,
+  "scope": "4 archived ring lots and two unequipped ring slots, two pinned CPUs with background load"
+}

@@ -1,0 +1,21 @@
+{
+  "FINGER": {
+    "domain": 1369,
+    "quantity": 31,
+    "purchaseConflict": 48,
+    "overBudget": 0,
+    "affordable": 1290,
+    "mechanicalAssignmentsContainingConflict": "181107094249832948811694080"
+  },
+  "TRINKET": {
+    "domain": 484,
+    "quantity": 16,
+    "purchaseConflict": 9,
+    "overBudget": 210,
+    "affordable": 249,
+    "mechanicalAssignmentsContainingConflict": "162108753549025334059008000"
+  },
+  "domain": "3138425468709130467382394880",
+  "containingEither": "333861142517358647084974080",
+  "fraction": 0.106378
+}

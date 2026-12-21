@@ -1,0 +1,27 @@
+{
+  "id": 7682,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "a4ff4e6609d67d4e7e64bb03f5d0ca7df146b22d94fdabb1fc1f2012012a8fa4",
+  "request": "7f75e082d1581bf04bd308d6c51e728c9c6954792e2991f807febec431476b55",
+  "sources": [
+    [
+      "scarlet-monastery",
+      3983
+    ]
+  ],
+  "effects": [
+    1293433
+  ],
+  "samples": 750,
+  "primary": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "stripped": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "primaryDps": 486.60633012901343,
+  "hits": 56523,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

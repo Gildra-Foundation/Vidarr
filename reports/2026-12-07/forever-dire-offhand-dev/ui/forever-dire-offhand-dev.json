@@ -1,0 +1,496 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "creature": "Dragonkin",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 287,64 DPS · Δ 2,84 ± 0,03",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "primaryError": "± 0,12",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Алззин Перевертень"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1 040,92",
+            "1 040,92"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 287,64 DPS · Δ 2,84 ± 0,03",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "primaryError": "± 0,12",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Алззин Перевертень"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1 040,92",
+            "1 040,92"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 287.64 DPS · Δ 2.84 ± 0.03",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "primaryError": "± 0.12",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Alzzin the Wildshaper"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1,040.92",
+            "1,040.92"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 287.64 DPS · Δ 2.84 ± 0.03",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "primaryError": "± 0.12",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Alzzin the Wildshaper"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1,040.92",
+            "1,040.92"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "240e60ce26c5a9ff8cf8cfc692a8bc2d658e26c9",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1031.034347715852,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 18310
+          },
+          "name": "Fiendish Machete",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Alzzin the Wildshaper",
+              "npcId": 11492,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1040.9210584705152,
+      "gain": 9.886710754663227,
+      "gainPerGold": null,
+      "gainStandardError": 0.12258432741083332
+    },
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 287.6428135262021,
+      "gain": 2.836749835466453,
+      "standardError": 0.02750191906246567,
+      "changes": {
+        "off_hand": 18310
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "scored": 6,
+    "simulationFights": 4500,
+    "locations": [
+      "dire-maul"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "creature": "Elemental",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 289,38 DPS · Δ 4,57 ± 0,03",
+        "bonus": "Элементаль · Бонус предмета действует против этой цели",
+        "primaryError": "± 0,12",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Алззин Перевертень"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1 046,05",
+            "1 046,05"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 289,38 DPS · Δ 4,57 ± 0,03",
+        "bonus": "Элементаль · Бонус предмета действует против этой цели",
+        "primaryError": "± 0,12",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Алззин Перевертень"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1 046,05",
+            "1 046,05"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 289.38 DPS · Δ 4.57 ± 0.03",
+        "bonus": "Elemental · Item bonus active against this target",
+        "primaryError": "± 0.12",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Alzzin the Wildshaper"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1,046.05",
+            "1,046.05"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 289.38 DPS · Δ 4.57 ± 0.03",
+        "bonus": "Elemental · Item bonus active against this target",
+        "primaryError": "± 0.12",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Alzzin the Wildshaper"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "1,046.05",
+            "1,046.05"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "240e60ce26c5a9ff8cf8cfc692a8bc2d658e26c9",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1031.034347715852,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 18310
+          },
+          "name": "Fiendish Machete",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Alzzin the Wildshaper",
+              "npcId": 11492,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1046.0480982640147,
+      "gain": 15.013750548162761,
+      "gainPerGold": null,
+      "gainStandardError": 0.12412023930951949
+    },
+    "native": {
+      "targetType": 4,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 289.3780179659764,
+      "gain": 4.571954275240793,
+      "standardError": 0.02814583772066215,
+      "changes": {
+        "off_hand": 18310
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "scored": 6,
+    "simulationFights": 4500,
+    "locations": [
+      "dire-maul"
+    ],
+    "domainExhausted": true
+  }
+]

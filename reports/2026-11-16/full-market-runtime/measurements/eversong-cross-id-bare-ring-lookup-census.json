@@ -1,0 +1,791 @@
+{
+  "engine": "18428cd",
+  "scannedSourceFiles": 358,
+  "literalReferencesToPair": [],
+  "explicitItemIdLookups": [
+    {
+      "path": "player/azerite_data.cpp",
+      "line": 3657,
+      "text": "auto trinket = effect.player->find_item_by_id( 167555 );  // Pocket-sized Computation Device"
+    },
+    {
+      "path": "player/unique_gear_bfa.cpp",
+      "line": 6110,
+      "text": "auto vita_shard = effect.player->find_item_by_id( 174500 );"
+    },
+    {
+      "path": "player/unique_gear_bfa.cpp",
+      "line": 6111,
+      "text": "auto void_shard = effect.player->find_item_by_id( 174528 );"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 4904,
+      "text": "auto hack = effect.player->find_item_by_id( 184194 );"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 4905,
+      "text": "auto gore = effect.player->find_item_by_id( 184195 );"
+    }
+  ],
+  "explicitItemNameLookups": [
+    {
+      "path": "player/player.cpp",
+      "line": 9873,
+      "text": "item = player->find_item_by_name( item_name );"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 4248,
+      "text": "auto item = player.find_item_by_name( splits[ 1 ] );"
+    }
+  ],
+  "uniqueGearInventoryReferenceLines": [
+    {
+      "path": "player/unique_gear_dragonflight.cpp",
+      "line": 1015,
+      "text": "for ( const auto& item : effect.player->items )"
+    },
+    {
+      "path": "player/unique_gear_dragonflight.cpp",
+      "line": 8670,
+      "text": "for ( const auto& item : effect.player->items )"
+    },
+    {
+      "path": "player/unique_gear_dragonflight.cpp",
+      "line": 9407,
+      "text": "for ( const auto& item : effect.player->items )"
+    },
+    {
+      "path": "player/unique_gear_dragonflight.cpp",
+      "line": 10728,
+      "text": "int default_ilvl = effect.player->items[ SLOT_MAIN_HAND ].item_level();"
+    },
+    {
+      "path": "player/unique_gear_dragonflight.cpp",
+      "line": 11764,
+      "text": "for ( const auto& item : player->items )"
+    },
+    {
+      "path": "player/unique_gear_midnight.cpp",
+      "line": 5215,
+      "text": "for ( const auto& item : effect.player->items )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 586,
+      "text": "if ( effect.item -> player -> items[ SLOT_MAIN_HAND ].parsed.enchant_id == 4083 ||"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 587,
+      "text": "util::str_compare_ci( effect.item -> player -> items[ SLOT_MAIN_HAND ].option_enchant_str, \"hurricane\" ) )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 590,
+      "text": "if ( effect.item -> player -> items[ SLOT_OFF_HAND ].parsed.enchant_id == 4083 ||"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 591,
+      "text": "util::str_compare_ci( effect.item -> player -> items[ SLOT_OFF_HAND ].option_enchant_str, \"hurricane\" ) )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3182,
+      "text": "if ( effect.player->items[ SLOT_MAIN_HAND ].active() &&"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3183,
+      "text": "effect.player->items[ SLOT_MAIN_HAND ].dbc_inventory_type() != INVTYPE_RANGED )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3188,
+      "text": "if ( effect.player->items[ SLOT_OFF_HAND ].active() &&"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3189,
+      "text": "effect.player->items[ SLOT_OFF_HAND ].dbc_inventory_type() != INVTYPE_RANGED )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3419,
+      "text": "if ( p->items[ slot ].parsed.data.id == item_id )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3421,
+      "text": "return p->items[ slot ].parsed.special_effects[ 0 ];"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3716,
+      "text": "for ( size_t i = 0; i < p->items.size(); i++ )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3718,
+      "text": "item_t& item = p->items[ i ];"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3754,
+      "text": "e = player.items[ slot ].special_effect( SPECIAL_EFFECT_SOURCE_NONE, SPECIAL_EFFECT_EQUIP );"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3758,
+      "text": "e = player.items[ slot ].special_effect( SPECIAL_EFFECT_SOURCE_NONE, SPECIAL_EFFECT_USE );"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3954,
+      "text": "if ( player.items[ slot ].name() == item_name )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 3978,
+      "text": "ilvl = player.items[ slot ].item_level();"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 4880,
+      "text": "for ( const auto& item : p->items )"
+    },
+    {
+      "path": "player/unique_gear.cpp",
+      "line": 5090,
+      "text": "for ( const auto& item : player->items )"
+    },
+    {
+      "path": "player/unique_gear_legion.cpp",
+      "line": 192,
+      "text": "auto has_item = range::any_of( player -> items, []( const item_t& item ) {"
+    },
+    {
+      "path": "player/unique_gear_legion.cpp",
+      "line": 369,
+      "text": "for ( const auto& item_ : effect.player -> items )"
+    }
+  ],
+  "targetDataConstructorSites": [
+    {
+      "path": "player/unique_gear.hpp",
+      "line": 38,
+      "text": "item_targetdata_initializer_t( unsigned iid, util::span<const slot_e> s );"
+    },
+    {
+      "path": "player/unique_gear.hpp",
+      "line": 39,
+      "text": "item_targetdata_initializer_t( unsigned sid, unsigned did = 0 );"
+    },
+    {
+      "path": "player/unique_gear_bfa.cpp",
+      "line": 340,
+      "text": "potion_of_focused_resolve_t() : item_targetdata_initializer_t( 0, {} ) {}"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 5125,
+      "text": "sinful_revelation_init_t() : item_targetdata_initializer_t( 324250 ) {}"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 5145,
+      "text": "putrid_burst_init_t() : item_targetdata_initializer_t( 347047 ) {}"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 5164,
+      "text": "shard_of_dyz_init_t() : item_targetdata_initializer_t( 357076 ) {}"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 5189,
+      "text": "shard_of_bek_init_t() : item_targetdata_initializer_t( 357069, 356372 ) {}"
+    },
+    {
+      "path": "player/unique_gear_shadowlands.cpp",
+      "line": 5214,
+      "text": "remnants_despair_init_t() : item_targetdata_initializer_t( 367951, 368690 ) {}"
+    }
+  ],
+  "textualParsedIdNameRawLevelReferences": [
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 78,
+      "text": "auto xml = download_id( item.sim, item.parsed.data.id, cache_behavior, source );"
+    },
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 82,
+      "text": "item.sim -> errorf( \"Player %s unable to download item id '%u' from wowhead at slot %s.\\n\", item.player -> name(), item.parsed.data.id, item.slot_name() );"
+    },
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 90,
+      "text": "item.parsed.data.id = id;"
+    },
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 97,
+      "text": "if (!xml->get_value(item.parsed.data.level, \"level/.\")) throw(\"level\");"
+    },
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 156,
+      "text": "item.parsed.data.req_level = json[\"reqlevel\"].GetInt();"
+    },
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 314,
+      "text": "source_desc_str(source).c_str(), item.player->name(), item.parsed.data.id,"
+    },
+    {
+      "path": "interfaces/wowhead.cpp",
+      "line": 323,
+      "text": "source_desc_str( source ).c_str(), item.player -> name(), item.parsed.data.id,"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 527,
+      "text": "item.parsed.data.id = slot_data[ \"item\" ][ \"id\" ].GetUint();"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 615,
+      "text": "auto it = __ILEVEL_OVERRIDE_MAP.find( item.parsed.data.id );"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 822,
+      "text": "download_item( item.sim, js, item.player -> region_str, item.parsed.data.id, caching );"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 828,
+      "text": "item.player->name(), item.parsed.data.id,"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 855,
+      "text": "item.parsed.data.id = js[ \"id\" ].GetUint();"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 856,
+      "text": "item.parsed.data.level = js[ \"itemLevel\" ].GetUint();"
+    },
+    {
+      "path": "interfaces/bcp_api.cpp",
+      "line": 866,
+      "text": "if ( js.HasMember( \"requiredLevel\" ) ) item.parsed.data.req_level = js[ \"requiredLevel\" ].GetUint();"
+    },
+    {
+      "path": "item/enchants.cpp",
+      "line": 441,
+      "text": "// item.parsed.data.level += as<int>(util::floor( ilevel_value ));"
+    },
+    {
+      "path": "item/item.cpp",
+      "line": 413,
+      "text": "fmt::format_to( out, \"name={} id={}\", item.name_str, item.parsed.data.id );"
+    },
+    {
+      "path": "item/item.cpp",
+      "line": 2229,
+      "text": "item.parsed.data.level = as<int>( util::round( item_database::curve_point_value( *item.player->dbc, SQUISH_CURVE_MIDNIGHT, item.parsed.data.level ) ) );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 163,
+      "text": "item.player -> name(), item.name(), item.parsed.data.level,"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 168,
+      "text": "item.parsed.data.level = static_cast<unsigned>( util::round( scaled_result, 0 ) ) +"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 187,
+      "text": "item.parsed.data.level = as<int>( util::round( curve_point_value( *item.player->dbc, entry.value_1, entry.value_2 ) ) );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 192,
+      "text": "item.parsed.data.level = as<int>( util::round( curve_point_value( *item.player->dbc, SQUISH_CURVE_MIDNIGHT, item.parsed.data.level ) ) );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 219,
+      "text": "item.parsed.data.level = as<int>("
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 222,
+      "text": "item.parsed.data.level = as<int>("
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 224,
+      "text": "item.parsed.data.level += offset_entry.offset;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 229,
+      "text": "item.parsed.data.req_level = level;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 253,
+      "text": "item.parsed.data.level = as<int>("
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 257,
+      "text": "item.parsed.data.level = as<int>("
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 259,
+      "text": "item.parsed.data.level += offset_entry.offset;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 269,
+      "text": "item.name(), entry.value_1, item.parsed.data.level,"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 270,
+      "text": "item.parsed.data.level + entry.value_1 );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 271,
+      "text": "item.parsed.data.level += entry.value_1;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 286,
+      "text": "item.name(), entry.value_1, item.parsed.data.level,"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 287,
+      "text": "item.parsed.data.level + entry.value_1 );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 288,
+      "text": "item.parsed.data.level += entry.value_1;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 307,
+      "text": "item.name(), entry.value_1, item.parsed.data.level,"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 308,
+      "text": "item.parsed.data.level + entry.value_1 );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 309,
+      "text": "item.parsed.data.level += entry.value_1;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 326,
+      "text": "item.name(), entry.value_1, item.parsed.data.level,"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 329,
+      "text": "item.parsed.data.level = entry.value_1 + item.parsed.data.bonus_level;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 405,
+      "text": "item.player -> name(), item.name(), entry.value_1, item.parsed.data.req_level, item.parsed.data.req_level + entry.value_1 );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 406,
+      "text": "item.parsed.data.req_level += entry.value_1;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 535,
+      "text": "item.parsed.data.level += entry.value_1;"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 672,
+      "text": "if ( item.parsed.data.level == 0 )"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 746,
+      "text": "approx_scale_coefficient( item.parsed.data.level, new_ilevel ) ) );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 1076,
+      "text": "const auto& data = item.player->dbc->item( item.parsed.data.id );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 1089,
+      "text": "item.parsed.data.name = item.name_str.c_str();"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 1098,
+      "text": "item.parsed.data.level = item.player->dbc->azerite_item_level( item.parsed.azerite_level );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 1877,
+      "text": "const auto& ilevel_data = item.player -> dbc->random_property( item.parsed.data.level );"
+    },
+    {
+      "path": "dbc/sc_item_data.cpp",
+      "line": 1902,
+      "text": "cr_coeff = item.player -> dbc->combat_rating_multiplier( item.parsed.data.level,"
+    },
+    {
+      "path": "report/report_html_player.cpp",
+      "line": 1321,
+      "text": "if ( item.parsed.data.id == 158075 )"
+    },
+    {
+      "path": "report/report_helper.cpp",
+      "line": 418,
+      "text": "if ( item.parsed.data.id == item_id )"
+    },
+    {
+      "path": "report/report_helper.cpp",
+      "line": 482,
+      "text": "if ( p.dbc->item( item.parsed.data.id ).id == 0 )"
+    },
+    {
+      "path": "report/report_helper.cpp",
+      "line": 485,
+      "text": "if ( unique.parsed.data.id == item.parsed.data.id )"
+    },
+    {
+      "path": "report/report_helper.cpp",
+      "line": 488,
+      "text": "p.dbc->item( item.parsed.data.id ).flags_1 == 524288 )"
+    },
+    {
+      "path": "report/decorators.cpp",
+      "line": 456,
+      "text": "if ( item->sim->decorated_tooltips == 0 || item->parsed.data.id == 0 )"
+    },
+    {
+      "path": "report/decorators.cpp",
+      "line": 484,
+      "text": "item_quality_color( *item ), decoration_domain( *item->sim ), item->parsed.data.id );"
+    },
+    {
+      "path": "report/json/report_json.cpp",
+      "line": 154,
+      "text": "root[ \"item\" ][ \"id\" ] = b->item->parsed.data.id;"
+    },
+    {
+      "path": "report/json/report_json.cpp",
+      "line": 321,
+      "text": "node[ \"item_id\" ] = a->item->parsed.data.id;"
+    },
+    {
+      "path": "report/json/report_json.cpp",
+      "line": 496,
+      "text": "slotnode[ \"id\" ] = item.parsed.data.id;"
+    },
+    {
+      "path": "report/json/report_json.cpp",
+      "line": 497,
+      "text": "slotnode[ \"required_level\" ] = item.parsed.data.req_level;"
+    },
+    {
+      "path": "sim/profileset.cpp",
+      "line": 1077,
+      "text": "if ( parent_item.parsed.data.id != item.parsed.data.id )"
+    },
+    {
+      "path": "sim/profileset.cpp",
+      "line": 1079,
+      "text": "profile_output_data_item_t saved_item{ item.slot_name(), item.parsed.data.id, item.item_level() };"
+    },
+    {
+      "path": "player/player.cpp",
+      "line": 4913,
+      "text": "auto it = range::find_if(items, [item_id](const item_t& item) { return item_id == item.parsed.data.id;});"
+    },
+    {
+      "path": "player/player.cpp",
+      "line": 11974,
+      "text": "if ( item_id > 0 && item.parsed.data.id == item_id )"
+    },
+    {
+      "path": "player/player.cpp",
+      "line": 14292,
+      "text": "unsigned parent_id = dbc->parent_item( item.parsed.data.id );"
+    },
+    {
+      "path": "player/player.cpp",
+      "line": 14298,
+      "text": "auto it = range::find_if( items, [ parent_id ]( const item_t& item ) { return parent_id == item.parsed.data.id; } );"
+    },
+    {
+      "path": "player/player.cpp",
+      "line": 14309,
+      "text": "unsigned child_id = dbc->child_item( item.parsed.data.id );"
+    },
+    {
+      "path": "player/player.cpp",
+      "line": 14315,
+      "text": "auto it = range::find_if( items, [ child_id ]( const item_t& item ) { return child_id == item.parsed.data.id; } );"
+    },
+    {
+      "path": "player/unique_gear_midnight.cpp",
+      "line": 5224,
+      "text": "item.parsed.data.id );"
+    },
+    {
+      "path": "player/set_bonus.cpp",
+      "line": 135,
+      "text": "if ( item.parsed.data.id == 0 )"
+    },
+    {
+      "path": "player/set_bonus.cpp",
+      "line": 155,
+      "text": "if ( range::find( item_ids, item.parsed.data.id ) != item_ids.end() )"
+    },
+    {
+      "path": "player/set_bonus.cpp",
+      "line": 161,
+      "text": "item_ids.push_back( item.parsed.data.id );"
+    }
+  ],
+  "observations": [
+    "Token scan excludes generated DBC/vendor directory. Member access via aliases, helpers, id() accessors, implicit dataflow and templates is not comprehensively classified. This is a census for building an allowlist, not proof.",
+    "Unmodified local ring base rows differ in name, ID, base DBC ilevel and required level. Both use the same DBC stats allocation and get identical resolved ilvl and applied stats. No check in production.",
+    "Player equipped.X looks at numeric id OR item.name_str OR matching installed effect name. Replacing an ID may flip even when no literal appears in checked-in C++. A native guard must know the actual resolved APL/query arguments. Other equipment constructors must be subject to admission before any reuse."
+  ],
+  "prospectiveOnly": {
+    "rawWorld": 441769588,
+    "distinctRingReceiptsWithOrderedCheaperEquivalent": 32,
+    "feasibleFullReceiptsRepresented": 1796099,
+    "physicalSinglesCovered": 2,
+    "representative": [
+      [
+        [
+          "1205651592:FINGER_2:auction:9af00048bb2b874b032b52fd72e70429"
+        ],
+        {
+          "price": 2381700,
+          "cheaper": 250600,
+          "witness": [
+            "1207454887:FINGER_2:auction:4f39d90021eeebb087d586539d5a73de"
+          ]
+        }
+      ],
+      [
+        [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1205651592:FINGER_2:auction:9af00048bb2b874b032b52fd72e70429"
+        ],
+        {
+          "price": 4381700,
+          "cheaper": 2250600,
+          "witness": [
+            "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+            "1207454887:FINGER_2:auction:4f39d90021eeebb087d586539d5a73de"
+          ]
+        }
+      ]
+    ]
+  },
+  "fixtures": {
+    "ringBaseRows": 4170,
+    "eligibleBaseItemsWithStock": 46,
+    "crossIdGroupsRetainingAllOtherDBCFieldsAndFinalLevels": [
+      [
+        20820,
+        30420
+      ]
+    ]
+  },
+  "fixedLoadoutNativeTests": [
+    {
+      "mode": "default",
+      "n": 100,
+      "seed": 31459,
+      "queries": [
+        "byname algethar_puzzle_box"
+      ],
+      "names": [
+        "gildra_candidate",
+        "gildra_candidate"
+      ],
+      "native": [
+        [
+          168058.70056728934,
+          530.9772460735721,
+          421007
+        ],
+        [
+          168058.70056728934,
+          530.9772460735721,
+          421007
+        ]
+      ]
+    },
+    {
+      "mode": "default",
+      "n": 750,
+      "seed": 4862137,
+      "queries": [
+        "byname algethar_puzzle_box"
+      ],
+      "names": [
+        "gildra_candidate",
+        "gildra_candidate"
+      ],
+      "native": [
+        [
+          167588.00327206202,
+          217.64866489105114,
+          3160228
+        ],
+        [
+          167588.00327206202,
+          217.64866489105114,
+          3160228
+        ]
+      ]
+    },
+    {
+      "mode": "numeric",
+      "n": 20,
+      "seed": 31459,
+      "queries": [
+        "equipped 20820"
+      ],
+      "names": [
+        "gildra_candidate",
+        "gildra_candidate"
+      ],
+      "native": [
+        [
+          29031.91848943565,
+          609.7032981381982,
+          49705
+        ],
+        [
+          10549.553198399444,
+          396.52582028719485,
+          62328
+        ]
+      ]
+    },
+    {
+      "mode": "actualName",
+      "n": 20,
+      "seed": 31459,
+      "queries": [
+        "equipped simple_pearl_ring"
+      ],
+      "names": [
+        "gildra_candidate",
+        "gildra_candidate"
+      ],
+      "native": [
+        [
+          10549.553198399444,
+          396.52582028719485,
+          62328
+        ],
+        [
+          10549.553198399444,
+          396.52582028719485,
+          62328
+        ]
+      ]
+    },
+    {
+      "mode": "alias",
+      "n": 20,
+      "seed": 31459,
+      "queries": [
+        "equipped gildra_candidate"
+      ],
+      "names": [
+        "gildra_candidate",
+        "gildra_candidate"
+      ],
+      "native": [
+        [
+          29031.91848943565,
+          609.7032981381982,
+          49705
+        ],
+        [
+          29031.91848943565,
+          609.7032981381982,
+          49705
+        ]
+      ]
+    }
+  ],
+  "hypotheticalWithRingReorientation": {
+    "rawWorld": 441769588,
+    "distinctRingReceiptsWithOrderedCheaperEquivalent": 134,
+    "feasibleFullReceiptsRepresented": 7244435,
+    "physicalSinglesCovered": 2,
+    "representative": [
+      [
+        [
+          "1205651592:FINGER_2:auction:9af00048bb2b874b032b52fd72e70429"
+        ],
+        {
+          "price": 2381700,
+          "cheaper": 250600,
+          "witness": [
+            "1207454887:FINGER_2:auction:4f39d90021eeebb087d586539d5a73de"
+          ]
+        }
+      ],
+      [
+        [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1205651592:FINGER_2:auction:9af00048bb2b874b032b52fd72e70429"
+        ],
+        {
+          "price": 4381700,
+          "cheaper": 2250600,
+          "witness": [
+            "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+            "1207454887:FINGER_2:auction:4f39d90021eeebb087d586539d5a73de"
+          ]
+        }
+      ]
+    ]
+  },
+  "runtimeChecksNeeded": [
+    "Attest complete compiled expression set including numeric ID, displayed name and effect-name branches; default Fury requested only algethar_puzzle_box, which cannot select either bare ring.",
+    "Admit only certified bare source=local replacements with equivalent effective DBC layout, stat vector, resolved item level, no child/artifact/set/effects/sockets/modifiers, known post-init item name, no remaining source lookup capable of distinguishing the original id or required player level. Validate interactions across the exact other gear instance, independent optimizer, and current price/quantity constraints.",
+    "Coverage of direct item and name lookup sites is lexical, and includes 26 line-level inventory access hits inside unique_gear*. An alias-aware whole source audit or complete native observation is still required. No score is reused from this experiment."
+  ],
+  "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/bare-weapon-damage-ring.MKnT1Z"
+}

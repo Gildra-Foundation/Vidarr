@@ -1,0 +1,65 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "90ea91abc9b63c5cf35775e60b0664860fa19923",
+  "mode": "full",
+  "slots": [
+    12
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 582.6251258655375,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket1",
+        "item": {
+          "id": 280032
+        },
+        "name": "Bolt's Charged Eyeball",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "shapers-terrace",
+            "kind": "dungeon",
+            "zone": "The Shaper's Terrace",
+            "zoneId": 16667,
+            "boss": "Bolt",
+            "npcId": 262081,
+            "evidence": "https://www.zockify.com/forever/dungeons/shapers-terrace/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 589.6947760145242,
+    "gain": 7.069650148986739,
+    "gainPerGold": null,
+    "gainStandardError": 1.6745237625851375
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "shapers-terrace"
+  ],
+  "domainExhausted": true,
+  "observedRates": {
+    "shapers-terrace": {
+      "source": "shapers-terrace",
+      "samples": {
+        "262081/280032": [
+          51.3,
+          1418,
+          6
+        ]
+      }
+    }
+  }
+}

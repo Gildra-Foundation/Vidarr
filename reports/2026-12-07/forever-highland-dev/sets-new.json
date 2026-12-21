@@ -1,0 +1,126 @@
+[
+  {
+    "spec": "paladin-retribution",
+    "belt": false,
+    "feet": false,
+    "lost": [],
+    "nativeAllowed": true,
+    "dps": 965.5732796890526,
+    "disabledDps": 965.5732796890526,
+    "baseline": "e1abfe0bba0bd830008e32498d1a33ecce65c180c6efce4fcf46faf94eea97ff",
+    "control": "ad240543ddd5ca6878a4045e8fcdbd0c5e64c1e8a6146aa79f800e3f66b812c5"
+  },
+  {
+    "spec": "paladin-retribution",
+    "belt": false,
+    "feet": true,
+    "lost": [
+      {
+        "id": 468,
+        "count": 2,
+        "name": "The Highlander's Resolve"
+      }
+    ],
+    "nativeAllowed": false,
+    "dps": 959.9258595067326,
+    "disabledDps": 959.9258595067326,
+    "baseline": "0eaeae2aeb7f3ffd5dc3821a2ae2d2734e39dd83e3e4d91bd414d131a4d632b2",
+    "control": "132256203f11ab62f08d51cbb74580e8a326d02a43a5de2a7134f8d7bdb29d4e"
+  },
+  {
+    "spec": "paladin-retribution",
+    "belt": true,
+    "feet": false,
+    "lost": [
+      {
+        "id": 468,
+        "count": 2,
+        "name": "The Highlander's Resolve"
+      }
+    ],
+    "nativeAllowed": false,
+    "dps": 964.8244757973996,
+    "disabledDps": 964.8244757973996,
+    "baseline": "7911b906f22376924443688848996aa47a14f04b935573a9c681b734f5c9ce72",
+    "control": "c6e8a5d32517d7a0054f4691781d75a06ae22ab427295188f34549e925dc18d2"
+  },
+  {
+    "spec": "paladin-retribution",
+    "belt": true,
+    "feet": true,
+    "lost": [
+      {
+        "id": 468,
+        "count": 3,
+        "name": "The Highlander's Resolve"
+      }
+    ],
+    "nativeAllowed": false,
+    "dps": 965.8625816703753,
+    "disabledDps": 959.6495300110096,
+    "baseline": "b108347ca68a1467680631df2a3c8f7bb0e9642b4a487770acc7357da047caa9",
+    "control": "24d39d5f8576d3391cfad586033a964b7682d74e36d5af6e5b29416703138030"
+  },
+  {
+    "spec": "warrior-fury",
+    "belt": false,
+    "feet": false,
+    "lost": [],
+    "nativeAllowed": true,
+    "dps": 428.29024192317206,
+    "disabledDps": 428.29024192317206,
+    "baseline": "7965efb2dd894dcfb6293ebe57fc0ed75f157afd39312bd4e96bb69a3103a577",
+    "control": "ad240543ddd5ca6878a4045e8fcdbd0c5e64c1e8a6146aa79f800e3f66b812c5"
+  },
+  {
+    "spec": "warrior-fury",
+    "belt": false,
+    "feet": true,
+    "lost": [
+      {
+        "id": 467,
+        "count": 2,
+        "name": "The Highlander's Resolution"
+      }
+    ],
+    "nativeAllowed": false,
+    "dps": 423.7039513149766,
+    "disabledDps": 423.7039513149766,
+    "baseline": "d07b8c720d48e763fb52d2918949268c56ec67c654e1d4dc49dac407c26d110f",
+    "control": "6d917a9bb73054cdbd8333d0d218835e10928c8d83904c2e2ca309f7e4e120ef"
+  },
+  {
+    "spec": "warrior-fury",
+    "belt": true,
+    "feet": false,
+    "lost": [
+      {
+        "id": 467,
+        "count": 2,
+        "name": "The Highlander's Resolution"
+      }
+    ],
+    "nativeAllowed": false,
+    "dps": 428.56721978323225,
+    "disabledDps": 428.56721978323225,
+    "baseline": "00c36e943d083005c1c0f481d8fe74b1405690fe1f232541ba6ead3f56c30369",
+    "control": "e6e9ca7c02aaae1d99394c2a95782f1805692638f7dc498547b647a01d5198d4"
+  },
+  {
+    "spec": "warrior-fury",
+    "belt": true,
+    "feet": true,
+    "lost": [
+      {
+        "id": 467,
+        "count": 3,
+        "name": "The Highlander's Resolution"
+      }
+    ],
+    "nativeAllowed": false,
+    "dps": 429.75884081805134,
+    "disabledDps": 422.7663550367241,
+    "baseline": "4fd26e6302993871b48beb7cdd7fe82085531afa7b4fbe7561bf7837b1b1d9d6",
+    "control": "e2312bfa2ea8499086243f70b526b1ede3b836ce4d702c71da18a86ad568e5a4"
+  }
+]

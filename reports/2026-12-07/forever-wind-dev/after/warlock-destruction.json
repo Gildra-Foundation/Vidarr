@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "7ff03ac110b980aca1dcedcce8aaa80899cbaf7d",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 895.9570635563847,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 11819
+        },
+        "name": "Second Wind",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Golem Lord Argelmach",
+            "npcId": 8983,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 904.4953100990299,
+    "gain": 8.538246542645197,
+    "gainPerGold": null,
+    "gainStandardError": 1.1752032306933629
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.0201546160142,
+    "dps": 287.805298318454,
+    "gain": 1.785143702439802,
+    "standardError": 0.39197704769852726,
+    "changes": {
+      "trinket2": 11819
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6"
+}

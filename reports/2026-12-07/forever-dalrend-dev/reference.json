@@ -1,0 +1,1180 @@
+{
+  "unique": 80,
+  "cases": {
+    "finish": {
+      "base": 339.3268951247451,
+      "winner": {
+        "hands": [
+          12940,
+          12939
+        ],
+        "samples": "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669",
+        "dps": 396.93220254058275,
+        "dpsPerUnit": 57.60530741583767,
+        "standardError": 0.7345418000442815,
+        "identicalFights": 0
+      },
+      "rows": [
+        {
+          "hands": [
+            5191,
+            12939
+          ],
+          "samples": "b9842524e1323d676ce853b6c69ecba07394f3ab8da8f50926355dd2ebaa8e2c",
+          "dps": 339.3268951247451,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "hands": [
+            12582,
+            12939
+          ],
+          "samples": "dc4537fea21027784828ec86b870e55ea76c2349bddf995e18b94f83c536078c",
+          "dps": 364.2269333504635,
+          "dpsPerUnit": 24.90003822571844,
+          "standardError": 0.9918719693218903,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            12939
+          ],
+          "samples": "37fc2e32d9f430ca24d2c74aac5c451f42d880307543409f8a0d27ced8dfd689",
+          "dps": 382.11987544672104,
+          "dpsPerUnit": 42.79298032197598,
+          "standardError": 1.0887336248962898,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            12939
+          ],
+          "samples": "1700d7dfda86aff625d0bced56c1806f89722f91d0d01a5d3613f29577041c4b",
+          "dps": 361.71257233564603,
+          "dpsPerUnit": 22.38567721090096,
+          "standardError": 1.0192642877113232,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12939
+          ],
+          "samples": "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669",
+          "dps": 396.93220254058275,
+          "dpsPerUnit": 57.60530741583767,
+          "standardError": 0.7345418000442815,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            12939
+          ],
+          "samples": "f7218c88a901a8a9f3aaafa9519a369589158fdd1a66210f7c5a1d318adc1b71",
+          "dps": 373.89350913364575,
+          "dpsPerUnit": 34.5666140089007,
+          "standardError": 1.0145085132665765,
+          "identicalFights": 0
+        }
+      ]
+    },
+    "main": {
+      "base": 318.71111726462,
+      "winner": {
+        "hands": [
+          12940,
+          5192
+        ],
+        "samples": "efc2ac47a96d4ad878fd3d4cbe7e66ffe2e85aab67a2e4592bd5d4ca8cf7455e",
+        "dps": 366.961167170103,
+        "dpsPerUnit": 48.25004990548301,
+        "standardError": 0.7280824417059961,
+        "identicalFights": 0
+      },
+      "rows": [
+        {
+          "hands": [
+            5191,
+            5192
+          ],
+          "samples": "6a9d7e54525c33b87a5bcfd5559475e863a4deb77206ba1612a1a5c87eb0d938",
+          "dps": 318.71111726462,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "hands": [
+            12582,
+            5192
+          ],
+          "samples": "507a3bc112708178eb6354629fb701e86995a290a8f71e687ad2151c2776c8c2",
+          "dps": 343.3651645845443,
+          "dpsPerUnit": 24.654047319924317,
+          "standardError": 0.9624614408211382,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            5192
+          ],
+          "samples": "68b33719f16771235ff5472477ab21f57edef19a300bd3c10e544c5a05981a13",
+          "dps": 358.6716053904856,
+          "dpsPerUnit": 39.96048812586562,
+          "standardError": 1.1202938158181797,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            5192
+          ],
+          "samples": "ea89ce1f8f29ffecd1a73fb9fa3a80f000801cf3d8e4367f4b8531042f12df21",
+          "dps": 339.1877390795704,
+          "dpsPerUnit": 20.476621814950448,
+          "standardError": 0.9823734878485907,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            5192
+          ],
+          "samples": "efc2ac47a96d4ad878fd3d4cbe7e66ffe2e85aab67a2e4592bd5d4ca8cf7455e",
+          "dps": 366.961167170103,
+          "dpsPerUnit": 48.25004990548301,
+          "standardError": 0.7280824417059961,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            5192
+          ],
+          "samples": "c36fd1be289294bb8342d1b97e05124325021794420bf8a5946ad44602e5e19b",
+          "dps": 353.14595544244565,
+          "dpsPerUnit": 34.43483817782568,
+          "standardError": 0.9862991509512047,
+          "identicalFights": 0
+        }
+      ]
+    },
+    "off": {
+      "base": 366.961167170103,
+      "winner": {
+        "hands": [
+          12940,
+          12590
+        ],
+        "samples": "0d5a28b2abc1eb46f0566f2aaf8046a00caa0dd5f964b0e39c6ca5e46cf9cd7d",
+        "dps": 399.6004274124738,
+        "dpsPerUnit": 32.63926024237079,
+        "standardError": 0.8337421710447482,
+        "identicalFights": 0
+      },
+      "rows": [
+        {
+          "hands": [
+            12940,
+            5192
+          ],
+          "samples": "efc2ac47a96d4ad878fd3d4cbe7e66ffe2e85aab67a2e4592bd5d4ca8cf7455e",
+          "dps": 366.961167170103,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "hands": [
+            12940,
+            12582
+          ],
+          "samples": "d2f084c79d03edeb4a1fdbbb0b2697964db2bbc2f42457687ab8170fcc24802c",
+          "dps": 385.83284121692475,
+          "dpsPerUnit": 18.871674046821727,
+          "standardError": 1.08424775947715,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12590
+          ],
+          "samples": "0d5a28b2abc1eb46f0566f2aaf8046a00caa0dd5f964b0e39c6ca5e46cf9cd7d",
+          "dps": 399.6004274124738,
+          "dpsPerUnit": 32.63926024237079,
+          "standardError": 0.8337421710447482,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12602
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -88.0879221087035,
+          "standardError": 1.2204951590939932,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12939
+          ],
+          "samples": "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669",
+          "dps": 396.93220254058275,
+          "dpsPerUnit": 29.971035370479733,
+          "standardError": 1.094337432998173,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            13183
+          ],
+          "samples": "e7cf5938d0c36797b23170cb76c46902838bda1a7823ef753f6e124d75456041",
+          "dps": 389.10479322665157,
+          "dpsPerUnit": 22.143626056548584,
+          "standardError": 1.104622546986238,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            13205
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -88.0879221087035,
+          "standardError": 1.2204951590939932,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            22253
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -88.0879221087035,
+          "standardError": 1.2204951590939932,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            22336
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -88.0879221087035,
+          "standardError": 1.2204951590939932,
+          "identicalFights": 0
+        }
+      ]
+    },
+    "pair": {
+      "base": 318.71111726462,
+      "winner": {
+        "hands": [
+          12940,
+          12590
+        ],
+        "samples": "0d5a28b2abc1eb46f0566f2aaf8046a00caa0dd5f964b0e39c6ca5e46cf9cd7d",
+        "dps": 399.6004274124738,
+        "dpsPerUnit": 80.8893101478538,
+        "standardError": 0.9046155342901727,
+        "identicalFights": 0
+      },
+      "rows": [
+        {
+          "hands": [
+            5191,
+            0
+          ],
+          "samples": "97fd8c5e62b318c15a603c07d38022782a051fffcaae7873df7c4126f07fee0e",
+          "dps": 232.81406838441623,
+          "dpsPerUnit": -85.89704888020374,
+          "standardError": 1.1010523942764954,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            5192
+          ],
+          "samples": "6a9d7e54525c33b87a5bcfd5559475e863a4deb77206ba1612a1a5c87eb0d938",
+          "dps": 318.71111726462,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "hands": [
+            5191,
+            12582
+          ],
+          "samples": "cbd71e65fe51928d3a25045015ed1c6f8ba9790b4b385805adfa8352416f0e3d",
+          "dps": 337.5693540386999,
+          "dpsPerUnit": 18.85823677407992,
+          "standardError": 0.9804450048004403,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            12590
+          ],
+          "samples": "562eb4898a3b01cdec3b8d730d07a4a5c0424c862a0b1f095539cff2ae9bc4ee",
+          "dps": 349.15984544232754,
+          "dpsPerUnit": 30.448728177707576,
+          "standardError": 0.7108596738378506,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            12602
+          ],
+          "samples": "97fd8c5e62b318c15a603c07d38022782a051fffcaae7873df7c4126f07fee0e",
+          "dps": 232.81406838441623,
+          "dpsPerUnit": -85.89704888020374,
+          "standardError": 1.1010523942764954,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            12939
+          ],
+          "samples": "b9842524e1323d676ce853b6c69ecba07394f3ab8da8f50926355dd2ebaa8e2c",
+          "dps": 339.3268951247451,
+          "dpsPerUnit": 20.61577786012507,
+          "standardError": 0.9782732928913407,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            13183
+          ],
+          "samples": "e912f6e2d5cc44a2605f97950999bf25dd6eede2696cfd5d73165b8008091050",
+          "dps": 340.4698237602985,
+          "dpsPerUnit": 21.758706495678506,
+          "standardError": 0.9679388581963292,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            13205
+          ],
+          "samples": "97fd8c5e62b318c15a603c07d38022782a051fffcaae7873df7c4126f07fee0e",
+          "dps": 232.81406838441623,
+          "dpsPerUnit": -85.89704888020374,
+          "standardError": 1.1010523942764954,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            22253
+          ],
+          "samples": "97fd8c5e62b318c15a603c07d38022782a051fffcaae7873df7c4126f07fee0e",
+          "dps": 232.81406838441623,
+          "dpsPerUnit": -85.89704888020374,
+          "standardError": 1.1010523942764954,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5191,
+            22336
+          ],
+          "samples": "97fd8c5e62b318c15a603c07d38022782a051fffcaae7873df7c4126f07fee0e",
+          "dps": 232.81406838441623,
+          "dpsPerUnit": -85.89704888020374,
+          "standardError": 1.1010523942764954,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            0
+          ],
+          "samples": "c318693f609ffcd65ecb1187001fcab8067932019fb722948f7ebb26a0b23a6f",
+          "dps": 235.09057477396277,
+          "dpsPerUnit": -83.62054249065721,
+          "standardError": 1.0140789616529393,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            5191
+          ],
+          "samples": "f750fdcf20ec31d287b4c3a4ae4177f23060c3241bc8a3c49c90613d69584d78",
+          "dps": 313.2853694432237,
+          "dpsPerUnit": -5.425747821396286,
+          "standardError": 0.8977943234570713,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            12582
+          ],
+          "samples": "678f4c49007691045694f786a1e366cfd222040be50f3fcc3360e2326b377715",
+          "dps": 334.14278265551064,
+          "dpsPerUnit": 15.431665390890641,
+          "standardError": 0.950925315388734,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            12590
+          ],
+          "samples": "9bce132da0a12b912ce738ac8d02b954a7289cf6b3d277e846f68fa86a1ce3b7",
+          "dps": 342.95896787855463,
+          "dpsPerUnit": 24.247850613934627,
+          "standardError": 1.0440993983385205,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            12602
+          ],
+          "samples": "c318693f609ffcd65ecb1187001fcab8067932019fb722948f7ebb26a0b23a6f",
+          "dps": 235.09057477396277,
+          "dpsPerUnit": -83.62054249065721,
+          "standardError": 1.0140789616529393,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            12939
+          ],
+          "samples": "b1df892f234767f49c4f9bfe5651c1a727fcf1c6c4c91d1c80689cf7a2b4c2a3",
+          "dps": 335.88362822565404,
+          "dpsPerUnit": 17.172510961034057,
+          "standardError": 0.9469337894777052,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            13183
+          ],
+          "samples": "4420e7e59654d3f06a17fcf19e582e604893ac9334cf3465fe82f5ba51dc98f9",
+          "dps": 334.9529750172562,
+          "dpsPerUnit": 16.241857752636253,
+          "standardError": 0.9590780881819542,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            13205
+          ],
+          "samples": "c318693f609ffcd65ecb1187001fcab8067932019fb722948f7ebb26a0b23a6f",
+          "dps": 235.09057477396277,
+          "dpsPerUnit": -83.62054249065721,
+          "standardError": 1.0140789616529393,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            22253
+          ],
+          "samples": "c318693f609ffcd65ecb1187001fcab8067932019fb722948f7ebb26a0b23a6f",
+          "dps": 235.09057477396277,
+          "dpsPerUnit": -83.62054249065721,
+          "standardError": 1.0140789616529393,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            5192,
+            22336
+          ],
+          "samples": "c318693f609ffcd65ecb1187001fcab8067932019fb722948f7ebb26a0b23a6f",
+          "dps": 235.09057477396277,
+          "dpsPerUnit": -83.62054249065721,
+          "standardError": 1.0140789616529393,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            0
+          ],
+          "samples": "74246f2098513e6c1c8096393f192a9b7d06424c1a0f02c92299085d5ff715a6",
+          "dps": 267.952014748529,
+          "dpsPerUnit": -50.75910251609098,
+          "standardError": 1.0712497784113975,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            5191
+          ],
+          "samples": "14fe2fbf845804f581fea1c815580ce7057240d8bcfb422dc4edcc2c3deb42f0",
+          "dps": 343.5709164857827,
+          "dpsPerUnit": 24.859799221162675,
+          "standardError": 0.9612070779818306,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            5192
+          ],
+          "samples": "507a3bc112708178eb6354629fb701e86995a290a8f71e687ad2151c2776c8c2",
+          "dps": 343.3651645845443,
+          "dpsPerUnit": 24.654047319924317,
+          "standardError": 0.9624614408211382,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            12582
+          ],
+          "samples": "ca73bc1f00676d07cc0d865618880dcb6b888e04c6c8fda91e137519b99eaee7",
+          "dps": 361.4536238323457,
+          "dpsPerUnit": 42.74250656772574,
+          "standardError": 0.981998201441334,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            12590
+          ],
+          "samples": "7777ada60f72cd9c14b00fb9e75c3dbaa8f4ce5dcacb262fc719a6c05cfe69c2",
+          "dps": 373.1764895225261,
+          "dpsPerUnit": 54.465372257906076,
+          "standardError": 1.0709837782110398,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            12602
+          ],
+          "samples": "74246f2098513e6c1c8096393f192a9b7d06424c1a0f02c92299085d5ff715a6",
+          "dps": 267.952014748529,
+          "dpsPerUnit": -50.75910251609098,
+          "standardError": 1.0712497784113975,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            12939
+          ],
+          "samples": "dc4537fea21027784828ec86b870e55ea76c2349bddf995e18b94f83c536078c",
+          "dps": 364.2269333504635,
+          "dpsPerUnit": 45.51581608584351,
+          "standardError": 0.9789806540335542,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            13183
+          ],
+          "samples": "fdb45695a32d36488cb0fc99faf448502934bcdb32c5b3c69926bbc0cc89bf52",
+          "dps": 365.7549073839241,
+          "dpsPerUnit": 47.0437901193041,
+          "standardError": 0.9556420095660598,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            13205
+          ],
+          "samples": "74246f2098513e6c1c8096393f192a9b7d06424c1a0f02c92299085d5ff715a6",
+          "dps": 267.952014748529,
+          "dpsPerUnit": -50.75910251609098,
+          "standardError": 1.0712497784113975,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            22253
+          ],
+          "samples": "74246f2098513e6c1c8096393f192a9b7d06424c1a0f02c92299085d5ff715a6",
+          "dps": 267.952014748529,
+          "dpsPerUnit": -50.75910251609098,
+          "standardError": 1.0712497784113975,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12582,
+            22336
+          ],
+          "samples": "74246f2098513e6c1c8096393f192a9b7d06424c1a0f02c92299085d5ff715a6",
+          "dps": 267.952014748529,
+          "dpsPerUnit": -50.75910251609098,
+          "standardError": 1.0712497784113975,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12583,
+            0
+          ],
+          "samples": "2af197ec721abf030ba9521851b2a355419853bfea27b35798adb509505cf233",
+          "dps": 331.7144222508429,
+          "dpsPerUnit": 13.003304986222924,
+          "standardError": 1.3350026306069578,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            0
+          ],
+          "samples": "960aaebdd65dac05f65fab56d99a35c3521911b7531729b38774c7fa0857a9bf",
+          "dps": 282.3202337699704,
+          "dpsPerUnit": -36.39088349464957,
+          "standardError": 1.1115903941737433,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            5191
+          ],
+          "samples": "c8d48fc0033dcee6405243f24860bb59d2a24c29d11f0aeead12945ee068b6dd",
+          "dps": 360.3404894908983,
+          "dpsPerUnit": 41.62937222627828,
+          "standardError": 1.0217055711659702,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            5192
+          ],
+          "samples": "68b33719f16771235ff5472477ab21f57edef19a300bd3c10e544c5a05981a13",
+          "dps": 358.6716053904856,
+          "dpsPerUnit": 39.96048812586562,
+          "standardError": 1.1202938158181797,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            12582
+          ],
+          "samples": "a5b2a151ca8e39b2d8af6d74f9b7369990eaaff8379397a7642902b8dd891cb4",
+          "dps": 380.3157567579665,
+          "dpsPerUnit": 61.60463949334649,
+          "standardError": 1.0705582851941364,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            12602
+          ],
+          "samples": "960aaebdd65dac05f65fab56d99a35c3521911b7531729b38774c7fa0857a9bf",
+          "dps": 282.3202337699704,
+          "dpsPerUnit": -36.39088349464957,
+          "standardError": 1.1115903941737433,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            12939
+          ],
+          "samples": "37fc2e32d9f430ca24d2c74aac5c451f42d880307543409f8a0d27ced8dfd689",
+          "dps": 382.11987544672104,
+          "dpsPerUnit": 63.40875818210105,
+          "standardError": 1.0713059030545897,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            13183
+          ],
+          "samples": "d4fda81954e2411f954400c41e5f667606cb7671b9fafc52a8c9a7b447895545",
+          "dps": 382.05524522443994,
+          "dpsPerUnit": 63.34412795981995,
+          "standardError": 1.131536170728537,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            13205
+          ],
+          "samples": "960aaebdd65dac05f65fab56d99a35c3521911b7531729b38774c7fa0857a9bf",
+          "dps": 282.3202337699704,
+          "dpsPerUnit": -36.39088349464957,
+          "standardError": 1.1115903941737433,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            22253
+          ],
+          "samples": "960aaebdd65dac05f65fab56d99a35c3521911b7531729b38774c7fa0857a9bf",
+          "dps": 282.3202337699704,
+          "dpsPerUnit": -36.39088349464957,
+          "standardError": 1.1115903941737433,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12590,
+            22336
+          ],
+          "samples": "960aaebdd65dac05f65fab56d99a35c3521911b7531729b38774c7fa0857a9bf",
+          "dps": 282.3202337699704,
+          "dpsPerUnit": -36.39088349464957,
+          "standardError": 1.1115903941737433,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12592,
+            0
+          ],
+          "samples": "0f24e301575c6e09c42ab0e559e3e6b448cbcede42ecbcd4b838581fd76c3ea8",
+          "dps": 329.1339202690997,
+          "dpsPerUnit": 10.422803004479729,
+          "standardError": 1.4071808230414253,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            0
+          ],
+          "samples": "af1ef28b879c7c420deb05e317f3849145dfd099c244ef7854556fb79dd0b595",
+          "dps": 268.77168666664414,
+          "dpsPerUnit": -49.93943059797584,
+          "standardError": 1.0366250650650115,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            5191
+          ],
+          "samples": "21ba212d545c2558634a1d0f4d0ce08af82a5ba585fecd6d4f12c15fe9c40daf",
+          "dps": 340.79759080474923,
+          "dpsPerUnit": 22.086473540129244,
+          "standardError": 0.9587171861761742,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            5192
+          ],
+          "samples": "ea89ce1f8f29ffecd1a73fb9fa3a80f000801cf3d8e4367f4b8531042f12df21",
+          "dps": 339.1877390795704,
+          "dpsPerUnit": 20.476621814950448,
+          "standardError": 0.9823734878485907,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            12582
+          ],
+          "samples": "cbd8b71052562a3087c59c80b56a9cb046c3cf5016b35e69e4d7ea778d46a88c",
+          "dps": 359.82925948265284,
+          "dpsPerUnit": 41.11814221803285,
+          "standardError": 0.9982339262390142,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            12590
+          ],
+          "samples": "4b772c8716b1d9d2d9b942c00cbcdf2cf25f7f15766a33c737c42d551874edac",
+          "dps": 369.8748791097726,
+          "dpsPerUnit": 51.16376184515263,
+          "standardError": 1.1102821239817893,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            12602
+          ],
+          "samples": "af1ef28b879c7c420deb05e317f3849145dfd099c244ef7854556fb79dd0b595",
+          "dps": 268.77168666664414,
+          "dpsPerUnit": -49.93943059797584,
+          "standardError": 1.0366250650650115,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            12939
+          ],
+          "samples": "1700d7dfda86aff625d0bced56c1806f89722f91d0d01a5d3613f29577041c4b",
+          "dps": 361.71257233564603,
+          "dpsPerUnit": 43.00145507102603,
+          "standardError": 0.997021013159525,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            13183
+          ],
+          "samples": "bda819c23be6f76cec633122a29aab3f835599b804904de6068a60b9c2fd6f61",
+          "dps": 362.309991678674,
+          "dpsPerUnit": 43.59887441405405,
+          "standardError": 1.025715788327069,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            13205
+          ],
+          "samples": "af1ef28b879c7c420deb05e317f3849145dfd099c244ef7854556fb79dd0b595",
+          "dps": 268.77168666664414,
+          "dpsPerUnit": -49.93943059797584,
+          "standardError": 1.0366250650650115,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            22253
+          ],
+          "samples": "af1ef28b879c7c420deb05e317f3849145dfd099c244ef7854556fb79dd0b595",
+          "dps": 268.77168666664414,
+          "dpsPerUnit": -49.93943059797584,
+          "standardError": 1.0366250650650115,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12709,
+            22336
+          ],
+          "samples": "af1ef28b879c7c420deb05e317f3849145dfd099c244ef7854556fb79dd0b595",
+          "dps": 268.77168666664414,
+          "dpsPerUnit": -49.93943059797584,
+          "standardError": 1.0366250650650115,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            0
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -39.837872203220485,
+          "standardError": 1.1851147820543837,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            5191
+          ],
+          "samples": "3cc2456777ac42070cbf30f20c1490d29369818b17dc2ce702559657963a1bf6",
+          "dps": 366.16764788214994,
+          "dpsPerUnit": 47.45653061752994,
+          "standardError": 1.1433214658404185,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            5192
+          ],
+          "samples": "efc2ac47a96d4ad878fd3d4cbe7e66ffe2e85aab67a2e4592bd5d4ca8cf7455e",
+          "dps": 366.961167170103,
+          "dpsPerUnit": 48.25004990548301,
+          "standardError": 0.7280824417059961,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12582
+          ],
+          "samples": "d2f084c79d03edeb4a1fdbbb0b2697964db2bbc2f42457687ab8170fcc24802c",
+          "dps": 385.83284121692475,
+          "dpsPerUnit": 67.12172395230473,
+          "standardError": 1.0314849152850851,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12590
+          ],
+          "samples": "0d5a28b2abc1eb46f0566f2aaf8046a00caa0dd5f964b0e39c6ca5e46cf9cd7d",
+          "dps": 399.6004274124738,
+          "dpsPerUnit": 80.8893101478538,
+          "standardError": 0.9046155342901727,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12602
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -39.837872203220485,
+          "standardError": 1.1851147820543837,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            12939
+          ],
+          "samples": "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669",
+          "dps": 396.93220254058275,
+          "dpsPerUnit": 78.22108527596275,
+          "standardError": 1.0438316772982776,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            13183
+          ],
+          "samples": "e7cf5938d0c36797b23170cb76c46902838bda1a7823ef753f6e124d75456041",
+          "dps": 389.10479322665157,
+          "dpsPerUnit": 70.3936759620316,
+          "standardError": 1.0692690280562611,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            13205
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -39.837872203220485,
+          "standardError": 1.1851147820543837,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            22253
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -39.837872203220485,
+          "standardError": 1.1851147820543837,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12940,
+            22336
+          ],
+          "samples": "3e206c489620a6dcdc12072e255839f72a6c4ded2f63b3f511b3862df288c652",
+          "dps": 278.87324506139953,
+          "dpsPerUnit": -39.837872203220485,
+          "standardError": 1.1851147820543837,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            12969,
+            0
+          ],
+          "samples": "fa4f7030daaba858d8c6b4480ccfc3e391fc3bda829e56ecbb618ceeb7452002",
+          "dps": 322.7446355457793,
+          "dpsPerUnit": 4.03351828115936,
+          "standardError": 1.2884059383754427,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13161,
+            0
+          ],
+          "samples": "0bff3f624be072aff3e04a34eb5aff403b0dfad550df352f7d55928b3cf0241c",
+          "dps": 298.10547226930635,
+          "dpsPerUnit": -20.60564499531364,
+          "standardError": 1.126029223063213,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13163,
+            0
+          ],
+          "samples": "39178342836fce8332c1dc4ebc99ba927e90553776ffaf8f03293c14c3c4fbdf",
+          "dps": 315.86288192771497,
+          "dpsPerUnit": -2.848235336905005,
+          "standardError": 1.2729690869168424,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13167,
+            0
+          ],
+          "samples": "98c538a9f7d9ddf921d731a0df19a706d4dbaa834b7049ff8fbd129633f87225",
+          "dps": 313.94302845133535,
+          "dpsPerUnit": -4.7680888132846215,
+          "standardError": 1.2678149530201661,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            0
+          ],
+          "samples": "1707a24fe906fa6ca25ad11910b7f6b42d61e364491f9cf9ff7cdc81f9dd4ffc",
+          "dps": 273.51131656076024,
+          "dpsPerUnit": -45.19980070385972,
+          "standardError": 1.0913148722753816,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            5191
+          ],
+          "samples": "6feddf1ef2ffe6b24a12e21456afcc8902f0e514c4cf0addfa4405758b2d7dd4",
+          "dps": 353.2374189175173,
+          "dpsPerUnit": 34.52630165289729,
+          "standardError": 0.9651229641030742,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            5192
+          ],
+          "samples": "c36fd1be289294bb8342d1b97e05124325021794420bf8a5946ad44602e5e19b",
+          "dps": 353.14595544244565,
+          "dpsPerUnit": 34.43483817782568,
+          "standardError": 0.9862991509512047,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            12582
+          ],
+          "samples": "877e6fde67d7e0baaf6137c46f9b72ab95ae55c79101cd889cd5cf723aaf4c7f",
+          "dps": 372.2882549355727,
+          "dpsPerUnit": 53.57713767095271,
+          "standardError": 1.0182088870292907,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            12590
+          ],
+          "samples": "13efae526faaa75dcb02d5bd6a3998ad00c73e908c7e4a61941846ea5defeb00",
+          "dps": 383.2379632591089,
+          "dpsPerUnit": 64.52684599448891,
+          "standardError": 1.0421237883204095,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            12602
+          ],
+          "samples": "1707a24fe906fa6ca25ad11910b7f6b42d61e364491f9cf9ff7cdc81f9dd4ffc",
+          "dps": 273.51131656076024,
+          "dpsPerUnit": -45.19980070385972,
+          "standardError": 1.0913148722753816,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            12939
+          ],
+          "samples": "f7218c88a901a8a9f3aaafa9519a369589158fdd1a66210f7c5a1d318adc1b71",
+          "dps": 373.89350913364575,
+          "dpsPerUnit": 55.18239186902577,
+          "standardError": 1.0140767938729873,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            13205
+          ],
+          "samples": "1707a24fe906fa6ca25ad11910b7f6b42d61e364491f9cf9ff7cdc81f9dd4ffc",
+          "dps": 273.51131656076024,
+          "dpsPerUnit": -45.19980070385972,
+          "standardError": 1.0913148722753816,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            22253
+          ],
+          "samples": "1707a24fe906fa6ca25ad11910b7f6b42d61e364491f9cf9ff7cdc81f9dd4ffc",
+          "dps": 273.51131656076024,
+          "dpsPerUnit": -45.19980070385972,
+          "standardError": 1.0913148722753816,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            13183,
+            22336
+          ],
+          "samples": "1707a24fe906fa6ca25ad11910b7f6b42d61e364491f9cf9ff7cdc81f9dd4ffc",
+          "dps": 273.51131656076024,
+          "dpsPerUnit": -45.19980070385972,
+          "standardError": 1.0913148722753816,
+          "identicalFights": 0
+        },
+        {
+          "hands": [
+            22335,
+            0
+          ],
+          "samples": "516d2ed09c1277422681a46cd24fb61b329b9dd225f430deea2edaa87baabcb9",
+          "dps": 300.05686020759236,
+          "dpsPerUnit": -18.654257057027603,
+          "standardError": 1.129399308934969,
+          "identicalFights": 0
+        }
+      ]
+    }
+  }
+}

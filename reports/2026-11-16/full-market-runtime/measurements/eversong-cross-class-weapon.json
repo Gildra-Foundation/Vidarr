@@ -1,0 +1,13 @@
+{
+  "classes": [
+    "Death_Knight_Frost",
+    "Paladin_Retribution",
+    "Warrior_Arms",
+    "Druid_Feral",
+    "Druid_Guardian"
+  ],
+  "profiles": 96,
+  "comparisons": 48,
+  "differing": 0,
+  "examples": []
+}

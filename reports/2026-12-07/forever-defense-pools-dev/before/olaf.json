@@ -1,0 +1,82 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "bc4365fded4aa282423a407aa5895557b7c314a8",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 291.92328793448695,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 9401
+        },
+        "name": "Nordic Longshank",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "uldaman",
+            "kind": "dungeon",
+            "zone": "Uldaman",
+            "zoneId": 1337,
+            "boss": "Baelog",
+            "npcId": 6906,
+            "evidence": "https://azeroth.wiki/forever/items/nordic-longshank"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 397.8102706622138,
+    "gain": 105.88698272772683,
+    "gainPerGold": null,
+    "gainStandardError": 1.2973410895018425
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury-orc-control",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 180.4359344653547,
+    "dps": 237.69562130309254,
+    "gain": 57.25968683773783,
+    "standardError": 0.8632649728975348,
+    "changes": {
+      "off_hand": 9401
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "uldaman"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

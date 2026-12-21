@@ -1,0 +1,304 @@
+{
+  "81": {
+    "rows": [
+      {
+        "pair": 0,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 1,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 2,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 3,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 4,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 5,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 6,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 7,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 8,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 9,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 10,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 11,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 12,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 13,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 14,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 15,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 16,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 17,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 18,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 19,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 20,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 21,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 22,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 23,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      }
+    ],
+    "statsPairs": 24,
+    "disagreementsWithEqualStats": 0,
+    "maxDelta": 0.0
+  },
+  "90": {
+    "rows": [
+      {
+        "pair": 0,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 1,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 2,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 3,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 4,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 5,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 6,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 7,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 8,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 9,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 10,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 11,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 12,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 13,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 14,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 15,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 16,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 17,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 18,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 19,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 20,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 21,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 22,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      },
+      {
+        "pair": 23,
+        "statsIdentical": true,
+        "measurementIdentical": true,
+        "delta": 0.0
+      }
+    ],
+    "statsPairs": 24,
+    "disagreementsWithEqualStats": 0,
+    "maxDelta": 0.0
+  }
+}

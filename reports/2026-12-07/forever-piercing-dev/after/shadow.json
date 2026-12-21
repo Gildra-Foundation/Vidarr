@@ -1,0 +1,88 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3093776f26362b3c4070acb68b0adb6a781af419",
+  "mode": "full",
+  "slots": [
+    10
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 816.2728996291895,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 274295
+        },
+        "name": "Band of Crimson Light",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scarlet-monastery",
+            "kind": "dungeon",
+            "zone": "Scarlet Monastery",
+            "zoneId": 796,
+            "boss": "Herod",
+            "npcId": 3975,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scarlet-monastery"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 829.4795451621588,
+    "gain": 13.206645532969333,
+    "gainPerGold": null,
+    "gainStandardError": 0.1255177408253693
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 403.93402246437444,
+    "dps": 406.0391158003462,
+    "gain": 2.1050933359717843,
+    "standardError": 0.00265267593664134,
+    "changes": {
+      "finger1": 274295
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger1"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "scarlet-monastery"
+  ],
+  "domainExhausted": true
+}

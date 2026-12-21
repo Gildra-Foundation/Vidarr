@@ -1,0 +1,359 @@
+{
+  "runs": [
+    {
+      "name": "corruption",
+      "data": {
+        "revision": "fbd9347aac0a118bf143a9ecd675a4d6a44c11de",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          14
+        ],
+        "locations": [
+          "blackmaw-hold"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 302.35052509146567,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "MainHand",
+              "item": {
+                "id": 280068
+              },
+              "name": "Bloody Claws of Attack",
+              "oldItem": {
+                "id": 14576
+              },
+              "oldName": "Ebon Hilt of Marduk",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "blackmaw-hold",
+                  "kind": "dungeon",
+                  "zone": "Blackmaw Hold",
+                  "zoneId": 16554,
+                  "boss": "Elder Shaman Bloodmane",
+                  "npcId": 247209,
+                  "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 307.2549780021496,
+          "gain": 4.904452910683915,
+          "gainPerGold": null,
+          "gainStandardError": 0.4138657718522719
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "rogue-combat",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 329.20371565394646,
+          "dps": 286.6412242803111,
+          "gain": -42.56249137363534,
+          "standardError": 0.721391803218725,
+          "changes": {
+            "main_hand": 280068
+          },
+          "controlLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": []
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true,
+        "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e"
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "soul",
+      "data": {
+        "revision": "fbd9347aac0a118bf143a9ecd675a4d6a44c11de",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          14
+        ],
+        "locations": [
+          "blackmaw-hold"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 279.23564666421794,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "MainHand",
+              "item": {
+                "id": 280068
+              },
+              "name": "Bloody Claws of Attack",
+              "oldItem": {
+                "id": 13408
+              },
+              "oldName": "Soul Breaker",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "blackmaw-hold",
+                  "kind": "dungeon",
+                  "zone": "Blackmaw Hold",
+                  "zoneId": 16554,
+                  "boss": "Elder Shaman Bloodmane",
+                  "npcId": 247209,
+                  "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 307.2549780021496,
+          "gain": 28.019331337931646,
+          "gainPerGold": null,
+          "gainStandardError": 0.42895024181380687
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "rogue-combat",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 329.20371565394646,
+          "dps": 286.6412242803111,
+          "gain": -42.56249137363534,
+          "standardError": 0.721391803218725,
+          "changes": {
+            "main_hand": 280068
+          },
+          "controlLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": []
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true,
+        "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e"
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "clean",
+      "data": {
+        "revision": "fbd9347aac0a118bf143a9ecd675a4d6a44c11de",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          14
+        ],
+        "locations": [
+          "blackmaw-hold"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 181.95679897711938,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "MainHand",
+              "item": {
+                "id": 280068
+              },
+              "name": "Bloody Claws of Attack",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "blackmaw-hold",
+                  "kind": "dungeon",
+                  "zone": "Blackmaw Hold",
+                  "zoneId": 16554,
+                  "boss": "Elder Shaman Bloodmane",
+                  "npcId": 247209,
+                  "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 307.2549780021496,
+          "gain": 125.29817902503021,
+          "gainPerGold": null,
+          "gainStandardError": 0.4811900642858981
+        },
+        "native": {
+          "unsupported": true
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true,
+        "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e"
+      },
+      "guestHTTP": 404
+    }
+  ],
+  "shots": [
+    {
+      "name": "corruption",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "corruption",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "corruption",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "corruption",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "soul",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "soul",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "soul",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "soul",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}

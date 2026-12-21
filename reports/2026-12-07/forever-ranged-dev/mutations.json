@@ -1,0 +1,214 @@
+[
+  {
+    "file": "caster",
+    "path": [
+      "rows",
+      0,
+      "attempts"
+    ],
+    "reason": "Changed evidence: caster.json"
+  },
+  {
+    "file": "other",
+    "path": [
+      "hunter",
+      "attempts"
+    ],
+    "reason": "Changed evidence: other.json"
+  },
+  {
+    "file": "scope",
+    "path": [
+      "mutations"
+    ],
+    "reason": "Changed evidence: scope.json"
+  },
+  {
+    "file": "native-passive-ranged",
+    "path": [
+      "rows",
+      0,
+      2
+    ],
+    "reason": "Changed evidence: native-passive-ranged.json"
+  },
+  {
+    "file": "full",
+    "path": [
+      0,
+      "result",
+      "duration"
+    ],
+    "reason": "Changed evidence: full.json"
+  },
+  {
+    "file": "repeat",
+    "path": [
+      0,
+      "result",
+      "gain"
+    ],
+    "reason": "Different repeat"
+  },
+  {
+    "file": "piercing",
+    "path": [
+      "rows",
+      0,
+      "amount"
+    ],
+    "reason": "Missing secondary loadout"
+  },
+  {
+    "file": "piercing-pairs",
+    "path": [
+      "paired",
+      0,
+      "changed"
+    ],
+    "reason": "Changed evidence: piercing-pairs.json"
+  },
+  {
+    "file": "smoke-before",
+    "path": [
+      "origin"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-final",
+    "path": [
+      "unverifiedRaidRequest"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "before/warrior",
+    "path": [
+      "native",
+      "unsupported"
+    ],
+    "reason": "Incorrect award"
+  },
+  {
+    "file": "after/warlock",
+    "path": [
+      "slots"
+    ],
+    "reason": "Altered primary result"
+  },
+  {
+    "file": "after/priest",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Altered primary result"
+  },
+  {
+    "file": "after/armor",
+    "path": [
+      "native"
+    ],
+    "reason": "Altered primary result"
+  },
+  {
+    "file": "after/hunter",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Altered primary result"
+  },
+  {
+    "file": "preview/replay",
+    "path": [
+      0,
+      "gain"
+    ],
+    "reason": "Changed evidence: replay.json"
+  },
+  {
+    "file": "after/replay",
+    "path": [
+      0,
+      "native",
+      "iterations"
+    ],
+    "reason": "Different DEV replay"
+  },
+  {
+    "file": "ui/forever-passive-ranged-dev",
+    "path": [
+      0,
+      "foreignGuestHTTP"
+    ],
+    "reason": "Different browser result"
+  },
+  {
+    "file": "ui/forever-passive-ranged-dev",
+    "path": [
+      1,
+      "rows",
+      0,
+      "clipped"
+    ],
+    "reason": "Incorrect browser comparison"
+  },
+  {
+    "file": "ui/forever-passive-ranged-dev",
+    "path": [
+      2,
+      "rows",
+      0,
+      "width"
+    ],
+    "reason": "Missing screen size"
+  },
+  {
+    "file": "ui/forever-passive-ranged-dev",
+    "path": [
+      3,
+      "rows",
+      1,
+      "line"
+    ],
+    "reason": "Incorrect browser comparison"
+  },
+  {
+    "file": "web/ui/forever-passive-ranged-dev",
+    "path": [
+      2,
+      "rows",
+      0,
+      "primaryError"
+    ],
+    "reason": "Loss of primary precision"
+  },
+  {
+    "file": "web/ui/forever-passive-ranged-dev",
+    "path": [
+      1,
+      "rows",
+      2,
+      "line"
+    ],
+    "reason": "Different browser output"
+  },
+  {
+    "file": "web/queue-f0df28ac9",
+    "path": [
+      "rows",
+      0,
+      "duplicateStatus"
+    ],
+    "reason": "Queue failed"
+  },
+  {
+    "file": "web/smoke-final",
+    "path": [
+      "web"
+    ],
+    "reason": "Incorrect web rollout"
+  }
+]

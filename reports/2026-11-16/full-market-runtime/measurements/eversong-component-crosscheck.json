@@ -1,0 +1,6 @@
+{
+  "trials": 10000,
+  "affordable": 3143,
+  "invalid": 2475,
+  "tooExpensive": 4382
+}

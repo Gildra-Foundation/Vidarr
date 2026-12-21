@@ -1,0 +1,1290 @@
+{
+  "version": 2,
+  "counts": {
+    "baseline": 55,
+    "listed": 30
+  },
+  "rows": [
+    {
+      "spec": 65,
+      "itemId": 273777,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "party"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 193728
+    },
+    {
+      "spec": 65,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "party"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 65,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "party"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 65,
+      "itemId": 251133,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 268239
+    },
+    {
+      "spec": 65,
+      "itemId": 251142,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "both",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "single"
+          },
+          {
+            "key": "fullLight",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 65,
+      "itemId": 193728,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 193728
+    },
+    {
+      "spec": 65,
+      "itemId": 159425,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 268239
+    },
+    {
+      "spec": 65,
+      "itemId": 268239,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 268239
+    },
+    {
+      "spec": 65,
+      "itemId": 268245,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 193728
+    },
+    {
+      "spec": 65,
+      "itemId": 268260,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 193728
+    },
+    {
+      "spec": 65,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLight",
+            "status": "gain"
+          },
+          {
+            "key": "fullLight",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 105,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "gain"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 105,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "gain"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 105,
+      "itemId": 251153,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "gain"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251153
+    },
+    {
+      "spec": 105,
+      "itemId": 251135,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "gain"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 105,
+      "itemId": 159327,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "gain"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251153
+    },
+    {
+      "spec": 105,
+      "itemId": 251183,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "gain"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 105,
+      "itemId": 268247,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "party"
+          },
+          {
+            "key": "allHots",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251153
+    },
+    {
+      "spec": 105,
+      "itemId": 268240,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "single"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 105,
+      "itemId": 268261,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "single"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251153
+    },
+    {
+      "spec": 105,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "firstHot",
+            "status": "single"
+          },
+          {
+            "key": "allHots",
+            "status": "gain"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 256,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 256,
+      "itemId": 251154,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 256,
+      "itemId": 251137,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 251127,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 159259,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 159263,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 268218,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 268255,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 268228,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 251219,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "checks": [
+          {
+            "key": "grace",
+            "status": "gain"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "echo": "gain",
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "echo": "both",
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 251154,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "party",
+        "echo": "party",
+        "eligible": false
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 257,
+      "itemId": 251127,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "echo": "gain",
+        "eligible": true
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 257,
+      "itemId": 251137,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "both",
+        "echo": "gain",
+        "eligible": false
+      },
+      "firstInSlot": 268218
+    },
+    {
+      "spec": 257,
+      "itemId": 159259,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "echo": "party",
+        "eligible": false
+      },
+      "firstInSlot": 268218
+    },
+    {
+      "spec": 257,
+      "itemId": 159263,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "party",
+        "echo": "party",
+        "eligible": false
+      },
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 257,
+      "itemId": 268218,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "echo": "gain",
+        "eligible": true
+      },
+      "firstInSlot": 268218
+    },
+    {
+      "spec": 257,
+      "itemId": 268255,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "party",
+        "echo": "both",
+        "eligible": false
+      },
+      "firstInSlot": 268218
+    },
+    {
+      "spec": 257,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "echo": "gain",
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 251219,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "party",
+        "echo": "both",
+        "eligible": false
+      },
+      "firstInSlot": 268218
+    },
+    {
+      "spec": 264,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "both",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 264,
+      "itemId": 273775,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 264,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 264,
+      "itemId": 251145,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "party",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 251125,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 159380,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 264,
+      "itemId": 159388,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 251200,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 264,
+      "itemId": 268233,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "party",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 268258,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "deep",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 270,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 270,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 270,
+      "itemId": 251153,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159327
+    },
+    {
+      "spec": 270,
+      "itemId": 251135,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "party"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251183
+    },
+    {
+      "spec": 270,
+      "itemId": 159327,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 159327
+    },
+    {
+      "spec": 270,
+      "itemId": 251183,
+      "slotType": "WRIST",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251183
+    },
+    {
+      "spec": 270,
+      "itemId": 268247,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159327
+    },
+    {
+      "spec": 270,
+      "itemId": 268240,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251183
+    },
+    {
+      "spec": 270,
+      "itemId": 268261,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159327
+    },
+    {
+      "spec": 270,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "single",
+        "checks": [
+          {
+            "key": "gust",
+            "status": "single"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 1468,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "gain"
+          },
+          {
+            "key": "fullLife",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 1468,
+      "itemId": 251145,
+      "slotType": "FEET",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "gain"
+          },
+          {
+            "key": "fullLife",
+            "status": "single"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 1468,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "decision": {
+        "baseline": "both",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "both"
+          },
+          {
+            "key": "fullLife",
+            "status": "both"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 1468,
+      "itemId": 251125,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "gain"
+          },
+          {
+            "key": "fullLife",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 1468,
+      "itemId": 159380,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "gain"
+          },
+          {
+            "key": "fullLife",
+            "status": "single"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 1468,
+      "itemId": 251200,
+      "slotType": "WRIST",
+      "listed": false,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "gain"
+          },
+          {
+            "key": "fullLife",
+            "status": "single"
+          }
+        ],
+        "eligible": false
+      },
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 1468,
+      "itemId": 268258,
+      "slotType": "FEET",
+      "listed": true,
+      "decision": {
+        "baseline": "gain",
+        "checks": [
+          {
+            "key": "halfLife",
+            "status": "gain"
+          },
+          {
+            "key": "fullLife",
+            "status": "gain"
+          }
+        ],
+        "eligible": true
+      },
+      "firstInSlot": 251125
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": 7710,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "4e5b4ae172298fe628933df1d731d59a3346210deb2b0518e4ac630f4c37f341",
+  "request": "df83af99d824bc972062ae6a3d2b5954a19acf216f0b348107bb996583140ae6",
+  "sources": [
+    [
+      "scarlet-monastery",
+      3974
+    ]
+  ],
+  "effects": [
+    1293482
+  ],
+  "samples": 750,
+  "primary": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "stripped": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "primaryDps": 770.5116809008446,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

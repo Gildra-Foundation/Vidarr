@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "seed": 310000,
+  "iterations": 3000,
+  "baseHitAdded": 40,
+  "hitOption": "+2 meleeHit",
+  "apOption": "+12 attackPower",
+  "predictedAPMinusHit": -1.989582573792394,
+  "actualAPMinusHit": 1.8395883724311546,
+  "ci95": 0.0032053745502844152,
+  "identicalHitToControl": 3000
+}

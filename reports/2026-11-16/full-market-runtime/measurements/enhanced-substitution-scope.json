@@ -1,0 +1,16 @@
+{
+  "options": 1783,
+  "strictlyCheaperBareEquivalents": 12,
+  "equalCostBareEquivalents": 150,
+  "strictlyCheaperBySlot": {
+    "SHOULDER": 2,
+    "BACK": 2,
+    "WAIST": 2,
+    "HANDS": 2,
+    "HEAD": 1,
+    "WRIST": 1,
+    "CHEST": 1,
+    "FEET": 1
+  },
+  "scope": "Offers only. Enhanced domains and finalist ordering require independent validation before any exclusion."
+}

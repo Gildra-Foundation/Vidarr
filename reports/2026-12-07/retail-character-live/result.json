@@ -1,0 +1,144 @@
+{
+  "seconds": 14.122950598,
+  "armorySeconds": 0.18956837499999984,
+  "character": {
+    "name": "Player",
+    "level": 81,
+    "equippedItemLevel": 120,
+    "specId": 72
+  },
+  "coverage": {
+    "executions": 0,
+    "cacheHits": 0,
+    "moreMarket": false,
+    "remaining": 0,
+    "weighted": 0,
+    "instancesChecked": 9,
+    "lootItemsChecked": 242,
+    "exactVariants": 0,
+    "simulations": 0,
+    "sets": 0,
+    "searchLimited": true,
+    "unsupportedSources": []
+  },
+  "equipped": {
+    "id": 154026,
+    "level": 102,
+    "name": "Oathsworn Breastplate"
+  },
+  "activities": [
+    {
+      "name": "Шпили Ветрокрылых",
+      "access": "level_condition_met",
+      "unverified": 0,
+      "checked": 30,
+      "targets": []
+    },
+    {
+      "name": "Алтарь Клыков",
+      "access": "unlock_unverified",
+      "unverified": 1,
+      "checked": 27,
+      "targets": [
+        {
+          "name": "Изношенный нагрудник из переплетенной чешуи",
+          "item": 273787,
+          "current": 102,
+          "verification": "scaling_unverified"
+        }
+      ]
+    },
+    {
+      "name": "Берлога Налоракка",
+      "access": "unlock_unverified",
+      "unverified": 1,
+      "checked": 25,
+      "targets": [
+        {
+          "name": "Трофей победителя Часового",
+          "item": 251151,
+          "current": 102,
+          "verification": "scaling_unverified"
+        }
+      ]
+    },
+    {
+      "name": "Терраса Магистров",
+      "access": "unlock_unverified",
+      "unverified": 1,
+      "checked": 31,
+      "targets": [
+        {
+          "name": "Панцирь магического стража",
+          "item": 251101,
+          "current": 102,
+          "verification": "scaling_unverified"
+        }
+      ]
+    },
+    {
+      "name": "Пещеры Маисара",
+      "access": "unlock_unverified",
+      "unverified": 0,
+      "checked": 22,
+      "targets": []
+    },
+    {
+      "name": "Закоулок душегубов",
+      "access": "unlock_unverified",
+      "unverified": 0,
+      "checked": 31,
+      "targets": []
+    },
+    {
+      "name": "Узел Нексуса Зенас",
+      "access": "unlock_unverified",
+      "unverified": 0,
+      "checked": 22,
+      "targets": []
+    },
+    {
+      "name": "Слепящая долина",
+      "access": "unlock_unverified",
+      "unverified": 1,
+      "checked": 30,
+      "targets": [
+        {
+          "name": "Корневые ребра",
+          "item": 251193,
+          "current": 102,
+          "verification": "scaling_unverified"
+        }
+      ]
+    },
+    {
+      "name": "Арена Шрама Бездны",
+      "access": "unlock_unverified",
+      "unverified": 0,
+      "checked": 24,
+      "targets": []
+    },
+    {
+      "name": "The Tidebound Grotto",
+      "access": "level_locked",
+      "unverified": 0,
+      "checked": 0,
+      "targets": []
+    },
+    {
+      "name": "The Venomous Abyss",
+      "access": "level_locked",
+      "unverified": 0,
+      "checked": 0,
+      "targets": []
+    }
+  ],
+  "settings": {
+    "slot": "CHEST",
+    "dungeon": "normal",
+    "raid": "raid-finder",
+    "locale": "ru"
+  },
+  "devWeb": "5efbc900e",
+  "execution": "Live Blizzard character snapshot and DEV backend, without the account browser session"
+}

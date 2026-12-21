@@ -1,0 +1,56 @@
+{
+  "scope": "Offline actual pinned catalog + unchanged Stage/Optimizer executed with timing wrappers; deterministic synthetic quotes and native measurements, no process/HTTP/account calls.",
+  "baselineRef": "30280ff234453a8d8f61ec9c75b14302deff7693",
+  "pairedSamples": [
+    {
+      "pair": 1,
+      "baselineMs": 6126.145686,
+      "currentMs": 3985.6971249999997,
+      "reductionPercent": 34.939563482656624
+    },
+    {
+      "pair": 2,
+      "baselineMs": 6364.67332,
+      "currentMs": 2887.2988870000004,
+      "reductionPercent": 54.63555249682477
+    },
+    {
+      "pair": 3,
+      "baselineMs": 6235.908385000001,
+      "currentMs": 2463.6777599999996,
+      "reductionPercent": 60.49207897399218
+    }
+  ],
+  "pairedMedianBeforeMs": 6235.908385000001,
+  "pairedMedianAfterMs": 2887.2988870000004,
+  "matchedFields": [
+    "traceHash",
+    "configurationHash",
+    "leaderHash",
+    "nativeCalls",
+    "quoteCalls",
+    "turnCount",
+    "checkpoint",
+    "status",
+    "reasons",
+    "complete"
+  ],
+  "nativeMeasurementsPerRun": 324,
+  "priceCertifiedConfigurationsPerRun": 324,
+  "quotesPerRun": 1,
+  "turnsPerRun": 324,
+  "equality": "PASS",
+  "sourceHashes": {
+    "baseline": {
+      "optimizer": "a2eab982766a91de75740be1184a0bdafc339b0b3a95387aafe4c9655cc25e10",
+      "stage": "f2ab6dd19ed1a91025ebe0e1498eb4c116cb055c88bb2bfff79da3eb3a5c3183",
+      "catalog": "04fc818e92b4595228c1009cf41055b624a4da89fd7fcf74be44f4f5d5cc9b6d"
+    },
+    "current": {
+      "optimizer": "f73dfe1059e09646c205c8c695464b732ed07d6305de3a2da88d076b0d251a2d",
+      "stage": "f2ab6dd19ed1a91025ebe0e1498eb4c116cb055c88bb2bfff79da3eb3a5c3183",
+      "catalog": "04fc818e92b4595228c1009cf41055b624a4da89fd7fcf74be44f4f5d5cc9b6d"
+    }
+  },
+  "pairedMedianReductionPercent": 53.69882447366968
+}

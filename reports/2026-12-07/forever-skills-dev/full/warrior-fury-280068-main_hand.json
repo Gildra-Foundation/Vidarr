@@ -1,0 +1,29 @@
+{
+  "spec": "warrior-fury",
+  "id": 280068,
+  "slot": "main_hand",
+  "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+  "trial": "09d08bb0ce102e1e64404da7f851f1db6ecc12e3f86ecf46771acb49da669519",
+  "row": "0a71575965b2569d35c0662851cfb8a3cd7c16da0dc7c9668525a24ee3316942",
+  "direct": "4f603e624c00830103dd9712d212220a38c8896157e6884631d5ae52be02a9e8",
+  "restored": "4f603e624c00830103dd9712d212220a38c8896157e6884631d5ae52be02a9e8",
+  "removed": "4a0934fedcee5bd79157c8295c4e9679d8539ea608be464b82b3205e5316fff2",
+  "skill": {
+    "bonuses": {
+      "Fist Weapon": 1
+    },
+    "main": 301.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 2.0689607240428813,
+  "primaryDelta": 1.8760222841785221
+}

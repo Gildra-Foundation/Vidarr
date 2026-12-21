@@ -1,0 +1,2491 @@
+{
+  "scope": "Frozen Eversong dated 2026-11-18. Actual local endpoint, two assigned logical CPUs, 100/750. Full endpoints use sixteen slots and 10000 gold. Finite matched arms use two actual owned rings and the owned neck, no purchased equipment, three real gem SKUs and one scroll; test transport advertises eight rows for all arms. Shared host, including parallel benchmark jobs: wall times are not isolated speedups.",
+  "commit": "6eb92a04f",
+  "parent": "0126fa048",
+  "productionImage": "sha256:50bc0b2c6b234ce0dae16313fb9453d07f7145efce2db9b15289305fdc635693 3183dbd325afbf1e3841eb48e9812e1580164951",
+  "physicalRecheckBinary": "540ab76cc5ae7021bbee199179898909fd7d8b5f4864324d9ded910af5ac765a",
+  "proof": "Pinned 40 pure prismatic-gem IDs and 16 pure ring enchants, authenticated level 90, one prismatic socket and item level >=120. Explicit ring gem and direct enchant, or an explicit gem in the unenchanted owned necklace. The purchase identities, unchanged gear, edited slot identities and precise tier remain in the key. Only the four integer ratings are pooled, including separately verified purchased jewelry where eligible.",
+  "fixedLayouts": {
+    "owned": {
+      "pricedSurvivingReceipts": 422798,
+      "previousDistinctInputs": 422798,
+      "newDistinctInputs": 44535
+    },
+    "mixed": {
+      "pricedSurvivingReceipts": 461292,
+      "previousDistinctInputs": 461292,
+      "newDistinctInputs": 52592
+    },
+    "purchased": {
+      "pricedSurvivingReceipts": 506682,
+      "previousDistinctInputs": 144156,
+      "newDistinctInputs": 53414
+    }
+  },
+  "controls": [
+    {
+      "spec": "Eversong",
+      "layout": "purchased",
+      "iterations": 100,
+      "seed": 31459,
+      "scores": {
+        "control": [
+          171549.39009576442,
+          640.3149114253915,
+          432973
+        ],
+        "replacement": [
+          171549.39009576442,
+          640.3149114253915,
+          432973
+        ],
+        "negative": [
+          170966.15892514688,
+          567.254623710704,
+          432127
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "purchased",
+      "iterations": 750,
+      "seed": 4862137,
+      "scores": {
+        "control": [
+          171046.02812173375,
+          222.7158224997096,
+          3237116
+        ],
+        "replacement": [
+          171046.02812173375,
+          222.7158224997096,
+          3237116
+        ],
+        "negative": [
+          170844.16641255651,
+          223.20784212304693,
+          3238968
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "owned",
+      "iterations": 100,
+      "seed": 31459,
+      "scores": {
+        "control": [
+          182073.7509395533,
+          655.5136390235048,
+          427914
+        ],
+        "replacement": [
+          182073.7509395533,
+          655.5136390235048,
+          427914
+        ],
+        "negative": [
+          184406.43680783617,
+          667.3751446629185,
+          430566
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "owned",
+      "iterations": 750,
+      "seed": 4862137,
+      "scores": {
+        "control": [
+          181980.146977718,
+          247.44718711538962,
+          3220048
+        ],
+        "replacement": [
+          181980.146977718,
+          247.44718711538962,
+          3220048
+        ],
+        "negative": [
+          181649.70108619818,
+          230.97625204957896,
+          3212270
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "mixed",
+      "iterations": 100,
+      "seed": 31459,
+      "scores": {
+        "control": [
+          173104.68752062359,
+          596.69970752396,
+          425364
+        ],
+        "replacement": [
+          173104.68752062359,
+          596.69970752396,
+          425364
+        ],
+        "negative": [
+          174071.7471743407,
+          573.4371619113555,
+          425846
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "mixed",
+      "iterations": 750,
+      "seed": 4862137,
+      "scores": {
+        "control": [
+          173830.09342144825,
+          232.57583273799688,
+          3190301
+        ],
+        "replacement": [
+          173830.09342144825,
+          232.57583273799688,
+          3190301
+        ],
+        "negative": [
+          173723.59075106558,
+          234.53344867175184,
+          3190428
+        ]
+      }
+    },
+    {
+      "spec": "Mage_Fire",
+      "layout": "purchased",
+      "iterations": 100,
+      "seed": 31459,
+      "scores": {
+        "control": [
+          218783.5967575503,
+          1027.858658043933,
+          541158
+        ],
+        "replacement": [
+          218783.5967575503,
+          1027.858658043933,
+          541158
+        ],
+        "negative": [
+          217463.82610001342,
+          1054.0339831903138,
+          544084
+        ]
+      }
+    },
+    {
+      "spec": "Mage_Fire",
+      "layout": "purchased",
+      "iterations": 750,
+      "seed": 4862137,
+      "scores": {
+        "control": [
+          217678.03193611698,
+          385.9185282073281,
+          4055393
+        ],
+        "replacement": [
+          217678.03193611698,
+          385.9185282073281,
+          4055393
+        ],
+        "negative": [
+          216515.665596275,
+          417.62529221285104,
+          4063369
+        ]
+      }
+    },
+    {
+      "spec": "Priest_Shadow",
+      "layout": "purchased",
+      "iterations": 100,
+      "seed": 31459,
+      "scores": {
+        "control": [
+          198064.62232918278,
+          500.9472357200129,
+          399112
+        ],
+        "replacement": [
+          198064.62232918278,
+          500.9472357200129,
+          399112
+        ],
+        "negative": [
+          197541.81790122442,
+          489.52540641584034,
+          398171
+        ]
+      }
+    },
+    {
+      "spec": "Priest_Shadow",
+      "layout": "purchased",
+      "iterations": 750,
+      "seed": 4862137,
+      "scores": {
+        "control": [
+          197691.05285700667,
+          176.12765387710843,
+          2991393
+        ],
+        "replacement": [
+          197691.05285700667,
+          176.12765387710843,
+          2991393
+        ],
+        "negative": [
+          197761.63096101262,
+          177.88006271900818,
+          2991253
+        ]
+      }
+    }
+  ],
+  "early": [
+    {
+      "file": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/agility-guard.PKufw2/deadline-enhanced/native.cpu.started-profiles",
+      "rows": 87,
+      "conflicts": [],
+      "before": 87,
+      "after": 87,
+      "scored": 0
+    },
+    {
+      "file": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/two-ring-cost.wSDee2/committed-enhanced.native.jsonl",
+      "rows": 102,
+      "conflicts": [],
+      "before": 102,
+      "after": 102,
+      "scored": 102
+    },
+    {
+      "file": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/agility-guard.PKufw2/control-small-enhanced-31459.native.jsonl",
+      "rows": 248,
+      "conflicts": [],
+      "before": 248,
+      "after": 201,
+      "scored": 248
+    }
+  ],
+  "finiteCold": {
+    "31459": {
+      "winners": {
+        "dps": {
+          "key": "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+          "options": [],
+          "copper": 23800,
+          "purchases": [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 8800,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          "owned": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ]
+            }
+          ],
+          "mean": 182127.76238731376,
+          "se": 249.27632006499707
+        },
+        "value": {
+          "key": "19b12b1a93efc7aacbae2f9ca183630075e096a5242f6f4e695ed317c861a2b2",
+          "options": [],
+          "copper": 4400,
+          "purchases": [
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 4400,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          "owned": [
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            }
+          ],
+          "mean": 181391.89133296482,
+          "se": 230.97322412936896
+        }
+      },
+      "arms": {
+        "parent": {
+          "wallSeconds": 669.529219195,
+          "workerCpuSeconds": 942.7169979999999,
+          "requests": 68,
+          "completedNativeProfiles": {
+            "auction-candidate": 1,
+            "auction-finalist": 242
+          },
+          "stages": {
+            "ownership": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.58063799995125,
+              "wallMs": 3.58063799995125
+            },
+            "armory": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 33.65639499978943,
+              "wallMs": 33.65639499978943
+            },
+            "market": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 282.81580099995654,
+              "wallMs": 282.81580099995654
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5.673722999999882,
+              "wallMs": 5.673722999999882
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 4.306304000000182,
+              "wallMs": 4.306304000000182
+            },
+            "search": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1101.02292999996,
+              "wallMs": 1101.02292999996
+            },
+            "checkpoint": {
+              "calls": 54,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 869.9376290000273,
+              "wallMs": 869.9376290000273
+            },
+            "assembly": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 21.194182999994155,
+              "wallMs": 21.194182999994155
+            },
+            "enhancements": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 666797.5414689999,
+              "wallMs": 666797.5414689999
+            }
+          }
+        },
+        "candidate": {
+          "wallSeconds": 661.3303449379999,
+          "workerCpuSeconds": 891.357184,
+          "requests": 69,
+          "completedNativeProfiles": {
+            "auction-candidate": 1,
+            "auction-finalist": 192
+          },
+          "stages": {
+            "ownership": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.770624999856409,
+              "wallMs": 2.770624999856409
+            },
+            "armory": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 36.03015000020969,
+              "wallMs": 36.03015000020969
+            },
+            "market": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 193.496904000001,
+              "wallMs": 193.496904000001
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.595103999999992,
+              "wallMs": 3.595103999999992
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.3891739999999118,
+              "wallMs": 3.3891739999999118
+            },
+            "search": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 976.5568620001268,
+              "wallMs": 976.5568620001268
+            },
+            "checkpoint": {
+              "calls": 54,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1170.7275420001997,
+              "wallMs": 1170.7275420001997
+            },
+            "assembly": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 47.53693300013765,
+              "wallMs": 47.53693300013765
+            },
+            "enhancements": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 658389.462248,
+              "wallMs": 658389.462248
+            }
+          }
+        },
+        "productionImage": {
+          "wallSeconds": 719.041225833,
+          "workerCpuSeconds": 1090.520169,
+          "requests": 69,
+          "completedNativeProfiles": {
+            "auction-candidate": 1,
+            "auction-finalist": 256
+          },
+          "stages": {
+            "ownership": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 4.385864000008041,
+              "wallMs": 4.385864000008041
+            },
+            "armory": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 35.28978900001994,
+              "wallMs": 35.28978900001994
+            },
+            "market": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 284.59683000012456,
+              "wallMs": 284.59683000012456
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5.5771179999992455,
+              "wallMs": 5.5771179999992455
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5.293268999999782,
+              "wallMs": 5.293268999999782
+            },
+            "search": {
+              "calls": 20,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1223.4473869998856,
+              "wallMs": 1223.4473869998856
+            },
+            "checkpoint": {
+              "calls": 57,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 807.8472130001519,
+              "wallMs": 807.8472130001519
+            },
+            "assembly": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 26.70227400008207,
+              "wallMs": 26.70227400008207
+            },
+            "enhancements": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 716231.84061,
+              "wallMs": 716231.84061
+            }
+          }
+        }
+      }
+    },
+    "4862137": {
+      "winners": {
+        "dps": {
+          "key": "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+          "options": [],
+          "copper": 23800,
+          "purchases": [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 8800,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          "owned": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ]
+            }
+          ],
+          "mean": 182128.75915335698,
+          "se": 222.8861314585133
+        },
+        "value": {
+          "key": "881786d164ad6d8d218adf7466896eafa8293ec5225bcc214f24918963dacfd7",
+          "options": [],
+          "copper": 8800,
+          "purchases": [
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 8800,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          "owned": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            }
+          ],
+          "mean": 181313.42674678008,
+          "se": 234.30214117814793
+        }
+      },
+      "arms": {
+        "parent": {
+          "wallSeconds": 732.576858083,
+          "workerCpuSeconds": 1127.6308119999999,
+          "requests": 68,
+          "completedNativeProfiles": {
+            "auction-candidate": 1,
+            "auction-finalist": 242
+          },
+          "stages": {
+            "ownership": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.9214259998370835,
+              "wallMs": 2.9214259998370835
+            },
+            "armory": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 39.26847599991925,
+              "wallMs": 39.26847599991925
+            },
+            "market": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 204.15253600001506,
+              "wallMs": 204.15253600001506
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 6.1554150000001755,
+              "wallMs": 6.1554150000001755
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5.870597000000089,
+              "wallMs": 5.870597000000089
+            },
+            "search": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1267.1323879998863,
+              "wallMs": 1267.1323879998863
+            },
+            "checkpoint": {
+              "calls": 55,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 837.8020589999387,
+              "wallMs": 837.8020589999387
+            },
+            "assembly": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 28.881718000287037,
+              "wallMs": 28.881718000287037
+            },
+            "enhancements": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 729636.063598,
+              "wallMs": 729636.063598
+            }
+          }
+        },
+        "candidate": {
+          "wallSeconds": 555.8180005629999,
+          "workerCpuSeconds": 855.1428500000001,
+          "requests": 69,
+          "completedNativeProfiles": {
+            "auction-candidate": 1,
+            "auction-finalist": 192
+          },
+          "stages": {
+            "ownership": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 4.319990999768379,
+              "wallMs": 4.319990999768379
+            },
+            "armory": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 36.57649699991771,
+              "wallMs": 36.57649699991771
+            },
+            "market": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 299.2142210000561,
+              "wallMs": 299.2142210000561
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5.824603000000025,
+              "wallMs": 5.824603000000025
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5.535043999999743,
+              "wallMs": 5.535043999999743
+            },
+            "search": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1183.8281169998336,
+              "wallMs": 1183.8281169998336
+            },
+            "checkpoint": {
+              "calls": 55,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 823.7093209996901,
+              "wallMs": 823.7093209996901
+            },
+            "assembly": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 28.188739999951395,
+              "wallMs": 28.188739999951395
+            },
+            "enhancements": {
+              "calls": 17,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 552967.9049099999,
+              "wallMs": 552967.9049099999
+            }
+          }
+        },
+        "productionImage": {
+          "wallSeconds": 451.229665378,
+          "workerCpuSeconds": 815.9645250000001,
+          "requests": 69,
+          "completedNativeProfiles": {
+            "auction-candidate": 1,
+            "auction-finalist": 256
+          },
+          "stages": {
+            "ownership": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.4815820000667372,
+              "wallMs": 3.4815820000667372
+            },
+            "armory": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 27.980962999984513,
+              "wallMs": 27.980962999984513
+            },
+            "market": {
+              "calls": 19,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 289.1809059999264,
+              "wallMs": 289.1809059999264
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 48.8085759999999,
+              "wallMs": 48.8085759999999
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 48.573207999999795,
+              "wallMs": 48.573207999999795
+            },
+            "search": {
+              "calls": 20,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1095.9576510000215,
+              "wallMs": 1095.9576510000215
+            },
+            "checkpoint": {
+              "calls": 58,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 481.2080570001126,
+              "wallMs": 481.2080570001126
+            },
+            "assembly": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 49.594061000051624,
+              "wallMs": 49.594061000051624
+            },
+            "enhancements": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 448918.38491399994,
+              "wallMs": 448918.38491399994
+            }
+          }
+        }
+      }
+    }
+  },
+  "fullCold180": {
+    "equipment": {
+      "observed": {
+        "observed": {
+          "status": "running",
+          "progress": {
+            "phase": "simulating",
+            "completed": 1,
+            "total": 399
+          },
+          "elapsedMs": 180146.79638400002,
+          "coverage": {
+            "affordableLots": 14970,
+            "matchedLots": 493,
+            "itemsTotal": 4729,
+            "itemsScanned": 4729,
+            "itemsDetailed": 4707,
+            "supportedModifierLots": 14596,
+            "unsupportedModifierLots": 0,
+            "variantsPending": 0,
+            "variantsResolved": 287,
+            "variantsRejected": 1909,
+            "referenceItemsVerified": 178,
+            "referenceItemsRejected": 1177,
+            "catalogItemsMissing": 0,
+            "catalogUnmatchedItemIds": 22,
+            "eligibilityUnverifiedItems": 17,
+            "discoveryComplete": true,
+            "dataComplete": false
+          }
+        },
+        "timings": {
+          "wallSeconds": 180.24363491900002,
+          "workerCpuSeconds": 24.404875999999998,
+          "requests": 5,
+          "completedNativeProfiles": {
+            "auction-candidate": 5,
+            "auction-finalist": 1
+          },
+          "stages": {
+            "ownership": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.8271900000063397,
+              "wallMs": 3.8271900000063397
+            },
+            "armory": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 0.8479679999968539,
+              "wallMs": 0.8479679999968539
+            },
+            "market": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 226.0112889999932,
+              "wallMs": 226.0112889999932
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.0170060000000376,
+              "wallMs": 3.0170060000000376
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.740298000000166,
+              "wallMs": 2.740298000000166
+            },
+            "catalog": {
+              "calls": 7,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.07597799999985,
+              "wallMs": 2.07597799999985
+            },
+            "details": {
+              "calls": 28,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 504.43156299999464,
+              "wallMs": 504.43156299999464
+            },
+            "references": {
+              "calls": 42,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 117.15332699997816,
+              "wallMs": 117.15332699997816
+            },
+            "search": {
+              "calls": 8,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3815.1425349999927,
+              "wallMs": 3815.1425349999927
+            },
+            "checkpoint": {
+              "calls": 18,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 4512.206772000001,
+              "wallMs": 4512.206772000001
+            },
+            "variants": {
+              "calls": 45,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 26083.909603999986,
+              "wallMs": 26083.909603999986
+            },
+            "assembly": {
+              "calls": 1,
+              "errors": 0,
+              "active": 1,
+              "operationMs": 139581.16969799998,
+              "wallMs": 139581.16969799998
+            }
+          }
+        }
+      },
+      "deployed": {
+        "observed": {
+          "status": "running",
+          "progress": {
+            "phase": "simulating",
+            "completed": 13,
+            "total": 404
+          },
+          "elapsedMs": 180084.082003,
+          "coverage": {
+            "affordableLots": 14970,
+            "matchedLots": 493,
+            "itemsTotal": 4729,
+            "itemsScanned": 4729,
+            "itemsDetailed": 4707,
+            "supportedModifierLots": 14596,
+            "unsupportedModifierLots": 0,
+            "variantsPending": 0,
+            "variantsResolved": 287,
+            "variantsRejected": 1909,
+            "referenceItemsVerified": 178,
+            "referenceItemsRejected": 1177,
+            "catalogItemsMissing": 0,
+            "catalogUnmatchedItemIds": 22,
+            "eligibilityUnverifiedItems": 17,
+            "discoveryComplete": true,
+            "dataComplete": false
+          }
+        },
+        "timings": {
+          "wallSeconds": 180.186418477,
+          "workerCpuSeconds": 67.36732800000001,
+          "requests": 6,
+          "completedNativeProfiles": {
+            "auction-candidate": 5,
+            "auction-finalist": 13
+          },
+          "stages": {
+            "ownership": {
+              "calls": 11,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.655697999995027,
+              "wallMs": 3.655697999995027
+            },
+            "armory": {
+              "calls": 11,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 0.8375669999832098,
+              "wallMs": 0.8375669999832098
+            },
+            "market": {
+              "calls": 11,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 452.7665690000158,
+              "wallMs": 452.7665690000158
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.9197119999998904,
+              "wallMs": 2.9197119999998904
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.6659850000005463,
+              "wallMs": 2.6659850000005463
+            },
+            "catalog": {
+              "calls": 7,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 15.977877000001172,
+              "wallMs": 15.977877000001172
+            },
+            "details": {
+              "calls": 28,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 687.9473229999958,
+              "wallMs": 687.9473229999958
+            },
+            "references": {
+              "calls": 42,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 116.87096699996073,
+              "wallMs": 116.87096699996073
+            },
+            "search": {
+              "calls": 10,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 5319.259421999989,
+              "wallMs": 5319.259421999989
+            },
+            "checkpoint": {
+              "calls": 22,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 7976.342867999991,
+              "wallMs": 7976.342867999991
+            },
+            "variants": {
+              "calls": 45,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 42567.15054,
+              "wallMs": 42567.15054
+            },
+            "assembly": {
+              "calls": 1,
+              "errors": 0,
+              "active": 1,
+              "operationMs": 115567.667517,
+              "wallMs": 115567.667517
+            }
+          }
+        }
+      }
+    },
+    "enhanced": {
+      "observed": {
+        "observed": {
+          "status": "running",
+          "progress": {
+            "phase": "enhancements",
+            "completed": 0,
+            "total": 0
+          },
+          "elapsedMs": 180072.73522899998,
+          "coverage": {
+            "affordableLots": 14970,
+            "matchedLots": 493,
+            "itemsTotal": 4729,
+            "itemsScanned": 4729,
+            "itemsDetailed": 4707,
+            "supportedModifierLots": 14596,
+            "unsupportedModifierLots": 0,
+            "variantsPending": 0,
+            "variantsResolved": 287,
+            "variantsRejected": 1909,
+            "referenceItemsVerified": 178,
+            "referenceItemsRejected": 1177,
+            "catalogItemsMissing": 0,
+            "catalogUnmatchedItemIds": 22,
+            "eligibilityUnverifiedItems": 17,
+            "discoveryComplete": false,
+            "dataComplete": false
+          }
+        },
+        "timings": {
+          "wallSeconds": 180.19852519299997,
+          "workerCpuSeconds": 77.269093,
+          "requests": 9,
+          "completedNativeProfiles": {
+            "auction-candidate": 5,
+            "auction-finalist": 30
+          },
+          "stages": {
+            "ownership": {
+              "calls": 15,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 21.106627000024673,
+              "wallMs": 21.106627000024673
+            },
+            "armory": {
+              "calls": 15,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1.0595330000178365,
+              "wallMs": 1.0595330000178365
+            },
+            "market": {
+              "calls": 15,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 616.1100889999889,
+              "wallMs": 616.1100889999889
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.1277949999994235,
+              "wallMs": 3.1277949999994235
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.8270290000000386,
+              "wallMs": 2.8270290000000386
+            },
+            "catalog": {
+              "calls": 8,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.8437099999973725,
+              "wallMs": 3.8437099999973725
+            },
+            "details": {
+              "calls": 29,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1465.9561870000116,
+              "wallMs": 1465.9561870000116
+            },
+            "references": {
+              "calls": 43,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 279.47509499998705,
+              "wallMs": 279.47509499998705
+            },
+            "search": {
+              "calls": 15,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 8273.362942999995,
+              "wallMs": 8273.362942999995
+            },
+            "checkpoint": {
+              "calls": 32,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 14206.800869000033,
+              "wallMs": 14206.800869000033
+            },
+            "variants": {
+              "calls": 45,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 51528.16624200001,
+              "wallMs": 51528.16624200001
+            },
+            "assembly": {
+              "calls": 2,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 1837.1160080000118,
+              "wallMs": 1837.1160080000118
+            },
+            "enhancements": {
+              "calls": 2,
+              "errors": 0,
+              "active": 1,
+              "operationMs": 92161.813552,
+              "wallMs": 92161.813552
+            }
+          }
+        }
+      },
+      "deployed": {
+        "observed": {
+          "status": "running",
+          "progress": {
+            "phase": "enhancements",
+            "completed": 0,
+            "total": 0
+          },
+          "elapsedMs": 180087.677777,
+          "coverage": {
+            "affordableLots": 14970,
+            "matchedLots": 493,
+            "itemsTotal": 4729,
+            "itemsScanned": 4729,
+            "itemsDetailed": 4707,
+            "supportedModifierLots": 14596,
+            "unsupportedModifierLots": 0,
+            "variantsPending": 0,
+            "variantsResolved": 287,
+            "variantsRejected": 1909,
+            "referenceItemsVerified": 178,
+            "referenceItemsRejected": 1177,
+            "catalogItemsMissing": 0,
+            "catalogUnmatchedItemIds": 22,
+            "eligibilityUnverifiedItems": 17,
+            "discoveryComplete": false,
+            "dataComplete": false
+          }
+        },
+        "timings": {
+          "wallSeconds": 180.18790031,
+          "workerCpuSeconds": 213.128258,
+          "requests": 11,
+          "completedNativeProfiles": {
+            "auction-candidate": 5,
+            "auction-finalist": 57
+          },
+          "stages": {
+            "ownership": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.9071069999854444,
+              "wallMs": 3.9071069999854444
+            },
+            "armory": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 0.7989119999947434,
+              "wallMs": 0.7989119999947434
+            },
+            "market": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 273.365875999998,
+              "wallMs": 273.365875999998
+            },
+            "equippedPresentation": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.875207999999475,
+              "wallMs": 2.875207999999475
+            },
+            "equippedCatalog": {
+              "calls": 1,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 2.6012779999991835,
+              "wallMs": 2.6012779999991835
+            },
+            "catalog": {
+              "calls": 8,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3.996595000004163,
+              "wallMs": 3.996595000004163
+            },
+            "details": {
+              "calls": 29,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 295.9118690000214,
+              "wallMs": 295.9118690000214
+            },
+            "references": {
+              "calls": 43,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 85.31899899995096,
+              "wallMs": 85.31899899995096
+            },
+            "search": {
+              "calls": 9,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 3730.8486629999925,
+              "wallMs": 3730.8486629999925
+            },
+            "checkpoint": {
+              "calls": 20,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 4754.008586999969,
+              "wallMs": 4754.008586999969
+            },
+            "variants": {
+              "calls": 45,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 20877.249427000006,
+              "wallMs": 20877.249427000006
+            },
+            "assembly": {
+              "calls": 2,
+              "errors": 0,
+              "active": 0,
+              "operationMs": 903.9857550000088,
+              "wallMs": 903.9857550000088
+            },
+            "enhancements": {
+              "calls": 2,
+              "errors": 0,
+              "active": 1,
+              "operationMs": 144666.028407,
+              "wallMs": 144666.028407
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalBareStudy": {
+    "conditionalOnly": true,
+    "actualSingles": {
+      "same-host-level": {
+        "equal-vector": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "only-one-changed": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "only-stamina": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "fixed-crit-haste": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "any-strict-stat": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        }
+      },
+      "same-host": {
+        "equal-vector": {
+          "pairs": 1,
+          "distinctCostlierRows": 1,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {
+            "NECK": 1
+          },
+          "counterexample": null
+        },
+        "only-one-changed": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "only-stamina": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "fixed-crit-haste": {
+          "pairs": 0,
+          "distinctCostlierRows": 0,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {},
+          "counterexample": null
+        },
+        "any-strict-stat": {
+          "pairs": 30,
+          "distinctCostlierRows": 11,
+          "nativeReversals": 1,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {
+            "FINGER_1": 4,
+            "FINGER_2": 4,
+            "SHOULDER": 1,
+            "WAIST": 1,
+            "NECK": 1
+          },
+          "counterexample": {
+            "source": 116,
+            "sub": 112,
+            "changed": [
+              0,
+              2,
+              27,
+              28,
+              36
+            ],
+            "priceSaved": 52250000,
+            "delta": [
+              -542.4406776239339,
+              894.3238158413442
+            ],
+            "costStrict": true
+          }
+        }
+      },
+      "any-plain-host": {
+        "equal-vector": {
+          "pairs": 34,
+          "distinctCostlierRows": 27,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {
+            "NECK": 7,
+            "FINGER_1": 10,
+            "FINGER_2": 10
+          },
+          "counterexample": null
+        },
+        "only-one-changed": {
+          "pairs": 73,
+          "distinctCostlierRows": 40,
+          "nativeReversals": 7,
+          "finalistReversals": 4,
+          "worstFinalist": {
+            "source": 172,
+            "sub": 181,
+            "changed": [
+              27
+            ],
+            "priceSaved": 12687800,
+            "delta": [
+              153.331801672437,
+              -310.80406741506886
+            ],
+            "costStrict": true
+          },
+          "bySlot": {
+            "FINGER_1": 18,
+            "FINGER_2": 18,
+            "NECK": 4
+          },
+          "counterexample": {
+            "source": 96,
+            "sub": 74,
+            "changed": [
+              27
+            ],
+            "priceSaved": 6187500,
+            "delta": [
+              -1009.4760437862715,
+              548.715138288564
+            ],
+            "costStrict": true
+          }
+        },
+        "only-stamina": {
+          "pairs": 18,
+          "distinctCostlierRows": 14,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {
+            "NECK": 2,
+            "FINGER_1": 6,
+            "FINGER_2": 6
+          },
+          "counterexample": null
+        },
+        "fixed-crit-haste": {
+          "pairs": 234,
+          "distinctCostlierRows": 72,
+          "nativeReversals": 0,
+          "finalistReversals": 0,
+          "worstFinalist": null,
+          "bySlot": {
+            "FINGER_1": 28,
+            "NECK": 16,
+            "FINGER_2": 28
+          },
+          "counterexample": null
+        },
+        "any-strict-stat": {
+          "pairs": 865,
+          "distinctCostlierRows": 169,
+          "nativeReversals": 176,
+          "finalistReversals": 47,
+          "worstFinalist": {
+            "source": 148,
+            "sub": 143,
+            "changed": [
+              2,
+              27,
+              28
+            ],
+            "priceSaved": 11765500,
+            "delta": [
+              899.0544977483805,
+              -684.2855039137648
+            ],
+            "costStrict": true
+          },
+          "bySlot": {
+            "NECK": 31,
+            "SHOULDER": 1,
+            "WAIST": 1,
+            "FINGER_1": 68,
+            "FINGER_2": 68
+          },
+          "counterexample": {
+            "source": 96,
+            "sub": 74,
+            "changed": [
+              27
+            ],
+            "priceSaved": 6187500,
+            "delta": [
+              -1009.4760437862715,
+              548.715138288564
+            ],
+            "costStrict": true
+          }
+        }
+      }
+    },
+    "conditionalBranchCount": {
+      "baseline": 501197391,
+      "conditional": 418699521,
+      "delta": 82497870,
+      "relative": 0.16460155515853434,
+      "bySlot": [
+        {
+          "label": "HEAD",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "NECK",
+          "total": 100,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 100,
+          "conditionalCuts": 14,
+          "prices": 80
+        },
+        {
+          "label": "SHOULDER",
+          "total": 13,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 13,
+          "conditionalCuts": 0,
+          "prices": 10
+        },
+        {
+          "label": "BACK",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "CHEST",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "WRIST",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "HANDS",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "WAIST",
+          "total": 6,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 6,
+          "conditionalCuts": 0,
+          "prices": 5
+        },
+        {
+          "label": "LEGS",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "FEET",
+          "total": 1,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 1,
+          "conditionalCuts": 0,
+          "prices": 1
+        },
+        {
+          "label": "FINGER_1+FINGER_2",
+          "total": 19321,
+          "unaffordable": 971,
+          "invalid": 71,
+          "valid": 10067,
+          "conditionalCuts": 562,
+          "prices": 5945
+        },
+        {
+          "label": "TRINKET_1+TRINKET_2",
+          "total": 4,
+          "unaffordable": 1,
+          "invalid": 0,
+          "valid": 3,
+          "conditionalCuts": 0,
+          "prices": 2
+        },
+        {
+          "label": "MAIN_HAND+OFF_HAND",
+          "total": 9,
+          "unaffordable": 0,
+          "invalid": 0,
+          "valid": 9,
+          "conditionalCuts": 0,
+          "prices": 3
+        }
+      ],
+      "status": "Hypothesis only. A rate-stat tensor or cross-encounter combat bound is not yet proved."
+    },
+    "nativeAdditionalContexts": {
+      "weapon": {
+        "fights": 48,
+        "pairs": 32,
+        "reversals": 0,
+        "minimum": {
+          "context": 395,
+          "iterations": 100,
+          "axes": [
+            1
+          ],
+          "source": 96,
+          "replacement": 82,
+          "delta": 0.0
+        }
+      },
+      "offensive": {
+        "fights": 56,
+        "pairs": 32,
+        "reversals": 0,
+        "minimum": {
+          "context": 396,
+          "iterations": 100,
+          "axes": [
+            3,
+            30
+          ],
+          "source": 175,
+          "replacement": 163,
+          "delta": 21.926978081901325
+        }
+      },
+      "casters": {
+        "fights": 56,
+        "pairs": 32,
+        "reversals": 0,
+        "minimum": {
+          "context": "Mage_Fire",
+          "iterations": 100,
+          "axes": [
+            0
+          ],
+          "source": 171,
+          "replacement": 168,
+          "delta": 0.0
+        }
+      }
+    },
+    "legalJointReceiptChecks": 64
+  },
+  "bootDiagnostic": {
+    "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/two-ring-cost.wSDee2/committed-enhanced.native.jsonl": {
+      "current-worker": {
+        "rows": 97,
+        "withinBatch": 47,
+        "acrossBatch": 44,
+        "conflictingScores": 0,
+        "physicalBatches": 13
+      },
+      "stamina": {
+        "rows": 97,
+        "withinBatch": 39,
+        "acrossBatch": 26,
+        "conflictingScores": 0,
+        "physicalBatches": 13
+      },
+      "stamina+agility": {
+        "rows": 97,
+        "withinBatch": 36,
+        "acrossBatch": 23,
+        "conflictingScores": 0,
+        "physicalBatches": 13
+      },
+      "stamina+agility+boots-retain": {
+        "rows": 97,
+        "withinBatch": 36,
+        "acrossBatch": 16,
+        "conflictingScores": 0,
+        "physicalBatches": 13
+      }
+    },
+    "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/agility-guard.PKufw2/deadline-enhanced.native.jsonl": {
+      "current-worker": {
+        "rows": 54,
+        "withinBatch": 21,
+        "acrossBatch": 20,
+        "conflictingScores": 0,
+        "physicalBatches": 8
+      },
+      "stamina": {
+        "rows": 54,
+        "withinBatch": 17,
+        "acrossBatch": 10,
+        "conflictingScores": 0,
+        "physicalBatches": 8
+      },
+      "stamina+agility": {
+        "rows": 54,
+        "withinBatch": 16,
+        "acrossBatch": 9,
+        "conflictingScores": 0,
+        "physicalBatches": 8
+      },
+      "stamina+agility+boots-retain": {
+        "rows": 54,
+        "withinBatch": 16,
+        "acrossBatch": 9,
+        "conflictingScores": 0,
+        "physicalBatches": 8
+      }
+    },
+    "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/owned-jewelry-score.fcSZEn/observed-enhanced.native.jsonl": {
+      "current-worker": {
+        "rows": 28,
+        "withinBatch": 10,
+        "acrossBatch": 10,
+        "conflictingScores": 0,
+        "physicalBatches": 5
+      },
+      "stamina": {
+        "rows": 28,
+        "withinBatch": 9,
+        "acrossBatch": 8,
+        "conflictingScores": 0,
+        "physicalBatches": 5
+      },
+      "stamina+agility": {
+        "rows": 28,
+        "withinBatch": 8,
+        "acrossBatch": 7,
+        "conflictingScores": 0,
+        "physicalBatches": 5
+      },
+      "stamina+agility+boots-retain": {
+        "rows": 28,
+        "withinBatch": 8,
+        "acrossBatch": 7,
+        "conflictingScores": 0,
+        "physicalBatches": 5
+      }
+    }
+  },
+  "qa": "Pinned DBC verification passed. 157 native and enhancement regression tests passed; tsc and git diff --check passed. ESLint left the pre-existing unused customization warning.",
+  "pending": [],
+  "goalReached": false,
+  "evidenceDirectory": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/owned-jewelry-score.fcSZEn",
+  "scheduleRelaxations": {
+    "all": {
+      "assignmentHeadroom": 46605337,
+      "heldOutFightsAboveTrainingMax": 12
+    },
+    "byRoot": {
+      "assignmentHeadroom": 0,
+      "heldOutFightsAboveTrainingMax": 0
+    },
+    "weaponAndOther": {
+      "assignmentHeadroom": 39668830,
+      "heldOutFightsAboveTrainingMax": 2
+    },
+    "directAndOther": {
+      "assignmentHeadroom": 33006988,
+      "heldOutFightsAboveTrainingMax": 0
+    },
+    "autosDirectOther": {
+      "assignmentHeadroom": 25541598,
+      "heldOutFightsAboveTrainingMax": 0
+    },
+    "specialDirectOther": {
+      "assignmentHeadroom": 32483418,
+      "heldOutFightsAboveTrainingMax": 0
+    },
+    "fourFamilies": {
+      "assignmentHeadroom": 20103295,
+      "heldOutFightsAboveTrainingMax": 0
+    }
+  },
+  "matchedNative180": {
+    "parent": {
+      "observed": {
+        "status": "running",
+        "progress": {
+          "phase": "enhancements",
+          "completed": 0,
+          "total": 0
+        },
+        "elapsedMs": 180007.228416,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "affinity": "0-1",
+      "timings": {
+        "wallSeconds": 180.080406759,
+        "workerCpuSeconds": 271.568604,
+        "requests": 20,
+        "completedNativeProfiles": {
+          "auction-candidate": 5,
+          "auction-finalist": 142
+        },
+        "stages": {
+          "ownership": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 2.3559740000050624,
+            "wallMs": 2.3559740000050624
+          },
+          "armory": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.5491970000052788,
+            "wallMs": 0.5491970000052788
+          },
+          "market": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 130.74181600000475,
+            "wallMs": 130.74181600000475
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1.712692000000061,
+            "wallMs": 1.712692000000061
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1.524771999999757,
+            "wallMs": 1.524771999999757
+          },
+          "catalog": {
+            "calls": 8,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 2.058004999998957,
+            "wallMs": 2.058004999998957
+          },
+          "details": {
+            "calls": 29,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 225.0119499999969,
+            "wallMs": 225.0119499999969
+          },
+          "references": {
+            "calls": 43,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 47.189736999991055,
+            "wallMs": 47.189736999991055
+          },
+          "search": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1967.8413900000041,
+            "wallMs": 1967.8413900000041
+          },
+          "checkpoint": {
+            "calls": 21,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3252.503365999985,
+            "wallMs": 3252.503365999985
+          },
+          "variants": {
+            "calls": 45,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 13878.051205999995,
+            "wallMs": 13878.051205999995
+          },
+          "assembly": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 811.5734420000008,
+            "wallMs": 811.5734420000008
+          },
+          "enhancements": {
+            "calls": 3,
+            "errors": 0,
+            "active": 1,
+            "operationMs": 157302.660437,
+            "wallMs": 157302.660437
+          }
+        }
+      },
+      "counts": {
+        "auth": 1370,
+        "getBattleNetCharacterBySlug": 9,
+        "getBattleNetSimulationSnapshot": 9,
+        "getCharacterAuctionMarket": 9,
+        "getAuctionEquippedPresentation": 1,
+        "lookupGearEntities": 1,
+        "schedulePlannerItemIcons": 10,
+        "lookupGearRecords": 8,
+        "gearEntityDetails": 29,
+        "getAuctionItemReferences": 43,
+        "variantRequests": 47,
+        "variantRows": 514,
+        "exactCommodityPrices": 2
+      },
+      "initialComparisons": 3
+    },
+    "candidate": {
+      "observed": {
+        "status": "running",
+        "progress": {
+          "phase": "enhancements",
+          "completed": 0,
+          "total": 0
+        },
+        "elapsedMs": 180051.328132,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "affinity": "0-1",
+      "timings": {
+        "wallSeconds": 180.095486627,
+        "workerCpuSeconds": 272.190676,
+        "requests": 21,
+        "completedNativeProfiles": {
+          "auction-candidate": 5,
+          "auction-finalist": 143
+        },
+        "stages": {
+          "ownership": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3.006024000009347,
+            "wallMs": 3.006024000009347
+          },
+          "armory": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.5578380000174548,
+            "wallMs": 0.5578380000174548
+          },
+          "market": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 149.06461199999285,
+            "wallMs": 149.06461199999285
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1.8675069999999323,
+            "wallMs": 1.8675069999999323
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1.6559950000000754,
+            "wallMs": 1.6559950000000754
+          },
+          "catalog": {
+            "calls": 8,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3.7568280000018603,
+            "wallMs": 3.7568280000018603
+          },
+          "details": {
+            "calls": 29,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 218.5506340000129,
+            "wallMs": 218.5506340000129
+          },
+          "references": {
+            "calls": 43,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 47.41129600001614,
+            "wallMs": 47.41129600001614
+          },
+          "search": {
+            "calls": 9,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 2311.268050999998,
+            "wallMs": 2311.268050999998
+          },
+          "checkpoint": {
+            "calls": 21,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3092.244151000017,
+            "wallMs": 3092.244151000017
+          },
+          "variants": {
+            "calls": 45,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 14637.170046999994,
+            "wallMs": 14637.170046999994
+          },
+          "assembly": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 942.6062639999909,
+            "wallMs": 942.6062639999909
+          },
+          "enhancements": {
+            "calls": 3,
+            "errors": 0,
+            "active": 1,
+            "operationMs": 155878.811563,
+            "wallMs": 155878.811563
+          }
+        }
+      },
+      "counts": {
+        "auth": 1370,
+        "getBattleNetCharacterBySlug": 9,
+        "getBattleNetSimulationSnapshot": 9,
+        "getCharacterAuctionMarket": 9,
+        "getAuctionEquippedPresentation": 1,
+        "lookupGearEntities": 1,
+        "schedulePlannerItemIcons": 10,
+        "lookupGearRecords": 8,
+        "gearEntityDetails": 29,
+        "getAuctionItemReferences": 43,
+        "variantRequests": 47,
+        "variantRows": 514,
+        "exactCommodityPrices": 2
+      },
+      "initialComparisons": 3
+    }
+  },
+  "matchedSubmittedBatchRows": {
+    "parent": 145,
+    "candidate": 145,
+    "samePhysicalPrefix": 145,
+    "sharedWithMultiplicities": 145,
+    "note": "Raw physical finalist rows sent in native batch requests during both 180-second windows. Single-profile HTTP requests are included in the separate completed counts."
+  },
+  "sampledAttackSpeedSources": {
+    "weapons": [
+      {
+        "minDamage": 1.0,
+        "maxDamage": 2.0,
+        "dps": 0.4036400020122528,
+        "speedSeconds": 3.6
+      },
+      {
+        "minDamage": 1.0,
+        "maxDamage": 2.0,
+        "dps": 0.5345799922943115,
+        "speedSeconds": 3.6
+      }
+    ],
+    "activeRateEffects": {
+      "bladestorm": {
+        "spell": 446035,
+        "lines": [
+          "Attributes       : Is Ability (4), Not Shapeshifted (16), Do Not Sheath (18), No Immunities (29), No Skill Increase (36), Initiates Combat (Enables Auto-Attack) (41), No Threat (42), Immunity Purges Effect (47), Requires Main-Hand Weapon (106), Extra Initial Period (169), Spell Haste Affects Periodic (173), Not In Spellbook Until Learned (269), Haste Affects Duration (273), Allow Defense While Channeling (338), Allow Class Ability Procs (416), Periodic Refresh Extends Duration (436), Important Spell (491)"
+        ]
+      },
+      "bloodlust": {
+        "spell": 2825,
+        "lines": [
+          "#1 (id=856)      : Apply Aura (6) | Modify All Haste% (193)",
+          "Description      : Increases haste by $s1% for all party and raid members for $d.",
+          "Tooltip          : Haste increased by $w1%."
+        ]
+      },
+      "enrage": {
+        "spell": 184362,
+        "lines": [
+          "#1 (id=267206)   : Apply Aura (6) | Modify All Haste% (193)",
+          "#4 (id=1134055)  : Apply Aura (6) | Hasted Cooldown Regeneration (Category) (458)",
+          "Tooltip          : Damage done increased by $76856s3%$?s383848[, Haste increased by $w1%, and Movement speed increased by $w2%.]?s440277[, Mastery increased by $w5%, and Leech increased by $w6%.][.]$?s208154["
+        ]
+      },
+      "focus_of_ulatek": {
+        "spell": 1295582,
+        "lines": [
+          "Base Value: 0 | Scaled Value: 0 | Rating: Haste | Target: Self (1)",
+          "Tooltip          : Haste increased by $w1."
+        ]
+      },
+      "frenzy": {
+        "spell": 335082,
+        "lines": [
+          "#1 (id=831419)   : Apply Aura (6) | Modify All Haste% (193)",
+          "Tooltip          : Haste increased by $w1%."
+        ]
+      },
+      "surge_of_adrenaline": {
+        "spell": 1265560,
+        "lines": [
+          "#1 (id=1277399)  : Apply Aura (6) | Modify Melee Auto Attack Speed% (319)",
+          "Tooltip          : Auto-attack speed and damage increased by $w1%."
+        ]
+      },
+      "violent_euphoria": {
+        "spell": 1270731,
+        "lines": [
+          "#1 (id=1283037)  : Apply Aura (6) | Modify All Haste% (193)",
+          "Tooltip          : Haste increased by $w1%."
+        ]
+      },
+      "wild_strikes": {
+        "spell": 392778,
+        "lines": [
+          "#1 (id=1031237)  : Apply Aura (6) | Modify Melee Auto Attack Speed% (319)",
+          "Tooltip          : Auto attack speed increased."
+        ]
+      },
+      "zeal_of_the_burning_blade": {
+        "spell": 274740,
+        "lines": [
+          "Base Value: 0 | Scaled Value: 224.9341 (coefficient=1.716) | Rating: Haste | Target: Self (1)",
+          "Tooltip          : Increases haste by $w1."
+        ]
+      },
+      "berserker_stance": {
+        "spell": 386196,
+        "lines": [
+          "#6 (id=1293977)  : Apply Aura (6) | Modify Melee Auto Attack Speed% (319)",
+          "Description      : An aggressive combat state that increases the damage of your auto-attacks by $s1%$?a1280961[, your auto-attack speed by $s6%,][] and reduces the duration of Fear, Sap and Incapacitate effects on you by $s2%.",
+          "Tooltip          : Auto-attack damage increased by $s1%$?e5[, auto-attack speed increased by $s6%,][] and the effects of Fear, Sap and Incapacitate are reduced by $s2%."
+        ]
+      }
+    },
+    "buffedStats": {
+      "spell_haste": 0.8812513769552764,
+      "attack_haste": 0.8812513769552764,
+      "spell_cast_speed": 0.8812513769552764,
+      "auto_attack_speed": 0.8812513769552764,
+      "haste_rating": 495.0,
+      "haste_pct": 0.13475000000000015,
+      "speed_pct": 7.630000000000001
+    },
+    "note": "Single cell, observed aura list; missing talents or gear effects may enable other rate modifiers in other loadouts. Values do not certify exclusions."
+  },
+  "jointSwingTargets": {
+    "110": 11572285,
+    "115": 9627110,
+    "120": 5705615,
+    "125": 5705615,
+    "130": 3809876,
+    "135": 3809876,
+    "140": 0,
+    "150": 0,
+    "160": 0,
+    "170": 0,
+    "180": 0,
+    "200": 0
+  },
+  "autoHeadroomSensitivity": {
+    "1": {
+      "1": 39668830,
+      "1.01": 37901847,
+      "1.025": 27291989,
+      "1.05": 18683267,
+      "1.1": 5705615,
+      "1.2": 0
+    },
+    "1.1": {
+      "1": 37901847,
+      "1.01": 27291989,
+      "1.025": 22258743,
+      "1.05": 16871275,
+      "1.1": 3809876,
+      "1.2": 0
+    },
+    "1.25": {
+      "1": 25528108,
+      "1.01": 18683267,
+      "1.025": 16871275,
+      "1.05": 7638292,
+      "1.1": 0,
+      "1.2": 0
+    },
+    "1.5": {
+      "1": 9627110,
+      "1.01": 9627110,
+      "1.025": 5705615,
+      "1.05": 3809876,
+      "1.1": 0,
+      "1.2": 0
+    },
+    "2": {
+      "1": 0,
+      "1.01": 0,
+      "1.025": 0,
+      "1.05": 0,
+      "1.1": 0,
+      "1.2": 0
+    }
+  },
+  "swingCapacitySensitivity": {
+    "1": 11572285,
+    "1.01": 9627110,
+    "1.025": 5705615,
+    "1.05": 3809876,
+    "1.1": 0
+  },
+  "scheduleLimit": "Empirical sensitivity on frozen cells. Separate training and withheld maxima sometimes diverge. No bare assignments are certified or excluded by these diagnostics.",
+  "auctionEntrySmoke": "npm run test:auction-gear passed, including offline service, variant, shared-lot, recovery and discovery checks.",
+  "moduleProvenance": {
+    "production": {
+      "revision": "3183dbd325",
+      "files": {
+        "apps/web/lib/wow/auctionGearEffects.ts": "10b9c7caa0316cef037c42a610605772bc32af4b7050d7ebce2f082ee2cac6f8",
+        "apps/web/lib/wow/auctionGearEnhancementOptimizer.ts": "7f045adf4aacc9326fe6a35e6a3a97935074468a7a422d84d759d6c96a61bcfe",
+        "apps/web/lib/wow/auctionGearEnhancementStage.ts": "0982dacfc5cc310b7a7e857c5fd25dd128d47fcff9c0754ee5f3364af27775b1",
+        "apps/web/lib/wow/auctionGearExhaustiveEnhancements.ts": "267d1b1e18288572da978e8386f24500c0bfd56b49f0ccaac3f5bd3a8725950a",
+        "apps/web/lib/wow/auctionGearMechanicalCache.ts": "0b5f5fab0ab1a11357b3a508c237600b4c0cc31319aa9b7b2b607abfba9106d2",
+        "apps/web/lib/wow/auctionGearPlanner.ts": "40dd33688c2e778d00a9b7250619640b58bf262c8f70d7a25fce8c8529cf2660",
+        "apps/web/lib/wow/auctionGearRunner.ts": "d5b3e11a0d2af3c3aaadf93ad5e5586b9821e6a7b375ce9730d1ce700f71ef9c",
+        "apps/web/lib/wow/auctionGearTypes.ts": "4d7665cae442315dd9554c3d2065b4c75b6f259ebbc57a2c68c85fa9bfbb372d",
+        "apps/web/lib/wow/auctionItemVariant.ts": "b8f7c86fff98b6a5f39d48410ae272d467b9c005656cce64f92b411ddfd3dc7d",
+        "apps/web/lib/wow/gearCandidates.ts": "437af8f7bc9b689b44af78e1a5c5c75375338ad1edffee585cfcd6f965d22d34",
+        "apps/web/lib/wow/gearItemModifiers.ts": "34f1b6c191fdee92c2bd915e1c086a66eb229e0a535959db1e00d4dcb9460c2a"
+      },
+      "addedButNotImportedByOriginal": [
+        "apps/web/lib/wow/auctionGearRingMirrors.ts"
+      ],
+      "allModifiedModulesVerified": true
+    },
+    "parent": {
+      "revision": "0126fa048",
+      "files": {
+        "apps/web/lib/wow/auctionGearMechanicalCache.ts": "6cc261be14f9115bd4f7ef92f9eb672a8780a1ee044184968211a3c3d72004e2",
+        "apps/web/lib/wow/auctionGearRunner.ts": "669cb2aaf5963d4d5320a8ace3c62e953cb4469407283fa037f20a67efd83af8"
+      },
+      "addedButNotImportedByOriginal": [],
+      "allModifiedModulesVerified": true
+    }
+  }
+}

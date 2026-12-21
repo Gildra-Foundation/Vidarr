@@ -1,0 +1,112 @@
+{
+  "scope": "Only fully delivered owned-item finalist batches during two 180s cold deadline probes of the frozen Eversong market. Remove chest enchant IDs 7984 and 7985 in a hypothetical score key for the actual unenchanted chest, preserving each other change and native request digest. Assumes blank tertiary read mask. No deployment of this grouping.",
+  "observations": [
+    {
+      "physical": 54,
+      "tertiaryOnlyWithin": 21,
+      "tertiaryOnlyAcross": 20,
+      "withConditionalChestAcross": 16,
+      "divergentScoreGroups": 0
+    },
+    {
+      "physical": 49,
+      "tertiaryOnlyWithin": 18,
+      "tertiaryOnlyAcross": 18,
+      "withConditionalChestAcross": 14,
+      "divergentScoreGroups": 0
+    }
+  ],
+  "independentNativeControls": [
+    {
+      "chestEnchant": 0,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": null,
+      "dps": 182010.70376202237,
+      "error": 692.951908472777,
+      "events": 427926,
+      "agility": 425.0
+    },
+    {
+      "chestEnchant": 7984,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": null,
+      "dps": 182010.70376202237,
+      "error": 692.951908472777,
+      "events": 427926,
+      "agility": 457.0
+    },
+    {
+      "chestEnchant": 7985,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": null,
+      "dps": 182010.70376202237,
+      "error": 692.951908472777,
+      "events": 427926,
+      "agility": 465.0
+    },
+    {
+      "chestEnchant": 0,
+      "iterations": 750,
+      "seed": 4862137,
+      "aplAgilityThreshold": null,
+      "dps": 182109.99939806288,
+      "error": 235.85761344961608,
+      "events": 3207060,
+      "agility": 425.0
+    },
+    {
+      "chestEnchant": 7984,
+      "iterations": 750,
+      "seed": 4862137,
+      "aplAgilityThreshold": null,
+      "dps": 182109.99939806288,
+      "error": 235.85761344961608,
+      "events": 3207060,
+      "agility": 457.0
+    },
+    {
+      "chestEnchant": 7985,
+      "iterations": 750,
+      "seed": 4862137,
+      "aplAgilityThreshold": null,
+      "dps": 182109.99939806288,
+      "error": 235.85761344961608,
+      "events": 3207060,
+      "agility": 465.0
+    },
+    {
+      "chestEnchant": 0,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": 441.0,
+      "dps": 10855.986413230026,
+      "error": 146.69681493127646,
+      "events": 311462,
+      "agility": 425.0
+    },
+    {
+      "chestEnchant": 7984,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": 441.0,
+      "dps": 29037.99665368552,
+      "error": 258.899065585565,
+      "events": 248574,
+      "agility": 457.0
+    },
+    {
+      "chestEnchant": 7985,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": 441.0,
+      "dps": 29037.99665368552,
+      "error": 258.899065585565,
+      "events": 248574,
+      "agility": 465.0
+    }
+  ],
+  "proofNeeded": "The two enchants give agility and speed. Same seed/score in the default Fury profile does not establish that a changed rank is unobservable before or during all fights. Native read of agility by a custom action priority reverses the result in the control."
+}

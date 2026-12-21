@@ -1,0 +1,27 @@
+{
+  "id": 11750,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "3eed75e19e19af5bcbc256b1f625a11f55f11a8ad9cffb0d34a26bd1abc8294d",
+  "request": "b2d37cf1881235ab89f79bebb4de0aa454aa8fbb5d3ff364b9e8c43c4e8f0f50",
+  "sources": [
+    [
+      "blackrock-depths",
+      9024
+    ]
+  ],
+  "effects": [
+    1300782
+  ],
+  "samples": 750,
+  "primary": "f1092e022e6911fe17e6429104cb96b5e52c6253464b2ef29f1210cbdee0429b",
+  "stripped": "7428213fed6da8bfaedf0737e460a839fc206dc4ab18ff277b2d3027636f7067",
+  "primaryDps": 828.8781334746785,
+  "hits": 55572,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 2.572853073660189,
+  "standardError": 1.257379582906471,
+  "identicalFights": 24
+}

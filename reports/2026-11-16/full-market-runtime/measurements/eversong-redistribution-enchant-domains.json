@@ -1,0 +1,22 @@
+[
+  {
+    "slots": [
+      "BACK",
+      "CHEST",
+      "WRIST"
+    ],
+    "count": 189603,
+    "vectors": 90268,
+    "splits": 295
+  },
+  {
+    "slots": [
+      "NECK",
+      "SHOULDER",
+      "LEGS"
+    ],
+    "count": 7344,
+    "vectors": 6130,
+    "splits": 447
+  }
+]

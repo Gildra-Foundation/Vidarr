@@ -1,0 +1,29 @@
+{
+  "spec": "hunter-marksmanship",
+  "id": 280026,
+  "slot": "hands",
+  "item": "b2296903dd99476a1ffea0c20f8ca66b945f945780b5f96aea15cacc78d2e68b",
+  "trial": "a97ff61c36cc3f25943925c58394bd66a10a9c22ce158f6ff6d278a6fd7b51d9",
+  "row": "6412de7ed5c983db8b6316a77aa0c20b7a201a48377eda53e599ae2b993a6174",
+  "direct": "b12de060dd5730a59b47ca5f4593b27194f93a25a18c2e6a74def4c6d4d16c4d",
+  "restored": "b12de060dd5730a59b47ca5f4593b27194f93a25a18c2e6a74def4c6d4d16c4d",
+  "removed": "b12de060dd5730a59b47ca5f4593b27194f93a25a18c2e6a74def4c6d4d16c4d",
+  "skill": {
+    "bonuses": {
+      "Bow": 1
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

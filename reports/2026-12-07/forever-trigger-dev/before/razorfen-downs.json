@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "cf613b0e1f72da2b97481ac0901a1989014753c8",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1031.034347715852,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 274381
+        },
+        "name": "Coldbringer Spine",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "razorfen-downs",
+            "kind": "dungeon",
+            "zone": "Razorfen Downs",
+            "zoneId": 722,
+            "boss": "Amnennar the Coldbringer",
+            "npcId": 7358,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/razorfen-downs"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1044.984430932955,
+    "gain": 13.950083217103156,
+    "gainPerGold": null,
+    "gainStandardError": 0.7253001014770996
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 278.6138530674249,
+    "gain": -6.192210623310738,
+    "standardError": 0.3399567500113357,
+    "changes": {
+      "main_hand": 274381
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "razorfen-downs"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5"
+}

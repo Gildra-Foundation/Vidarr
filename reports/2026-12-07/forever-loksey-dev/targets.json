@@ -1,0 +1,362 @@
+{
+  "rogue-combat-1": {
+    "targetType": 1,
+    "bonusActive": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 331.3386035929113,
+    "gain": 2.1348879389648427,
+    "standardError": 0.0038139701321386124,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "rogue-combat-2": {
+    "targetType": 2,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 329.86060425055103,
+    "gain": 0.6568885966045847,
+    "standardError": 0.0011735292714275655,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "rogue-combat-3": {
+    "targetType": 3,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 329.86060425055103,
+    "gain": 0.6568885966045847,
+    "standardError": 0.0011735292714275655,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "rogue-combat-4": {
+    "targetType": 4,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 329.86060425055103,
+    "gain": 0.6568885966045847,
+    "standardError": 0.0011735292714275655,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "rogue-combat-6": {
+    "targetType": 6,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 329.86060425055103,
+    "gain": 0.6568885966045847,
+    "standardError": 0.0011735292714275655,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "rogue-combat-8": {
+    "targetType": 8,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 329.86060425055103,
+    "gain": 0.6568885966045847,
+    "standardError": 0.0011735292714275655,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "warrior-fury-1": {
+    "targetType": 1,
+    "bonusActive": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 300.2066370450778,
+    "gain": 1.875191497539944,
+    "standardError": 0.005069063033914139,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "warrior-fury-2": {
+    "targetType": 2,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 298.90842754678096,
+    "gain": 0.5769819992431257,
+    "standardError": 0.0015597117027432673,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "warrior-fury-3": {
+    "targetType": 3,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 298.90842754678096,
+    "gain": 0.5769819992431257,
+    "standardError": 0.0015597117027432673,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "warrior-fury-4": {
+    "targetType": 4,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 298.90842754678096,
+    "gain": 0.5769819992431257,
+    "standardError": 0.0015597117027432673,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "warrior-fury-6": {
+    "targetType": 6,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 298.90842754678096,
+    "gain": 0.5769819992431257,
+    "standardError": 0.0015597117027432673,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "warrior-fury-8": {
+    "targetType": 8,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 298.90842754678096,
+    "gain": 0.5769819992431257,
+    "standardError": 0.0015597117027432673,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+2474bef2b Player Measure complete stationary loot pools against four DEV searches
+d2803c977 Player Verify four stationary modifiers using effect-free clones and native stat injection
+c4fe77620 Player Replay only verified stationary profiles and disclose omitted utility effects
+2b8ed1285 Player Isolate opposite hunter spirit gains and check empty slot baselines
+eebca937d Player Test stationary hunter and mage comparisons in both locales
+c62960557 Player Show significant opposite preset DPS direction before expanding the comparison
+27b0149ce Player Audit 27 stationary placements, four DEV searches and negative controls
+84b18ff22 Player Check opposite preset labels and preserve both previous DEV responses
+0e31f6979 Player Record stationary coverage and unresolved hunter direction

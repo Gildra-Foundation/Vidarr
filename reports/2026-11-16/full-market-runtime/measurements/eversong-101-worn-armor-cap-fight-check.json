@@ -1,0 +1,1659 @@
+{
+  "scope": "Real archived Fury. Single purchases, other gear unchanged. Numerical condition checked against all 46 native stats, with purchase-side native no effects, no sockets or set. Worn effects, set interactions, future purchases, and other players are not certified by this test.",
+  "tiers": {
+    "auction-candidate": {
+      "baseline": {
+        "dpsMean": 180478.89036971674,
+        "dps": 180479,
+        "dpsError": 656.5183830515474,
+        "iterations": 100
+      },
+      "top": [
+        "WAIST",
+        237919,
+        1208167824,
+        5824400
+      ],
+      "topDPS": 176164.67672959378,
+      "upgrades": 0,
+      "elapsed": 35.38,
+      "rows": [
+        {
+          "slot": "HEAD",
+          "item": 237921,
+          "lot": 1208162284,
+          "copper": 4208500,
+          "mean": 171238.20718537833,
+          "standardError": 646.1893320100748
+        },
+        {
+          "slot": "HEAD",
+          "item": 82903,
+          "lot": 1208112243,
+          "copper": 17182100,
+          "mean": 165199.61274305746,
+          "standardError": 624.707443799259
+        },
+        {
+          "slot": "HEAD",
+          "item": 82903,
+          "lot": 1208137770,
+          "copper": 17182100,
+          "mean": 165744.61534839202,
+          "standardError": 598.5042619434007
+        },
+        {
+          "slot": "HEAD",
+          "item": 41344,
+          "lot": 1208191013,
+          "copper": 36240000,
+          "mean": 165420.9204054332,
+          "standardError": 564.0131103484889
+        },
+        {
+          "slot": "HEAD",
+          "item": 40942,
+          "lot": 1208185351,
+          "copper": 5126000,
+          "mean": 165701.91225337458,
+          "standardError": 598.3579123025545
+        },
+        {
+          "slot": "HEAD",
+          "item": 12612,
+          "lot": 1208181867,
+          "copper": 35408000,
+          "mean": 164006.77055081492,
+          "standardError": 561.2392149940011
+        },
+        {
+          "slot": "HEAD",
+          "item": 12410,
+          "lot": 1208090568,
+          "copper": 4500400,
+          "mean": 165939.16333066547,
+          "standardError": 576.6041723235485
+        },
+        {
+          "slot": "HEAD",
+          "item": 8092,
+          "lot": 1204383674,
+          "copper": 2500000,
+          "mean": 164006.77055081492,
+          "standardError": 561.2392149940011
+        },
+        {
+          "slot": "HEAD",
+          "item": 7934,
+          "lot": 1208091665,
+          "copper": 30732300,
+          "mean": 164151.06284917687,
+          "standardError": 561.6379025530931
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 237924,
+          "lot": 1208089523,
+          "copper": 5456200,
+          "mean": 175385.04828906653,
+          "standardError": 607.0421228397529
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 237924,
+          "lot": 1208167573,
+          "copper": 6178500,
+          "mean": 175541.59638772393,
+          "standardError": 607.619697292078
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 237924,
+          "lot": 1208185020,
+          "copper": 5839900,
+          "mean": 175710.5100499198,
+          "standardError": 607.3983661550498
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 258941,
+          "lot": 1208566035,
+          "copper": 29500000,
+          "mean": 172554.44193453423,
+          "standardError": 571.0835279315812
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 171417,
+          "lot": 1205070437,
+          "copper": 99999800,
+          "mean": 170337.60992175352,
+          "standardError": 647.6238251135761
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 82920,
+          "lot": 1208181785,
+          "copper": 82853300,
+          "mean": 170683.28027321934,
+          "standardError": 622.8326572431328
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 82904,
+          "lot": 1208152808,
+          "copper": 2837200,
+          "mean": 170683.28027321934,
+          "standardError": 622.8326572431328
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 12610,
+          "lot": 1208152040,
+          "copper": 56861200,
+          "mean": 169966.85447930606,
+          "standardError": 646.2307887794742
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 7918,
+          "lot": 1208111272,
+          "copper": 2002400,
+          "mean": 170439.75867068378,
+          "standardError": 621.9478847758172
+        },
+        {
+          "slot": "BACK",
+          "item": 237435,
+          "lot": 1206933545,
+          "copper": 77773500,
+          "mean": 174609.13739647868,
+          "standardError": 704.6986565293
+        },
+        {
+          "slot": "BACK",
+          "item": 173242,
+          "lot": 1206886786,
+          "copper": 39999800,
+          "mean": 173904.76206585762,
+          "standardError": 640.6966448931271
+        },
+        {
+          "slot": "BACK",
+          "item": 190929,
+          "lot": 1203981181,
+          "copper": 25000000,
+          "mean": 173656.77046214222,
+          "standardError": 639.8713342419582
+        },
+        {
+          "slot": "BACK",
+          "item": 7056,
+          "lot": 1209024823,
+          "copper": 47804000,
+          "mean": 173657.41699688017,
+          "standardError": 639.8666419248715
+        },
+        {
+          "slot": "BACK",
+          "item": 2584,
+          "lot": 1209017071,
+          "copper": 7255300,
+          "mean": 173657.3898494384,
+          "standardError": 639.8667480746767
+        },
+        {
+          "slot": "BACK",
+          "item": 2308,
+          "lot": 1206661982,
+          "copper": 8005200,
+          "mean": 173657.3898494384,
+          "standardError": 639.8667480746767
+        },
+        {
+          "slot": "BACK",
+          "item": 7276,
+          "lot": 1206664789,
+          "copper": 2581700,
+          "mean": 173657.3898494384,
+          "standardError": 639.8667480746767
+        },
+        {
+          "slot": "BACK",
+          "item": 245950,
+          "lot": 1205034855,
+          "copper": 5000100,
+          "mean": 173656.77046214222,
+          "standardError": 639.8713342419582
+        },
+        {
+          "slot": "CHEST",
+          "item": 237918,
+          "lot": 1208190854,
+          "copper": 6748700,
+          "mean": 168549.9598595224,
+          "standardError": 623.7676750371451
+        },
+        {
+          "slot": "CHEST",
+          "item": 237918,
+          "lot": 1208229904,
+          "copper": 5509500,
+          "mean": 168701.56194883387,
+          "standardError": 625.619021885284
+        },
+        {
+          "slot": "CHEST",
+          "item": 123910,
+          "lot": 1208136978,
+          "copper": 67988100,
+          "mean": 164441.52037592634,
+          "standardError": 516.2438369165811
+        },
+        {
+          "slot": "CHEST",
+          "item": 151576,
+          "lot": 1205087058,
+          "copper": 99990000,
+          "mean": 164041.80932326146,
+          "standardError": 559.3357321656064
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207102821,
+          "copper": 2002300,
+          "mean": 164002.58360773604,
+          "standardError": 559.2340237626229
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329928,
+          "copper": 1000000,
+          "mean": 164002.58360773604,
+          "standardError": 559.2340237626229
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329933,
+          "copper": 1000000,
+          "mean": 164002.58360773604,
+          "standardError": 559.2340237626229
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329936,
+          "copper": 1000000,
+          "mean": 164955.23063452763,
+          "standardError": 538.2940607950225
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329944,
+          "copper": 1000000,
+          "mean": 164002.58360773604,
+          "standardError": 559.2340237626229
+        },
+        {
+          "slot": "CHEST",
+          "item": 82921,
+          "lot": 1208170125,
+          "copper": 93680800,
+          "mean": 163923.44373686714,
+          "standardError": 558.9376835062801
+        },
+        {
+          "slot": "CHEST",
+          "item": 82905,
+          "lot": 1208131910,
+          "copper": 8516100,
+          "mean": 163955.5184330182,
+          "standardError": 559.036149288685
+        },
+        {
+          "slot": "CHEST",
+          "item": 55040,
+          "lot": 1208189551,
+          "copper": 8645100,
+          "mean": 163923.44373686714,
+          "standardError": 558.9376835062801
+        },
+        {
+          "slot": "CHEST",
+          "item": 30765,
+          "lot": 1206904890,
+          "copper": 31344600,
+          "mean": 163821.03418427933,
+          "standardError": 554.1329605784714
+        },
+        {
+          "slot": "CHEST",
+          "item": 8094,
+          "lot": 1204377215,
+          "copper": 2500000,
+          "mean": 163821.03418427933,
+          "standardError": 554.1329605784714
+        },
+        {
+          "slot": "CHEST",
+          "item": 10421,
+          "lot": 1208182771,
+          "copper": 680300,
+          "mean": 163786.65955469318,
+          "standardError": 553.9839186727106
+        },
+        {
+          "slot": "CHEST",
+          "item": 58231,
+          "lot": 1204387117,
+          "copper": 2500000,
+          "mean": 163774.19346779792,
+          "standardError": 554.009144776666
+        },
+        {
+          "slot": "CHEST",
+          "item": 58233,
+          "lot": 1204377913,
+          "copper": 2500000,
+          "mean": 163774.19346779792,
+          "standardError": 554.009144776666
+        },
+        {
+          "slot": "CHEST",
+          "item": 58242,
+          "lot": 1204377654,
+          "copper": 3000000,
+          "mean": 163774.19346779792,
+          "standardError": 554.009144776666
+        },
+        {
+          "slot": "CHEST",
+          "item": 58243,
+          "lot": 1204383182,
+          "copper": 2500000,
+          "mean": 163774.19346779792,
+          "standardError": 554.009144776666
+        },
+        {
+          "slot": "CHEST",
+          "item": 58244,
+          "lot": 1204382375,
+          "copper": 2500000,
+          "mean": 163774.19346779792,
+          "standardError": 554.009144776666
+        },
+        {
+          "slot": "CHEST",
+          "item": 58245,
+          "lot": 1204084003,
+          "copper": 5000100,
+          "mean": 163774.19346779792,
+          "standardError": 554.009144776666
+        },
+        {
+          "slot": "WRIST",
+          "item": 237923,
+          "lot": 1208092580,
+          "copper": 5781400,
+          "mean": 174174.60796864753,
+          "standardError": 578.3519040086206
+        },
+        {
+          "slot": "WRIST",
+          "item": 237923,
+          "lot": 1208160624,
+          "copper": 5670400,
+          "mean": 175527.01690290935,
+          "standardError": 614.401302058151
+        },
+        {
+          "slot": "WRIST",
+          "item": 237923,
+          "lot": 1208291300,
+          "copper": 6160000,
+          "mean": 175584.67714905957,
+          "standardError": 614.5763959810719
+        },
+        {
+          "slot": "WRIST",
+          "item": 245344,
+          "lot": 1205849014,
+          "copper": 5550800,
+          "mean": 174611.9235069974,
+          "standardError": 615.1926297531011
+        },
+        {
+          "slot": "WRIST",
+          "item": 222477,
+          "lot": 1208138999,
+          "copper": 5066100,
+          "mean": 173503.0918205167,
+          "standardError": 702.20494621263
+        },
+        {
+          "slot": "WRIST",
+          "item": 164689,
+          "lot": 1208140074,
+          "copper": 23112300,
+          "mean": 173010.28187449882,
+          "standardError": 608.6473961763479
+        },
+        {
+          "slot": "WRIST",
+          "item": 161887,
+          "lot": 1208095242,
+          "copper": 4147400,
+          "mean": 171914.51017286358,
+          "standardError": 590.2854015479201
+        },
+        {
+          "slot": "WRIST",
+          "item": 123917,
+          "lot": 1208153010,
+          "copper": 30000000,
+          "mean": 173010.28187449882,
+          "standardError": 608.6473961763479
+        },
+        {
+          "slot": "WRIST",
+          "item": 93547,
+          "lot": 1208131945,
+          "copper": 26585700,
+          "mean": 171849.2603820183,
+          "standardError": 590.3388921027639
+        },
+        {
+          "slot": "WRIST",
+          "item": 98863,
+          "lot": 1208182974,
+          "copper": 10518400,
+          "mean": 171849.2603820183,
+          "standardError": 590.3388921027639
+        },
+        {
+          "slot": "WRIST",
+          "item": 55025,
+          "lot": 1208121571,
+          "copper": 17368400,
+          "mean": 172506.61404132578,
+          "standardError": 591.2368954135092
+        },
+        {
+          "slot": "WRIST",
+          "item": 30771,
+          "lot": 1206891239,
+          "copper": 21755300,
+          "mean": 173510.05647532898,
+          "standardError": 666.7915584262998
+        },
+        {
+          "slot": "WRIST",
+          "item": 8090,
+          "lot": 1204372800,
+          "copper": 2500000,
+          "mean": 173510.05647532898,
+          "standardError": 666.7915584262998
+        },
+        {
+          "slot": "WRIST",
+          "item": 12408,
+          "lot": 1208912664,
+          "copper": 106900,
+          "mean": 171853.89087135572,
+          "standardError": 590.0940203085502
+        },
+        {
+          "slot": "WRIST",
+          "item": 2853,
+          "lot": 1208185190,
+          "copper": 1301300,
+          "mean": 173487.21276015058,
+          "standardError": 666.7263507424645
+        },
+        {
+          "slot": "HANDS",
+          "item": 237925,
+          "lot": 1208112490,
+          "copper": 5827800,
+          "mean": 174420.1598552859,
+          "standardError": 663.9013934436742
+        },
+        {
+          "slot": "HANDS",
+          "item": 237925,
+          "lot": 1208167375,
+          "copper": 6088700,
+          "mean": 174851.16185419596,
+          "standardError": 664.4284148354948
+        },
+        {
+          "slot": "HANDS",
+          "item": 222479,
+          "lot": 1208128824,
+          "copper": 28493100,
+          "mean": 172106.3726554928,
+          "standardError": 543.6057598230634
+        },
+        {
+          "slot": "HANDS",
+          "item": 161077,
+          "lot": 1204613473,
+          "copper": 5000000,
+          "mean": 170218.34631926095,
+          "standardError": 589.7844955065559
+        },
+        {
+          "slot": "HANDS",
+          "item": 161882,
+          "lot": 1208090276,
+          "copper": 9289500,
+          "mean": 171008.7851484464,
+          "standardError": 647.2216860241111
+        },
+        {
+          "slot": "HANDS",
+          "item": 37625,
+          "lot": 1203809921,
+          "copper": 998400,
+          "mean": 171187.47966916696,
+          "standardError": 648.3293963618169
+        },
+        {
+          "slot": "HANDS",
+          "item": 41356,
+          "lot": 1208137553,
+          "copper": 83760600,
+          "mean": 170423.37029734964,
+          "standardError": 673.0411278542762
+        },
+        {
+          "slot": "HANDS",
+          "item": 40952,
+          "lot": 1208099551,
+          "copper": 28476900,
+          "mean": 170648.02891276262,
+          "standardError": 590.7291371855791
+        },
+        {
+          "slot": "HANDS",
+          "item": 41127,
+          "lot": 1208112425,
+          "copper": 24170300,
+          "mean": 170423.37029734964,
+          "standardError": 673.0411278542762
+        },
+        {
+          "slot": "HANDS",
+          "item": 8091,
+          "lot": 1204373322,
+          "copper": 2500000,
+          "mean": 169325.2826317172,
+          "standardError": 546.6190859082146
+        },
+        {
+          "slot": "WAIST",
+          "item": 237919,
+          "lot": 1208167824,
+          "copper": 5824400,
+          "mean": 176164.67672959378,
+          "standardError": 642.1640749708898
+        },
+        {
+          "slot": "WAIST",
+          "item": 237468,
+          "lot": 1207944333,
+          "copper": 99998700,
+          "mean": 172901.3427892785,
+          "standardError": 631.459859517577
+        },
+        {
+          "slot": "WAIST",
+          "item": 30777,
+          "lot": 1206880269,
+          "copper": 42640200,
+          "mean": 171004.77522280722,
+          "standardError": 625.1549900991739
+        },
+        {
+          "slot": "WAIST",
+          "item": 8088,
+          "lot": 1204373698,
+          "copper": 2500000,
+          "mean": 171004.77522280722,
+          "standardError": 625.1549900991739
+        },
+        {
+          "slot": "WAIST",
+          "item": 2851,
+          "lot": 1208182507,
+          "copper": 713700,
+          "mean": 170985.95063680358,
+          "standardError": 625.06709657223
+        },
+        {
+          "slot": "LEGS",
+          "item": 237922,
+          "lot": 1208190428,
+          "copper": 5148000,
+          "mean": 171419.17204660663,
+          "standardError": 626.3386978326423
+        },
+        {
+          "slot": "LEGS",
+          "item": 161895,
+          "lot": 1204962461,
+          "copper": 21442300,
+          "mean": 165608.0004208743,
+          "standardError": 607.270271428766
+        },
+        {
+          "slot": "LEGS",
+          "item": 116425,
+          "lot": 1207104542,
+          "copper": 4000000,
+          "mean": 165699.3572230227,
+          "standardError": 607.5309516881758
+        },
+        {
+          "slot": "LEGS",
+          "item": 12614,
+          "lot": 1208138166,
+          "copper": 46018900,
+          "mean": 165128.4792778761,
+          "standardError": 605.7410343306601
+        },
+        {
+          "slot": "LEGS",
+          "item": 8093,
+          "lot": 1204378091,
+          "copper": 2500000,
+          "mean": 164956.14132768175,
+          "standardError": 605.1088467839595
+        },
+        {
+          "slot": "LEGS",
+          "item": 7921,
+          "lot": 1208183057,
+          "copper": 11972900,
+          "mean": 165042.31030277887,
+          "standardError": 605.42494055731
+        },
+        {
+          "slot": "LEGS",
+          "item": 2852,
+          "lot": 1208091873,
+          "copper": 2519000,
+          "mean": 164918.37774121366,
+          "standardError": 604.9920471511697
+        },
+        {
+          "slot": "LEGS",
+          "item": 39,
+          "lot": 1204378172,
+          "copper": 2500000,
+          "mean": 164918.37774121366,
+          "standardError": 604.9920471511697
+        },
+        {
+          "slot": "LEGS",
+          "item": 44,
+          "lot": 1204387199,
+          "copper": 2500000,
+          "mean": 164918.37774121366,
+          "standardError": 604.9920471511697
+        },
+        {
+          "slot": "LEGS",
+          "item": 6121,
+          "lot": 1204383664,
+          "copper": 2500000,
+          "mean": 164918.37774121366,
+          "standardError": 604.9920471511697
+        },
+        {
+          "slot": "LEGS",
+          "item": 23474,
+          "lot": 1204390810,
+          "copper": 2500000,
+          "mean": 164918.37774121366,
+          "standardError": 604.9920471511697
+        },
+        {
+          "slot": "LEGS",
+          "item": 23477,
+          "lot": 1204386927,
+          "copper": 3000000,
+          "mean": 164918.37774121366,
+          "standardError": 604.9920471511697
+        },
+        {
+          "slot": "FEET",
+          "item": 237917,
+          "lot": 1208091401,
+          "copper": 4941100,
+          "mean": 172548.66620119222,
+          "standardError": 602.9353353323511
+        },
+        {
+          "slot": "FEET",
+          "item": 222471,
+          "lot": 1208190933,
+          "copper": 19045000,
+          "mean": 169868.26898796228,
+          "standardError": 651.148281125894
+        },
+        {
+          "slot": "FEET",
+          "item": 171375,
+          "lot": 1208189318,
+          "copper": 36082500,
+          "mean": 168710.43262971615,
+          "standardError": 598.6888204442347
+        },
+        {
+          "slot": "FEET",
+          "item": 12611,
+          "lot": 1208162851,
+          "copper": 50881300,
+          "mean": 167456.27896602935,
+          "standardError": 570.1839431078037
+        },
+        {
+          "slot": "FEET",
+          "item": 8089,
+          "lot": 1204377344,
+          "copper": 2500000,
+          "mean": 167456.27896602935,
+          "standardError": 570.1839431078037
+        },
+        {
+          "slot": "FEET",
+          "item": 7933,
+          "lot": 1208112565,
+          "copper": 22760100,
+          "mean": 167583.0837793806,
+          "standardError": 570.5709785608295
+        },
+        {
+          "slot": "FEET",
+          "item": 3469,
+          "lot": 1208182904,
+          "copper": 13046000,
+          "mean": 167427.11485297364,
+          "standardError": 570.0355578207731
+        },
+        {
+          "slot": "FEET",
+          "item": 40,
+          "lot": 1204378299,
+          "copper": 3000000,
+          "mean": 167427.11485297364,
+          "standardError": 570.0355578207731
+        },
+        {
+          "slot": "FEET",
+          "item": 43,
+          "lot": 1204386725,
+          "copper": 2500000,
+          "mean": 167427.11485297364,
+          "standardError": 570.0355578207731
+        },
+        {
+          "slot": "FEET",
+          "item": 6122,
+          "lot": 1204383447,
+          "copper": 2500000,
+          "mean": 167427.11485297364,
+          "standardError": 570.0355578207731
+        },
+        {
+          "slot": "FEET",
+          "item": 23475,
+          "lot": 1204383012,
+          "copper": 2500000,
+          "mean": 167427.11485297364,
+          "standardError": 570.0355578207731
+        },
+        {
+          "slot": "FEET",
+          "item": 52533,
+          "lot": 1204377971,
+          "copper": 2500000,
+          "mean": 167427.11485297364,
+          "standardError": 570.0355578207731
+        }
+      ]
+    },
+    "auction-finalist": {
+      "baseline": {
+        "dpsMean": 180267.23038177157,
+        "dps": 180267,
+        "dpsError": 236.2091667416381,
+        "iterations": 750
+      },
+      "top": [
+        "WAIST",
+        237919,
+        1208167824,
+        5824400
+      ],
+      "topDPS": 175961.900292604,
+      "upgrades": 0,
+      "elapsed": 196.26,
+      "rows": [
+        {
+          "slot": "HEAD",
+          "item": 237921,
+          "lot": 1208162284,
+          "copper": 4208500,
+          "mean": 171568.1140150845,
+          "standardError": 220.19555545386854
+        },
+        {
+          "slot": "HEAD",
+          "item": 82903,
+          "lot": 1208112243,
+          "copper": 17182100,
+          "mean": 165244.60559281806,
+          "standardError": 224.13137668568447
+        },
+        {
+          "slot": "HEAD",
+          "item": 82903,
+          "lot": 1208137770,
+          "copper": 17182100,
+          "mean": 165522.11038161043,
+          "standardError": 215.81746287968548
+        },
+        {
+          "slot": "HEAD",
+          "item": 41344,
+          "lot": 1208191013,
+          "copper": 36240000,
+          "mean": 165329.5403673616,
+          "standardError": 215.82408013285962
+        },
+        {
+          "slot": "HEAD",
+          "item": 40942,
+          "lot": 1208185351,
+          "copper": 5126000,
+          "mean": 165479.38387429342,
+          "standardError": 215.7585328126503
+        },
+        {
+          "slot": "HEAD",
+          "item": 12612,
+          "lot": 1208181867,
+          "copper": 35408000,
+          "mean": 164882.75534556728,
+          "standardError": 221.41665965896627
+        },
+        {
+          "slot": "HEAD",
+          "item": 12410,
+          "lot": 1208090568,
+          "copper": 4500400,
+          "mean": 165407.3400175266,
+          "standardError": 222.3568902140956
+        },
+        {
+          "slot": "HEAD",
+          "item": 8092,
+          "lot": 1204383674,
+          "copper": 2500000,
+          "mean": 164882.75534556728,
+          "standardError": 221.41665965896627
+        },
+        {
+          "slot": "HEAD",
+          "item": 7934,
+          "lot": 1208091665,
+          "copper": 30732300,
+          "mean": 165027.93797879032,
+          "standardError": 221.5894372630467
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 237924,
+          "lot": 1208089523,
+          "copper": 5456200,
+          "mean": 175262.10950647443,
+          "standardError": 225.43657631546546
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 237924,
+          "lot": 1208167573,
+          "copper": 6178500,
+          "mean": 175740.45420800423,
+          "standardError": 222.98886674606806
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 237924,
+          "lot": 1208185020,
+          "copper": 5839900,
+          "mean": 175298.37636192716,
+          "standardError": 236.97499737995776
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 258941,
+          "lot": 1208566035,
+          "copper": 29500000,
+          "mean": 172750.01377038588,
+          "standardError": 224.1623294584622
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 171417,
+          "lot": 1205070437,
+          "copper": 99999800,
+          "mean": 170389.97446418044,
+          "standardError": 232.50035433285555
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 82920,
+          "lot": 1208181785,
+          "copper": 82853300,
+          "mean": 170836.60053785925,
+          "standardError": 228.21827614043684
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 82904,
+          "lot": 1208152808,
+          "copper": 2837200,
+          "mean": 170836.60053785925,
+          "standardError": 228.21827614043684
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 12610,
+          "lot": 1208152040,
+          "copper": 56861200,
+          "mean": 170018.87534684708,
+          "standardError": 232.0157098092275
+        },
+        {
+          "slot": "SHOULDER",
+          "item": 7918,
+          "lot": 1208111272,
+          "copper": 2002400,
+          "mean": 170593.038021817,
+          "standardError": 227.90308263898763
+        },
+        {
+          "slot": "BACK",
+          "item": 237435,
+          "lot": 1206933545,
+          "copper": 77773500,
+          "mean": 173838.31842389572,
+          "standardError": 238.3371216735376
+        },
+        {
+          "slot": "BACK",
+          "item": 173242,
+          "lot": 1206886786,
+          "copper": 39999800,
+          "mean": 172730.86933310915,
+          "standardError": 236.60759989230542
+        },
+        {
+          "slot": "BACK",
+          "item": 190929,
+          "lot": 1203981181,
+          "copper": 25000000,
+          "mean": 172484.38753819803,
+          "standardError": 236.30142178732453
+        },
+        {
+          "slot": "BACK",
+          "item": 7056,
+          "lot": 1209024823,
+          "copper": 47804000,
+          "mean": 172485.01594459632,
+          "standardError": 236.30021805403578
+        },
+        {
+          "slot": "BACK",
+          "item": 2584,
+          "lot": 1209017071,
+          "copper": 7255300,
+          "mean": 172484.98818198493,
+          "standardError": 236.30021893291553
+        },
+        {
+          "slot": "BACK",
+          "item": 2308,
+          "lot": 1206661982,
+          "copper": 8005200,
+          "mean": 172484.98818198493,
+          "standardError": 236.30021893291553
+        },
+        {
+          "slot": "BACK",
+          "item": 7276,
+          "lot": 1206664789,
+          "copper": 2581700,
+          "mean": 172484.98818198493,
+          "standardError": 236.30021893291553
+        },
+        {
+          "slot": "BACK",
+          "item": 245950,
+          "lot": 1205034855,
+          "copper": 5000100,
+          "mean": 172484.38753819803,
+          "standardError": 236.30142178732453
+        },
+        {
+          "slot": "CHEST",
+          "item": 237918,
+          "lot": 1208190854,
+          "copper": 6748700,
+          "mean": 168987.54573982276,
+          "standardError": 219.71094082191502
+        },
+        {
+          "slot": "CHEST",
+          "item": 237918,
+          "lot": 1208229904,
+          "copper": 5509500,
+          "mean": 169432.59605535952,
+          "standardError": 224.4310840208211
+        },
+        {
+          "slot": "CHEST",
+          "item": 123910,
+          "lot": 1208136978,
+          "copper": 67988100,
+          "mean": 164930.3802138746,
+          "standardError": 209.72506047462335
+        },
+        {
+          "slot": "CHEST",
+          "item": 151576,
+          "lot": 1205087058,
+          "copper": 99990000,
+          "mean": 164715.49468535188,
+          "standardError": 222.04105230000107
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207102821,
+          "copper": 2002300,
+          "mean": 164676.34076985467,
+          "standardError": 221.99498445322408
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329928,
+          "copper": 1000000,
+          "mean": 164676.34076985467,
+          "standardError": 221.99498445322408
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329933,
+          "copper": 1000000,
+          "mean": 164676.34076985467,
+          "standardError": 221.99498445322408
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329936,
+          "copper": 1000000,
+          "mean": 165150.40522031824,
+          "standardError": 228.5586341429372
+        },
+        {
+          "slot": "CHEST",
+          "item": 116427,
+          "lot": 1207329944,
+          "copper": 1000000,
+          "mean": 164676.34076985467,
+          "standardError": 221.99498445322408
+        },
+        {
+          "slot": "CHEST",
+          "item": 82921,
+          "lot": 1208170125,
+          "copper": 93680800,
+          "mean": 164596.85147969547,
+          "standardError": 221.88061343258022
+        },
+        {
+          "slot": "CHEST",
+          "item": 82905,
+          "lot": 1208131910,
+          "copper": 8516100,
+          "mean": 164629.1118986622,
+          "standardError": 221.92124619564606
+        },
+        {
+          "slot": "CHEST",
+          "item": 55040,
+          "lot": 1208189551,
+          "copper": 8645100,
+          "mean": 164596.85147969547,
+          "standardError": 221.88061343258022
+        },
+        {
+          "slot": "CHEST",
+          "item": 30765,
+          "lot": 1206904890,
+          "copper": 31344600,
+          "mean": 163975.72329301664,
+          "standardError": 207.65276312631764
+        },
+        {
+          "slot": "CHEST",
+          "item": 8094,
+          "lot": 1204377215,
+          "copper": 2500000,
+          "mean": 163975.72329301664,
+          "standardError": 207.65276312631764
+        },
+        {
+          "slot": "CHEST",
+          "item": 10421,
+          "lot": 1208182771,
+          "copper": 680300,
+          "mean": 163941.5965717881,
+          "standardError": 207.59372272123088
+        },
+        {
+          "slot": "CHEST",
+          "item": 58231,
+          "lot": 1204387117,
+          "copper": 2500000,
+          "mean": 163928.86074058365,
+          "standardError": 207.59416880769797
+        },
+        {
+          "slot": "CHEST",
+          "item": 58233,
+          "lot": 1204377913,
+          "copper": 2500000,
+          "mean": 163928.86074058365,
+          "standardError": 207.59416880769797
+        },
+        {
+          "slot": "CHEST",
+          "item": 58242,
+          "lot": 1204377654,
+          "copper": 3000000,
+          "mean": 163928.86074058365,
+          "standardError": 207.59416880769797
+        },
+        {
+          "slot": "CHEST",
+          "item": 58243,
+          "lot": 1204383182,
+          "copper": 2500000,
+          "mean": 163928.86074058365,
+          "standardError": 207.59416880769797
+        },
+        {
+          "slot": "CHEST",
+          "item": 58244,
+          "lot": 1204382375,
+          "copper": 2500000,
+          "mean": 163928.86074058365,
+          "standardError": 207.59416880769797
+        },
+        {
+          "slot": "CHEST",
+          "item": 58245,
+          "lot": 1204084003,
+          "copper": 5000100,
+          "mean": 163928.86074058365,
+          "standardError": 207.59416880769797
+        },
+        {
+          "slot": "WRIST",
+          "item": 237923,
+          "lot": 1208092580,
+          "copper": 5781400,
+          "mean": 174854.68746835046,
+          "standardError": 233.132292523675
+        },
+        {
+          "slot": "WRIST",
+          "item": 237923,
+          "lot": 1208160624,
+          "copper": 5670400,
+          "mean": 175357.75770229733,
+          "standardError": 223.94881108567682
+        },
+        {
+          "slot": "WRIST",
+          "item": 237923,
+          "lot": 1208291300,
+          "copper": 6160000,
+          "mean": 175415.34056563044,
+          "standardError": 224.0037287389348
+        },
+        {
+          "slot": "WRIST",
+          "item": 245344,
+          "lot": 1205849014,
+          "copper": 5550800,
+          "mean": 174971.73358638136,
+          "standardError": 234.143950102116
+        },
+        {
+          "slot": "WRIST",
+          "item": 222477,
+          "lot": 1208138999,
+          "copper": 5066100,
+          "mean": 173514.53253253305,
+          "standardError": 229.37659777452467
+        },
+        {
+          "slot": "WRIST",
+          "item": 164689,
+          "lot": 1208140074,
+          "copper": 23112300,
+          "mean": 172647.85719553338,
+          "standardError": 230.21816869498778
+        },
+        {
+          "slot": "WRIST",
+          "item": 161887,
+          "lot": 1208095242,
+          "copper": 4147400,
+          "mean": 172745.900351291,
+          "standardError": 219.00663372651832
+        },
+        {
+          "slot": "WRIST",
+          "item": 123917,
+          "lot": 1208153010,
+          "copper": 30000000,
+          "mean": 172647.85719553338,
+          "standardError": 230.21816869498778
+        },
+        {
+          "slot": "WRIST",
+          "item": 93547,
+          "lot": 1208131945,
+          "copper": 26585700,
+          "mean": 172295.03820263394,
+          "standardError": 227.13806989365605
+        },
+        {
+          "slot": "WRIST",
+          "item": 98863,
+          "lot": 1208182974,
+          "copper": 10518400,
+          "mean": 172295.03820263394,
+          "standardError": 227.13806989365605
+        },
+        {
+          "slot": "WRIST",
+          "item": 55025,
+          "lot": 1208121571,
+          "copper": 17368400,
+          "mean": 172255.07297447757,
+          "standardError": 222.55258961917366
+        },
+        {
+          "slot": "WRIST",
+          "item": 30771,
+          "lot": 1206891239,
+          "copper": 21755300,
+          "mean": 172511.59842641937,
+          "standardError": 217.88225220557902
+        },
+        {
+          "slot": "WRIST",
+          "item": 8090,
+          "lot": 1204372800,
+          "copper": 2500000,
+          "mean": 172511.59842641937,
+          "standardError": 217.88225220557902
+        },
+        {
+          "slot": "WRIST",
+          "item": 12408,
+          "lot": 1208912664,
+          "copper": 106900,
+          "mean": 172685.22776620332,
+          "standardError": 218.9347393248432
+        },
+        {
+          "slot": "WRIST",
+          "item": 2853,
+          "lot": 1208185190,
+          "copper": 1301300,
+          "mean": 172488.96217863724,
+          "standardError": 217.85543576404726
+        },
+        {
+          "slot": "HANDS",
+          "item": 237925,
+          "lot": 1208112490,
+          "copper": 5827800,
+          "mean": 174273.7347936658,
+          "standardError": 238.44555299193777
+        },
+        {
+          "slot": "HANDS",
+          "item": 237925,
+          "lot": 1208167375,
+          "copper": 6088700,
+          "mean": 174547.52228444774,
+          "standardError": 238.66077228140304
+        },
+        {
+          "slot": "HANDS",
+          "item": 222479,
+          "lot": 1208128824,
+          "copper": 28493100,
+          "mean": 170961.52390427332,
+          "standardError": 220.68419881659293
+        },
+        {
+          "slot": "HANDS",
+          "item": 161077,
+          "lot": 1204613473,
+          "copper": 5000000,
+          "mean": 170569.5665284236,
+          "standardError": 226.08283526331604
+        },
+        {
+          "slot": "HANDS",
+          "item": 161882,
+          "lot": 1208090276,
+          "copper": 9289500,
+          "mean": 169851.28037754647,
+          "standardError": 225.1689700580372
+        },
+        {
+          "slot": "HANDS",
+          "item": 37625,
+          "lot": 1203809921,
+          "copper": 998400,
+          "mean": 170780.57816818377,
+          "standardError": 228.69384259760562
+        },
+        {
+          "slot": "HANDS",
+          "item": 41356,
+          "lot": 1208137553,
+          "copper": 83760600,
+          "mean": 170220.25756140996,
+          "standardError": 229.6412504860456
+        },
+        {
+          "slot": "HANDS",
+          "item": 40952,
+          "lot": 1208099551,
+          "copper": 28476900,
+          "mean": 170079.83899789353,
+          "standardError": 215.5724514269123
+        },
+        {
+          "slot": "HANDS",
+          "item": 41127,
+          "lot": 1208112425,
+          "copper": 24170300,
+          "mean": 170220.25756140996,
+          "standardError": 229.6412504860456
+        },
+        {
+          "slot": "HANDS",
+          "item": 8091,
+          "lot": 1204373322,
+          "copper": 2500000,
+          "mean": 169568.52002573365,
+          "standardError": 217.41034883168678
+        },
+        {
+          "slot": "WAIST",
+          "item": 237919,
+          "lot": 1208167824,
+          "copper": 5824400,
+          "mean": 175961.900292604,
+          "standardError": 230.82541352754484
+        },
+        {
+          "slot": "WAIST",
+          "item": 237468,
+          "lot": 1207944333,
+          "copper": 99998700,
+          "mean": 172705.56269818853,
+          "standardError": 226.77997573792206
+        },
+        {
+          "slot": "WAIST",
+          "item": 30777,
+          "lot": 1206880269,
+          "copper": 42640200,
+          "mean": 170812.87669202432,
+          "standardError": 224.421020328278
+        },
+        {
+          "slot": "WAIST",
+          "item": 8088,
+          "lot": 1204373698,
+          "copper": 2500000,
+          "mean": 170812.87669202432,
+          "standardError": 224.421020328278
+        },
+        {
+          "slot": "WAIST",
+          "item": 2851,
+          "lot": 1208182507,
+          "copper": 713700,
+          "mean": 170794.0470816306,
+          "standardError": 224.3924124550104
+        },
+        {
+          "slot": "LEGS",
+          "item": 237922,
+          "lot": 1208190428,
+          "copper": 5148000,
+          "mean": 171226.07581606228,
+          "standardError": 224.8796832424591
+        },
+        {
+          "slot": "LEGS",
+          "item": 161895,
+          "lot": 1204962461,
+          "copper": 21442300,
+          "mean": 165427.63223118053,
+          "standardError": 217.70124858989809
+        },
+        {
+          "slot": "LEGS",
+          "item": 116425,
+          "lot": 1207104542,
+          "copper": 4000000,
+          "mean": 165518.4781533024,
+          "standardError": 217.8027039658097
+        },
+        {
+          "slot": "LEGS",
+          "item": 12614,
+          "lot": 1208138166,
+          "copper": 46018900,
+          "mean": 164949.18706530714,
+          "standardError": 217.11653894040194
+        },
+        {
+          "slot": "LEGS",
+          "item": 8093,
+          "lot": 1204378091,
+          "copper": 2500000,
+          "mean": 164777.03623518153,
+          "standardError": 216.88994314397794
+        },
+        {
+          "slot": "LEGS",
+          "item": 7921,
+          "lot": 1208183057,
+          "copper": 11972900,
+          "mean": 164863.11165024407,
+          "standardError": 217.00324104218984
+        },
+        {
+          "slot": "LEGS",
+          "item": 2852,
+          "lot": 1208091873,
+          "copper": 2519000,
+          "mean": 164739.26413828274,
+          "standardError": 216.84834088912498
+        },
+        {
+          "slot": "LEGS",
+          "item": 39,
+          "lot": 1204378172,
+          "copper": 2500000,
+          "mean": 164739.26297068284,
+          "standardError": 216.8483470440489
+        },
+        {
+          "slot": "LEGS",
+          "item": 44,
+          "lot": 1204387199,
+          "copper": 2500000,
+          "mean": 164739.26297068284,
+          "standardError": 216.8483470440489
+        },
+        {
+          "slot": "LEGS",
+          "item": 6121,
+          "lot": 1204383664,
+          "copper": 2500000,
+          "mean": 164739.26297068284,
+          "standardError": 216.8483470440489
+        },
+        {
+          "slot": "LEGS",
+          "item": 23474,
+          "lot": 1204390810,
+          "copper": 2500000,
+          "mean": 164739.26297068284,
+          "standardError": 216.8483470440489
+        },
+        {
+          "slot": "LEGS",
+          "item": 23477,
+          "lot": 1204386927,
+          "copper": 3000000,
+          "mean": 164739.26297068284,
+          "standardError": 216.8483470440489
+        },
+        {
+          "slot": "FEET",
+          "item": 237917,
+          "lot": 1208091401,
+          "copper": 4941100,
+          "mean": 172036.85709084582,
+          "standardError": 230.2082295970978
+        },
+        {
+          "slot": "FEET",
+          "item": 222471,
+          "lot": 1208190933,
+          "copper": 19045000,
+          "mean": 169962.66098793142,
+          "standardError": 224.79563354546997
+        },
+        {
+          "slot": "FEET",
+          "item": 171375,
+          "lot": 1208189318,
+          "copper": 36082500,
+          "mean": 168583.04687126682,
+          "standardError": 220.4289365041982
+        },
+        {
+          "slot": "FEET",
+          "item": 12611,
+          "lot": 1208162851,
+          "copper": 50881300,
+          "mean": 168498.82337939244,
+          "standardError": 216.87845465425386
+        },
+        {
+          "slot": "FEET",
+          "item": 8089,
+          "lot": 1204377344,
+          "copper": 2500000,
+          "mean": 168498.82337939244,
+          "standardError": 216.87845465425386
+        },
+        {
+          "slot": "FEET",
+          "item": 7933,
+          "lot": 1208112565,
+          "copper": 22760100,
+          "mean": 168626.07903661093,
+          "standardError": 217.01550947974627
+        },
+        {
+          "slot": "FEET",
+          "item": 3469,
+          "lot": 1208182904,
+          "copper": 13046000,
+          "mean": 168469.36576992166,
+          "standardError": 216.82921063349153
+        },
+        {
+          "slot": "FEET",
+          "item": 40,
+          "lot": 1204378299,
+          "copper": 3000000,
+          "mean": 168469.36576992166,
+          "standardError": 216.82921063349153
+        },
+        {
+          "slot": "FEET",
+          "item": 43,
+          "lot": 1204386725,
+          "copper": 2500000,
+          "mean": 168469.36576992166,
+          "standardError": 216.82921063349153
+        },
+        {
+          "slot": "FEET",
+          "item": 6122,
+          "lot": 1204383447,
+          "copper": 2500000,
+          "mean": 168469.36576992166,
+          "standardError": 216.82921063349153
+        },
+        {
+          "slot": "FEET",
+          "item": 23475,
+          "lot": 1204383012,
+          "copper": 2500000,
+          "mean": 168469.36576992166,
+          "standardError": 216.82921063349153
+        },
+        {
+          "slot": "FEET",
+          "item": 52533,
+          "lot": 1204377971,
+          "copper": 2500000,
+          "mean": 168469.36576992166,
+          "standardError": 216.82921063349153
+        }
+      ]
+    }
+  }
+}

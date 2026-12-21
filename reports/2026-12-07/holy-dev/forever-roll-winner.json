@@ -1,0 +1,14 @@
+{
+  "baseline": 571.6932416466618,
+  "dps": 584.2711286673882,
+  "gain": 12.577887020726385,
+  "error": 0.8492283937053358,
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "item": {
+    "id": 11118,
+    "randomSuffix": 13093
+  },
+  "samples": 750,
+  "directMatchesInjected": true,
+  "availableByDefault": false
+}

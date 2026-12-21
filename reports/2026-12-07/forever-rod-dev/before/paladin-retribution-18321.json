@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "91ed45dc92897aa42f17d8132967d13134da0ecd",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 533.7153464364019,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 18520
+        },
+        "name": "Barbarous Blade",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "King Gordok",
+            "npcId": 11501,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 883.3560332604903,
+    "gain": 349.64068682408845,
+    "gainPerGold": null,
+    "gainStandardError": 1.7614491846492
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 10,
+  "simulationFights": 7500,
+  "locations": [
+    "dire-maul"
+  ],
+  "domainExhausted": true,
+  "visited": 10,
+  "domainSize": "10",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

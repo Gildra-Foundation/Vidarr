@@ -1,0 +1,6076 @@
+{
+  "peak": 2,
+  "peakSearch": 2,
+  "elapsed": 600323,
+  "rows": [
+    {
+      "spec": 268,
+      "created": 5,
+      "progress": [
+        {
+          "ms": 1513,
+          "phase": "sources",
+          "completed": 0,
+          "total": 10
+        },
+        {
+          "ms": 4103,
+          "phase": "sources",
+          "completed": 1,
+          "total": 10
+        },
+        {
+          "ms": 5751,
+          "phase": "sources",
+          "completed": 2,
+          "total": 10
+        },
+        {
+          "ms": 7827,
+          "phase": "sources",
+          "completed": 3,
+          "total": 10
+        },
+        {
+          "ms": 10583,
+          "phase": "sources",
+          "completed": 4,
+          "total": 10
+        },
+        {
+          "ms": 12038,
+          "phase": "sources",
+          "completed": 5,
+          "total": 10
+        },
+        {
+          "ms": 14404,
+          "phase": "sources",
+          "completed": 6,
+          "total": 10
+        },
+        {
+          "ms": 15382,
+          "phase": "sources",
+          "completed": 7,
+          "total": 10
+        },
+        {
+          "ms": 18225,
+          "phase": "sources",
+          "completed": 8,
+          "total": 10
+        },
+        {
+          "ms": 22090,
+          "phase": "sources",
+          "completed": 9,
+          "total": 10
+        },
+        {
+          "ms": 23728,
+          "phase": "rewards",
+          "completed": 0,
+          "total": 1
+        },
+        {
+          "ms": 25474,
+          "phase": "rewards",
+          "completed": 128,
+          "total": 182
+        },
+        {
+          "ms": 25600,
+          "phase": "rewards",
+          "completed": 182,
+          "total": 182
+        },
+        {
+          "ms": 25734,
+          "phase": "simulating",
+          "completed": 0,
+          "total": 245
+        },
+        {
+          "ms": 25735,
+          "phase": "simulating",
+          "completed": 1,
+          "total": 245
+        },
+        {
+          "ms": 36218,
+          "phase": "simulating",
+          "completed": 2,
+          "total": 245
+        },
+        {
+          "ms": 36231,
+          "phase": "simulating",
+          "completed": 3,
+          "total": 245
+        },
+        {
+          "ms": 43864,
+          "phase": "simulating",
+          "completed": 4,
+          "total": 245
+        },
+        {
+          "ms": 44155,
+          "phase": "simulating",
+          "completed": 5,
+          "total": 245
+        },
+        {
+          "ms": 51542,
+          "phase": "simulating",
+          "completed": 6,
+          "total": 245
+        },
+        {
+          "ms": 56758,
+          "phase": "simulating",
+          "completed": 7,
+          "total": 245
+        },
+        {
+          "ms": 56759,
+          "phase": "simulating",
+          "completed": 8,
+          "total": 245
+        },
+        {
+          "ms": 62603,
+          "phase": "simulating",
+          "completed": 9,
+          "total": 245
+        },
+        {
+          "ms": 64015,
+          "phase": "simulating",
+          "completed": 10,
+          "total": 245
+        },
+        {
+          "ms": 70394,
+          "phase": "simulating",
+          "completed": 11,
+          "total": 245
+        },
+        {
+          "ms": 71627,
+          "phase": "simulating",
+          "completed": 12,
+          "total": 245
+        },
+        {
+          "ms": 78103,
+          "phase": "simulating",
+          "completed": 13,
+          "total": 245
+        },
+        {
+          "ms": 83412,
+          "phase": "simulating",
+          "completed": 14,
+          "total": 245
+        },
+        {
+          "ms": 83413,
+          "phase": "simulating",
+          "completed": 15,
+          "total": 245
+        },
+        {
+          "ms": 88701,
+          "phase": "simulating",
+          "completed": 16,
+          "total": 245
+        },
+        {
+          "ms": 90600,
+          "phase": "simulating",
+          "completed": 17,
+          "total": 245
+        },
+        {
+          "ms": 96154,
+          "phase": "simulating",
+          "completed": 18,
+          "total": 245
+        },
+        {
+          "ms": 98038,
+          "phase": "simulating",
+          "completed": 19,
+          "total": 245
+        },
+        {
+          "ms": 103596,
+          "phase": "simulating",
+          "completed": 20,
+          "total": 245
+        },
+        {
+          "ms": 110247,
+          "phase": "simulating",
+          "completed": 21,
+          "total": 245
+        },
+        {
+          "ms": 110248,
+          "phase": "simulating",
+          "completed": 22,
+          "total": 245
+        },
+        {
+          "ms": 117212,
+          "phase": "simulating",
+          "completed": 23,
+          "total": 245
+        },
+        {
+          "ms": 117418,
+          "phase": "simulating",
+          "completed": 24,
+          "total": 245
+        },
+        {
+          "ms": 124940,
+          "phase": "simulating",
+          "completed": 25,
+          "total": 245
+        },
+        {
+          "ms": 125085,
+          "phase": "simulating",
+          "completed": 26,
+          "total": 245
+        },
+        {
+          "ms": 132554,
+          "phase": "simulating",
+          "completed": 27,
+          "total": 245
+        },
+        {
+          "ms": 139969,
+          "phase": "simulating",
+          "completed": 28,
+          "total": 245
+        },
+        {
+          "ms": 139971,
+          "phase": "simulating",
+          "completed": 29,
+          "total": 245
+        },
+        {
+          "ms": 146351,
+          "phase": "simulating",
+          "completed": 30,
+          "total": 245
+        },
+        {
+          "ms": 147295,
+          "phase": "simulating",
+          "completed": 31,
+          "total": 245
+        },
+        {
+          "ms": 153927,
+          "phase": "simulating",
+          "completed": 32,
+          "total": 245
+        },
+        {
+          "ms": 154796,
+          "phase": "simulating",
+          "completed": 33,
+          "total": 245
+        },
+        {
+          "ms": 161507,
+          "phase": "simulating",
+          "completed": 34,
+          "total": 245
+        },
+        {
+          "ms": 169216,
+          "phase": "simulating",
+          "completed": 35,
+          "total": 245
+        },
+        {
+          "ms": 169218,
+          "phase": "simulating",
+          "completed": 36,
+          "total": 245
+        },
+        {
+          "ms": 176599,
+          "phase": "simulating",
+          "completed": 37,
+          "total": 245
+        },
+        {
+          "ms": 176964,
+          "phase": "simulating",
+          "completed": 38,
+          "total": 245
+        },
+        {
+          "ms": 184533,
+          "phase": "simulating",
+          "completed": 39,
+          "total": 245
+        },
+        {
+          "ms": 184664,
+          "phase": "simulating",
+          "completed": 40,
+          "total": 245
+        },
+        {
+          "ms": 192500,
+          "phase": "simulating",
+          "completed": 41,
+          "total": 245
+        },
+        {
+          "ms": 203484,
+          "phase": "simulating",
+          "completed": 42,
+          "total": 245
+        },
+        {
+          "ms": 203485,
+          "phase": "simulating",
+          "completed": 43,
+          "total": 245
+        },
+        {
+          "ms": 211887,
+          "phase": "simulating",
+          "completed": 44,
+          "total": 245
+        },
+        {
+          "ms": 212634,
+          "phase": "simulating",
+          "completed": 45,
+          "total": 245
+        },
+        {
+          "ms": 220227,
+          "phase": "simulating",
+          "completed": 46,
+          "total": 245
+        },
+        {
+          "ms": 220825,
+          "phase": "simulating",
+          "completed": 47,
+          "total": 245
+        },
+        {
+          "ms": 228523,
+          "phase": "simulating",
+          "completed": 48,
+          "total": 245
+        },
+        {
+          "ms": 234789,
+          "phase": "simulating",
+          "completed": 49,
+          "total": 245
+        },
+        {
+          "ms": 234790,
+          "phase": "simulating",
+          "completed": 50,
+          "total": 245
+        },
+        {
+          "ms": 241795,
+          "phase": "simulating",
+          "completed": 51,
+          "total": 245
+        },
+        {
+          "ms": 243837,
+          "phase": "simulating",
+          "completed": 52,
+          "total": 245
+        },
+        {
+          "ms": 251677,
+          "phase": "simulating",
+          "completed": 53,
+          "total": 245
+        },
+        {
+          "ms": 253242,
+          "phase": "simulating",
+          "completed": 54,
+          "total": 245
+        },
+        {
+          "ms": 261498,
+          "phase": "simulating",
+          "completed": 55,
+          "total": 245
+        },
+        {
+          "ms": 269312,
+          "phase": "simulating",
+          "completed": 56,
+          "total": 245
+        },
+        {
+          "ms": 269316,
+          "phase": "simulating",
+          "completed": 57,
+          "total": 245
+        },
+        {
+          "ms": 276641,
+          "phase": "simulating",
+          "completed": 58,
+          "total": 245
+        },
+        {
+          "ms": 280500,
+          "phase": "simulating",
+          "completed": 59,
+          "total": 245
+        },
+        {
+          "ms": 286889,
+          "phase": "simulating",
+          "completed": 60,
+          "total": 245
+        },
+        {
+          "ms": 289426,
+          "phase": "simulating",
+          "completed": 61,
+          "total": 245
+        },
+        {
+          "ms": 297927,
+          "phase": "simulating",
+          "completed": 62,
+          "total": 245
+        },
+        {
+          "ms": 305830,
+          "phase": "simulating",
+          "completed": 63,
+          "total": 245
+        },
+        {
+          "ms": 305832,
+          "phase": "simulating",
+          "completed": 64,
+          "total": 245
+        },
+        {
+          "ms": 312295,
+          "phase": "simulating",
+          "completed": 65,
+          "total": 245
+        },
+        {
+          "ms": 315038,
+          "phase": "simulating",
+          "completed": 66,
+          "total": 245
+        },
+        {
+          "ms": 321807,
+          "phase": "simulating",
+          "completed": 67,
+          "total": 245
+        },
+        {
+          "ms": 324304,
+          "phase": "simulating",
+          "completed": 68,
+          "total": 245
+        },
+        {
+          "ms": 329729,
+          "phase": "simulating",
+          "completed": 69,
+          "total": 245
+        },
+        {
+          "ms": 338222,
+          "phase": "simulating",
+          "completed": 70,
+          "total": 245
+        },
+        {
+          "ms": 338224,
+          "phase": "simulating",
+          "completed": 71,
+          "total": 245
+        },
+        {
+          "ms": 347817,
+          "phase": "simulating",
+          "completed": 72,
+          "total": 245
+        },
+        {
+          "ms": 348332,
+          "phase": "simulating",
+          "completed": 73,
+          "total": 245
+        },
+        {
+          "ms": 357983,
+          "phase": "simulating",
+          "completed": 74,
+          "total": 245
+        },
+        {
+          "ms": 359172,
+          "phase": "simulating",
+          "completed": 75,
+          "total": 245
+        },
+        {
+          "ms": 367433,
+          "phase": "simulating",
+          "completed": 76,
+          "total": 245
+        },
+        {
+          "ms": 377183,
+          "phase": "simulating",
+          "completed": 77,
+          "total": 245
+        },
+        {
+          "ms": 377184,
+          "phase": "simulating",
+          "completed": 78,
+          "total": 245
+        },
+        {
+          "ms": 382925,
+          "phase": "simulating",
+          "completed": 79,
+          "total": 245
+        },
+        {
+          "ms": 386522,
+          "phase": "simulating",
+          "completed": 80,
+          "total": 245
+        },
+        {
+          "ms": 392877,
+          "phase": "simulating",
+          "completed": 81,
+          "total": 245
+        },
+        {
+          "ms": 395924,
+          "phase": "simulating",
+          "completed": 82,
+          "total": 245
+        },
+        {
+          "ms": 401667,
+          "phase": "simulating",
+          "completed": 83,
+          "total": 245
+        },
+        {
+          "ms": 410290,
+          "phase": "simulating",
+          "completed": 84,
+          "total": 245
+        },
+        {
+          "ms": 410291,
+          "phase": "simulating",
+          "completed": 85,
+          "total": 245
+        },
+        {
+          "ms": 419428,
+          "phase": "simulating",
+          "completed": 86,
+          "total": 245
+        },
+        {
+          "ms": 419429,
+          "phase": "simulating",
+          "completed": 87,
+          "total": 245
+        },
+        {
+          "ms": 426576,
+          "phase": "simulating",
+          "completed": 88,
+          "total": 245
+        },
+        {
+          "ms": 429456,
+          "phase": "simulating",
+          "completed": 89,
+          "total": 245
+        },
+        {
+          "ms": 435342,
+          "phase": "simulating",
+          "completed": 90,
+          "total": 245
+        },
+        {
+          "ms": 447683,
+          "phase": "simulating",
+          "completed": 91,
+          "total": 245
+        },
+        {
+          "ms": 447684,
+          "phase": "simulating",
+          "completed": 92,
+          "total": 245
+        },
+        {
+          "ms": 458104,
+          "phase": "simulating",
+          "completed": 93,
+          "total": 245
+        },
+        {
+          "ms": 458105,
+          "phase": "simulating",
+          "completed": 94,
+          "total": 245
+        },
+        {
+          "ms": 466050,
+          "phase": "simulating",
+          "completed": 95,
+          "total": 245
+        },
+        {
+          "ms": 467610,
+          "phase": "simulating",
+          "completed": 96,
+          "total": 245
+        },
+        {
+          "ms": 474284,
+          "phase": "simulating",
+          "completed": 97,
+          "total": 245
+        },
+        {
+          "ms": 483779,
+          "phase": "simulating",
+          "completed": 98,
+          "total": 245
+        },
+        {
+          "ms": 483782,
+          "phase": "simulating",
+          "completed": 99,
+          "total": 245
+        },
+        {
+          "ms": 493921,
+          "phase": "simulating",
+          "completed": 100,
+          "total": 245
+        },
+        {
+          "ms": 493922,
+          "phase": "simulating",
+          "completed": 101,
+          "total": 245
+        },
+        {
+          "ms": 499158,
+          "phase": "simulating",
+          "completed": 102,
+          "total": 245
+        },
+        {
+          "ms": 499717,
+          "phase": "simulating",
+          "completed": 103,
+          "total": 245
+        },
+        {
+          "ms": 508844,
+          "phase": "simulating",
+          "completed": 104,
+          "total": 245
+        },
+        {
+          "ms": 518794,
+          "phase": "simulating",
+          "completed": 105,
+          "total": 105
+        }
+      ],
+      "fights": [
+        [
+          31693,
+          4523,
+          201
+        ],
+        [
+          31630,
+          4598,
+          201
+        ],
+        [
+          39643,
+          4218,
+          201
+        ],
+        [
+          39742,
+          4411,
+          201
+        ],
+        [
+          47085,
+          4454,
+          201
+        ],
+        [
+          47603,
+          4603,
+          201
+        ],
+        [
+          52206,
+          4550,
+          201
+        ],
+        [
+          58255,
+          4346,
+          201
+        ],
+        [
+          59748,
+          4265,
+          201
+        ],
+        [
+          65916,
+          4473,
+          201
+        ],
+        [
+          67346,
+          4274,
+          201
+        ],
+        [
+          73585,
+          4516,
+          201
+        ],
+        [
+          74919,
+          4263,
+          201
+        ],
+        [
+          79182,
+          4226,
+          201
+        ],
+        [
+          84311,
+          4388,
+          201
+        ],
+        [
+          86311,
+          4285,
+          201
+        ],
+        [
+          91768,
+          4383,
+          201
+        ],
+        [
+          93660,
+          4376,
+          201
+        ],
+        [
+          99356,
+          4238,
+          201
+        ],
+        [
+          101241,
+          4262,
+          201
+        ],
+        [
+          105503,
+          4741,
+          201
+        ],
+        [
+          113132,
+          4078,
+          201
+        ],
+        [
+          113397,
+          4019,
+          201
+        ],
+        [
+          120623,
+          4315,
+          201
+        ],
+        [
+          120820,
+          4263,
+          201
+        ],
+        [
+          128352,
+          4199,
+          201
+        ],
+        [
+          128345,
+          4324,
+          201
+        ],
+        [
+          135723,
+          4241,
+          201
+        ],
+        [
+          142332,
+          4017,
+          201
+        ],
+        [
+          143243,
+          4050,
+          201
+        ],
+        [
+          149620,
+          4305,
+          201
+        ],
+        [
+          150580,
+          4214,
+          201
+        ],
+        [
+          157185,
+          4319,
+          201
+        ],
+        [
+          157973,
+          4286,
+          201
+        ],
+        [
+          164892,
+          4321,
+          201
+        ],
+        [
+          172325,
+          4269,
+          201
+        ],
+        [
+          172690,
+          4271,
+          201
+        ],
+        [
+          179958,
+          4572,
+          201
+        ],
+        [
+          180076,
+          4587,
+          201
+        ],
+        [
+          188210,
+          4287,
+          201
+        ],
+        [
+          188142,
+          4384,
+          201
+        ],
+        [
+          196413,
+          7065,
+          201
+        ],
+        [
+          206907,
+          4977,
+          201
+        ],
+        [
+          207619,
+          5012,
+          201
+        ],
+        [
+          215419,
+          4805,
+          201
+        ],
+        [
+          216213,
+          4610,
+          201
+        ],
+        [
+          223607,
+          4913,
+          201
+        ],
+        [
+          224115,
+          5042,
+          201
+        ],
+        [
+          229158,
+          5627,
+          201
+        ],
+        [
+          236678,
+          5115,
+          201
+        ],
+        [
+          238589,
+          5244,
+          201
+        ],
+        [
+          246251,
+          5424,
+          201
+        ],
+        [
+          247930,
+          5308,
+          201
+        ],
+        [
+          255326,
+          6168,
+          201
+        ],
+        [
+          257658,
+          5561,
+          201
+        ],
+        [
+          263219,
+          6090,
+          201
+        ],
+        [
+          270409,
+          6228,
+          201
+        ],
+        [
+          274175,
+          6323,
+          201
+        ],
+        [
+          281758,
+          5128,
+          201
+        ],
+        [
+          284635,
+          4788,
+          201
+        ],
+        [
+          291665,
+          6258,
+          201
+        ],
+        [
+          294512,
+          5775,
+          201
+        ],
+        [
+          300287,
+          5540,
+          201
+        ],
+        [
+          307258,
+          5032,
+          201
+        ],
+        [
+          309667,
+          5367,
+          201
+        ],
+        [
+          316253,
+          5552,
+          201
+        ],
+        [
+          318720,
+          5581,
+          201
+        ],
+        [
+          325347,
+          4380,
+          201
+        ],
+        [
+          327488,
+          5106,
+          201
+        ],
+        [
+          332594,
+          5626,
+          201
+        ],
+        [
+          341810,
+          6005,
+          201
+        ],
+        [
+          342995,
+          5332,
+          201
+        ],
+        [
+          351749,
+          6231,
+          201
+        ],
+        [
+          353001,
+          6167,
+          201
+        ],
+        [
+          361954,
+          5475,
+          201
+        ],
+        [
+          362948,
+          6003,
+          201
+        ],
+        [
+          371632,
+          5549,
+          201
+        ],
+        [
+          377536,
+          5384,
+          201
+        ],
+        [
+          381229,
+          5290,
+          201
+        ],
+        [
+          387324,
+          5550,
+          201
+        ],
+        [
+          390437,
+          5485,
+          201
+        ],
+        [
+          395922,
+          5742,
+          201
+        ],
+        [
+          397426,
+          6310,
+          201
+        ],
+        [
+          404914,
+          5374,
+          201
+        ],
+        [
+          411837,
+          4739,
+          201
+        ],
+        [
+          414223,
+          5202,
+          201
+        ],
+        [
+          421256,
+          5318,
+          201
+        ],
+        [
+          423489,
+          5964,
+          201
+        ],
+        [
+          429453,
+          5887,
+          201
+        ],
+        [
+          430992,
+          5109,
+          201
+        ],
+        [
+          439699,
+          7982,
+          201
+        ],
+        [
+          447684,
+          6825,
+          201
+        ],
+        [
+          451649,
+          6452,
+          201
+        ],
+        [
+          460113,
+          5934,
+          201
+        ],
+        [
+          462386,
+          5221,
+          201
+        ],
+        [
+          469572,
+          4708,
+          201
+        ],
+        [
+          471345,
+          4967,
+          201
+        ],
+        [
+          478524,
+          5250,
+          201
+        ],
+        [
+          484025,
+          5124,
+          201
+        ],
+        [
+          487981,
+          5939,
+          201
+        ],
+        [
+          493922,
+          5233,
+          201
+        ],
+        [
+          493946,
+          5768,
+          201
+        ],
+        [
+          503323,
+          5519,
+          201
+        ],
+        [
+          503640,
+          5549,
+          201
+        ],
+        [
+          513262,
+          5529,
+          201
+        ]
+      ],
+      "attempts": [
+        {
+          "ms": 31630,
+          "profile": "[redacted]",
+          "item": 0
+        },
+        {
+          "ms": 31693,
+          "profile": "[redacted]",
+          "item": 0
+        },
+        {
+          "ms": 39643,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 0
+        },
+        {
+          "ms": 39742,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 0
+        },
+        {
+          "ms": 47085,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 0
+        },
+        {
+          "ms": 47603,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 0
+        },
+        {
+          "ms": 52206,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 0
+        },
+        {
+          "ms": 58255,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 59748,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 65916,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 67346,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 73585,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 74919,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 79182,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 84311,
+          "profile": "[redacted]",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 86311,
+          "profile": "[redacted]",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 91768,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 93660,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 99356,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 101241,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 105503,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 113132,
+          "profile": "[redacted]",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 113397,
+          "profile": "[redacted]",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 120623,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 120820,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 128345,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 128352,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 135723,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 142332,
+          "profile": "[redacted]",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 143243,
+          "profile": "[redacted]",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 149620,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 150580,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 157185,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 157973,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 164892,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 172325,
+          "profile": "[redacted]",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 172690,
+          "profile": "[redacted]",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 179958,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 180076,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 188142,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 188210,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 196413,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 206907,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 207619,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 215419,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 216213,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 223607,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 224115,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 229158,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 236678,
+          "profile": "[redacted]",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 238589,
+          "profile": "[redacted]",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 246251,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 247930,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 255326,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 257658,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 263219,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 270409,
+          "profile": "[redacted]",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 274175,
+          "profile": "[redacted]",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 281758,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 284635,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 291665,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 294512,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 300287,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 307258,
+          "profile": "[redacted]",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 309667,
+          "profile": "[redacted]",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 316253,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 318720,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 325347,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 327488,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 332594,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 341810,
+          "profile": "[redacted]",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 342995,
+          "profile": "[redacted]",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 351749,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 353001,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 361954,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 362948,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 371632,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 377536,
+          "profile": "[redacted]",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 381229,
+          "profile": "[redacted]",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 387324,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 390437,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 395922,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 397426,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 404914,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 411837,
+          "profile": "[redacted]",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 414223,
+          "profile": "[redacted]",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 421256,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 423489,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 429453,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 430992,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 439699,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 447684,
+          "profile": "[redacted]",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 451649,
+          "profile": "[redacted]",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 460113,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 462386,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 469572,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 471345,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 478524,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 484025,
+          "profile": "[redacted]",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 487981,
+          "profile": "[redacted]",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 493922,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 493946,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 503323,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 503640,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 513262,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251153,
+          "slot": "feet"
+        }
+      ],
+      "status": {
+        "catalog_200": 487,
+        "blizzard_200": 64,
+        "other_200": 5,
+        "fights_201": 105
+      },
+      "start": 8,
+      "initial": "running",
+      "end": 518801,
+      "terminal": "completed",
+      "error": null,
+      "observed": 519080,
+      "coverage": {
+        "executions": 105,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 78,
+        "simulations": 105,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "targets": [
+        {
+          "activity": "den-of-nalorakk:mythic-plus:10",
+          "encounter": 2776,
+          "item": 251148,
+          "slot": "FINGER_1",
+          "eligible": false,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.03524488239629,
+                "profile": "[redacted]",
+                "dtps": 8633.829719089046,
+                "healing": 9238.528275364642,
+                "absorption": 2892.245548092542,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 56.748392819817084,
+                "profile": "[redacted]",
+                "dtps": 19906.31914937444,
+                "healing": 19698.93070966668,
+                "absorption": 6434.316550497601,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 30440.85827623041,
+                "healing": 28114.152718295663,
+                "absorption": 8175.507971299364,
+                "dtpsStandardError": 30.07565712527267,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "higher",
+              "delta": 465.542075661765,
+              "margin": 163.30301346382524
+            },
+            {
+              "kind": "uncertain",
+              "delta": 151.073481790394,
+              "margin": 225.46215750379966
+            },
+            {
+              "kind": "higher",
+              "delta": 580.8545598445526,
+              "margin": 117.00867000149653
+            }
+          ],
+          "gain": 336,
+          "before": 1089499.8073631343,
+          "after": 1103634.0275418716,
+          "percent": 1.2973127744690283
+        },
+        {
+          "activity": "den-of-nalorakk:mythic-plus:10",
+          "encounter": 2777,
+          "item": 251153,
+          "slot": "FEET",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 40.389251329288065,
+                "profile": "[redacted]",
+                "dtps": 8093.148007090321,
+                "healing": 8737.283867304199,
+                "absorption": 2913.359289073606,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 56.93043212339765,
+                "profile": "[redacted]",
+                "dtps": 19495.05651895651,
+                "healing": 19452.451270772144,
+                "absorption": 6808.156579063362,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29888.694019758987,
+                "healing": 28029.62495158932,
+                "absorption": 8433.135656257613,
+                "dtpsStandardError": 29.44169912579765,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": -75.1396363369604,
+              "margin": 160.0768660997331
+            },
+            {
+              "kind": "lower",
+              "delta": -260.1891486275381,
+              "margin": 225.8189545388176
+            },
+            {
+              "kind": "uncertain",
+              "delta": 28.6903033731287,
+              "margin": 115.76611232252547
+            }
+          ],
+          "gain": 447,
+          "before": 1089499.8073631343,
+          "after": 1093055.3363789534,
+          "percent": 0.3263450798054235
+        },
+        {
+          "activity": "den-of-nalorakk:mythic-plus:10",
+          "encounter": 2776,
+          "item": 251148,
+          "slot": "FINGER_2",
+          "eligible": false,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.93995429836062,
+                "profile": "[redacted]",
+                "dtps": 8496.378538090423,
+                "healing": 9108.554019133586,
+                "absorption": 2865.130908991318,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 58.07970278175875,
+                "profile": "[redacted]",
+                "dtps": 19992.33898784122,
+                "healing": 19760.122999751246,
+                "absorption": 6507.885055802062,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 30462.229942265847,
+                "healing": 28091.07126825829,
+                "absorption": 8187.214833402206,
+                "dtpsStandardError": 30.452651952499046,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "higher",
+              "delta": 328.0908946631416,
+              "margin": 165.0762439191153
+            },
+            {
+              "kind": "higher",
+              "delta": 237.0933202571723,
+              "margin": 228.07152502920533
+            },
+            {
+              "kind": "higher",
+              "delta": 602.2262258799892,
+              "margin": 117.74757986286022
+            }
+          ],
+          "gain": 287,
+          "before": 1089499.8073631343,
+          "after": 1095742.5493386185,
+          "percent": 0.572991563035985
+        },
+        {
+          "activity": "den-of-nalorakk:mythic-plus:10",
+          "encounter": 2776,
+          "item": 251146,
+          "slot": "SHOULDER",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.565567155332566,
+                "profile": "[redacted]",
+                "dtps": 8239.991793442512,
+                "healing": 8878.731573512594,
+                "absorption": 2839.524645063247,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 57.84029410340319,
+                "profile": "[redacted]",
+                "dtps": 19876.794591424226,
+                "healing": 19667.56201826889,
+                "absorption": 6436.9035865943315,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29923.905866021854,
+                "healing": 27625.75767664822,
+                "absorption": 8155.742784749093,
+                "dtpsStandardError": 29.744442292994528,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": 71.70415001523088,
+              "margin": 164.34244511878035
+            },
+            {
+              "kind": "uncertain",
+              "delta": 121.54892384017876,
+              "margin": 227.60228401962846
+            },
+            {
+              "kind": "uncertain",
+              "delta": 63.902149635996466,
+              "margin": 116.35948893023136
+            }
+          ],
+          "gain": 317,
+          "before": 1089499.8073631343,
+          "after": 1096559.0594352721,
+          "percent": 0.6479351372464137
+        },
+        {
+          "activity": "murder-row:mythic-plus:10",
+          "encounter": 2681,
+          "item": 251135,
+          "slot": "WRIST",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 40.945336980279954,
+                "profile": "[redacted]",
+                "dtps": 8170.513025862899,
+                "healing": 8821.69218141115,
+                "absorption": 2821.7911715034943,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 60.901188549135505,
+                "profile": "[redacted]",
+                "dtps": 19767.76089235989,
+                "healing": 19707.10616562894,
+                "absorption": 6587.905782739723,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29970.906224342434,
+                "healing": 28058.99168158236,
+                "absorption": 8369.3014274759,
+                "dtpsStandardError": 30.23931373572313,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": 2.2253824356175755,
+              "margin": 161.16679397567722
+            },
+            {
+              "kind": "uncertain",
+              "delta": 12.515224775841489,
+              "margin": 233.60163713326378
+            },
+            {
+              "kind": "uncertain",
+              "delta": 110.9025079565763,
+              "margin": 117.32943695797942
+            }
+          ],
+          "gain": 396,
+          "before": 1089499.8073631343,
+          "after": 1093879.3334109841,
+          "percent": 0.4019758441673682
+        },
+        {
+          "activity": "ruby-life-pools:mythic-plus:10",
+          "encounter": 2485,
+          "item": 193764,
+          "slot": "CHEST",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.3796279475424,
+                "profile": "[redacted]",
+                "dtps": 8051.105079000351,
+                "healing": 8697.645590938308,
+                "absorption": 2735.887825781365,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 61.071629442116546,
+                "profile": "[redacted]",
+                "dtps": 19864.598916744137,
+                "healing": 19620.236281415037,
+                "absorption": 6628.971365838952,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29844.754260807753,
+                "healing": 27425.545480486668,
+                "absorption": 8085.942713734328,
+                "dtpsStandardError": 29.12384719716004,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": -117.18256442693018,
+              "margin": 163.97800427151162
+            },
+            {
+              "kind": "uncertain",
+              "delta": 109.35324916008904,
+              "margin": 233.93570128350663
+            },
+            {
+              "kind": "uncertain",
+              "delta": -15.249455578104971,
+              "margin": 115.14312254239576
+            }
+          ],
+          "gain": 510,
+          "before": 1089499.8073631343,
+          "after": 1097445.5605157763,
+          "percent": 0.7293028506239585
+        },
+        {
+          "activity": "ruby-life-pools:mythic-plus:10",
+          "encounter": 2503,
+          "item": 193751,
+          "slot": "HEAD",
+          "eligible": false,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 43.78708519333804,
+                "profile": "[redacted]",
+                "dtps": 8348.075640697543,
+                "healing": 8958.307340617006,
+                "absorption": 2819.4448595371655,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 59.489799999172064,
+                "profile": "[redacted]",
+                "dtps": 19858.455930265816,
+                "healing": 19670.038221076356,
+                "absorption": 6518.924971195132,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 30179.791257449833,
+                "healing": 27717.987150667544,
+                "absorption": 8194.39724825634,
+                "dtpsStandardError": 29.75701532276944,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "higher",
+              "delta": 179.78799727026217,
+              "margin": 166.73662047327107
+            },
+            {
+              "kind": "uncertain",
+              "delta": 103.21026268176865,
+              "margin": 230.83531557533541
+            },
+            {
+              "kind": "higher",
+              "delta": 319.78754106397537,
+              "margin": 116.38413206859019
+            }
+          ],
+          "gain": 106,
+          "before": 1089499.8073631343,
+          "after": 1092219.8191539089,
+          "percent": 0.24965693177658732
+        },
+        {
+          "activity": "temple-of-sethraliss:mythic-plus:10",
+          "encounter": 2143,
+          "item": 159327,
+          "slot": "FEET",
+          "eligible": false,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.35612959707893,
+                "profile": "[redacted]",
+                "dtps": 8176.279337685562,
+                "healing": 8793.137619826608,
+                "absorption": 2799.967625639439,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 60.02160260609632,
+                "profile": "[redacted]",
+                "dtps": 20075.70597816714,
+                "healing": 19844.029890903632,
+                "absorption": 6445.959089758177,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 30079.000279107462,
+                "healing": 27717.37965642421,
+                "absorption": 8168.563377524135,
+                "dtpsStandardError": 29.88805933178717,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": 7.991694258280404,
+              "margin": 163.93194750460322
+            },
+            {
+              "kind": "higher",
+              "delta": 320.4603105830938,
+              "margin": 231.87764868490697
+            },
+            {
+              "kind": "higher",
+              "delta": 218.99656272160428,
+              "margin": 116.64097832626494
+            }
+          ],
+          "gain": 447,
+          "before": 1089499.8073631343,
+          "after": 1093055.3363789534,
+          "percent": 0.3263450798054235
+        },
+        {
+          "activity": "temple-of-sethraliss:mythic-plus:10",
+          "encounter": 2143,
+          "item": 162544,
+          "slot": "FINGER_1",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 40.33407967699215,
+                "profile": "[redacted]",
+                "dtps": 8040.587686454737,
+                "healing": 8679.010642085788,
+                "absorption": 2741.8680256555817,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 57.68798989594664,
+                "profile": "[redacted]",
+                "dtps": 19955.49936605439,
+                "healing": 19678.884120140065,
+                "absorption": 6535.6842479595,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29890.024360240706,
+                "healing": 27488.161024070472,
+                "absorption": 8114.864327410673,
+                "dtpsStandardError": 29.63413499044669,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": -127.69995697254399,
+              "margin": 159.96872966123314
+            },
+            {
+              "kind": "uncertain",
+              "delta": 200.2536984703438,
+              "margin": 227.3037677730136
+            },
+            {
+              "kind": "uncertain",
+              "delta": 30.02064385484846,
+              "margin": 116.14328661723759
+            }
+          ],
+          "gain": 336,
+          "before": 1089499.8073631343,
+          "after": 1094852.6565613071,
+          "percent": 0.491312541957023
+        },
+        {
+          "activity": "temple-of-sethraliss:mythic-plus:10",
+          "encounter": 2145,
+          "item": 159337,
+          "slot": "HANDS",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.222736142996595,
+                "profile": "[redacted]",
+                "dtps": 8007.875199702615,
+                "healing": 8646.294597717457,
+                "absorption": 2733.0670236178917,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 60.170881204218574,
+                "profile": "[redacted]",
+                "dtps": 19870.36212262282,
+                "healing": 19664.038513389998,
+                "absorption": 6472.645275890152,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29696.98494757436,
+                "healing": 27385.37922845939,
+                "absorption": 8150.4057717152855,
+                "dtpsStandardError": 29.724636343938506,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": -160.41244372466645,
+              "margin": 163.67049633460186
+            },
+            {
+              "kind": "uncertain",
+              "delta": 115.11645503877298,
+              "margin": 232.17023473722662
+            },
+            {
+              "kind": "lower",
+              "delta": -163.01876881149656,
+              "margin": 116.32066927008155
+            }
+          ],
+          "gain": 317,
+          "before": 1089499.8073631343,
+          "after": 1094404.7194279165,
+          "percent": 0.4501985251978313
+        },
+        {
+          "activity": "the-blinding-vale:mythic-plus:10",
+          "encounter": 2772,
+          "item": 251198,
+          "slot": "LEGS",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 40.364443990590495,
+                "profile": "[redacted]",
+                "dtps": 8191.464922445655,
+                "healing": 8843.032884362343,
+                "absorption": 2807.5311476320603,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 58.78547911064961,
+                "profile": "[redacted]",
+                "dtps": 19838.138410847943,
+                "healing": 19595.739690372466,
+                "absorption": 6491.335813496923,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29838.266181213665,
+                "healing": 27446.703528291568,
+                "absorption": 8099.925067173982,
+                "dtpsStandardError": 29.73610424868632,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": 23.177279018374065,
+              "margin": 160.02824371588588
+            },
+            {
+              "kind": "uncertain",
+              "delta": 82.89274326389568,
+              "margin": 229.45484663383144
+            },
+            {
+              "kind": "uncertain",
+              "delta": -21.73753517219302,
+              "margin": 116.34314636338728
+            }
+          ],
+          "gain": 510,
+          "before": 1089499.8073631343,
+          "after": 1102528.8306002913,
+          "percent": 1.1958720092562825
+        },
+        {
+          "activity": "venomous-abyss:heroic",
+          "encounter": 2883,
+          "item": 268253,
+          "slot": "BACK",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 39.33468825320398,
+                "profile": "[redacted]",
+                "dtps": 7993.298583997663,
+                "healing": 8659.419656189211,
+                "absorption": 2711.699090479015,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 55.640340425544615,
+                "profile": "[redacted]",
+                "dtps": 19831.61202459053,
+                "healing": 19742.03219367715,
+                "absorption": 6554.403172513508,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29769.618786839466,
+                "healing": 27734.557840805595,
+                "absorption": 8286.410029165176,
+                "dtpsStandardError": 31.057124551727135,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "lower",
+              "delta": -174.98905942961846,
+              "margin": 158.0099224706083
+            },
+            {
+              "kind": "uncertain",
+              "delta": 76.36635700648185,
+              "margin": 223.29037481102563
+            },
+            {
+              "kind": "uncertain",
+              "delta": -90.3849295463915,
+              "margin": 118.93234615734727
+            }
+          ],
+          "gain": 366,
+          "before": 1089499.8073631343,
+          "after": 1091390.6751429883,
+          "percent": 0.17355375072809487
+        },
+        {
+          "activity": "voidscar-arena:mythic-plus:10",
+          "encounter": 2793,
+          "item": 251235,
+          "slot": "WAIST",
+          "eligible": true,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 42.28158813931148,
+                "profile": "[redacted]",
+                "dtps": 8147.672478951367,
+                "healing": 8792.00023908024,
+                "absorption": 2765.155636074853,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 59.486469134064315,
+                "profile": "[redacted]",
+                "dtps": 19839.531029346916,
+                "healing": 19664.740020407564,
+                "absorption": 6471.44593461211,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 29921.681932735966,
+                "healing": 27519.80857939818,
+                "absorption": 8063.603884655968,
+                "dtpsStandardError": 29.06252429916402,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "uncertain",
+              "delta": -20.615164475913843,
+              "margin": 163.785846247379
+            },
+            {
+              "kind": "uncertain",
+              "delta": 84.28536176286798,
+              "margin": 230.82878707972426
+            },
+            {
+              "kind": "uncertain",
+              "delta": 61.678216350108414,
+              "margin": 115.02292966232356
+            }
+          ],
+          "gain": 447,
+          "before": 1089499.8073631343,
+          "after": 1102886.4801693445,
+          "percent": 1.228698960361374
+        },
+        {
+          "activity": "voidscar-arena:mythic-plus:10",
+          "encounter": 2792,
+          "item": 251226,
+          "slot": "CHEST",
+          "eligible": false,
+          "tank": [
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 41.282619129759446,
+                "profile": "[redacted]",
+                "dtps": 8168.287643427281,
+                "healing": 8791.112166923787,
+                "absorption": 2780.8104442498125,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 41.2052358034072,
+                "profile": "[redacted]",
+                "dtps": 8373.36909784353,
+                "healing": 9019.506655613959,
+                "absorption": 2820.175147966656,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "dtpsStandardError": 58.28332019232561,
+                "profile": "[redacted]",
+                "dtps": 19755.245667584048,
+                "healing": 19515.144193703833,
+                "absorption": 6550.750475299595,
+                "deaths": 0,
+                "samples": 749
+              },
+              "after": {
+                "dtpsStandardError": 60.63903783950302,
+                "profile": "[redacted]",
+                "dtps": 19964.610944666143,
+                "healing": 19750.768151318163,
+                "absorption": 6549.527859302762,
+                "deaths": 0,
+                "samples": 749
+              }
+            },
+            {
+              "engine": "SimulationCraft 1210-01 · 2353129",
+              "before": {
+                "profile": "[redacted]",
+                "dtps": 29860.003716385858,
+                "healing": 27406.194236653264,
+                "absorption": 8105.229208999855,
+                "dtpsStandardError": 29.622643895899024,
+                "deaths": 0,
+                "samples": 3745
+              },
+              "after": {
+                "profile": "[redacted]",
+                "dtps": 30336.217432039957,
+                "healing": 27919.792088769056,
+                "absorption": 8136.556181863931,
+                "dtpsStandardError": 29.634946940919036,
+                "deaths": 0,
+                "samples": 3745
+              }
+            }
+          ],
+          "comparisons": [
+            {
+              "kind": "higher",
+              "delta": 205.08145441624856,
+              "margin": 161.67619566900663
+            },
+            {
+              "kind": "uncertain",
+              "delta": 209.36527708209542,
+              "margin": 233.0878217423841
+            },
+            {
+              "kind": "higher",
+              "delta": 476.21371565409936,
+              "margin": 116.14487804016339
+            }
+          ],
+          "gain": 510,
+          "before": 1089499.8073631343,
+          "after": 1097876.3536717424,
+          "percent": 0.7688433033211206
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "created": 35,
+      "progress": [
+        {
+          "ms": 1470,
+          "phase": "sources",
+          "completed": 0,
+          "total": 10
+        },
+        {
+          "ms": 4190,
+          "phase": "sources",
+          "completed": 1,
+          "total": 10
+        },
+        {
+          "ms": 5901,
+          "phase": "sources",
+          "completed": 2,
+          "total": 10
+        },
+        {
+          "ms": 7772,
+          "phase": "sources",
+          "completed": 3,
+          "total": 10
+        },
+        {
+          "ms": 10553,
+          "phase": "sources",
+          "completed": 4,
+          "total": 10
+        },
+        {
+          "ms": 11903,
+          "phase": "sources",
+          "completed": 5,
+          "total": 10
+        },
+        {
+          "ms": 14232,
+          "phase": "sources",
+          "completed": 6,
+          "total": 10
+        },
+        {
+          "ms": 15300,
+          "phase": "sources",
+          "completed": 7,
+          "total": 10
+        },
+        {
+          "ms": 17946,
+          "phase": "sources",
+          "completed": 8,
+          "total": 10
+        },
+        {
+          "ms": 22204,
+          "phase": "sources",
+          "completed": 9,
+          "total": 10
+        },
+        {
+          "ms": 23625,
+          "phase": "rewards",
+          "completed": 0,
+          "total": 1
+        },
+        {
+          "ms": 25487,
+          "phase": "rewards",
+          "completed": 128,
+          "total": 172
+        },
+        {
+          "ms": 25511,
+          "phase": "rewards",
+          "completed": 172,
+          "total": 172
+        },
+        {
+          "ms": 25704,
+          "phase": "simulating",
+          "completed": 0,
+          "total": 413
+        },
+        {
+          "ms": 25706,
+          "phase": "simulating",
+          "completed": 1,
+          "total": 413
+        },
+        {
+          "ms": 31633,
+          "phase": "simulating",
+          "completed": 2,
+          "total": 413
+        },
+        {
+          "ms": 31695,
+          "phase": "simulating",
+          "completed": 3,
+          "total": 413
+        },
+        {
+          "ms": 39645,
+          "phase": "simulating",
+          "completed": 4,
+          "total": 413
+        },
+        {
+          "ms": 39744,
+          "phase": "simulating",
+          "completed": 5,
+          "total": 413
+        },
+        {
+          "ms": 47088,
+          "phase": "simulating",
+          "completed": 6,
+          "total": 413
+        },
+        {
+          "ms": 55108,
+          "phase": "simulating",
+          "completed": 7,
+          "total": 413
+        },
+        {
+          "ms": 55109,
+          "phase": "simulating",
+          "completed": 8,
+          "total": 413
+        },
+        {
+          "ms": 58258,
+          "phase": "simulating",
+          "completed": 9,
+          "total": 413
+        },
+        {
+          "ms": 59753,
+          "phase": "simulating",
+          "completed": 10,
+          "total": 413
+        },
+        {
+          "ms": 65918,
+          "phase": "simulating",
+          "completed": 11,
+          "total": 413
+        },
+        {
+          "ms": 67348,
+          "phase": "simulating",
+          "completed": 12,
+          "total": 413
+        },
+        {
+          "ms": 73589,
+          "phase": "simulating",
+          "completed": 13,
+          "total": 413
+        },
+        {
+          "ms": 81302,
+          "phase": "simulating",
+          "completed": 14,
+          "total": 413
+        },
+        {
+          "ms": 81303,
+          "phase": "simulating",
+          "completed": 15,
+          "total": 413
+        },
+        {
+          "ms": 84315,
+          "phase": "simulating",
+          "completed": 16,
+          "total": 413
+        },
+        {
+          "ms": 86313,
+          "phase": "simulating",
+          "completed": 17,
+          "total": 413
+        },
+        {
+          "ms": 91770,
+          "phase": "simulating",
+          "completed": 18,
+          "total": 413
+        },
+        {
+          "ms": 93662,
+          "phase": "simulating",
+          "completed": 19,
+          "total": 413
+        },
+        {
+          "ms": 99359,
+          "phase": "simulating",
+          "completed": 20,
+          "total": 413
+        },
+        {
+          "ms": 106667,
+          "phase": "simulating",
+          "completed": 21,
+          "total": 413
+        },
+        {
+          "ms": 106668,
+          "phase": "simulating",
+          "completed": 22,
+          "total": 413
+        },
+        {
+          "ms": 110141,
+          "phase": "simulating",
+          "completed": 23,
+          "total": 413
+        },
+        {
+          "ms": 113134,
+          "phase": "simulating",
+          "completed": 24,
+          "total": 413
+        },
+        {
+          "ms": 113399,
+          "phase": "simulating",
+          "completed": 25,
+          "total": 413
+        },
+        {
+          "ms": 120626,
+          "phase": "simulating",
+          "completed": 26,
+          "total": 413
+        },
+        {
+          "ms": 120825,
+          "phase": "simulating",
+          "completed": 27,
+          "total": 413
+        },
+        {
+          "ms": 128354,
+          "phase": "simulating",
+          "completed": 28,
+          "total": 413
+        },
+        {
+          "ms": 128356,
+          "phase": "simulating",
+          "completed": 29,
+          "total": 413
+        },
+        {
+          "ms": 135725,
+          "phase": "simulating",
+          "completed": 30,
+          "total": 413
+        },
+        {
+          "ms": 135791,
+          "phase": "simulating",
+          "completed": 31,
+          "total": 413
+        },
+        {
+          "ms": 138940,
+          "phase": "simulating",
+          "completed": 32,
+          "total": 413
+        },
+        {
+          "ms": 142334,
+          "phase": "simulating",
+          "completed": 33,
+          "total": 413
+        },
+        {
+          "ms": 143246,
+          "phase": "simulating",
+          "completed": 34,
+          "total": 413
+        },
+        {
+          "ms": 150583,
+          "phase": "simulating",
+          "completed": 35,
+          "total": 413
+        },
+        {
+          "ms": 150584,
+          "phase": "simulating",
+          "completed": 36,
+          "total": 413
+        },
+        {
+          "ms": 157188,
+          "phase": "simulating",
+          "completed": 37,
+          "total": 413
+        },
+        {
+          "ms": 157976,
+          "phase": "simulating",
+          "completed": 38,
+          "total": 413
+        },
+        {
+          "ms": 164894,
+          "phase": "simulating",
+          "completed": 39,
+          "total": 413
+        },
+        {
+          "ms": 165516,
+          "phase": "simulating",
+          "completed": 40,
+          "total": 413
+        },
+        {
+          "ms": 168633,
+          "phase": "simulating",
+          "completed": 41,
+          "total": 413
+        },
+        {
+          "ms": 172692,
+          "phase": "simulating",
+          "completed": 42,
+          "total": 413
+        },
+        {
+          "ms": 172693,
+          "phase": "simulating",
+          "completed": 43,
+          "total": 413
+        },
+        {
+          "ms": 179961,
+          "phase": "simulating",
+          "completed": 44,
+          "total": 413
+        },
+        {
+          "ms": 180078,
+          "phase": "simulating",
+          "completed": 45,
+          "total": 413
+        },
+        {
+          "ms": 188144,
+          "phase": "simulating",
+          "completed": 46,
+          "total": 413
+        },
+        {
+          "ms": 188213,
+          "phase": "simulating",
+          "completed": 47,
+          "total": 413
+        },
+        {
+          "ms": 196416,
+          "phase": "simulating",
+          "completed": 48,
+          "total": 413
+        },
+        {
+          "ms": 202115,
+          "phase": "simulating",
+          "completed": 49,
+          "total": 413
+        },
+        {
+          "ms": 202116,
+          "phase": "simulating",
+          "completed": 50,
+          "total": 413
+        },
+        {
+          "ms": 206909,
+          "phase": "simulating",
+          "completed": 51,
+          "total": 413
+        },
+        {
+          "ms": 207622,
+          "phase": "simulating",
+          "completed": 52,
+          "total": 413
+        },
+        {
+          "ms": 215422,
+          "phase": "simulating",
+          "completed": 53,
+          "total": 413
+        },
+        {
+          "ms": 216215,
+          "phase": "simulating",
+          "completed": 54,
+          "total": 413
+        },
+        {
+          "ms": 223609,
+          "phase": "simulating",
+          "completed": 55,
+          "total": 413
+        },
+        {
+          "ms": 232345,
+          "phase": "simulating",
+          "completed": 56,
+          "total": 413
+        },
+        {
+          "ms": 232345,
+          "phase": "simulating",
+          "completed": 57,
+          "total": 413
+        },
+        {
+          "ms": 236680,
+          "phase": "simulating",
+          "completed": 58,
+          "total": 413
+        },
+        {
+          "ms": 238591,
+          "phase": "simulating",
+          "completed": 59,
+          "total": 413
+        },
+        {
+          "ms": 246254,
+          "phase": "simulating",
+          "completed": 60,
+          "total": 413
+        },
+        {
+          "ms": 247932,
+          "phase": "simulating",
+          "completed": 61,
+          "total": 413
+        },
+        {
+          "ms": 255329,
+          "phase": "simulating",
+          "completed": 62,
+          "total": 413
+        },
+        {
+          "ms": 265820,
+          "phase": "simulating",
+          "completed": 63,
+          "total": 413
+        },
+        {
+          "ms": 265820,
+          "phase": "simulating",
+          "completed": 64,
+          "total": 413
+        },
+        {
+          "ms": 270414,
+          "phase": "simulating",
+          "completed": 65,
+          "total": 413
+        },
+        {
+          "ms": 274178,
+          "phase": "simulating",
+          "completed": 66,
+          "total": 413
+        },
+        {
+          "ms": 281761,
+          "phase": "simulating",
+          "completed": 67,
+          "total": 413
+        },
+        {
+          "ms": 284637,
+          "phase": "simulating",
+          "completed": 68,
+          "total": 413
+        },
+        {
+          "ms": 291668,
+          "phase": "simulating",
+          "completed": 69,
+          "total": 413
+        },
+        {
+          "ms": 302538,
+          "phase": "simulating",
+          "completed": 70,
+          "total": 413
+        },
+        {
+          "ms": 302539,
+          "phase": "simulating",
+          "completed": 71,
+          "total": 413
+        },
+        {
+          "ms": 307262,
+          "phase": "simulating",
+          "completed": 72,
+          "total": 413
+        },
+        {
+          "ms": 309669,
+          "phase": "simulating",
+          "completed": 73,
+          "total": 413
+        },
+        {
+          "ms": 316257,
+          "phase": "simulating",
+          "completed": 74,
+          "total": 413
+        },
+        {
+          "ms": 318722,
+          "phase": "simulating",
+          "completed": 75,
+          "total": 413
+        },
+        {
+          "ms": 325350,
+          "phase": "simulating",
+          "completed": 76,
+          "total": 413
+        },
+        {
+          "ms": 333698,
+          "phase": "simulating",
+          "completed": 77,
+          "total": 413
+        },
+        {
+          "ms": 333699,
+          "phase": "simulating",
+          "completed": 78,
+          "total": 413
+        },
+        {
+          "ms": 337888,
+          "phase": "simulating",
+          "completed": 79,
+          "total": 413
+        },
+        {
+          "ms": 341812,
+          "phase": "simulating",
+          "completed": 80,
+          "total": 413
+        },
+        {
+          "ms": 342998,
+          "phase": "simulating",
+          "completed": 81,
+          "total": 413
+        },
+        {
+          "ms": 351752,
+          "phase": "simulating",
+          "completed": 82,
+          "total": 413
+        },
+        {
+          "ms": 353003,
+          "phase": "simulating",
+          "completed": 83,
+          "total": 413
+        },
+        {
+          "ms": 362950,
+          "phase": "simulating",
+          "completed": 84,
+          "total": 413
+        },
+        {
+          "ms": 362952,
+          "phase": "simulating",
+          "completed": 85,
+          "total": 413
+        },
+        {
+          "ms": 371634,
+          "phase": "simulating",
+          "completed": 86,
+          "total": 413
+        },
+        {
+          "ms": 373347,
+          "phase": "simulating",
+          "completed": 87,
+          "total": 413
+        },
+        {
+          "ms": 377539,
+          "phase": "simulating",
+          "completed": 88,
+          "total": 413
+        },
+        {
+          "ms": 381232,
+          "phase": "simulating",
+          "completed": 89,
+          "total": 413
+        },
+        {
+          "ms": 387326,
+          "phase": "simulating",
+          "completed": 90,
+          "total": 413
+        },
+        {
+          "ms": 397429,
+          "phase": "simulating",
+          "completed": 91,
+          "total": 413
+        },
+        {
+          "ms": 397431,
+          "phase": "simulating",
+          "completed": 92,
+          "total": 413
+        },
+        {
+          "ms": 404917,
+          "phase": "simulating",
+          "completed": 93,
+          "total": 413
+        },
+        {
+          "ms": 407478,
+          "phase": "simulating",
+          "completed": 94,
+          "total": 413
+        },
+        {
+          "ms": 411840,
+          "phase": "simulating",
+          "completed": 95,
+          "total": 413
+        },
+        {
+          "ms": 414226,
+          "phase": "simulating",
+          "completed": 96,
+          "total": 413
+        },
+        {
+          "ms": 421259,
+          "phase": "simulating",
+          "completed": 97,
+          "total": 413
+        },
+        {
+          "ms": 430996,
+          "phase": "simulating",
+          "completed": 98,
+          "total": 413
+        },
+        {
+          "ms": 430997,
+          "phase": "simulating",
+          "completed": 99,
+          "total": 413
+        },
+        {
+          "ms": 440605,
+          "phase": "simulating",
+          "completed": 100,
+          "total": 413
+        },
+        {
+          "ms": 440606,
+          "phase": "simulating",
+          "completed": 101,
+          "total": 413
+        },
+        {
+          "ms": 451652,
+          "phase": "simulating",
+          "completed": 102,
+          "total": 413
+        },
+        {
+          "ms": 451653,
+          "phase": "simulating",
+          "completed": 103,
+          "total": 413
+        },
+        {
+          "ms": 462388,
+          "phase": "simulating",
+          "completed": 104,
+          "total": 413
+        },
+        {
+          "ms": 462389,
+          "phase": "simulating",
+          "completed": 105,
+          "total": 413
+        },
+        {
+          "ms": 471348,
+          "phase": "simulating",
+          "completed": 106,
+          "total": 413
+        },
+        {
+          "ms": 471349,
+          "phase": "simulating",
+          "completed": 107,
+          "total": 413
+        },
+        {
+          "ms": 478528,
+          "phase": "simulating",
+          "completed": 108,
+          "total": 413
+        },
+        {
+          "ms": 480528,
+          "phase": "simulating",
+          "completed": 109,
+          "total": 413
+        },
+        {
+          "ms": 484027,
+          "phase": "simulating",
+          "completed": 110,
+          "total": 413
+        },
+        {
+          "ms": 493949,
+          "phase": "simulating",
+          "completed": 111,
+          "total": 413
+        },
+        {
+          "ms": 493950,
+          "phase": "simulating",
+          "completed": 112,
+          "total": 413
+        },
+        {
+          "ms": 503642,
+          "phase": "simulating",
+          "completed": 113,
+          "total": 413
+        },
+        {
+          "ms": 503642,
+          "phase": "simulating",
+          "completed": 114,
+          "total": 413
+        },
+        {
+          "ms": 513265,
+          "phase": "simulating",
+          "completed": 115,
+          "total": 413
+        },
+        {
+          "ms": 513277,
+          "phase": "simulating",
+          "completed": 116,
+          "total": 413
+        },
+        {
+          "ms": 517720,
+          "phase": "simulating",
+          "completed": 117,
+          "total": 413
+        },
+        {
+          "ms": 523007,
+          "phase": "simulating",
+          "completed": 118,
+          "total": 413
+        },
+        {
+          "ms": 523009,
+          "phase": "simulating",
+          "completed": 119,
+          "total": 413
+        },
+        {
+          "ms": 526303,
+          "phase": "simulating",
+          "completed": 120,
+          "total": 413
+        },
+        {
+          "ms": 526304,
+          "phase": "simulating",
+          "completed": 121,
+          "total": 413
+        },
+        {
+          "ms": 529947,
+          "phase": "simulating",
+          "completed": 122,
+          "total": 413
+        },
+        {
+          "ms": 529948,
+          "phase": "simulating",
+          "completed": 123,
+          "total": 413
+        },
+        {
+          "ms": 533467,
+          "phase": "simulating",
+          "completed": 124,
+          "total": 413
+        },
+        {
+          "ms": 533654,
+          "phase": "simulating",
+          "completed": 125,
+          "total": 413
+        },
+        {
+          "ms": 537022,
+          "phase": "simulating",
+          "completed": 126,
+          "total": 413
+        },
+        {
+          "ms": 540461,
+          "phase": "simulating",
+          "completed": 127,
+          "total": 413
+        },
+        {
+          "ms": 540462,
+          "phase": "simulating",
+          "completed": 128,
+          "total": 413
+        },
+        {
+          "ms": 545063,
+          "phase": "simulating",
+          "completed": 129,
+          "total": 413
+        },
+        {
+          "ms": 545064,
+          "phase": "simulating",
+          "completed": 130,
+          "total": 413
+        },
+        {
+          "ms": 549051,
+          "phase": "simulating",
+          "completed": 131,
+          "total": 413
+        },
+        {
+          "ms": 549052,
+          "phase": "simulating",
+          "completed": 132,
+          "total": 413
+        },
+        {
+          "ms": 553345,
+          "phase": "simulating",
+          "completed": 133,
+          "total": 413
+        },
+        {
+          "ms": 553346,
+          "phase": "simulating",
+          "completed": 134,
+          "total": 413
+        },
+        {
+          "ms": 560531,
+          "phase": "simulating",
+          "completed": 135,
+          "total": 413
+        },
+        {
+          "ms": 560553,
+          "phase": "simulating",
+          "completed": 136,
+          "total": 413
+        },
+        {
+          "ms": 566123,
+          "phase": "simulating",
+          "completed": 137,
+          "total": 413
+        },
+        {
+          "ms": 570744,
+          "phase": "simulating",
+          "completed": 138,
+          "total": 413
+        },
+        {
+          "ms": 570745,
+          "phase": "simulating",
+          "completed": 139,
+          "total": 413
+        },
+        {
+          "ms": 574559,
+          "phase": "simulating",
+          "completed": 140,
+          "total": 413
+        },
+        {
+          "ms": 574559,
+          "phase": "simulating",
+          "completed": 141,
+          "total": 413
+        },
+        {
+          "ms": 578147,
+          "phase": "simulating",
+          "completed": 142,
+          "total": 413
+        },
+        {
+          "ms": 578283,
+          "phase": "simulating",
+          "completed": 143,
+          "total": 413
+        },
+        {
+          "ms": 581549,
+          "phase": "simulating",
+          "completed": 144,
+          "total": 413
+        },
+        {
+          "ms": 584955,
+          "phase": "simulating",
+          "completed": 145,
+          "total": 413
+        },
+        {
+          "ms": 584956,
+          "phase": "simulating",
+          "completed": 146,
+          "total": 413
+        },
+        {
+          "ms": 588697,
+          "phase": "simulating",
+          "completed": 147,
+          "total": 413
+        },
+        {
+          "ms": 588698,
+          "phase": "simulating",
+          "completed": 148,
+          "total": 413
+        },
+        {
+          "ms": 594296,
+          "phase": "simulating",
+          "completed": 149,
+          "total": 413
+        },
+        {
+          "ms": 594645,
+          "phase": "simulating",
+          "completed": 150,
+          "total": 413
+        },
+        {
+          "ms": 599432,
+          "phase": "simulating",
+          "completed": 151,
+          "total": 413
+        }
+      ],
+      "fights": [
+        [
+          25709,
+          5921,
+          201
+        ],
+        [
+          25706,
+          5986,
+          201
+        ],
+        [
+          36216,
+          3427,
+          201
+        ],
+        [
+          36228,
+          3514,
+          201
+        ],
+        [
+          43862,
+          3222,
+          201
+        ],
+        [
+          44153,
+          3450,
+          201
+        ],
+        [
+          51539,
+          3568,
+          201
+        ],
+        [
+          55109,
+          3146,
+          201
+        ],
+        [
+          56756,
+          2992,
+          201
+        ],
+        [
+          62601,
+          3315,
+          201
+        ],
+        [
+          64013,
+          3333,
+          201
+        ],
+        [
+          70389,
+          3196,
+          201
+        ],
+        [
+          71620,
+          3299,
+          201
+        ],
+        [
+          78101,
+          3200,
+          201
+        ],
+        [
+          81303,
+          3007,
+          201
+        ],
+        [
+          83408,
+          2903,
+          201
+        ],
+        [
+          88699,
+          3068,
+          201
+        ],
+        [
+          90597,
+          3063,
+          201
+        ],
+        [
+          96152,
+          3203,
+          201
+        ],
+        [
+          98036,
+          3205,
+          201
+        ],
+        [
+          103594,
+          3071,
+          201
+        ],
+        [
+          106668,
+          3471,
+          201
+        ],
+        [
+          110139,
+          2993,
+          201
+        ],
+        [
+          110245,
+          3152,
+          201
+        ],
+        [
+          117210,
+          3413,
+          201
+        ],
+        [
+          117416,
+          3404,
+          201
+        ],
+        [
+          124938,
+          3407,
+          201
+        ],
+        [
+          125083,
+          3269,
+          201
+        ],
+        [
+          132551,
+          3172,
+          201
+        ],
+        [
+          132669,
+          3120,
+          201
+        ],
+        [
+          135789,
+          3147,
+          201
+        ],
+        [
+          138936,
+          3396,
+          201
+        ],
+        [
+          139964,
+          3279,
+          201
+        ],
+        [
+          146349,
+          3271,
+          201
+        ],
+        [
+          147293,
+          3286,
+          201
+        ],
+        [
+          153926,
+          3259,
+          201
+        ],
+        [
+          154794,
+          3179,
+          201
+        ],
+        [
+          161504,
+          3388,
+          201
+        ],
+        [
+          162260,
+          3253,
+          201
+        ],
+        [
+          165513,
+          3118,
+          201
+        ],
+        [
+          168631,
+          3693,
+          201
+        ],
+        [
+          169213,
+          3477,
+          201
+        ],
+        [
+          176594,
+          3364,
+          201
+        ],
+        [
+          176961,
+          3115,
+          201
+        ],
+        [
+          184663,
+          3478,
+          201
+        ],
+        [
+          184530,
+          3680,
+          201
+        ],
+        [
+          192526,
+          3887,
+          201
+        ],
+        [
+          192497,
+          4040,
+          201
+        ],
+        [
+          196537,
+          5576,
+          201
+        ],
+        [
+          202116,
+          4791,
+          201
+        ],
+        [
+          203478,
+          4141,
+          201
+        ],
+        [
+          211884,
+          3535,
+          201
+        ],
+        [
+          212631,
+          3582,
+          201
+        ],
+        [
+          220224,
+          3383,
+          201
+        ],
+        [
+          220823,
+          3292,
+          201
+        ],
+        [
+          228520,
+          3824,
+          201
+        ],
+        [
+          232346,
+          4332,
+          201
+        ],
+        [
+          234785,
+          3804,
+          201
+        ],
+        [
+          241793,
+          4458,
+          201
+        ],
+        [
+          243834,
+          4096,
+          201
+        ],
+        [
+          251675,
+          3650,
+          201
+        ],
+        [
+          253238,
+          4420,
+          201
+        ],
+        [
+          261495,
+          4324,
+          201
+        ],
+        [
+          265820,
+          4589,
+          201
+        ],
+        [
+          269309,
+          4866,
+          201
+        ],
+        [
+          276637,
+          5121,
+          201
+        ],
+        [
+          280498,
+          4137,
+          201
+        ],
+        [
+          286886,
+          4779,
+          201
+        ],
+        [
+          289424,
+          5088,
+          201
+        ],
+        [
+          297924,
+          4613,
+          201
+        ],
+        [
+          302539,
+          4719,
+          201
+        ],
+        [
+          305827,
+          3840,
+          201
+        ],
+        [
+          312291,
+          3962,
+          201
+        ],
+        [
+          315034,
+          3686,
+          201
+        ],
+        [
+          321805,
+          3542,
+          201
+        ],
+        [
+          324301,
+          3187,
+          201
+        ],
+        [
+          329727,
+          3971,
+          201
+        ],
+        [
+          333699,
+          4185,
+          201
+        ],
+        [
+          337884,
+          3926,
+          201
+        ],
+        [
+          338220,
+          4775,
+          201
+        ],
+        [
+          347815,
+          3934,
+          201
+        ],
+        [
+          348327,
+          4674,
+          201
+        ],
+        [
+          357980,
+          3974,
+          201
+        ],
+        [
+          359168,
+          3780,
+          201
+        ],
+        [
+          367429,
+          4203,
+          201
+        ],
+        [
+          368951,
+          4393,
+          201
+        ],
+        [
+          373344,
+          4192,
+          201
+        ],
+        [
+          377181,
+          4048,
+          201
+        ],
+        [
+          382920,
+          4404,
+          201
+        ],
+        [
+          386520,
+          3917,
+          201
+        ],
+        [
+          392874,
+          4552,
+          201
+        ],
+        [
+          401664,
+          3249,
+          201
+        ],
+        [
+          403736,
+          3740,
+          201
+        ],
+        [
+          407476,
+          4361,
+          201
+        ],
+        [
+          410288,
+          3935,
+          201
+        ],
+        [
+          416576,
+          4680,
+          201
+        ],
+        [
+          419425,
+          4064,
+          201
+        ],
+        [
+          426574,
+          4418,
+          201
+        ],
+        [
+          435340,
+          4359,
+          201
+        ],
+        [
+          436101,
+          4503,
+          201
+        ],
+        [
+          440606,
+          5548,
+          201
+        ],
+        [
+          446154,
+          5495,
+          201
+        ],
+        [
+          454509,
+          5604,
+          201
+        ],
+        [
+          458101,
+          4285,
+          201
+        ],
+        [
+          466047,
+          3524,
+          201
+        ],
+        [
+          467607,
+          3738,
+          201
+        ],
+        [
+          474280,
+          4244,
+          201
+        ],
+        [
+          476312,
+          4213,
+          201
+        ],
+        [
+          480525,
+          3500,
+          201
+        ],
+        [
+          483775,
+          4205,
+          201
+        ],
+        [
+          489149,
+          4797,
+          201
+        ],
+        [
+          499155,
+          4168,
+          201
+        ],
+        [
+          499714,
+          3926,
+          201
+        ],
+        [
+          508842,
+          4419,
+          201
+        ],
+        [
+          509189,
+          4085,
+          201
+        ],
+        [
+          513274,
+          4444,
+          201
+        ],
+        [
+          517718,
+          3875,
+          201
+        ],
+        [
+          518792,
+          4213,
+          201
+        ],
+        [
+          523012,
+          3120,
+          201
+        ],
+        [
+          523009,
+          3292,
+          201
+        ],
+        [
+          526305,
+          3174,
+          201
+        ],
+        [
+          526304,
+          3641,
+          201
+        ],
+        [
+          529949,
+          3516,
+          201
+        ],
+        [
+          529948,
+          3704,
+          201
+        ],
+        [
+          533467,
+          3554,
+          201
+        ],
+        [
+          533654,
+          4052,
+          201
+        ],
+        [
+          537023,
+          3437,
+          201
+        ],
+        [
+          540463,
+          4359,
+          201
+        ],
+        [
+          540462,
+          4600,
+          201
+        ],
+        [
+          545066,
+          3633,
+          201
+        ],
+        [
+          545064,
+          3985,
+          201
+        ],
+        [
+          549054,
+          4111,
+          201
+        ],
+        [
+          549052,
+          4291,
+          201
+        ],
+        [
+          553346,
+          7183,
+          201
+        ],
+        [
+          553349,
+          7202,
+          201
+        ],
+        [
+          560531,
+          5591,
+          201
+        ],
+        [
+          560553,
+          5771,
+          201
+        ],
+        [
+          566123,
+          4612,
+          201
+        ],
+        [
+          570746,
+          3633,
+          201
+        ],
+        [
+          570745,
+          3813,
+          201
+        ],
+        [
+          574559,
+          3587,
+          201
+        ],
+        [
+          574560,
+          3722,
+          201
+        ],
+        [
+          578147,
+          3401,
+          201
+        ],
+        [
+          578283,
+          3276,
+          201
+        ],
+        [
+          581549,
+          3404,
+          201
+        ],
+        [
+          584956,
+          3595,
+          201
+        ],
+        [
+          584959,
+          3737,
+          201
+        ],
+        [
+          588698,
+          5597,
+          201
+        ],
+        [
+          588699,
+          5945,
+          201
+        ],
+        [
+          594297,
+          5134,
+          201
+        ],
+        [
+          594645,
+          4917,
+          201
+        ],
+        [
+          599432,
+          606,
+          "failed"
+        ]
+      ],
+      "attempts": [
+        {
+          "ms": 25706,
+          "profile": "[redacted]",
+          "item": 0
+        },
+        {
+          "ms": 25709,
+          "profile": "[redacted]",
+          "item": 0
+        },
+        {
+          "ms": 36216,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 0
+        },
+        {
+          "ms": 36228,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 0
+        },
+        {
+          "ms": 43862,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 0
+        },
+        {
+          "ms": 44153,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 0
+        },
+        {
+          "ms": 51539,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 0
+        },
+        {
+          "ms": 55109,
+          "profile": "[redacted]",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 56756,
+          "profile": "[redacted]",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 62601,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 64013,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 70389,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 71620,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 78101,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 193751,
+          "slot": "head"
+        },
+        {
+          "ms": 81303,
+          "profile": "[redacted]",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 83408,
+          "profile": "[redacted]",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 88699,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 90597,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 96152,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 98036,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 103594,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251198,
+          "slot": "legs"
+        },
+        {
+          "ms": 106668,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 110139,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 110245,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 117210,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 117416,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 124938,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 125083,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251148,
+          "slot": "finger2"
+        },
+        {
+          "ms": 132551,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 132669,
+          "profile": "[redacted]",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 135789,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 138936,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 139964,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 146349,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 147293,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251148,
+          "slot": "finger1"
+        },
+        {
+          "ms": 153926,
+          "profile": "[redacted]",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 154794,
+          "profile": "[redacted]",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 161504,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 162260,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 165513,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 168631,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 169213,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251135,
+          "slot": "wrist"
+        },
+        {
+          "ms": 176594,
+          "profile": "[redacted]",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 176961,
+          "profile": "[redacted]",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 184530,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 184663,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 192497,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 192526,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 196537,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251235,
+          "slot": "waist"
+        },
+        {
+          "ms": 202116,
+          "profile": "[redacted]",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 203478,
+          "profile": "[redacted]",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 211884,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 212631,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 220224,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 220823,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 228520,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251226,
+          "slot": "chest"
+        },
+        {
+          "ms": 232346,
+          "profile": "[redacted]",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 234785,
+          "profile": "[redacted]",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 241793,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 243834,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 251675,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 253238,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 261495,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251146,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 265820,
+          "profile": "[redacted]",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 269309,
+          "profile": "[redacted]",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 276637,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 280498,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 286886,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 289424,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 297924,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 159337,
+          "slot": "hands"
+        },
+        {
+          "ms": 302539,
+          "profile": "[redacted]",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 305827,
+          "profile": "[redacted]",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 312291,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 315034,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 321805,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 324301,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 329727,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 158714,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 333699,
+          "profile": "[redacted]",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 337884,
+          "profile": "[redacted]",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 338220,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 347815,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 348327,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 357980,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 359168,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 158714,
+          "slot": "main_hand"
+        },
+        {
+          "ms": 367429,
+          "profile": "[redacted]",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 368951,
+          "profile": "[redacted]",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 373344,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 377181,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 382920,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 386520,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 392874,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 268253,
+          "slot": "back"
+        },
+        {
+          "ms": 401664,
+          "profile": "[redacted]",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 403736,
+          "profile": "[redacted]",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 407476,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 410288,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 416576,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 419425,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 426574,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 159327,
+          "slot": "feet"
+        },
+        {
+          "ms": 435340,
+          "profile": "[redacted]",
+          "item": 162544,
+          "slot": "finger2"
+        },
+        {
+          "ms": 436101,
+          "profile": "[redacted]",
+          "item": 162544,
+          "slot": "finger2"
+        },
+        {
+          "ms": 440606,
+          "profile": "[redacted]",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 446154,
+          "profile": "[redacted]",
+          "item": 162544,
+          "slot": "finger1"
+        },
+        {
+          "ms": 454509,
+          "profile": "[redacted]",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "ms": 458101,
+          "profile": "[redacted]",
+          "item": 193764,
+          "slot": "chest"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 466047,
+          "profile": "[redacted]",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 467607,
+          "profile": "[redacted]",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 474280,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 476312,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 480525,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 483775,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "digest": "632230a2a272117cd280e9f8ccd9a9d9ce02878a512a3d405db6b8ae01420657",
+          "ms": 489149,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 271535,
+          "slot": "shoulder"
+        },
+        {
+          "ms": 499155,
+          "profile": "[redacted]",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 499714,
+          "profile": "[redacted]",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 508842,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 509189,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 513274,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 517718,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 518792,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251143,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 523009,
+          "profile": "[redacted]",
+          "item": 268248,
+          "slot": "back"
+        },
+        {
+          "ms": 523012,
+          "profile": "[redacted]",
+          "item": 268248,
+          "slot": "back"
+        },
+        {
+          "ms": 526304,
+          "profile": "[redacted]",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 526305,
+          "profile": "[redacted]",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 529948,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 529949,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 533467,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 533654,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 537023,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251153,
+          "slot": "feet"
+        },
+        {
+          "ms": 540462,
+          "profile": "[redacted]",
+          "item": 251194,
+          "slot": "finger2"
+        },
+        {
+          "ms": 540463,
+          "profile": "[redacted]",
+          "item": 251194,
+          "slot": "finger2"
+        },
+        {
+          "ms": 545064,
+          "profile": "[redacted]",
+          "item": 251194,
+          "slot": "finger1"
+        },
+        {
+          "ms": 545066,
+          "profile": "[redacted]",
+          "item": 251194,
+          "slot": "finger1"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 549052,
+          "profile": "[redacted]",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 549054,
+          "profile": "[redacted]",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 553346,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 553349,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 560531,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 560553,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "digest": "37a2bca503caf55784a791761d32fbd50b5a23adcd014290241e732903642970",
+          "ms": 566123,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 271540,
+          "slot": "chest"
+        },
+        {
+          "ms": 570745,
+          "profile": "[redacted]",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 570746,
+          "profile": "[redacted]",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 574559,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 574560,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 578147,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 578283,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 581549,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 251186,
+          "slot": "off_hand"
+        },
+        {
+          "ms": 584956,
+          "profile": "[redacted]",
+          "item": 193763,
+          "slot": "back"
+        },
+        {
+          "ms": 584959,
+          "profile": "[redacted]",
+          "item": 193763,
+          "slot": "back"
+        },
+        {
+          "ms": 588698,
+          "profile": "[redacted]",
+          "seed": "31459",
+          "item": 193763,
+          "slot": "back"
+        },
+        {
+          "ms": 588699,
+          "profile": "[redacted]",
+          "seed": "739391",
+          "item": 193763,
+          "slot": "back"
+        },
+        {
+          "ms": 594297,
+          "profile": "[redacted]",
+          "seed": "2471101",
+          "item": 193763,
+          "slot": "back"
+        },
+        {
+          "ms": 594645,
+          "profile": "[redacted]",
+          "seed": "3241701",
+          "item": 193763,
+          "slot": "back"
+        },
+        {
+          "ms": 599432,
+          "profile": "[redacted]",
+          "seed": "5187329",
+          "item": 193763,
+          "slot": "back"
+        }
+      ],
+      "status": {
+        "catalog_200": 487,
+        "other_200": 12,
+        "blizzard_200": 70,
+        "fights_201": 151,
+        "fights_failed": 1
+      },
+      "start": 36,
+      "initial": "running",
+      "end": 600039,
+      "terminal": "failed",
+      "error": "plan_timed_out",
+      "observed": 600321
+    }
+  ]
+}

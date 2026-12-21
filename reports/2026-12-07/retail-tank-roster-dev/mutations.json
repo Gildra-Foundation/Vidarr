@@ -1,0 +1,252 @@
+[
+  {
+    "spec": 66,
+    "case": "seed",
+    "reason": "Incomplete mixed streams"
+  },
+  {
+    "spec": 66,
+    "case": "attack",
+    "reason": "Unexpected incoming actions"
+  },
+  {
+    "spec": 66,
+    "case": "sample",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 66,
+    "case": "swap",
+    "reason": "Candidate set differs"
+  },
+  {
+    "spec": 66,
+    "case": "priority",
+    "reason": "Incorrect dungeon priorities"
+  },
+  {
+    "spec": 66,
+    "case": "eligible",
+    "reason": "Incorrect recommendation"
+  },
+  {
+    "spec": 66,
+    "case": "uncertainty",
+    "reason": "Invalid uncertainty"
+  },
+  {
+    "spec": 66,
+    "case": "engine",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 73,
+    "case": "seed",
+    "reason": "Incomplete mixed streams"
+  },
+  {
+    "spec": 73,
+    "case": "attack",
+    "reason": "Unexpected incoming actions"
+  },
+  {
+    "spec": 73,
+    "case": "sample",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 73,
+    "case": "swap",
+    "reason": "Candidate set differs"
+  },
+  {
+    "spec": 73,
+    "case": "priority",
+    "reason": "Incorrect dungeon priorities"
+  },
+  {
+    "spec": 73,
+    "case": "eligible",
+    "reason": "Incorrect recommendation"
+  },
+  {
+    "spec": 73,
+    "case": "uncertainty",
+    "reason": "Invalid uncertainty"
+  },
+  {
+    "spec": 73,
+    "case": "engine",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 104,
+    "case": "seed",
+    "reason": "Incomplete mixed streams"
+  },
+  {
+    "spec": 104,
+    "case": "attack",
+    "reason": "Unexpected incoming actions"
+  },
+  {
+    "spec": 104,
+    "case": "sample",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 104,
+    "case": "swap",
+    "reason": "Candidate set differs"
+  },
+  {
+    "spec": 104,
+    "case": "priority",
+    "reason": "Incorrect dungeon priorities"
+  },
+  {
+    "spec": 104,
+    "case": "eligible",
+    "reason": "Incorrect recommendation"
+  },
+  {
+    "spec": 104,
+    "case": "uncertainty",
+    "reason": "Invalid uncertainty"
+  },
+  {
+    "spec": 104,
+    "case": "engine",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 250,
+    "case": "seed",
+    "reason": "Incomplete mixed streams"
+  },
+  {
+    "spec": 250,
+    "case": "attack",
+    "reason": "Unexpected incoming actions"
+  },
+  {
+    "spec": 250,
+    "case": "sample",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 250,
+    "case": "swap",
+    "reason": "Candidate set differs"
+  },
+  {
+    "spec": 250,
+    "case": "priority",
+    "reason": "Incorrect dungeon priorities"
+  },
+  {
+    "spec": 250,
+    "case": "eligible",
+    "reason": "Incorrect recommendation"
+  },
+  {
+    "spec": 250,
+    "case": "uncertainty",
+    "reason": "Invalid uncertainty"
+  },
+  {
+    "spec": 250,
+    "case": "engine",
+    "reason": "Different measurement"
+  },
+  {
+    "spec": 268,
+    "case": "deadline",
+    "reason": "Incomplete or excessively slow run"
+  },
+  {
+    "spec": 268,
+    "case": "capacity",
+    "reason": "Incomplete or excessively slow run"
+  },
+  {
+    "spec": 268,
+    "case": "failed",
+    "reason": "Incomplete or excessively slow run"
+  },
+  {
+    "spec": 268,
+    "case": "candidate",
+    "reason": "Candidate coverage changed"
+  },
+  {
+    "spec": 268,
+    "case": "profile",
+    "reason": "Invalid sample"
+  },
+  {
+    "spec": 268,
+    "case": "recommendation",
+    "reason": "Incorrect route decision"
+  },
+  {
+    "spec": 268,
+    "case": "skipped_winner",
+    "reason": "Different ranking, recommendation or measurement"
+  },
+  {
+    "spec": 268,
+    "case": "wrong_delta",
+    "reason": "Different ranking, recommendation or measurement"
+  },
+  {
+    "spec": 268,
+    "case": "wrong_count",
+    "reason": "Wrong number of avoided streams"
+  },
+  {
+    "spec": 581,
+    "case": "deadline",
+    "reason": "Incomplete or excessively slow run"
+  },
+  {
+    "spec": 581,
+    "case": "capacity",
+    "reason": "Incomplete or excessively slow run"
+  },
+  {
+    "spec": 581,
+    "case": "failed",
+    "reason": "Incomplete or excessively slow run"
+  },
+  {
+    "spec": 581,
+    "case": "candidate",
+    "reason": "Candidate coverage changed"
+  },
+  {
+    "spec": 581,
+    "case": "profile",
+    "reason": "Invalid sample"
+  },
+  {
+    "spec": 581,
+    "case": "recommendation",
+    "reason": "Incorrect route decision"
+  },
+  {
+    "spec": 581,
+    "case": "skipped_winner",
+    "reason": "Different ranking, recommendation or measurement"
+  },
+  {
+    "spec": 581,
+    "case": "wrong_delta",
+    "reason": "Different ranking, recommendation or measurement"
+  },
+  {
+    "spec": 581,
+    "case": "wrong_count",
+    "reason": "Wrong number of avoided streams"
+  }
+]

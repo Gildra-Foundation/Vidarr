@@ -1,0 +1,4033 @@
+[
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 2816,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 263.8891477453404,
+      "gain": -46.51577164942237,
+      "standardError": 0.2281571452010594,
+      "changes": {
+        "main_hand": 2816
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 298.24247708278426,
+      "gain": -12.162442311978534,
+      "standardError": 0.17925158949956144,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 301.8926746918725,
+      "gain": -8.51224470289027,
+      "standardError": 0.23124412894005933,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 300.2322884158246,
+      "gain": -10.172630978938203,
+      "standardError": 0.36309488687059255,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 297.3061417545776,
+      "gain": -13.098777640185192,
+      "standardError": 0.38215597712459864,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 280.0206252760548,
+      "gain": -30.384294118708016,
+      "standardError": 0.23146474811067821,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 300.2322884158246,
+      "gain": -10.172630978938203,
+      "standardError": 0.36309488687059255,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "race": "Night Elf",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 297.3061417545776,
+      "gain": -13.098777640185192,
+      "standardError": 0.38215597712459864,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 6459,
+    "slot": "feet",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 269.83939628050746,
+      "gain": -14.966667410228215,
+      "standardError": 0.35425273289504233,
+      "changes": {
+        "feet": 6459
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 6461,
+    "slot": "shoulders",
+    "result": {
+      "unmodeledHealthPer5": 10,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 270.5013597413136,
+      "gain": -14.304703949422041,
+      "standardError": 0.36442786818826023,
+      "changes": {
+        "shoulders": 6461
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 6910,
+    "slot": "legs",
+    "result": {
+      "declined": "Unverified set definition or equipment"
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 7684,
+    "slot": "shoulders",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 273.69676714765023,
+      "gain": -11.109296543085405,
+      "standardError": 0.33571756164232514,
+      "changes": {
+        "shoulders": 7684
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 278.47689025502706,
+      "gain": -6.329173435708564,
+      "standardError": 0.2967864970345989,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 11728,
+    "slot": "legs",
+    "result": {
+      "declined": "Unverified set definition or equipment"
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 279.97150212800744,
+      "gain": -4.834561562728207,
+      "standardError": 0.279502027702032,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 279.3989003791749,
+      "gain": -5.407163311560754,
+      "standardError": 0.2792410134363935,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.13493423776816,
+      "gain": -4.671129452967484,
+      "standardError": 0.0564269171802918,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 274.2031606939337,
+      "gain": -10.602902996801978,
+      "standardError": 0.28457547983717724,
+      "changes": {
+        "waist": 273039
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 274598,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 274598
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 274644,
+    "slot": "head",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 270.1268233364473,
+      "gain": -14.679240354288371,
+      "standardError": 0.42525743858076354,
+      "changes": {
+        "head": 274644
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 281.7846320817946,
+      "gain": -3.0214316089410533,
+      "standardError": 0.2819806466638196,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 282.57885579132557,
+      "gain": -2.227207899410068,
+      "standardError": 0.03879776640114182,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 6461,
+    "slot": "shoulders",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 7684,
+    "slot": "shoulders",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 247.41331098114094,
+      "gain": -6.703800577055639,
+      "standardError": 0.05133225395324126,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 243.90457736383547,
+      "gain": -10.212534194361114,
+      "standardError": 0.45210159563061186,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 248.07385052498864,
+      "gain": -6.043261033207954,
+      "standardError": 0.43270794392792883,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 245.2506705146462,
+      "gain": -8.866441043550367,
+      "standardError": 0.4611770256566168,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 245.51819735942962,
+      "gain": -8.59891419876697,
+      "standardError": 0.27931777189329193,
+      "changes": {
+        "waist": 273039
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 233.0580138290934,
+      "gain": -21.059097729103176,
+      "standardError": 0.4467055171479947,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 248.07385052498864,
+      "gain": -6.043261033207954,
+      "standardError": 0.43270794392792883,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 245.2506705146462,
+      "gain": -8.866441043550367,
+      "standardError": 0.4611770256566168,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 2816,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 526.4530894082087,
+      "gain": -186.36695088973332,
+      "standardError": 2.224766601022849,
+      "changes": {
+        "main_hand": 2816
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 10.0,
+          "healingPower": 68.0,
+          "shadowPower": 28.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 6459,
+    "slot": "feet",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 6910,
+    "slot": "legs",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 688.4135211815311,
+      "gain": -24.406519116410948,
+      "standardError": 1.7243288264702195,
+      "changes": {
+        "legs": 6910
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "healingPower": 5.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 698.5102765509557,
+      "gain": -14.309763746986265,
+      "standardError": 1.5389334472714375,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 30.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 10798,
+    "slot": "waist",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 11728,
+    "slot": "legs",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 694.7837987996977,
+      "gain": -18.03624149824431,
+      "standardError": 1.54042640484551,
+      "changes": {
+        "legs": 11728
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 702.3155810491749,
+      "gain": -10.504459248767171,
+      "standardError": 1.5417574995110737,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 16731,
+    "slot": "head",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 689.4261117296402,
+      "gain": -23.393928568301792,
+      "standardError": 2.0351211544579955,
+      "changes": {
+        "head": 16731
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 700.8967429504905,
+      "gain": -11.92329734745144,
+      "standardError": 0.21672940042929434,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 703.5489736008719,
+      "gain": -9.271066697070037,
+      "standardError": 0.21365273304558483,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 274598,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 553.4088111742233,
+      "gain": -159.41122912371867,
+      "standardError": 2.2949154620370433,
+      "changes": {
+        "main_hand": 274598
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 10.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 274644,
+    "slot": "head",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 687.4416805001594,
+      "gain": -25.378359797782686,
+      "standardError": 2.027149718993102,
+      "changes": {
+        "head": 274644
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "rangedAttackPower": 126.0,
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 703.1951981585697,
+      "gain": -9.624842139372255,
+      "standardError": 0.15018564750201588,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 705.84907992242,
+      "gain": -6.970960375522099,
+      "standardError": 0.14704514184219739,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 2816,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 373.52681321172963,
+      "gain": -38.516348339104844,
+      "standardError": 0.19324181739075563,
+      "changes": {
+        "main_hand": 2816
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 6461,
+    "slot": "shoulders",
+    "result": {
+      "unmodeledHealthPer5": 10,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 389.23739976422837,
+      "gain": -22.80576178660609,
+      "standardError": 0.10713459541990275,
+      "changes": {
+        "shoulders": 6461
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 7684,
+    "slot": "shoulders",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 399.1227033059515,
+      "gain": -12.920458244882973,
+      "standardError": 0.08823229619418389,
+      "changes": {
+        "shoulders": 7684
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 403.6605887650106,
+      "gain": -8.382572785823902,
+      "standardError": 0.042542725303375405,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 399.86348237520923,
+      "gain": -12.179679175625246,
+      "standardError": 0.08589805918051142,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 403.93402246437444,
+      "gain": -8.109139086460017,
+      "standardError": 0.3168780877052857,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 394.1231496877443,
+      "gain": -17.920011863090167,
+      "standardError": 0.3202483296156817,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 400.0225882002846,
+      "gain": -12.020573350549885,
+      "standardError": 0.17908418931207667,
+      "changes": {
+        "waist": 273039
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 376.2046860919923,
+      "gain": -35.838475458842176,
+      "standardError": 0.1933892252699959,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 403.93402246437444,
+      "gain": -8.109139086460017,
+      "standardError": 0.3168780877052857,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 394.1231496877443,
+      "gain": -17.920011863090167,
+      "standardError": 0.3202483296156817,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 2816,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 260.1352452781595,
+      "gain": -73.23544657455491,
+      "standardError": 0.7511893473382404,
+      "changes": {
+        "main_hand": 2816
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 6461,
+    "slot": "shoulders",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 6910,
+    "slot": "legs",
+    "result": {
+      "declined": "Unverified set definition or equipment"
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 7684,
+    "slot": "shoulders",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 325.4600963273619,
+      "gain": -7.9105955253525275,
+      "standardError": 0.6368705816830835,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 327.04716978909926,
+      "gain": -6.323522063615177,
+      "standardError": 0.14054626659184907,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 325.8556595530672,
+      "gain": -7.515032299647226,
+      "standardError": 0.6279845069549429,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 327.60701227412056,
+      "gain": -5.763679578593866,
+      "standardError": 0.6329922477594186,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 324.2851497255515,
+      "gain": -9.085542127162897,
+      "standardError": 0.7187826641987224,
+      "changes": {
+        "waist": 273039
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 235.5731578333757,
+      "gain": -97.79753401933873,
+      "standardError": 0.7036805025727689,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 328.9498661869586,
+      "gain": -4.420825665755767,
+      "standardError": 0.6335174683376055,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 330.63465325204135,
+      "gain": -2.7360386006730426,
+      "standardError": 0.631462096618525,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 2816,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 2816
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 6461,
+    "slot": "shoulders",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 7684,
+    "slot": "shoulders",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 213.84298311277334,
+      "gain": -6.080108068103962,
+      "standardError": 0.07596105283179443,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 213.7642947334848,
+      "gain": -6.158796447392498,
+      "standardError": 0.2145526230467249,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 214.31277386242877,
+      "gain": -5.610317318448541,
+      "standardError": 0.3114772222650799,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 211.91174315419406,
+      "gain": -8.011348026683251,
+      "standardError": 0.35353685229574566,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 201.56051651666638,
+      "gain": -18.36257466421094,
+      "standardError": 0.2283929866580232,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 274598,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 274598
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 274644,
+    "slot": "head",
+    "result": {
+      "declined": "Set bonus cannot be excluded"
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 214.31277386242877,
+      "gain": -5.610317318448541,
+      "standardError": 0.3114772222650799,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "race": "Dwarf",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 211.91174315419406,
+      "gain": -8.011348026683251,
+      "standardError": 0.35353685229574566,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 2816,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 248.13331168349774,
+      "gain": -53.59980509764035,
+      "standardError": 0.930166752122337,
+      "changes": {
+        "main_hand": 2816
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 6320,
+    "slot": "off_hand",
+    "result": {
+      "unmodeledHealthPer5": 4,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 208.5672296014762,
+      "gain": -93.16588717966187,
+      "standardError": 1.0368370838497172,
+      "changes": {
+        "off_hand": 6320
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 6459,
+    "slot": "feet",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 290.90785332299504,
+      "gain": -10.82526345814305,
+      "standardError": 0.9058055255751745,
+      "changes": {
+        "feet": 6459
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 6910,
+    "slot": "legs",
+    "result": {
+      "declined": "Unverified set definition or equipment"
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 9641,
+    "slot": "neck",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 291.4864166488725,
+      "gain": -10.24670013226558,
+      "standardError": 0.9199752976224317,
+      "changes": {
+        "neck": 9641
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 10798,
+    "slot": "waist",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 296.2818068234767,
+      "gain": -5.45130995766138,
+      "standardError": 0.581499793380031,
+      "changes": {
+        "waist": 10798
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 11728,
+    "slot": "legs",
+    "result": {
+      "declined": "Unverified set definition or equipment"
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 14149,
+    "slot": "back",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 296.32425848223824,
+      "gain": -5.408858298899863,
+      "standardError": 0.435768546100498,
+      "changes": {
+        "back": 14149
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 16731,
+    "slot": "head",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 287.48366903569445,
+      "gain": -14.249447745443653,
+      "standardError": 1.0001367121281384,
+      "changes": {
+        "head": 16731
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 295.8192071792434,
+      "gain": -5.913909601894715,
+      "standardError": 0.9586186582492069,
+      "changes": {
+        "finger1": 18315
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 18315,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 12,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 291.90659420289256,
+      "gain": -9.82652257824549,
+      "standardError": 0.8915372902396711,
+      "changes": {
+        "finger2": 18315
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 273039,
+    "slot": "waist",
+    "result": {
+      "unmodeledHealthPer5": 5,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 291.10479117210514,
+      "gain": -10.628325609032958,
+      "standardError": 0.5784861885318646,
+      "changes": {
+        "waist": 273039
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 273053,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 244.54875848049105,
+      "gain": -57.18435830064702,
+      "standardError": 0.9762509731271916,
+      "changes": {
+        "main_hand": 273053
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 274598,
+    "slot": "main_hand",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 260.15708360638234,
+      "gain": -41.57603317475575,
+      "standardError": 0.948174475466949,
+      "changes": {
+        "main_hand": 274598
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 274598,
+    "slot": "off_hand",
+    "result": {
+      "unmodeledHealthPer5": 6,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 276.4659195088324,
+      "gain": -25.267197272305662,
+      "standardError": 1.0715050761115008,
+      "changes": {
+        "off_hand": 274598
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 274644,
+    "slot": "head",
+    "result": {
+      "unmodeledHealthPer5": 8,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 284.3074472428123,
+      "gain": -17.425669538325778,
+      "standardError": 0.9920618048549256,
+      "changes": {
+        "head": 274644
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger1",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 298.30732678597695,
+      "gain": -3.425789995161148,
+      "standardError": 0.9738337383322626,
+      "changes": {
+        "finger1": 276734
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "Human",
+    "id": 276734,
+    "slot": "finger2",
+    "result": {
+      "unmodeledHealthPer5": 9,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 294.8394960168023,
+      "gain": -6.893620764335803,
+      "standardError": 0.9251130621137875,
+      "changes": {
+        "finger2": 276734
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "views": {
+        "dps": {
+          "line": "241,36 → 255,46 DPS · Δ 14,1 ± 0,17",
+          "gain": 14.101945999691882,
+          "changes": {
+            "neck": 18397,
+            "finger1": 13001
+          },
+          "randomSuffixes": {}
+        },
+        "value": {
+          "line": "241,36 → 247,97 DPS · Δ 6,61 ± 0,14",
+          "gain": 6.614604329641297,
+          "changes": {
+            "neck": 18397,
+            "finger1": 11987
+          },
+          "randomSuffixes": {
+            "finger1": 12730
+          }
+        }
+      },
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "views": {
+        "dps": {
+          "line": "241,36 → 255,46 DPS · Δ 14,1 ± 0,17",
+          "gain": 14.101945999691882,
+          "changes": {
+            "neck": 18397,
+            "finger1": 13001
+          },
+          "randomSuffixes": {}
+        },
+        "value": {
+          "line": "241,36 → 247,97 DPS · Δ 6,61 ± 0,14",
+          "gain": 6.614604329641297,
+          "changes": {
+            "neck": 18397,
+            "finger1": 11987
+          },
+          "randomSuffixes": {
+            "finger1": 12730
+          }
+        }
+      },
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "views": {
+        "dps": {
+          "line": "241.36 → 255.46 DPS · Δ 14.1 ± 0.17",
+          "gain": 14.101945999691882,
+          "changes": {
+            "neck": 18397,
+            "finger1": 13001
+          },
+          "randomSuffixes": {}
+        },
+        "value": {
+          "line": "241.36 → 247.97 DPS · Δ 6.61 ± 0.14",
+          "gain": 6.614604329641297,
+          "changes": {
+            "neck": 18397,
+            "finger1": 11987
+          },
+          "randomSuffixes": {
+            "finger1": 12730
+          }
+        }
+      },
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "views": {
+        "dps": {
+          "line": "241.36 → 255.46 DPS · Δ 14.1 ± 0.17",
+          "gain": 14.101945999691882,
+          "changes": {
+            "neck": 18397,
+            "finger1": 13001
+          },
+          "randomSuffixes": {}
+        },
+        "value": {
+          "line": "241.36 → 247.97 DPS · Δ 6.61 ± 0.14",
+          "gain": 6.614604329641297,
+          "changes": {
+            "neck": 18397,
+            "finger1": 11987
+          },
+          "randomSuffixes": {
+            "finger1": 12730
+          }
+        }
+      },
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+  "marketUpdated": "Wed, 9 Dec 2026 15:18:42 GMT",
+  "engine": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7"
+}

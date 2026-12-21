@@ -1,0 +1,27 @@
+{
+  "id": 6904,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "1f4ab25e698764d76f7f268293077c8bd5efc6b03c1374242a73450ab83cb725",
+  "request": "f84a1cdeae88ad1c77823fd3b6cb8f73ff4258b1606bebbaa54e7823bb78d72d",
+  "sources": [
+    [
+      "blackfathom-deeps",
+      4830
+    ]
+  ],
+  "effects": [
+    8313
+  ],
+  "samples": 750,
+  "primary": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "stripped": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "primaryDps": 486.60633012901343,
+  "hits": 56523,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

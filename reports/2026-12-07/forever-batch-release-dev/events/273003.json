@@ -1,0 +1,68 @@
+{
+  "id": 273003,
+  "spec": "mage-fire",
+  "slot": "main_hand",
+  "index": 14,
+  "item": "b0615307d45d31ac1b2998e4adef350bb242d02b4b67f0b4571394e9d5168c0d",
+  "request": "7dc352dc60180a7003a713fce90b2340a2ee81843d72be0a0bfc5351f55e4628",
+  "primary": "2c971989008bbc7c75bbee1ff2ebab76bb603e0ae5519d39c69b7c9d5cb8d901",
+  "stripped": "2c971989008bbc7c75bbee1ff2ebab76bb603e0ae5519d39c69b7c9d5cb8d901",
+  "events": {
+    "complete": 60638,
+    "harmful": 56888,
+    "pets": null,
+    "taken": 0
+  },
+  "native": {
+    "spec": "mage-fire",
+    "id": 273003,
+    "slot": "main_hand",
+    "item": "b0615307d45d31ac1b2998e4adef350bb242d02b4b67f0b4571394e9d5168c0d",
+    "row": "ad3fc0514e3921912917a67e7bb61995fbab4c2f95f0d4b618f85e38f579c60e",
+    "trial": "fb8072b302167fb223229db9ff95ca7711fb6755e8ad140836595a5c3ff2316b",
+    "after": "4cbb13e7d169f2f11a0df92ab67d88b50c83ebf7474a58697ea7e5f06f5e70ab",
+    "restored": "4cbb13e7d169f2f11a0df92ab67d88b50c83ebf7474a58697ea7e5f06f5e70ab",
+    "observed": "4cbb13e7d169f2f11a0df92ab67d88b50c83ebf7474a58697ea7e5f06f5e70ab",
+    "weak": "4cbb13e7d169f2f11a0df92ab67d88b50c83ebf7474a58697ea7e5f06f5e70ab",
+    "starts": 750,
+    "attempts": 0,
+    "dps": 223.44499831558122,
+    "actions": {
+      "Combustion": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Fireball": [
+        6630.0,
+        19607.0,
+        7542229.001960437
+      ],
+      "Ignite": [
+        0.0,
+        10091.0,
+        2697981.079692385
+      ],
+      "Item - Burst of Knowledge": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Item - Robe of the Archmage": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Pyroblast": [
+        2882.0,
+        11508.0,
+        4863427.563872348
+      ],
+      "Scorch": [
+        12704.0,
+        11938.0,
+        5006412.202877145
+      ]
+    }
+  }
+}

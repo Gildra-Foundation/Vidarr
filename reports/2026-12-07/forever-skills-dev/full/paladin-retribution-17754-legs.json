@@ -1,0 +1,17 @@
+{
+  "spec": "paladin-retribution",
+  "id": 17754,
+  "slot": "legs",
+  "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+  "trial": "e6d4e56a003afa08149df97807bbe261d554d3a46bef7aeb6618c8eb6d6e4e3a",
+  "row": "a9ae4e640d5117f001a0b99a53670cebff985b32bb3d1d469858d0ff11d89bef",
+  "direct": "428ac0e2055e5c77dcd5f24895f35e4fbcdbce042b35ad263c1d84f54aac9073",
+  "restored": "428ac0e2055e5c77dcd5f24895f35e4fbcdbce042b35ad263c1d84f54aac9073",
+  "removed": "428ac0e2055e5c77dcd5f24895f35e4fbcdbce042b35ad263c1d84f54aac9073",
+  "skill": null,
+  "withoutSkill": null,
+  "starts": 750,
+  "unresolved": 4,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

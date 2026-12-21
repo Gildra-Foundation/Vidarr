@@ -1,0 +1,56 @@
+{
+  "100": {
+    "baseline": 20123.453199082265,
+    "dpsWitness": {
+      "index": 18,
+      "iterations": 100,
+      "seed": 31459,
+      "copper": 95182400,
+      "mean": 23797.76057065123,
+      "se": 102.01944649259008,
+      "options": [
+        "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+        "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+        "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+        "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+        "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+        "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+        "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+        "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+      ]
+    },
+    "valueWitness": "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea",
+    "valueMean": 20976.76933017485,
+    "valueCost": 50000,
+    "cutoffCopper": 215295,
+    "assignmentsAtOrBelowCutoff": 503,
+    "cutoffGold": 21.529578767392923
+  },
+  "750": {
+    "baseline": 20222.08300902952,
+    "dpsWitness": {
+      "index": 18,
+      "iterations": 750,
+      "seed": 31459,
+      "copper": 95182400,
+      "mean": 23922.52025874197,
+      "se": 35.04344818786102,
+      "options": [
+        "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+        "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+        "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+        "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+        "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+        "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+        "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+        "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+      ]
+    },
+    "valueWitness": "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea",
+    "valueMean": 20943.064083369594,
+    "valueCost": 50000,
+    "cutoffCopper": 256625,
+    "assignmentsAtOrBelowCutoff": 1435,
+    "cutoffGold": 25.662513077056296
+  }
+}

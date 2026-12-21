@@ -1,0 +1,13 @@
+{
+  "revision": "4cdb54e608e6610bb8f12eaf7ffc41b92b4879c1",
+  "baselineRevision": "21c02374dbd63ba7118fd69a9b1281424ad9e75e",
+  "engine": "SimulationCraft 18428cd",
+  "market": "Frozen recovered Eversong. Level-90 Fury, 16 selected slots, 10,000 gold; two owned rings and the owned necklace. All other purchases fixed to the first reachable physical choice.",
+  "method": "Independent replay of the original exhaustive planner receipt enumerator with native fixture quotes, actual owned edits and production physical finalist score key. Each of the 64 named modern gems could be bought in each socket. Prices and ranked receipt hashes remain physical. No native fights were executed during this enumeration.",
+  "marketReceiptKeysBefore": 262144,
+  "domain": 262144,
+  "distinctPhysicalScores": 36268,
+  "strictlyMoreExpensive": 55615,
+  "cheapestTies": 170261,
+  "elapsedSeconds": 52.144424089
+}

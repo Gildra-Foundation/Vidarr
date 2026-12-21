@@ -1,0 +1,21 @@
+REJECT complete ('cases', 'hunter', 'winner') Changed evidence: complete.json
+REJECT primary ('rows', 'hunter-marksmanship', 'full') Changed evidence: primary.json
+REJECT table ('rows', 0, 'melee') Changed evidence: table.json
+REJECT preview ('hunter', 'native', 'iterations') Changed evidence: preview.json
+REJECT primary ('rows', 'shaman-elemental', 'removed', 'both', 'dpsPerUnit') Changed evidence: primary.json
+REJECT table ('rows', 0, 'iterations') Changed evidence: table.json
+REJECT table ('rows', 1, 'stats', 'rangedHit') Changed evidence: table.json
+REJECT before/hunter ('revision',) Changed evidence: hunter.json
+REJECT preview ('shaman', 'gain') Changed evidence: preview.json
+REJECT replay ('hunter', 'native', 'gain') Different replay
+REJECT after/hunter ('bestDps', 'changes', 0, 'item', 'id') Different search domain or ranking
+REJECT after/hunter ('native', 'gain') Different search domain or ranking
+REJECT after/shaman ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Different search domain or ranking
+REJECT after/hunter ('scored',) Different search domain or ranking
+REJECT after/shaman ('slots', 0) Different search domain or ranking
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-trueaim-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-trueaim-dev (0, 'rows', 1, 'overflow') Bad UI evidence
+REJECT ui/forever-trueaim-dev (0, 'rows', 0, 'primaryError') Missing profile warning
+REJECT ui/forever-trueaim-dev (1, 'rows', 2, 'clipped') Bad UI evidence
+REJECT ui/forever-trueaim-dev (1, 'rows', 1, 'profileCaveat') Missing profile warning

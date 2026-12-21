@@ -1,0 +1,27 @@
+{
+  "id": 18354,
+  "spec": "warlock-destruction",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "85433fb20b58e91a0e0ca2710f7109ff83531b8d73127c231878c8333f859a5b",
+  "request": "bfb7ebb905cadbad0cf4222c48a1e39427092c81fa63e690576bdb3822bc9140",
+  "sources": [
+    [
+      "dire-maul",
+      14349
+    ]
+  ],
+  "effects": [
+    22855
+  ],
+  "samples": 750,
+  "primary": "d2175fb73c84a3ce50633f2cb745f8f8fd6cae590cafe6308226a5b227862aeb",
+  "stripped": "d2175fb73c84a3ce50633f2cb745f8f8fd6cae590cafe6308226a5b227862aeb",
+  "primaryDps": 902.8760439428602,
+  "hits": 48289,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

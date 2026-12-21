@@ -1,0 +1,1 @@
+REJECT rogue-combat 274160 {'fullScores': 'b2eaed75e39c9ab768f5cf3e5d24b47a9afc0f031384dbe20e6e6651bf8715a8', 'minusBonusScores': 'b2eaed75e39c9ab768f5cf3e5d24b47a9afc0f031384dbe20e6e6651bf8715a8', 'minusOrdinaryScores': 'b2eaed75e39c9ab768f5cf3e5d24b47a9afc0f031384dbe20e6e6651bf8715a8', 'field': 40, 'bonus': 0, 'ordinary': 40, 'nativeDelta': 40.0}

@@ -1,0 +1,16 @@
+{
+  "source": "dated-head.jsonl",
+  "eligibleRows": 374,
+  "eligibleKeys": 249,
+  "observedSubstitutionGroups": 93,
+  "rowsInSubstitutionGroups": 218,
+  "distinctAdditionalEnchantChoices": 125,
+  "scoreDisagreementGroups": 0,
+  "unchangedHandsInGroup": 84,
+  "pinnedGloveEnchantIds": [
+    3238,
+    5937,
+    6205
+  ],
+  "scope": "Observed candidate comparisons only; no rule enabled. Original hands were unenchanted. Combat identity, budget and purchasability across all recipients still require proof."
+}

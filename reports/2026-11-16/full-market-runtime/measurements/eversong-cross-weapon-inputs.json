@@ -1,0 +1,122 @@
+{
+  "members": 98,
+  "slotGroups": 31,
+  "differentRawWeapon": 8,
+  "differentQuality": 14,
+  "examples": [
+    [
+      [
+        260898,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        4
+      ],
+      [
+        260907,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        4
+      ],
+      [
+        260908,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        4
+      ],
+      [
+        23346,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5158699750900269,
+          "speedSeconds": 3.6
+        },
+        1
+      ],
+      [
+        49778,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5158699750900269,
+          "speedSeconds": 3.6
+        },
+        1
+      ],
+      [
+        274885,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        3
+      ]
+    ],
+    [
+      [
+        260904,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        4
+      ],
+      [
+        190946,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        4
+      ],
+      [
+        52557,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5158699750900269,
+          "speedSeconds": 3.6
+        },
+        1
+      ],
+      [
+        206276,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5158699750900269,
+          "speedSeconds": 3.6
+        },
+        1
+      ],
+      [
+        246784,
+        {
+          "minDamage": 1.0,
+          "maxDamage": 2.0,
+          "dps": 0.5345799922943115,
+          "speedSeconds": 3.6
+        },
+        3
+      ]
+    ]
+  ]
+}

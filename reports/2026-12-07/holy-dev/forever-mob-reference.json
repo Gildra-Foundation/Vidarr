@@ -1,0 +1,1577 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "disabled": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "active": "8de27c479aaccc981fdff61036d5f6eefa10612bd44861cf9cfca292c83e25e2",
+      "removed": "8de27c479aaccc981fdff61036d5f6eefa10612bd44861cf9cfca292c83e25e2",
+      "restored": "8de27c479aaccc981fdff61036d5f6eefa10612bd44861cf9cfca292c83e25e2",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "ac302fe86318eaf5c42b62cad70fd2f512b0f81b29c49e539cd5138fa865ee80",
+      "disabled": "ac302fe86318eaf5c42b62cad70fd2f512b0f81b29c49e539cd5138fa865ee80",
+      "active": "4ef91c8aad6d5938ec1359f47344d80ae8e7c5f2c272855c1870c1a8e3382e55",
+      "removed": "ac302fe86318eaf5c42b62cad70fd2f512b0f81b29c49e539cd5138fa865ee80",
+      "restored": "764efd29a4290571a494d6335d8f2eafd585637097b7ab206caaa6b494a4d370",
+      "gain": 1.732823289328539,
+      "error": 0.0028594316442509785,
+      "different": 750
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "disabled": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "active": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "removed": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "restored": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "7d6f35ad8cac418f2891c8a0acae1a22313f2013b4a6ea538e1fa6e2af6dcc22",
+      "disabled": "7d6f35ad8cac418f2891c8a0acae1a22313f2013b4a6ea538e1fa6e2af6dcc22",
+      "active": "6273d8e552987109c3497ae071a853d06b1f556c6286e4706606003bc8b33a7d",
+      "removed": "7d6f35ad8cac418f2891c8a0acae1a22313f2013b4a6ea538e1fa6e2af6dcc22",
+      "restored": "6273d8e552987109c3497ae071a853d06b1f556c6286e4706606003bc8b33a7d",
+      "gain": 1.2066820263726274,
+      "error": 0.004272628221231592,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "disabled": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "active": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "removed": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "restored": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "7b064215fc94e7f6e80f6a1c9713ce7a11c124eab8dfc05124f6623a25b17de1",
+      "disabled": "7b064215fc94e7f6e80f6a1c9713ce7a11c124eab8dfc05124f6623a25b17de1",
+      "active": "788b6da1b7a902e9df4977e1a9183f6b9616c1f0aac91818de4bb0db2c6aaf60",
+      "removed": "d175391acbdd6d4f93e251eb90f201de65af2406afe445bed83d280d43687ca2",
+      "restored": "788b6da1b7a902e9df4977e1a9183f6b9616c1f0aac91818de4bb0db2c6aaf60",
+      "gain": 1.0410281946084805,
+      "error": 0.0017099109879762369,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "disabled": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "active": "eeba75f7d4c8ba67a7117f8cd5fefc6b86ef3ed3fe47d017c3a83a83715b0875",
+      "removed": "eeba75f7d4c8ba67a7117f8cd5fefc6b86ef3ed3fe47d017c3a83a83715b0875",
+      "restored": "eeba75f7d4c8ba67a7117f8cd5fefc6b86ef3ed3fe47d017c3a83a83715b0875",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "disabled": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "active": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "removed": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "restored": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 5444,
+      "slot": "back",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "9928ad82436319231b63b83dc1db6892ecab5fdb4669cf9ddd269e9f58127a2d",
+      "disabled": "9928ad82436319231b63b83dc1db6892ecab5fdb4669cf9ddd269e9f58127a2d",
+      "active": "d72e1b34638df4973421f9232c51e7a301f2caf1e9dc8bcab4a6ab72cfbbe7af",
+      "removed": "9928ad82436319231b63b83dc1db6892ecab5fdb4669cf9ddd269e9f58127a2d",
+      "restored": "d72e1b34638df4973421f9232c51e7a301f2caf1e9dc8bcab4a6ab72cfbbe7af",
+      "gain": 1.1452328335148048,
+      "error": 0.00277524199157265,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "disabled": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "active": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "removed": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "restored": "ce0461776e0ae17eaa1464cfbdbdfa5597cda5a778ff1c167afd1eed2f2d22d4",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "764efd29a4290571a494d6335d8f2eafd585637097b7ab206caaa6b494a4d370",
+      "disabled": "764efd29a4290571a494d6335d8f2eafd585637097b7ab206caaa6b494a4d370",
+      "active": "53ca13d0adcc681216e1668dd75be221a55ea86b938669abc0672bf217ae6a5c",
+      "removed": "764efd29a4290571a494d6335d8f2eafd585637097b7ab206caaa6b494a4d370",
+      "restored": "e4407b9155841d38fa38e57d4796c378c00d1651347f380c0af87923884ead58",
+      "gain": 2.5992349339923746,
+      "error": 0.0042891474663761696,
+      "different": 750
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "disabled": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "active": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "removed": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "restored": "462763e0b01a4a3b086171b7eb26b0305f8c5f12bf5d9c77f469117ffaac952b",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "6273d8e552987109c3497ae071a853d06b1f556c6286e4706606003bc8b33a7d",
+      "disabled": "6273d8e552987109c3497ae071a853d06b1f556c6286e4706606003bc8b33a7d",
+      "active": "4c553314e4e388baaaf15dc013f6706112804cce691b7bf31d772446d168631b",
+      "removed": "6273d8e552987109c3497ae071a853d06b1f556c6286e4706606003bc8b33a7d",
+      "restored": "4c553314e4e388baaaf15dc013f6706112804cce691b7bf31d772446d168631b",
+      "gain": 1.8100230395589545,
+      "error": 0.006408942331846984,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "disabled": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "active": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "removed": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "restored": "908dae82a109a9ff6ece40485a16a8773e609288c359fc14155a81fee69c549e",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "d175391acbdd6d4f93e251eb90f201de65af2406afe445bed83d280d43687ca2",
+      "disabled": "d175391acbdd6d4f93e251eb90f201de65af2406afe445bed83d280d43687ca2",
+      "active": "c707cb15e84f5a71adf53d710381b93a05e63ac7278bf4685ed3b63185e95113",
+      "removed": "d175391acbdd6d4f93e251eb90f201de65af2406afe445bed83d280d43687ca2",
+      "restored": "c707cb15e84f5a71adf53d710381b93a05e63ac7278bf4685ed3b63185e95113",
+      "gain": 1.5615422919127182,
+      "error": 0.0025648664819643515,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "disabled": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "active": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "removed": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "restored": "95775359c106de1ba7ca2fc742ed5be98b2279eec9588f3d9dfa9decd646615f",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "disabled": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "active": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "removed": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "restored": "b55425dde70b8e4f8386c042e139379cda992e8eb225ea94842a09543080d812",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 6314,
+      "slot": "back",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "d72e1b34638df4973421f9232c51e7a301f2caf1e9dc8bcab4a6ab72cfbbe7af",
+      "disabled": "d72e1b34638df4973421f9232c51e7a301f2caf1e9dc8bcab4a6ab72cfbbe7af",
+      "active": "ca557854918954134e20c75b13b772cd7739fe5c604f5bb8518e068ba65d6bf8",
+      "removed": "d72e1b34638df4973421f9232c51e7a301f2caf1e9dc8bcab4a6ab72cfbbe7af",
+      "restored": "ca557854918954134e20c75b13b772cd7739fe5c604f5bb8518e068ba65d6bf8",
+      "gain": 1.7178492502721872,
+      "error": 0.004162862987358871,
+      "different": 0
+    },
+    {
+      "id": 7756,
+      "slot": "hands",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "712c59d06f39f59d7ea7f3973daa510918c30266e01d02d42d97f3c359dec374",
+      "disabled": "712c59d06f39f59d7ea7f3973daa510918c30266e01d02d42d97f3c359dec374",
+      "active": "712c59d06f39f59d7ea7f3973daa510918c30266e01d02d42d97f3c359dec374",
+      "removed": "712c59d06f39f59d7ea7f3973daa510918c30266e01d02d42d97f3c359dec374",
+      "restored": "712c59d06f39f59d7ea7f3973daa510918c30266e01d02d42d97f3c359dec374",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 7756,
+      "slot": "hands",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "364e5ccbe2ad6ba6dbe4b8a39a2b841ac578337cd2ae73488de259fa97e4c5e5",
+      "disabled": "364e5ccbe2ad6ba6dbe4b8a39a2b841ac578337cd2ae73488de259fa97e4c5e5",
+      "active": "6e4dec9e77491f86bf3a5bb82aafd04ba7dfd2d0d6af3fff1cda15bafbc8827e",
+      "removed": "364e5ccbe2ad6ba6dbe4b8a39a2b841ac578337cd2ae73488de259fa97e4c5e5",
+      "restored": "046a98f2e1222f7791676a882cf0e78767d31785f497106fde81623d552a00a3",
+      "gain": 5.8950210778911,
+      "error": 0.010083940088949552,
+      "different": 750
+    },
+    {
+      "id": 7756,
+      "slot": "hands",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "cd1a1c8a1ea0a38a69e89eb13d4f27b02c4c5f1af08ea478a8c2f8f042685312",
+      "disabled": "cd1a1c8a1ea0a38a69e89eb13d4f27b02c4c5f1af08ea478a8c2f8f042685312",
+      "active": "609da87502ffb521288422482044f3967a3006507dbcc1f07a50dbbd38f194f8",
+      "removed": "cd1a1c8a1ea0a38a69e89eb13d4f27b02c4c5f1af08ea478a8c2f8f042685312",
+      "restored": "609da87502ffb521288422482044f3967a3006507dbcc1f07a50dbbd38f194f8",
+      "gain": 4.194219189647534,
+      "error": 0.01484760219378444,
+      "different": 0
+    },
+    {
+      "id": 7756,
+      "slot": "hands",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "ea0e22dcb3a74ad389a8c191c4d14a3dc65c7904b37519a22812973dc8240360",
+      "disabled": "ea0e22dcb3a74ad389a8c191c4d14a3dc65c7904b37519a22812973dc8240360",
+      "active": "97ce9ad76cf304f53e9783b258879b6e28bfa161f8b4aab7da69d6df1ff03d43",
+      "removed": "ea0e22dcb3a74ad389a8c191c4d14a3dc65c7904b37519a22812973dc8240360",
+      "restored": "97ce9ad76cf304f53e9783b258879b6e28bfa161f8b4aab7da69d6df1ff03d43",
+      "gain": 3.5744538055653545,
+      "error": 0.006015049529539923,
+      "different": 0
+    },
+    {
+      "id": 7756,
+      "slot": "hands",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "f83c794db3b27d96f6ccd83b505debc7474baaf8287bfc1534fb5a7891f12f91",
+      "disabled": "f83c794db3b27d96f6ccd83b505debc7474baaf8287bfc1534fb5a7891f12f91",
+      "active": "f83c794db3b27d96f6ccd83b505debc7474baaf8287bfc1534fb5a7891f12f91",
+      "removed": "f83c794db3b27d96f6ccd83b505debc7474baaf8287bfc1534fb5a7891f12f91",
+      "restored": "f83c794db3b27d96f6ccd83b505debc7474baaf8287bfc1534fb5a7891f12f91",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 7756,
+      "slot": "hands",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "creature": 1,
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "459626dcf38a49e8f33947c5d5b6271ccc0f85ca490f3afb03d253204d084907",
+      "disabled": "459626dcf38a49e8f33947c5d5b6271ccc0f85ca490f3afb03d253204d084907",
+      "active": "6ceacf9ccd9325355f1d4a3cdfb85ae06c5a428bb1fc7459134c8c799f0a9c5d",
+      "removed": "459626dcf38a49e8f33947c5d5b6271ccc0f85ca490f3afb03d253204d084907",
+      "restored": "6ceacf9ccd9325355f1d4a3cdfb85ae06c5a428bb1fc7459134c8c799f0a9c5d",
+      "gain": 3.9056924521392182,
+      "error": 0.009875675327537733,
+      "different": 0
+    },
+    {
+      "id": 11745,
+      "slot": "hands",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "blackrock-depths",
+          9502
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "7a23dcd0591d505a235d161530debd48c835e4e073a6c4e1ec44214ae890ade3",
+      "disabled": "7a23dcd0591d505a235d161530debd48c835e4e073a6c4e1ec44214ae890ade3",
+      "active": "e10bad1c945c1bdc76273e0de2ee8726eddb829254d9d1a8183620de2d1f148f",
+      "removed": "7a23dcd0591d505a235d161530debd48c835e4e073a6c4e1ec44214ae890ade3",
+      "restored": "e10bad1c945c1bdc76273e0de2ee8726eddb829254d9d1a8183620de2d1f148f",
+      "gain": 1.1983483398992953,
+      "error": 0.004242172055366999,
+      "different": 0
+    },
+    {
+      "id": 11745,
+      "slot": "hands",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "blackrock-depths",
+          9502
+        ]
+      ],
+      "creature": 4,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "d98d1ece824094c2151ebe57997e4f79e2ab5647c96a36c08a2dcffbd5e71945",
+      "disabled": "d98d1ece824094c2151ebe57997e4f79e2ab5647c96a36c08a2dcffbd5e71945",
+      "active": "587b54884bdb7fa9fd8b78be74323ee41f6ee2e2394ce6bd5d78c703a6c06b5e",
+      "removed": "d98d1ece824094c2151ebe57997e4f79e2ab5647c96a36c08a2dcffbd5e71945",
+      "restored": "587b54884bdb7fa9fd8b78be74323ee41f6ee2e2394ce6bd5d78c703a6c06b5e",
+      "gain": 1.1159121291826306,
+      "error": 0.002821621522153609,
+      "different": 0
+    },
+    {
+      "id": 13954,
+      "slot": "feet",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 21
+      },
+      "inactive": "5bc929af89cb2d0b8586fed47f090b1e86e3e4716186993d8e365e4f3e0e26e6",
+      "disabled": "5bc929af89cb2d0b8586fed47f090b1e86e3e4716186993d8e365e4f3e0e26e6",
+      "active": "33e2be73dc553078c446f1df283a2b2ff8df285755447b3d20a844ebe0208ac8",
+      "removed": "5bc929af89cb2d0b8586fed47f090b1e86e3e4716186993d8e365e4f3e0e26e6",
+      "restored": "33e2be73dc553078c446f1df283a2b2ff8df285755447b3d20a844ebe0208ac8",
+      "gain": 16.32012902554219,
+      "error": 0.03176577003193158,
+      "different": 0
+    },
+    {
+      "id": 13954,
+      "slot": "feet",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 21
+      },
+      "inactive": "5257304ebbfc15d13607912871f82e2df06579cfcc0408fff90c23b8418e4819",
+      "disabled": "5257304ebbfc15d13607912871f82e2df06579cfcc0408fff90c23b8418e4819",
+      "active": "5257304ebbfc15d13607912871f82e2df06579cfcc0408fff90c23b8418e4819",
+      "removed": "5257304ebbfc15d13607912871f82e2df06579cfcc0408fff90c23b8418e4819",
+      "restored": "5257304ebbfc15d13607912871f82e2df06579cfcc0408fff90c23b8418e4819",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 13954,
+      "slot": "feet",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 21
+      },
+      "inactive": "099d498616309414523623adbd72e2de0048cc3f2e73c709f11c0a39d64dc461",
+      "disabled": "099d498616309414523623adbd72e2de0048cc3f2e73c709f11c0a39d64dc461",
+      "active": "a65e4e3dd3897913374b50dcab6123afe5be60f39367e2054f5e64b8eff91ec1",
+      "removed": "9d2dd2efddad48fcf3f7b946af268fdab090ea83e87e4b139c2abb2e7bbe6947",
+      "restored": "8164bd6b7b95e9a7909109296996bf9ab4eeac1c71954b222a4f408f924483c9",
+      "gain": 8.408773260798489,
+      "error": 0.02158265951472925,
+      "different": 750
+    },
+    {
+      "id": 13954,
+      "slot": "feet",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 21
+      },
+      "inactive": "be539c3fa71a66371fbefd3bd16473f779d386a2c8c1b2fd0d8843efd21fe5c7",
+      "disabled": "be539c3fa71a66371fbefd3bd16473f779d386a2c8c1b2fd0d8843efd21fe5c7",
+      "active": "be539c3fa71a66371fbefd3bd16473f779d386a2c8c1b2fd0d8843efd21fe5c7",
+      "removed": "be539c3fa71a66371fbefd3bd16473f779d386a2c8c1b2fd0d8843efd21fe5c7",
+      "restored": "be539c3fa71a66371fbefd3bd16473f779d386a2c8c1b2fd0d8843efd21fe5c7",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 13954,
+      "slot": "feet",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 21
+      },
+      "inactive": "36d38ee340cb226ad13dbd8a159b53c03285d110b306c64b30433732133e8f32",
+      "disabled": "36d38ee340cb226ad13dbd8a159b53c03285d110b306c64b30433732133e8f32",
+      "active": "e2fd60fb7fe875abd92fbe26561a23329bc869ccab4b4b9457fc880d7fe8d064",
+      "removed": "36d38ee340cb226ad13dbd8a159b53c03285d110b306c64b30433732133e8f32",
+      "restored": "e2fd60fb7fe875abd92fbe26561a23329bc869ccab4b4b9457fc880d7fe8d064",
+      "gain": 13.043385186876936,
+      "error": 0.02379017858362962,
+      "different": 0
+    },
+    {
+      "id": 13954,
+      "slot": "feet",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 21
+      },
+      "inactive": "e86bec59be08c70b1aefe07d17b57604273ca3b8484860a3660a2c541563de50",
+      "disabled": "e86bec59be08c70b1aefe07d17b57604273ca3b8484860a3660a2c541563de50",
+      "active": "e86bec59be08c70b1aefe07d17b57604273ca3b8484860a3660a2c541563de50",
+      "removed": "e86bec59be08c70b1aefe07d17b57604273ca3b8484860a3660a2c541563de50",
+      "restored": "e86bec59be08c70b1aefe07d17b57604273ca3b8484860a3660a2c541563de50",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 13957,
+      "slot": "hands",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "056df032f4bad4d4222e617887db718fa8883a66ba151e4720b4e0368743f644",
+      "disabled": "056df032f4bad4d4222e617887db718fa8883a66ba151e4720b4e0368743f644",
+      "active": "056df032f4bad4d4222e617887db718fa8883a66ba151e4720b4e0368743f644",
+      "removed": "056df032f4bad4d4222e617887db718fa8883a66ba151e4720b4e0368743f644",
+      "restored": "056df032f4bad4d4222e617887db718fa8883a66ba151e4720b4e0368743f644",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 13957,
+      "slot": "hands",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "64b3c52676fd8d082bb0cb03ff5980280948c3aec84e56561bc96da6c9324e2b",
+      "disabled": "64b3c52676fd8d082bb0cb03ff5980280948c3aec84e56561bc96da6c9324e2b",
+      "active": "97d91e119689540ae48135ac5d07c94af082b7bfab5638b3abfb3a2defcd3456",
+      "removed": "64b3c52676fd8d082bb0cb03ff5980280948c3aec84e56561bc96da6c9324e2b",
+      "restored": "ce22784c87f89ed1da0b2fbba220d7081eaf7a9637488867cbb54619cb0d9b35",
+      "gain": 5.102429593734313,
+      "error": 0.008715808049547958,
+      "different": 750
+    },
+    {
+      "id": 13957,
+      "slot": "hands",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "40da72a5ae4f8e5d950c15cdf84f9efecc08c8e8124881ad5558a7a3e7bbb4a6",
+      "disabled": "40da72a5ae4f8e5d950c15cdf84f9efecc08c8e8124881ad5558a7a3e7bbb4a6",
+      "active": "72f153049231ed8f00e4689e299d7e13cfd9ecfac50a408becf2e155e5cdf674",
+      "removed": "b0d9f8c67f550971e64a28cc71ffc7158fb83fb73afc518578ceb716d5497484",
+      "restored": "72f153049231ed8f00e4689e299d7e13cfd9ecfac50a408becf2e155e5cdf674",
+      "gain": 3.6304237608680725,
+      "error": 0.012980256077646721,
+      "different": 0
+    },
+    {
+      "id": 13957,
+      "slot": "hands",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "70f1d4bfb0e201e276da3e7f19c2fed9e1bc7b4bfd85ab9c6917238b132bd3e7",
+      "disabled": "70f1d4bfb0e201e276da3e7f19c2fed9e1bc7b4bfd85ab9c6917238b132bd3e7",
+      "active": "84341470fe20b5e91566e5c3551fc1e403039b5eff62a4c847f99ead26c173cb",
+      "removed": "70f1d4bfb0e201e276da3e7f19c2fed9e1bc7b4bfd85ab9c6917238b132bd3e7",
+      "restored": "84341470fe20b5e91566e5c3551fc1e403039b5eff62a4c847f99ead26c173cb",
+      "gain": 3.0966343582674005,
+      "error": 0.005180335840238594,
+      "different": 0
+    },
+    {
+      "id": 13957,
+      "slot": "hands",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "0e0f77bff45525f8a09e82ff116a7baa944fdb605481ebd9af5c6c20c80897dd",
+      "disabled": "0e0f77bff45525f8a09e82ff116a7baa944fdb605481ebd9af5c6c20c80897dd",
+      "active": "0e0f77bff45525f8a09e82ff116a7baa944fdb605481ebd9af5c6c20c80897dd",
+      "removed": "0e0f77bff45525f8a09e82ff116a7baa944fdb605481ebd9af5c6c20c80897dd",
+      "restored": "0e0f77bff45525f8a09e82ff116a7baa944fdb605481ebd9af5c6c20c80897dd",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 13957,
+      "slot": "hands",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "96683a2ffe9e3e3771b55d2d4cc1ce901fee693856862aa1e6b3a5dfd2c5e1f3",
+      "disabled": "96683a2ffe9e3e3771b55d2d4cc1ce901fee693856862aa1e6b3a5dfd2c5e1f3",
+      "active": "d2d81514417f7a7546b9531ca96b6e965303f37ded65e8c0e03efcc369cd0a63",
+      "removed": "96683a2ffe9e3e3771b55d2d4cc1ce901fee693856862aa1e6b3a5dfd2c5e1f3",
+      "restored": "d2d81514417f7a7546b9531ca96b6e965303f37ded65e8c0e03efcc369cd0a63",
+      "gain": 3.4010484254500004,
+      "error": 0.008455113688867016,
+      "different": 0
+    },
+    {
+      "id": 14537,
+      "slot": "feet",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "scholomance",
+          11622
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "ffc0837ec222c2cadaf1250f02f5dc3ccadc77c486a78a1e071f8ae668ee9e36",
+      "disabled": "ffc0837ec222c2cadaf1250f02f5dc3ccadc77c486a78a1e071f8ae668ee9e36",
+      "active": "09748b247cd6a02ff5cd80b6110eed16e89e0a5f272fe2411614b309bab9b14d",
+      "removed": "e9cf67e2a3ea8607412877d3b722fc3eb76886de35f7ca4018c63bcc9bd2522f",
+      "restored": "09748b247cd6a02ff5cd80b6110eed16e89e0a5f272fe2411614b309bab9b14d",
+      "gain": 3.618847551177586,
+      "error": 0.012917017668027409,
+      "different": 0
+    },
+    {
+      "id": 14537,
+      "slot": "feet",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "scholomance",
+          11622
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "f815fe675a1db3c2b23715f83f9a684dc494fdb448801a99a5b92ce2635875c3",
+      "disabled": "f815fe675a1db3c2b23715f83f9a684dc494fdb448801a99a5b92ce2635875c3",
+      "active": "94d1927043822f709cd4c3c63b8d95e15814c0d734b8e1dc58879361d285cac4",
+      "removed": "f815fe675a1db3c2b23715f83f9a684dc494fdb448801a99a5b92ce2635875c3",
+      "restored": "94d1927043822f709cd4c3c63b8d95e15814c0d734b8e1dc58879361d285cac4",
+      "gain": 3.4473326593284823,
+      "error": 0.008432302902690661,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "30f29bdafc9d7cd826512771757b99af4fee372f3fbc49e034f98664878d693e",
+      "disabled": "30f29bdafc9d7cd826512771757b99af4fee372f3fbc49e034f98664878d693e",
+      "active": "5a1c8e106bfdcdeac86cfab2dab2445341413ab04be3e799dfaf03e4286a54e0",
+      "removed": "30f29bdafc9d7cd826512771757b99af4fee372f3fbc49e034f98664878d693e",
+      "restored": "5a1c8e106bfdcdeac86cfab2dab2445341413ab04be3e799dfaf03e4286a54e0",
+      "gain": 17.686311497085736,
+      "error": 0.03404793147612027,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "c4692f7cbaca03ecb533182652253da283788139c01a61209282607a776bf35a",
+      "disabled": "c4692f7cbaca03ecb533182652253da283788139c01a61209282607a776bf35a",
+      "active": "c4692f7cbaca03ecb533182652253da283788139c01a61209282607a776bf35a",
+      "removed": "c4692f7cbaca03ecb533182652253da283788139c01a61209282607a776bf35a",
+      "restored": "c4692f7cbaca03ecb533182652253da283788139c01a61209282607a776bf35a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "8216b71f6f720b757ae1024b9f93441f48fb7ae0f6da8eade5fa5829c53192be",
+      "disabled": "8216b71f6f720b757ae1024b9f93441f48fb7ae0f6da8eade5fa5829c53192be",
+      "active": "1bfe3338ff90ba4f9b26caa366dfd4b883cd838cada1eeb7fd769dff66382f0b",
+      "removed": "8216b71f6f720b757ae1024b9f93441f48fb7ae0f6da8eade5fa5829c53192be",
+      "restored": "1bfe3338ff90ba4f9b26caa366dfd4b883cd838cada1eeb7fd769dff66382f0b",
+      "gain": 11.972351194745643,
+      "error": 0.0389676343123113,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "2013ccd1f8ec6d1d03d211d5517e77b0a687fa006c1b4b49eebbba337a587beb",
+      "disabled": "2013ccd1f8ec6d1d03d211d5517e77b0a687fa006c1b4b49eebbba337a587beb",
+      "active": "d5263e74b325354db730aa75b7d57fe83eebb51647ca4a99d32300889f2c9913",
+      "removed": "f51037249ffd26b86424911b91b4876cae5c5e62a806b8dbd23c52cd3ac44c9d",
+      "restored": "c5a03e94d953a153cbd00e3ed66b31ff1a69145514413a682edbf1c3226039c4",
+      "gain": 9.075477743201288,
+      "error": 0.02307162622411495,
+      "different": 750
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "19cdbe4d0298a68058d7a3ee8bdf77131365cb336ee79e79fcc1f12d0bddccef",
+      "disabled": "19cdbe4d0298a68058d7a3ee8bdf77131365cb336ee79e79fcc1f12d0bddccef",
+      "active": "49d5fa4f87bd82c5e66c5fd349810a6d1d39b63f221ccffb1968f5274b6d390a",
+      "removed": "19cdbe4d0298a68058d7a3ee8bdf77131365cb336ee79e79fcc1f12d0bddccef",
+      "restored": "49d5fa4f87bd82c5e66c5fd349810a6d1d39b63f221ccffb1968f5274b6d390a",
+      "gain": 11.685527781106865,
+      "error": 0.016104136021355814,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "00cbfbd57563dcf0cafe7996d1f52ddd8f9611a7412aa5896076e0611bc052f4",
+      "disabled": "00cbfbd57563dcf0cafe7996d1f52ddd8f9611a7412aa5896076e0611bc052f4",
+      "active": "00cbfbd57563dcf0cafe7996d1f52ddd8f9611a7412aa5896076e0611bc052f4",
+      "removed": "00cbfbd57563dcf0cafe7996d1f52ddd8f9611a7412aa5896076e0611bc052f4",
+      "restored": "00cbfbd57563dcf0cafe7996d1f52ddd8f9611a7412aa5896076e0611bc052f4",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "934fa5f7e38ebea54667ee38f0cd983e0f310107c5c094b031f954487b58a007",
+      "disabled": "934fa5f7e38ebea54667ee38f0cd983e0f310107c5c094b031f954487b58a007",
+      "active": "f9d99c37b3c85889a94457897ba4a916155dc38d2a8d401e6b87de41a0455994",
+      "removed": "934fa5f7e38ebea54667ee38f0cd983e0f310107c5c094b031f954487b58a007",
+      "restored": "f9d99c37b3c85889a94457897ba4a916155dc38d2a8d401e6b87de41a0455994",
+      "gain": 14.173580456699433,
+      "error": 0.025980355062014328,
+      "different": 0
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "2756cf9b316f1bd9b44afacd3496c603c19f9d9cb687171a5c2e6b46852343e0",
+      "disabled": "2756cf9b316f1bd9b44afacd3496c603c19f9d9cb687171a5c2e6b46852343e0",
+      "active": "c7533dc790fac094a99eb14d493c53541ae0379f94975d887db7c36487cd3970",
+      "removed": "2756cf9b316f1bd9b44afacd3496c603c19f9d9cb687171a5c2e6b46852343e0",
+      "restored": "fb70dcf820a55c91ffe3909d5a9973bc0e5850b95bfab2e7e4f7fdf1f41990cb",
+      "gain": 16.789171518269573,
+      "error": 0.03244893169633547,
+      "different": 750
+    },
+    {
+      "id": 18346,
+      "slot": "legs",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "creature": 8,
+      "bonus": {
+        "5": 23
+      },
+      "inactive": "b2d9faa9ba40b72c3aae2e08bc1c17415bd4c721fae6f231288539c6efcdf1be",
+      "disabled": "b2d9faa9ba40b72c3aae2e08bc1c17415bd4c721fae6f231288539c6efcdf1be",
+      "active": "b2d9faa9ba40b72c3aae2e08bc1c17415bd4c721fae6f231288539c6efcdf1be",
+      "removed": "b2d9faa9ba40b72c3aae2e08bc1c17415bd4c721fae6f231288539c6efcdf1be",
+      "restored": "b2d9faa9ba40b72c3aae2e08bc1c17415bd4c721fae6f231288539c6efcdf1be",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18394,
+      "slot": "wrist",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "creature": 2,
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "24d5e27c0ca7e9548ab798d15a3fbbd620e72dfc133f677b733905ffabd7b9f5",
+      "disabled": "24d5e27c0ca7e9548ab798d15a3fbbd620e72dfc133f677b733905ffabd7b9f5",
+      "active": "54fc0b639bd060f1e95e7c2f4d2d1f6a5ce10116da14c8840d772385548e49a0",
+      "removed": "24d5e27c0ca7e9548ab798d15a3fbbd620e72dfc133f677b733905ffabd7b9f5",
+      "restored": "738c639da646bb085811b4c3c6f5f441c00801c9037fdc1368541e33e7daf048",
+      "gain": 3.454997299723689,
+      "error": 0.005697478094113262,
+      "different": 750
+    },
+    {
+      "id": 18394,
+      "slot": "wrist",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "creature": 2,
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "24eb0aefbb799b0825c475c5cdeb5471b214be1d928b7b0431746068de966597",
+      "disabled": "24eb0aefbb799b0825c475c5cdeb5471b214be1d928b7b0431746068de966597",
+      "active": "0538723bf0fb38e469bbf08616758c4a746db81adc493c6ffa23ca6fc71de002",
+      "removed": "d08a6c70f7513046f4dba6f797a1e01000e638d7e481798c46c73933b111cb2a",
+      "restored": "0538723bf0fb38e469bbf08616758c4a746db81adc493c6ffa23ca6fc71de002",
+      "gain": 2.4202825072453718,
+      "error": 0.008653504051764285,
+      "different": 0
+    },
+    {
+      "id": 18394,
+      "slot": "wrist",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "creature": 2,
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "e1b0b223d18dde5d2f21014c659fa8177ff215bfc43eaee31c3c75791494743f",
+      "disabled": "e1b0b223d18dde5d2f21014c659fa8177ff215bfc43eaee31c3c75791494743f",
+      "active": "64684d8c1ac01d83af78c9a1371d7567e1ad6e4132e6c8113782d6771ba5ca5d",
+      "removed": "64684d8c1ac01d83af78c9a1371d7567e1ad6e4132e6c8113782d6771ba5ca5d",
+      "restored": "64684d8c1ac01d83af78c9a1371d7567e1ad6e4132e6c8113782d6771ba5ca5d",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18394,
+      "slot": "wrist",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "creature": 2,
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "a5b70966d41c000c1f58d45118d443a4a0aeb764409c812a4780baec359f8383",
+      "disabled": "a5b70966d41c000c1f58d45118d443a4a0aeb764409c812a4780baec359f8383",
+      "active": "b91daadc1ceb046b19bda76bb9122bf1aae0201554d46324178aaf319889084a",
+      "removed": "a5b70966d41c000c1f58d45118d443a4a0aeb764409c812a4780baec359f8383",
+      "restored": "b91daadc1ceb046b19bda76bb9122bf1aae0201554d46324178aaf319889084a",
+      "gain": 2.262939519320032,
+      "error": 0.00546706401602167,
+      "different": 0
+    },
+    {
+      "id": 18694,
+      "slot": "feet",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "4ef09060a8fbc7310b09b6e0fd303267bdd13beefc172f83e7028f63eb3fe2d2",
+      "disabled": "4ef09060a8fbc7310b09b6e0fd303267bdd13beefc172f83e7028f63eb3fe2d2",
+      "active": "95e0d90b71c91b2f20a105dad03b5d2dc1b2f3dce0d368b8590c9b703978a16f",
+      "removed": "4ef09060a8fbc7310b09b6e0fd303267bdd13beefc172f83e7028f63eb3fe2d2",
+      "restored": "6dab8dc2aa9a765ea90231df4ebd5aedc1e797f6c628cbf1f84876b8050e11c1",
+      "gain": 5.1370177878595245,
+      "error": 0.008755999120027247,
+      "different": 750
+    },
+    {
+      "id": 18694,
+      "slot": "feet",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "ffc0837ec222c2cadaf1250f02f5dc3ccadc77c486a78a1e071f8ae668ee9e36",
+      "disabled": "ffc0837ec222c2cadaf1250f02f5dc3ccadc77c486a78a1e071f8ae668ee9e36",
+      "active": "8c9e2fc3d31c3918b92e3589d41ab50bc0204444103e2691bdfa041741c1f89e",
+      "removed": "ffc0837ec222c2cadaf1250f02f5dc3ccadc77c486a78a1e071f8ae668ee9e36",
+      "restored": "8c9e2fc3d31c3918b92e3589d41ab50bc0204444103e2691bdfa041741c1f89e",
+      "gain": 3.6166726323865745,
+      "error": 0.012805503672075842,
+      "different": 0
+    },
+    {
+      "id": 18694,
+      "slot": "feet",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "4d58143119f1d166232da0ff65abb478641c8587ab4d29fcd995d32247739ae6",
+      "disabled": "4d58143119f1d166232da0ff65abb478641c8587ab4d29fcd995d32247739ae6",
+      "active": "4d58143119f1d166232da0ff65abb478641c8587ab4d29fcd995d32247739ae6",
+      "removed": "4d58143119f1d166232da0ff65abb478641c8587ab4d29fcd995d32247739ae6",
+      "restored": "4d58143119f1d166232da0ff65abb478641c8587ab4d29fcd995d32247739ae6",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18694,
+      "slot": "feet",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "f815fe675a1db3c2b23715f83f9a684dc494fdb448801a99a5b92ce2635875c3",
+      "disabled": "f815fe675a1db3c2b23715f83f9a684dc494fdb448801a99a5b92ce2635875c3",
+      "active": "94d1927043822f709cd4c3c63b8d95e15814c0d734b8e1dc58879361d285cac4",
+      "removed": "f815fe675a1db3c2b23715f83f9a684dc494fdb448801a99a5b92ce2635875c3",
+      "restored": "94d1927043822f709cd4c3c63b8d95e15814c0d734b8e1dc58879361d285cac4",
+      "gain": 3.4473326593284823,
+      "error": 0.008432302902690661,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "835b4cccdbc8ceb433966c235c794179d4cf90ca5c227482e281977b9ba782c4",
+      "disabled": "835b4cccdbc8ceb433966c235c794179d4cf90ca5c227482e281977b9ba782c4",
+      "active": "835b4cccdbc8ceb433966c235c794179d4cf90ca5c227482e281977b9ba782c4",
+      "removed": "835b4cccdbc8ceb433966c235c794179d4cf90ca5c227482e281977b9ba782c4",
+      "restored": "835b4cccdbc8ceb433966c235c794179d4cf90ca5c227482e281977b9ba782c4",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "4638cbb078c14ce3f6226c30e6b0076b3d6ec8f6d1c8d38b29f343239f77b2fe",
+      "disabled": "4638cbb078c14ce3f6226c30e6b0076b3d6ec8f6d1c8d38b29f343239f77b2fe",
+      "active": "259db8fa68508bc02a822b131a3751ae4f97b529e96e3572ee02eadff79a586b",
+      "removed": "4638cbb078c14ce3f6226c30e6b0076b3d6ec8f6d1c8d38b29f343239f77b2fe",
+      "restored": "ee3003585191b811b4f92737c40c48dbc0eba7e1f1aaf172e2284d979e0f7838",
+      "gain": 1.7157179679655112,
+      "error": 0.0029309986871594055,
+      "different": 750
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "ca7988fc871b2610b2d88dc5326b5aa5517e831824720f3c481bf35b62d95308",
+      "disabled": "ca7988fc871b2610b2d88dc5326b5aa5517e831824720f3c481bf35b62d95308",
+      "active": "ca7988fc871b2610b2d88dc5326b5aa5517e831824720f3c481bf35b62d95308",
+      "removed": "ca7988fc871b2610b2d88dc5326b5aa5517e831824720f3c481bf35b62d95308",
+      "restored": "ca7988fc871b2610b2d88dc5326b5aa5517e831824720f3c481bf35b62d95308",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "4cbbe523c976b46fd2a02bc2c2486d52a04d7318d5d927208806aadf2c4750b6",
+      "disabled": "4cbbe523c976b46fd2a02bc2c2486d52a04d7318d5d927208806aadf2c4750b6",
+      "active": "7f74777b8eada7e79b3448e42965ded6e551090594a09cb622a1224a28a11047",
+      "removed": "4cbbe523c976b46fd2a02bc2c2486d52a04d7318d5d927208806aadf2c4750b6",
+      "restored": "7f74777b8eada7e79b3448e42965ded6e551090594a09cb622a1224a28a11047",
+      "gain": 1.1983719625316522,
+      "error": 0.004242711111355719,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "1580681103775cc20a8bf68714bb7d02a4a97c400a243421adc33481460f833e",
+      "disabled": "1580681103775cc20a8bf68714bb7d02a4a97c400a243421adc33481460f833e",
+      "active": "1580681103775cc20a8bf68714bb7d02a4a97c400a243421adc33481460f833e",
+      "removed": "1580681103775cc20a8bf68714bb7d02a4a97c400a243421adc33481460f833e",
+      "restored": "1580681103775cc20a8bf68714bb7d02a4a97c400a243421adc33481460f833e",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "4dc9f54ed881970d1f21dfbbf9430736b48640e8b38098e446b9e6bec1eb623a",
+      "disabled": "4dc9f54ed881970d1f21dfbbf9430736b48640e8b38098e446b9e6bec1eb623a",
+      "active": "749755d36878a88002cd39f90f78584c8e8c5ff0a55a31f845f8d1a26e74e29d",
+      "removed": "4dc9f54ed881970d1f21dfbbf9430736b48640e8b38098e446b9e6bec1eb623a",
+      "restored": "749755d36878a88002cd39f90f78584c8e8c5ff0a55a31f845f8d1a26e74e29d",
+      "gain": 1.0381629204138871,
+      "error": 0.0016632494775894026,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "45f359d61f2f496d90d44bbd5b25c358e20473bc0af9373fe912f37656c2ab87",
+      "disabled": "45f359d61f2f496d90d44bbd5b25c358e20473bc0af9373fe912f37656c2ab87",
+      "active": "45f359d61f2f496d90d44bbd5b25c358e20473bc0af9373fe912f37656c2ab87",
+      "removed": "45f359d61f2f496d90d44bbd5b25c358e20473bc0af9373fe912f37656c2ab87",
+      "restored": "45f359d61f2f496d90d44bbd5b25c358e20473bc0af9373fe912f37656c2ab87",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "421e50bab31b15841cb1ce7b9a4a20fd21cb0d0b2418ffca7eb5ed2453a9a9ce",
+      "disabled": "421e50bab31b15841cb1ce7b9a4a20fd21cb0d0b2418ffca7eb5ed2453a9a9ce",
+      "active": "421e50bab31b15841cb1ce7b9a4a20fd21cb0d0b2418ffca7eb5ed2453a9a9ce",
+      "removed": "421e50bab31b15841cb1ce7b9a4a20fd21cb0d0b2418ffca7eb5ed2453a9a9ce",
+      "restored": "421e50bab31b15841cb1ce7b9a4a20fd21cb0d0b2418ffca7eb5ed2453a9a9ce",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 274385,
+      "slot": "neck",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "creature": 6,
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "a7d140394665672f60d91e1dfdc7f5d6323d4c2046890d6b27ad38f7a00bfa40",
+      "disabled": "a7d140394665672f60d91e1dfdc7f5d6323d4c2046890d6b27ad38f7a00bfa40",
+      "active": "2bd9f18807fd6a0aa1f5f80ae3dc638e7030496c2cfbccf0e351c58b002d89a5",
+      "removed": "a7d140394665672f60d91e1dfdc7f5d6323d4c2046890d6b27ad38f7a00bfa40",
+      "restored": "2bd9f18807fd6a0aa1f5f80ae3dc638e7030496c2cfbccf0e351c58b002d89a5",
+      "gain": 1.1432911212084784,
+      "error": 0.0026483748210674417,
+      "different": 0
+    }
+  ]
+}

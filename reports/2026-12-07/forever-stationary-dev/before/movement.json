@@ -1,0 +1,80 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+  "mode": "full",
+  "slots": [
+    3
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 327.06608598522854,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Back",
+        "item": {
+          "id": 6449
+        },
+        "name": "Glowing Lizardscale Cloak",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "wailing-caverns",
+            "kind": "dungeon",
+            "zone": "Wailing Caverns",
+            "zoneId": 718,
+            "boss": "Skum",
+            "npcId": 3674,
+            "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 328.68637050270445,
+    "gain": 1.620284517475909,
+    "gainPerGold": null,
+    "gainStandardError": 0.04029258793527028
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 322.05134765206805,
+    "dps": 323.90322447457675,
+    "gain": 1.8518768225087185,
+    "standardError": 0.14021350750871736,
+    "changes": {
+      "back": 6449
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "back"
+    ]
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "wailing-caverns"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4"
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "spec": "paladin-retribution",
+    "old": 872,
+    "item": 18376,
+    "gain": -26.280183842846775,
+    "error": 1.2788215943302101,
+    "native": null
+  },
+  {
+    "spec": "rogue-combat",
+    "old": 14151,
+    "item": 18376,
+    "gain": 67.931528217351,
+    "error": 0.40522180623182086,
+    "native": {
+      "unsupported": true
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "old": 14151,
+    "item": 274432,
+    "gain": 27.18723384349309,
+    "error": 0.052762447452153936,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 279.5725286779795,
+      "gain": -30.83239071678324,
+      "standardError": 0.2313131726684551,
+      "changes": {
+        "main_hand": 274432
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "old": 14151,
+    "item": 11805,
+    "gain": 52.756358625534325,
+    "error": 0.8901182878216544,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 267.8789925260262,
+      "gain": -33.85412425511186,
+      "standardError": 1.0247400834822706,
+      "changes": {
+        "main_hand": 11805
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "old": 14151,
+    "item": 274432,
+    "gain": 21.723809419359046,
+    "error": 0.04014191872794919,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 201.3206974418968,
+      "gain": -18.6023937389805,
+      "standardError": 0.22853805802735308,
+      "changes": {
+        "main_hand": 274432
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  }
+]

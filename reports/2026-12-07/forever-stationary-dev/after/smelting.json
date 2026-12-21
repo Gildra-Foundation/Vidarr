@@ -1,0 +1,93 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "eebca937d778bcfd9cf55eed2c35d3bfd7e6b173",
+  "mode": "full",
+  "slots": [
+    8
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1040.8016124944293,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Legs",
+        "item": {
+          "id": 5199
+        },
+        "name": "Smelting Pants",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "the-deadmines",
+            "kind": "dungeon",
+            "zone": "The Deadmines",
+            "zoneId": 1581,
+            "boss": "Gilnid",
+            "npcId": 1763,
+            "evidence": "https://azeroth.wiki/forever/dungeons/the-deadmines"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1041.794651066865,
+    "gain": 0.9930385724358075,
+    "gainPerGold": null,
+    "gainStandardError": 0.15776290671992807
+  },
+  "native": {
+    "unmodeledUtilitySpells": [
+      1291915
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 270.9174603944114,
+    "dps": 265.7866335619759,
+    "gain": -5.1308268324355275,
+    "standardError": 0.23136321150883185,
+    "changes": {
+      "legs": 5199
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "legs"
+    ]
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "the-deadmines"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

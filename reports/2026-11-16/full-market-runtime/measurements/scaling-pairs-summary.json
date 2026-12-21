@@ -1,0 +1,13 @@
+{
+  "pairs": 45,
+  "checks": 90,
+  "mismatches": 0,
+  "slots": {
+    "main_hand": 20,
+    "off_hand": 18,
+    "hands": 3,
+    "wrist": 2,
+    "shoulder": 1,
+    "neck": 1
+  }
+}

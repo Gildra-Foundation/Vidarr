@@ -1,0 +1,6591 @@
+{
+  "revision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "items": [
+    {
+      "id": 872,
+      "name": "Rockslicer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 888,
+      "name": "Naga Battle Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 1155,
+      "name": "Rod of the Sleepwalker",
+      "registered": false,
+      "effects": [
+        1292652
+      ]
+    },
+    {
+      "id": 1156,
+      "name": "Lavishly Jeweled Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 1292,
+      "name": "Butcher's Cleaver",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 1447,
+      "name": "Ring of Saviors",
+      "registered": true,
+      "effects": [
+        18826
+      ]
+    },
+    {
+      "id": 1937,
+      "name": "Buzz Saw",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 2169,
+      "name": "Buzzer Blade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 2280,
+      "name": "Kam's Walking Stick",
+      "registered": false,
+      "effects": [
+        1292546
+      ]
+    },
+    {
+      "id": 2816,
+      "name": "Death Speaker Scepter",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 3078,
+      "name": "Naga Heartpiercer",
+      "registered": true,
+      "effects": [
+        1292647
+      ]
+    },
+    {
+      "id": 3191,
+      "name": "Arced War Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 3230,
+      "name": "Black Wolf Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 3456,
+      "name": "Dog Whistle",
+      "registered": false,
+      "effects": [
+        9515,
+        1293501
+      ]
+    },
+    {
+      "id": 3748,
+      "name": "Feline Mantle",
+      "registered": false,
+      "effects": [
+        1292150
+      ]
+    },
+    {
+      "id": 4062,
+      "name": "Imperial Leather Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5187,
+      "name": "Rhahk'Zor's Hammer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5191,
+      "name": "Cruel Barb",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5192,
+      "name": "Thief's Blade",
+      "registered": false,
+      "effects": [
+        1291987
+      ]
+    },
+    {
+      "id": 5193,
+      "name": "Cape of the Brotherhood",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5194,
+      "name": "Taskmaster Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5195,
+      "name": "Gold-flecked Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5196,
+      "name": "Smite's Reaver",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5197,
+      "name": "Cookie's Tenderizer",
+      "registered": false,
+      "effects": [
+        1292008
+      ]
+    },
+    {
+      "id": 5198,
+      "name": "Cookie's Stirring Rod",
+      "registered": false,
+      "effects": [
+        1322312
+      ]
+    },
+    {
+      "id": 5199,
+      "name": "Smelting Pants",
+      "registered": false,
+      "effects": [
+        1291915
+      ]
+    },
+    {
+      "id": 5200,
+      "name": "Impaling Harpoon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5201,
+      "name": "Emberstone Staff",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5202,
+      "name": "Corsair's Overshirt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5254,
+      "name": "Rugged Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5404,
+      "name": "Serpent's Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5443,
+      "name": "Gold-plated Buckler",
+      "registered": false,
+      "effects": [
+        1291908
+      ]
+    },
+    {
+      "id": 5444,
+      "name": "Miner's Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 5970,
+      "name": "Serpent Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6220,
+      "name": "Meteor Shard",
+      "registered": false,
+      "effects": [
+        1292152
+      ]
+    },
+    {
+      "id": 6226,
+      "name": "Bloody Apron",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6314,
+      "name": "Wolfmaster Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6318,
+      "name": "Odo's Ley Staff",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6319,
+      "name": "Girdle of the Blindwatcher",
+      "registered": false,
+      "effects": [
+        1292149
+      ]
+    },
+    {
+      "id": 6320,
+      "name": "Commander's Crest",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6321,
+      "name": "Silverlaine's Family Seal",
+      "registered": false,
+      "effects": [
+        1292121
+      ]
+    },
+    {
+      "id": 6323,
+      "name": "Baron's Scepter",
+      "registered": false,
+      "effects": [
+        1292142
+      ]
+    },
+    {
+      "id": 6324,
+      "name": "Robes of Arugal",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6340,
+      "name": "Fenrus' Hide",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6392,
+      "name": "Belt of Arugal",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6447,
+      "name": "Worn Turtle Shell Shield",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6448,
+      "name": "Tail Spike",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6449,
+      "name": "Glowing Lizardscale Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6459,
+      "name": "Savage Trodders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6460,
+      "name": "Cobrahn's Grasp",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6461,
+      "name": "Slime-encrusted Pads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6463,
+      "name": "Deep Fathom Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6465,
+      "name": "Robe of the Moccasin",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6469,
+      "name": "Venomstrike",
+      "registered": false,
+      "effects": [
+        29653
+      ]
+    },
+    {
+      "id": 6472,
+      "name": "Stinging Viper",
+      "registered": false,
+      "effects": [
+        1291663
+      ]
+    },
+    {
+      "id": 6473,
+      "name": "Armor of the Fang",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6627,
+      "name": "Mutant Scale Breastplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6629,
+      "name": "Sporid Cape",
+      "registered": false,
+      "effects": [
+        1291698
+      ]
+    },
+    {
+      "id": 6630,
+      "name": "Seedcloud Buckler",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6631,
+      "name": "Living Root",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6633,
+      "name": "Butcher's Slicer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6681,
+      "name": "Thornspike",
+      "registered": false,
+      "effects": [
+        1293183
+      ]
+    },
+    {
+      "id": 6682,
+      "name": "Death Speaker Robes",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6685,
+      "name": "Death Speaker Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6686,
+      "name": "Tusken Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6687,
+      "name": "Corpsemaker",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6690,
+      "name": "Ferine Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6691,
+      "name": "Swinetusk Shank",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6692,
+      "name": "Pronged Reaver",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6693,
+      "name": "Agamaggan's Clutch",
+      "registered": false,
+      "effects": [
+        1293199
+      ]
+    },
+    {
+      "id": 6694,
+      "name": "Heart of Agamaggan",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6901,
+      "name": "Glowing Thresher Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6902,
+      "name": "Bands of Serra'kis",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6903,
+      "name": "Gaze Dreamer Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6904,
+      "name": "Bite of Serra'kis",
+      "registered": false,
+      "effects": [
+        8313
+      ]
+    },
+    {
+      "id": 6905,
+      "name": "Reef Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6906,
+      "name": "Algae Fists",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6907,
+      "name": "Tortoise Armor",
+      "registered": false,
+      "effects": [
+        1292692
+      ]
+    },
+    {
+      "id": 6908,
+      "name": "Ghamoo-ra's Bind",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6909,
+      "name": "Strike of the Hydra",
+      "registered": false,
+      "effects": [
+        1292657
+      ]
+    },
+    {
+      "id": 6910,
+      "name": "Leech Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 6911,
+      "name": "Moss Cinch",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7230,
+      "name": "Smite's Mighty Hammer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7682,
+      "name": "Torturing Poker",
+      "registered": false,
+      "effects": [
+        1293433
+      ]
+    },
+    {
+      "id": 7683,
+      "name": "Bloody Brass Knuckles",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7684,
+      "name": "Bloodmage Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7685,
+      "name": "Orb of the Forgotten Seer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7688,
+      "name": "Ironspine's Ribcage",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7691,
+      "name": "Embalmed Shroud",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7709,
+      "name": "Blighted Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7710,
+      "name": "Loksey's Training Stick",
+      "registered": false,
+      "effects": [
+        1293482
+      ]
+    },
+    {
+      "id": 7713,
+      "name": "Illusionary Rod",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7714,
+      "name": "Hypnotic Blade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7717,
+      "name": "Ravager",
+      "registered": true,
+      "effects": [
+        9632
+      ]
+    },
+    {
+      "id": 7718,
+      "name": "Herod's Shoulder",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7719,
+      "name": "Raging Berserker's Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7720,
+      "name": "Whitemane's Chapeau",
+      "registered": false,
+      "effects": [
+        1293540
+      ]
+    },
+    {
+      "id": 7721,
+      "name": "Hand of Righteousness",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7722,
+      "name": "Triune Amulet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7723,
+      "name": "Mograine's Might",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7724,
+      "name": "Gauntlets of Divinity",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 7726,
+      "name": "Aegis of the Scarlet Commander",
+      "registered": true,
+      "effects": [
+        1293539
+      ]
+    },
+    {
+      "id": 7756,
+      "name": "Dog Training Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 8144,
+      "name": "Chromite Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 8157,
+      "name": "Jouster's Chestplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9379,
+      "name": "Sang'thraze the Deflector",
+      "registered": true,
+      "effects": [
+        1294243
+      ]
+    },
+    {
+      "id": 9394,
+      "name": "Horned Viking Helmet",
+      "registered": false,
+      "effects": [
+        22641
+      ]
+    },
+    {
+      "id": 9398,
+      "name": "Worn Running Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9400,
+      "name": "Baelog's Shortbow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9401,
+      "name": "Nordic Longshank",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9403,
+      "name": "Battered Viking Shield",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9404,
+      "name": "Olaf's All Purpose Shield",
+      "registered": false,
+      "effects": [
+        12438
+      ]
+    },
+    {
+      "id": 9407,
+      "name": "Stoneweaver Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9408,
+      "name": "Ironshod Bludgeon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9411,
+      "name": "Rockshard Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9412,
+      "name": "Galgann's Fireblaster",
+      "registered": true,
+      "effects": [
+        29644
+      ]
+    },
+    {
+      "id": 9413,
+      "name": "The Rockpounder",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9414,
+      "name": "Oilskin Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9415,
+      "name": "Grimlok's Tribal Vestments",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9416,
+      "name": "Grimlok's Charge",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9418,
+      "name": "Stoneslayer",
+      "registered": true,
+      "effects": [
+        12731
+      ]
+    },
+    {
+      "id": 9419,
+      "name": "Galgann's Firehammer",
+      "registered": false,
+      "effects": [
+        18083
+      ]
+    },
+    {
+      "id": 9445,
+      "name": "Grubbis Paws",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9446,
+      "name": "Electrocutioner Leg",
+      "registered": false,
+      "effects": [
+        1292851
+      ]
+    },
+    {
+      "id": 9447,
+      "name": "Electrocutioner Lagnut",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9448,
+      "name": "Spidertank Oilrag",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9449,
+      "name": "Manual Crowd Pummeler",
+      "registered": true,
+      "effects": [
+        13494
+      ]
+    },
+    {
+      "id": 9450,
+      "name": "Gnomebot Operating Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9452,
+      "name": "Hydrocane",
+      "registered": false,
+      "effects": [
+        11789
+      ]
+    },
+    {
+      "id": 9453,
+      "name": "Toxic Revenger",
+      "registered": false,
+      "effects": [
+        11790
+      ]
+    },
+    {
+      "id": 9454,
+      "name": "Acidic Walkers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9458,
+      "name": "Thermaplugg's Central Core",
+      "registered": false,
+      "effects": [
+        1292879
+      ]
+    },
+    {
+      "id": 9459,
+      "name": "Thermaplugg's Left Arm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9467,
+      "name": "Gahz'rilla Fang",
+      "registered": true,
+      "effects": [
+        1294477,
+        3742
+      ]
+    },
+    {
+      "id": 9469,
+      "name": "Gahz'rilla Scale Armor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9470,
+      "name": "Bad Mojo Mask",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9473,
+      "name": "Jinxed Hoodoo Skin",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9474,
+      "name": "Jinxed Hoodoo Kilt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9475,
+      "name": "Diabolic Skiver",
+      "registered": true,
+      "effects": [
+        18206
+      ]
+    },
+    {
+      "id": 9476,
+      "name": "Big Bad Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9477,
+      "name": "The Chief's Enforcer",
+      "registered": true,
+      "effects": [
+        1294339
+      ]
+    },
+    {
+      "id": 9478,
+      "name": "Ripsaw",
+      "registered": true,
+      "effects": [
+        1292573
+      ]
+    },
+    {
+      "id": 9479,
+      "name": "Embrace of the Lycan",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 9492,
+      "name": "Electromagnetic Gigaflux Reactivator",
+      "registered": false,
+      "effects": [
+        11826
+      ]
+    },
+    {
+      "id": 9639,
+      "name": "The Hand of Antu'sul",
+      "registered": true,
+      "effects": [
+        13532
+      ]
+    },
+    {
+      "id": 9641,
+      "name": "Lifeblood Amulet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10330,
+      "name": "Scarlet Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10399,
+      "name": "Blackened Defias Armor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10403,
+      "name": "Blackened Defias Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10410,
+      "name": "Leggings of the Fang",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10411,
+      "name": "Footpads of the Fang",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10412,
+      "name": "Belt of the Fang",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10758,
+      "name": "X'caliboar",
+      "registered": true,
+      "effects": [
+        1293787
+      ]
+    },
+    {
+      "id": 10760,
+      "name": "Swine Fists",
+      "registered": true,
+      "effects": [
+        1293782
+      ]
+    },
+    {
+      "id": 10761,
+      "name": "Coldrage Dagger",
+      "registered": true,
+      "effects": [
+        1293790
+      ]
+    },
+    {
+      "id": 10762,
+      "name": "Robes of the Lich",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10763,
+      "name": "Icemetal Barbute",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10764,
+      "name": "Deathchill Armor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10765,
+      "name": "Bonefingers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10766,
+      "name": "Plaguerot Sprig",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10767,
+      "name": "Savage Boar's Guard",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10768,
+      "name": "Boar Champion's Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10769,
+      "name": "Glowing Eye of Mordresh",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10770,
+      "name": "Mordresh's Lifeless Skull",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10771,
+      "name": "Deathmage Sash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10772,
+      "name": "Glutton's Cleaver",
+      "registered": true,
+      "effects": [
+        18075
+      ]
+    },
+    {
+      "id": 10774,
+      "name": "Fleshhide Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10775,
+      "name": "Carapace of Tuten'kash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10776,
+      "name": "Silky Spider Cape",
+      "registered": false,
+      "effects": [
+        1293819
+      ]
+    },
+    {
+      "id": 10797,
+      "name": "Firebreather",
+      "registered": true,
+      "effects": [
+        16413
+      ]
+    },
+    {
+      "id": 10798,
+      "name": "Atal'alarion's Tusk Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10799,
+      "name": "Headspike",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10803,
+      "name": "Blade of the Wretched",
+      "registered": true,
+      "effects": [
+        18088
+      ]
+    },
+    {
+      "id": 10804,
+      "name": "Fist of the Damned",
+      "registered": true,
+      "effects": [
+        18084
+      ]
+    },
+    {
+      "id": 10805,
+      "name": "Eater of the Dead",
+      "registered": true,
+      "effects": [
+        1299869
+      ]
+    },
+    {
+      "id": 10806,
+      "name": "Vestments of the Atal'ai Prophet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10807,
+      "name": "Kilt of the Atal'ai Prophet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10808,
+      "name": "Gloves of the Atal'ai Prophet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10829,
+      "name": "Dragon's Eye",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10833,
+      "name": "Horns of Eranikus",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10835,
+      "name": "Crest of Supremacy",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10836,
+      "name": "Rod of Corrosion",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10837,
+      "name": "Tooth of Eranikus",
+      "registered": false,
+      "effects": [
+        1300001
+      ]
+    },
+    {
+      "id": 10838,
+      "name": "Might of Hakkar",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10842,
+      "name": "Windscale Sarong",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10843,
+      "name": "Featherskin Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10844,
+      "name": "Spire of Hakkar",
+      "registered": false,
+      "effects": [
+        1299943
+      ]
+    },
+    {
+      "id": 10845,
+      "name": "Warrior's Embrace",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10846,
+      "name": "Bloodshot Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 10847,
+      "name": "Dragon's Call",
+      "registered": true,
+      "effects": [
+        13049,
+        1318108
+      ]
+    },
+    {
+      "id": 11086,
+      "name": "Jang'thraze the Protector",
+      "registered": true,
+      "effects": [
+        11657
+      ]
+    },
+    {
+      "id": 11121,
+      "name": "Darkwater Talwar",
+      "registered": false,
+      "effects": [
+        16408
+      ]
+    },
+    {
+      "id": 11310,
+      "name": "Flameseer Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11311,
+      "name": "Emberscale Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11623,
+      "name": "Spritecaster Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11624,
+      "name": "Kentic Amice",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11625,
+      "name": "Enthralled Sphere",
+      "registered": false,
+      "effects": [
+        1300754
+      ]
+    },
+    {
+      "id": 11626,
+      "name": "Blackveil Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11627,
+      "name": "Fleetfoot Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11628,
+      "name": "Houndmaster's Bow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11629,
+      "name": "Houndmaster's Rifle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11631,
+      "name": "Stoneshell Guard",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11632,
+      "name": "Earthslag Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11633,
+      "name": "Spiderfang Carapace",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11634,
+      "name": "Silkweb Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11635,
+      "name": "Hookfang Shanker",
+      "registered": true,
+      "effects": [
+        13526
+      ]
+    },
+    {
+      "id": 11662,
+      "name": "Ban'thok Sash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11665,
+      "name": "Ogreseer Fists",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11669,
+      "name": "Naglering",
+      "registered": true,
+      "effects": [
+        15438
+      ]
+    },
+    {
+      "id": 11675,
+      "name": "Shadefiend Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11677,
+      "name": "Graverot Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11678,
+      "name": "Carapace of Anub'shiah",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11679,
+      "name": "Rubicund Armguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11684,
+      "name": "Ironfoe",
+      "registered": true,
+      "effects": [
+        15494
+      ]
+    },
+    {
+      "id": 11685,
+      "name": "Splinthide Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11686,
+      "name": "Girdle of Beastial Fury",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11702,
+      "name": "Grizzle's Skinner",
+      "registered": false,
+      "effects": [
+        1300763
+      ]
+    },
+    {
+      "id": 11703,
+      "name": "Stonewall Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11722,
+      "name": "Dregmetal Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11726,
+      "name": "Savage Gladiator Chain",
+      "registered": false,
+      "effects": [
+        1292574
+      ]
+    },
+    {
+      "id": 11728,
+      "name": "Savage Gladiator Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11729,
+      "name": "Savage Gladiator Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11730,
+      "name": "Savage Gladiator Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11731,
+      "name": "Savage Gladiator Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11744,
+      "name": "Bloodfist",
+      "registered": true,
+      "effects": [
+        16433
+      ]
+    },
+    {
+      "id": 11745,
+      "name": "Fists of Phalanx",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11746,
+      "name": "Golem Skull Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11747,
+      "name": "Flamestrider Robes",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11748,
+      "name": "Pyric Caduceus",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11749,
+      "name": "Searingscale Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11750,
+      "name": "Kindling Stave",
+      "registered": true,
+      "effects": [
+        1300782
+      ]
+    },
+    {
+      "id": 11755,
+      "name": "Verek's Collar",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11782,
+      "name": "Boreal Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11783,
+      "name": "Chillsteel Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11784,
+      "name": "Arbiter's Blade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11802,
+      "name": "Lavacrest Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11803,
+      "name": "Force of Magma",
+      "registered": true,
+      "effects": [
+        18086
+      ]
+    },
+    {
+      "id": 11805,
+      "name": "Rubidium Hammer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11807,
+      "name": "Sash of the Burning Heart",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11808,
+      "name": "Circle of Flame",
+      "registered": false,
+      "effects": [
+        17447
+      ]
+    },
+    {
+      "id": 11809,
+      "name": "Flame Wrath",
+      "registered": true,
+      "effects": [
+        16559
+      ]
+    },
+    {
+      "id": 11810,
+      "name": "Force of Will",
+      "registered": true,
+      "effects": [
+        15595
+      ]
+    },
+    {
+      "id": 11812,
+      "name": "Cape of the Fire Salamander",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11814,
+      "name": "Molten Fists",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11815,
+      "name": "Hand of Justice",
+      "registered": true,
+      "effects": [
+        15601
+      ]
+    },
+    {
+      "id": 11816,
+      "name": "Angerforge's Battle Axe",
+      "registered": true,
+      "effects": [
+        1300783
+      ]
+    },
+    {
+      "id": 11817,
+      "name": "Lord General's Sword",
+      "registered": true,
+      "effects": [
+        15602
+      ]
+    },
+    {
+      "id": 11819,
+      "name": "Second Wind",
+      "registered": true,
+      "effects": [
+        15604
+      ]
+    },
+    {
+      "id": 11820,
+      "name": "Royal Decorated Armor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11821,
+      "name": "Warstrife Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11822,
+      "name": "Omnicast Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11823,
+      "name": "Luminary Kilt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11824,
+      "name": "Cyclopean Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11832,
+      "name": "Burst of Knowledge",
+      "registered": false,
+      "effects": [
+        15646
+      ]
+    },
+    {
+      "id": 11839,
+      "name": "Chief Architect's Monocle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11841,
+      "name": "Senior Designer's Pantaloons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11842,
+      "name": "Lead Surveyor's Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11924,
+      "name": "Robes of the Royal Crown",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11928,
+      "name": "Thaurissan's Royal Scepter",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11930,
+      "name": "The Emperor's New Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11931,
+      "name": "Dreadforge Retaliator",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11932,
+      "name": "Guiding Stave of Wisdom",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11933,
+      "name": "Imperial Jewel",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 11935,
+      "name": "Magmus Stone",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12103,
+      "name": "Star of Mystaria",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12243,
+      "name": "Smoldering Claw",
+      "registered": false,
+      "effects": [
+        15662
+      ]
+    },
+    {
+      "id": 12463,
+      "name": "Drakefang Butcher",
+      "registered": true,
+      "effects": [
+        14118
+      ]
+    },
+    {
+      "id": 12464,
+      "name": "Bloodfire Talons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12465,
+      "name": "Nightfall Drape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12466,
+      "name": "Dawnspire Cord",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12553,
+      "name": "Swiftwalker Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12554,
+      "name": "Hands of the Exalted Herald",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12556,
+      "name": "High Priestess Boots",
+      "registered": false,
+      "effects": [
+        1300925
+      ]
+    },
+    {
+      "id": 12557,
+      "name": "Ebonsteel Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12582,
+      "name": "Keris of Zul'Serak",
+      "registered": true,
+      "effects": [
+        16528
+      ]
+    },
+    {
+      "id": 12583,
+      "name": "Blackhand Doomsaw",
+      "registered": true,
+      "effects": [
+        16549
+      ]
+    },
+    {
+      "id": 12587,
+      "name": "Eye of Rend",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12590,
+      "name": "Felstriker",
+      "registered": true,
+      "effects": [
+        16551
+      ]
+    },
+    {
+      "id": 12592,
+      "name": "Blackblade of Shahram",
+      "registered": true,
+      "effects": [
+        16602
+      ]
+    },
+    {
+      "id": 12602,
+      "name": "Draconian Deflector",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12626,
+      "name": "Funeral Cuffs",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12651,
+      "name": "Blackcrow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12653,
+      "name": "Riphook",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12709,
+      "name": "Pip's Skinner",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12905,
+      "name": "Wildfire Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12927,
+      "name": "Truestrike Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12929,
+      "name": "Emberfury Talisman",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12935,
+      "name": "Warmaster Legguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12936,
+      "name": "Battleborn Armbraces",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12939,
+      "name": "Dal'Rend's Tribal Guardian",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12940,
+      "name": "Dal'Rend's Sacred Charge",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12963,
+      "name": "Blademaster Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12964,
+      "name": "Tristam Legguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12965,
+      "name": "Spiritshroud Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12966,
+      "name": "Blackmist Armguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12967,
+      "name": "Bloodmoon Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12968,
+      "name": "Frostweaver Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12969,
+      "name": "Seeping Willow",
+      "registered": true,
+      "effects": [
+        17196
+      ]
+    },
+    {
+      "id": 12978,
+      "name": "Stormbringer Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 12992,
+      "name": "Searing Blade",
+      "registered": false,
+      "effects": [
+        1299850
+      ]
+    },
+    {
+      "id": 13098,
+      "name": "Painweaver Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13141,
+      "name": "Tooth of Gnarr",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13142,
+      "name": "Brigam Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13143,
+      "name": "Mark of the Dragon Lord",
+      "registered": true,
+      "effects": [
+        17252
+      ]
+    },
+    {
+      "id": 13161,
+      "name": "Trindlehaven Staff",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13162,
+      "name": "Reiver Claws",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13163,
+      "name": "Relentless Scythe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13164,
+      "name": "Heart of the Scale",
+      "registered": true,
+      "effects": [
+        17275
+      ]
+    },
+    {
+      "id": 13166,
+      "name": "Slamshot Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13167,
+      "name": "Fist of Omokk",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13168,
+      "name": "Plate of the Shaman King",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13169,
+      "name": "Tressermane Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13170,
+      "name": "Skyshroud Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13173,
+      "name": "Flightblade Throwing Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13177,
+      "name": "Talisman of Evasion",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13178,
+      "name": "Rosewine Circle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13179,
+      "name": "Brazecore Armguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13183,
+      "name": "Venomspitter",
+      "registered": true,
+      "effects": [
+        18203
+      ]
+    },
+    {
+      "id": 13205,
+      "name": "Rhombeard Protector",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13206,
+      "name": "Wolfshear Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13208,
+      "name": "Bleak Howler Armguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13210,
+      "name": "Pads of the Dread Wolf",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13211,
+      "name": "Slashclaw Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13212,
+      "name": "Halycon's Spiked Collar",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13213,
+      "name": "Smolderweb's Eye",
+      "registered": false,
+      "effects": [
+        1308917
+      ]
+    },
+    {
+      "id": 13244,
+      "name": "Gilded Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13245,
+      "name": "Kresh's Back",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13252,
+      "name": "Cloudrunner Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13253,
+      "name": "Hands of Power",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13255,
+      "name": "Trueaim Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13257,
+      "name": "Demonic Runed Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13259,
+      "name": "Ribsteel Footguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13314,
+      "name": "Alanna's Embrace",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13340,
+      "name": "Cape of the Black Baron",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13344,
+      "name": "Dracorian Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13345,
+      "name": "Seal of Rivendare",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13346,
+      "name": "Robes of the Exalted",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13348,
+      "name": "Demonshear",
+      "registered": true,
+      "effects": [
+        17483
+      ]
+    },
+    {
+      "id": 13349,
+      "name": "Scepter of the Unholy",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13353,
+      "name": "Book of the Dead",
+      "registered": true,
+      "effects": [
+        17490,
+        1298517
+      ]
+    },
+    {
+      "id": 13358,
+      "name": "Wyrmtongue Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13359,
+      "name": "Crown of Tyranny",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13360,
+      "name": "Gift of the Elven Magi",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13361,
+      "name": "Skullforge Reaver",
+      "registered": true,
+      "effects": [
+        17484
+      ]
+    },
+    {
+      "id": 13368,
+      "name": "Bonescraper",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13369,
+      "name": "Fire Striders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13372,
+      "name": "Slavedriver's Cane",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13373,
+      "name": "Band of Flesh",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13374,
+      "name": "Soulstealer Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13375,
+      "name": "Crest of Retribution",
+      "registered": true,
+      "effects": [
+        17496
+      ]
+    },
+    {
+      "id": 13376,
+      "name": "Royal Tribunal Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13378,
+      "name": "Songbird Blouse",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13380,
+      "name": "Willey's Portable Howitzer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13381,
+      "name": "Master Cannoneer Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13382,
+      "name": "Cannonball Runner",
+      "registered": false,
+      "effects": [
+        6251,
+        1300668
+      ]
+    },
+    {
+      "id": 13383,
+      "name": "Woollies of the Prancing Minstrel",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13384,
+      "name": "Rainbow Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13385,
+      "name": "Tome of Knowledge",
+      "registered": false,
+      "effects": [
+        1293068
+      ]
+    },
+    {
+      "id": 13388,
+      "name": "The Postmaster's Tunic",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13389,
+      "name": "The Postmaster's Trousers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13390,
+      "name": "The Postmaster's Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13391,
+      "name": "The Postmaster's Treads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13392,
+      "name": "The Postmaster's Seal",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13393,
+      "name": "Malown's Slam",
+      "registered": true,
+      "effects": [
+        17500
+      ]
+    },
+    {
+      "id": 13395,
+      "name": "Skul's Fingerbone Claws",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13398,
+      "name": "Boots of the Shrieker",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13403,
+      "name": "Grimgore Noose",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13404,
+      "name": "Mask of the Unforgiven",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13405,
+      "name": "Wailing Nightbane Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13408,
+      "name": "Soul Breaker",
+      "registered": false,
+      "effects": [
+        17506
+      ]
+    },
+    {
+      "id": 13505,
+      "name": "Runeblade of Baron Rivendare",
+      "registered": false,
+      "effects": [
+        17625
+      ]
+    },
+    {
+      "id": 13515,
+      "name": "Ramstein's Lightning Bolts",
+      "registered": false,
+      "effects": [
+        1299443
+      ]
+    },
+    {
+      "id": 13524,
+      "name": "Skull of Burning Shadows",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13525,
+      "name": "Darkbind Fingers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13526,
+      "name": "Flamescarred Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13527,
+      "name": "Lavawalker Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13528,
+      "name": "Twilight Void Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13529,
+      "name": "Husk of Nerub'enkan",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13530,
+      "name": "Fangdrip Runners",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13531,
+      "name": "Crypt Stalker Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13532,
+      "name": "Darkspinner Claws",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13533,
+      "name": "Acid-etched Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13534,
+      "name": "Banshee Finger",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13535,
+      "name": "Coldtouch Phantom Wraps",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13537,
+      "name": "Chillhide Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13538,
+      "name": "Windshrieker Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13539,
+      "name": "Banshee's Touch",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13937,
+      "name": "Headmaster's Charge",
+      "registered": true,
+      "effects": [
+        18264
+      ]
+    },
+    {
+      "id": 13938,
+      "name": "Bonecreeper Stylus",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13944,
+      "name": "Tombstone Breastplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13951,
+      "name": "Vigorsteel Vambraces",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13953,
+      "name": "Silent Fang",
+      "registered": false,
+      "effects": [
+        1293654
+      ]
+    },
+    {
+      "id": 13954,
+      "name": "Verdant Footpads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13955,
+      "name": "Stoneform Shoulders",
+      "registered": true,
+      "effects": [
+        1298231
+      ]
+    },
+    {
+      "id": 13956,
+      "name": "Clutch of Andros",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13957,
+      "name": "Gargoyle Slashers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13960,
+      "name": "Heart of the Fiend",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13964,
+      "name": "Witchblade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13967,
+      "name": "Windreaver Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13969,
+      "name": "Loomguard Armbraces",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 13983,
+      "name": "Gravestone War Axe",
+      "registered": true,
+      "effects": [
+        18289
+      ]
+    },
+    {
+      "id": 14024,
+      "name": "Frightalon",
+      "registered": false,
+      "effects": [
+        19755
+      ]
+    },
+    {
+      "id": 14145,
+      "name": "Cursed Felblade",
+      "registered": false,
+      "effects": [
+        18381
+      ]
+    },
+    {
+      "id": 14147,
+      "name": "Cavedweller Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14148,
+      "name": "Crystalline Cuffs",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14149,
+      "name": "Subterranean Cape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14150,
+      "name": "Robe of Evocation",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14151,
+      "name": "Chanting Blade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14340,
+      "name": "Freezing Lich Robes",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14448,
+      "name": "Highborne Bracelets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14502,
+      "name": "Frostbite Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14525,
+      "name": "Boneclenched Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14528,
+      "name": "Rattlecage Buckler",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14531,
+      "name": "Frightskull Shaft",
+      "registered": true,
+      "effects": [
+        18633
+      ]
+    },
+    {
+      "id": 14537,
+      "name": "Corpselight Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14538,
+      "name": "Deadwalker Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14539,
+      "name": "Bone Ring Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14541,
+      "name": "Barovian Family Sword",
+      "registered": true,
+      "effects": [
+        18652
+      ]
+    },
+    {
+      "id": 14545,
+      "name": "Ghostloom Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14548,
+      "name": "Royal Cap Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14576,
+      "name": "Ebon Hilt of Marduk",
+      "registered": true,
+      "effects": [
+        1298501,
+        18656
+      ]
+    },
+    {
+      "id": 14577,
+      "name": "Skullsmoke Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14611,
+      "name": "Bloodmail Hauberk",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14612,
+      "name": "Bloodmail Legguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14614,
+      "name": "Bloodmail Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14615,
+      "name": "Bloodmail Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14616,
+      "name": "Bloodmail Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14620,
+      "name": "Deathbone Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14621,
+      "name": "Deathbone Sabatons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14622,
+      "name": "Deathbone Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14623,
+      "name": "Deathbone Legguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14624,
+      "name": "Deathbone Chestplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14626,
+      "name": "Necropile Robe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14629,
+      "name": "Necropile Cuffs",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14631,
+      "name": "Necropile Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14632,
+      "name": "Necropile Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14633,
+      "name": "Necropile Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14636,
+      "name": "Cadaverous Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14637,
+      "name": "Cadaverous Armor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14638,
+      "name": "Cadaverous Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14640,
+      "name": "Cadaverous Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14641,
+      "name": "Cadaverous Walkers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14660,
+      "name": "Scorpashi Shoulder Pads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14666,
+      "name": "Keeper's Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14787,
+      "name": "Khan's Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14794,
+      "name": "Protector Ankleguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 14840,
+      "name": "Tyrant's Legplates",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 15964,
+      "name": "Silksand Star",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16666,
+      "name": "Vest of Elements",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16667,
+      "name": "Coif of Elements",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16668,
+      "name": "Kilt of Elements",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16670,
+      "name": "Boots of Elements",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16672,
+      "name": "Gauntlets of Elements",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16674,
+      "name": "Beaststalker's Tunic",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16675,
+      "name": "Beaststalker's Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16676,
+      "name": "Beaststalker's Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16677,
+      "name": "Beaststalker's Cap",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16678,
+      "name": "Beaststalker's Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16679,
+      "name": "Beaststalker's Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16682,
+      "name": "Magister's Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16684,
+      "name": "Magister's Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16686,
+      "name": "Magister's Crown",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16687,
+      "name": "Magister's Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16688,
+      "name": "Magister's Robes",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16689,
+      "name": "Magister's Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16690,
+      "name": "Devout Robe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16691,
+      "name": "Devout Sandals",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16692,
+      "name": "Devout Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16693,
+      "name": "Devout Crown",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16694,
+      "name": "Devout Skirt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16698,
+      "name": "Dreadmist Mask",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16699,
+      "name": "Dreadmist Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16700,
+      "name": "Dreadmist Robe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16701,
+      "name": "Dreadmist Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16704,
+      "name": "Dreadmist Sandals",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16705,
+      "name": "Dreadmist Wraps",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16706,
+      "name": "Wildheart Vest",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16707,
+      "name": "Shadowcraft Cap",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16708,
+      "name": "Shadowcraft Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16709,
+      "name": "Shadowcraft Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16710,
+      "name": "Shadowcraft Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16711,
+      "name": "Shadowcraft Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16712,
+      "name": "Shadowcraft Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16715,
+      "name": "Wildheart Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16716,
+      "name": "Wildheart Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16717,
+      "name": "Wildheart Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16718,
+      "name": "Wildheart Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16719,
+      "name": "Wildheart Kilt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16720,
+      "name": "Wildheart Cowl",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16721,
+      "name": "Shadowcraft Tunic",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16722,
+      "name": "Lightforge Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16724,
+      "name": "Lightforge Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16725,
+      "name": "Lightforge Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16726,
+      "name": "Lightforge Breastplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16727,
+      "name": "Lightforge Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16728,
+      "name": "Lightforge Legplates",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16729,
+      "name": "Lightforge Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16730,
+      "name": "Breastplate of Valor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16731,
+      "name": "Helm of Valor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16732,
+      "name": "Legplates of Valor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16733,
+      "name": "Spaulders of Valor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16734,
+      "name": "Boots of Valor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 16737,
+      "name": "Gauntlets of Valor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17707,
+      "name": "Gemshard Heart",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17710,
+      "name": "Charstone Dirk",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17711,
+      "name": "Elemental Rockridge Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17713,
+      "name": "Blackstone Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17714,
+      "name": "Bracers of the Stone Princess",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17715,
+      "name": "Eye of Theradras",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17717,
+      "name": "Megashot Rifle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17718,
+      "name": "Gizlock's Hypertech Buckler",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17719,
+      "name": "Inventor's Focal Sword",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17728,
+      "name": "Albino Crocscale Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17730,
+      "name": "Gatorbite Axe",
+      "registered": true,
+      "effects": [
+        21949
+      ]
+    },
+    {
+      "id": 17732,
+      "name": "Rotgrip Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17734,
+      "name": "Helm of the Mountain",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17736,
+      "name": "Rockgrip Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17737,
+      "name": "Cloud Stone",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17738,
+      "name": "Claw of Celebras",
+      "registered": true,
+      "effects": [
+        21952
+      ]
+    },
+    {
+      "id": 17739,
+      "name": "Grovekeeper's Drape",
+      "registered": false,
+      "effects": [
+        1294786
+      ]
+    },
+    {
+      "id": 17740,
+      "name": "Soothsayer's Headdress",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17744,
+      "name": "Heart of Noxxion",
+      "registered": false,
+      "effects": [
+        1294777,
+        21954
+      ]
+    },
+    {
+      "id": 17745,
+      "name": "Noxious Shooter",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17746,
+      "name": "Noxxion's Shackles",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17748,
+      "name": "Vinerot Sandals",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17749,
+      "name": "Phytoskin Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17750,
+      "name": "Chloromesh Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17751,
+      "name": "Brusslehide Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17752,
+      "name": "Satyr's Lash",
+      "registered": true,
+      "effects": [
+        1292155
+      ]
+    },
+    {
+      "id": 17754,
+      "name": "Infernal Trickster Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17755,
+      "name": "Satyrmane Sash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 17766,
+      "name": "Princess Theradras' Scepter",
+      "registered": true,
+      "effects": [
+        21961
+      ]
+    },
+    {
+      "id": 17780,
+      "name": "Blade of Eternal Darkness",
+      "registered": true,
+      "effects": [
+        27860
+      ]
+    },
+    {
+      "id": 17943,
+      "name": "Fist of Stone",
+      "registered": true,
+      "effects": [
+        1294794
+      ]
+    },
+    {
+      "id": 18082,
+      "name": "Zum'rah's Vexing Cane",
+      "registered": false,
+      "effects": [
+        1294258
+      ]
+    },
+    {
+      "id": 18083,
+      "name": "Jumanza Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18102,
+      "name": "Dragonrider Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18103,
+      "name": "Band of Rumination",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18104,
+      "name": "Feralsurge Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18301,
+      "name": "Lethtendris's Wand",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18302,
+      "name": "Band of Vigor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18305,
+      "name": "Breakwater Legguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18306,
+      "name": "Gloves of Shadowy Mist",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18307,
+      "name": "Riptide Shoes",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18308,
+      "name": "Clever Hat",
+      "registered": true,
+      "effects": [
+        1298505
+      ]
+    },
+    {
+      "id": 18309,
+      "name": "Gloves of Restoration",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18310,
+      "name": "Fiendish Machete",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18311,
+      "name": "Quel'dorai Channeling Rod",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18312,
+      "name": "Energized Chestplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18313,
+      "name": "Helm of Awareness",
+      "registered": false,
+      "effects": [
+        1292149
+      ]
+    },
+    {
+      "id": 18314,
+      "name": "Ring of Demonic Guile",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18315,
+      "name": "Ring of Demonic Potency",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18317,
+      "name": "Tempest Talisman",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18318,
+      "name": "Merciful Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18321,
+      "name": "Energetic Rod",
+      "registered": false,
+      "effects": [
+        1302191
+      ]
+    },
+    {
+      "id": 18322,
+      "name": "Waterspout Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18323,
+      "name": "Satyr's Bow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18324,
+      "name": "Waveslicer",
+      "registered": true,
+      "effects": [
+        1302166
+      ]
+    },
+    {
+      "id": 18325,
+      "name": "Felhide Cap",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18326,
+      "name": "Razor Gauntlets",
+      "registered": true,
+      "effects": [
+        1302193
+      ]
+    },
+    {
+      "id": 18327,
+      "name": "Whipvine Cord",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18328,
+      "name": "Shadewood Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18345,
+      "name": "Murmuring Ring",
+      "registered": false,
+      "effects": [
+        19786
+      ]
+    },
+    {
+      "id": 18346,
+      "name": "Threadbare Trousers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18347,
+      "name": "Well Balanced Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18349,
+      "name": "Gauntlets of Accuracy",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18350,
+      "name": "Amplifying Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18351,
+      "name": "Magically Sealed Bracers",
+      "registered": true,
+      "effects": [
+        1292692
+      ]
+    },
+    {
+      "id": 18352,
+      "name": "Petrified Bark Shield",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18353,
+      "name": "Stoneflower Staff",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18354,
+      "name": "Pimgib's Collar",
+      "registered": false,
+      "effects": [
+        22855
+      ]
+    },
+    {
+      "id": 18370,
+      "name": "Vigilance Charm",
+      "registered": true,
+      "effects": [
+        1302264
+      ]
+    },
+    {
+      "id": 18371,
+      "name": "Mindtap Talisman",
+      "registered": true,
+      "effects": [
+        1302205
+      ]
+    },
+    {
+      "id": 18372,
+      "name": "Blade of the New Moon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18373,
+      "name": "Chestplate of Tranquility",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18374,
+      "name": "Flamescarred Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18375,
+      "name": "Bracers of the Eclipse",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18376,
+      "name": "Timeworn Mace",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18377,
+      "name": "Quickdraw Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18378,
+      "name": "Silvermoon Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18379,
+      "name": "Odious Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18380,
+      "name": "Eldritch Reinforced Legplates",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18381,
+      "name": "Evil Eye Pendant",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18383,
+      "name": "Force Imbued Gauntlets",
+      "registered": true,
+      "effects": [
+        1302247
+      ]
+    },
+    {
+      "id": 18384,
+      "name": "Bile-etched Spaulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18385,
+      "name": "Robe of Everlasting Night",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18386,
+      "name": "Padre's Trousers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18387,
+      "name": "Brightspark Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18388,
+      "name": "Stoneshatter",
+      "registered": true,
+      "effects": [
+        1302279
+      ]
+    },
+    {
+      "id": 18389,
+      "name": "Cloak of the Cosmos",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18390,
+      "name": "Tanglemoss Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18391,
+      "name": "Eyestalk Cord",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18392,
+      "name": "Distracting Dagger",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18393,
+      "name": "Warpwood Binding",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18394,
+      "name": "Demon Howl Wristguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18395,
+      "name": "Emerald Flame Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18396,
+      "name": "Mind Carver",
+      "registered": false,
+      "effects": [
+        1302342
+      ]
+    },
+    {
+      "id": 18397,
+      "name": "Elder Magus Pendant",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18425,
+      "name": "Kreeg's Mug",
+      "registered": false,
+      "effects": [
+        1302346
+      ]
+    },
+    {
+      "id": 18450,
+      "name": "Robe of Combustion",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18451,
+      "name": "Hyena Hide Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18458,
+      "name": "Modest Armguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18459,
+      "name": "Gallant's Wristguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18460,
+      "name": "Unsophisticated Hand Cannon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18462,
+      "name": "Jagged Bone Fist",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18463,
+      "name": "Ogre Pocket Knife",
+      "registered": false,
+      "effects": [
+        1302345
+      ]
+    },
+    {
+      "id": 18464,
+      "name": "Gordok Nose Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18502,
+      "name": "Monstrous Glaive",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18503,
+      "name": "Kromcrush's Chestplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18505,
+      "name": "Mugger's Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18507,
+      "name": "Boots of the Full Moon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18520,
+      "name": "Barbarous Blade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18521,
+      "name": "Grimy Metal Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18522,
+      "name": "Band of the Ogre King",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18523,
+      "name": "Brightly Glowing Stone",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18524,
+      "name": "Leggings of Destruction",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18525,
+      "name": "Bracers of Prosperity",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18526,
+      "name": "Crown of the Ogre King",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18527,
+      "name": "Harmonious Gauntlets",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18686,
+      "name": "Bone Golem Shoulders",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18689,
+      "name": "Phantasmal Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18690,
+      "name": "Wraithplate Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18691,
+      "name": "Dark Advisor's Pendant",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18692,
+      "name": "Death Knight Sabatons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18694,
+      "name": "Shadowy Mail Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18695,
+      "name": "Spellbound Tome",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18716,
+      "name": "Ash Covered Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18717,
+      "name": "Hammer of the Grand Crusader",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18718,
+      "name": "Grand Crusader's Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18720,
+      "name": "Shroud of the Nathrezim",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18721,
+      "name": "Barrage Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18722,
+      "name": "Death Grips",
+      "registered": false,
+      "effects": [
+        7219
+      ]
+    },
+    {
+      "id": 18723,
+      "name": "Animated Chain Necklace",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18725,
+      "name": "Peacemaker",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18726,
+      "name": "Magistrate's Cuffs",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18727,
+      "name": "Crimson Felt Hat",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18728,
+      "name": "Anastari Heirloom",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18729,
+      "name": "Screeching Bow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18730,
+      "name": "Shadowy Laced Handwraps",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18734,
+      "name": "Pale Moon Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18735,
+      "name": "Maleki's Footwraps",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18737,
+      "name": "Bone Slicing Hatchet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18738,
+      "name": "Carapace Spine Crossbow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18739,
+      "name": "Chitinous Plate Legguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18740,
+      "name": "Thuzadin Sash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18754,
+      "name": "Fel Hardened Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18755,
+      "name": "Xorothian Firestick",
+      "registered": false,
+      "effects": [
+        1302343
+      ]
+    },
+    {
+      "id": 18756,
+      "name": "Dreadguard's Protector",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 18757,
+      "name": "Diabolic Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 19507,
+      "name": "Inquisitor's Shawl",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 19508,
+      "name": "Branded Leather Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 19509,
+      "name": "Dusty Mail Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22204,
+      "name": "Wristguards of Renown",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22205,
+      "name": "Black Steel Bindings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22207,
+      "name": "Sash of the Grand Hunt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22208,
+      "name": "Lavastone Hammer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22212,
+      "name": "Golem Fitted Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22223,
+      "name": "Foreman's Head Protector",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22231,
+      "name": "Kayser's Boots of Precision",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22232,
+      "name": "Marksman's Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22234,
+      "name": "Mantle of Lost Hope",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22240,
+      "name": "Greaves of Withering Despair",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22241,
+      "name": "Dark Warder's Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22242,
+      "name": "Verek's Leash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22247,
+      "name": "Faith Healer's Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22253,
+      "name": "Tome of the Lost",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22254,
+      "name": "Wand of Eternal Light",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22255,
+      "name": "Magma Forged Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22256,
+      "name": "Mana Shaping Handwraps",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22257,
+      "name": "Bloodclot Band",
+      "registered": false,
+      "effects": [
+        1300755
+      ]
+    },
+    {
+      "id": 22266,
+      "name": "Flarethorn",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22267,
+      "name": "Spellweaver's Turban",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22268,
+      "name": "Draconic Infused Emblem",
+      "registered": true,
+      "effects": [
+        1318930
+      ]
+    },
+    {
+      "id": 22269,
+      "name": "Shadow Prowler's Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22270,
+      "name": "Entrenching Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22271,
+      "name": "Leggings of Frenzied Magic",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22302,
+      "name": "Ironweave Cowl",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22303,
+      "name": "Ironweave Pants",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22311,
+      "name": "Ironweave Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22313,
+      "name": "Ironweave Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "registered": true,
+      "effects": [
+        27655
+      ]
+    },
+    {
+      "id": 22326,
+      "name": "Amalgam's Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22331,
+      "name": "Band of the Steadfast Hero",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22332,
+      "name": "Blade of Necromancy",
+      "registered": false,
+      "effects": [
+        1302109
+      ]
+    },
+    {
+      "id": 22333,
+      "name": "Hammer of Divine Might",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22335,
+      "name": "Lord Valthalak's Staff of Command",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22336,
+      "name": "Draconian Aegis of the Legion",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22337,
+      "name": "Shroud of Domination",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22339,
+      "name": "Rune Band of Wizardry",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22340,
+      "name": "Pendant of Celerity",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22342,
+      "name": "Leggings of Torment",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22343,
+      "name": "Handguards of Savagery",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22394,
+      "name": "Staff of Metanoia",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22395,
+      "name": "Totem of Rage",
+      "registered": true,
+      "effects": [
+        27859
+      ]
+    },
+    {
+      "id": 22397,
+      "name": "Idol of Ferocity",
+      "registered": true,
+      "effects": [
+        27851
+      ]
+    },
+    {
+      "id": 22400,
+      "name": "Libram of Truth",
+      "registered": false,
+      "effects": [
+        27850
+      ]
+    },
+    {
+      "id": 22403,
+      "name": "Nacreous Shell Necklace",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22404,
+      "name": "Willey's Back Scratcher",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22405,
+      "name": "Mantle of the Scarlet Crusade",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22406,
+      "name": "Redemption",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22407,
+      "name": "Helm of the New Moon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22408,
+      "name": "Ritssyn's Wand of Bad Mojo",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22409,
+      "name": "Tunic of the Crescent Moon",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22410,
+      "name": "Gauntlets of Deftness",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22411,
+      "name": "Helm of the Executioner",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22412,
+      "name": "Thuzadin Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 22433,
+      "name": "Don Mauricio's Band of Domination",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 23198,
+      "name": "Idol of Brutality",
+      "registered": true,
+      "effects": [
+        28855
+      ]
+    },
+    {
+      "id": 23201,
+      "name": "Libram of Divinity",
+      "registered": false,
+      "effects": [
+        1302540
+      ]
+    },
+    {
+      "id": 252514,
+      "name": "Stormrider's Leather Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 252515,
+      "name": "Wisdom's Leather Helm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270227,
+      "name": "Ephemeral Choker",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270228,
+      "name": "Golemheart Stave",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270229,
+      "name": "Treads of the Protector Golem",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270230,
+      "name": "Kindlegem Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270231,
+      "name": "Flamefist Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270256,
+      "name": "Durgen's Crescent Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270260,
+      "name": "Direhammer Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 270261,
+      "name": "Robes of the Disgraced Thane",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271095,
+      "name": "Fang of Magmatus",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271096,
+      "name": "Aetherwisp Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271097,
+      "name": "Spiritwraith Drape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271098,
+      "name": "Golemguard Chest",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271201,
+      "name": "Atrophic Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271202,
+      "name": "Witherbite Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271203,
+      "name": "Segmented Spider Leg",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271204,
+      "name": "Meathook Slicer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271205,
+      "name": "Abomination Bones",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271206,
+      "name": "Leftover Abomination Skin",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271207,
+      "name": "Rotmender's Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271208,
+      "name": "Grip of Fear",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271209,
+      "name": "Bonerust Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271210,
+      "name": "Tuskwrap Belt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271211,
+      "name": "Vilewalkers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271212,
+      "name": "Bloodied Chestwraps",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271213,
+      "name": "Mirror of Rath'mael",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271214,
+      "name": "Rotmender's Treads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271215,
+      "name": "Coldspire Staff",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271216,
+      "name": "Scepter of the Abandoned",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271217,
+      "name": "Corpse Chopper",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 271218,
+      "name": "Vileblood Scimitar",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 272996,
+      "name": "Trogg Scepter",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 272998,
+      "name": "Bone Knuckles",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 272999,
+      "name": "Barbaric Crossbow",
+      "registered": false,
+      "effects": [
+        1291551
+      ]
+    },
+    {
+      "id": 273003,
+      "name": "Searing Dagger",
+      "registered": false,
+      "effects": [
+        1291570
+      ]
+    },
+    {
+      "id": 273005,
+      "name": "Satyrskin Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273007,
+      "name": "Chasm Walkers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273022,
+      "name": "Supple Bellyskin Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273023,
+      "name": "Saltscale Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273024,
+      "name": "Glinteye Slippers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273025,
+      "name": "Raptorclaw Greaves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273026,
+      "name": "Garb of Florid Feathers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273027,
+      "name": "Raptor's Gaze",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273028,
+      "name": "Reliquary Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273029,
+      "name": "Golemsight Long Gun",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273030,
+      "name": "Ring of Power Regulation",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273031,
+      "name": "Runemender's Seal",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273032,
+      "name": "Bonebinder's Signet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273033,
+      "name": "Gravespike Repeater",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273034,
+      "name": "Ephemeral Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273035,
+      "name": "Mana-Warped Chain Shirt",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273036,
+      "name": "Graveweave Bindings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273037,
+      "name": "Felbough Arm",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273038,
+      "name": "Garb of Fallen Felbark",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273039,
+      "name": "Blightleaf Rope",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273040,
+      "name": "Spine of the Devourer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273041,
+      "name": "Slitherwrap Girdle",
+      "registered": false,
+      "effects": [
+        1292706
+      ]
+    },
+    {
+      "id": 273042,
+      "name": "Manascale Treads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273043,
+      "name": "Wand of Mana Concentration",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273044,
+      "name": "Violet Sorcerer's Robes",
+      "registered": false,
+      "effects": [
+        12685
+      ]
+    },
+    {
+      "id": 273045,
+      "name": "Drape of Shifting Energy",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273046,
+      "name": "Guardian's Dualblade",
+      "registered": false,
+      "effects": [
+        1293345
+      ]
+    },
+    {
+      "id": 273047,
+      "name": "Unstable Crystalline Shoulderpads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273048,
+      "name": "Refractory Scaleguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273049,
+      "name": "Archmagister's Faceted Pendant",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273051,
+      "name": "Violet Sorcerer's Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273052,
+      "name": "Ponderous Orb",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273053,
+      "name": "Tendonscraper Dagger",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273054,
+      "name": "Cartilage Shapers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273055,
+      "name": "Bonepile Gaze",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273084,
+      "name": "Cloak of Hermitic Bliss",
+      "registered": false,
+      "effects": [
+        1291748,
+        1291749
+      ]
+    },
+    {
+      "id": 273088,
+      "name": "Snake Eye Kaleidoscope",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273089,
+      "name": "Slither Cord",
+      "registered": false,
+      "effects": [
+        1291758
+      ]
+    },
+    {
+      "id": 273137,
+      "name": "Skum's Bucket",
+      "registered": false,
+      "effects": [
+        1291782
+      ]
+    },
+    {
+      "id": 273289,
+      "name": "Ogre Loincloth",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273293,
+      "name": "Bandsaw Wristbands",
+      "registered": false,
+      "effects": [
+        1292039
+      ]
+    },
+    {
+      "id": 273297,
+      "name": "Goblin Hammer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273298,
+      "name": "Lookie's Spyglass",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273456,
+      "name": "Cell Keeper's Claws",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273457,
+      "name": "Sorcerer Collar",
+      "registered": false,
+      "effects": [
+        1292222
+      ]
+    },
+    {
+      "id": 273637,
+      "name": "Blade of Silverlaine",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273643,
+      "name": "Worgenbane Talisman",
+      "registered": false,
+      "effects": [
+        1292252
+      ]
+    },
+    {
+      "id": 273645,
+      "name": "Blindwatcher's Sight",
+      "registered": false,
+      "effects": [
+        1292268
+      ]
+    },
+    {
+      "id": 273646,
+      "name": "Half-Eaten Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273647,
+      "name": "Worgpelt Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273804,
+      "name": "Executioner Mantle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273805,
+      "name": "Blackrock Harness",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273806,
+      "name": "Dark Horde Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273807,
+      "name": "Demolition Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273808,
+      "name": "Bridgebreaker Bindings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273809,
+      "name": "Hamhock's Cleaver",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273810,
+      "name": "Ogre Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273811,
+      "name": "Repurposed Rack",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273817,
+      "name": "Graverobber's Shovel",
+      "registered": false,
+      "effects": [
+        1292560
+      ]
+    },
+    {
+      "id": 273819,
+      "name": "Boneslicer",
+      "registered": false,
+      "effects": [
+        1292573
+      ]
+    },
+    {
+      "id": 273820,
+      "name": "Nightskulker Ring",
+      "registered": false,
+      "effects": [
+        1292574,
+        1292575
+      ]
+    },
+    {
+      "id": 273824,
+      "name": "Defias Jailbreakers",
+      "registered": false,
+      "effects": [
+        1292581
+      ]
+    },
+    {
+      "id": 273825,
+      "name": "Red Wool Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273827,
+      "name": "Debt Collector",
+      "registered": false,
+      "effects": [
+        1292598
+      ]
+    },
+    {
+      "id": 273829,
+      "name": "Concealed Hand Crossbow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273839,
+      "name": "Spiked Shell Band",
+      "registered": false,
+      "effects": [
+        1292670
+      ]
+    },
+    {
+      "id": 273840,
+      "name": "Cursed Murloc Eye",
+      "registered": false,
+      "effects": [
+        1292675
+      ]
+    },
+    {
+      "id": 273841,
+      "name": "Twilight Maul",
+      "registered": false,
+      "effects": [
+        1292679
+      ]
+    },
+    {
+      "id": 273842,
+      "name": "Treacherous Treads",
+      "registered": false,
+      "effects": [
+        1292683
+      ]
+    },
+    {
+      "id": 273843,
+      "name": "Fallenroot Longbow",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 273846,
+      "name": "Twilight Lord Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274042,
+      "name": "Skullduggery Belt",
+      "registered": false,
+      "effects": [
+        1293068
+      ]
+    },
+    {
+      "id": 274043,
+      "name": "Irradiated Shield",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274068,
+      "name": "Thermaplugg Medal of Honor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274149,
+      "name": "Thornweaver Drape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274152,
+      "name": "Roogug's Severed Head",
+      "registered": false,
+      "effects": [
+        1293306
+      ]
+    },
+    {
+      "id": 274155,
+      "name": "Geomancer Headdress",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274158,
+      "name": "Death Prophet Spine",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274159,
+      "name": "Thorncursed Grips",
+      "registered": false,
+      "effects": [
+        1293333
+      ]
+    },
+    {
+      "id": 274160,
+      "name": "Quilrager Throwing Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274161,
+      "name": "Quillord Mail Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274290,
+      "name": "Painwalker Buckler",
+      "registered": false,
+      "effects": [
+        1293700
+      ]
+    },
+    {
+      "id": 274291,
+      "name": "Polished Skullcap",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274292,
+      "name": "Houndmaster Boomerang",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274293,
+      "name": "Spellsever Crossbow",
+      "registered": false,
+      "effects": [
+        1293714
+      ]
+    },
+    {
+      "id": 274295,
+      "name": "Band of Crimson Light",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274380,
+      "name": "Decaying Flesh Bands",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274381,
+      "name": "Coldbringer Spine",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274385,
+      "name": "Abomination Chain",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274425,
+      "name": "White Obsidian Wand",
+      "registered": true,
+      "effects": [
+        1294058
+      ]
+    },
+    {
+      "id": 274428,
+      "name": "Dark Golem Breastplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274430,
+      "name": "Rock Sentinel Slicer",
+      "registered": false,
+      "effects": [
+        1294065
+      ]
+    },
+    {
+      "id": 274431,
+      "name": "Sandstorm Staff",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274432,
+      "name": "Stone Keeper Spire",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274484,
+      "name": "Axe of Inevitable Ruin",
+      "registered": true,
+      "effects": [
+        1294226
+      ]
+    },
+    {
+      "id": 274485,
+      "name": "Axe of Lingering Dread",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274598,
+      "name": "Bloodslash Axe",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274599,
+      "name": "Oathbound Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274600,
+      "name": "Berserker Shackles",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274601,
+      "name": "Harpoon of Command",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274602,
+      "name": "Brinebelly Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274603,
+      "name": "Dreadfrost Saber",
+      "registered": true,
+      "effects": [
+        1294940
+      ]
+    },
+    {
+      "id": 274604,
+      "name": "Frosty Blunderbuss",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274605,
+      "name": "Briny Sash",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274608,
+      "name": "Maw of Min'loth",
+      "registered": true,
+      "effects": [
+        1295065
+      ]
+    },
+    {
+      "id": 274609,
+      "name": "Serpentbane Crown",
+      "registered": true,
+      "effects": [
+        1295039
+      ]
+    },
+    {
+      "id": 274610,
+      "name": "Ritual-Binder's Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274611,
+      "name": "Robe of the Drowned",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274612,
+      "name": "Waterlogged Burial Shroud",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274613,
+      "name": "Priestess Cloak",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274615,
+      "name": "Heart of the Primeval",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274638,
+      "name": "Sandfury Pauldrons",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274639,
+      "name": "Sacrificial Chain Vest",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274641,
+      "name": "Theka's Last Breath",
+      "registered": false,
+      "effects": [
+        1294617
+      ]
+    },
+    {
+      "id": 274642,
+      "name": "Blood Ritual Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274643,
+      "name": "Gutcutter Hatchet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274644,
+      "name": "Undying Headdress",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274645,
+      "name": "Desert Ziggurat Drape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274651,
+      "name": "Zealot Plate",
+      "registered": true,
+      "effects": [
+        1294666
+      ]
+    },
+    {
+      "id": 274652,
+      "name": "Wall of Water",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274653,
+      "name": "Deep Ritual Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274657,
+      "name": "Hydra Leather Legs",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274995,
+      "name": "Slavecrusher Scepter",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274996,
+      "name": "Resistance Breaker Spaulder",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274997,
+      "name": "Chain of Binding",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274998,
+      "name": "Shadowlight Athame",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 274999,
+      "name": "Shadecaster's Leggings",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 275000,
+      "name": "Zarmok's Plated Signet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 275004,
+      "name": "Chain of the Corruptor",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 275005,
+      "name": "Krol'dok Warplate Chest",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 275006,
+      "name": "Krol'dok Warplate Helmet",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 275864,
+      "name": "Putridus Wall",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276394,
+      "name": "Luxurious Smoking Jacket",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276395,
+      "name": "Grimm's Packing Gloves",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276396,
+      "name": "Ezra's Seal of Authenticity",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276397,
+      "name": "Hand of the Zealous",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276398,
+      "name": "Scarlet Malice",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276399,
+      "name": "Plate of the Scarlet Bastion",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276419,
+      "name": "Lightcrest Hammer",
+      "registered": true,
+      "effects": [
+        1299631
+      ]
+    },
+    {
+      "id": 276732,
+      "name": "Alcaz Willcrusher",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276733,
+      "name": "Grips of Control",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276734,
+      "name": "Wrex's Pinky Ring",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276735,
+      "name": "Tidesong Wand",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276736,
+      "name": "Seascale Bracers",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276737,
+      "name": "Cloak of the Tidemistress",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276738,
+      "name": "Katerina's Shanker",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276739,
+      "name": "Cutthroat Chestguard",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276740,
+      "name": "Sentimental Locket",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276741,
+      "name": "Defias Enforcer's Shoulderpads",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 276742,
+      "name": "Girdle of Extracted Answers",
+      "registered": true,
+      "effects": [
+        1308777
+      ]
+    },
+    {
+      "id": 276743,
+      "name": "Fingerbreaker Stamp",
+      "registered": false,
+      "effects": [
+        1314784
+      ]
+    },
+    {
+      "id": 276879,
+      "name": "Backroom Bulwark",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280009,
+      "name": "Titanosaur Scale Pendant",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280010,
+      "name": "Gargantuan Wristguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280016,
+      "name": "Spiderchitin Wrap",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280017,
+      "name": "Octoclaw Chain Boots",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280020,
+      "name": "Deep Jungle Rifle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280021,
+      "name": "Tooth of the Matriarch",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280022,
+      "name": "Scaleguard Scimitar",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280024,
+      "name": "Legplates of Reinforced Crystal",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280025,
+      "name": "Leggings of Curation",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280026,
+      "name": "Albinofur Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280027,
+      "name": "Crownroar Chestplate",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280031,
+      "name": "Sparklance Wand",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280032,
+      "name": "Bolt's Charged Eyeball",
+      "registered": true,
+      "effects": [
+        1311505
+      ]
+    },
+    {
+      "id": 280045,
+      "name": "Regal Direhorn Drape",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280056,
+      "name": "Flameslash Crescent",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280058,
+      "name": "Impish Chain Hood",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280059,
+      "name": "Tuskblade Halberd",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280060,
+      "name": "Lucky Shovelnose Tuft",
+      "registered": true,
+      "effects": [
+        1315844
+      ]
+    },
+    {
+      "id": 280062,
+      "name": "Cloak of the Fleshborer",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280064,
+      "name": "Withering Grips",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "registered": true,
+      "effects": [
+        1315849
+      ]
+    },
+    {
+      "id": 280066,
+      "name": "Trousers of the Ebon Giant",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280068,
+      "name": "Bloody Claws of Attack",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280069,
+      "name": "Shamanic Wristguards",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280070,
+      "name": "Veilpiercer Girdle",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280071,
+      "name": "Flamebreak Talisman",
+      "registered": true,
+      "effects": [
+        1315878
+      ]
+    },
+    {
+      "id": 280073,
+      "name": "Burnished Pridescales",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 280074,
+      "name": "Scalding Flamehoof",
+      "registered": false,
+      "effects": [
+        1309551
+      ]
+    },
+    {
+      "id": 280075,
+      "name": "Bleak Eye Shoulderplates",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 284715,
+      "name": "First Mate Band",
+      "registered": false,
+      "effects": []
+    },
+    {
+      "id": 285292,
+      "name": "Dull Sawblade",
+      "registered": false,
+      "effects": []
+    }
+  ],
+  "worker": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "checks": [
+    {
+      "series": "armor",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18689
+        ]
+      ]
+    },
+    {
+      "series": "armor",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18689
+        ]
+      ]
+    },
+    {
+      "series": "armor",
+      "index": 2,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18689
+        ]
+      ]
+    },
+    {
+      "series": "armor",
+      "index": 3,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          274605
+        ]
+      ]
+    },
+    {
+      "series": "armor",
+      "index": 4,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          274605
+        ]
+      ]
+    },
+    {
+      "series": "bag",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          11118
+        ]
+      ]
+    },
+    {
+      "series": "bank",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          19147
+        ],
+        [
+          null,
+          19147
+        ]
+      ]
+    },
+    {
+      "series": "counts",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          9401
+        ]
+      ]
+    },
+    {
+      "series": "counts",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": []
+    },
+    {
+      "series": "creature-slots",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          273033
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          273033
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 2,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          2505,
+          273033
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 3,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          2505,
+          273033
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 4,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          276738
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 5,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          276738
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 6,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          14151,
+          276738
+        ]
+      ]
+    },
+    {
+      "series": "creature-slots",
+      "index": 7,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          14151,
+          276738
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          872,
+          276732
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          14151
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 2,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          273829,
+          17717
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 3,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          7685
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 4,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          273811
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 5,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          14151,
+          274998
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 6,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          273029
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 7,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          14151,
+          274601
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 8,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          276732
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 9,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          17717
+        ]
+      ]
+    },
+    {
+      "series": "hands",
+      "index": 10,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          272996
+        ]
+      ]
+    },
+    {
+      "series": "hunter",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          10410
+        ]
+      ]
+    },
+    {
+      "series": "hunter",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          10410
+        ]
+      ]
+    },
+    {
+      "series": "mixed",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          1443
+        ],
+        [
+          null,
+          13001
+        ]
+      ]
+    },
+    {
+      "series": "mixed",
+      "index": 0,
+      "mode": "bestValue",
+      "pairs": [
+        [
+          null,
+          18397
+        ],
+        [
+          null,
+          5011
+        ]
+      ]
+    },
+    {
+      "series": "mob",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          6314
+        ]
+      ]
+    },
+    {
+      "series": "mob",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          6314
+        ]
+      ]
+    },
+    {
+      "series": "mob",
+      "index": 2,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          7756
+        ]
+      ]
+    },
+    {
+      "series": "mob",
+      "index": 3,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          7756
+        ]
+      ]
+    },
+    {
+      "series": "mob",
+      "index": 4,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          7756
+        ]
+      ]
+    },
+    {
+      "series": "mob",
+      "index": 5,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          7756
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          13960
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18691
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 2,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          13960
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 3,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18691
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 4,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18691
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 5,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          11933
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 6,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          13960
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 7,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          18691
+        ]
+      ]
+    },
+    {
+      "series": "nine",
+      "index": 8,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          11933
+        ]
+      ]
+    },
+    {
+      "series": "renamed",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          6723,
+          12103
+        ]
+      ]
+    },
+    {
+      "series": "renamed",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          14151,
+          12940
+        ]
+      ]
+    },
+    {
+      "series": "roll",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          11118
+        ]
+      ]
+    },
+    {
+      "series": "set",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          14629
+        ]
+      ]
+    },
+    {
+      "series": "set",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          14629
+        ]
+      ]
+    },
+    {
+      "series": "threshold",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          10410,
+          18524
+        ]
+      ]
+    },
+    {
+      "series": "threshold",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          10410,
+          16678
+        ]
+      ]
+    },
+    {
+      "series": "uldaman",
+      "index": 0,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          9401
+        ]
+      ]
+    },
+    {
+      "series": "uldaman",
+      "index": 1,
+      "mode": "bestDps",
+      "pairs": []
+    },
+    {
+      "series": "uldaman",
+      "index": 2,
+      "mode": "bestDps",
+      "pairs": [
+        [
+          null,
+          9400
+        ]
+      ]
+    },
+    {
+      "series": "uldaman",
+      "index": 3,
+      "mode": "bestDps",
+      "pairs": []
+    }
+  ]
+}

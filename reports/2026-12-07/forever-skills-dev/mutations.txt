@@ -1,0 +1,26 @@
+REJECT reference ('cases', '18505', 'winner') Changed evidence: reference.json
+REJECT reference ('cases', '280068', 'rejected', 0) Changed evidence: reference.json
+REJECT table ('rows', 0, 1) Changed evidence: table.json
+REJECT full/rogue-combat-280068-off_hand ('skill', 'off') Changed diagnostic run
+REJECT full/hunter-marksmanship-17754-legs ('starts',) Changed diagnostic run
+REJECT full/warrior-fury-18505-waist ('restored',) Changed diagnostic run
+REJECT slots (0, 'gain') Changed evidence: slots.json
+REJECT occupied ('job', 'bestDps', 'changes', 0, 'oldItem', 'id') Changed evidence: occupied.json
+REJECT armor ('rows', 0, 'baseArmor') Changed evidence: armor.json
+REJECT primary ('rows', 0, 'full') Changed evidence: primary.json
+REJECT preview ('9414', 'gain') Changed evidence: preview.json
+REJECT replay ('18505', 'unsupported') Different native replays
+REJECT before/280068 ('revision',) Unexpected changes or missing candidates
+REJECT after/280068 ('native', 'dps') Unexpected changes or missing candidates
+REJECT after/18505 ('bestDps', 'changes', 0, 'sources', 1, 'npcId') Unexpected changes or missing candidates
+REJECT after/280026 ('bestDps', 'gain') Unexpected changes or missing candidates
+REJECT after/22207 ('scored',) Unexpected changes or missing candidates
+REJECT after/17754 ('slots', 0) Unexpected changes or missing candidates
+REJECT after/9414 ('domainExhausted',) Unexpected changes or missing candidates
+REJECT smoke-final ('web',) Different DEV release
+REJECT ui/forever-skills-dev (0, 'foreignGuestHTTP') Different guest or UI result
+REJECT ui/forever-skills-dev (0, 'rows', 1, 'overflow') Incorrect browser evidence
+REJECT ui/forever-skills-dev (0, 'rows', 0, 'bosses', 0) Incorrect browser evidence
+REJECT ui/forever-skills-dev (1, 'rows', 2, 'clipped') Incorrect browser evidence
+REJECT ui/forever-skills-dev (2, 'rows', 1, 'profileCaveat') Missing native result
+REJECT ui/forever-skills-dev (5, 'rows', 1, 'line') Unverified belt displayed

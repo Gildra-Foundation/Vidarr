@@ -1,0 +1,513 @@
+{
+  "market": "EU Normal 110",
+  "updated": "Sat, 28 Nov 2026 10:22:01 GMT",
+  "budget": 100000000,
+  "baseline": {
+    "items": [
+      {
+        "item": 13000,
+        "suffix": 0,
+        "lot": null,
+        "cost": 0,
+        "name": "Staff of Hale Magefire"
+      },
+      {
+        "item": 0,
+        "suffix": 0,
+        "lot": null,
+        "cost": 0,
+        "name": "—"
+      },
+      {
+        "item": 13004,
+        "suffix": 0,
+        "lot": null,
+        "cost": 0,
+        "name": "Torch of Austen"
+      }
+    ],
+    "cost": 0,
+    "dps": 252.45125502367415,
+    "gain": 0.0
+  },
+  "best": {
+    "items": [
+      {
+        "item": 944,
+        "suffix": 0,
+        "lot": 316671587,
+        "cost": 4422042,
+        "name": "Elemental Mage Staff"
+      },
+      {
+        "item": 0,
+        "suffix": 0,
+        "lot": null,
+        "cost": 0,
+        "name": "—"
+      },
+      {
+        "item": 15283,
+        "suffix": 12746,
+        "lot": 317931682,
+        "cost": 154400,
+        "name": "Lunar Wand of the Elder"
+      }
+    ],
+    "cost": 4576442,
+    "dps": 278.9309110340545,
+    "gain": 26.479656010380324,
+    "ci95Gain": 0.1582534079358638
+  },
+  "value": {
+    "items": [
+      {
+        "item": 13000,
+        "suffix": 0,
+        "lot": null,
+        "cost": 0,
+        "name": "Staff of Hale Magefire"
+      },
+      {
+        "item": 0,
+        "suffix": 0,
+        "lot": null,
+        "cost": 0,
+        "name": "—"
+      },
+      {
+        "item": 11288,
+        "suffix": 0,
+        "lot": 317716855,
+        "cost": 200,
+        "name": "Greater Magic Wand"
+      }
+    ],
+    "cost": 200,
+    "dps": 252.9038200303408,
+    "gain": 0.4525650066666458,
+    "ci95Gain": 0.0013632385651336538
+  },
+  "verification": [
+    {
+      "items": [
+        {
+          "item": 944,
+          "suffix": 0,
+          "lot": 316671587,
+          "cost": 4422042,
+          "name": "Elemental Mage Staff"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 15283,
+          "suffix": 12746,
+          "lot": 317931682,
+          "cost": 154400,
+          "name": "Lunar Wand of the Elder"
+        }
+      ],
+      "cost": 4576442,
+      "dps": 278.9309110340545,
+      "gain": 26.479656010380324,
+      "ci95Gain": 0.1582534079358638
+    },
+    {
+      "items": [
+        {
+          "item": 944,
+          "suffix": 0,
+          "lot": 316671587,
+          "cost": 4422042,
+          "name": "Elemental Mage Staff"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 15281,
+          "suffix": 12746,
+          "lot": 318158337,
+          "cost": 53590,
+          "name": "Glowstar Rod of the Elder"
+        }
+      ],
+      "cost": 4475632,
+      "dps": 278.5572864851096,
+      "gain": 26.106031461435464,
+      "ci95Gain": 0.15893590823096077
+    },
+    {
+      "items": [
+        {
+          "item": 944,
+          "suffix": 0,
+          "lot": 316671587,
+          "cost": 4422042,
+          "name": "Elemental Mage Staff"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 15279,
+          "suffix": 12746,
+          "lot": 317386874,
+          "cost": 38099,
+          "name": "Ivory Wand of the Elder"
+        }
+      ],
+      "cost": 4460141,
+      "dps": 278.4762432933385,
+      "gain": 26.024988269664334,
+      "ci95Gain": 0.1588296909566902
+    },
+    {
+      "items": [
+        {
+          "item": 944,
+          "suffix": 0,
+          "lot": 316671587,
+          "cost": 4422042,
+          "name": "Elemental Mage Staff"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 15281,
+          "suffix": 12729,
+          "lot": 317155944,
+          "cost": 53798,
+          "name": "Glowstar Rod of Intellect"
+        }
+      ],
+      "cost": 4475840,
+      "dps": 278.1021179771522,
+      "gain": 25.650862953478054,
+      "ci95Gain": 0.1582437159681881
+    },
+    {
+      "items": [
+        {
+          "item": 944,
+          "suffix": 0,
+          "lot": 316671587,
+          "cost": 4422042,
+          "name": "Elemental Mage Staff"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 15279,
+          "suffix": 12729,
+          "lot": 318754697,
+          "cost": 22000,
+          "name": "Ivory Wand of Intellect"
+        }
+      ],
+      "cost": 4444042,
+      "dps": 277.89905803399546,
+      "gain": 25.44780301032131,
+      "ci95Gain": 0.16257304536946965
+    },
+    {
+      "items": [
+        {
+          "item": 944,
+          "suffix": 0,
+          "lot": 316671587,
+          "cost": 4422042,
+          "name": "Elemental Mage Staff"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 15279,
+          "suffix": 12720,
+          "lot": 318124590,
+          "cost": 22000,
+          "name": "Ivory Wand of the Owl"
+        }
+      ],
+      "cost": 4444042,
+      "dps": 277.878851327217,
+      "gain": 25.427596303542828,
+      "ci95Gain": 0.15495625621041162
+    },
+    {
+      "items": [
+        {
+          "item": 22383,
+          "suffix": 0,
+          "lot": 318330519,
+          "cost": 6999999,
+          "name": "Sageblade"
+        },
+        {
+          "item": 15940,
+          "suffix": 12749,
+          "lot": 318781321,
+          "cost": 33900,
+          "name": "Elegant Scepter of the Prophet"
+        },
+        {
+          "item": 15283,
+          "suffix": 12746,
+          "lot": 317931682,
+          "cost": 154400,
+          "name": "Lunar Wand of the Elder"
+        }
+      ],
+      "cost": 7188299,
+      "dps": 273.9791143706248,
+      "gain": 21.527859346950663,
+      "ci95Gain": 0.34576492722799934
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 5215,
+          "suffix": 12746,
+          "lot": 317810538,
+          "cost": 10000,
+          "name": "Ember Wand of the Elder"
+        }
+      ],
+      "cost": 10000,
+      "dps": 255.71203885453068,
+      "gain": 3.260783830856525,
+      "ci95Gain": 0.163737270829302
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 5215,
+          "suffix": 12729,
+          "lot": 314065521,
+          "cost": 8790,
+          "name": "Ember Wand of Intellect"
+        }
+      ],
+      "cost": 8790,
+      "dps": 255.33815696429082,
+      "gain": 2.886901940616667,
+      "ci95Gain": 0.1649436969934581
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 5215,
+          "suffix": 12720,
+          "lot": 317887736,
+          "cost": 8689,
+          "name": "Ember Wand of the Owl"
+        }
+      ],
+      "cost": 8689,
+      "dps": 255.18408406752857,
+      "gain": 2.732829043854423,
+      "ci95Gain": 0.1602645117709133
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 11289,
+          "suffix": 0,
+          "lot": 318415291,
+          "cost": 1625,
+          "name": "Lesser Mystic Wand"
+        }
+      ],
+      "cost": 1625,
+      "dps": 254.6830506771101,
+      "gain": 2.231795653435938,
+      "ci95Gain": 0.15235178394188023
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 11288,
+          "suffix": 0,
+          "lot": 317716855,
+          "cost": 200,
+          "name": "Greater Magic Wand"
+        }
+      ],
+      "cost": 200,
+      "dps": 252.9038200303408,
+      "gain": 0.4525650066666458,
+      "ci95Gain": 0.0013632385651336538
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 11287,
+          "suffix": 0,
+          "lot": 317329404,
+          "cost": 120,
+          "name": "Lesser Magic Wand"
+        }
+      ],
+      "cost": 120,
+      "dps": 252.67753752700747,
+      "gain": 0.2262825033333229,
+      "ci95Gain": 0.0006816192825667902
+    },
+    {
+      "items": [
+        {
+          "item": 13000,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Staff of Hale Magefire"
+        },
+        {
+          "item": 0,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "—"
+        },
+        {
+          "item": 13004,
+          "suffix": 0,
+          "lot": null,
+          "cost": 0,
+          "name": "Torch of Austen"
+        }
+      ],
+      "cost": 0,
+      "dps": 252.45125502367415,
+      "gain": 0.0,
+      "ci95Gain": 0.0
+    }
+  ],
+  "stages": [
+    19957,
+    173,
+    14
+  ],
+  "simulatedEndpoints": 4943,
+  "excluded": {
+    "Holy Smite off-hand lots": 14
+  },
+  "legalPriceCombinations": 43865900,
+  "coveredBaseItems": 392,
+  "coveredVariants": 1644,
+  "exactStatGroups": 51794,
+  "supplementalTooltipOnly": 47
+}

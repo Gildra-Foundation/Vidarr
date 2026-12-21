@@ -1,0 +1,718 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 9414,
+      "slot": "legs",
+      "sources": [
+        [
+          "uldaman",
+          4854
+        ]
+      ],
+      "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+      "request": "69036e1211d11a1536d668d1fdcdae31f717278657e3492c1f19d7ea3f2dc530",
+      "full": "a1f45f365fbf0a33f0001b4ca8294bb426dde7ef568b07991ffebab1f09a07f4",
+      "original": "a1f45f365fbf0a33f0001b4ca8294bb426dde7ef568b07991ffebab1f09a07f4",
+      "removed": "a1f45f365fbf0a33f0001b4ca8294bb426dde7ef568b07991ffebab1f09a07f4",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "druid-balance",
+      "id": 280016,
+      "slot": "chest",
+      "sources": [
+        [
+          "shapers-terrace",
+          261813
+        ]
+      ],
+      "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+      "request": "c9c1dff40adfdeac054a96eed84379b6e0b806ba11f66fc25ff062c67554ae02",
+      "full": "b92977a93c33372561b3c2f70442132648bea454874d7ab6f7c7069d6e8deae0",
+      "original": "b92977a93c33372561b3c2f70442132648bea454874d7ab6f7c7069d6e8deae0",
+      "removed": "b92977a93c33372561b3c2f70442132648bea454874d7ab6f7c7069d6e8deae0",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "druid-balance",
+      "id": 18505,
+      "slot": "waist",
+      "sources": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+      "request": "daa6f4e32dd3a831d808fc3192422e4636e5aa6fae13d05e90a9bfb22e3de992",
+      "full": "33aa8066d6f3a6cb6dcb9febeed1dbe2f04706857a0c1be9b2f6221edb93bdd3",
+      "original": "33aa8066d6f3a6cb6dcb9febeed1dbe2f04706857a0c1be9b2f6221edb93bdd3",
+      "removed": "33aa8066d6f3a6cb6dcb9febeed1dbe2f04706857a0c1be9b2f6221edb93bdd3",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "druid-balance",
+      "id": 280068,
+      "slot": "main_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "725dbefbd235de80a87392d45eebb3ae591b222025dad23e2c379e90a9943d1e",
+      "full": "156e98c3e5caaf7e1c6d70edb18f49cd333e6397159c7dda8c25b13022d0d5c5",
+      "original": "156e98c3e5caaf7e1c6d70edb18f49cd333e6397159c7dda8c25b13022d0d5c5",
+      "removed": "156e98c3e5caaf7e1c6d70edb18f49cd333e6397159c7dda8c25b13022d0d5c5",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 9414,
+      "slot": "legs",
+      "sources": [
+        [
+          "uldaman",
+          4854
+        ]
+      ],
+      "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+      "request": "369b6f8fde6c9f5130fea18599d2adc4d5c7cc5d8cb4e0cdef8e5c6d203ae00a",
+      "full": "cd3021dfb840df9f4101186a4687ef499984005112dcc9c72f8c0368310a8c82",
+      "original": "cd3021dfb840df9f4101186a4687ef499984005112dcc9c72f8c0368310a8c82",
+      "removed": "cd3021dfb840df9f4101186a4687ef499984005112dcc9c72f8c0368310a8c82",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 280016,
+      "slot": "chest",
+      "sources": [
+        [
+          "shapers-terrace",
+          261813
+        ]
+      ],
+      "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+      "request": "eb9157d69c17c6bba6a859089d2a89c1eada587095d42d418323f19673d1a9fd",
+      "full": "b365cf99558eabf30c8abb0ced6b216dd6ddbb9b0b6b4ebd6869c683dcad67d6",
+      "original": "b365cf99558eabf30c8abb0ced6b216dd6ddbb9b0b6b4ebd6869c683dcad67d6",
+      "removed": "b365cf99558eabf30c8abb0ced6b216dd6ddbb9b0b6b4ebd6869c683dcad67d6",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 17754,
+      "slot": "legs",
+      "sources": [
+        [
+          "maraudon",
+          12236
+        ]
+      ],
+      "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+      "request": "95ff240b882afbe6b1b9525b815b259c79a509d2328de14062ec9d8b0cfe3bff",
+      "full": "dbabedd4de88f9c3864a60dd963c54b74cc915e7e865f726a930bfba1bc3e3c5",
+      "original": "dbabedd4de88f9c3864a60dd963c54b74cc915e7e865f726a930bfba1bc3e3c5",
+      "removed": "37dcbfed33d4f6e9e60bd61a94acafe5058dae1164b9910e45665bfe2dcd50a9",
+      "dpsPerUnit": 10.17922908388381,
+      "standardError": 0.6716930120421066,
+      "identicalFights": 282
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 22207,
+      "slot": "waist",
+      "sources": [
+        [
+          "blackrock-depths",
+          9019
+        ]
+      ],
+      "item": "31b4ed63715febd9ce7d1f56e9196de7e0851a3d008c53708653ae9207113685",
+      "request": "f1f7e772edfaa4c8ba42857f4a3e81ba0fbc274ae7115caa854ac5ef4d4db3da",
+      "full": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc",
+      "original": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc",
+      "removed": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18505,
+      "slot": "waist",
+      "sources": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+      "request": "c0d080319a5b03c6884929e458d9955b08307cfd3582dd3d3fbc9a57e4c691c7",
+      "full": "337cbc2e8f5258ffe7351a73f978c548d827b2a6529bae5ad300c7fae4d81f61",
+      "original": "337cbc2e8f5258ffe7351a73f978c548d827b2a6529bae5ad300c7fae4d81f61",
+      "removed": "337cbc2e8f5258ffe7351a73f978c548d827b2a6529bae5ad300c7fae4d81f61",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 280026,
+      "slot": "hands",
+      "sources": [
+        [
+          "shapers-terrace",
+          262297
+        ]
+      ],
+      "item": "b2296903dd99476a1ffea0c20f8ca66b945f945780b5f96aea15cacc78d2e68b",
+      "request": "1efb877ae8cf1617e29259290f3ebc40c81fcf9d63537588d788994bd981b8a8",
+      "full": "0744249142a4fdf251dbd5805e71b1f915ffce253638a831405fda1ae293292d",
+      "original": "0744249142a4fdf251dbd5805e71b1f915ffce253638a831405fda1ae293292d",
+      "removed": "0744249142a4fdf251dbd5805e71b1f915ffce253638a831405fda1ae293292d",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 280068,
+      "slot": "main_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "c8e0ffe6afbac9fef109315f17cce0d0a51d2696890d89167a6d416864dbf048",
+      "full": "6a6eeceae026db03e5b58d3507370874872b3af05535bbfaf980f226d98ca616",
+      "original": "6a6eeceae026db03e5b58d3507370874872b3af05535bbfaf980f226d98ca616",
+      "removed": "6a6eeceae026db03e5b58d3507370874872b3af05535bbfaf980f226d98ca616",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 9414,
+      "slot": "legs",
+      "sources": [
+        [
+          "uldaman",
+          4854
+        ]
+      ],
+      "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+      "request": "9dfde4a92b89a3e905a1475544ea5c2573eaa5dc89268efb1f0470e7f568e587",
+      "full": "88695be9448c3c59b44b47f3f82c36f0a739d48908ef9718432a4fb5ee869bcc",
+      "original": "88695be9448c3c59b44b47f3f82c36f0a739d48908ef9718432a4fb5ee869bcc",
+      "removed": "88695be9448c3c59b44b47f3f82c36f0a739d48908ef9718432a4fb5ee869bcc",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 280016,
+      "slot": "chest",
+      "sources": [
+        [
+          "shapers-terrace",
+          261813
+        ]
+      ],
+      "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+      "request": "1749143dd0dc31f9a82b1d804bd561134406ee62a65fd58ed3a4c038659324e6",
+      "full": "f1729d7185807b815c0fe6b1b3fe85bf5e5f8bbba9f38902c0eb98241738698e",
+      "original": "f1729d7185807b815c0fe6b1b3fe85bf5e5f8bbba9f38902c0eb98241738698e",
+      "removed": "f1729d7185807b815c0fe6b1b3fe85bf5e5f8bbba9f38902c0eb98241738698e",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 17754,
+      "slot": "legs",
+      "sources": [
+        [
+          "maraudon",
+          12236
+        ]
+      ],
+      "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+      "request": "7be0c1c68a8b99532c8109b001c047549c03a49a876d10e4f701a5d14962b6ba",
+      "full": "dfe9d1af1c373a620e4bcdf5d17d960dade854b55676c44de1df6e28b7fabcd8",
+      "original": "dfe9d1af1c373a620e4bcdf5d17d960dade854b55676c44de1df6e28b7fabcd8",
+      "removed": "dfe9d1af1c373a620e4bcdf5d17d960dade854b55676c44de1df6e28b7fabcd8",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 22207,
+      "slot": "waist",
+      "sources": [
+        [
+          "blackrock-depths",
+          9019
+        ]
+      ],
+      "item": "31b4ed63715febd9ce7d1f56e9196de7e0851a3d008c53708653ae9207113685",
+      "request": "d86f4ee440f2933ddfffd0241b40b7bc82ba61a5ba3dbe94a90c3374a9d53392",
+      "full": "a739de8511d764011c3d200eb5636ab8b3a5bcebc1d240480b252e3bf337e80c",
+      "original": "a739de8511d764011c3d200eb5636ab8b3a5bcebc1d240480b252e3bf337e80c",
+      "removed": "a739de8511d764011c3d200eb5636ab8b3a5bcebc1d240480b252e3bf337e80c",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18505,
+      "slot": "waist",
+      "sources": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+      "request": "95281f0ba87707edc17c739af6e48a76971e4c341e143f38876c007ae59b8b5d",
+      "full": "9a824c872c2485c03190869707392ca8f10fd4ccf511909f7cab832509d0bf9c",
+      "original": "9a824c872c2485c03190869707392ca8f10fd4ccf511909f7cab832509d0bf9c",
+      "removed": "9a824c872c2485c03190869707392ca8f10fd4ccf511909f7cab832509d0bf9c",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 280026,
+      "slot": "hands",
+      "sources": [
+        [
+          "shapers-terrace",
+          262297
+        ]
+      ],
+      "item": "b2296903dd99476a1ffea0c20f8ca66b945f945780b5f96aea15cacc78d2e68b",
+      "request": "d79bd349a9db54e606e7dd0f4ea8de381eb0ae2aa5d6876e5ce28fd0d871aca2",
+      "full": "6bbbffe83c39bc8d04067548c714b5d667ce3336f11845445d78de0792d2a9f0",
+      "original": "6bbbffe83c39bc8d04067548c714b5d667ce3336f11845445d78de0792d2a9f0",
+      "removed": "6bbbffe83c39bc8d04067548c714b5d667ce3336f11845445d78de0792d2a9f0",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 9414,
+      "slot": "legs",
+      "sources": [
+        [
+          "uldaman",
+          4854
+        ]
+      ],
+      "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+      "request": "3506f97f365ec6e60697f288cc3895da6057531d43ff6f8baa39ea3b4572d65a",
+      "full": "0f5a19d1ae9285f25d9ef95383600897562578b736ece74a5290c1112e55c317",
+      "original": "0f5a19d1ae9285f25d9ef95383600897562578b736ece74a5290c1112e55c317",
+      "removed": "0f5a19d1ae9285f25d9ef95383600897562578b736ece74a5290c1112e55c317",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 280016,
+      "slot": "chest",
+      "sources": [
+        [
+          "shapers-terrace",
+          261813
+        ]
+      ],
+      "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+      "request": "88192bd65f95ce3438255bbfc974431a1173e8579b7a59d3f02f418a35a61358",
+      "full": "c276e504f29d59a8b01db6d4a501fc7e5a2ed5b233a57515647cc0b3ece1b8cf",
+      "original": "c276e504f29d59a8b01db6d4a501fc7e5a2ed5b233a57515647cc0b3ece1b8cf",
+      "removed": "c276e504f29d59a8b01db6d4a501fc7e5a2ed5b233a57515647cc0b3ece1b8cf",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18505,
+      "slot": "waist",
+      "sources": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+      "request": "077bac8035899701fc65d0e66d48a00c3f30d2d036ff7f93233413b2a2e4bb17",
+      "full": "2bdffd98f1d6671d31da7069d771b74ecc996b9dd8749e79f24d1e7db6595408",
+      "original": "2bdffd98f1d6671d31da7069d771b74ecc996b9dd8749e79f24d1e7db6595408",
+      "removed": "2bdffd98f1d6671d31da7069d771b74ecc996b9dd8749e79f24d1e7db6595408",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 280068,
+      "slot": "main_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "5ea39a7e7b4981cc9b9be6fd4f68649e9bc422af6c3e07ac402b8b32089d12f7",
+      "full": "ae3c237de7b117253cbe0d787e1c30b8c4f03adfac0ef0e710bf30b832e9a0d5",
+      "original": "ae3c237de7b117253cbe0d787e1c30b8c4f03adfac0ef0e710bf30b832e9a0d5",
+      "removed": "27981ad35c1a2f38d82645aac468464395f32176bd9cc5a0c24e611d31bfec34",
+      "dpsPerUnit": 1.930972475593165,
+      "standardError": 0.10683757658686074,
+      "identicalFights": 0
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 280068,
+      "slot": "off_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "a42277839c7e158e1dcfa1e509bd438641f78219b199b97eacf30aa0642d1d97",
+      "full": "27f42e4565a245cef001cd28b9ec98f0b07d2357e5c07992b9e0a5649e8bd097",
+      "original": "27f42e4565a245cef001cd28b9ec98f0b07d2357e5c07992b9e0a5649e8bd097",
+      "removed": "69140aede556291e2cdf30ea8d3262269a84bcddfecf28978b62787c896516db",
+      "dpsPerUnit": 1.0785319916302354,
+      "standardError": 0.05674873743940475,
+      "identicalFights": 0
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 9414,
+      "slot": "legs",
+      "sources": [
+        [
+          "uldaman",
+          4854
+        ]
+      ],
+      "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+      "request": "369785c1f38426477dc356f63e17bfe0b68f6cc46593559101c40eaa7ad43b0f",
+      "full": "a48de2aafbd35e8be21be98d7b10ea675497605f17998dd6c52c3d73775e071b",
+      "original": "a48de2aafbd35e8be21be98d7b10ea675497605f17998dd6c52c3d73775e071b",
+      "removed": "a48de2aafbd35e8be21be98d7b10ea675497605f17998dd6c52c3d73775e071b",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 280016,
+      "slot": "chest",
+      "sources": [
+        [
+          "shapers-terrace",
+          261813
+        ]
+      ],
+      "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+      "request": "f138daf339935949fe9ed72f06c3010722b350ef325a8cb8b285a845fe1d181f",
+      "full": "9a319729e2a8aa9209ae238404a95d9e91524662884fa547df16a694b1031b71",
+      "original": "9a319729e2a8aa9209ae238404a95d9e91524662884fa547df16a694b1031b71",
+      "removed": "9a319729e2a8aa9209ae238404a95d9e91524662884fa547df16a694b1031b71",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 17754,
+      "slot": "legs",
+      "sources": [
+        [
+          "maraudon",
+          12236
+        ]
+      ],
+      "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+      "request": "89c5094c2bea7c85f4a1f6cd9311075d78c2f8928ac671f47c6a1417df0b52c1",
+      "full": "5b3e4e0c5c746b102e5a7420857a72a38aa7c65ffc7f8161740de315efeb3d59",
+      "original": "5b3e4e0c5c746b102e5a7420857a72a38aa7c65ffc7f8161740de315efeb3d59",
+      "removed": "5b3e4e0c5c746b102e5a7420857a72a38aa7c65ffc7f8161740de315efeb3d59",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 22207,
+      "slot": "waist",
+      "sources": [
+        [
+          "blackrock-depths",
+          9019
+        ]
+      ],
+      "item": "31b4ed63715febd9ce7d1f56e9196de7e0851a3d008c53708653ae9207113685",
+      "request": "c7c1bbee50d6ae3eddcf7de9d3bd835ad2dad3cdbaaf77e118ca6c4087789acf",
+      "full": "9b488faf6d5cfa78c6a9dd2ab18ad2d7d026ab8ce7e71848787b1e1db8b43ded",
+      "original": "9b488faf6d5cfa78c6a9dd2ab18ad2d7d026ab8ce7e71848787b1e1db8b43ded",
+      "removed": "9b488faf6d5cfa78c6a9dd2ab18ad2d7d026ab8ce7e71848787b1e1db8b43ded",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18505,
+      "slot": "waist",
+      "sources": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+      "request": "c2883672ef01fa7e2d7ccbd43e8f355d55ee163cd88f77413ec93d48c490c722",
+      "full": "4fdf89cd72225fac3e9f4ce1d1048f3e649c7a25f902c1e1de74ecda49c34085",
+      "original": "4fdf89cd72225fac3e9f4ce1d1048f3e649c7a25f902c1e1de74ecda49c34085",
+      "removed": "4fdf89cd72225fac3e9f4ce1d1048f3e649c7a25f902c1e1de74ecda49c34085",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 280026,
+      "slot": "hands",
+      "sources": [
+        [
+          "shapers-terrace",
+          262297
+        ]
+      ],
+      "item": "b2296903dd99476a1ffea0c20f8ca66b945f945780b5f96aea15cacc78d2e68b",
+      "request": "313f6cddba7c5d04ed0e88676e70fead92e774f5c98f53133898109643260ba0",
+      "full": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+      "original": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+      "removed": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 280068,
+      "slot": "main_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "0a59ecbf2369e19511bca4e44d911f8ff9d3d24b460c8237d889daac2fadb61b",
+      "full": "095a732c49c531e808c96cafd3f556ec4c1118361c0971a5f3e5cb3218663441",
+      "original": "095a732c49c531e808c96cafd3f556ec4c1118361c0971a5f3e5cb3218663441",
+      "removed": "095a732c49c531e808c96cafd3f556ec4c1118361c0971a5f3e5cb3218663441",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 9414,
+      "slot": "legs",
+      "sources": [
+        [
+          "uldaman",
+          4854
+        ]
+      ],
+      "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+      "request": "cdae7b6e88d5d804e8482f3b1c796f6efb333e5317ca94755467f5c3641beca0",
+      "full": "c539a856cc33ee39f5eb5133fe82db9904010d69a81cd923674d3c241f5eba05",
+      "original": "c539a856cc33ee39f5eb5133fe82db9904010d69a81cd923674d3c241f5eba05",
+      "removed": "c539a856cc33ee39f5eb5133fe82db9904010d69a81cd923674d3c241f5eba05",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 280016,
+      "slot": "chest",
+      "sources": [
+        [
+          "shapers-terrace",
+          261813
+        ]
+      ],
+      "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+      "request": "08fbe7204efa6b8e6a501d3e3ca0852f08689398f36e8f9039f015f75f238b98",
+      "full": "be2e115e69850c0ede99db252d6e537e7577afb1d2bc238c2ac8b73b9683b2a1",
+      "original": "be2e115e69850c0ede99db252d6e537e7577afb1d2bc238c2ac8b73b9683b2a1",
+      "removed": "be2e115e69850c0ede99db252d6e537e7577afb1d2bc238c2ac8b73b9683b2a1",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 17754,
+      "slot": "legs",
+      "sources": [
+        [
+          "maraudon",
+          12236
+        ]
+      ],
+      "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+      "request": "46fe347d667a96b5e9110a7ded7bcbcdf69c02286e0ad2e1346d6f65e9bd07a5",
+      "full": "403da8eacc791aa60c586bdd6e1af495d016da21c6ed194e9a42180840c82cb9",
+      "original": "403da8eacc791aa60c586bdd6e1af495d016da21c6ed194e9a42180840c82cb9",
+      "removed": "403da8eacc791aa60c586bdd6e1af495d016da21c6ed194e9a42180840c82cb9",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 22207,
+      "slot": "waist",
+      "sources": [
+        [
+          "blackrock-depths",
+          9019
+        ]
+      ],
+      "item": "31b4ed63715febd9ce7d1f56e9196de7e0851a3d008c53708653ae9207113685",
+      "request": "44e790041b1550ebec6c676425cc29dc1e454619f208b85e59eebf3be7bebaf2",
+      "full": "6993b40376c7105088b34c8bb479dde0c006b659d695cd787a3b7041955955f1",
+      "original": "6993b40376c7105088b34c8bb479dde0c006b659d695cd787a3b7041955955f1",
+      "removed": "6993b40376c7105088b34c8bb479dde0c006b659d695cd787a3b7041955955f1",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18505,
+      "slot": "waist",
+      "sources": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+      "request": "aba916029075672670df55bcf23960088a33ee3876b6a076354b539ba9b5b5ef",
+      "full": "e4196bfb03ee8b17f60dcae509e2dc18184f90471726d3f9a0bf0a2555a544a1",
+      "original": "e4196bfb03ee8b17f60dcae509e2dc18184f90471726d3f9a0bf0a2555a544a1",
+      "removed": "e4196bfb03ee8b17f60dcae509e2dc18184f90471726d3f9a0bf0a2555a544a1",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 280026,
+      "slot": "hands",
+      "sources": [
+        [
+          "shapers-terrace",
+          262297
+        ]
+      ],
+      "item": "b2296903dd99476a1ffea0c20f8ca66b945f945780b5f96aea15cacc78d2e68b",
+      "request": "36f914375f3c3335e9a149ee56f997af16a04450a84aa09b67f0eed1d2f204b1",
+      "full": "f418ff2e49bb7da19870b032c43c2ad2547ed9782c8f05ee14c82f306cb3c7ca",
+      "original": "f418ff2e49bb7da19870b032c43c2ad2547ed9782c8f05ee14c82f306cb3c7ca",
+      "removed": "f418ff2e49bb7da19870b032c43c2ad2547ed9782c8f05ee14c82f306cb3c7ca",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 280068,
+      "slot": "main_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "5aeb5eb9c34f02dfc3888d4376c83f2e13348633b1397b26a1fe39cc6e184280",
+      "full": "f87f97c564088543dc34dee5079bb83ede999cd5ad476d63cdc721a8ead49139",
+      "original": "f87f97c564088543dc34dee5079bb83ede999cd5ad476d63cdc721a8ead49139",
+      "removed": "8fa77ecfba60590ddb4b427267f248dcba0c87c8c1c832336da82b66f0594888",
+      "dpsPerUnit": 1.8760222841785221,
+      "standardError": 0.49189360527333764,
+      "identicalFights": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 280068,
+      "slot": "off_hand",
+      "sources": [
+        [
+          "blackmaw-hold",
+          247209
+        ]
+      ],
+      "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+      "request": "ee8527564a7f2854d7eedb0d92f22277b99f8589fbf30bc0708436f40f2d64b6",
+      "full": "a149f8af8413e4ecf350042149319496fd3f80dea06416b016290c50f6537299",
+      "original": "a149f8af8413e4ecf350042149319496fd3f80dea06416b016290c50f6537299",
+      "removed": "3e1ceb973a21a2214e06aa979eb0429a27ac33ff651522f5f825fc3c2552056c",
+      "dpsPerUnit": 1.4158737801003545,
+      "standardError": 0.6012689396363577,
+      "identicalFights": 0
+    }
+  ],
+  "skipped": [
+    [
+      "hunter-marksmanship",
+      280068,
+      "off_hand",
+      "Incompatible with unchanged slots"
+    ]
+  ]
+}

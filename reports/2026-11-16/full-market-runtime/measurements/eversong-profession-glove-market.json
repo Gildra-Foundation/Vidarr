@@ -1,0 +1,122 @@
+[
+  {
+    "case": "verified",
+    "slots": [
+      "FEET",
+      "HANDS",
+      "SHOULDER"
+    ],
+    "budgetCopper": 50000,
+    "beforeSeconds": 14.782439371999999,
+    "afterSeconds": 11.250649862,
+    "beforeMeasurements": 19,
+    "afterMeasurements": 9,
+    "finalists": [
+      {
+        "priceCopper": 0,
+        "dps": 180267.23038177157,
+        "standardError": 236.2091667416381
+      },
+      {
+        "priceCopper": 3100,
+        "dps": 180267.23038177157,
+        "standardError": 236.2091667416381
+      },
+      {
+        "priceCopper": 5000,
+        "dps": 180267.23038177157,
+        "standardError": 236.2091667416381
+      }
+    ]
+  },
+  {
+    "case": "neck-verified",
+    "slots": [
+      "FEET",
+      "HANDS",
+      "NECK"
+    ],
+    "budgetCopper": 50000,
+    "beforeSeconds": 39.332296496000005,
+    "afterSeconds": 21.204775944,
+    "beforeMeasurements": 117,
+    "afterMeasurements": 29,
+    "finalists": [
+      {
+        "priceCopper": 40000,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      },
+      {
+        "priceCopper": 43100,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      },
+      {
+        "priceCopper": 49500,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      }
+    ]
+  },
+  {
+    "case": "repeat",
+    "slots": [
+      "FEET",
+      "HANDS",
+      "NECK"
+    ],
+    "budgetCopper": 50000,
+    "beforeSeconds": 39.332296496000005,
+    "afterSeconds": 79.822634258,
+    "beforeMeasurements": 117,
+    "afterMeasurements": 29,
+    "finalists": [
+      {
+        "priceCopper": 40000,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      },
+      {
+        "priceCopper": 43100,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      },
+      {
+        "priceCopper": 49500,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      }
+    ]
+  },
+  {
+    "case": "sequential-pair",
+    "slots": [
+      "FEET",
+      "HANDS",
+      "NECK"
+    ],
+    "budgetCopper": 50000,
+    "beforeSeconds": 39.351055845000005,
+    "afterSeconds": 17.357441235,
+    "beforeMeasurements": 117,
+    "afterMeasurements": 29,
+    "finalists": [
+      {
+        "priceCopper": 40000,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      },
+      {
+        "priceCopper": 43100,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      },
+      {
+        "priceCopper": 49500,
+        "dps": 180914.5095284367,
+        "standardError": 231.11281487167435
+      }
+    ]
+  }
+]

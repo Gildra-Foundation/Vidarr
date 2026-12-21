@@ -1,0 +1,374 @@
+[
+  {
+    "index": 129,
+    "anchor": 129,
+    "prediction": null,
+    "observed": null
+  },
+  {
+    "index": 130,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        5,
+        105208,
+        "D",
+        "rampage3",
+        3
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        5,
+        105208,
+        "D",
+        "rampage3",
+        3
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 131,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        1,
+        45766,
+        "D",
+        "rampage2",
+        1
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        1,
+        45766,
+        "D",
+        "rampage2",
+        1
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 132,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 133,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 134,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 135,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        72848,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 136,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        5,
+        105208,
+        "D",
+        "rampage3",
+        3
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        5,
+        105208,
+        "D",
+        "rampage3",
+        3
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 137,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        5,
+        20703,
+        "D",
+        "rampage1",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        5,
+        20703,
+        "D",
+        "rampage1",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 139,
+    "anchor": 139,
+    "prediction": null,
+    "observed": null
+  },
+  {
+    "index": 140,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        10,
+        120000,
+        "E",
+        "-",
+        1
+      ],
+      "reason": "buff"
+    },
+    "observed": {
+      "key": [
+        10,
+        120000,
+        "E",
+        "-",
+        1
+      ],
+      "reason": "buff"
+    }
+  },
+  {
+    "index": 141,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        8,
+        4650,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        8,
+        4650,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 142,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        10,
+        120000,
+        "E",
+        "-",
+        1
+      ],
+      "reason": "buff"
+    },
+    "observed": {
+      "key": [
+        10,
+        120000,
+        "E",
+        "-",
+        1
+      ],
+      "reason": "buff"
+    }
+  },
+  {
+    "index": 143,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        7,
+        9898,
+        "D",
+        "bloodbath_dot",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        7,
+        9898,
+        "D",
+        "bloodbath_dot",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 144,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        7,
+        9898,
+        "D",
+        "bloodbath_dot",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        7,
+        9898,
+        "D",
+        "bloodbath_dot",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 145,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        7,
+        9898,
+        "D",
+        "bloodbath_dot",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        7,
+        9898,
+        "D",
+        "bloodbath_dot",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 146,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        10,
+        120000,
+        "E",
+        "-",
+        1
+      ],
+      "reason": "buff"
+    },
+    "observed": {
+      "key": [
+        10,
+        120000,
+        "E",
+        "-",
+        1
+      ],
+      "reason": "buff"
+    }
+  }
+]

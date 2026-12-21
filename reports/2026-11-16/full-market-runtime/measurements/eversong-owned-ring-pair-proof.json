@@ -1,0 +1,164 @@
+{
+  "scope": "Saved Eversong, one selected ring slot, comparing the original ring and one auction ring, four gems and four enchants, including unchanged choices. 10000 gold, 2 cores per endpoint. Both runs already include same-gem-price pruning. Shared host timings.",
+  "seeds": {
+    "31459": {
+      "exhaustiveNativeReceipts": 50,
+      "pairBefore": {
+        "wallSeconds": 112.12003896399999,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 42
+        },
+        "winners": {
+          "dps": {
+            "seed": 31459,
+            "bought": false,
+            "enc": 8020,
+            "gem": 0,
+            "cost": 4400,
+            "mean": 181391.89133296482,
+            "se": 230.97322412936896
+          },
+          "value": {
+            "seed": 31459,
+            "bought": false,
+            "enc": 8020,
+            "gem": 0,
+            "cost": 4400,
+            "mean": 181391.89133296482,
+            "se": 230.97322412936896
+          }
+        },
+        "priceProof": {
+          "peak": {
+            "branches": "8",
+            "configurations": "8"
+          },
+          "ranked": 42
+        }
+      },
+      "pairAfter": {
+        "wallSeconds": 107.510626822,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 37
+        },
+        "winners": {
+          "dps": {
+            "seed": 31459,
+            "bought": false,
+            "enc": 8020,
+            "gem": 0,
+            "cost": 4400,
+            "mean": 181391.89133296482,
+            "se": 230.97322412936896
+          },
+          "value": {
+            "seed": 31459,
+            "bought": false,
+            "enc": 8020,
+            "gem": 0,
+            "cost": 4400,
+            "mean": 181391.89133296482,
+            "se": 230.97322412936896
+          }
+        },
+        "priceProof": {
+          "peak": {
+            "branches": "13",
+            "configurations": "13"
+          },
+          "ranked": 37
+        }
+      }
+    },
+    "4862137": {
+      "exhaustiveNativeReceipts": 50,
+      "pairBefore": {
+        "wallSeconds": 115.217652946,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 42
+        },
+        "winners": {
+          "dps": {
+            "seed": 4862137,
+            "bought": false,
+            "enc": 8020,
+            "gem": 130216,
+            "cost": 40000,
+            "mean": 181484.25516370134,
+            "se": 236.30022247873032
+          },
+          "value": {
+            "seed": 4862137,
+            "bought": false,
+            "enc": 8020,
+            "gem": 115804,
+            "cost": 19400,
+            "mean": 181153.89442783972,
+            "se": 236.2343180894789
+          }
+        },
+        "priceProof": {
+          "peak": {
+            "branches": "8",
+            "configurations": "8"
+          },
+          "ranked": 42
+        }
+      },
+      "pairAfter": {
+        "wallSeconds": 101.47068298900001,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 37
+        },
+        "winners": {
+          "dps": {
+            "seed": 4862137,
+            "bought": false,
+            "enc": 8020,
+            "gem": 130216,
+            "cost": 40000,
+            "mean": 181484.25516370134,
+            "se": 236.30022247873032
+          },
+          "value": {
+            "seed": 4862137,
+            "bought": false,
+            "enc": 8020,
+            "gem": 115804,
+            "cost": 19400,
+            "mean": 181153.89442783972,
+            "se": 236.2343180894789
+          }
+        },
+        "priceProof": {
+          "peak": {
+            "branches": "13",
+            "configurations": "13"
+          },
+          "ranked": 37
+        }
+      }
+    }
+  },
+  "standalonePairedNativeChecks": {
+    "matchedGroups": 92,
+    "nativeProfiles": 184,
+    "verified": [
+      "mean DPS",
+      "standard error",
+      "event count"
+    ]
+  },
+  "full16At120Seconds": {
+    "status": "cancelled",
+    "wallSeconds": 120.08028324799999,
+    "nativeProfiles": {
+      "auction-candidate": 5,
+      "auction-finalist": 7
+    }
+  }
+}

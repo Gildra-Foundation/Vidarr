@@ -1,0 +1,82 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "ec14af78bae91b85818136e92f1743e9590b52c2",
+  "mode": "full",
+  "slots": [
+    11
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 415.8948367070811,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger2",
+        "item": {
+          "id": 13098
+        },
+        "name": "Painweaver Band",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "General Drakkisath",
+            "npcId": 10363,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 424.9220914278223,
+    "gain": 9.027254720741212,
+    "gainPerGold": null,
+    "gainStandardError": 0.9069662631175268
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 287.7734794813708,
+    "dps": 296.02347234266733,
+    "gain": 8.249992861296523,
+    "standardError": 0.7157202862713797,
+    "changes": {
+      "finger2": 13098
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger2"
+    ]
+  },
+  "scored": 6,
+  "simulationFights": 4500,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 7,
+  "domainSize": "7",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

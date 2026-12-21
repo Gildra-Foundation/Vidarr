@@ -1,0 +1,48 @@
+{
+  "before": {
+    "domain": "2369605949965998406207733760",
+    "deadline": {
+      "seconds": 120.07898915800001,
+      "status": "running",
+      "kind": "search",
+      "phase": "catalog",
+      "battles": 506,
+      "itemsScanned": 4578,
+      "itemsDetailed": 4550,
+      "matchedLots": 1183,
+      "discoveryComplete": false
+    },
+    "affinity": "2-3"
+  },
+  "after": {
+    "domain": "1486070230788207620075520000",
+    "deadline": {
+      "seconds": 120.17759042399999,
+      "status": "running",
+      "kind": "assembly",
+      "phase": "enhancements",
+      "battles": 407,
+      "itemsScanned": 4578,
+      "itemsDetailed": 4550,
+      "matchedLots": 1183,
+      "discoveryComplete": false,
+      "fullSetAssignments": "1486070230788207620075520000",
+      "checked": 418
+    },
+    "affinity": "2-3"
+  },
+  "twoLotsNov18": [
+    {
+      "ms": 42498.297364,
+      "bareDomain": "3",
+      "enhancedSets": 2,
+      "profiles": 122
+    },
+    {
+      "ms": 53759.015935999996,
+      "bareDomain": "2",
+      "enhancedSets": 2,
+      "profiles": 122
+    }
+  ]
+}

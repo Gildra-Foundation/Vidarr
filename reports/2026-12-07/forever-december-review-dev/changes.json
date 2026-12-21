@@ -1,0 +1,846 @@
+{
+  "release": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "candidate": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "catalogs": [
+    "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+    "52fb54e020eccc2d2e5cab6fdba77bdd044501bb393be03c984e1c8ddb71b7f3"
+  ],
+  "dungeonItems": 928,
+  "changes": [
+    {
+      "id": 1447,
+      "name": "Ring of Saviors",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 2816,
+      "name": "Death Speaker Scepter",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 6320,
+      "name": "Commander's Crest",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 6323,
+      "name": "Baron's Scepter",
+      "fields": [
+        "itemEffects",
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 6459,
+      "name": "Savage Trodders",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 6461,
+      "name": "Slime-encrusted Pads",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 6910,
+      "name": "Leech Pants",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 7684,
+      "name": "Bloodmage Mantle",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 9476,
+      "name": "Big Bad Pauldrons",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 9641,
+      "name": "Lifeblood Amulet",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 10798,
+      "name": "Atal'alarion's Tusk Ring",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 11728,
+      "name": "Savage Gladiator Leggings",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 12583,
+      "name": "Blackhand Doomsaw",
+      "fields": [
+        "procRate"
+      ]
+    },
+    {
+      "id": 13408,
+      "name": "Soul Breaker",
+      "fields": [
+        "itemEffects",
+        "procRate"
+      ]
+    },
+    {
+      "id": 14149,
+      "name": "Subterranean Cape",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 14576,
+      "name": "Ebon Hilt of Marduk",
+      "fields": [
+        "itemEffects",
+        "procRate"
+      ]
+    },
+    {
+      "id": 16731,
+      "name": "Helm of Valor",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 18315,
+      "name": "Ring of Demonic Potency",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 18321,
+      "name": "Energetic Rod",
+      "fields": [
+        "procRate"
+      ]
+    },
+    {
+      "id": 18353,
+      "name": "Stoneflower Staff",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 273039,
+      "name": "Blightleaf Rope",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 273053,
+      "name": "Tendonscraper Dagger",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 273137,
+      "name": "Skum's Bucket",
+      "fields": [
+        "itemEffects"
+      ]
+    },
+    {
+      "id": 273827,
+      "name": "Debt Collector",
+      "fields": [
+        "itemEffects"
+      ]
+    },
+    {
+      "id": 273841,
+      "name": "Twilight Maul",
+      "fields": [
+        "itemEffects"
+      ]
+    },
+    {
+      "id": 274598,
+      "name": "Bloodslash Axe",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 274644,
+      "name": "Undying Headdress",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 276734,
+      "name": "Wrex's Pinky Ring",
+      "fields": [
+        "scalingOptions"
+      ]
+    },
+    {
+      "id": 280026,
+      "name": "Albinofur Grips",
+      "fields": [
+        "sources"
+      ]
+    },
+    {
+      "id": 280027,
+      "name": "Crownroar Chestplate",
+      "fields": [
+        "sources"
+      ]
+    },
+    {
+      "id": 280031,
+      "name": "Sparklance Wand",
+      "fields": [
+        "sources"
+      ]
+    },
+    {
+      "id": 280032,
+      "name": "Bolt's Charged Eyeball",
+      "fields": [
+        "sources"
+      ]
+    }
+  ],
+  "releaseRaids": [
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Chillhowl",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259867,
+      "encounterId": 3491,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Elder Tangleclaw",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259904,
+      "encounterId": 3486,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Khalith the Dreadspinner",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259902,
+      "encounterId": 3489,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Well of Sorrow",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259866,
+      "encounterId": 3483,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Amethrax",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259907,
+      "encounterId": 3484,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Del’lynar Songwood",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259911,
+      "encounterId": 3487,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Ravus and Darlissa",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259905,
+      "encounterId": 3485,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Sonya Darkhallow",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259912,
+      "encounterId": 3490,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Bandalar",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 249790,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Ancient of Decay",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250076,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Time-Lost Battalion",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "encounterId": 3339,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Sylvestris Dusksong",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 257638,
+      "encounterId": 3340,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Old Gloomlurker",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250070,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Gharalis the Abyssal",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250075,
+      "encounterId": 3345,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Kathris the Haunted",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250077,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Anara Chillwind",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 249787,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Elder Minderel",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 253861,
+      "encounterId": 3342,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Tracker Stillwind",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250074,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Council of Thorns",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250082,
+      "encounterId": 3347,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Nythus the Dreambound",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250078,
+      "encounterId": 3348,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "The Wild King",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250079,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "onyxias-lair",
+      "encounter": "Onyxia",
+      "source": "https://foreverdb.net/raids/onyxias-lair",
+      "creatureId": 10184,
+      "encounterId": 1084,
+      "zone": 2159,
+      "matched": true,
+      "rawNpcHits": [],
+      "items": []
+    }
+  ],
+  "candidateRaids": [
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Chillhowl",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259867,
+      "encounterId": 3491,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Elder Tangleclaw",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259904,
+      "encounterId": 3486,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Khalith the Dreadspinner",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259902,
+      "encounterId": 3489,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Well of Sorrow",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259866,
+      "encounterId": 3483,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Amethrax",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259907,
+      "encounterId": 3484,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Del’lynar Songwood",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259911,
+      "encounterId": 3487,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Ravus and Darlissa",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259905,
+      "encounterId": 3485,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Sonya Darkhallow",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259912,
+      "encounterId": 3490,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Bandalar",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 249790,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Ancient of Decay",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250076,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Time-Lost Battalion",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "encounterId": 3339,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Sylvestris Dusksong",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 257638,
+      "encounterId": 3340,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Old Gloomlurker",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250070,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Gharalis the Abyssal",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250075,
+      "encounterId": 3345,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Kathris the Haunted",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250077,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Anara Chillwind",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 249787,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Elder Minderel",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 253861,
+      "encounterId": 3342,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Tracker Stillwind",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250074,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Council of Thorns",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250082,
+      "encounterId": 3347,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Nythus the Dreambound",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250078,
+      "encounterId": 3348,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "The Wild King",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250079,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "onyxias-lair",
+      "encounter": "Onyxia",
+      "source": "https://foreverdb.net/raids/onyxias-lair",
+      "creatureId": 10184,
+      "encounterId": 1084,
+      "zone": 2159,
+      "matched": true,
+      "rawNpcHits": [],
+      "items": []
+    }
+  ],
+  "source": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace",
+  "sha256": "9e683ed67e08452c0e942f419458e52ccb7a6a1db4db4e7a13355223654baec0",
+  "sources": [
+    {
+      "id": 280026,
+      "npcId": 261993,
+      "boss": "King Op",
+      "release": false,
+      "candidate": true,
+      "verified": false,
+      "sample": [
+        45.5,
+        22,
+        11,
+        1
+      ]
+    },
+    {
+      "id": 280026,
+      "npcId": 262297,
+      "boss": "Snowtalon",
+      "release": true,
+      "candidate": true,
+      "verified": true,
+      "sample": [
+        50.4,
+        1368,
+        7
+      ]
+    },
+    {
+      "id": 280026,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "release": false,
+      "candidate": true,
+      "verified": false,
+      "sample": [
+        14.9,
+        1390,
+        8
+      ]
+    },
+    {
+      "id": 280027,
+      "npcId": 261993,
+      "boss": "King Op",
+      "release": false,
+      "candidate": true,
+      "verified": false,
+      "sample": [
+        54.5,
+        22,
+        11,
+        1
+      ]
+    },
+    {
+      "id": 280027,
+      "npcId": 262297,
+      "boss": "Snowtalon",
+      "release": true,
+      "candidate": true,
+      "verified": false,
+      "sample": [
+        48.5,
+        1368,
+        7
+      ]
+    },
+    {
+      "id": 280027,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "release": true,
+      "candidate": true,
+      "verified": true,
+      "sample": [
+        17.0,
+        1390,
+        8
+      ]
+    },
+    {
+      "id": 280031,
+      "npcId": 262081,
+      "boss": "Bolt",
+      "release": true,
+      "candidate": true,
+      "verified": true,
+      "sample": [
+        47.8,
+        1418,
+        6
+      ]
+    },
+    {
+      "id": 280031,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "release": false,
+      "candidate": true,
+      "verified": false,
+      "sample": [
+        16.2,
+        1390,
+        8
+      ]
+    },
+    {
+      "id": 280032,
+      "npcId": 262081,
+      "boss": "Bolt",
+      "release": true,
+      "candidate": true,
+      "verified": true,
+      "sample": [
+        51.3,
+        1418,
+        6
+      ]
+    },
+    {
+      "id": 280032,
+      "npcId": 272561,
+      "boss": "Vitrix",
+      "release": false,
+      "candidate": true,
+      "verified": false,
+      "sample": [
+        16.3,
+        1390,
+        8
+      ]
+    }
+  ]
+}

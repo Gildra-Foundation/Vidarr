@@ -1,0 +1,1309 @@
+{
+  "commit": "77c63a94a4",
+  "engine": "SimulationCraft 1210-01 · 18428cd with local deterministic profileset seed patch",
+  "scope": "Private saved Eversong auction and original gear. Only the unchanged verified worn HAND slot with absent or explicitly empty enchantments can skip a paid profession enchant. Existing saved searches complete with their original axes. Purchased gloves, an existing enchantment, unknown hosts/engine, and quick searches keep their prior traversal.",
+  "proof": "Each of 18 application IDs has only equip-spell entries; their 19 driver spells have no combat effect, with zero direct amounts and coefficients and neither a native handler nor applicable stat/proc. For every feasible continuation removing the new scroll restores the original bare glove and preserves all other equipment, enchants and gems. It releases commodity stock and reduces total copper by a strictly positive marginal price. Thus an omitted completion cannot beat its surviving counterpart on DPS, cost at a tie or positive DPS gain per gold.",
+  "structuralAudit": {
+    "844": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 13611,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "845": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 13614,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "865": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 13697,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "906": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 13838,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "909": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 13839,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "2603": {
+      "flags": [
+        0,
+        0,
+        0,
+        50,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 24303,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "3238": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 44507,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "4732": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 71691,
+          "proc": null,
+          "effects": [],
+          "references": []
+        }
+      ]
+    },
+    "5444": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 190970,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5445": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 190971,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5446": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 190973,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5447": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 190974,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5932": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 255034,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5933": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 255037,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5934": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 255038,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5935": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 255039,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "5937": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 255069,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        }
+      ]
+    },
+    "6205": {
+      "flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drivers": [
+        {
+          "id": 323316,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              4
+            ]
+          ],
+          "references": []
+        },
+        {
+          "id": 348272,
+          "proc": 0,
+          "effects": [
+            [
+              6,
+              219
+            ],
+            [
+              6,
+              219
+            ]
+          ],
+          "references": []
+        }
+      ]
+    }
+  },
+  "nativeSpotChecks": [
+    {
+      "spec": "Eversong",
+      "iterations": 100,
+      "seed": 31459,
+      "scores": {
+        "0": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "844": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "845": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "865": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "906": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "909": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "2603": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "3238": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "4732": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5444": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5445": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5446": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5447": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5932": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5933": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5934": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5935": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "5937": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ],
+        "6205": [
+          180478.89036971674,
+          656.5183830515474,
+          427000
+        ]
+      },
+      "mismatch": []
+    },
+    {
+      "spec": "Eversong",
+      "iterations": 750,
+      "seed": 4862137,
+      "scores": {
+        "0": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "844": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "845": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "865": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "906": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "909": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "2603": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "3238": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "4732": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5444": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5445": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5446": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5447": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5932": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5933": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5934": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5935": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "5937": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ],
+        "6205": [
+          180373.08095612383,
+          237.10109708865798,
+          3204764
+        ]
+      },
+      "mismatch": []
+    },
+    {
+      "spec": "Mage_Fire",
+      "iterations": 100,
+      "seed": 4862137,
+      "scores": {
+        "0": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "844": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "845": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "865": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "906": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "909": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "2603": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "3238": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "4732": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5444": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5445": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5446": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5447": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5932": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5933": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5934": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5935": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "5937": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ],
+        "6205": [
+          251851.11161910868,
+          1215.2432952088795,
+          564688
+        ]
+      },
+      "mismatch": []
+    },
+    {
+      "spec": "Mage_Fire",
+      "iterations": 750,
+      "seed": 31459,
+      "scores": {
+        "0": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "844": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "845": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "865": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "906": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "909": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "2603": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "3238": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "4732": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5444": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5445": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5446": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5447": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5932": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5933": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5934": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5935": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "5937": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "6205": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ]
+      },
+      "mismatch": []
+    }
+  ],
+  "rawDomainAndAffordableLowerBounds": {
+    "before": "12005280182245109760",
+    "after": "631856851697111040",
+    "skipped": "11373423330547998720",
+    "choicesPerGloveBefore": 19,
+    "choicesPerGloveAfter": 1,
+    "impossibleToBeatPrefixes": "24285381120",
+    "assignmentsPerPrefix": "468323856",
+    "purchasableWitnessesBefore": "3291772796601995160",
+    "purchasableWitnessesRemoved": "3118521596780837520",
+    "purchasableWitnessesRemaining": "173251199821157640"
+  },
+  "lowerBoundMethod": {
+    "rawDomain": "12005280182245109760",
+    "budgetCopper": 100000000,
+    "all": {
+      "lowerBound": "3291772796601995160",
+      "upperBasketCost": 99554600,
+      "perSlot": [
+        {
+          "slot": "BACK",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "CHEST",
+          "socket": null,
+          "choices": 9,
+          "priceCeiling": 19290000
+        },
+        {
+          "slot": "FEET",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 7188100
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": 0,
+          "choices": 107,
+          "priceCeiling": 3686400
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": 0,
+          "choices": 107,
+          "priceCeiling": 3686400
+        },
+        {
+          "slot": "HANDS",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2499700
+        },
+        {
+          "slot": "HEAD",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 4189700
+        },
+        {
+          "slot": "LEGS",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 12000000
+        },
+        {
+          "slot": "MAIN_HAND",
+          "socket": null,
+          "choices": 21,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "NECK",
+          "socket": 0,
+          "choices": 109,
+          "priceCeiling": 9990000
+        },
+        {
+          "slot": "OFF_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "SHOULDER",
+          "socket": null,
+          "choices": 43,
+          "priceCeiling": 18000000
+        },
+        {
+          "slot": "WAIST",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "WRIST",
+          "socket": null,
+          "choices": 2,
+          "priceCeiling": 7500
+        }
+      ]
+    },
+    "socketsOnly": {
+      "lowerBound": "1468548",
+      "upperBasketCost": 99499800,
+      "perSlot": [
+        {
+          "slot": "FINGER_1",
+          "socket": 0,
+          "choices": 113,
+          "priceCeiling": 29499800
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": 0,
+          "choices": 114,
+          "priceCeiling": 35000000
+        },
+        {
+          "slot": "NECK",
+          "socket": 0,
+          "choices": 114,
+          "priceCeiling": 35000000
+        }
+      ]
+    },
+    "enchantsOnly": {
+      "lowerBound": "2658210937200",
+      "upperBasketCost": 99467100,
+      "perSlot": [
+        {
+          "slot": "BACK",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "CHEST",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 5391500
+        },
+        {
+          "slot": "FEET",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 7188100
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "HANDS",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2499700
+        },
+        {
+          "slot": "HEAD",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 4189700
+        },
+        {
+          "slot": "LEGS",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 12000000
+        },
+        {
+          "slot": "MAIN_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 5979900
+        },
+        {
+          "slot": "OFF_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "SHOULDER",
+          "socket": null,
+          "choices": 39,
+          "priceCeiling": 10000000
+        },
+        {
+          "slot": "WAIST",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "WRIST",
+          "socket": null,
+          "choices": 3,
+          "priceCeiling": 39999900
+        }
+      ]
+    },
+    "interpretation": "Counts distinct ordered installed item/enchant IDs in prismatic sockets and enchant slots of the unchanged equipped character. No requirement of distinct DPS. Upper marginal uses the maximum number of axes able to consume that SKU, globally sufficient stock, and the sum of per-axis ceilings stays within the actual budget. All new choices have no profession, uniqueness or category requirements."
+  },
+  "shoppingChecks": [
+    {
+      "seed": 31459,
+      "label": "glove-gold",
+      "purchases": 114,
+      "strictlyDominated": 108,
+      "retained": 6,
+      "native": {
+        "auction-candidate": 84,
+        "auction-finalist": 114
+      },
+      "elapsedSeconds": 220.448538543,
+      "value": {
+        "key": "4d990bd762eb66dc15a917e99ccaa4466d51df43efb710a2ee730f54e8a59dc0",
+        "copper": 1289900,
+        "mean": 158843.04709549755
+      },
+      "dps": {
+        "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+        "copper": 31289900,
+        "mean": 166103.8252504992
+      }
+    },
+    {
+      "seed": 31459,
+      "label": "glove-cut",
+      "purchases": 114,
+      "strictlyDominated": 108,
+      "retained": 6,
+      "native": {
+        "auction-candidate": 6,
+        "auction-finalist": 6
+      },
+      "elapsedSeconds": 18.865610294000003,
+      "value": {
+        "key": "4d990bd762eb66dc15a917e99ccaa4466d51df43efb710a2ee730f54e8a59dc0",
+        "copper": 1289900,
+        "mean": 158843.04709549755
+      },
+      "dps": {
+        "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+        "copper": 31289900,
+        "mean": 166103.8252504992
+      }
+    },
+    {
+      "seed": 31459,
+      "label": "glove-normal-before",
+      "normal": true,
+      "purchases": {
+        "dps": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166103.8252504992,
+          "base": 157544.75483217876,
+          "lots": [
+            1207977460
+          ]
+        },
+        "value": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166103.8252504992,
+          "base": 157544.75483217876,
+          "lots": [
+            1207977460
+          ]
+        }
+      },
+      "elapsedSeconds": 89.964689217,
+      "nativeProfiles": 88,
+      "equalsGoldValue": false,
+      "equalsGoldDps": true
+    },
+    {
+      "seed": 31459,
+      "label": "glove-normal-after",
+      "normal": true,
+      "purchases": {
+        "dps": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166103.8252504992,
+          "base": 157544.75483217876,
+          "lots": [
+            1207977460
+          ]
+        },
+        "value": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166103.8252504992,
+          "base": 157544.75483217876,
+          "lots": [
+            1207977460
+          ]
+        }
+      },
+      "elapsedSeconds": 36.304350911,
+      "nativeProfiles": 10,
+      "equalsGoldValue": false,
+      "equalsGoldDps": true
+    },
+    {
+      "seed": 4862137,
+      "label": "glove-gold-second",
+      "purchases": 114,
+      "strictlyDominated": 108,
+      "retained": 6,
+      "native": {
+        "auction-candidate": 84,
+        "auction-finalist": 114
+      },
+      "elapsedSeconds": 339.067240462,
+      "value": {
+        "key": "4d990bd762eb66dc15a917e99ccaa4466d51df43efb710a2ee730f54e8a59dc0",
+        "copper": 1289900,
+        "mean": 158683.66779253347
+      },
+      "dps": {
+        "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+        "copper": 31289900,
+        "mean": 166390.92901733457
+      }
+    },
+    {
+      "seed": 4862137,
+      "label": "glove-cut-second",
+      "purchases": 114,
+      "strictlyDominated": 108,
+      "retained": 6,
+      "native": {
+        "auction-candidate": 6,
+        "auction-finalist": 6
+      },
+      "elapsedSeconds": 23.146215301,
+      "value": {
+        "key": "4d990bd762eb66dc15a917e99ccaa4466d51df43efb710a2ee730f54e8a59dc0",
+        "copper": 1289900,
+        "mean": 158683.66779253347
+      },
+      "dps": {
+        "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+        "copper": 31289900,
+        "mean": 166390.92901733457
+      }
+    },
+    {
+      "seed": 4862137,
+      "label": "glove-normal-before-second",
+      "normal": true,
+      "purchases": {
+        "dps": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166390.92901733457,
+          "base": 157387.24398567207,
+          "lots": [
+            1207977460
+          ]
+        },
+        "value": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166390.92901733457,
+          "base": 157387.24398567207,
+          "lots": [
+            1207977460
+          ]
+        }
+      },
+      "elapsedSeconds": 86.52598184699998,
+      "nativeProfiles": 88,
+      "equalsGoldValue": false,
+      "equalsGoldDps": true
+    },
+    {
+      "seed": 4862137,
+      "label": "glove-normal-after-second",
+      "normal": true,
+      "purchases": {
+        "dps": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166390.92901733457,
+          "base": 157387.24398567207,
+          "lots": [
+            1207977460
+          ]
+        },
+        "value": {
+          "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+          "cost": 31289900,
+          "dps": 166390.92901733457,
+          "base": 157387.24398567207,
+          "lots": [
+            1207977460
+          ]
+        }
+      },
+      "elapsedSeconds": 39.183208087,
+      "nativeProfiles": 10,
+      "equalsGoldValue": false,
+      "equalsGoldDps": true
+    }
+  ],
+  "fullProbes": [
+    {
+      "mode": "enhanced",
+      "status": "cancelled",
+      "seconds": 120.107436424,
+      "profiles": 104,
+      "slots": 16,
+      "budgetGold": 10000,
+      "cpuAffinity": "6-7",
+      "deadlineSeconds": 120
+    },
+    {
+      "mode": "equipment",
+      "status": "cancelled",
+      "seconds": 120.24429710400001,
+      "profiles": 256,
+      "slots": 16,
+      "budgetGold": 10000,
+      "cpuAffinity": "4-5",
+      "deadlineSeconds": 120
+    }
+  ],
+  "limits": "Control oracle measures every legal combination on the archived one-ring/two-chest-scroll/eighteen-glove-scroll submarket. The exhaustive prototypes matched every mean, standard error, receipt and recommendation on the two seeds. The normal endpoint reduced native work while keeping its prior choice on this fixture; its 100-stage shortlist still omits a 750 value winner on seed 31459. Counts for the full original equipment are combinations, not numbers of distinct native fights or an end-to-end speed ratio. Full probes cancelled at their explicit deadlines. Both modes did not meet the target.",
+  "verification": {
+    "webSuitePassed": 606,
+    "webSuiteSkipped": 2,
+    "legacyRecoveryCheckedSeparately": true,
+    "typescriptPassed": true
+  }
+}

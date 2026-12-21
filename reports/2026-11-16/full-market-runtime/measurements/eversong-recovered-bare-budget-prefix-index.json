@@ -1,0 +1,208 @@
+{
+  "engineSnapshot": "public-eu-1925-20261118",
+  "baseline": "21c02374dbd63ba7118fd69a9b1281424ad9e75e",
+  "stage": "Isolated warmed V8 procurement benchmark, actual canonical MAIN_HAND -> NECK -> OFF_HAND traversal, remaining slots fixed. Actual real integer prices/rank IDs and stock with an optional free equipped choice; three repetitions. All returned rows compared in order by physical hand options, neck offer and actual total cost. The independent trim-segment-index is private scratch and was not released.",
+  "canonicalSmallMarket": {
+    "mainNeckRows": 37338,
+    "legacyLeafBudgetOrStockProbes": 13262650,
+    "feasible": 12069108,
+    "leafPhysicalInvalidOrOverbudget": 1193542,
+    "unaffordableNonnegativeActualPairs": 1174820,
+    "unavailablePairs": 18722,
+    "excludedContiguousRuns": 703979,
+    "wholeRowsAlreadyUnaffordable": 1493
+  },
+  "fullRowsAndCache": {
+    "buildTime": {
+      "wallMs": 1743.5163760000014,
+      "cpuMs": 1712.272
+    },
+    "serializeTime": {
+      "wallMs": 59.30488499999956,
+      "cpuMs": 58.531
+    },
+    "restoreTime": {
+      "wallMs": 28.032153000000108,
+      "cpuMs": 28.007
+    },
+    "rows": 381,
+    "v8Bytes": 4264475,
+    "gzipBytes": 868393
+  },
+  "measuredSlices": [
+    {
+      "phase": "short-first-affordable",
+      "medianWallMs": {
+        "oldTime": 0.19983799999999974,
+        "coldTime": 10.618127000000186,
+        "repeatTime": 0.033206999999947584,
+        "serialTime": 0.7587820000003376,
+        "restoreTime": 0.43170799999961673
+      },
+      "medianCPUMs": {
+        "oldTime": 0.18,
+        "coldTime": 10.585,
+        "repeatTime": 0.022,
+        "serialTime": 0.735,
+        "restoreTime": 0.423
+      },
+      "existing": {
+        "allocations": 4,
+        "mainChecks": 1,
+        "neckChecks": 1,
+        "leafProbes": 5,
+        "feasible": 5
+      },
+      "index": {
+        "mainChecks": 1,
+        "rowBuilds": 1,
+        "allocations": 370,
+        "prunedRanges": 0,
+        "prunedAssignments": 0,
+        "visitedTreeNodes": 17,
+        "feasible": 5
+      },
+      "cacheGzipBytes": 2701
+    },
+    {
+      "phase": "one-fresh-weapon-row",
+      "medianWallMs": {
+        "oldTime": 11.293659999999818,
+        "coldTime": 11.40168199999971,
+        "repeatTime": 0.2994479999997566,
+        "serialTime": 0.5688449999997829,
+        "restoreTime": 0.3350000000000364
+      },
+      "medianCPUMs": {
+        "oldTime": 11.276,
+        "coldTime": 11.387,
+        "repeatTime": 0.293,
+        "serialTime": 0.561,
+        "restoreTime": 0.327
+      },
+      "existing": {
+        "allocations": 370,
+        "mainChecks": 1,
+        "neckChecks": 1,
+        "leafProbes": 370,
+        "feasible": 357
+      },
+      "index": {
+        "mainChecks": 1,
+        "rowBuilds": 1,
+        "allocations": 370,
+        "prunedRanges": 12,
+        "prunedAssignments": 13,
+        "visitedTreeNodes": 741,
+        "feasible": 357
+      },
+      "cacheGzipBytes": 2746
+    },
+    {
+      "phase": "48-MH-one-basket",
+      "medianWallMs": {
+        "oldTime": 188.1421390000005,
+        "coldTime": 118.32565200000045,
+        "repeatTime": 4.860899000000245,
+        "serialTime": 8.327690000000075,
+        "restoreTime": 3.4418569999998
+      },
+      "medianCPUMs": {
+        "oldTime": 141.631,
+        "coldTime": 112.463,
+        "repeatTime": 4.816,
+        "serialTime": 8.305,
+        "restoreTime": 3.278
+      },
+      "existing": {
+        "allocations": 16652,
+        "mainChecks": 48,
+        "neckChecks": 48,
+        "leafProbes": 16650,
+        "feasible": 15662
+      },
+      "index": {
+        "mainChecks": 48,
+        "rowBuilds": 48,
+        "allocations": 17760,
+        "prunedRanges": 774,
+        "prunedAssignments": 2098,
+        "visitedTreeNodes": 33004,
+        "feasible": 15662
+      },
+      "cacheGzipBytes": 115233
+    },
+    {
+      "phase": "48-MH-sixteen-real-baskets",
+      "medianWallMs": {
+        "oldTime": 2198.487892,
+        "coldTime": 171.4342969999998,
+        "repeatTime": 62.380285000001095,
+        "serialTime": 8.449550000001182,
+        "restoreTime": 3.2021889999996347
+      },
+      "medianCPUMs": {
+        "oldTime": 2012.547,
+        "coldTime": 165.989,
+        "repeatTime": 62.348,
+        "serialTime": 8.425,
+        "restoreTime": 3.186
+      },
+      "existing": {
+        "allocations": 261299,
+        "mainChecks": 48,
+        "neckChecks": 768,
+        "leafProbes": 261960,
+        "feasible": 237356
+      },
+      "index": {
+        "mainChecks": 768,
+        "rowBuilds": 48,
+        "allocations": 17760,
+        "prunedRanges": 17064,
+        "prunedAssignments": 46804,
+        "visitedTreeNodes": 510892,
+        "feasible": 237356
+      },
+      "cacheGzipBytes": 115233
+    },
+    {
+      "phase": "midrow-checkpoint-suffix",
+      "medianWallMs": {
+        "oldTime": 34.831060999998954,
+        "coldTime": 43.45021900000029,
+        "repeatTime": 1.2526280000001861,
+        "serialTime": 3.340281999999206,
+        "restoreTime": 1.7103389999992942
+      },
+      "medianCPUMs": {
+        "oldTime": 34.82,
+        "coldTime": 43.437,
+        "repeatTime": 1.246,
+        "serialTime": 3.331,
+        "restoreTime": 1.702
+      },
+      "existing": {
+        "allocations": 8493,
+        "mainChecks": 32,
+        "neckChecks": 32,
+        "leafProbes": 8463,
+        "feasible": 7648
+      },
+      "index": {
+        "mainChecks": 32,
+        "rowBuilds": 32,
+        "allocations": 11840,
+        "prunedRanges": 629,
+        "prunedAssignments": 1088,
+        "visitedTreeNodes": 16739,
+        "feasible": 7648
+      },
+      "cacheGzipBytes": 74416
+    }
+  ],
+  "differentProjection": "The preliminary four-slot case with trinkets fixed before hands is a different iteration order and is excluded from timings here.",
+  "first180Seconds": "The full real route at baseline 21c02374d still had not entered this exhaustive cursor after 180 seconds (49 finalist profiles requested). An eager index would affect an earlier stage before becoming useful.",
+  "conclusion": "Repeatedly traversing the same hands behind many different neck/budget prefixes greatly reduces TypeScript allocator calls, but keeps all physically valid combat simulations. The first short window and cold partial-checkpoint workloads can be slower. Pending a workload with measured end-to-end benefit the production traversal stays in canonical order.",
+  "evidenceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/bare-price-prefix.VFk6QA"
+}

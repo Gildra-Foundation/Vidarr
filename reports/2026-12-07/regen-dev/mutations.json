@@ -1,0 +1,183 @@
+[
+  {
+    "file": "a",
+    "path": [
+      "rows",
+      0,
+      "starts"
+    ],
+    "reason": "Changed evidence: a.json"
+  },
+  {
+    "file": "b",
+    "path": [
+      "rows",
+      -1,
+      "losses"
+    ],
+    "reason": "Changed evidence: b.json"
+  },
+  {
+    "file": "native-regen",
+    "path": [
+      "rows",
+      0,
+      3
+    ],
+    "reason": "Changed evidence: native-regen.json"
+  },
+  {
+    "file": "placements",
+    "path": [
+      0,
+      "result",
+      "gain"
+    ],
+    "reason": "Invalid projection"
+  },
+  {
+    "file": "placements",
+    "path": [
+      0,
+      "result",
+      "seed"
+    ],
+    "reason": "Invalid projection"
+  },
+  {
+    "file": "empty-sets",
+    "path": [
+      0,
+      "result",
+      "emptySlots"
+    ],
+    "reason": "Invalid projection"
+  },
+  {
+    "file": "empty-sets",
+    "path": [
+      0,
+      "result",
+      "unmodeledHealthPer5"
+    ],
+    "reason": "Invalid projection"
+  },
+  {
+    "file": "smoke-after",
+    "path": [
+      "origin"
+    ],
+    "reason": "DEV smoke failed"
+  },
+  {
+    "file": "smoke-final",
+    "path": [
+      "unverifiedRaidRequest"
+    ],
+    "reason": "DEV smoke failed"
+  },
+  {
+    "file": "preview/replay",
+    "path": [
+      0,
+      "gain"
+    ],
+    "reason": "Changed evidence: replay.json"
+  },
+  {
+    "file": "after/replay",
+    "path": [
+      1,
+      "native",
+      "iterations"
+    ],
+    "reason": "Replay mismatch"
+  },
+  {
+    "file": "before/new",
+    "path": [
+      "slots"
+    ],
+    "reason": "DEV winner or control changed"
+  },
+  {
+    "file": "after/both",
+    "path": [
+      "native",
+      "gain"
+    ],
+    "reason": "DEV winner or control changed"
+  },
+  {
+    "file": "after/life",
+    "path": [
+      "native"
+    ],
+    "reason": "DEV winner or control changed"
+  },
+  {
+    "file": "after/guard",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "DEV winner or control changed"
+  },
+  {
+    "file": "after/cloth",
+    "path": [
+      "bestDps",
+      "changes",
+      0,
+      "sources",
+      0,
+      "npcId"
+    ],
+    "reason": "DEV winner or control changed"
+  },
+  {
+    "file": "ui/before",
+    "path": [
+      "runs",
+      0,
+      "guestHTTP"
+    ],
+    "reason": "Wrong guest or release"
+  },
+  {
+    "file": "ui/after",
+    "path": [
+      "shots",
+      0,
+      "overflow"
+    ],
+    "reason": "Incorrect limitation label"
+  },
+  {
+    "file": "ui/after",
+    "path": [
+      "shots",
+      0,
+      "scope"
+    ],
+    "reason": "Incorrect limitation label"
+  },
+  {
+    "file": "ui/after",
+    "path": [
+      "shots",
+      -1,
+      "saved"
+    ],
+    "reason": "Incorrect limitation label"
+  },
+  {
+    "file": "queue-2d04061b6",
+    "path": [
+      "rows",
+      0,
+      "reopenedAndRetried"
+    ],
+    "reason": "Queue failure"
+  }
+]

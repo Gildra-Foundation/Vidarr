@@ -1,0 +1,211 @@
+{
+  "candidates": [
+    {
+      "mode": "control",
+      "ms": 20660.812194000002,
+      "receipts": 108,
+      "native": 108,
+      "requests": 9,
+      "sizes": [
+        1,
+        25,
+        24,
+        1,
+        25,
+        24,
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "mode": "trial",
+      "ms": 10103.821392000002,
+      "receipts": 108,
+      "native": 51,
+      "requests": 8,
+      "sizes": [
+        1,
+        14,
+        12,
+        1,
+        11,
+        10,
+        1,
+        1
+      ]
+    }
+  ],
+  "noQuotedEnhancements": [
+    {
+      "ms": 9447.764392000001,
+      "battles": 29,
+      "bareBranches": "2",
+      "enhancedAssignments": 28
+    },
+    {
+      "ms": 8009.428064,
+      "battles": 14,
+      "bareBranches": "19",
+      "enhancedAssignments": 28
+    }
+  ],
+  "noQuotedEnhancementsWinner": [
+    {
+      "id": [
+        1207330527
+      ],
+      "dps": 19357.10321756937,
+      "error": 28.124146854762955,
+      "iterations": 750,
+      "cost": 200000
+    },
+    {
+      "id": [
+        1207330543
+      ],
+      "dps": 19357.10321756937,
+      "error": 28.124146854762955,
+      "iterations": 750,
+      "cost": 200000
+    },
+    {
+      "id": [
+        1207330519
+      ],
+      "dps": 19357.10321756937,
+      "error": 28.124146854762955,
+      "iterations": 750,
+      "cost": 200000
+    }
+  ],
+  "controlledPrice": [
+    {
+      "ms": 12437.576962,
+      "battles": 37,
+      "bareBranches": "2",
+      "enhancedAssignments": 28
+    },
+    {
+      "ms": 10387.70793,
+      "battles": 22,
+      "bareBranches": "19",
+      "enhancedAssignments": 28
+    }
+  ],
+  "controlledPriceWinner": [
+    {
+      "id": [
+        1207331981
+      ],
+      "dps": 19486.442113950237,
+      "error": 28.29370541526881,
+      "iterations": 750,
+      "cost": 213000
+    },
+    {
+      "id": [
+        1207330527
+      ],
+      "dps": 19486.442113950237,
+      "error": 28.29370541526881,
+      "iterations": 750,
+      "cost": 213000
+    },
+    {
+      "id": [
+        1207330513
+      ],
+      "dps": 19486.442113950237,
+      "error": 28.29370541526881,
+      "iterations": 750,
+      "cost": 213000
+    }
+  ],
+  "fullMarket19NovFirstChangeOnly": {
+    "seconds": 120.05187621799999,
+    "battles": 456,
+    "status": "running",
+    "datedQuotesMatched": false,
+    "enchantedChestBattles": 0
+  },
+  "scope": "Controlled replay uses 27 real Eversong offers, an empty starting chest, either empty commodity ladders or one unit of item 199946 at 13000 copper. 19 Nov has no synchronized commodity archive. Results are not a complete run of the whole market.",
+  "synchronized18NovAfterBoth": {
+    "observedSeconds": 120.050163667,
+    "status": "running",
+    "battles": 407,
+    "datedQuotes": {
+      "marketSource": "2026-11-18T21:23:38Z",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": true,
+      "requests": 2,
+      "pricedIds": 572,
+      "unlistedIds": 12
+    },
+    "timeline": [
+      {
+        "seconds": 0.4750328179999999,
+        "status": "running",
+        "phase": "variants",
+        "battles": 0
+      },
+      {
+        "seconds": 30.016627978,
+        "status": "running",
+        "kind": "search",
+        "phase": "variants",
+        "battles": 29,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true
+      },
+      {
+        "seconds": 31.041908172,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 54,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "12575266704",
+        "checked": 65
+      },
+      {
+        "seconds": 60.051544831,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 156,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true
+      },
+      {
+        "seconds": 90.06686098700001,
+        "status": "running",
+        "kind": "search",
+        "phase": "catalog",
+        "battles": 258,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      },
+      {
+        "seconds": 120.050029554,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 407,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true
+      }
+    ]
+  }
+}

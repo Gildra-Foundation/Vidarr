@@ -1,0 +1,11 @@
+{
+  "apps/web/lib/wow/auctionGearRunner.ts": "b07d1067fd6df7a7d106fb8f8177e8688d4bed18d9fc4561d9d18720f4e4a340",
+  "apps/web/lib/wow/auctionGearSearchStore.ts": "73fba8a35e535b2f9b80a10c3842f4ce57f8c8448de25abcc37b6b0b17b39e1a",
+  "apps/web/lib/wow/auctionGearExhaustiveEnhancements.ts": "d8be0d92099e18536008f34fb677d70d57c095534b3d3de466c4430552dfe4f6",
+  "apps/web/lib/wow/auctionGearEnhancedLoadouts.ts": "5023c81c2e55458425ba1a30d21c9b53ee886ef55ed396c03bef87ab518f5bfd",
+  "apps/web/lib/wow/auctionGearEnhancementStage.ts": "f2ab6dd19ed1a91025ebe0e1498eb4c116cb055c88bb2bfff79da3eb3a5c3183",
+  "apps/web/lib/wow/auctionGearEnhancementOptimizer.ts": "a2eab982766a91de75740be1184a0bdafc339b0b3a95387aafe4c9655cc25e10",
+  "apps/web/tests/auction/completion/enhancement-integration.test.mjs": "bea13da269a1836c6e6387de62ff3461636f4784b048f739c7fd81ccac110224",
+  "apps/web/tests/auction/completion/enhancement-mode.test.mjs": "387d1aec1859ac0917db7d616ec0fc197fcd36059837e1b8c71703ff3738c825",
+  "apps/web/tests/auction/completion/exhaustive-enhancement-state.test.mjs": "519ad451f25e5d28b67d6a4812eaf04511ecdbccdad81159f20f88f946b23bd5"
+}

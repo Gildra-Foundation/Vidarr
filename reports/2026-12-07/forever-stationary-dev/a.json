@@ -1,0 +1,476 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "4dd3e54d9fd7b7511bf8b1da0a6a6e25827b6f2fc1f10432b11f5ba3dc2a842c",
+      "after": "509a6ed2ad3068017fb6fa0e2b4ca6f6caa6112538e4cd61cb37848049c86060",
+      "injected": "509a6ed2ad3068017fb6fa0e2b4ca6f6caa6112538e4cd61cb37848049c86060",
+      "diagnostic": "509a6ed2ad3068017fb6fa0e2b4ca6f6caa6112538e4cd61cb37848049c86060",
+      "primary": "fe0f90c11d958bcbf6b36255328214a670edc37846db0450ff4a368c15cd5ec7",
+      "stripped": "fe0f90c11d958bcbf6b36255328214a670edc37846db0450ff4a368c15cd5ec7",
+      "primaryDps": 845.7486056267609,
+      "nativeDps": 299.5115450800466,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "druid-balance",
+      "id": 18308,
+      "slot": "head",
+      "item": "56e7cd1bcbf16b5143887e2fdde32bff8eacad182f6df748b169f816488497de",
+      "sources": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "effects": [
+        1298505
+      ],
+      "row": "8adca55e4908e657a60f693754b702c4aef7f1fe4c1e95903afc9e474a962fb3",
+      "trial": "fdcc30721a0102daf932b7e9bd279e005a43d9e4aba4eb88b08d49ff7424eced",
+      "after": "1802fb241a053323092fec999bc1812605f1f204a7dc6181c35f8d830daff443",
+      "injected": "1802fb241a053323092fec999bc1812605f1f204a7dc6181c35f8d830daff443",
+      "diagnostic": "1802fb241a053323092fec999bc1812605f1f204a7dc6181c35f8d830daff443",
+      "primary": "2c20c4013192df388f3eb95210c53fb40626e6f2d294a2520b01953c65868224",
+      "stripped": "2c20c4013192df388f3eb95210c53fb40626e6f2d294a2520b01953c65868224",
+      "primaryDps": 840.9371877581516,
+      "nativeDps": 297.3051041430275,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "druid-balance",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "ee620aa27b6cdce9c291745491845044fe60a1a6ed6680b59d5f0b4871597ca0",
+      "after": "622a963f4d6e8f6c409bc390bf9bb713e6b705a68da708b6ea065606e5f39692",
+      "injected": "622a963f4d6e8f6c409bc390bf9bb713e6b705a68da708b6ea065606e5f39692",
+      "diagnostic": "622a963f4d6e8f6c409bc390bf9bb713e6b705a68da708b6ea065606e5f39692",
+      "primary": "c86bf0a9b386fd34202fc30e106c70b8a13529bde6bc2e2ebc143a9c7cd79fc6",
+      "stripped": "c86bf0a9b386fd34202fc30e106c70b8a13529bde6bc2e2ebc143a9c7cd79fc6",
+      "primaryDps": 871.5584787459417,
+      "nativeDps": 301.8926746918725,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "mage-fire",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "7a187d71d55f54571813bbd3b136e8ca5103e94a15c3c526f944b7294b12525e",
+      "after": "4362c4daeb5876d4cdf45cd772c67eb9930bdec212b6ddf180438a5749aecb85",
+      "injected": "4362c4daeb5876d4cdf45cd772c67eb9930bdec212b6ddf180438a5749aecb85",
+      "diagnostic": "4362c4daeb5876d4cdf45cd772c67eb9930bdec212b6ddf180438a5749aecb85",
+      "primary": "924bcf0c61de0acb105ff7f250c51cff62ffc947370a3561aeb623f887d8e467",
+      "stripped": "924bcf0c61de0acb105ff7f250c51cff62ffc947370a3561aeb623f887d8e467",
+      "primaryDps": 559.5025768845968,
+      "nativeDps": 242.01024114384754,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "mage-fire",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "15e1d98452b7ac15e18ffbf329c8a8ce62d41a0d423be23660a345ab4fdc58a0",
+      "after": "0b5de9a71b52bff42b5b38e40c547780642781e1e2f9db4f94aa10567fe943e0",
+      "injected": "0b5de9a71b52bff42b5b38e40c547780642781e1e2f9db4f94aa10567fe943e0",
+      "diagnostic": "0b5de9a71b52bff42b5b38e40c547780642781e1e2f9db4f94aa10567fe943e0",
+      "primary": "821111d742c04242ac6dc59923a1346d38b54550bb3ea6705271e11e3c9dc799",
+      "stripped": "821111d742c04242ac6dc59923a1346d38b54550bb3ea6705271e11e3c9dc799",
+      "primaryDps": 572.3810186740111,
+      "nativeDps": 243.90457736383547,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 5199,
+      "slot": "legs",
+      "item": "9623e06adf8979e7ba1c7330a5cfe67294f48c7e8163aee033aa67fbdc62a5d6",
+      "sources": [
+        [
+          "the-deadmines",
+          1763
+        ]
+      ],
+      "effects": [
+        1291915
+      ],
+      "row": "a082888d984b6de34114537121b0504970de13cd8de73db185eb03cc91187cc8",
+      "trial": "20d95b4b13fdf3ef2b90b9ac6443d407d68f87f6d4d3d9a8caa68e903817ce4c",
+      "after": "e9413e0edc074cbd59844b4b6a1276bd2f4ed8e39f78b1ff6a61517b965c2bad",
+      "injected": "e9413e0edc074cbd59844b4b6a1276bd2f4ed8e39f78b1ff6a61517b965c2bad",
+      "diagnostic": "e9413e0edc074cbd59844b4b6a1276bd2f4ed8e39f78b1ff6a61517b965c2bad",
+      "primary": "d062db0d13bc307667e0461c32185c957c46f12cff959c7e18281d2078040350",
+      "stripped": "d062db0d13bc307667e0461c32185c957c46f12cff959c7e18281d2078040350",
+      "primaryDps": 318.056852697438,
+      "nativeDps": 315.15341951128477,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 159555
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "ff18051c4fca10fa4d18cc52be2fd414c520b3513c987001487f6be0a3a44fc6",
+      "after": "00e8647df7b0e8309628b62bca5593e6970d0d741c91a6de771a6418df580e52",
+      "injected": "00e8647df7b0e8309628b62bca5593e6970d0d741c91a6de771a6418df580e52",
+      "diagnostic": "00e8647df7b0e8309628b62bca5593e6970d0d741c91a6de771a6418df580e52",
+      "primary": "e45ad4ece735d70333274c09f5291ce618a58185ea71533a4aa768500f365181",
+      "stripped": "e45ad4ece735d70333274c09f5291ce618a58185ea71533a4aa768500f365181",
+      "primaryDps": 315.5208754424081,
+      "nativeDps": 317.1397339880581,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 159514
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18308,
+      "slot": "head",
+      "item": "56e7cd1bcbf16b5143887e2fdde32bff8eacad182f6df748b169f816488497de",
+      "sources": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "effects": [
+        1298505
+      ],
+      "row": "8adca55e4908e657a60f693754b702c4aef7f1fe4c1e95903afc9e474a962fb3",
+      "trial": "c1da5d0e0bd223b3080264c4139d01392c2bd487e4290ea6dc285f7792daa597",
+      "after": "84b1282edf8e4e04d136e3862b8827d8376bdbb9df3a32f09f8c5f2cc6724423",
+      "injected": "84b1282edf8e4e04d136e3862b8827d8376bdbb9df3a32f09f8c5f2cc6724423",
+      "diagnostic": "84b1282edf8e4e04d136e3862b8827d8376bdbb9df3a32f09f8c5f2cc6724423",
+      "primary": "e45ad4ece735d70333274c09f5291ce618a58185ea71533a4aa768500f365181",
+      "stripped": "e45ad4ece735d70333274c09f5291ce618a58185ea71533a4aa768500f365181",
+      "primaryDps": 315.5208754424081,
+      "nativeDps": 317.1397339880581,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 159514
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "8c9b67a5f2532f780b757952bcc9f6a99042d4dbe68b6aae8901d7ef6d03002a",
+      "after": "9e98d13c868f5523840edfd0c7cdf98788c01ec69d7361afbc487fe06aeed6f8",
+      "injected": "9e98d13c868f5523840edfd0c7cdf98788c01ec69d7361afbc487fe06aeed6f8",
+      "diagnostic": "9e98d13c868f5523840edfd0c7cdf98788c01ec69d7361afbc487fe06aeed6f8",
+      "primary": "a7567c90087d6aefccd5285895c6e590c0f0b8be60efdf9cae357c35aa6b2048",
+      "stripped": "a7567c90087d6aefccd5285895c6e590c0f0b8be60efdf9cae357c35aa6b2048",
+      "primaryDps": 327.06608598522854,
+      "nativeDps": 322.05134765206805,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 159623
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "d6845c175f5a23b803b8f80fbfdb2ea4ce66a79a03d3feea90258ed94bdd9663",
+      "after": "3de98cbf8e00a008b3441c0573f720ffdb141d7cd5b8bec727c803b7fd00aa6b",
+      "injected": "3de98cbf8e00a008b3441c0573f720ffdb141d7cd5b8bec727c803b7fd00aa6b",
+      "diagnostic": "3de98cbf8e00a008b3441c0573f720ffdb141d7cd5b8bec727c803b7fd00aa6b",
+      "primary": "96bbd080a3cf8f17425fdd6ac0dc039276e13bdf57ac15b055deefe87f2d808f",
+      "stripped": "96bbd080a3cf8f17425fdd6ac0dc039276e13bdf57ac15b055deefe87f2d808f",
+      "primaryDps": 801.8812056105846,
+      "nativeDps": 212.51752958899843,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18308,
+      "slot": "head",
+      "item": "56e7cd1bcbf16b5143887e2fdde32bff8eacad182f6df748b169f816488497de",
+      "sources": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "effects": [
+        1298505
+      ],
+      "row": "8adca55e4908e657a60f693754b702c4aef7f1fe4c1e95903afc9e474a962fb3",
+      "trial": "cd5b866071cb7b526f3d3e2cf6f51ddcd63b0b0feaf1ef8138d9652f7d4cb896",
+      "after": "90274a065b31574e917e86fff385617eca1ece2e37820351ae9d5d77b4ff6f21",
+      "injected": "90274a065b31574e917e86fff385617eca1ece2e37820351ae9d5d77b4ff6f21",
+      "diagnostic": "90274a065b31574e917e86fff385617eca1ece2e37820351ae9d5d77b4ff6f21",
+      "primary": "00f9930d1078bae1cd670dc0786d84891740c4e9aef88eab633672dd2f07f867",
+      "stripped": "00f9930d1078bae1cd670dc0786d84891740c4e9aef88eab633672dd2f07f867",
+      "primaryDps": 798.2417400936913,
+      "nativeDps": 211.02953443730345,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "a2f808e1c56d614723d8366a4ce11ed786f6a0c47cad0c3bdff3168a4b566550",
+      "after": "7aa32f0a9f7e8b2eaf393f6cf77ab811fa72bcabe0a2234ef6bf2e9270cf8f2c",
+      "injected": "7aa32f0a9f7e8b2eaf393f6cf77ab811fa72bcabe0a2234ef6bf2e9270cf8f2c",
+      "diagnostic": "7aa32f0a9f7e8b2eaf393f6cf77ab811fa72bcabe0a2234ef6bf2e9270cf8f2c",
+      "primary": "0e022d51b8a3a85b89b85d5bb7d3266db27b5a6d5c381adc1597197d78e39d8f",
+      "stripped": "0e022d51b8a3a85b89b85d5bb7d3266db27b5a6d5c381adc1597197d78e39d8f",
+      "primaryDps": 826.3276677433339,
+      "nativeDps": 213.7642947334848,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 5199,
+      "slot": "legs",
+      "item": "9623e06adf8979e7ba1c7330a5cfe67294f48c7e8163aee033aa67fbdc62a5d6",
+      "sources": [
+        [
+          "the-deadmines",
+          1763
+        ]
+      ],
+      "effects": [
+        1291915
+      ],
+      "row": "a082888d984b6de34114537121b0504970de13cd8de73db185eb03cc91187cc8",
+      "trial": "0bd4404c18087faa477995450f1e27dcc47fe88a57cac2ee35c084cd22c7e57b",
+      "after": "c815e6025dca2bb30b804d89e3216bda8be7893ba3aad3535d17e45537ff529e",
+      "injected": "c815e6025dca2bb30b804d89e3216bda8be7893ba3aad3535d17e45537ff529e",
+      "diagnostic": "c815e6025dca2bb30b804d89e3216bda8be7893ba3aad3535d17e45537ff529e",
+      "primary": "763078d41e7edbad8f501c55243a06096e98ebee53cb61316d942ddd2c37c5fa",
+      "stripped": "763078d41e7edbad8f501c55243a06096e98ebee53cb61316d942ddd2c37c5fa",
+      "primaryDps": 403.73994507902285,
+      "nativeDps": 278.09368556771625,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 118655
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "43cf2b84c61fcf2bc48b20aac7084926d671b27c87a92489fc0c6ec371437485",
+      "after": "bc190099d879139743d97d909e6b53920f1366b7d82444c40aeb62bb6096a41f",
+      "injected": "bc190099d879139743d97d909e6b53920f1366b7d82444c40aeb62bb6096a41f",
+      "diagnostic": "bc190099d879139743d97d909e6b53920f1366b7d82444c40aeb62bb6096a41f",
+      "primary": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "stripped": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "primaryDps": 399.0357795463074,
+      "nativeDps": 276.98221544650914,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 117976
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18308,
+      "slot": "head",
+      "item": "56e7cd1bcbf16b5143887e2fdde32bff8eacad182f6df748b169f816488497de",
+      "sources": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "effects": [
+        1298505
+      ],
+      "row": "8adca55e4908e657a60f693754b702c4aef7f1fe4c1e95903afc9e474a962fb3",
+      "trial": "6ff9302db5bcd90a3cd25978c3d9f089d5159a7f36374ba70d20d56be1f4c95b",
+      "after": "4e9b5a64296ec6f86d1d42a0fe4e04431865663efe2e6975506c2c982b22ea63",
+      "injected": "4e9b5a64296ec6f86d1d42a0fe4e04431865663efe2e6975506c2c982b22ea63",
+      "diagnostic": "4e9b5a64296ec6f86d1d42a0fe4e04431865663efe2e6975506c2c982b22ea63",
+      "primary": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "stripped": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "primaryDps": 399.0357795463074,
+      "nativeDps": 276.98221544650914,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 117976
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "ebacb62e626d03502007681d90d8931af4410ae87278e5f840b88876499b1ee5",
+      "after": "ead2781f9849bf66889a6ae8a721e0873d936fc953cb174efd789ad5cf0189ca",
+      "injected": "ead2781f9849bf66889a6ae8a721e0873d936fc953cb174efd789ad5cf0189ca",
+      "diagnostic": "ead2781f9849bf66889a6ae8a721e0873d936fc953cb174efd789ad5cf0189ca",
+      "primary": "103ede9db16476f8a5f9e388b7523e5951d778a8ff17e0c8a83a8d40d699d04f",
+      "stripped": "103ede9db16476f8a5f9e388b7523e5951d778a8ff17e0c8a83a8d40d699d04f",
+      "primaryDps": 418.68425636166654,
+      "nativeDps": 291.7163789273197,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 119464
+    }
+  ],
+  "skipped": [
+    [
+      "druid-balance",
+      5199,
+      "legs",
+      "Unverified set definition or equipment"
+    ],
+    [
+      "shaman-elemental",
+      5199,
+      "legs",
+      "Unverified set definition or equipment"
+    ]
+  ]
+}

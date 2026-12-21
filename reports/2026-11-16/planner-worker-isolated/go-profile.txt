@@ -1,0 +1,155 @@
+File: gildra-worker-isolated
+Build ID: 5c9be750efea9606ae8d18c8038307026ad6aef6
+Type: cpu
+Time: 2026-11-19 11:57:50 UTC
+Duration: 95.81s, Total samples = 560ms ( 0.58%)
+Showing nodes accounting for 560ms, 100% of 560ms total
+      flat  flat%   sum%        cum   cum%
+      70ms 12.50% 12.50%       70ms 12.50%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+      70ms 12.50% 25.00%      240ms 42.86%  encoding/json/jsontext.(*decoderState).consumeValue
+      60ms 10.71% 35.71%      200ms 35.71%  encoding/json/jsontext.(*decoderState).consumeObject
+      60ms 10.71% 46.43%       60ms 10.71%  internal/runtime/syscall/linux.Syscall6
+      30ms  5.36% 51.79%       30ms  5.36%  encoding/json/internal/jsonwire.ConsumeWhitespace (inline)
+      20ms  3.57% 55.36%       20ms  3.57%  encoding/json/internal/jsonwire.ConsumeNumberResumable
+      20ms  3.57% 58.93%       20ms  3.57%  encoding/json/internal/jsonwire.ConsumeSimpleNumber (inline)
+      20ms  3.57% 62.50%       20ms  3.57%  runtime.futex
+      10ms  1.79% 64.29%       10ms  1.79%  encoding/json/internal/jsonwire.UnquoteMayCopy
+      10ms  1.79% 66.07%      180ms 32.14%  encoding/json/jsontext.(*decoderState).ReadValue
+      10ms  1.79% 67.86%       10ms  1.79%  encoding/json/jsontext.(*stateEntry).Increment (inline)
+      10ms  1.79% 69.64%       10ms  1.79%  encoding/json/jsontext.Token.appendString
+      10ms  1.79% 71.43%       10ms  1.79%  encoding/json/jsontext.stateEntry.needImplicitColon (inline)
+      10ms  1.79% 73.21%       20ms  3.57%  encoding/json/v2.makeStructArshaler.func2
+      10ms  1.79% 75.00%      180ms 32.14%  encoding/json/v2.makeStructArshaler.func3
+      10ms  1.79% 76.79%       10ms  1.79%  internal/chacha8rand.block
+      10ms  1.79% 78.57%       10ms  1.79%  internal/poll.(*fdMutex).rwunlock
+      10ms  1.79% 80.36%       20ms  3.57%  internal/poll.runtime_pollOpen
+      10ms  1.79% 82.14%       10ms  1.79%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+      10ms  1.79% 83.93%       30ms  5.36%  runtime.concatstrings
+      10ms  1.79% 85.71%       10ms  1.79%  runtime.dropg (inline)
+      10ms  1.79% 87.50%       20ms  3.57%  runtime.mallocgc
+      10ms  1.79% 89.29%       10ms  1.79%  runtime.mallocgcTinySC2
+      10ms  1.79% 91.07%       20ms  3.57%  runtime.mapaccess1_faststr
+      10ms  1.79% 92.86%       10ms  1.79%  runtime.osyield
+      10ms  1.79% 94.64%       10ms  1.79%  runtime.scanObject
+      10ms  1.79% 96.43%       10ms  1.79%  runtime.unlock2
+      10ms  1.79% 98.21%       10ms  1.79%  strings.Fields
+      10ms  1.79%   100%       10ms  1.79%  strings.Join
+         0     0%   100%      130ms 23.21%  encoding/json.(*Decoder).Decode
+         0     0%   100%       20ms  3.57%  encoding/json.(*Encoder).Encode
+         0     0%   100%      190ms 33.93%  encoding/json.Unmarshal (inline)
+         0     0%   100%       20ms  3.57%  encoding/json.Valid (inline)
+         0     0%   100%       20ms  3.57%  encoding/json.checkValid
+         0     0%   100%       20ms  3.57%  encoding/json/jsontext.(*Decoder).PeekKind (inline)
+         0     0%   100%      120ms 21.43%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
+         0     0%   100%       30ms  5.36%  encoding/json/jsontext.(*Decoder).SkipValue
+         0     0%   100%       10ms  1.79%  encoding/json/jsontext.(*Encoder).WriteToken
+         0     0%   100%       80ms 14.29%  encoding/json/jsontext.(*decoderState).CheckNextValue
+         0     0%   100%       20ms  3.57%  encoding/json/jsontext.(*decoderState).PeekKind
+         0     0%   100%       20ms  3.57%  encoding/json/jsontext.(*decoderState).ReadToken
+         0     0%   100%       30ms  5.36%  encoding/json/jsontext.(*decoderState).SkipValue
+         0     0%   100%      200ms 35.71%  encoding/json/jsontext.(*decoderState).consumeArray
+         0     0%   100%       20ms  3.57%  encoding/json/jsontext.(*decoderState).consumeNumber
+         0     0%   100%       10ms  1.79%  encoding/json/jsontext.(*encoderState).WriteToken
+         0     0%   100%       10ms  1.79%  encoding/json/jsontext.(*stateMachine).appendLiteral (inline)
+         0     0%   100%       10ms  1.79%  encoding/json/jsontext.(*stateMachine).appendNumber (inline)
+         0     0%   100%       10ms  1.79%  encoding/json/jsontext.stateMachine.needDelim (inline)
+         0     0%   100%       20ms  3.57%  encoding/json/v2.MarshalEncode
+         0     0%   100%      260ms 46.43%  encoding/json/v2.Unmarshal
+         0     0%   100%       20ms  3.57%  encoding/json/v2.makeIntArshaler.func2
+         0     0%   100%       10ms  1.79%  encoding/json/v2.makeMapArshaler.func2
+         0     0%   100%       10ms  1.79%  encoding/json/v2.makeMapArshaler.func3
+         0     0%   100%       40ms  7.14%  encoding/json/v2.makeMethodArshaler.func6
+         0     0%   100%       40ms  7.14%  encoding/json/v2.makePointerArshaler.func3
+         0     0%   100%       20ms  3.57%  encoding/json/v2.makeSliceArshaler.func2
+         0     0%   100%      140ms 25.00%  encoding/json/v2.makeSliceArshaler.func3
+         0     0%   100%       10ms  1.79%  encoding/json/v2.makeStringArshaler.func1
+         0     0%   100%       20ms  3.57%  encoding/json/v2.marshalEncode
+         0     0%   100%      260ms 46.43%  encoding/json/v2.unmarshalDecode
+         0     0%   100%       20ms  3.57%  github.com/Gildra-Foundation/Gildra/backend/internal/httpjson.Write (inline)
+         0     0%   100%       20ms  3.57%  github.com/Gildra-Foundation/Gildra/backend/internal/httpjson.write
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*SimCEngine).ResolveGearVariants
+         0     0%   100%      280ms 50.00%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*SimCEngine).Simulate
+         0     0%   100%       20ms  3.57%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*SimCEngine).profileForInput
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*SimCEngine).resolveVariantBatch
+         0     0%   100%      210ms 37.50%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*SimCEngine).run
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*SimCEngine).runVariantBatch
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*WorkerHandler).resolveVariants
+         0     0%   100%      440ms 78.57%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.(*WorkerHandler).simulate
+         0     0%   100%       20ms  3.57%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.ValidateInput
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.actionID
+         0     0%   100%       50ms  8.93%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.actionLabel
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.parseVariantReport
+         0     0%   100%       60ms 10.71%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.resultFromSimC
+         0     0%   100%       10ms  1.79%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.runTimedNative
+         0     0%   100%       20ms  3.57%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.simcCasts
+         0     0%   100%       40ms  7.14%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.simcCooldowns
+         0     0%   100%      450ms 80.36%  github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab.withWorkerTiming.func1
+         0     0%   100%       10ms  1.79%  internal/chacha8rand.(*State).Refill
+         0     0%   100%       20ms  3.57%  internal/poll.(*FD).Init
+         0     0%   100%       40ms  7.14%  internal/poll.(*FD).Read
+         0     0%   100%       10ms  1.79%  internal/poll.(*FD).Write
+         0     0%   100%       10ms  1.79%  internal/poll.(*FD).readUnlock
+         0     0%   100%       20ms  3.57%  internal/poll.(*pollDesc).init
+         0     0%   100%       40ms  7.14%  internal/poll.ignoringEINTRIO (inline)
+         0     0%   100%       10ms  1.79%  internal/runtime/syscall/linux.EpollCtl (inline)
+         0     0%   100%       30ms  5.36%  internal/runtime/syscall/linux.EpollWait
+         0     0%   100%       40ms  7.14%  io.Copy (inline)
+         0     0%   100%       40ms  7.14%  io.copyBuffer
+         0     0%   100%      450ms 80.36%  main.main
+         0     0%   100%      450ms 80.36%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%      450ms 80.36%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%       40ms  7.14%  os.(*File).Read
+         0     0%   100%       10ms  1.79%  os.(*File).Write
+         0     0%   100%       40ms  7.14%  os.(*File).WriteTo
+         0     0%   100%       40ms  7.14%  os.(*File).read (inline)
+         0     0%   100%       10ms  1.79%  os.(*File).write (inline)
+         0     0%   100%       10ms  1.79%  os.OpenFile
+         0     0%   100%       10ms  1.79%  os.Pipe
+         0     0%   100%       20ms  3.57%  os.WriteFile
+         0     0%   100%       40ms  7.14%  os.genericWriteTo
+         0     0%   100%       20ms  3.57%  os.newFile
+         0     0%   100%       10ms  1.79%  os.openFileNolog
+         0     0%   100%       10ms  1.79%  os/exec.(*Cmd).Run
+         0     0%   100%       10ms  1.79%  os/exec.(*Cmd).Start
+         0     0%   100%       40ms  7.14%  os/exec.(*Cmd).Start.func2
+         0     0%   100%       10ms  1.79%  os/exec.(*Cmd).childStderr
+         0     0%   100%       10ms  1.79%  os/exec.(*Cmd).writerDescriptor
+         0     0%   100%       40ms  7.14%  os/exec.(*Cmd).writerDescriptor.func1
+         0     0%   100%       30ms  5.36%  runtime.concatstring2
+         0     0%   100%       20ms  3.57%  runtime.entersyscall
+         0     0%   100%       20ms  3.57%  runtime.entersyscallWakeSysmon
+         0     0%   100%       40ms  7.14%  runtime.findRunnable
+         0     0%   100%       20ms  3.57%  runtime.futexwakeup
+         0     0%   100%       10ms  1.79%  runtime.gcBgMarkWorker
+         0     0%   100%       10ms  1.79%  runtime.gcBgMarkWorker.func2
+         0     0%   100%       10ms  1.79%  runtime.gcDrain
+         0     0%   100%       10ms  1.79%  runtime.gcDrainMarkWorkerIdle (inline)
+         0     0%   100%       10ms  1.79%  runtime.goexit0
+         0     0%   100%       10ms  1.79%  runtime.gopreempt_m (inline)
+         0     0%   100%       10ms  1.79%  runtime.goschedImpl
+         0     0%   100%       10ms  1.79%  runtime.lock (inline)
+         0     0%   100%       10ms  1.79%  runtime.lock2
+         0     0%   100%       10ms  1.79%  runtime.lockWithRank (inline)
+         0     0%   100%      450ms 80.36%  runtime.main
+         0     0%   100%       10ms  1.79%  runtime.mapaccess2_faststr
+         0     0%   100%       50ms  8.93%  runtime.mcall
+         0     0%   100%       10ms  1.79%  runtime.morestack
+         0     0%   100%       30ms  5.36%  runtime.netpoll
+         0     0%   100%       10ms  1.79%  runtime.netpollopen
+         0     0%   100%       10ms  1.79%  runtime.newstack
+         0     0%   100%       20ms  3.57%  runtime.notewakeup
+         0     0%   100%       40ms  7.14%  runtime.park_m
+         0     0%   100%       10ms  1.79%  runtime.rand
+         0     0%   100%       20ms  3.57%  runtime.rawstring (inline)
+         0     0%   100%       20ms  3.57%  runtime.rawstringtmp
+         0     0%   100%       20ms  3.57%  runtime.reentersyscall
+         0     0%   100%       40ms  7.14%  runtime.schedule
+         0     0%   100%       30ms  5.36%  runtime.systemstack
+         0     0%   100%       10ms  1.79%  runtime.unlock (inline)
+         0     0%   100%       10ms  1.79%  runtime.unlockWithRank (inline)
+         0     0%   100%       20ms  3.57%  syscall.RawSyscall6
+         0     0%   100%       30ms  5.36%  syscall.Read (inline)
+         0     0%   100%       40ms  7.14%  syscall.Syscall
+         0     0%   100%       10ms  1.79%  syscall.Write (inline)
+         0     0%   100%       30ms  5.36%  syscall.read
+         0     0%   100%       10ms  1.79%  syscall.write

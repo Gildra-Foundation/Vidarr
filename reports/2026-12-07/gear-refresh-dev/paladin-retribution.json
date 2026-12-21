@@ -1,0 +1,31 @@
+{
+  "spec": "paladin-retribution",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "80ec0f0c8110bd89c8d944929a7df8214f4ee3a3ac6ca70b77739795423433f3",
+  "before": "3cd7b3a7953c7a8e00380ae552dccbc7097824d70f0a6392f7bf527dde98e7a9",
+  "after": "c600c0beeeff3e44671f80109a5c333d7613f29f924b40b8b7ff1e052404989c",
+  "baseline": 956.606171904237,
+  "dps": 961.4353670476788,
+  "observed": {
+    "casts": 9151,
+    "damage": 21028.699999999997,
+    "crits": 2261,
+    "misses": 723
+  },
+  "humanoid": {
+    "casts": 9151,
+    "damage": 21028.699999999997,
+    "crits": 2261,
+    "misses": 723
+  },
+  "murloc": {
+    "casts": 9151,
+    "damage": 84114.79999999999,
+    "crits": 2261,
+    "misses": 723
+  },
+  "dpsPerUnit": 4.8291951434418,
+  "standardError": 0.8574037293163347,
+  "identicalFights": 0
+}

@@ -1,0 +1,850 @@
+{
+  "searchTrials": 600,
+  "controls": 486,
+  "rows": [
+    {
+      "spec": 65,
+      "item": 273777,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "party"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 273781,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "party"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 251173,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "party"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 251133,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 251142,
+      "baseline": "both",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "single"
+        },
+        {
+          "key": "fullLight",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 193728,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 159425,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 268239,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 268245,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 268260,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "item": 251234,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "halfLight",
+          "status": "gain"
+        },
+        {
+          "key": "fullLight",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 273781,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "gain"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 251173,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "gain"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 251153,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "gain"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 251135,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "gain"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 159327,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "gain"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 251183,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "gain"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 268247,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "party"
+        },
+        {
+          "key": "allHots",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 268240,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "single"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 268261,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "single"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "item": 251234,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "firstHot",
+          "status": "single"
+        },
+        {
+          "key": "allHots",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 273781,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 251154,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 251173,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 251137,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 251127,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 159259,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 159263,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 268218,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 268255,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 268228,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 251219,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "item": 251234,
+      "baseline": "single",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "grace",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 273781,
+      "baseline": "both",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 273775,
+      "baseline": "single",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 251173,
+      "baseline": "single",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 251145,
+      "baseline": "party",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 251125,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 159380,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 159388,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 251200,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 268233,
+      "baseline": "party",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 268258,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "item": 251234,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "deep",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 273781,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 251173,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 251153,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 251135,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "party"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 159327,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 251183,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 268247,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 268240,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 268261,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "item": 251234,
+      "baseline": "single",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "gust",
+          "status": "single"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 273781,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "gain"
+        },
+        {
+          "key": "fullLife",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 251145,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "gain"
+        },
+        {
+          "key": "fullLife",
+          "status": "single"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 251173,
+      "baseline": "both",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "both"
+        },
+        {
+          "key": "fullLife",
+          "status": "both"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 251125,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "gain"
+        },
+        {
+          "key": "fullLife",
+          "status": "gain"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 159380,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "gain"
+        },
+        {
+          "key": "fullLife",
+          "status": "single"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 251200,
+      "baseline": "gain",
+      "eligible": false,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "gain"
+        },
+        {
+          "key": "fullLife",
+          "status": "single"
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "item": 268258,
+      "baseline": "gain",
+      "eligible": true,
+      "checks": [
+        {
+          "key": "halfLife",
+          "status": "gain"
+        },
+        {
+          "key": "fullLife",
+          "status": "gain"
+        }
+      ]
+    }
+  ]
+}

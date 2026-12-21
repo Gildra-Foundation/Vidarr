@@ -1,0 +1,143 @@
+{
+  "revision": "341b62ae407a4d4d815517901a785bf578651098",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "race": "RaceOrc",
+      "slot": 15,
+      "baseline": 291.92328793448695,
+      "trials": [
+        {
+          "id": 9401,
+          "dps": 397.8102706622138,
+          "gain": 105.88698272772686,
+          "error": 1.2973410895018425
+        },
+        {
+          "id": 9403,
+          "dps": 291.92328793448695,
+          "gain": 0.0,
+          "error": 0.0
+        },
+        {
+          "id": 9404,
+          "dps": 291.92328793448695,
+          "gain": 0.0,
+          "error": 0.0
+        }
+      ],
+      "best": {
+        "id": 9401,
+        "dps": 397.8102706622138,
+        "gain": 105.88698272772686,
+        "error": 1.2973410895018425
+      },
+      "presetCheck": {
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "warrior-fury-orc-control",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 180.4359344653547,
+        "dps": 237.69562130309254,
+        "gain": 57.25968683773783,
+        "standardError": 0.8632649728975348,
+        "changes": {
+          "off_hand": 9401
+        },
+        "controlLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "off_hand"
+        ]
+      }
+    },
+    {
+      "race": "RaceHuman",
+      "slot": 15,
+      "baseline": 294.9611830010065,
+      "trials": [],
+      "best": null,
+      "presetCheck": null
+    },
+    {
+      "race": "RaceOrc",
+      "slot": 16,
+      "baseline": 418.495118800421,
+      "trials": [
+        {
+          "id": 9400,
+          "dps": 420.4034741962641,
+          "gain": 1.9083553958430968,
+          "error": 0.004550599324681639
+        },
+        {
+          "id": 9412,
+          "dps": 418.495118800421,
+          "gain": 0.0,
+          "error": 0.0
+        }
+      ],
+      "best": {
+        "id": 9400,
+        "dps": 420.4034741962641,
+        "gain": 1.9083553958430968,
+        "error": 0.004550599324681639
+      },
+      "presetCheck": {
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "warrior-fury-orc-control",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 258.82669236207124,
+        "dps": 260.19813116726795,
+        "gain": 1.3714388051967106,
+        "standardError": 0.0038516563270723433,
+        "changes": {
+          "ranged": 9400
+        },
+        "controlLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "ranged"
+        ]
+      }
+    },
+    {
+      "race": "RaceHuman",
+      "slot": 16,
+      "baseline": 424.0752545851355,
+      "trials": [
+        {
+          "id": 9412,
+          "dps": 424.0752545851355,
+          "gain": 0.0,
+          "error": 0.0
+        }
+      ],
+      "best": null,
+      "presetCheck": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scored": 6481,
+  "expected": 6481,
+  "representedAssignments": 1099308672,
+  "matchedGroups": 35,
+  "actualObservations": 615,
+  "overByMoreThanOneDps": 0,
+  "largestPositiveDelta": 0,
+  "largestDifferenceBetweenCornerAnchors": 0,
+  "highestEstimatedCorner": 101432.42945327879
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "spec": "protection-paladin",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 13943.46079025052,
+      "healing": 11640.283431489164,
+      "absorption": 7840.665773577605,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "protection-paladin",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 20451.3994001524,
+      "healing": 16969.519344799108,
+      "absorption": 7213.411337764012,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "guardian-druid",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 6199.608183720646,
+      "healing": 6189.1758886926,
+      "absorption": 32622.140968645934,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "guardian-druid",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 1770.253102750597,
+      "healing": 5573.2483870271835,
+      "absorption": 25513.402094224417,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "vengeance-demon-hunter",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 22447.99902364631,
+      "healing": 22309.72125529941,
+      "absorption": 0,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "vengeance-demon-hunter",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 26698.16532083052,
+      "healing": 26351.404956689956,
+      "absorption": 0,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "brewmaster-monk",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 11746.705951351185,
+      "healing": 12122.981224492023,
+      "absorption": 3920.380742941301,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "brewmaster-monk",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 22534.89865207814,
+      "healing": 21959.34364399491,
+      "absorption": 6546.255395582465,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "blood-death-knight",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 180.67931955076972,
+      "healing": 181.97870842787742,
+      "absorption": 33876.3475670095,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "blood-death-knight",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 42799.26842048465,
+      "healing": 43032.420984873665,
+      "absorption": 3556.84259672452,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "protection-warrior",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 10451.722757908865,
+      "healing": 6500.853989157674,
+      "absorption": 8635.017678366925,
+      "deaths": 0,
+      "samples": 749
+    }
+  },
+  {
+    "spec": "protection-warrior",
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "iterations": 750,
+    "tank": {
+      "profile": "[redacted]",
+      "dtps": 19443.064888324294,
+      "healing": 7236.924050120042,
+      "absorption": 13284.437073275069,
+      "deaths": 0,
+      "samples": 749
+    }
+  }
+]

@@ -1,0 +1,329 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 5199,
+      "slot": "legs",
+      "item": "9623e06adf8979e7ba1c7330a5cfe67294f48c7e8163aee033aa67fbdc62a5d6",
+      "sources": [
+        [
+          "the-deadmines",
+          1763
+        ]
+      ],
+      "effects": [
+        1291915
+      ],
+      "row": "a082888d984b6de34114537121b0504970de13cd8de73db185eb03cc91187cc8",
+      "trial": "90bef1414f8cc7894f20e4a97b24914768f81fea45951c19d6ef1b300cfb0cf4",
+      "after": "fb0cbfff8c31a6e3def73dfe69b77055363a32c913ecbbe079e357a49078cb21",
+      "injected": "fb0cbfff8c31a6e3def73dfe69b77055363a32c913ecbbe079e357a49078cb21",
+      "diagnostic": "fb0cbfff8c31a6e3def73dfe69b77055363a32c913ecbbe079e357a49078cb21",
+      "primary": "993003d0208fddce8130876c4dd2f26d39dd3976cadadf56ca42f8f8a9e13dc4",
+      "stripped": "993003d0208fddce8130876c4dd2f26d39dd3976cadadf56ca42f8f8a9e13dc4",
+      "primaryDps": 1041.794651066865,
+      "nativeDps": 265.7866335619759,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "80d9b740fd331a041d4e13af3b34bdaa179bfe4ba6974ddc3b59f612ac8ad3a8",
+      "after": "10ee9e151b258e3271df8344e1c19d0de95f8a98bdc764db28ca9da61d874703",
+      "injected": "10ee9e151b258e3271df8344e1c19d0de95f8a98bdc764db28ca9da61d874703",
+      "diagnostic": "10ee9e151b258e3271df8344e1c19d0de95f8a98bdc764db28ca9da61d874703",
+      "primary": "223c11a5e17b384710fa19faae07fe03bf0aae867ed6f2b3cf9d7c2bccb1bf08",
+      "stripped": "223c11a5e17b384710fa19faae07fe03bf0aae867ed6f2b3cf9d7c2bccb1bf08",
+      "primaryDps": 1037.1718613157052,
+      "nativeDps": 276.42514917996704,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18308,
+      "slot": "head",
+      "item": "56e7cd1bcbf16b5143887e2fdde32bff8eacad182f6df748b169f816488497de",
+      "sources": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "effects": [
+        1298505
+      ],
+      "row": "8adca55e4908e657a60f693754b702c4aef7f1fe4c1e95903afc9e474a962fb3",
+      "trial": "5aba5f3877e2c6421e4643de0321d596abf1fc892d9209ca295a9834a21b616f",
+      "after": "814b6271af9ea65fcb72a816dc62c2723774d3a55b67c358b5ab3c6db2d24b95",
+      "injected": "814b6271af9ea65fcb72a816dc62c2723774d3a55b67c358b5ab3c6db2d24b95",
+      "diagnostic": "814b6271af9ea65fcb72a816dc62c2723774d3a55b67c358b5ab3c6db2d24b95",
+      "primary": "c7d88794d8cac5eb5a9581564c7ad739a99b81375d885570788dd233933e14ca",
+      "stripped": "c7d88794d8cac5eb5a9581564c7ad739a99b81375d885570788dd233933e14ca",
+      "primaryDps": 1039.8283363036928,
+      "nativeDps": 271.4263406599459,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "ff4080e9eee8fcaf27383d29136f944026a7ff0eea8c5e8c3e206d5f1b3072e3",
+      "after": "993469faca94881ed921bcf1114fd832807924f2d5d25aa17585b9868cf9013a",
+      "injected": "993469faca94881ed921bcf1114fd832807924f2d5d25aa17585b9868cf9013a",
+      "diagnostic": "993469faca94881ed921bcf1114fd832807924f2d5d25aa17585b9868cf9013a",
+      "primary": "576506a1605554bec4babbddd34ff9bc90c64d38af2a71a6277fe2f02ee9b1d0",
+      "stripped": "576506a1605554bec4babbddd34ff9bc90c64d38af2a71a6277fe2f02ee9b1d0",
+      "primaryDps": 1069.846176941204,
+      "nativeDps": 279.97150212800744,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 5199,
+      "slot": "legs",
+      "item": "9623e06adf8979e7ba1c7330a5cfe67294f48c7e8163aee033aa67fbdc62a5d6",
+      "sources": [
+        [
+          "the-deadmines",
+          1763
+        ]
+      ],
+      "effects": [
+        1291915
+      ],
+      "row": "0d31064bd3335d13dc156e3c9471cdd5af70c4e10b0f07dd34cb8f6dc731d4c7",
+      "trial": "eeba887e5c202c7a0d6adcdf2e4cd466bc0eae675b06b9454b5ec55f0f539c85",
+      "after": "0a9ac3e61b86ff352747ac96cbfd41996a410f0dfa357d5088423866a52310bf",
+      "injected": "0a9ac3e61b86ff352747ac96cbfd41996a410f0dfa357d5088423866a52310bf",
+      "diagnostic": "0a9ac3e61b86ff352747ac96cbfd41996a410f0dfa357d5088423866a52310bf",
+      "primary": "3b7ae686fee9970158cb83518a7aeea38edbda1e71422f24f9ab58bfc8fb00a4",
+      "stripped": "3b7ae686fee9970158cb83518a7aeea38edbda1e71422f24f9ab58bfc8fb00a4",
+      "primaryDps": 919.106626411352,
+      "nativeDps": 680.836042155645,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "274bbdf401fc83976038dede9a8daffe1b83789bbedddcdc312c73cd743685ca",
+      "trial": "399f79347a5c41b01a1ef0d20c5d8e35a3c454b3075ef6c01fccffd244b329b7",
+      "after": "a25d9391545021648f6f1f86a15a83aece02b8de60f9562580f2a8f117c9590c",
+      "injected": "a25d9391545021648f6f1f86a15a83aece02b8de60f9562580f2a8f117c9590c",
+      "diagnostic": "a25d9391545021648f6f1f86a15a83aece02b8de60f9562580f2a8f117c9590c",
+      "primary": "2ae337cb9be1cd8f7711b2a954d225f1d4b165cfe09530a35ef392b30c6b0b99",
+      "stripped": "2ae337cb9be1cd8f7711b2a954d225f1d4b165cfe09530a35ef392b30c6b0b99",
+      "primaryDps": 917.5259587887657,
+      "nativeDps": 680.3921171283125,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18308,
+      "slot": "head",
+      "item": "56e7cd1bcbf16b5143887e2fdde32bff8eacad182f6df748b169f816488497de",
+      "sources": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "effects": [
+        1298505
+      ],
+      "row": "df988dfc360815c12ca074e3e7b2f5a21ec1dd13764a2455034e9f181fb16f74",
+      "trial": "68cce3b35d3022622c1c049800afbc44a1f1ac8c8dde9c2ba1cfa72d2eed4d75",
+      "after": "93cf760a6a612f6121134ac43a7bf6a7cd0a79c1dc9f0fef02001b917cf76bd1",
+      "injected": "93cf760a6a612f6121134ac43a7bf6a7cd0a79c1dc9f0fef02001b917cf76bd1",
+      "diagnostic": "93cf760a6a612f6121134ac43a7bf6a7cd0a79c1dc9f0fef02001b917cf76bd1",
+      "primary": "6c9938442f2d625e4721c4fb3fab3cdd408194b436eee14e07f4af7c43cef7d0",
+      "stripped": "6c9938442f2d625e4721c4fb3fab3cdd408194b436eee14e07f4af7c43cef7d0",
+      "primaryDps": 916.351784254559,
+      "nativeDps": 679.698241517896,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "4dcb8b1323f7dc904e9ac72a996bf49c443e95b7c36d01d92e5a6f15865d37c1",
+      "trial": "4a86468d8a060732d725b900b68d3b80a0b3e5248fa05e732072d39c3a420910",
+      "after": "d5ac112b1a321ca8c4070830f7e98398d6ac37017b9ba3f1c63da8ba9e88443a",
+      "injected": "d5ac112b1a321ca8c4070830f7e98398d6ac37017b9ba3f1c63da8ba9e88443a",
+      "diagnostic": "d5ac112b1a321ca8c4070830f7e98398d6ac37017b9ba3f1c63da8ba9e88443a",
+      "primary": "314962648df3f501a4e652606fbb3a8efd75b77c6af061e1c9f39df8feca2d55",
+      "stripped": "314962648df3f501a4e652606fbb3a8efd75b77c6af061e1c9f39df8feca2d55",
+      "primaryDps": 951.5966899289438,
+      "nativeDps": 695.7700177493139,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 7720,
+      "slot": "head",
+      "item": "85549f1a34a9102228b7e3de581ffe4727ad22eafdabe6dbd681fc9b899da70b",
+      "sources": [
+        [
+          "scarlet-monastery",
+          3977
+        ]
+      ],
+      "effects": [
+        1293540
+      ],
+      "row": "dbec43bd792a833593bac2cfe2e92ede5bf28c4e5d264e48a03fcac7beca622a",
+      "trial": "dddd8a17ae8693c310c4b614a2189b12b5d16f2bce7b27906708f96df77d7702",
+      "after": "fbf9d378e55940b4177f66d771cd96151763b5dfc36233d748d092a397fee4a2",
+      "injected": "fbf9d378e55940b4177f66d771cd96151763b5dfc36233d748d092a397fee4a2",
+      "diagnostic": "fbf9d378e55940b4177f66d771cd96151763b5dfc36233d748d092a397fee4a2",
+      "primary": "19a71b687d030f4c0239114ebf9a42e8fcb5b6b56790d3b8a0012586ecb01cd2",
+      "stripped": "19a71b687d030f4c0239114ebf9a42e8fcb5b6b56790d3b8a0012586ecb01cd2",
+      "primaryDps": 812.2869122482678,
+      "nativeDps": 410.40323716383625,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "4eba2bb94f69007f165e00a264c81f7478682f45643f40e49d2dadd373c98437",
+      "after": "70f9f2596f80b291fd6a3523b1ec4714d0dffa967c8f9ed8e941b10c398951c8",
+      "injected": "70f9f2596f80b291fd6a3523b1ec4714d0dffa967c8f9ed8e941b10c398951c8",
+      "diagnostic": "70f9f2596f80b291fd6a3523b1ec4714d0dffa967c8f9ed8e941b10c398951c8",
+      "primary": "8ced7f2d215f1ca0798de228f4f6cca801a1eac9372a95ed479049c7dafd6ecd",
+      "stripped": "8ced7f2d215f1ca0798de228f4f6cca801a1eac9372a95ed479049c7dafd6ecd",
+      "primaryDps": 819.4205886319401,
+      "nativeDps": 399.86348237520923,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 273084,
+      "slot": "back",
+      "item": "a1027abb85b5db007d23368a671a086295b1d5b20f93befbf1bd8536d75eed23",
+      "sources": [
+        [
+          "wailing-caverns",
+          3653
+        ]
+      ],
+      "effects": [
+        1291748,
+        1291749
+      ],
+      "row": "881934679dbb91f759296f3b7147475b3e4077ef8e65299d0e8604bb94911fee",
+      "trial": "bd832cd6c554a7a3cea1325a248728337cce1e093a8bcf21bc0708a167892cfc",
+      "after": "cc37125642b682684175f44bcce340c271b9a5551ed90dd6f0e93c2603d45554",
+      "injected": "cc37125642b682684175f44bcce340c271b9a5551ed90dd6f0e93c2603d45554",
+      "diagnostic": "cc37125642b682684175f44bcce340c271b9a5551ed90dd6f0e93c2603d45554",
+      "primary": "fcde9aac90c712a34875e9c24300a4b44d0d67020dbdd1edabbfa5f04c3fcc37",
+      "stripped": "fcde9aac90c712a34875e9c24300a4b44d0d67020dbdd1edabbfa5f04c3fcc37",
+      "primaryDps": 889.034029587073,
+      "nativeDps": 280.9976350432629,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    }
+  ],
+  "skipped": [
+    [
+      "warlock-destruction",
+      7720,
+      "head",
+      "Unverified set definition or equipment"
+    ]
+  ]
+}

@@ -1,0 +1,5672 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "locations": {
+    "ragefire-chasm": {
+      "total": 49,
+      "counts": {
+        "verified": 12,
+        "outsideCatalog": 36,
+        "duplicate": 1
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/ragefire-chasm",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/ragefire-chasm",
+        "counts": {
+          "outsideCatalog": 12,
+          "existing": 12
+        },
+        "sha256": "f07132b003a3967e1ba1c1f3ad05f21b45a7a565d72c09be3a272426b9161cf9"
+      }
+    },
+    "the-deadmines": {
+      "total": 66,
+      "counts": {
+        "verified": 28,
+        "outsideCatalog": 35,
+        "bossOrZone": 2,
+        "noDrop": 1
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/the-deadmines",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/deadmines",
+        "counts": {
+          "existing": 25,
+          "outsideCatalog": 34,
+          "alreadyReviewed": 3,
+          "bossOrZone": 7
+        },
+        "sha256": "3ed00f80a6c716dae00343eabdcc9f47ff71a8879898afd2638fe3eed12a7b42"
+      }
+    },
+    "wailing-caverns": {
+      "total": 63,
+      "counts": {
+        "verified": 27,
+        "outsideCatalog": 35,
+        "noDrop": 1
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/wailing-caverns",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/wailing-caverns",
+        "counts": {
+          "existing": 25,
+          "alreadyReviewed": 1,
+          "outsideCatalog": 1,
+          "bossOrZone": 1
+        },
+        "sha256": "7587c0c26d3d50cd68c56da321822070930509e4aea86fb7f75619c1a4244fd6"
+      }
+    },
+    "shadowfang-keep": {
+      "total": 70,
+      "counts": {
+        "verified": 24,
+        "outsideCatalog": 40,
+        "bossOrZone": 5,
+        "noDrop": 1
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/shadowfang-keep",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/shadowfang-keep",
+        "counts": {
+          "existing": 24,
+          "alreadyReviewed": 1,
+          "outsideCatalog": 4,
+          "bossOrZone": 12
+        },
+        "sha256": "49e0cedbecc46bd1b7073e05aeb511375a25b88b60fe2f44e5e8568ce21e7ef8"
+      }
+    },
+    "blackfathom-deeps": {
+      "total": 77,
+      "counts": {
+        "verified": 23,
+        "outsideCatalog": 25,
+        "bossOrZone": 27,
+        "noDrop": 2
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/blackfathom-deeps",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/blackfathom-deeps",
+        "counts": {
+          "existing": 23,
+          "outsideCatalog": 36,
+          "alreadyReviewed": 9,
+          "bossOrZone": 16,
+          "noDrop": 4
+        },
+        "sha256": "e950615f648f618eb8f0e4c59ae0eddb199027a917b1b8fb74f54b45798fd644"
+      }
+    },
+    "the-stockade": {
+      "total": 38,
+      "counts": {
+        "verified": 17,
+        "bossOrZone": 11,
+        "outsideCatalog": 10
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/the-stockade",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/stormwind-stockade",
+        "counts": {
+          "alreadyReviewed": 6,
+          "bossOrZone": 6,
+          "outsideCatalog": 13,
+          "existing": 16,
+          "noDrop": 2
+        },
+        "sha256": "8d4f1d55a543d840ec263e94060bc805591ca1b923af726c5607b4973c3bb307"
+      }
+    },
+    "gnomeregan": {
+      "total": 42,
+      "counts": {
+        "verified": 17,
+        "outsideCatalog": 20,
+        "unresolvedSuffix": 1,
+        "bossOrZone": 4
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/gnomeregan",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/gnomeregan",
+        "counts": {
+          "existing": 15,
+          "outsideCatalog": 17,
+          "alreadyReviewed": 1,
+          "bossOrZone": 10
+        },
+        "sha256": "37bb9d79299e1ffd736374836d6050163f35620ba25bce3c8ab3db4a9da4b7e1"
+      }
+    },
+    "razorfen-kraul": {
+      "total": 35,
+      "counts": {
+        "verified": 19,
+        "bossOrZone": 16
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/razorfen-kraul",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/razorfen-kraul",
+        "counts": {
+          "existing": 18,
+          "outsideCatalog": 6,
+          "alreadyReviewed": 9,
+          "noDrop": 2,
+          "bossOrZone": 14
+        },
+        "sha256": "8ebc51999e165335ac52fbffdfea74bef86da63e0ad5318a5f8a7a813ec4c65c"
+      }
+    },
+    "scarlet-monastery": {
+      "total": 72,
+      "counts": {
+        "verified": 32,
+        "outsideCatalog": 13,
+        "bossOrZone": 12,
+        "unresolvedSuffix": 15
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/scarlet-monastery",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/scarlet-monastery",
+        "counts": {
+          "alreadyReviewed": 6,
+          "existing": 22,
+          "noDrop": 2,
+          "outsideCatalog": 2,
+          "additional": 2,
+          "bossOrZone": 28
+        },
+        "sha256": "3cd7b106c606429bebae14d3d0a2b64265b8fa45b0977fb233499fd90049e9e6"
+      }
+    },
+    "uldaman": {
+      "total": 53,
+      "counts": {
+        "unresolvedSuffix": 13,
+        "outsideCatalog": 2,
+        "verified": 27,
+        "bossOrZone": 11
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/uldaman",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/uldaman",
+        "counts": {
+          "alreadyReviewed": 7,
+          "existing": 12,
+          "additional": 7,
+          "outsideCatalog": 4,
+          "bossOrZone": 22,
+          "variant": 1
+        },
+        "sha256": "9937a24b7008672542f6a6929feed2e2ff89a9b4fcb6c64117dcec9e471feefd"
+      }
+    },
+    "razorfen-downs": {
+      "total": 21,
+      "counts": {
+        "verified": 20,
+        "unresolvedSuffix": 1
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/razorfen-downs",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/razorfen-downs",
+        "counts": {
+          "existing": 17,
+          "additional": 3,
+          "bossOrZone": 11,
+          "alreadyReviewed": 1
+        },
+        "sha256": "8fea7e3547512324e6352d525f08e377ddd3648b91c5c79fe0d5c1c3d0b85827"
+      }
+    },
+    "zul-farrak": {
+      "total": 63,
+      "counts": {
+        "bossOrZone": 25,
+        "verified": 32,
+        "unresolvedSuffix": 6
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/zul-farrak",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/zulfarrak",
+        "counts": {
+          "existing": 16,
+          "alreadyReviewed": 1,
+          "bossOrZone": 10,
+          "additional": 11,
+          "outsideCatalog": 4,
+          "variant": 1,
+          "missingClientRecord": 3
+        },
+        "sha256": "e5a27273e879c1a91946b1a1901ab45566bb007cd6cec8839eb711c4096ad541"
+      }
+    },
+    "maraudon": {
+      "total": 41,
+      "counts": {
+        "verified": 35,
+        "unresolvedSuffix": 6
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/maraudon",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/maraudon",
+        "counts": {
+          "existing": 26,
+          "alreadyReviewed": 6,
+          "additional": 9
+        },
+        "sha256": "48efcbeab6e0b6fef8ce519c24dbd7bdabd9fe102d95ed82ba436d5c36770d63"
+      }
+    },
+    "sunken-temple": {
+      "total": 48,
+      "counts": {
+        "verified": 44,
+        "unresolvedSuffix": 4
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/sunken-temple",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/sunken-temple",
+        "counts": {
+          "existing": 5,
+          "alreadyReviewed": 1,
+          "additional": 36,
+          "missingClientRecord": 6,
+          "variant": 9,
+          "outsideCatalog": 3,
+          "bossOrZone": 10
+        },
+        "sha256": "b8f94e90ca9280a19c55c43a0bde7cfa4eb115f9cece4a5e35477ca2171c3794"
+      }
+    },
+    "blackrock-depths": {
+      "total": 140,
+      "counts": {
+        "verified": 96,
+        "outsideCatalog": 7,
+        "unresolvedSuffix": 14,
+        "bossOrZone": 23
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/blackrock-depths",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/blackrock-depths",
+        "counts": {
+          "existing": 64,
+          "outsideCatalog": 22,
+          "alreadyReviewed": 6,
+          "additional": 2,
+          "bossOrZone": 10,
+          "variant": 1,
+          "missingClientRecord": 10
+        },
+        "sha256": "22c1a932d0aa88257577a0f32d12dc211d1a083496637339fa27c7a09bd94e8e"
+      }
+    },
+    "blackrock-spire": {
+      "total": 109,
+      "counts": {
+        "verified": 94,
+        "outsideCatalog": 2,
+        "unresolvedSuffix": 6,
+        "bossOrZone": 7
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/blackrock-spire",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/blackrock-spire",
+        "counts": {
+          "existing": 85,
+          "outsideCatalog": 24,
+          "additional": 1,
+          "alreadyReviewed": 3,
+          "missingClientRecord": 1,
+          "bossOrZone": 11
+        },
+        "sha256": "fb60a89705edb812247f773556a60a55111427fefb7537776def1c5b21894fe1"
+      }
+    },
+    "dire-maul": {
+      "total": 101,
+      "counts": {
+        "verified": 92,
+        "unresolvedSuffix": 2,
+        "outsideCatalog": 3,
+        "bossOrZone": 4
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/dire-maul",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/dire-maul",
+        "counts": {
+          "existing": 83,
+          "alreadyReviewed": 6,
+          "outsideCatalog": 24,
+          "missingClientRecord": 23,
+          "additional": 8,
+          "bossOrZone": 1,
+          "variant": 1
+        },
+        "sha256": "10aff5182ec8d5ba33ab293463ee868d28d836701642012a5195de5f67a375b7"
+      }
+    },
+    "stratholme": {
+      "total": 133,
+      "counts": {
+        "verified": 111,
+        "outsideCatalog": 4,
+        "unresolvedSuffix": 3,
+        "bossOrZone": 8,
+        "level": 7
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/stratholme",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/stratholme",
+        "counts": {
+          "outsideCatalog": 34,
+          "existing": 104,
+          "alreadyReviewed": 11,
+          "missingClientRecord": 12,
+          "additional": 7,
+          "nonEquipment": 1,
+          "bossOrZone": 10
+        },
+        "sha256": "5eb4c997e02854a0f2e1a58496e5b3e626c89b939739a54a0b035a09b5909af0"
+      }
+    },
+    "scholomance": {
+      "total": 198,
+      "counts": {
+        "verified": 187,
+        "outsideCatalog": 3,
+        "bossOrZone": 8
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/scholomance",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/scholomance",
+        "counts": {
+          "existing": 56,
+          "outsideCatalog": 25,
+          "additional": 131,
+          "missingClientRecord": 46,
+          "variant": 6,
+          "bossOrZone": 8
+        },
+        "sha256": "faa746c19749f23e8af928cc8caee7900a68262fd879c31537c7ee3f66c8150c"
+      }
+    },
+    "hall-of-thanes": {
+      "total": 29,
+      "counts": {
+        "verified": 12,
+        "outsideCatalog": 17
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/hall-of-thanes",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/hall-of-thanes",
+        "counts": {
+          "existing": 12,
+          "outsideCatalog": 1
+        },
+        "sha256": "5f2a0183ba763402a8983e0caaec207ac75f983ce04001bff33a5ed642f7586c"
+      }
+    },
+    "ruins-of-lordaeron": {
+      "total": 69,
+      "counts": {
+        "verified": 18,
+        "bossOrZone": 9,
+        "outsideCatalog": 42
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/ruins-of-lordaeron",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/ruins-of-lordaeron",
+        "counts": {
+          "existing": 18,
+          "alreadyReviewed": 1,
+          "bossOrZone": 1
+        },
+        "sha256": "4073e3e93b0deaaa149753897aae7b6ff0290ab2525885602d6f86796eaba6cf"
+      }
+    },
+    "excavation-site": {
+      "total": 13,
+      "counts": {
+        "verified": 9,
+        "outsideCatalog": 4
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/excavation-site-wetlands",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/excavation-site-wetlands",
+        "counts": {
+          "outsideCatalog": 3,
+          "existing": 9,
+          "bossOrZone": 6
+        },
+        "sha256": "1d25c2cf049be663dbcb1adf45c13db785d497be43e0e965374943f6f289bf11"
+      }
+    },
+    "city-of-dalaran": {
+      "total": 35,
+      "counts": {
+        "verified": 24,
+        "outsideCatalog": 10,
+        "noDrop": 1
+      },
+      "source": "https://azeroth.wiki/forever/dungeons/city-of-dalaran",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/city-of-dalaran",
+        "counts": {
+          "existing": 24,
+          "outsideCatalog": 3,
+          "bossOrZone": 9,
+          "noDrop": 1
+        },
+        "sha256": "6897a63a7f19ff3c1d15b0fd1834bd14c4f34e40e91a7ba31d2af0f6dc61c34d"
+      }
+    },
+    "alcaz-prison": {
+      "total": 14,
+      "counts": {
+        "verified": 12,
+        "missingBoss": 1,
+        "noDrop": 1
+      },
+      "source": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/alcaz-prison",
+        "counts": {
+          "missingClientRecord": 2,
+          "outsideCatalog": 2,
+          "additional": 4,
+          "existing": 8,
+          "bossOrZone": 1,
+          "noDrop": 9,
+          "alreadyReviewed": 1
+        },
+        "sha256": "f3aff331fb78444387efadc509a22e571e8abaa8198c2e5a47027c4ca853f52a"
+      }
+    },
+    "blackmaw-hold": {
+      "total": 19,
+      "counts": {
+        "verified": 15,
+        "noDrop": 2,
+        "bossOrZone": 2
+      },
+      "source": "https://www.zockify.com/forever/dungeons/blackmaw-hold/",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/blackmaw-hold",
+        "counts": {
+          "existing": 13,
+          "missingClientRecord": 16,
+          "additional": 2,
+          "outsideCatalog": 3,
+          "bossOrZone": 1
+        },
+        "sha256": "00a1feed185d8dddee7655f218cbdab771c83f7f54da65a3b517cc3ee52ed5c4"
+      }
+    },
+    "the-drowned-city": {
+      "total": 17,
+      "counts": {
+        "verified": 15,
+        "noDrop": 2
+      },
+      "source": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/drowned-city",
+        "counts": {
+          "existing": 12,
+          "additional": 3,
+          "bossOrZone": 1,
+          "noDrop": 10
+        },
+        "sha256": "383238728dff619ed0b4d6aefd0af25e96ee4d52a83259ff1dcd0333331b16fa"
+      }
+    },
+    "kroldok-stronghold": {
+      "total": 14,
+      "counts": {
+        "verified": 9,
+        "noDrop": 5
+      },
+      "source": "https://conquestcapped.com/guides/wow-forever/wow-forever-kroldok-stronghold-guide/",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold",
+        "counts": {
+          "noDrop": 6,
+          "existing": 7,
+          "additional": 2,
+          "outsideCatalog": 1
+        },
+        "sha256": "2fd3623937c4c6a3516ba2e5887b9afa4c32eeaec0aeb68448d3d760e90a5ce1"
+      }
+    },
+    "shapers-terrace": {
+      "total": 22,
+      "counts": {
+        "verified": 14,
+        "noDrop": 8
+      },
+      "source": "https://www.zockify.com/forever/dungeons/shapers-terrace/",
+      "secondary": {
+        "source": "https://playfulls.com/loot-tables/dungeons/shapers-terrace",
+        "counts": {
+          "additional": 4,
+          "existing": 10,
+          "missingClientRecord": 11,
+          "outsideCatalog": 2,
+          "alreadyReviewed": 4,
+          "noDrop": 4,
+          "bossOrZone": 1
+        },
+        "sha256": "9c09e219c3a301dee29b37671f2a4cb39e1bfab4747a268d132adcf2c28dbe0b"
+      }
+    },
+    "barrow-deeps": {
+      "total": 0,
+      "counts": {},
+      "source": null,
+      "matchingNpcs": [],
+      "encounters": [
+        "Chillhowl",
+        "Elder Tangleclaw",
+        "Khalith the Dreadspinner",
+        "Well of Sorrow",
+        "Amethrax",
+        "Del’lynar Songwood",
+        "Ravus and Darlissa",
+        "Sonya Darkhallow"
+      ],
+      "rosterSource": "https://foreverdb.net/raids/barrow-deeps",
+      "identifiers": {
+        "Chillhowl": {
+          "creatureId": 259867,
+          "encounterId": 3491
+        },
+        "Elder Tangleclaw": {
+          "creatureId": 259904,
+          "encounterId": 3486
+        },
+        "Khalith the Dreadspinner": {
+          "creatureId": 259902,
+          "encounterId": 3489
+        },
+        "Well of Sorrow": {
+          "creatureId": 259866,
+          "encounterId": 3483
+        },
+        "Amethrax": {
+          "creatureId": 259907,
+          "encounterId": 3484
+        },
+        "Del’lynar Songwood": {
+          "creatureId": 259911,
+          "encounterId": 3487
+        },
+        "Ravus and Darlissa": {
+          "creatureId": 259905,
+          "encounterId": 3485
+        },
+        "Sonya Darkhallow": {
+          "creatureId": 259912,
+          "encounterId": 3490
+        }
+      },
+      "status": "awaitingEvidence"
+    },
+    "hyjal-summit": {
+      "total": 0,
+      "counts": {},
+      "source": null,
+      "matchingNpcs": [],
+      "encounters": [
+        "Bandalar",
+        "Ancient of Decay",
+        "Time-Lost Battalion",
+        "Sylvestris Dusksong",
+        "Old Gloomlurker",
+        "Gharalis the Abyssal",
+        "Kathris the Haunted",
+        "Anara Chillwind",
+        "Elder Minderel",
+        "Tracker Stillwind",
+        "Council of Thorns",
+        "Nythus the Dreambound",
+        "The Wild King"
+      ],
+      "rosterSource": "https://foreverdb.net/raids/hyjal-summit",
+      "identifiers": {
+        "Bandalar": {
+          "creatureId": 249790
+        },
+        "Ancient of Decay": {
+          "creatureId": 250076
+        },
+        "Time-Lost Battalion": {
+          "encounterId": 3339
+        },
+        "Sylvestris Dusksong": {
+          "creatureId": 257638,
+          "encounterId": 3340
+        },
+        "Old Gloomlurker": {
+          "creatureId": 250070
+        },
+        "Gharalis the Abyssal": {
+          "creatureId": 250075,
+          "encounterId": 3345
+        },
+        "Kathris the Haunted": {
+          "creatureId": 250077
+        },
+        "Anara Chillwind": {
+          "creatureId": 249787
+        },
+        "Elder Minderel": {
+          "creatureId": 253861,
+          "encounterId": 3342
+        },
+        "Tracker Stillwind": {
+          "creatureId": 250074
+        },
+        "Council of Thorns": {
+          "creatureId": 250082,
+          "encounterId": 3347
+        },
+        "Nythus the Dreambound": {
+          "creatureId": 250078,
+          "encounterId": 3348
+        },
+        "The Wild King": {
+          "creatureId": 250079
+        }
+      },
+      "status": "awaitingEvidence"
+    },
+    "onyxias-lair": {
+      "total": 0,
+      "counts": {},
+      "source": null,
+      "matchingNpcs": [
+        {
+          "id": 10184,
+          "name": "Onyxia",
+          "zoneId": 2159
+        }
+      ],
+      "encounters": [
+        "Onyxia"
+      ],
+      "rosterSource": "https://foreverdb.net/raids/onyxias-lair",
+      "identifiers": {
+        "Onyxia": {
+          "creatureId": 10184,
+          "encounterId": 1084
+        }
+      },
+      "status": "awaitingEvidence"
+    }
+  },
+  "excluded": [
+    {
+      "slug": "ragefire-chasm",
+      "row": 3,
+      "id": 3040,
+      "boss": "Oggleflint",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 4,
+      "id": 3653,
+      "boss": "Oggleflint",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 8,
+      "id": 2073,
+      "boss": "Taragaman the Hungerer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 9,
+      "id": 3040,
+      "boss": "Taragaman the Hungerer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 10,
+      "id": 4566,
+      "boss": "Taragaman the Hungerer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 11,
+      "id": 15491,
+      "boss": "Taragaman the Hungerer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 14,
+      "id": 3654,
+      "boss": "Jergosh the Invoker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 15,
+      "id": 4564,
+      "boss": "Jergosh the Invoker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 16,
+      "id": 15012,
+      "boss": "Jergosh the Invoker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 17,
+      "id": 15298,
+      "boss": "Jergosh the Invoker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 18,
+      "id": 15487,
+      "boss": "Jergosh the Invoker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 21,
+      "id": 14151,
+      "boss": "Bazzalan",
+      "reason": "duplicate"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 23,
+      "id": 4567,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 24,
+      "id": 14722,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 25,
+      "id": 3307,
+      "boss": "Oggleflint",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 26,
+      "id": 4569,
+      "boss": "Oggleflint",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 27,
+      "id": 3283,
+      "boss": "Bazzalan",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 28,
+      "id": 4577,
+      "boss": "Bazzalan",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 29,
+      "id": 2075,
+      "boss": "Ragefire Trogg",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 30,
+      "id": 2632,
+      "boss": "Searing Blade Cultist",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 31,
+      "id": 3036,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 32,
+      "id": 3287,
+      "boss": "Searing Blade Cultist",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 33,
+      "id": 4570,
+      "boss": "Searing Blade Warlock",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 34,
+      "id": 4571,
+      "boss": "Ragefire Shaman",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 35,
+      "id": 5071,
+      "boss": "Ragefire Trogg",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 36,
+      "id": 14096,
+      "boss": "Molten Elemental",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 37,
+      "id": 14109,
+      "boss": "Ragefire Trogg",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 38,
+      "id": 14364,
+      "boss": "Searing Blade Enforcer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 39,
+      "id": 15011,
+      "boss": "Searing Blade Cultist",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 40,
+      "id": 15016,
+      "boss": "Earthborer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 41,
+      "id": 15268,
+      "boss": "Searing Blade Enforcer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 42,
+      "id": 15303,
+      "boss": "Molten Elemental",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 43,
+      "id": 15309,
+      "boss": "Searing Blade Enforcer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 44,
+      "id": 15495,
+      "boss": "Searing Blade Enforcer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 45,
+      "id": 15945,
+      "boss": "Searing Blade Cultist",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 46,
+      "id": 15970,
+      "boss": "Molten Elemental",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ragefire-chasm",
+      "row": 48,
+      "id": 14723,
+      "boss": "Oggleflint",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 3,
+      "id": 2982,
+      "boss": "Rhahk'Zor",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 4,
+      "id": 3645,
+      "boss": "Rhahk'Zor",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 10,
+      "id": 10401,
+      "boss": "Sneed",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 11,
+      "id": 3195,
+      "boss": "Sneed",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 12,
+      "id": 5207,
+      "boss": "Sneed",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 13,
+      "id": 1945,
+      "boss": "Sneed",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 16,
+      "id": 10402,
+      "boss": "Gilnid",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 17,
+      "id": 2078,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 18,
+      "id": 3040,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 19,
+      "id": 9789,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 20,
+      "id": 15222,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 21,
+      "id": 1944,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 22,
+      "id": 3196,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 28,
+      "id": 4575,
+      "boss": "Mr. Smite",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 29,
+      "id": 2985,
+      "boss": "Mr. Smite",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 30,
+      "id": 14174,
+      "boss": "Mr. Smite",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 36,
+      "id": 6564,
+      "boss": "Edwin VanCleef",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 37,
+      "id": 2983,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 38,
+      "id": 2987,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 39,
+      "id": 6379,
+      "boss": "Rhahk'Zor",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 40,
+      "id": 4571,
+      "boss": "Sneed",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 41,
+      "id": 9788,
+      "boss": "Gilnid",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 43,
+      "id": 4699,
+      "boss": "Captain Greenskin",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 44,
+      "id": 14167,
+      "boss": "Captain Greenskin",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 47,
+      "id": 12975,
+      "boss": "Defias Pirate",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 48,
+      "id": 1930,
+      "boss": "Defias Miner",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 49,
+      "id": 2973,
+      "boss": "Defias Taskmaster",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 50,
+      "id": 2984,
+      "boss": "Goblin Craftsman",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 51,
+      "id": 3184,
+      "boss": "Defias Strip Miner",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 52,
+      "id": 4701,
+      "boss": "Defias Evoker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 53,
+      "id": 6378,
+      "boss": "Goblin Woodcarver",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 54,
+      "id": 6547,
+      "boss": "Goblin Woodcarver",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 55,
+      "id": 9780,
+      "boss": "Defias Pirate",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 56,
+      "id": 9784,
+      "boss": "Defias Squallshaper",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 57,
+      "id": 14173,
+      "boss": "Defias Pirate",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 58,
+      "id": 15248,
+      "boss": "Defias Strip Miner",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 62,
+      "id": 11982,
+      "boss": "Cookie",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-deadmines",
+      "row": 64,
+      "id": 6581,
+      "boss": "Miner Johnson",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 2,
+      "id": 6446,
+      "boss": "Lady Anacondra",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 3,
+      "id": 15312,
+      "boss": "Lady Anacondra",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 8,
+      "id": 12979,
+      "boss": "Skum",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 10,
+      "id": 2078,
+      "boss": "Skum",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 14,
+      "id": 3040,
+      "boss": "Druid of the Fang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 15,
+      "id": 3198,
+      "boss": "Druid of the Fang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 16,
+      "id": 4571,
+      "boss": "Evolving Ectoplasm",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 17,
+      "id": 14124,
+      "boss": "Deviate Ravager",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 18,
+      "id": 14125,
+      "boss": "Deviate Viper",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 19,
+      "id": 14129,
+      "boss": "Deviate Shambler",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 20,
+      "id": 14131,
+      "boss": "Deviate Crocolisk",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 21,
+      "id": 14564,
+      "boss": "Druid of the Fang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 22,
+      "id": 14565,
+      "boss": "Deviate Viper",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 23,
+      "id": 15018,
+      "boss": "Druid of the Fang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 24,
+      "id": 15110,
+      "boss": "Deviate Shambler",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 25,
+      "id": 15510,
+      "boss": "Druid of the Fang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 26,
+      "id": 15971,
+      "boss": "Deviate Venomwing",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 37,
+      "id": 14129,
+      "boss": "Lord Serpentis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 38,
+      "id": 15110,
+      "boss": "Lord Serpentis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 43,
+      "id": 14565,
+      "boss": "Mutanus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 45,
+      "id": 14568,
+      "boss": "Lady Anacondra",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 46,
+      "id": 9767,
+      "boss": "Lord Cobrahn",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 47,
+      "id": 15113,
+      "boss": "Lord Cobrahn",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 48,
+      "id": 14371,
+      "boss": "Kresh",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 51,
+      "id": 14121,
+      "boss": "Skum",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 52,
+      "id": 14743,
+      "boss": "Skum",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 53,
+      "id": 15893,
+      "boss": "Skum",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 54,
+      "id": 9767,
+      "boss": "Lord Serpentis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 55,
+      "id": 15115,
+      "boss": "Lord Serpentis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 56,
+      "id": 15307,
+      "boss": "Lord Serpentis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 57,
+      "id": 11981,
+      "boss": "Verdan the Everliving",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 58,
+      "id": 14374,
+      "boss": "Verdan the Everliving",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 59,
+      "id": 15329,
+      "boss": "Verdan the Everliving",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 60,
+      "id": 12053,
+      "boss": "Mutanus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 61,
+      "id": 15333,
+      "boss": "Mutanus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "wailing-caverns",
+      "row": 62,
+      "id": 15503,
+      "boss": "Mutanus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 2,
+      "id": 6545,
+      "boss": "Rethilgore",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 5,
+      "id": 2988,
+      "boss": "Razorclaw the Butcher",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 6,
+      "id": 4575,
+      "boss": "Razorclaw the Butcher",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 9,
+      "id": 3193,
+      "boss": "Baron Silverlaine",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 12,
+      "id": 6571,
+      "boss": "Commander Springvale",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 13,
+      "id": 14173,
+      "boss": "Commander Springvale",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 15,
+      "id": 1483,
+      "boss": "Odo the Blindwatcher",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 17,
+      "id": 6642,
+      "boss": "Odo the Blindwatcher",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 19,
+      "id": 5943,
+      "boss": "Fenrus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 20,
+      "id": 15223,
+      "boss": "Fenrus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 21,
+      "id": 1935,
+      "boss": "Wolf Master Nandos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 25,
+      "id": 6552,
+      "boss": "Wolf Master Nandos",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 26,
+      "id": 9814,
+      "boss": "Wolf Master Nandos",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 29,
+      "id": 6382,
+      "boss": "Archmage Arugal",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 30,
+      "id": 3647,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 31,
+      "id": 14171,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 33,
+      "id": 2981,
+      "boss": "Bleak Worg",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 34,
+      "id": 2984,
+      "boss": "Shadowfang Moonwalker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 35,
+      "id": 3184,
+      "boss": "Haunted Servitor",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 36,
+      "id": 3198,
+      "boss": "Shadowfang Darksoul",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 37,
+      "id": 3740,
+      "boss": "Tormented Officer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 38,
+      "id": 6381,
+      "boss": "Lupine Horror",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 39,
+      "id": 6563,
+      "boss": "Shadowfang Whitescalp",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 40,
+      "id": 6578,
+      "boss": "Shadowfang Ragetooth",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 41,
+      "id": 9782,
+      "boss": "Shadowfang Ragetooth",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 42,
+      "id": 9805,
+      "boss": "Lupine Horror",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 43,
+      "id": 9813,
+      "boss": "Son of Arugal",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 44,
+      "id": 15222,
+      "boss": "Shadowfang Whitescalp",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 45,
+      "id": 15248,
+      "boss": "Shadowfang Whitescalp",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 53,
+      "id": 3194,
+      "boss": "Rethilgore",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 54,
+      "id": 2985,
+      "boss": "Rethilgore",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 55,
+      "id": 3212,
+      "boss": "Baron Silverlaine",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 56,
+      "id": 276631,
+      "boss": "Baron Silverlaine",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 57,
+      "id": 3212,
+      "boss": "Commander Springvale",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 58,
+      "id": 4707,
+      "boss": "Commander Springvale",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 59,
+      "id": 3067,
+      "boss": "Odo the Blindwatcher",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 60,
+      "id": 6567,
+      "boss": "Odo the Blindwatcher",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 61,
+      "id": 9802,
+      "boss": "Odo the Blindwatcher",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 62,
+      "id": 4064,
+      "boss": "Fenrus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 63,
+      "id": 9804,
+      "boss": "Fenrus the Devourer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 64,
+      "id": 2292,
+      "boss": "Wolf Master Nandos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 65,
+      "id": 3212,
+      "boss": "Wolf Master Nandos",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 66,
+      "id": 6605,
+      "boss": "Archmage Arugal",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 67,
+      "id": 9802,
+      "boss": "Archmage Arugal",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 68,
+      "id": 9809,
+      "boss": "Archmage Arugal",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "shadowfang-keep",
+      "row": 69,
+      "id": 9829,
+      "boss": "Archmage Arugal",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 3,
+      "id": 14165,
+      "boss": "Ghamoo-ra",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 4,
+      "id": 15311,
+      "boss": "Ghamoo-ra",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 8,
+      "id": 14749,
+      "boss": "Lady Sarevess",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 9,
+      "id": 3039,
+      "boss": "Lady Sarevess",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 10,
+      "id": 15333,
+      "boss": "Lady Sarevess",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 13,
+      "id": 2879,
+      "boss": "Geilhast",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 15,
+      "id": 9781,
+      "boss": "Geilhast",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 16,
+      "id": 9771,
+      "boss": "Geilhast",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 17,
+      "id": 14376,
+      "boss": "Geilhast",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 18,
+      "id": 15259,
+      "boss": "Geilhast",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 22,
+      "id": 252513,
+      "boss": "Old Serra'kis",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 26,
+      "id": 2072,
+      "boss": "Twilight Lord Kelris",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 27,
+      "id": 10287,
+      "boss": "Twilight Lord Kelris",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 32,
+      "id": 14373,
+      "boss": "Old Serra'kis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 33,
+      "id": 1454,
+      "boss": "Aku'mai Snapjaw",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 34,
+      "id": 3415,
+      "boss": "Twilight Shadowmage",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 35,
+      "id": 14162,
+      "boss": "Blackfathom Sea Witch",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 36,
+      "id": 14179,
+      "boss": "Blackfathom Sea Witch",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 37,
+      "id": 14182,
+      "boss": "Twilight Loreseeker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 38,
+      "id": 14186,
+      "boss": "Aku'mai Snapjaw",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 39,
+      "id": 14187,
+      "boss": "Barbed Crustacean",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 40,
+      "id": 14562,
+      "boss": "Fallenroot Shadowstalker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 41,
+      "id": 14746,
+      "boss": "Murkshallow Snapclaw",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 42,
+      "id": 15122,
+      "boss": "Fallenroot Hellcaller",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 43,
+      "id": 15126,
+      "boss": "Twilight Elementalist",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 44,
+      "id": 252513,
+      "boss": "Geilhast",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 45,
+      "id": 1454,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 46,
+      "id": 3415,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 49,
+      "id": 14163,
+      "boss": "Lady Sarevess",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 50,
+      "id": 252455,
+      "boss": "Geilhast",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 51,
+      "id": 252456,
+      "boss": "Geilhast",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 52,
+      "id": 252512,
+      "boss": "Geilhast",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 53,
+      "id": 252514,
+      "boss": "Geilhast",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 54,
+      "id": 252515,
+      "boss": "Geilhast",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 55,
+      "id": 1486,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 56,
+      "id": 2271,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 57,
+      "id": 3413,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 58,
+      "id": 3414,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 59,
+      "id": 3416,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 60,
+      "id": 3417,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 61,
+      "id": 14163,
+      "boss": "Lorgus Jett",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 62,
+      "id": 252455,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 63,
+      "id": 252456,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 64,
+      "id": 252512,
+      "boss": "Lorgus Jett",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 65,
+      "id": 14163,
+      "boss": "Old Serra'kis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 66,
+      "id": 252455,
+      "boss": "Old Serra'kis",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 67,
+      "id": 252456,
+      "boss": "Old Serra'kis",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 68,
+      "id": 14163,
+      "boss": "Twilight Lord Kelris",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 69,
+      "id": 252455,
+      "boss": "Twilight Lord Kelris",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 70,
+      "id": 252456,
+      "boss": "Twilight Lord Kelris",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 71,
+      "id": 252512,
+      "boss": "Twilight Lord Kelris",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 73,
+      "id": 252455,
+      "boss": "Aku'mai",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 74,
+      "id": 252456,
+      "boss": "Aku'mai",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "row": 75,
+      "id": 252512,
+      "boss": "Aku'mai",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 2,
+      "id": 274092,
+      "boss": "Kam Deepfury",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 4,
+      "id": 9798,
+      "boss": "Hamhock",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 5,
+      "id": 11983,
+      "boss": "Hamhock",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 7,
+      "id": 9805,
+      "boss": "Dextren Ward",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 9,
+      "id": 3066,
+      "boss": "Defias Inmate",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 10,
+      "id": 6578,
+      "boss": "Defias Inmate",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 11,
+      "id": 6587,
+      "boss": "Defias Inmate",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 12,
+      "id": 15269,
+      "boss": "Defias Inmate",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 24,
+      "id": 9802,
+      "boss": "Targorr the Dread",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 25,
+      "id": 252455,
+      "boss": "Dextren Ward",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 26,
+      "id": 252456,
+      "boss": "Dextren Ward",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 27,
+      "id": 252512,
+      "boss": "Dextren Ward",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 28,
+      "id": 9802,
+      "boss": "Kam Deepfury",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 29,
+      "id": 252455,
+      "boss": "Kam Deepfury",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 30,
+      "id": 252456,
+      "boss": "Kam Deepfury",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 31,
+      "id": 252512,
+      "boss": "Kam Deepfury",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 32,
+      "id": 252512,
+      "boss": "Hamhock",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 33,
+      "id": 4716,
+      "boss": "Bazil Thredd",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 34,
+      "id": 252455,
+      "boss": "Bazil Thredd",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 35,
+      "id": 252456,
+      "boss": "Bazil Thredd",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "the-stockade",
+      "row": 36,
+      "id": 252512,
+      "boss": "Bazil Thredd",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 1,
+      "id": 9861,
+      "boss": "Mekgineer Thermaplugg",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 2,
+      "id": 5214,
+      "boss": "Mechano-Flamewalker",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 3,
+      "id": 6613,
+      "boss": "Mechanized Sentry",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 16,
+      "id": 9461,
+      "boss": "Mekgineer Thermaplugg",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 17,
+      "id": 6400,
+      "boss": "Grubbis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 18,
+      "id": 6407,
+      "boss": "Grubbis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 19,
+      "id": 12039,
+      "boss": "Grubbis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 20,
+      "id": 15928,
+      "boss": "Grubbis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 25,
+      "id": 4716,
+      "boss": "Grubbis",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 26,
+      "id": 9485,
+      "boss": "Grubbis",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 27,
+      "id": 9486,
+      "boss": "Grubbis",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 28,
+      "id": 9510,
+      "boss": "Grubbis",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 29,
+      "id": 6388,
+      "boss": "Viscous Fallout",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 30,
+      "id": 7330,
+      "boss": "Viscous Fallout",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 31,
+      "id": 4073,
+      "boss": "Electrocutioner 6000",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 32,
+      "id": 4716,
+      "boss": "Electrocutioner 6000",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 33,
+      "id": 7330,
+      "boss": "Electrocutioner 6000",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 34,
+      "id": 9510,
+      "boss": "Electrocutioner 6000",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 35,
+      "id": 4716,
+      "boss": "Crowd Pummeler 9-60",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 36,
+      "id": 5007,
+      "boss": "Crowd Pummeler 9-60",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 37,
+      "id": 6396,
+      "boss": "Crowd Pummeler 9-60",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 38,
+      "id": 9819,
+      "boss": "Crowd Pummeler 9-60",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 39,
+      "id": 10408,
+      "boss": "Crowd Pummeler 9-60",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 40,
+      "id": 15928,
+      "boss": "Crowd Pummeler 9-60",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "gnomeregan",
+      "row": 41,
+      "id": 4717,
+      "boss": "Mekgineer Thermaplugg",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 15,
+      "id": 1488,
+      "boss": "Roogug",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 16,
+      "id": 1727,
+      "boss": "Roogug",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 17,
+      "id": 1976,
+      "boss": "Roogug",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 18,
+      "id": 2264,
+      "boss": "Roogug",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 19,
+      "id": 4438,
+      "boss": "Roogug",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 20,
+      "id": 252512,
+      "boss": "Roogug",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 23,
+      "id": 252455,
+      "boss": "Aggem Thorncurse",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 24,
+      "id": 252456,
+      "boss": "Aggem Thorncurse",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 25,
+      "id": 252512,
+      "boss": "Aggem Thorncurse",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 26,
+      "id": 252512,
+      "boss": "Death Speaker Jargba",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 29,
+      "id": 1975,
+      "boss": "Agathelos the Raging",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 30,
+      "id": 252455,
+      "boss": "Agathelos the Raging",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 31,
+      "id": 252512,
+      "boss": "Agathelos the Raging",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 32,
+      "id": 252455,
+      "boss": "Charlga Razorflank",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 33,
+      "id": 252456,
+      "boss": "Charlga Razorflank",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "razorfen-kraul",
+      "row": 34,
+      "id": 252512,
+      "boss": "Charlga Razorflank",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 2,
+      "id": 2080,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 3,
+      "id": 3197,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 4,
+      "id": 3202,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 5,
+      "id": 6617,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 6,
+      "id": 9837,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 7,
+      "id": 15286,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 10,
+      "id": 252515,
+      "boss": "Bloodmage Thalnos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 11,
+      "id": 4065,
+      "boss": "Bloodmage Thalnos",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 15,
+      "id": 15285,
+      "boss": "Anguished Dead",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 22,
+      "id": 7711,
+      "boss": "Arcanist Doan",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 23,
+      "id": 7712,
+      "boss": "Arcanist Doan",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 40,
+      "id": 10328,
+      "boss": "Interrogator Vishas",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 41,
+      "id": 15928,
+      "boss": "Interrogator Vishas",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 42,
+      "id": 252455,
+      "boss": "Interrogator Vishas",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 43,
+      "id": 252456,
+      "boss": "Interrogator Vishas",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 44,
+      "id": 10328,
+      "boss": "Bloodmage Thalnos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 45,
+      "id": 252455,
+      "boss": "Bloodmage Thalnos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 46,
+      "id": 10328,
+      "boss": "Houndmaster Loksey",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 47,
+      "id": 15928,
+      "boss": "Houndmaster Loksey",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 48,
+      "id": 252512,
+      "boss": "Houndmaster Loksey",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 49,
+      "id": 9899,
+      "boss": "Arcanist Doan",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 50,
+      "id": 274294,
+      "boss": "Arcanist Doan",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 51,
+      "id": 9290,
+      "boss": "Herod",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 52,
+      "id": 9899,
+      "boss": "Herod",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 53,
+      "id": 10328,
+      "boss": "Herod",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 54,
+      "id": 7482,
+      "boss": "High Inquisitor Fairbanks",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 55,
+      "id": 9290,
+      "boss": "High Inquisitor Fairbanks",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 56,
+      "id": 9930,
+      "boss": "High Inquisitor Fairbanks",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 57,
+      "id": 10328,
+      "boss": "High Inquisitor Fairbanks",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 58,
+      "id": 7332,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 59,
+      "id": 7468,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 60,
+      "id": 7482,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 61,
+      "id": 7552,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 62,
+      "id": 9290,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 63,
+      "id": 9899,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 64,
+      "id": 9930,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 65,
+      "id": 10088,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 66,
+      "id": 10328,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 67,
+      "id": 11987,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "row": 68,
+      "id": 7495,
+      "boss": "High Inquisitor Whitemane",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 0,
+      "id": 9387,
+      "boss": "Revelosh",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 1,
+      "id": 9388,
+      "boss": "Revelosh",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 2,
+      "id": 9389,
+      "boss": "Revelosh",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 3,
+      "id": 9390,
+      "boss": "Revelosh",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 4,
+      "id": 9399,
+      "boss": "The Lost Dwarves",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "uldaman",
+      "row": 13,
+      "id": 9409,
+      "boss": "Ironaya",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 14,
+      "id": 9410,
+      "boss": "Ancient Stone Keeper",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 25,
+      "id": 11118,
+      "boss": "Archaedas",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 26,
+      "id": 7556,
+      "boss": "Ironaya",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 27,
+      "id": 9899,
+      "boss": "Ironaya",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 28,
+      "id": 9973,
+      "boss": "Ironaya",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 29,
+      "id": 12030,
+      "boss": "Ironaya",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "uldaman",
+      "row": 30,
+      "id": 7482,
+      "boss": "Obsidian Sentinel",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 31,
+      "id": 9384,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 32,
+      "id": 9393,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 33,
+      "id": 9396,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 34,
+      "id": 9420,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 35,
+      "id": 9424,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 36,
+      "id": 9425,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 37,
+      "id": 9426,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 38,
+      "id": 9427,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 39,
+      "id": 9428,
+      "boss": "Obsidian Sentinel",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "uldaman",
+      "row": 40,
+      "id": 9431,
+      "boss": "Obsidian Sentinel",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 41,
+      "id": 9425,
+      "boss": "Ancient Stone Keeper",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 44,
+      "id": 9425,
+      "boss": "Grimlok",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "uldaman",
+      "row": 45,
+      "id": 10088,
+      "boss": "Grimlok",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "razorfen-downs",
+      "row": 2,
+      "id": 10777,
+      "boss": "Tuten'kash",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 0,
+      "id": 9243,
+      "boss": "Hydromancer Velratha",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 3,
+      "id": 9243,
+      "boss": "Antu'sul",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 6,
+      "id": 9640,
+      "boss": "Antu'sul",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 8,
+      "id": 9243,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 9,
+      "id": 9243,
+      "boss": "Witch Doctor Zum'rah",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 12,
+      "id": 9243,
+      "boss": "Nekrum Gutchewer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 13,
+      "id": 9243,
+      "boss": "Shadowpriest Sezz'ziz",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 18,
+      "id": 9243,
+      "boss": "Chief Ukorz Sandscalp",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 25,
+      "id": 9481,
+      "boss": "Hydromancer Velratha",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 26,
+      "id": 9512,
+      "boss": "Hydromancer Velratha",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 27,
+      "id": 14270,
+      "boss": "Gahz'rilla",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 30,
+      "id": 2040,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 31,
+      "id": 9480,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 32,
+      "id": 9482,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 33,
+      "id": 9511,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 34,
+      "id": 9512,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 36,
+      "id": 15166,
+      "boss": "Theka the Martyr",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 37,
+      "id": 15373,
+      "boss": "Theka the Martyr",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 39,
+      "id": 9480,
+      "boss": "Nekrum Gutchewer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 40,
+      "id": 9482,
+      "boss": "Nekrum Gutchewer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 41,
+      "id": 9511,
+      "boss": "Nekrum Gutchewer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 42,
+      "id": 14907,
+      "boss": "Nekrum Gutchewer",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 43,
+      "id": 14263,
+      "boss": "Chief Ukorz Sandscalp",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 44,
+      "id": 6440,
+      "boss": "Chief Ukorz Sandscalp",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 45,
+      "id": 9511,
+      "boss": "Chief Ukorz Sandscalp",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 46,
+      "id": 9512,
+      "boss": "Chief Ukorz Sandscalp",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 47,
+      "id": 5616,
+      "boss": "Hydromancer Velratha",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 48,
+      "id": 9483,
+      "boss": "Hydromancer Velratha",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 49,
+      "id": 5616,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 50,
+      "id": 9483,
+      "boss": "Theka the Martyr",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "zul-farrak",
+      "row": 51,
+      "id": 5616,
+      "boss": "Chief Ukorz Sandscalp",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "maraudon",
+      "row": 26,
+      "id": 14960,
+      "boss": "Landslide",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "maraudon",
+      "row": 27,
+      "id": 15642,
+      "boss": "Landslide",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "maraudon",
+      "row": 28,
+      "id": 14948,
+      "boss": "Rotgrip",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "maraudon",
+      "row": 29,
+      "id": 15637,
+      "boss": "Rotgrip",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "maraudon",
+      "row": 30,
+      "id": 14904,
+      "boss": "Princess Theradras",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "maraudon",
+      "row": 31,
+      "id": 14922,
+      "boss": "Princess Theradras",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "sunken-temple",
+      "row": 2,
+      "id": 10800,
+      "boss": "Atal'alarion",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "sunken-temple",
+      "row": 9,
+      "id": 10110,
+      "boss": "Jammal'an the Prophet",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "sunken-temple",
+      "row": 10,
+      "id": 10110,
+      "boss": "Shade of Eranikus",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "sunken-temple",
+      "row": 11,
+      "id": 10167,
+      "boss": "Shade of Eranikus",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 4,
+      "id": 11630,
+      "boss": "Lord Roccor",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 17,
+      "id": 11764,
+      "boss": "Lord Incendius",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 18,
+      "id": 11765,
+      "boss": "Lord Incendius",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 19,
+      "id": 11766,
+      "boss": "Lord Incendius",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 20,
+      "id": 11767,
+      "boss": "Lord Incendius",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 43,
+      "id": 11735,
+      "boss": "Hurley Blackbreath",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 44,
+      "id": 18043,
+      "boss": "Hurley Blackbreath",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 45,
+      "id": 18044,
+      "boss": "Hurley Blackbreath",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 46,
+      "id": 22275,
+      "boss": "Hurley Blackbreath",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 50,
+      "id": 2662,
+      "boss": "Ribbly Screwspigot",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 51,
+      "id": 2663,
+      "boss": "Ribbly Screwspigot",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 52,
+      "id": 11742,
+      "boss": "Ribbly Screwspigot",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 64,
+      "id": 22206,
+      "boss": "Princess Moira Bronzebeard",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 72,
+      "id": 11934,
+      "boss": "Emperor Dagran Thaurissan",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 73,
+      "id": 21524,
+      "boss": "Emperor Dagran Thaurissan",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 76,
+      "id": 10193,
+      "boss": "Houndmaster Grebmar",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 81,
+      "id": 10096,
+      "boss": "Ring of Law",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 99,
+      "id": 10096,
+      "boss": "Fineous Darkvire",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 100,
+      "id": 10198,
+      "boss": "Fineous Darkvire",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 101,
+      "id": 4500,
+      "boss": "The Vault",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 102,
+      "id": 11920,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 103,
+      "id": 11923,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 104,
+      "id": 11926,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 105,
+      "id": 11929,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 106,
+      "id": 12528,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 107,
+      "id": 12550,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 112,
+      "id": 10096,
+      "boss": "The Vault",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 113,
+      "id": 10198,
+      "boss": "The Vault",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 114,
+      "id": 10096,
+      "boss": "Bael'Gar",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 116,
+      "id": 10096,
+      "boss": "Phalanx",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 117,
+      "id": 12791,
+      "boss": "Plugger Spazzring",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 118,
+      "id": 10374,
+      "boss": "Princess Moira Bronzebeard",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 122,
+      "id": 12527,
+      "boss": "The Vault",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 123,
+      "id": 12547,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 124,
+      "id": 12552,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 125,
+      "id": 12531,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 126,
+      "id": 12532,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 127,
+      "id": 12535,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 128,
+      "id": 12542,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 129,
+      "id": 12546,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 130,
+      "id": 12549,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 131,
+      "id": 12551,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 132,
+      "id": 12555,
+      "boss": "The Vault",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-depths",
+      "row": 133,
+      "id": 12793,
+      "boss": "Plugger Spazzring",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 10,
+      "id": 12654,
+      "boss": "Shadow Hunter Vosh'gajin",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 17,
+      "id": 21524,
+      "boss": "War Master Voone",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 24,
+      "id": 13258,
+      "boss": "Urok Doomhowl",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 50,
+      "id": 10374,
+      "boss": "Highlord Omokk",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 51,
+      "id": 10374,
+      "boss": "War Master Voone",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 52,
+      "id": 10374,
+      "boss": "Halycon",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 53,
+      "id": 13002,
+      "boss": "Halycon",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 54,
+      "id": 10374,
+      "boss": "Overlord Wyrmthalak",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 56,
+      "id": 10374,
+      "boss": "Pyroguard Emberseer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 57,
+      "id": 16669,
+      "boss": "Warchief Rend Blackhand",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 65,
+      "id": 12926,
+      "boss": "Pyroguard Emberseer",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 79,
+      "id": 12952,
+      "boss": "Warchief Rend Blackhand",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 80,
+      "id": 12953,
+      "boss": "Warchief Rend Blackhand",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 81,
+      "id": 12960,
+      "boss": "Warchief Rend Blackhand",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "blackrock-spire",
+      "row": 82,
+      "id": 22225,
+      "boss": "Warchief Rend Blackhand",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 2,
+      "id": 18319,
+      "boss": "Zevrim Thornhoof",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 23,
+      "id": 22206,
+      "boss": "Illyanna Ravenoak",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 33,
+      "id": 21525,
+      "boss": "Prince Tortheldrin",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 40,
+      "id": 18483,
+      "boss": "Cho'Rush the Observer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 41,
+      "id": 18485,
+      "boss": "Cho'Rush the Observer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 50,
+      "id": 4500,
+      "boss": "Captain Kromcrush",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 81,
+      "id": 18382,
+      "boss": "Prince Tortheldrin",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 91,
+      "id": 18484,
+      "boss": "Cho'Rush the Observer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "dire-maul",
+      "row": 92,
+      "id": 18490,
+      "boss": "Cho'Rush the Observer",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 9,
+      "id": 13377,
+      "boss": "Cannon Master Willey",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "stratholme",
+      "row": 12,
+      "id": 21524,
+      "boss": "Cannon Master Willey",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "stratholme",
+      "row": 17,
+      "id": 13386,
+      "boss": "Archivist Galford",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "stratholme",
+      "row": 18,
+      "id": 13387,
+      "boss": "Archivist Galford",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "stratholme",
+      "row": 20,
+      "id": 22206,
+      "boss": "Archivist Galford",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "stratholme",
+      "row": 67,
+      "id": 10374,
+      "boss": "The Unforgiven",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 68,
+      "id": 4500,
+      "boss": "Malor the Zealous",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "stratholme",
+      "row": 69,
+      "id": 10374,
+      "boss": "Malor the Zealous",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 70,
+      "id": 18745,
+      "boss": "Malor the Zealous",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 71,
+      "id": 10374,
+      "boss": "Archivist Galford",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 72,
+      "id": 10374,
+      "boss": "Nerub'enkan",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 73,
+      "id": 13002,
+      "boss": "Nerub'enkan",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 74,
+      "id": 13002,
+      "boss": "Magistrate Barthilas",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 78,
+      "id": 13409,
+      "boss": "The Unforgiven",
+      "reason": "unresolvedSuffix"
+    },
+    {
+      "slug": "stratholme",
+      "row": 85,
+      "id": 13394,
+      "boss": "Skul",
+      "reason": "level"
+    },
+    {
+      "slug": "stratholme",
+      "row": 86,
+      "id": 13396,
+      "boss": "Skul",
+      "reason": "level"
+    },
+    {
+      "slug": "stratholme",
+      "row": 87,
+      "id": 13400,
+      "boss": "Timmy the Cruel",
+      "reason": "level"
+    },
+    {
+      "slug": "stratholme",
+      "row": 88,
+      "id": 13401,
+      "boss": "Timmy the Cruel",
+      "reason": "level"
+    },
+    {
+      "slug": "stratholme",
+      "row": 89,
+      "id": 13402,
+      "boss": "Timmy the Cruel",
+      "reason": "level"
+    },
+    {
+      "slug": "stratholme",
+      "row": 90,
+      "id": 18742,
+      "boss": "Malor the Zealous",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "stratholme",
+      "row": 117,
+      "id": 13397,
+      "boss": "Stonespine",
+      "reason": "level"
+    },
+    {
+      "slug": "stratholme",
+      "row": 118,
+      "id": 13399,
+      "boss": "Stonespine",
+      "reason": "level"
+    },
+    {
+      "slug": "scholomance",
+      "row": 21,
+      "id": 22206,
+      "boss": "Lorekeeper Polkelt",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scholomance",
+      "row": 36,
+      "id": 21525,
+      "boss": "Darkmaster Gandling",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "scholomance",
+      "row": 37,
+      "id": 10374,
+      "boss": "Kirtonos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 38,
+      "id": 13002,
+      "boss": "Kirtonos",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 39,
+      "id": 10374,
+      "boss": "Vectus",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 40,
+      "id": 10374,
+      "boss": "Instructor Malicia",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 41,
+      "id": 10374,
+      "boss": "Doctor Theolen Krastinov",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 42,
+      "id": 13002,
+      "boss": "Doctor Theolen Krastinov",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 43,
+      "id": 10374,
+      "boss": "The Ravenian",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 44,
+      "id": 10374,
+      "boss": "Lady Illucia Barov",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "scholomance",
+      "row": 49,
+      "id": 14543,
+      "boss": "Jandice Barov",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 3,
+      "id": 5071,
+      "boss": "Faldrim Anvilmar",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 4,
+      "id": 6543,
+      "boss": "Faldrim Anvilmar",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 5,
+      "id": 9765,
+      "boss": "Faldrim Anvilmar",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 8,
+      "id": 2632,
+      "boss": "Plunder",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 9,
+      "id": 6268,
+      "boss": "Plunder",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 10,
+      "id": 9764,
+      "boss": "Plunder",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 13,
+      "id": 6541,
+      "boss": "Durgen Dirgehammer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 14,
+      "id": 9748,
+      "boss": "Durgen Dirgehammer",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 15,
+      "id": 3651,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 16,
+      "id": 6539,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 17,
+      "id": 6548,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 18,
+      "id": 15933,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 22,
+      "id": 6554,
+      "boss": "Faldrim Anvilmar",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 23,
+      "id": 4569,
+      "boss": "Magmatus",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 24,
+      "id": 3205,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 25,
+      "id": 6557,
+      "boss": "Tunnel Rat Digger",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "hall-of-thanes",
+      "row": 26,
+      "id": 9756,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 2,
+      "id": 286978,
+      "boss": "Witherfang",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 3,
+      "id": 286979,
+      "boss": "Witherfang",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 4,
+      "id": 2974,
+      "boss": "Witherfang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 5,
+      "id": 3036,
+      "boss": "Witherfang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 6,
+      "id": 6542,
+      "boss": "Witherfang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 7,
+      "id": 9749,
+      "boss": "Witherfang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 8,
+      "id": 9779,
+      "boss": "Witherfang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 9,
+      "id": 15926,
+      "boss": "Witherfang",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 13,
+      "id": 286978,
+      "boss": "The Abandoned",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 14,
+      "id": 9757,
+      "boss": "The Abandoned",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 15,
+      "id": 5071,
+      "boss": "The Abandoned",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 16,
+      "id": 6541,
+      "boss": "The Abandoned",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 20,
+      "id": 286979,
+      "boss": "Viktor the Vile",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 21,
+      "id": 2970,
+      "boss": "Viktor the Vile",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 22,
+      "id": 2977,
+      "boss": "Viktor the Vile",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 23,
+      "id": 4570,
+      "boss": "Viktor the Vile",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 24,
+      "id": 9763,
+      "boss": "Viktor the Vile",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 25,
+      "id": 9785,
+      "boss": "Viktor the Vile",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 28,
+      "id": 286977,
+      "boss": "Bjork",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 29,
+      "id": 3645,
+      "boss": "Bjork",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 30,
+      "id": 4571,
+      "boss": "Bjork",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 31,
+      "id": 5207,
+      "boss": "Bjork",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 32,
+      "id": 6542,
+      "boss": "Bjork",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 33,
+      "id": 6545,
+      "boss": "Bjork",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 37,
+      "id": 286977,
+      "boss": "Rath'mael",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 38,
+      "id": 6542,
+      "boss": "Rath'mael",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 39,
+      "id": 9748,
+      "boss": "Rath'mael",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 40,
+      "id": 9764,
+      "boss": "Rath'mael",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 41,
+      "id": 2079,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 42,
+      "id": 2976,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 43,
+      "id": 2978,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 44,
+      "id": 2980,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 45,
+      "id": 3196,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 46,
+      "id": 3652,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 47,
+      "id": 4569,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 48,
+      "id": 4701,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 49,
+      "id": 5212,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 50,
+      "id": 6380,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 51,
+      "id": 6550,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 52,
+      "id": 6558,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 53,
+      "id": 9786,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 54,
+      "id": 15210,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 55,
+      "id": 15268,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 59,
+      "id": 4567,
+      "boss": "The Baron",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 60,
+      "id": 9764,
+      "boss": "The Baron",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 61,
+      "id": 15926,
+      "boss": "The Baron",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 63,
+      "id": 286980,
+      "boss": "The Abandoned",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 64,
+      "id": 6551,
+      "boss": "Viktor the Vile",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 66,
+      "id": 286980,
+      "boss": "Bjork",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 67,
+      "id": 3195,
+      "boss": "Verog the Dervish",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "row": 68,
+      "id": 6641,
+      "boss": "Lordaeron Captain",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "excavation-site",
+      "row": 3,
+      "id": 3067,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "excavation-site",
+      "row": 4,
+      "id": 4715,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "excavation-site",
+      "row": 5,
+      "id": 9799,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "excavation-site",
+      "row": 6,
+      "id": 9807,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 6,
+      "id": 4714,
+      "boss": "Unstable Sentinel",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 7,
+      "id": 6407,
+      "boss": "Unstable Sentinel",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 8,
+      "id": 720,
+      "boss": "Atrexis the Grave Knight",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 13,
+      "id": 3045,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 14,
+      "id": 3210,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 15,
+      "id": 4711,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 16,
+      "id": 6615,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 17,
+      "id": 7366,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 18,
+      "id": 9791,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 19,
+      "id": 9841,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "row": 20,
+      "id": 15934,
+      "boss": "",
+      "reason": "outsideCatalog"
+    },
+    {
+      "slug": "alcaz-prison",
+      "row": 8,
+      "id": 287021,
+      "boss": "",
+      "reason": "missingBoss"
+    },
+    {
+      "slug": "alcaz-prison",
+      "row": 9,
+      "id": 287021,
+      "boss": "Trash",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "blackmaw-hold",
+      "row": 3,
+      "id": 280080,
+      "boss": "Moontouched Wanderer",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "blackmaw-hold",
+      "row": 4,
+      "id": 287036,
+      "boss": "Legashi Ritualist",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackmaw-hold",
+      "row": 14,
+      "id": 287036,
+      "boss": "Trash mobs",
+      "reason": "bossOrZone"
+    },
+    {
+      "slug": "blackmaw-hold",
+      "row": 15,
+      "id": 280079,
+      "boss": "Moontouched Wanderer",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "the-drowned-city",
+      "row": 12,
+      "id": 286649,
+      "boss": "Gill",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "the-drowned-city",
+      "row": 13,
+      "id": 286646,
+      "boss": "Gill",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "kroldok-stronghold",
+      "row": 5,
+      "id": 275001,
+      "boss": "War Handler Ashka",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "kroldok-stronghold",
+      "row": 8,
+      "id": 286430,
+      "boss": "Bossman Toof",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "kroldok-stronghold",
+      "row": 9,
+      "id": 286429,
+      "boss": "Bossman Toof",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "kroldok-stronghold",
+      "row": 10,
+      "id": 275009,
+      "boss": "Overlord Mugg",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "kroldok-stronghold",
+      "row": 11,
+      "id": 275007,
+      "boss": "Overlord Mugg",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 2,
+      "id": 280011,
+      "boss": "Titanosaur",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 3,
+      "id": 280019,
+      "boss": "Thunderhoof",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 4,
+      "id": 280013,
+      "boss": "Izha'Rel and Tor'Rel",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 8,
+      "id": 280023,
+      "boss": "Nanaya",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 10,
+      "id": 280014,
+      "boss": "Izha'Rel and Tor'Rel",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 13,
+      "id": 280012,
+      "boss": "Izha'Rel and Tor'Rel",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 16,
+      "id": 280015,
+      "boss": "Venomridge",
+      "reason": "noDrop"
+    },
+    {
+      "slug": "shapers-terrace",
+      "row": 17,
+      "id": 287037,
+      "boss": "Trash mobs",
+      "reason": "noDrop"
+    }
+  ],
+  "reconciled": [
+    {
+      "slug": "ragefire-chasm",
+      "previous": "Bazzalan",
+      "id": 14151,
+      "npcId": 11518,
+      "boss": "Jergosh the Invoker",
+      "url": "https://azeroth.wiki/forever/items/chanting-blade",
+      "sha256": "ae51c188848d3531eec8d8e28bd9de9181637535e8890833b6b5729f742560ba",
+      "observations": {
+        "neverff": [
+          1574,
+          4857
+        ],
+        "recorder": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "slug": "the-deadmines",
+      "previous": "Sneed",
+      "id": 1937,
+      "npcId": 642,
+      "boss": "Sneed's Shredder",
+      "url": "https://azeroth.wiki/forever/items/buzz-saw",
+      "sha256": "b849470a107a4ad282b62bffd6dd0ecc1aea244a7555060a175dd5f1748cdbb2",
+      "observations": {
+        "recorder": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "slug": "the-deadmines",
+      "previous": "Sneed",
+      "id": 2169,
+      "npcId": 642,
+      "boss": "Sneed's Shredder",
+      "url": "https://azeroth.wiki/forever/items/buzzer-blade",
+      "sha256": "f48d98346acabff4f1d1c26c2a0f1e823a06ad4cce625b84ad31f534a4703460",
+      "encounter": "https://azeroth.wiki/forever/dungeons/the-deadmines/sneed#tab=loot"
+    },
+    {
+      "slug": "the-deadmines",
+      "previous": "Sneed",
+      "id": 285292,
+      "npcId": 642,
+      "boss": "Sneed's Shredder",
+      "url": "https://azeroth.wiki/forever/items/dull-sawblade",
+      "sha256": "48c85bb504a457ceb4684dab4588a626d491d81223eb0845694e839d2a456e6d",
+      "encounter": "https://azeroth.wiki/forever/dungeons/the-deadmines/sneed#tab=loot"
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "previous": "Geilhast",
+      "id": 273840,
+      "npcId": 6243,
+      "boss": "Gelihast",
+      "url": "https://azeroth.wiki/forever/items/cursed-murloc-eye",
+      "sha256": "625291d194831275aa1ffb19e567d3e852c8ef51d0f6731824a606ac04a45699",
+      "observations": {
+        "neverff": [
+          1893,
+          6011
+        ],
+        "recorder": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "previous": "Geilhast",
+      "id": 6906,
+      "npcId": 6243,
+      "boss": "Gelihast",
+      "url": "https://azeroth.wiki/forever/items/algae-fists",
+      "sha256": "95a9e745d26e2c20206eed5789de6a5c7c81f4300ae5fcd4b8aea0836dc50c1a",
+      "observations": {
+        "neverff": [
+          1845,
+          6011
+        ],
+        "recorder": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "previous": "Geilhast",
+      "id": 6905,
+      "npcId": 6243,
+      "boss": "Gelihast",
+      "url": "https://azeroth.wiki/forever/items/reef-axe",
+      "sha256": "2e54b896e72489673c167e0263e42dd02dae9a8439b4ef0cc4ed290abf1bda6e",
+      "observations": {
+        "neverff": [
+          1905,
+          6011
+        ],
+        "recorder": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "slug": "scarlet-monastery",
+      "previous": "High Inquisitor Whitemane",
+      "id": 7726,
+      "npcId": 3976,
+      "boss": "Scarlet Commander Mograine",
+      "url": "https://azeroth.wiki/forever/items/aegis-of-the-scarlet-commander",
+      "sha256": "dac1a9a2362999c0e212c732cdfc2856763ae4e892b4b0d819d1f800e3a2503b",
+      "encounter": "https://azeroth.wiki/forever/dungeons/scarlet-monastery/high-inquisitor-whitemane#tab=loot"
+    },
+    {
+      "slug": "scarlet-monastery",
+      "previous": "High Inquisitor Whitemane",
+      "id": 7723,
+      "npcId": 3976,
+      "boss": "Scarlet Commander Mograine",
+      "url": "https://azeroth.wiki/forever/items/mograine-s-might",
+      "sha256": "65dc701cb8bf564bb8fc0cfeb65c6ff8d3dca5f8c1462a7259332f060520eed5",
+      "observations": {
+        "neverff": [
+          1179,
+          4697
+        ],
+        "recorder": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "slug": "scarlet-monastery",
+      "previous": "High Inquisitor Whitemane",
+      "id": 7724,
+      "npcId": 3976,
+      "boss": "Scarlet Commander Mograine",
+      "url": "https://azeroth.wiki/forever/items/gauntlets-of-divinity",
+      "sha256": "eb2b44c4d6aa40a6f7a01c832da8099c90109d6de673c7f503a44fd5d468f52b",
+      "observations": {
+        "neverff": [
+          1184,
+          4697
+        ]
+      }
+    },
+    {
+      "slug": "scarlet-monastery",
+      "previous": "High Inquisitor Whitemane",
+      "id": 10330,
+      "npcId": 3976,
+      "boss": "Scarlet Commander Mograine",
+      "url": "https://azeroth.wiki/forever/items/scarlet-leggings",
+      "sha256": "40cd0f23e3370770e3b7b44e86561e47d10f5b034cafe769476fd870046875cc",
+      "observations": {
+        "neverff": [
+          1094,
+          4697
+        ],
+        "recorder": [
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "slug": "uldaman",
+      "previous": "The Lost Dwarves",
+      "id": 9400,
+      "npcId": 6906,
+      "boss": "Baelog",
+      "url": "https://azeroth.wiki/forever/items/baelog-s-shortbow",
+      "sha256": "5e832236ff0b83a29572d21bfbcae4b3617ed9af4e259c87c32e61205d4d762d",
+      "friendly": [
+        "alliance"
+      ],
+      "observations": {
+        "neverff": [
+          315,
+          766
+        ]
+      }
+    },
+    {
+      "slug": "uldaman",
+      "previous": "The Lost Dwarves",
+      "id": 9401,
+      "npcId": 6906,
+      "boss": "Baelog",
+      "url": "https://azeroth.wiki/forever/items/nordic-longshank",
+      "sha256": "6ef5d24d57206170c955ae03bebe1822f8c2bed11ddf9f7cd7fc7f7c9c936c47",
+      "friendly": [
+        "alliance"
+      ],
+      "observations": {
+        "neverff": [
+          371,
+          766
+        ]
+      }
+    },
+    {
+      "slug": "uldaman",
+      "previous": "The Lost Dwarves",
+      "id": 9394,
+      "npcId": 6907,
+      "boss": "Eric \\\"The Swift\\\"",
+      "url": "https://azeroth.wiki/forever/items/horned-viking-helmet",
+      "sha256": "4315771cb78017c480fdab99acddb78a28ef775cbf26a04a0b753b61780f9ceb",
+      "friendly": [
+        "alliance"
+      ]
+    },
+    {
+      "slug": "uldaman",
+      "previous": "The Lost Dwarves",
+      "id": 9398,
+      "npcId": 6907,
+      "boss": "Eric \\\"The Swift\\\"",
+      "url": "https://azeroth.wiki/forever/items/worn-running-boots",
+      "sha256": "7e21613208d649f68fba8252b544d01b7a0c65a931b6f3fd9930f0f4580676af",
+      "friendly": [
+        "alliance"
+      ]
+    },
+    {
+      "slug": "uldaman",
+      "previous": "The Lost Dwarves",
+      "id": 9403,
+      "npcId": 6908,
+      "boss": "Olaf",
+      "url": "https://azeroth.wiki/forever/items/battered-viking-shield",
+      "sha256": "2c685bbe30a3e3fede0e842de416e7f11cb74998fac50b31046bcdb1bb89a817",
+      "friendly": [
+        "alliance"
+      ]
+    },
+    {
+      "slug": "uldaman",
+      "previous": "The Lost Dwarves",
+      "id": 9404,
+      "npcId": 6908,
+      "boss": "Olaf",
+      "url": "https://azeroth.wiki/forever/items/olaf-s-all-purpose-shield",
+      "sha256": "0e394cd872a3bd8e53a8ddd570a609c1b38314496364c4b7dd7dbbf0bc09429f",
+      "friendly": [
+        "alliance"
+      ]
+    },
+    {
+      "slug": "sunken-temple",
+      "previous": "Jammal'an the Prophet",
+      "id": 10803,
+      "npcId": 5711,
+      "boss": "Ogom the Wretched",
+      "url": "https://azeroth.wiki/forever/items/blade-of-the-wretched",
+      "sha256": "d69cb6ba32283a6e592388a162a5f9ff593d4bab70ff9dd514c115240d7ed803",
+      "observations": {
+        "neverff": [
+          443,
+          1367
+        ]
+      }
+    },
+    {
+      "slug": "sunken-temple",
+      "previous": "Jammal'an the Prophet",
+      "id": 10804,
+      "npcId": 5711,
+      "boss": "Ogom the Wretched",
+      "url": "https://azeroth.wiki/forever/items/fist-of-the-damned",
+      "sha256": "0a74c17036b60f667de6dfca5e9ba9c9268528de636256cac49f2a0bff91892a",
+      "observations": {
+        "neverff": [
+          461,
+          1367
+        ]
+      }
+    },
+    {
+      "slug": "sunken-temple",
+      "previous": "Jammal'an the Prophet",
+      "id": 10805,
+      "npcId": 5711,
+      "boss": "Ogom the Wretched",
+      "url": "https://azeroth.wiki/forever/items/eater-of-the-dead",
+      "sha256": "cd2398349ce2e031890ec48f71dc1050e5440503ddfc61d9d96b553218f3e9ec",
+      "observations": {
+        "neverff": [
+          431,
+          1367
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Warder Stilgiss",
+      "id": 11755,
+      "npcId": 9042,
+      "boss": "Verek",
+      "url": "https://azeroth.wiki/forever/items/verek-s-collar",
+      "sha256": "f467315a3798a5d444afa6594dcd6d5aabde957813e3a48790656263ba9ca258"
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Warder Stilgiss",
+      "id": 22242,
+      "npcId": 9042,
+      "boss": "Verek",
+      "url": "https://azeroth.wiki/forever/items/verek-s-leash",
+      "sha256": "9387ef8480f276a45ae5df13988ef31f579abcb07dbe752b13e491f975baf781"
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11726,
+      "npcId": 9027,
+      "boss": "Gorosh the Dervish",
+      "url": "https://azeroth.wiki/forever/items/savage-gladiator-chain",
+      "sha256": "a673f0e78158d4c4bc8b352e3eafa9f20078d575efe0635ab09753871144ff0b",
+      "observations": {
+        "neverff": [
+          16,
+          215
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 22257,
+      "npcId": 9027,
+      "boss": "Gorosh the Dervish",
+      "url": "https://azeroth.wiki/forever/items/bloodclot-band",
+      "sha256": "4a4cd62332b00ff6f810b0ebbd1ae4ec4e7c57a7662efdee29d97f3e9804a4ed",
+      "observations": {
+        "neverff": [
+          72,
+          215
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 22266,
+      "npcId": 9027,
+      "boss": "Gorosh the Dervish",
+      "url": "https://azeroth.wiki/forever/items/flarethorn",
+      "sha256": "88758919f7b5ab7311df921a0a1a8cd27cea6a4f1422539cbfc2f5b63bcdb5a8",
+      "observations": {
+        "neverff": [
+          60,
+          215
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 22271,
+      "npcId": 9027,
+      "boss": "Gorosh the Dervish",
+      "url": "https://azeroth.wiki/forever/items/leggings-of-frenzied-magic",
+      "sha256": "95e2b3ebdaccb3d6ac626b63b46251a5f0d5cb317cb3fe2a40105f32348d1d35",
+      "observations": {
+        "neverff": [
+          65,
+          215
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11702,
+      "npcId": 9028,
+      "boss": "Grizzle",
+      "url": "https://azeroth.wiki/forever/items/grizzle-s-skinner",
+      "sha256": "0ca183e81e8b200d936acc508e03330d613606f17a67e999cffdc00c4f7ab041",
+      "observations": {
+        "neverff": [
+          88,
+          483
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11703,
+      "npcId": 9028,
+      "boss": "Grizzle",
+      "url": "https://azeroth.wiki/forever/items/stonewall-girdle",
+      "sha256": "8917276c56b9b78a434db991d7b1550a4a891913cccecf67b511724c7e8be740",
+      "observations": {
+        "neverff": [
+          94,
+          483
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 22270,
+      "npcId": 9028,
+      "boss": "Grizzle",
+      "url": "https://azeroth.wiki/forever/items/entrenching-boots",
+      "sha256": "7478fbf5ef159c33791766ece1c44e473742081812d07bfbd0abc7f71609bf85",
+      "observations": {
+        "neverff": [
+          85,
+          483
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11679,
+      "npcId": 9029,
+      "boss": "Eviscerator",
+      "url": "https://azeroth.wiki/forever/items/rubicund-armguards",
+      "sha256": "7aeb5bfcf8cb0ecdfef285c98b9ab5fff21a80dc590917169348f82c8a506cec",
+      "observations": {
+        "neverff": [
+          114,
+          463
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11685,
+      "npcId": 9029,
+      "boss": "Eviscerator",
+      "url": "https://azeroth.wiki/forever/items/splinthide-shoulders",
+      "sha256": "c377722a3eae890385d8ce3296d639dc518dfb73e05a0feba05160c98aa31229",
+      "observations": {
+        "neverff": [
+          124,
+          463
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11686,
+      "npcId": 9029,
+      "boss": "Eviscerator",
+      "url": "https://azeroth.wiki/forever/items/girdle-of-beastial-fury",
+      "sha256": "c9f3ec48e9377a5312f91bcbd25ad83da5d064e1d3d79bae6678e3c2e42abe84",
+      "observations": {
+        "neverff": [
+          118,
+          463
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11730,
+      "npcId": 9029,
+      "boss": "Eviscerator",
+      "url": "https://azeroth.wiki/forever/items/savage-gladiator-grips",
+      "sha256": "0a26ad9efda3f2fcbe5d6f07d01d1e4f227fbc18d3f43314d5dfd80963915d9c",
+      "observations": {
+        "neverff": [
+          101,
+          463
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11662,
+      "npcId": 9030,
+      "boss": "Ok'thor the Breaker",
+      "url": "https://azeroth.wiki/forever/items/ban-thok-sash",
+      "sha256": "0ccffdf1b535485548f3a6f6d4c5c89258123f932fde4a5a768cd67914b9e2f8",
+      "observations": {
+        "neverff": [
+          103,
+          431
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11665,
+      "npcId": 9030,
+      "boss": "Ok'thor the Breaker",
+      "url": "https://azeroth.wiki/forever/items/ogreseer-fists",
+      "sha256": "aa9468fa35cc1eee45669d65fc72e2093a72c013944dcdbee6c0e174b5a9477a",
+      "observations": {
+        "neverff": [
+          97,
+          431
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11728,
+      "npcId": 9030,
+      "boss": "Ok'thor the Breaker",
+      "url": "https://azeroth.wiki/forever/items/savage-gladiator-leggings",
+      "sha256": "fdb498d960600eff352d5336dba4931b38b28139e5a8c27f70143346791e7ce9",
+      "observations": {
+        "neverff": [
+          114,
+          431
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11677,
+      "npcId": 9031,
+      "boss": "Anub'shiah",
+      "url": "https://azeroth.wiki/forever/items/graverot-cape",
+      "sha256": "dacb6a41f9edad3fe48f07375d8f335b4ed03eebf90cf8b436d4b8da31a02d38",
+      "observations": {
+        "neverff": [
+          102,
+          398
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11678,
+      "npcId": 9031,
+      "boss": "Anub'shiah",
+      "url": "https://azeroth.wiki/forever/items/carapace-of-anub-shiah",
+      "sha256": "4a8454c662efd83c762249972f835c30366e13c479728ff2b9ffd9f42c7b68ae",
+      "observations": {
+        "neverff": [
+          101,
+          398
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11731,
+      "npcId": 9031,
+      "boss": "Anub'shiah",
+      "url": "https://azeroth.wiki/forever/items/savage-gladiator-greaves",
+      "sha256": "3c749f7d93f6fff28af4501b58d799f66d33ec84e42c3c32b2191177b8d8d174",
+      "observations": {
+        "neverff": [
+          103,
+          398
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11633,
+      "npcId": 9032,
+      "boss": "Hedrum the Creeper",
+      "url": "https://azeroth.wiki/forever/items/spiderfang-carapace",
+      "sha256": "58498e65b7dd46ab768d7f58a7281d250f14128ee69e506eb62d7be34b18a23d",
+      "observations": {
+        "neverff": [
+          99,
+          411
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11634,
+      "npcId": 9032,
+      "boss": "Hedrum the Creeper",
+      "url": "https://azeroth.wiki/forever/items/silkweb-gloves",
+      "sha256": "161d58978413c183e9f15ae1c9c2079339b4095840f8f9a899e46bc4705bed34",
+      "observations": {
+        "neverff": [
+          105,
+          411
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11635,
+      "npcId": 9032,
+      "boss": "Hedrum the Creeper",
+      "url": "https://azeroth.wiki/forever/items/hookfang-shanker",
+      "sha256": "cdd3ae3cd7120f0f2d624d3f9a9dc94534200bc83682f3241018c91165f4d81a",
+      "observations": {
+        "neverff": [
+          97,
+          411
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11729,
+      "npcId": 9032,
+      "boss": "Hedrum the Creeper",
+      "url": "https://azeroth.wiki/forever/items/savage-gladiator-helm",
+      "sha256": "ca93a5a29634b42a4a7633ad5fe13de630442de1a216768fe9cc0787c43f8121",
+      "observations": {
+        "neverff": [
+          106,
+          411
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "The Vault",
+      "id": 22205,
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "url": "https://azeroth.wiki/forever/items/black-steel-bindings",
+      "sha256": "ebb3f92133b732ba5d47aad2d731171fb96276e67e65b2971bc7cd366b62d6a4"
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "The Vault",
+      "id": 22254,
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "url": "https://azeroth.wiki/forever/items/wand-of-eternal-light",
+      "sha256": "5532bc8dda73de2ec38a7b953ea00cfd8e817d758369139c71f0e00c8194786b"
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "The Vault",
+      "id": 22255,
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "url": "https://azeroth.wiki/forever/items/magma-forged-band",
+      "sha256": "f0ac3c197fbc22cca6b867c7861055cfee4b73cfb070a4f7a72e65c317f3fb6c"
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "The Vault",
+      "id": 22256,
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "url": "https://azeroth.wiki/forever/items/mana-shaping-handwraps",
+      "sha256": "e8ef1b7c49dd976c1c04507f1e4176ace14d8889afdf1325b940becbda1e3b90"
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11722,
+      "npcId": 9028,
+      "boss": "Grizzle",
+      "url": "https://azeroth.wiki/forever/items/dregmetal-spaulders",
+      "sha256": "cc667577f86b916ec4d33530eebf51c8eec21b0577f71e3b474c170a2fec003e",
+      "observations": {
+        "neverff": [
+          103,
+          483
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11824,
+      "npcId": 9030,
+      "boss": "Ok'thor the Breaker",
+      "url": "https://azeroth.wiki/forever/items/cyclopean-band",
+      "sha256": "3addad88e69a494adbc0c29f84d7804c5d5c685ff34c07c8c0ec22466e454f8b",
+      "observations": {
+        "neverff": [
+          116,
+          431
+        ]
+      }
+    },
+    {
+      "slug": "blackrock-depths",
+      "previous": "Ring of Law",
+      "id": 11675,
+      "npcId": 9031,
+      "boss": "Anub'shiah",
+      "url": "https://azeroth.wiki/forever/items/shadefiend-boots",
+      "sha256": "ab76143d7200ef3f972997f02af1dd10e3268187f7f897e5c747444b2b4fd3e4",
+      "observations": {
+        "neverff": [
+          88,
+          398
+        ]
+      }
+    },
+    {
+      "slug": "dire-maul",
+      "previous": "Lethtendris",
+      "id": 18354,
+      "npcId": 14349,
+      "boss": "Pimgib",
+      "url": "https://azeroth.wiki/forever/items/pimgib-s-collar",
+      "sha256": "92c99960f1d28b1ec291b844bee8c7b5b07fe11eca1fbcfe2b16af5834162326"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 16734,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/boots-of-valor",
+      "sha256": "a4ac37889fb03b8e1fa9c443c59deef13148fc942f723bc9ecde7ba6b880d969",
+      "encounter": "https://azeroth.wiki/forever/dungeons/scholomance/kirtonos#tab=loot"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13957,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/gargoyle-slashers",
+      "sha256": "21f46f5a62d38a95e1b5b03faebc112b1b8a5076c01156616e65af05549d1027"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13967,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/windreaver-greaves",
+      "sha256": "af23a51fc03c2f5bd7c8e43d2f1e9c3fb7cf3f46fb16b03f91f3a0efbef0b535"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13969,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/loomguard-armbraces",
+      "sha256": "1fbed7975425cbe19665afbe080394323d913ccf8288529b1d0be935483625ac"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13983,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/gravestone-war-axe",
+      "sha256": "c69f701c870b2c1758242b4f5b3db00cd945b84ec60fc997dae759b7948d01ca"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 14024,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/frightalon",
+      "sha256": "4f5846cc761dce78939397c565605487eed09955fc1f4e7357ebff46dc947bb0"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Ras Frostwhisperer",
+      "id": 16689,
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "url": "https://azeroth.wiki/forever/items/magister-s-mantle",
+      "sha256": "b7e57003b661ce64a0e20a4d689d601d519c782ac963080e99a4e5258b2ecfba",
+      "encounter": "https://azeroth.wiki/forever/dungeons/scholomance/ras-frostwhisperer#tab=loot"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Ras Frostwhisperer",
+      "id": 13314,
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "url": "https://azeroth.wiki/forever/items/alanna-s-embrace",
+      "sha256": "6306353b73334f6bcc9b89f202ded9a4b903126ffc9aae84978b3da618033a85"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13955,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/stoneform-shoulders",
+      "sha256": "a6353bfcd4e9351bf36cce4ac6cfd79c4fcedf8fa2b76330ea36936d1084fc04"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13956,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/clutch-of-andros",
+      "sha256": "cdd7a4e9e2ba742e82586d1e8191e3950f62fbdf2a44bd7a3d320daa07701686"
+    },
+    {
+      "slug": "scholomance",
+      "previous": "Kirtonos",
+      "id": 13960,
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "url": "https://azeroth.wiki/forever/items/heart-of-the-fiend",
+      "sha256": "e687fa48a6f5181f650af5e31a65e28e4e02b8c45216806a6ff8e84f3eca066b"
+    },
+    {
+      "slug": "city-of-dalaran",
+      "previous": "Mana Elemental",
+      "id": 273043,
+      "npcId": 246016,
+      "boss": "Arcanic Enigma",
+      "url": "https://azeroth.wiki/forever/items/wand-of-mana-concentration",
+      "sha256": "9dfbf0e5771851d247e213db70f5f941fb383f61e2a1b91b0276525ccf4cd171",
+      "observations": {
+        "neverff": [
+          1636,
+          5380
+        ]
+      }
+    },
+    {
+      "slug": "city-of-dalaran",
+      "previous": "Mana Elemental",
+      "id": 273044,
+      "npcId": 246016,
+      "boss": "Arcanic Enigma",
+      "url": "https://azeroth.wiki/forever/items/violet-sorcerer-s-robes",
+      "sha256": "4a55778050af411d91c11cee4c382917e74611dc053f45ccc3956fb76e360a62",
+      "observations": {
+        "neverff": [
+          1797,
+          5380
+        ]
+      }
+    }
+  ]
+}

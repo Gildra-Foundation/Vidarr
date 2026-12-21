@@ -1,0 +1,43 @@
+{
+  "name": "frontier-equipped-radiance",
+  "seed": 4862137,
+  "matchedGroups": 2,
+  "receipts": 313,
+  "pruned": 297,
+  "dominancePairs": 11049,
+  "reversals": 76,
+  "equalVectorReversals": 0,
+  "losingBudgetBreakpoints": 6,
+  "maxDpsLost": 45.12948117086853,
+  "worstPair": {
+    "group": [
+      53,
+      62
+    ],
+    "lower": [
+      258,
+      96420000,
+      [
+        98,
+        42,
+        25,
+        295
+      ],
+      16437.0367283869,
+      67.49785056113743
+    ],
+    "higher": [
+      251,
+      93954900,
+      [
+        100,
+        42,
+        28,
+        297
+      ],
+      16288.842822688071,
+      70.0153766129707
+    ],
+    "delta": 148.19390569883035
+  }
+}

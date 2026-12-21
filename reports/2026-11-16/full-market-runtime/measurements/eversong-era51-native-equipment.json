@@ -1,0 +1,86 @@
+[
+  {
+    "label": "equipped",
+    "item": 248074,
+    "ilevel": 133,
+    "iterations": 100,
+    "weapon": {
+      "minDamage": 54.0,
+      "maxDamage": 102.0,
+      "dps": 21.814189910888672,
+      "speedSeconds": 3.6
+    },
+    "mean": 20123.453199082265,
+    "se": 79.15012579080317
+  },
+  {
+    "label": "asResolved",
+    "item": 224639,
+    "ilevel": 79,
+    "iterations": 100,
+    "weapon": {
+      "minDamage": 16.0,
+      "maxDamage": 35.0,
+      "dps": 9.958939552307129,
+      "speedSeconds": 2.6
+    },
+    "mean": 18139.804598268118,
+    "se": 66.72784676206976
+  },
+  {
+    "label": "hypothetical79",
+    "item": 224639,
+    "ilevel": 79,
+    "iterations": 100,
+    "weapon": {
+      "minDamage": 16.0,
+      "maxDamage": 35.0,
+      "dps": 9.958939552307129,
+      "speedSeconds": 2.6
+    },
+    "mean": 18139.804598268118,
+    "se": 66.72784676206976
+  },
+  {
+    "label": "equipped",
+    "item": 248074,
+    "ilevel": 133,
+    "iterations": 750,
+    "weapon": {
+      "minDamage": 54.0,
+      "maxDamage": 102.0,
+      "dps": 21.814189910888672,
+      "speedSeconds": 3.6
+    },
+    "mean": 20222.08300902952,
+    "se": 29.439172671237706
+  },
+  {
+    "label": "asResolved",
+    "item": 224639,
+    "ilevel": 79,
+    "iterations": 750,
+    "weapon": {
+      "minDamage": 16.0,
+      "maxDamage": 35.0,
+      "dps": 9.958939552307129,
+      "speedSeconds": 2.6
+    },
+    "mean": 18195.35274833198,
+    "se": 26.77915572330609
+  },
+  {
+    "label": "hypothetical79",
+    "item": 224639,
+    "ilevel": 79,
+    "iterations": 750,
+    "weapon": {
+      "minDamage": 16.0,
+      "maxDamage": 35.0,
+      "dps": 9.958939552307129,
+      "speedSeconds": 2.6
+    },
+    "mean": 18195.35274833198,
+    "se": 26.77915572330609
+  }
+]

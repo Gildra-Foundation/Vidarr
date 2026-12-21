@@ -1,0 +1,35 @@
+{
+  "spec": "hunter-marksmanship",
+  "id": 280016,
+  "slot": "chest",
+  "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+  "trial": "685b7506a53829400c2526215157e121db49af3e28d60e4d4286e690d2c5fc63",
+  "row": "d323ee33631cf632f9eee3d8f3866dceb43fa1eec5b40282a44988804181c653",
+  "direct": "7eacbd829e8cd4213cbf604c52b36a801f178a6a3c8dbd7b7f544318c9bf8f89",
+  "restored": "7eacbd829e8cd4213cbf604c52b36a801f178a6a3c8dbd7b7f544318c9bf8f89",
+  "removed": "7eacbd829e8cd4213cbf604c52b36a801f178a6a3c8dbd7b7f544318c9bf8f89",
+  "skill": {
+    "bonuses": {
+      "Bow": 8,
+      "Gun": 8,
+      "Crossbow": 8
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 308.0
+  },
+  "withoutSkill": {
+    "bonuses": {
+      "Bow": 8,
+      "Gun": 8,
+      "Crossbow": 8
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 308.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

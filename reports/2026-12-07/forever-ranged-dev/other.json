@@ -1,0 +1,138 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "rows": [
+    {
+      "spec": "rogue-combat",
+      "id": 13173,
+      "race": "Human",
+      "item": "01577fe33ca784a085b46b2dde89d0c4fea500cb5002c9d332883a60368644b3",
+      "row": "f5afadff69172d17dabd5efb30f969c04e0a982de09d603bd6f52819b7ab4f99",
+      "trial": "5186a6b0ef4f70aebc7f74e9ca04ac195ec24921fc96526e694bd2572da36272",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "3096d1200417a96aeb54a2dba1cacb97c24e3a37ef218b4c2087471dd13aa8ce"
+      },
+      "direct": "0f9aadda38ffa26e462484fef7ade19f93882baf7a161e54f725ff6a662ce385",
+      "probe": "0f9aadda38ffa26e462484fef7ade19f93882baf7a161e54f725ff6a662ce385",
+      "passive": "0f9aadda38ffa26e462484fef7ade19f93882baf7a161e54f725ff6a662ce385"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 274643,
+      "race": "Human",
+      "item": "f66efd4a2d61154b8b0b3730ae5fdf554c8bf3517317cc79b690f0a4f7130c50",
+      "row": "f14fe63408bf28e45b7639b124d68561738a7fe7726d6ee62240a876acd77978",
+      "trial": "ad37e4833ff9be2e0ffc506a32fcdcbd3a4408156271485ebbdb9c10563db852",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "d31e92f4d7f5af52546e31d0c8041ae73ad9650d885a428615d11381181cb05a"
+      },
+      "direct": "45b4ef3c496f62653aa8d0587bacc1868c6e9be68d696c0fc0ad8efe23ac6f0c",
+      "probe": "45b4ef3c496f62653aa8d0587bacc1868c6e9be68d696c0fc0ad8efe23ac6f0c",
+      "passive": "45b4ef3c496f62653aa8d0587bacc1868c6e9be68d696c0fc0ad8efe23ac6f0c"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 285292,
+      "race": "Human",
+      "item": "f14a5f7851a2d65de933e7cccbc3c48e9273c17b2757f8c6f789afdf25a33dbf",
+      "row": "f944585af33a7ff7abfc751366b9bfcab2fd182077874769729d9acdabfee7be",
+      "trial": "fe1e97ea462e7701d69e9a97a11d6d1ec1da02b5a4bd381cf8fbca0de135d286",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "a9b9dce676e23c7896a6a2a7630c1b38d857e3550c2474c32a43facfa9d9ac98"
+      },
+      "direct": "59e18dda76289c37f074b0e568a395649e60a7b9847173545ea3a6e4010d8d1e",
+      "probe": "59e18dda76289c37f074b0e568a395649e60a7b9847173545ea3a6e4010d8d1e",
+      "passive": "59e18dda76289c37f074b0e568a395649e60a7b9847173545ea3a6e4010d8d1e"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13173,
+      "race": "Human",
+      "item": "01577fe33ca784a085b46b2dde89d0c4fea500cb5002c9d332883a60368644b3",
+      "row": "f5afadff69172d17dabd5efb30f969c04e0a982de09d603bd6f52819b7ab4f99",
+      "trial": "9382e073b6acc7a08905a0b4deedb0a1050f68420c30b6429f9812e9ea66d3c2",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "cce82bcfc6e7f0b039b85f6de356cda6c3992493697393ec5a014d35e79fece1"
+      },
+      "direct": "5af3441c6d35ad1412c43e54c546ded0829d03c5d5f3a17e196f651416f46ec5",
+      "probe": "5af3441c6d35ad1412c43e54c546ded0829d03c5d5f3a17e196f651416f46ec5",
+      "passive": "5af3441c6d35ad1412c43e54c546ded0829d03c5d5f3a17e196f651416f46ec5"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 274160,
+      "race": "Human",
+      "item": "a062dd2b95f88fed22e984224987308a1325262b993cd347cc4bf747c160b51a",
+      "row": "aeb00df421653a760db0351b53ab54ca989062ed9658741c3129de9cc123b492",
+      "trial": "7d57987dea5aced4b01dc72d3d58583dc89220c29e101c6f192822e82c8127fc",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "0b0a98619cb65557f856fcdfbdb4b9a93b1e3e4542da86b4ca48b663c8a0115c",
+        "minusBonusScores": "0b0a98619cb65557f856fcdfbdb4b9a93b1e3e4542da86b4ca48b663c8a0115c",
+        "minusOrdinaryScores": "0b0a98619cb65557f856fcdfbdb4b9a93b1e3e4542da86b4ca48b663c8a0115c",
+        "field": 40,
+        "bonus": 40,
+        "ordinary": 40,
+        "nativeDelta": 40.0
+      },
+      "direct": "4c823e9ac314b668fde6e5d87b3bc62cdf79d8b24d56150b6aaa568f762ef164",
+      "probe": "4c823e9ac314b668fde6e5d87b3bc62cdf79d8b24d56150b6aaa568f762ef164",
+      "passive": "4c823e9ac314b668fde6e5d87b3bc62cdf79d8b24d56150b6aaa568f762ef164"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 274643,
+      "race": "Human",
+      "item": "f66efd4a2d61154b8b0b3730ae5fdf554c8bf3517317cc79b690f0a4f7130c50",
+      "row": "f14fe63408bf28e45b7639b124d68561738a7fe7726d6ee62240a876acd77978",
+      "trial": "012ffd0d2d9568e776efdf1582e1a233794f714be8c0acdece217e30866469ac",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "9c81dca1eb4c7e66ccb4f320f1203533d1bae416deccd2f779ff355431370178"
+      },
+      "direct": "eaf51816136e9c4c2338b7580ef7ce6ea57a51efc3ecf84d86cd27758765e41a",
+      "probe": "eaf51816136e9c4c2338b7580ef7ce6ea57a51efc3ecf84d86cd27758765e41a",
+      "passive": "eaf51816136e9c4c2338b7580ef7ce6ea57a51efc3ecf84d86cd27758765e41a"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 285292,
+      "race": "Human",
+      "item": "f14a5f7851a2d65de933e7cccbc3c48e9273c17b2757f8c6f789afdf25a33dbf",
+      "row": "f944585af33a7ff7abfc751366b9bfcab2fd182077874769729d9acdabfee7be",
+      "trial": "d68df51295302ab3f529d1344bdea9b05becff45b03fdd7415af81c9cbca5205",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "f9d8b20d4f22603895cd15033154521a11d288c6b6f7f874489c0830c25c2c7e"
+      },
+      "direct": "420a218fe4cf8a31d2236f341d4aa878929301caef24e4d62b6b21f2fc3e24b3",
+      "probe": "420a218fe4cf8a31d2236f341d4aa878929301caef24e4d62b6b21f2fc3e24b3",
+      "passive": "420a218fe4cf8a31d2236f341d4aa878929301caef24e4d62b6b21f2fc3e24b3"
+    }
+  ],
+  "hunter": {
+    "id": 18836,
+    "starts": 750,
+    "attempts": 44530,
+    "direct": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+    "reduced": "c756010e98fa87b7e86942c89fd7ba2fe0a61fd7b66ab4545b9ccac4d58db513"
+  },
+  "refused": {
+    "5198": "Unsupported passive ranged item",
+    "274292": "Unsupported passive ranged item",
+    "274425": "Unsupported passive ranged item",
+    "13534": "StatSpellPiercing has no verified market conversion for spec"
+  }
+}

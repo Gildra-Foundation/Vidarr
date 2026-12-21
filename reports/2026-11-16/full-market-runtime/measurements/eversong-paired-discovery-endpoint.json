@@ -1,0 +1,24 @@
+{
+  "control": {
+    "affinity": "0-1",
+    "profilesRequested": 256,
+    "firstRecommendationSec": 2.6404504739999997,
+    "firstAssemblySec": 73.17972288900002,
+    "matchedLots": 1183,
+    "combinationsBeforeConstraints": "2369605949965998406207733760",
+    "completed": false,
+    "windowSec": 120.000570107,
+    "variantCalls": 90
+  },
+  "pair": {
+    "affinity": "0-1",
+    "profilesRequested": 407,
+    "firstRecommendationSec": 2.7992451160000003,
+    "firstAssemblySec": 54.064407235,
+    "matchedLots": 1183,
+    "combinationsBeforeConstraints": "2369605949965998406207733760",
+    "completed": false,
+    "windowSec": 120.04141170700001,
+    "variantCalls": 66
+  }
+}

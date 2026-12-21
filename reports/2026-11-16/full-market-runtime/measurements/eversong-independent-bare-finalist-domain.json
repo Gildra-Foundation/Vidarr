@@ -1,0 +1,372 @@
+{
+  "scope": "Eversong saved market, equipment, 10,000 gold, FINGER_1 open with both rings unequipped. Highest 27 resolved non-crafted sole-slot ring variants with modifiers limited to 9/28, exact physical offers, plus owned baseline. Each raw case received two stock SimC precisions and two seeds. Times use two pinned CPUs per run on a shared host.",
+  "independentRuns": 112,
+  "market": {
+    "31459": {
+      "seconds": 79.841314769,
+      "native": {
+        "auction-candidate": 28,
+        "auction-finalist": 28
+      },
+      "peak": {
+        "lots": [
+          1207258652
+        ],
+        "cost": 100000000,
+        "baseline": 157544.75483217876,
+        "mean": 165081.70595393374
+      },
+      "value": {
+        "lots": [
+          1206324938
+        ],
+        "cost": 2000000,
+        "baseline": 157544.75483217876,
+        "mean": 164614.6729894561
+      },
+      "substitutionBranches": "0",
+      "skippedAssignments": "0"
+    },
+    "4862137": {
+      "seconds": 87.840823035,
+      "native": {
+        "auction-candidate": 28,
+        "auction-finalist": 28
+      },
+      "peak": {
+        "lots": [
+          1207465524
+        ],
+        "cost": 50000000,
+        "baseline": 157387.24398567207,
+        "mean": 165141.0478488726
+      },
+      "value": {
+        "lots": [
+          1206324938
+        ],
+        "cost": 2000000,
+        "baseline": 157387.24398567207,
+        "mean": 164717.5028032932
+      },
+      "substitutionBranches": "0",
+      "skippedAssignments": "0"
+    }
+  },
+  "pairControls": {
+    "peak-pair": {
+      "seed": 31459,
+      "previous": {
+        "seconds": 12.854294049,
+        "native": {
+          "auction-candidate": 3,
+          "auction-finalist": 2
+        },
+        "peak": {
+          "lots": [
+            1206325407
+          ],
+          "cost": 2009900,
+          "baseline": 157544.75483217876,
+          "mean": 164017.86739470522
+        },
+        "value": {
+          "lots": [
+            1206325407
+          ],
+          "cost": 2009900,
+          "baseline": 157544.75483217876,
+          "mean": 164017.86739470522
+        },
+        "substitutionBranches": "0",
+        "skippedAssignments": "0"
+      },
+      "precise": {
+        "seconds": 19.159959785999998,
+        "native": {
+          "auction-candidate": 3,
+          "auction-finalist": 3
+        },
+        "peak": {
+          "lots": [
+            1207465524
+          ],
+          "cost": 50000000,
+          "baseline": 157544.75483217876,
+          "mean": 164950.9419173302
+        },
+        "value": {
+          "lots": [
+            1206325407
+          ],
+          "cost": 2009900,
+          "baseline": 157544.75483217876,
+          "mean": 164017.86739470522
+        },
+        "substitutionBranches": "0",
+        "skippedAssignments": "0"
+      }
+    },
+    "gain-pair": {
+      "seed": 4862137,
+      "previous": {
+        "seconds": 7.728800962,
+        "native": {
+          "auction-candidate": 3,
+          "auction-finalist": 2
+        },
+        "peak": null,
+        "value": null,
+        "substitutionBranches": "0",
+        "skippedAssignments": "0"
+      },
+      "precise": {
+        "seconds": 11.808893604000001,
+        "native": {
+          "auction-candidate": 3,
+          "auction-finalist": 3
+        },
+        "peak": {
+          "lots": [
+            1205790391
+          ],
+          "cost": 3395500,
+          "baseline": 157387.24398567207,
+          "mean": 158515.25647383346
+        },
+        "value": {
+          "lots": [
+            1205790391
+          ],
+          "cost": 3395500,
+          "baseline": 157387.24398567207,
+          "mean": 158515.25647383346
+        },
+        "substitutionBranches": "0",
+        "skippedAssignments": "0"
+      }
+    }
+  },
+  "beltComparison": {
+    "previous": {
+      "seconds": 19.578715241,
+      "native": {
+        "auction-candidate": 5,
+        "auction-finalist": 4
+      },
+      "peak": {
+        "lots": [
+          1206324938
+        ],
+        "cost": 2000000,
+        "baseline": 157544.75483217876,
+        "mean": 164614.6729894561
+      },
+      "value": {
+        "lots": [
+          1206324938
+        ],
+        "cost": 2000000,
+        "baseline": 157544.75483217876,
+        "mean": 164614.6729894561
+      },
+      "substitutionBranches": "2",
+      "skippedAssignments": "2"
+    },
+    "shared": {
+      "seconds": 14.916941856000001,
+      "native": {
+        "auction-candidate": 4,
+        "auction-finalist": 4
+      },
+      "peak": {
+        "lots": [
+          1206324938
+        ],
+        "cost": 2000000,
+        "baseline": 157544.75483217876,
+        "mean": 164614.6729894561
+      },
+      "value": {
+        "lots": [
+          1206324938
+        ],
+        "cost": 2000000,
+        "baseline": 157544.75483217876,
+        "mean": 164614.6729894561
+      },
+      "substitutionBranches": "2",
+      "skippedAssignments": "2"
+    }
+  },
+  "original27": {
+    "seconds": 30.359372525999998,
+    "native": {
+      "auction-candidate": 28,
+      "auction-finalist": 3
+    },
+    "peak": {
+      "lots": [
+        1204211828
+      ],
+      "cost": 30000000,
+      "baseline": 157544.75483217876,
+      "mean": 164742.78750833427
+    },
+    "value": {
+      "lots": [
+        1206324938
+      ],
+      "cost": 2000000,
+      "baseline": 157544.75483217876,
+      "mean": 164614.6729894561
+    },
+    "substitutionBranches": "0",
+    "skippedAssignments": "0"
+  },
+  "fullMarketDeadline": {
+    "equipment": {
+      "seconds": 120.06427944900001,
+      "atDeadline": "running",
+      "phase": "simulating",
+      "battles": 106,
+      "equipmentDomains": [
+        "6578145756"
+      ],
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "marketBudgetGold": 10000,
+      "slots": 16,
+      "affinity": "2-3"
+    },
+    "enhanced": {
+      "seconds": 120.06864491,
+      "atDeadline": "running",
+      "phase": "simulating",
+      "battles": 106,
+      "equipmentDomains": [
+        "6578145756"
+      ],
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "marketBudgetGold": 10000,
+      "slots": 16,
+      "affinity": "4-5"
+    }
+  },
+  "silvermoon": {
+    "lots": [
+      1210688618,
+      1210944044
+    ],
+    "rawRuns": 24,
+    "controls": [
+      {
+        "spec": "Warrior_Fury",
+        "iterations": 100,
+        "seed": 31459,
+        "dps": 267084.6324223823,
+        "baseline": 249299.22880991912,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Warrior_Fury",
+        "iterations": 100,
+        "seed": 4862137,
+        "dps": 267042.72794708144,
+        "baseline": 249172.23634186896,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Warrior_Fury",
+        "iterations": 750,
+        "seed": 31459,
+        "dps": 268019.79757593863,
+        "baseline": 249192.32734931857,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Warrior_Fury",
+        "iterations": 750,
+        "seed": 4862137,
+        "dps": 267769.63457110955,
+        "baseline": 249345.6122128013,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Death_Knight_Blood",
+        "iterations": 100,
+        "seed": 31459,
+        "dps": 139505.7987644215,
+        "baseline": 133142.40641564352,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Death_Knight_Blood",
+        "iterations": 100,
+        "seed": 4862137,
+        "dps": 140020.70954088375,
+        "baseline": 133582.16695526688,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Death_Knight_Blood",
+        "iterations": 750,
+        "seed": 31459,
+        "dps": 139543.99992342092,
+        "baseline": 133713.38797311837,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      },
+      {
+        "spec": "Death_Knight_Blood",
+        "iterations": 750,
+        "seed": 4862137,
+        "dps": 139576.63076470006,
+        "baseline": 133521.20633436547,
+        "confirmedWinner": 1210944044,
+        "copper": 3339800
+      }
+    ]
+  }
+}

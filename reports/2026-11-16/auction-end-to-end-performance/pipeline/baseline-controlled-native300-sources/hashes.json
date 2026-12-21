@@ -1,0 +1,15 @@
+{
+  "baselineRef": "e6edaa47985e8a689ca29bf706f626fa313a52e1",
+  "sourceHashes": {
+    "runner": "9b5399a7d3f6753e235eb62bad11a437603516e2494530fcf4741f79172f4a23",
+    "discovery": "5d16a67ebb8eedbd1bd3412554e8f9ae821569a12f76830c5b54b920ea014fd6",
+    "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+    "store": "4b94f3215a330343dfa2bc2d3863e01c189f7ef7f43d20f489663506a76aeb0d"
+  },
+  "sharedImports": {
+    "auctionGearPersistence.ts": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d",
+    "auctionGearJobs.ts": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+    "auctionGearClient.ts": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760",
+    "auctionGearRunPolicy.ts": "e8a7cd2c0c8dcdafe44261008897f3083941a04a94f13fdf9de7a90019c5f016"
+  }
+}

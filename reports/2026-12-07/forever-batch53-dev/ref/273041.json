@@ -1,0 +1,27 @@
+{
+  "id": 273041,
+  "spec": "rogue-combat",
+  "index": 7,
+  "slot": "waist",
+  "item": "50607c12019a6dba967d1fd65c4b2d47d2b436fccd5fe63cb79621339fcc1c45",
+  "request": "e7ef4165f9eff710af787d2d6721709553df20b84e750bfc478067eda32b2b39",
+  "sources": [
+    [
+      "city-of-dalaran",
+      246008
+    ]
+  ],
+  "effects": [
+    1292706
+  ],
+  "samples": 750,
+  "primary": "11ae40c9109e9d4534a4d6c05250b5922a8dc3b2b7bb44b4cc78dc8fffc9672e",
+  "stripped": "11ae40c9109e9d4534a4d6c05250b5922a8dc3b2b7bb44b4cc78dc8fffc9672e",
+  "primaryDps": 327.87533825862494,
+  "hits": 189756,
+  "main": 89771,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

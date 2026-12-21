@@ -1,0 +1,29 @@
+{
+  "spec": "druid-balance",
+  "id": 280068,
+  "slot": "main_hand",
+  "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+  "trial": "83a60024dbc836f0e7b2e0e29d6e2ef0c318b845084137b70acf691b98a8ae8c",
+  "row": "0a71575965b2569d35c0662851cfb8a3cd7c16da0dc7c9668525a24ee3316942",
+  "direct": "9910f2f778413a1bb2bfc8de895cf21fe6bbfce8beda73f079e9a8396b876f75",
+  "restored": "9910f2f778413a1bb2bfc8de895cf21fe6bbfce8beda73f079e9a8396b876f75",
+  "removed": "9910f2f778413a1bb2bfc8de895cf21fe6bbfce8beda73f079e9a8396b876f75",
+  "skill": {
+    "bonuses": {
+      "Fist Weapon": 1
+    },
+    "main": 301.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

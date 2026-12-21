@@ -1,0 +1,14 @@
+{
+  "id": 13255,
+  "name": "Trueaim Gauntlets",
+  "stats": {
+    "armor": 218.0,
+    "meleeHit": 1.0
+  },
+  "effects": [
+    "Equip: Increased Bows +8.",
+    "Equip: Improves your chance to hit by 1%.",
+    "Equip: Increased Guns +8.",
+    "Equip: Increased Crossbows +8."
+  ]
+}

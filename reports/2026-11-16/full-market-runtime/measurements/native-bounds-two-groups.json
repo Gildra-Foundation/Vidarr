@@ -1,0 +1,74 @@
+[
+  {
+    "seed": 31459,
+    "seconds": 1.0172618569340557,
+    "groups": [
+      {
+        "group": 0,
+        "receipts": 126,
+        "rootUpper": 98920.15128410232,
+        "highestStock": 98920.15128400241,
+        "frames": 110,
+        "nativeLanes": 187,
+        "visitedNodes": 33,
+        "scoredLeaves": 5,
+        "dismissed": 121,
+        "maxUnderestimate": 8.731149137020111e-11,
+        "maxScoredError": 8.731149137020111e-11,
+        "correctDPS": true,
+        "correctValue": true
+      },
+      {
+        "group": 1,
+        "receipts": 266,
+        "rootUpper": 99198.28814406118,
+        "highestStock": 99198.2881439612,
+        "frames": 110,
+        "nativeLanes": 431,
+        "visitedNodes": 43,
+        "scoredLeaves": 11,
+        "dismissed": 255,
+        "maxUnderestimate": 1.4551915228366852e-11,
+        "maxScoredError": 1.0186340659856796e-10,
+        "correctDPS": true,
+        "correctValue": true
+      }
+    ]
+  },
+  {
+    "seed": 4862137,
+    "seconds": 0.9257279040757567,
+    "groups": [
+      {
+        "group": 0,
+        "receipts": 126,
+        "rootUpper": 98979.58406391325,
+        "highestStock": 98979.5840638134,
+        "frames": 106,
+        "nativeLanes": 187,
+        "visitedNodes": 33,
+        "scoredLeaves": 5,
+        "dismissed": 121,
+        "maxUnderestimate": 1.4551915228366852e-10,
+        "maxScoredError": 1.4551915228366852e-10,
+        "correctDPS": true,
+        "correctValue": true
+      },
+      {
+        "group": 1,
+        "receipts": 266,
+        "rootUpper": 99290.71470004026,
+        "highestStock": 99290.71469994026,
+        "frames": 106,
+        "nativeLanes": 431,
+        "visitedNodes": 43,
+        "scoredLeaves": 11,
+        "dismissed": 255,
+        "maxUnderestimate": 0,
+        "maxScoredError": 8.731149137020111e-11,
+        "correctDPS": true,
+        "correctValue": true
+      }
+    ]
+  }
+]

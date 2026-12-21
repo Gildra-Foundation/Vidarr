@@ -1,0 +1,895 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "warrior-fury",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 240.55277261684833,
+      "direct": "cb63e018f51f7c94505c8b4b908245bc09887f7e14ae840cc924a37a58547fcb",
+      "probe": "cb63e018f51f7c94505c8b4b908245bc09887f7e14ae840cc924a37a58547fcb",
+      "observed": "cb63e018f51f7c94505c8b4b908245bc09887f7e14ae840cc924a37a58547fcb"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 256.1323386624889,
+      "direct": "59682d4c08f89dafb35892541b6b07231edf3a6fff821fe08e3bb00f72dbdc16",
+      "probe": "59682d4c08f89dafb35892541b6b07231edf3a6fff821fe08e3bb00f72dbdc16",
+      "observed": "59682d4c08f89dafb35892541b6b07231edf3a6fff821fe08e3bb00f72dbdc16"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7683,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 274.5490736299959,
+      "direct": "654f727aff2b9c09e1fc2152c1975feded7739bd822b0fa3e7a79d04539a56b2",
+      "probe": "654f727aff2b9c09e1fc2152c1975feded7739bd822b0fa3e7a79d04539a56b2",
+      "observed": "654f727aff2b9c09e1fc2152c1975feded7739bd822b0fa3e7a79d04539a56b2"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 11628,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "931f7072668214c92cf2be3bdb724acb4e975b08dfcf80a74230a5dba777d59d",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 12
+      },
+      "dps": 304.3513847978526,
+      "direct": "3eda473cda9f6c7bae37c035b0cfda054abde4927f2b788fe8dfcce8520ac8a2",
+      "probe": "3eda473cda9f6c7bae37c035b0cfda054abde4927f2b788fe8dfcce8520ac8a2",
+      "observed": "3eda473cda9f6c7bae37c035b0cfda054abde4927f2b788fe8dfcce8520ac8a2"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 11629,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "02e48eb0fe75c28b937ebb61992a92c9f56d2fc600d6328aff1f2b3ee624902c",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "agility": 3,
+        "attackPower": 12
+      },
+      "dps": 304.5213762501111,
+      "direct": "f3de567fa9248581f1e95c14b4f3e1ee4f923be859bceaed785b93c730c25ba9",
+      "probe": "f3de567fa9248581f1e95c14b4f3e1ee4f923be859bceaed785b93c730c25ba9",
+      "observed": "f3de567fa9248581f1e95c14b4f3e1ee4f923be859bceaed785b93c730c25ba9"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 268.2005794462361,
+      "direct": "51c8d90244284077cefd167e754ed8055a7765aa58707ff304b81f2baeccc233",
+      "probe": "51c8d90244284077cefd167e754ed8055a7765aa58707ff304b81f2baeccc233",
+      "observed": "51c8d90244284077cefd167e754ed8055a7765aa58707ff304b81f2baeccc233"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 273.8754800147163,
+      "direct": "b6699c4955f2d0a4d5744dd3e9ee53bf6a2bd07ebff96474ff74e91788b6d787",
+      "probe": "b6699c4955f2d0a4d5744dd3e9ee53bf6a2bd07ebff96474ff74e91788b6d787",
+      "observed": "b6699c4955f2d0a4d5744dd3e9ee53bf6a2bd07ebff96474ff74e91788b6d787"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18310,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 285.35578578266836,
+      "direct": "fd951a23b9db98363f4e916d6e72c1192b27685b7607399bd2c24b905e6f8e06",
+      "probe": "fd951a23b9db98363f4e916d6e72c1192b27685b7607399bd2c24b905e6f8e06",
+      "observed": "fd951a23b9db98363f4e916d6e72c1192b27685b7607399bd2c24b905e6f8e06"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18323,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "a30af56fdf35b69d0b63a298a21fad8e28fa204a3d821586f7040f543328c50d",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "stats": {
+        "attackPower": 4,
+        "meleeHit": 1.0,
+        "spellHit": 1.0
+      },
+      "dps": 304.44674957003036,
+      "direct": "16c3630ba570d2d3192270d3ecc52aeac0ad5511812847cdeb9d48fefcc6cf00",
+      "probe": "16c3630ba570d2d3192270d3ecc52aeac0ad5511812847cdeb9d48fefcc6cf00",
+      "observed": "16c3630ba570d2d3192270d3ecc52aeac0ad5511812847cdeb9d48fefcc6cf00"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "869f619b9a83588d88c2ce9adf2908735907381d35df9d94b59a7b48694fe218",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5
+      },
+      "dps": 272.8390815302422,
+      "direct": "9855b79917024ae81eb06473ebf42b0219e06f3a4cfc84802ceda7f6b4c80a30",
+      "probe": "9855b79917024ae81eb06473ebf42b0219e06f3a4cfc84802ceda7f6b4c80a30",
+      "observed": "9855b79917024ae81eb06473ebf42b0219e06f3a4cfc84802ceda7f6b4c80a30"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18737,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "869f619b9a83588d88c2ce9adf2908735907381d35df9d94b59a7b48694fe218",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5
+      },
+      "dps": 286.39622124679744,
+      "direct": "89a66d9c8b95edf6d5255ae7c319fca0ceb1d7b4b5f794127cf8f4d099a514f2",
+      "probe": "89a66d9c8b95edf6d5255ae7c319fca0ceb1d7b4b5f794127cf8f4d099a514f2",
+      "observed": "89a66d9c8b95edf6d5255ae7c319fca0ceb1d7b4b5f794127cf8f4d099a514f2"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 22336,
+      "slot": "off_hand",
+      "creature": 1,
+      "active": false,
+      "record": "3a35458a3ea2afbe48e95a5ee24dcd98e7528f4b34ef429f2703571b546acbf8",
+      "routes": [
+        [
+          "blackrock-spire",
+          16042
+        ]
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 18,
+        "spellPower": 18,
+        "spellDamageOnly": 18,
+        "blockValue": 40,
+        "armor": 2153
+      },
+      "dps": 207.53818953553818,
+      "direct": "663470a0beff1be7a2e8d52923b03102b518fd9f220dde7253065c67b1ae176c",
+      "probe": "663470a0beff1be7a2e8d52923b03102b518fd9f220dde7253065c67b1ae176c",
+      "observed": "663470a0beff1be7a2e8d52923b03102b518fd9f220dde7253065c67b1ae176c"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "6cb094302b708f36a0852e818adf3a51703d7cbc63c79f715d09a3e4eb959a5e",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 6
+      },
+      "dps": 245.82196679773853,
+      "direct": "10f4ae420da2029c85ac386f502f50af8800b646eeb3a61a03b25fc2839d6814",
+      "probe": "10f4ae420da2029c85ac386f502f50af8800b646eeb3a61a03b25fc2839d6814",
+      "observed": "10f4ae420da2029c85ac386f502f50af8800b646eeb3a61a03b25fc2839d6814"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273033,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "d4d32be0b5d535e85e57141943b5097d6e796db719a21e342282e3ff5c929ed2",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "stats": {
+        "attackPower": 8
+      },
+      "dps": 302.8967914552334,
+      "direct": "57f419ce86033cf32ced81697469695ff56fb423b2cbddb6a21e8de9d41bc3fa",
+      "probe": "57f419ce86033cf32ced81697469695ff56fb423b2cbddb6a21e8de9d41bc3fa",
+      "observed": "57f419ce86033cf32ced81697469695ff56fb423b2cbddb6a21e8de9d41bc3fa"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "27c2aa32e98af6b5c222853e2a27ec7b81d5d9cc596343cb47ca561d75a2c2e6",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 6
+      },
+      "dps": 248.22751871252092,
+      "direct": "50d74d57033417299d86f3612c0ddf65373da6ccfab398ca08546ba4793caa92",
+      "probe": "50d74d57033417299d86f3612c0ddf65373da6ccfab398ca08546ba4793caa92",
+      "observed": "50d74d57033417299d86f3612c0ddf65373da6ccfab398ca08546ba4793caa92"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "b1ecb16d2c394849eb473b5dfed03f7a84c77daed59380335f8930ed19b6c140",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 8
+      },
+      "dps": 253.59851734725993,
+      "direct": "e0dc31e8a2962af672985152251afdde4440e2bf5dbc79b0040930a1eced1007",
+      "probe": "e0dc31e8a2962af672985152251afdde4440e2bf5dbc79b0040930a1eced1007",
+      "observed": "e0dc31e8a2962af672985152251afdde4440e2bf5dbc79b0040930a1eced1007"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 271.46875234343435,
+      "direct": "de1afe742346821a8b3a9e14de909a0f794feec1fdabbdf15a5a2ba38b146dbd",
+      "probe": "de1afe742346821a8b3a9e14de909a0f794feec1fdabbdf15a5a2ba38b146dbd",
+      "observed": "de1afe742346821a8b3a9e14de909a0f794feec1fdabbdf15a5a2ba38b146dbd"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276398,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 285.2695140145995,
+      "direct": "66bedac650871e1dcc501b347238af212f733cf114d8b39236965602b8d478cb",
+      "probe": "66bedac650871e1dcc501b347238af212f733cf114d8b39236965602b8d478cb",
+      "observed": "66bedac650871e1dcc501b347238af212f733cf114d8b39236965602b8d478cb"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 264.0481362241007,
+      "direct": "7cd486db3a0b455e8bfd0e88e4702b3546b97638e1dad175f5d5453f7d71f988",
+      "probe": "7cd486db3a0b455e8bfd0e88e4702b3546b97638e1dad175f5d5453f7d71f988",
+      "observed": "7cd486db3a0b455e8bfd0e88e4702b3546b97638e1dad175f5d5453f7d71f988"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276738,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 279.48998495037165,
+      "direct": "ae84982a0fdb820a1344db9c37c65b560d8cdcfe2b3f9e1a0115d82c292b07f9",
+      "probe": "ae84982a0fdb820a1344db9c37c65b560d8cdcfe2b3f9e1a0115d82c292b07f9",
+      "observed": "ae84982a0fdb820a1344db9c37c65b560d8cdcfe2b3f9e1a0115d82c292b07f9"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 240.55277261684833,
+      "direct": "72afefc283dd3dad21a0318885adcc1537f33b334d3300cdc653c4cc44444482",
+      "probe": "72afefc283dd3dad21a0318885adcc1537f33b334d3300cdc653c4cc44444482",
+      "observed": "72afefc283dd3dad21a0318885adcc1537f33b334d3300cdc653c4cc44444482"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 258.22241208553226,
+      "direct": "bc5ebf4c3aaa1df1da3e84f4b69d3a070a10935b4a44d09beb0f1d03c41913aa",
+      "probe": "bc5ebf4c3aaa1df1da3e84f4b69d3a070a10935b4a44d09beb0f1d03c41913aa",
+      "observed": "bc5ebf4c3aaa1df1da3e84f4b69d3a070a10935b4a44d09beb0f1d03c41913aa"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7683,
+      "slot": "off_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 276.7213572545749,
+      "direct": "1bd4730db14ae7e6ee589979318376ad6770d35a2fdd213ccff3c55f65b0f596",
+      "probe": "1bd4730db14ae7e6ee589979318376ad6770d35a2fdd213ccff3c55f65b0f596",
+      "observed": "1bd4730db14ae7e6ee589979318376ad6770d35a2fdd213ccff3c55f65b0f596"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 11628,
+      "slot": "ranged",
+      "creature": 1,
+      "active": true,
+      "record": "60cc4e78247e0b98122e4dcabab9f6101db07da856099a155a9c1f86ef0bd0d2",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 24
+      },
+      "dps": 306.0968968089954,
+      "direct": "3381916c10ea167c0f98e661d26cfcb25a9e8f952a82a0fc7d0f57ceb4da7cf4",
+      "probe": "3381916c10ea167c0f98e661d26cfcb25a9e8f952a82a0fc7d0f57ceb4da7cf4",
+      "observed": "3381916c10ea167c0f98e661d26cfcb25a9e8f952a82a0fc7d0f57ceb4da7cf4"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 11629,
+      "slot": "ranged",
+      "creature": 1,
+      "active": true,
+      "record": "5b081c8e2afca620d04bb7b837656a8d42e106ea7e565a419655b28c69975942",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "agility": 3,
+        "attackPower": 24
+      },
+      "dps": 306.27166584396457,
+      "direct": "3a9a514ff0b88cd7bd569798d5012a6e9e2f3594973c7488be66477a34394558",
+      "probe": "3a9a514ff0b88cd7bd569798d5012a6e9e2f3594973c7488be66477a34394558",
+      "observed": "3a9a514ff0b88cd7bd569798d5012a6e9e2f3594973c7488be66477a34394558"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 272.22110690064613,
+      "direct": "42ff8ac3748aff09c8478193e101d659367d12bf0c1289faea8207a1a81e1a50",
+      "probe": "42ff8ac3748aff09c8478193e101d659367d12bf0c1289faea8207a1a81e1a50",
+      "observed": "42ff8ac3748aff09c8478193e101d659367d12bf0c1289faea8207a1a81e1a50"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 276.43696170545354,
+      "direct": "2e9e63e0f802e221c38250d4f9128313233d25a61b616920fb88d941ecd58769",
+      "probe": "2e9e63e0f802e221c38250d4f9128313233d25a61b616920fb88d941ecd58769",
+      "observed": "2e9e63e0f802e221c38250d4f9128313233d25a61b616920fb88d941ecd58769"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18310,
+      "slot": "off_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 287.98334995000425,
+      "direct": "c28de5440d133cc321b3d4d539624f85377c797b982278817137477149c443b3",
+      "probe": "c28de5440d133cc321b3d4d539624f85377c797b982278817137477149c443b3",
+      "observed": "c28de5440d133cc321b3d4d539624f85377c797b982278817137477149c443b3"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18323,
+      "slot": "ranged",
+      "creature": 4,
+      "active": true,
+      "record": "ffd181f4861ec3854b0e641d2d50846ff5603656216e71b235ca0921c6a88066",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "stats": {
+        "attackPower": 10,
+        "meleeHit": 1.0,
+        "spellHit": 1.0
+      },
+      "dps": 305.3257455862255,
+      "direct": "bfb8f622d97e4bdbe2d16b56ac31c08711408982983cfe9fb259f36c46e38aa9",
+      "probe": "bfb8f622d97e4bdbe2d16b56ac31c08711408982983cfe9fb259f36c46e38aa9",
+      "observed": "bfb8f622d97e4bdbe2d16b56ac31c08711408982983cfe9fb259f36c46e38aa9"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "71ac58997d9fb1947403642078bd2eeead1bb14a5ce1723126a4ac4cd4dcb789",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5,
+        "attackPower": 9
+      },
+      "dps": 274.1088830897645,
+      "direct": "238a3dc6af4388f55f2bad54718a136c859b89d53a8dc02bfc63b8cc7abe1af5",
+      "probe": "238a3dc6af4388f55f2bad54718a136c859b89d53a8dc02bfc63b8cc7abe1af5",
+      "observed": "238a3dc6af4388f55f2bad54718a136c859b89d53a8dc02bfc63b8cc7abe1af5"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18737,
+      "slot": "off_hand",
+      "creature": 8,
+      "active": true,
+      "record": "71ac58997d9fb1947403642078bd2eeead1bb14a5ce1723126a4ac4cd4dcb789",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5,
+        "attackPower": 9
+      },
+      "dps": 287.7203372810432,
+      "direct": "185c1999aec534aa00008ba8e960eee7471c22c73abb22f856e83b29ae1fb9c6",
+      "probe": "185c1999aec534aa00008ba8e960eee7471c22c73abb22f856e83b29ae1fb9c6",
+      "observed": "185c1999aec534aa00008ba8e960eee7471c22c73abb22f856e83b29ae1fb9c6"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 22336,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": true,
+      "record": "0920beba22cd167b2def61484643133ce5f8c6da01200739b9eef9a2a50c4c00",
+      "routes": [
+        [
+          "blackrock-spire",
+          16042
+        ]
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 18,
+        "spellPower": 27,
+        "spellDamageOnly": 27,
+        "blockValue": 40,
+        "armor": 2153
+      },
+      "dps": 207.53818953553818,
+      "direct": "f99a6e2b6588f48216e466e22ddf6225e9ed0cfe574cd471f116bee6c5cedd56",
+      "probe": "f99a6e2b6588f48216e466e22ddf6225e9ed0cfe574cd471f116bee6c5cedd56",
+      "observed": "f99a6e2b6588f48216e466e22ddf6225e9ed0cfe574cd471f116bee6c5cedd56"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "071e08de268d53f9f80032b0ec440b09e4e1cf6b0cbf573beae53c9fe7bb7fb8",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 246.66381472232078,
+      "direct": "7577b8783a9969673e1b0f2bd07b24bc44c5fd008e5fc20a975ec7a00aee7a8f",
+      "probe": "7577b8783a9969673e1b0f2bd07b24bc44c5fd008e5fc20a975ec7a00aee7a8f",
+      "observed": "7577b8783a9969673e1b0f2bd07b24bc44c5fd008e5fc20a975ec7a00aee7a8f"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273033,
+      "slot": "ranged",
+      "creature": 6,
+      "active": true,
+      "record": "ac1189fc47680c5d32520c25360ab9e3204ad7dbf9a6dec6a218d5014bec66f7",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "stats": {
+        "attackPower": 17
+      },
+      "dps": 304.2059254635905,
+      "direct": "daca9e1582713f5d1e30110fb63626356411260b0fd2007098455f3e0520054e",
+      "probe": "daca9e1582713f5d1e30110fb63626356411260b0fd2007098455f3e0520054e",
+      "observed": "daca9e1582713f5d1e30110fb63626356411260b0fd2007098455f3e0520054e"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "62e0ae154f2f15cf1fb1f50de73313317ab1583ea3b30f78e8958511c6137b50",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 12
+      },
+      "dps": 249.0823072896086,
+      "direct": "529d3c9d118b60b107792204dd8e1a7d0f7d92592f89d52978f7976dc0bba9ae",
+      "probe": "529d3c9d118b60b107792204dd8e1a7d0f7d92592f89d52978f7976dc0bba9ae",
+      "observed": "529d3c9d118b60b107792204dd8e1a7d0f7d92592f89d52978f7976dc0bba9ae"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "5c1a2cacafc9f0a31cb9bda68d6ff8da5829d341a7f4443539b2b093d9aecc45",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 17
+      },
+      "dps": 254.8706583774041,
+      "direct": "0e50180cde24acba52aeacbb94ff01e77771e853ee98e61575c1c824a952984d",
+      "probe": "0e50180cde24acba52aeacbb94ff01e77771e853ee98e61575c1c824a952984d",
+      "observed": "0e50180cde24acba52aeacbb94ff01e77771e853ee98e61575c1c824a952984d"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 273.5862638840008,
+      "direct": "f2e3ce313c7c419230e9a4a14cec6be9a733392d65df07b96f757b1f8905c0af",
+      "probe": "f2e3ce313c7c419230e9a4a14cec6be9a733392d65df07b96f757b1f8905c0af",
+      "observed": "f2e3ce313c7c419230e9a4a14cec6be9a733392d65df07b96f757b1f8905c0af"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276398,
+      "slot": "off_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 287.45252855522057,
+      "direct": "a9e4fb138392e736349e5ee0cbb027cbb5f027638d7939bfb307156471904a42",
+      "probe": "a9e4fb138392e736349e5ee0cbb027cbb5f027638d7939bfb307156471904a42",
+      "observed": "a9e4fb138392e736349e5ee0cbb027cbb5f027638d7939bfb307156471904a42"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 266.9130778534878,
+      "direct": "3ee8b5c465fa5fd8c280bcbb84f4c53c1ec551703fa406de37480a5d3743baa9",
+      "probe": "3ee8b5c465fa5fd8c280bcbb84f4c53c1ec551703fa406de37480a5d3743baa9",
+      "observed": "3ee8b5c465fa5fd8c280bcbb84f4c53c1ec551703fa406de37480a5d3743baa9"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276738,
+      "slot": "off_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 282.4972928552512,
+      "direct": "727649d13caf124b335ebd7651b45ec1d47329e6e1afe2294ca357f4e12722b3",
+      "probe": "727649d13caf124b335ebd7651b45ec1d47329e6e1afe2294ca357f4e12722b3",
+      "observed": "727649d13caf124b335ebd7651b45ec1d47329e6e1afe2294ca357f4e12722b3"
+    }
+  ]
+}

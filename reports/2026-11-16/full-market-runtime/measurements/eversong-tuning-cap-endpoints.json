@@ -1,0 +1,325 @@
+{
+  "scope": "Saved Eversong 18 Nov. Small exhaustive market: six real lots, three jewelry slots with no initially equipped jewelry and one stocked gem in enhanced mode. ABBA per mode. Full 16-slot deadlines separately observed for 120 s. 100/750 native settings.",
+  "smallMarket": {
+    "equipment": {
+      "runs": {
+        "ref1": {
+          "ms": 35718.263462999996,
+          "cpu": 47.690835,
+          "battles": 66,
+          "domain": 75,
+          "checked": 69,
+          "legal": 63
+        },
+        "opt1": {
+          "ms": 26836.217739,
+          "cpu": 26.791209,
+          "battles": 19,
+          "domain": 18,
+          "checked": 18,
+          "legal": 16
+        },
+        "opt2": {
+          "ms": 21749.429918,
+          "cpu": 24.046387,
+          "battles": 19,
+          "domain": 18,
+          "checked": 18,
+          "legal": 16
+        },
+        "ref2": {
+          "ms": 39546.072538,
+          "cpu": 45.786809,
+          "battles": 66,
+          "domain": 75,
+          "checked": 69,
+          "legal": 63
+        }
+      },
+      "medianSeconds": {
+        "ref": 37.632168000499995,
+        "opt": 24.292823828499998
+      },
+      "leaders": [
+        {
+          "lots": [
+            1205563257,
+            1206324938,
+            1208907838
+          ],
+          "spentCopper": 17990000,
+          "comparison": {
+            "baselineDps": 148413.3577916071,
+            "candidateDps": 168968.88500764416,
+            "deltaDps": 20555.527216037066,
+            "deltaPercent": 13.850186749968877,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 603,
+              "marginPercent": 0.40568477526656394,
+              "significant": true
+            }
+          }
+        },
+        {
+          "lots": [
+            1205563257
+          ],
+          "spentCopper": 2000000,
+          "comparison": {
+            "baselineDps": 148413.3577916071,
+            "candidateDps": 156000.20029457193,
+            "deltaDps": 7586.842502964835,
+            "deltaPercent": 5.111967423860737,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 561,
+              "marginPercent": 0.3776095089405029,
+              "significant": true
+            }
+          }
+        }
+      ]
+    },
+    "enhanced": {
+      "runs": {
+        "refenh": {
+          "ms": 93222.828046,
+          "cpu": 127.70174500000005,
+          "battles": 206,
+          "domain": 75,
+          "checked": 69,
+          "legal": 63
+        },
+        "optenh": {
+          "ms": 25725.081648,
+          "cpu": 33.16002499999999,
+          "battles": 49,
+          "domain": 18,
+          "checked": 18,
+          "legal": 16
+        },
+        "optenh2": {
+          "ms": 26349.289107,
+          "cpu": 34.19679299999999,
+          "battles": 49,
+          "domain": 18,
+          "checked": 18,
+          "legal": 16
+        },
+        "refenh2": {
+          "ms": 75047.529883,
+          "cpu": 107.59846999999996,
+          "battles": 206,
+          "domain": 75,
+          "checked": 69,
+          "legal": 63
+        }
+      },
+      "medianSeconds": {
+        "ref": 84.1351789645,
+        "opt": 26.037185377500002
+      },
+      "leaders": [
+        {
+          "lots": [
+            1205563257,
+            1206324938,
+            1208907838
+          ],
+          "spentCopper": 17990000,
+          "comparison": {
+            "baselineDps": 149962.81857036753,
+            "candidateDps": 169171.13784963253,
+            "deltaDps": 19208.319279265008,
+            "deltaPercent": 12.8087211632741,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 1593,
+              "marginPercent": 1.0621982360653588,
+              "significant": true
+            }
+          }
+        },
+        {
+          "lots": [
+            1205563257
+          ],
+          "spentCopper": 2000000,
+          "comparison": {
+            "baselineDps": 149962.81857036753,
+            "candidateDps": 156283.05491829364,
+            "deltaDps": 6320.236347926111,
+            "deltaPercent": 4.21453558167183,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 1456,
+              "marginPercent": 0.9703068795506352,
+              "significant": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "fullMarketDeadline": {
+    "equipment": {
+      "status": "running",
+      "elapsed": 120.12270831800001,
+      "battles": 179,
+      "cores": "4-5"
+    },
+    "enhanced": {
+      "status": "running",
+      "elapsed": 120.149879455,
+      "battles": 159,
+      "cores": "0-1"
+    }
+  },
+  "marketDomains": {
+    "old": {
+      "acceptedOptions": 812,
+      "before": "12575266704",
+      "afterDominance": "6859236384",
+      "afterLocalRules": 4807119798,
+      "affordable": {
+        "1": 5,
+        "2": 18,
+        "5": 103,
+        "100": 40378,
+        "1000": 34273759,
+        "10000": 1113981865
+      },
+      "notes": "Bare equipment assignments of verified options on the synchronized 18 Nov archive. Prices in copper with lot quantities, exact allocation by connected components and unique/hand checks; counts are not distinct DPS results."
+    },
+    "caps": {
+      "acceptedOptions": 812,
+      "before": "6956667900",
+      "afterDominance": "5962858200",
+      "afterLocalRules": 4216471038,
+      "affordable": {
+        "1": 5,
+        "2": 18,
+        "5": 103,
+        "100": 40378,
+        "1000": 29361265,
+        "10000": 968785151
+      },
+      "notes": "Bare equipment assignments of verified options on the synchronized 18 Nov archive. Prices in copper with lot quantities, exact allocation by connected components and unique/hand checks; counts are not distinct DPS results."
+    }
+  },
+  "finalistRechecks": [
+    {
+      "label": "opt2",
+      "seed": 31459,
+      "mean": 148413.3577916071,
+      "se": 200.38150615649494,
+      "input": "47f621e2397a0afd4f7ec468a1b979394e6859346163a331843c8b3b53c37551"
+    },
+    {
+      "label": "opt2",
+      "seed": 4862137,
+      "mean": 148681.36589912476,
+      "se": 208.60376489861173,
+      "input": "47f621e2397a0afd4f7ec468a1b979394e6859346163a331843c8b3b53c37551"
+    },
+    {
+      "label": "opt2",
+      "seed": 31459,
+      "mean": 168968.88500764416,
+      "se": 232.83539301358135,
+      "input": "0bee0fc5cd805b13d2f8d709b36926093a35ad1fdb14fb41b1ceb0b509033cbc"
+    },
+    {
+      "label": "opt2",
+      "seed": 4862137,
+      "mean": 169622.99235870285,
+      "se": 225.66534654018884,
+      "input": "0bee0fc5cd805b13d2f8d709b36926093a35ad1fdb14fb41b1ceb0b509033cbc"
+    },
+    {
+      "label": "opt2",
+      "seed": 31459,
+      "mean": 156000.20029457193,
+      "se": 203.9687748409504,
+      "input": "207d8bec2e1d31d4ea32d1f2dd6b56e22b2d628114b3e666a30fa7ba7e16872b"
+    },
+    {
+      "label": "opt2",
+      "seed": 4862137,
+      "mean": 155513.0634064029,
+      "se": 207.08537132806745,
+      "input": "207d8bec2e1d31d4ea32d1f2dd6b56e22b2d628114b3e666a30fa7ba7e16872b"
+    },
+    {
+      "label": "optenh2",
+      "seed": 31459,
+      "mean": 156000.20029457193,
+      "se": 203.9687748409504,
+      "input": "8f816cabf3953c33eddc18332cf9767bb407a017289839ae578f8c102db8c085"
+    },
+    {
+      "label": "optenh2",
+      "seed": 4862137,
+      "mean": 155513.0634064029,
+      "se": 207.08537132806745,
+      "input": "8f816cabf3953c33eddc18332cf9767bb407a017289839ae578f8c102db8c085"
+    },
+    {
+      "label": "optenh2",
+      "seed": 31459,
+      "mean": 169005.10584277718,
+      "se": 223.876332745805,
+      "input": "c3f71ba4c331f33bf73645863cd3c47bc4848d5fded3fd816a78ac5fa3180278"
+    },
+    {
+      "label": "optenh2",
+      "seed": 4862137,
+      "mean": 169444.07924415162,
+      "se": 230.15647086589686,
+      "input": "c3f71ba4c331f33bf73645863cd3c47bc4848d5fded3fd816a78ac5fa3180278"
+    },
+    {
+      "label": "optenh2",
+      "seed": 31459,
+      "mean": 169005.10584277718,
+      "se": 223.876332745805,
+      "input": "65e618054363678d4bb81bcd24ca4cd46fae2ce51c5988daeea0ee9467c7f29b"
+    },
+    {
+      "label": "optenh2",
+      "seed": 4862137,
+      "mean": 169444.07924415162,
+      "se": 230.15647086589686,
+      "input": "65e618054363678d4bb81bcd24ca4cd46fae2ce51c5988daeea0ee9467c7f29b"
+    },
+    {
+      "label": "optenh2",
+      "seed": 31459,
+      "mean": 148413.3577916071,
+      "se": 200.38150615649494,
+      "input": "33e47620661c6479fd9d2623f55b58cfc1ec810fb6819654b6b4f33917bc1609"
+    },
+    {
+      "label": "optenh2",
+      "seed": 4862137,
+      "mean": 148681.36589912476,
+      "se": 208.60376489861173,
+      "input": "33e47620661c6479fd9d2623f55b58cfc1ec810fb6819654b6b4f33917bc1609"
+    },
+    {
+      "label": "optenh2",
+      "seed": 31459,
+      "mean": 169005.10584277718,
+      "se": 223.876332745805,
+      "input": "4f8c1ad94efd51ffcb12293c49eb5901dedaedf2e84cdc460d3367934b3de06d"
+    },
+    {
+      "label": "optenh2",
+      "seed": 4862137,
+      "mean": 169444.07924415162,
+      "se": 230.15647086589686,
+      "input": "4f8c1ad94efd51ffcb12293c49eb5901dedaedf2e84cdc460d3367934b3de06d"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "two-hand": "Item 1292 cannot be equipped in Main Hand by Rogue.",
+  "wrong-hand": "Item 1292 cannot be equipped in Off Hand by Rogue.",
+  "wrong-class": "Item 1292 cannot be equipped in Main Hand by Rogue.",
+  "level": "Item 1292 cannot be equipped in Main Hand by Rogue.",
+  "unrecognized": "Item 1292 cannot be equipped in Main Hand by Rogue.",
+  "off-only": "Item 1292 cannot be equipped in Main Hand by Rogue.",
+  "other-class": "Item 1292 cannot be equipped in Main Hand by Mage."
+}

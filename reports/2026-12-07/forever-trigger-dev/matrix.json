@@ -1,0 +1,1404 @@
+[
+  {
+    "spec": "druid-balance",
+    "id": 9477,
+    "race": "Night Elf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 263.8891477453404,
+      "gain": -46.51577164942237,
+      "standardError": 0.2281571452010594,
+      "changes": {
+        "main_hand": 9477
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "id": 13183,
+    "race": "Night Elf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 263.8891477453404,
+      "gain": -46.51577164942237,
+      "standardError": 0.2281571452010594,
+      "changes": {
+        "main_hand": 13183
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "id": 13393,
+    "race": "Night Elf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 263.8891477453404,
+      "gain": -46.51577164942237,
+      "standardError": 0.2281571452010594,
+      "changes": {
+        "main_hand": 13393
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "id": 17943,
+    "race": "Night Elf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 263.8891477453404,
+      "gain": -46.51577164942237,
+      "standardError": 0.2281571452010594,
+      "changes": {
+        "main_hand": 17943
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "id": 276419,
+    "race": "Night Elf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 310.40491939476277,
+      "dps": 263.8891477453404,
+      "gain": -46.51577164942237,
+      "standardError": 0.2281571452010594,
+      "changes": {
+        "main_hand": 276419
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 7717,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 7717
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 9418,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 9418
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 9477,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 9477
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 10758,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 10758
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 10805,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 281.7466707528809,
+      "gain": -3.0593929378547595,
+      "standardError": 0.08545241983034783,
+      "changes": {
+        "main_hand": 10805
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 10847,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 10847
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 11816,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 11816
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 12463,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 12463
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 12592,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 12592
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 13361,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 13361
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 18324,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 282.10864760872926,
+      "gain": -2.6974160820063973,
+      "standardError": 0.0038570453306429504,
+      "changes": {
+        "main_hand": 18324
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "id": 10847,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 223.16754359813712,
+      "gain": -30.94956796005947,
+      "standardError": 0.4428226719679009,
+      "changes": {
+        "main_hand": 10847
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "id": 13361,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 223.16754359813712,
+      "gain": -30.94956796005947,
+      "standardError": 0.4428226719679009,
+      "changes": {
+        "main_hand": 13361
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 9477,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 364.1542581308108,
+      "gain": -47.8889034200237,
+      "standardError": 0.19310807955787776,
+      "changes": {
+        "main_hand": 9477
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 13183,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 364.1542581308108,
+      "gain": -47.8889034200237,
+      "standardError": 0.19310807955787776,
+      "changes": {
+        "main_hand": 13183
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 17943,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 364.1542581308108,
+      "gain": -47.8889034200237,
+      "standardError": 0.19310807955787776,
+      "changes": {
+        "main_hand": 17943
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 276419,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 364.1542581308108,
+      "gain": -47.8889034200237,
+      "standardError": 0.19310807955787776,
+      "changes": {
+        "main_hand": 276419
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 7717,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 7717
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 9477,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 9477
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 10805,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 10805
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 11816,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 11816
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 13183,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 13183
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 13393,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 13393
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 17943,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 17943
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 18324,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 194.7174991068569,
+      "gain": -25.205592074020398,
+      "standardError": 0.23120187258947691,
+      "changes": {
+        "main_hand": 18324
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 276419,
+    "race": "Dwarf",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 276419
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warlock-destruction",
+    "id": 10847,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warlock-destruction",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 294.6647723832931,
+      "dps": 252.658114208386,
+      "gain": -42.00665817490709,
+      "standardError": 0.40714413485642537,
+      "changes": {
+        "main_hand": 10847
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "spec": "warlock-destruction",
+    "id": 13361,
+    "race": "Human",
+    "result": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warlock-destruction",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 294.6647723832931,
+      "dps": 252.658114208386,
+      "gain": -42.00665817490709,
+      "standardError": 0.40714413485642537,
+      "changes": {
+        "main_hand": 13361
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  }
+]

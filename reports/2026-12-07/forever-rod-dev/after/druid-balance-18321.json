@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "dbf0f483483986d4515b71dd6740f4cac3e96a1c",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 751.8690062653066,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 18353
+        },
+        "name": "Stoneflower Staff",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "Tendris Warpwood",
+            "npcId": 11489,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 836.0099029613924,
+    "gain": 84.14089669608586,
+    "gainPerGold": null,
+    "gainStandardError": 0.598392412298087
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 8,
+  "simulationFights": 6000,
+  "locations": [
+    "dire-maul"
+  ],
+  "domainExhausted": true,
+  "visited": 8,
+  "domainSize": "8",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

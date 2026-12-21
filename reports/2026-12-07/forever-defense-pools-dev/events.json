@@ -1,0 +1,224 @@
+[
+  {
+    "spec": "warrior-fury",
+    "id": 6629,
+    "index": 3,
+    "mode": "none",
+    "request": "a286475f6990f1b979e891713e7edb60e5d3b58bb165b630150402b6376747e5",
+    "full": {
+      "scores": "103ede9db16476f8a5f9e388b7523e5951d778a8ff17e0c8a83a8d40d699d04f",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1041,
+      "damage": {
+        "27655": 1173724.0551999172
+      },
+      "enemyDamage": 0,
+      "hits": 6815,
+      "mana": 0,
+      "misses": 786,
+      "procs": 0,
+      "taken": 0
+    },
+    "stripped": {
+      "scores": "103ede9db16476f8a5f9e388b7523e5951d778a8ff17e0c8a83a8d40d699d04f",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1041,
+      "damage": {
+        "27655": 1173724.0551999172
+      },
+      "enemyDamage": 0,
+      "hits": 6815,
+      "mana": 0,
+      "misses": 786,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 6629,
+    "index": 3,
+    "mode": "physical",
+    "request": "93bd32a3caf3c5169b475dc51b23f728545857063f28c7c60d53db9dc0f31e44",
+    "full": {
+      "scores": "4085e46bee24cb4a5ce1b9779583a8b0062e095917e9aac266bd414049fa099c",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1057,
+      "damage": {
+        "27655": 1185522.6438318016
+      },
+      "enemyDamage": 4222215.854231461,
+      "hits": 6878,
+      "mana": 0,
+      "misses": 805,
+      "procs": 0,
+      "taken": 46.91350949146068
+    },
+    "stripped": {
+      "scores": "4085e46bee24cb4a5ce1b9779583a8b0062e095917e9aac266bd414049fa099c",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1057,
+      "damage": {
+        "27655": 1185522.6438318016
+      },
+      "enemyDamage": 4222215.854231461,
+      "hits": 6878,
+      "mana": 0,
+      "misses": 805,
+      "procs": 0,
+      "taken": 46.91350949146068
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 6629,
+    "index": 3,
+    "mode": "fire",
+    "request": "d9fb7971d66c76fbcbdc3020fe2e4f7114b43cfdca8c6ca7008d43caa625b691",
+    "full": {
+      "scores": "566d0018ee7b2d7f6ced18143babf99cfc861d3107371e2082f6eac1c59fabc8",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1043,
+      "damage": {
+        "27655": 1186417.8800256127
+      },
+      "enemyDamage": 5965848.170236333,
+      "hits": 6899,
+      "mana": 0,
+      "misses": 792,
+      "procs": 0,
+      "taken": 66.28720189151481
+    },
+    "stripped": {
+      "scores": "566d0018ee7b2d7f6ced18143babf99cfc861d3107371e2082f6eac1c59fabc8",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1043,
+      "damage": {
+        "27655": 1186417.8800256127
+      },
+      "enemyDamage": 5965848.170236333,
+      "hits": 6899,
+      "mana": 0,
+      "misses": 792,
+      "procs": 0,
+      "taken": 66.28720189151481
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 6907,
+    "index": 4,
+    "mode": "none",
+    "request": "ed20d3ccd8e2d77beaed69babe659bc94efd7ff1a2007a61544f1eb95a31b9e9",
+    "full": {
+      "scores": "981ad47df652f785ee1e9633f1c732bcd68278b40bea41f15bd69a436ea44853",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 992,
+      "damage": {
+        "27655": 1179461.4810049755
+      },
+      "enemyDamage": 0,
+      "hits": 6931,
+      "mana": 0,
+      "misses": 716,
+      "procs": 0,
+      "taken": 0
+    },
+    "stripped": {
+      "scores": "981ad47df652f785ee1e9633f1c732bcd68278b40bea41f15bd69a436ea44853",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 992,
+      "damage": {
+        "27655": 1179461.4810049755
+      },
+      "enemyDamage": 0,
+      "hits": 6931,
+      "mana": 0,
+      "misses": 716,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 6907,
+    "index": 4,
+    "mode": "physical",
+    "request": "3bb2dc78e1dc0550c34bd87b8d750824f62f56cb270dc610e8c81a3f7486ca41",
+    "full": {
+      "scores": "a7be9eb8e6ebfb5236d91cfbbea0b8ed2f1450749b0b5558ed7819b60c4bdc07",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1010,
+      "damage": {
+        "27655": 1194191.951811375
+      },
+      "enemyDamage": 4219645.451955481,
+      "hits": 7015,
+      "mana": 0,
+      "misses": 729,
+      "procs": 0,
+      "taken": 46.88494946617205
+    },
+    "stripped": {
+      "scores": "a7be9eb8e6ebfb5236d91cfbbea0b8ed2f1450749b0b5558ed7819b60c4bdc07",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1010,
+      "damage": {
+        "27655": 1194191.951811375
+      },
+      "enemyDamage": 4219645.451955481,
+      "hits": 7015,
+      "mana": 0,
+      "misses": 729,
+      "procs": 0,
+      "taken": 46.88494946617205
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 6907,
+    "index": 4,
+    "mode": "fire",
+    "request": "ea5cc0f139551f5127f8fd4d7eacad0fd1763bce22ea1938aa45afeda1d0af98",
+    "full": {
+      "scores": "24c8ea51f9cc30fbacabb12c0489e61d005ef1a80c7a561d55e6e7fe554373e8",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1032,
+      "damage": {
+        "27655": 1201272.9112068764
+      },
+      "enemyDamage": 6000561.913316365,
+      "hits": 7020,
+      "mana": 0,
+      "misses": 730,
+      "procs": 0,
+      "taken": 66.67291014795954
+    },
+    "stripped": {
+      "scores": "24c8ea51f9cc30fbacabb12c0489e61d005ef1a80c7a561d55e6e7fe554373e8",
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1032,
+      "damage": {
+        "27655": 1201272.9112068764
+      },
+      "enemyDamage": 6000561.913316365,
+      "hits": 7020,
+      "mana": 0,
+      "misses": 730,
+      "procs": 0,
+      "taken": 66.67291014795954
+    }
+  }
+]

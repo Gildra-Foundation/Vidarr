@@ -1,0 +1,68 @@
+{
+  "equipment-cold": {
+    "matches": [
+      "bestConfirmed",
+      "bestDpsConfirmed",
+      "bestValueConfirmed",
+      "comparison",
+      "purchases",
+      "spentCopper",
+      "costBreakdown",
+      "coverage"
+    ],
+    "oracleProfiles": 16,
+    "candidateProfiles": 16,
+    "oracleSeconds": 9.839891036000001,
+    "candidateSeconds": 8.151886772
+  },
+  "equipment-warm": {
+    "matches": [
+      "bestConfirmed",
+      "bestDpsConfirmed",
+      "bestValueConfirmed",
+      "comparison",
+      "purchases",
+      "spentCopper",
+      "costBreakdown",
+      "coverage"
+    ],
+    "oracleProfiles": 0,
+    "candidateProfiles": 0,
+    "oracleSeconds": 2.9882568119999995,
+    "candidateSeconds": 1.1934985769999984
+  },
+  "enhanced-cold": {
+    "matches": [
+      "bestConfirmed",
+      "bestDpsConfirmed",
+      "bestValueConfirmed",
+      "comparison",
+      "purchases",
+      "spentCopper",
+      "costBreakdown",
+      "coverage",
+      "enhancementOptimization"
+    ],
+    "oracleProfiles": 461,
+    "candidateProfiles": 461,
+    "oracleSeconds": 152.694417509,
+    "candidateSeconds": 149.395723315
+  },
+  "enhanced-warm": {
+    "matches": [
+      "bestConfirmed",
+      "bestDpsConfirmed",
+      "bestValueConfirmed",
+      "comparison",
+      "purchases",
+      "spentCopper",
+      "costBreakdown",
+      "coverage",
+      "enhancementOptimization"
+    ],
+    "oracleProfiles": 0,
+    "candidateProfiles": 0,
+    "oracleSeconds": 4.645581909000001,
+    "candidateSeconds": 3.445920689999999
+  }
+}

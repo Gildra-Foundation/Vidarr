@@ -1,0 +1,553 @@
+{
+  "scope": "Eversong snapshot, actual four ring lots, empty starting fingers, 10,000 gold, one stocked gem type, no other changed slots. All 21 affordable purchases and gem placements run at 100 and 750 on two seeds. Exact ordering of tied physical receipts is kept by retaining the original equipment traversal.",
+  "market": {
+    "1204211828": {
+      "auctionId": 1204211828,
+      "itemId": 258910,
+      "buyoutCopper": 30000000,
+      "quantity": 1,
+      "contextId": 134,
+      "bonusIds": [
+        6652,
+        13668,
+        13901
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        },
+        {
+          "type": 28,
+          "value": 3321
+        }
+      ]
+    },
+    "1207258652": {
+      "auctionId": 1207258652,
+      "itemId": 258910,
+      "buyoutCopper": 100000000,
+      "quantity": 1,
+      "contextId": 25,
+      "bonusIds": [
+        6652,
+        12817,
+        13668
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5381
+        }
+      ]
+    },
+    "1207977460": {
+      "auctionId": 1207977460,
+      "itemId": 258910,
+      "buyoutCopper": 30000000,
+      "quantity": 1,
+      "contextId": 134,
+      "bonusIds": [
+        6652,
+        13668,
+        13901
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        },
+        {
+          "type": 28,
+          "value": 3084
+        }
+      ]
+    },
+    "1208271780": {
+      "auctionId": 1208271780,
+      "itemId": 258910,
+      "buyoutCopper": 100000000,
+      "quantity": 1,
+      "contextId": 25,
+      "bonusIds": [
+        6652,
+        12817,
+        13668
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3321
+        }
+      ]
+    }
+  },
+  "gem": [
+    51800,
+    12
+  ],
+  "fullMarketUnreleasedExperiment": {
+    "before": 1731132708,
+    "after": 1097052916,
+    "disposition": "Rejected as it changes the equal-price physical receipt. Counts are gear foundations and not fights."
+  },
+  "nativeCapWithEnhancements": {
+    "comparisons": 6,
+    "fights": 12
+  },
+  "endpoints": {
+    "previous": {
+      "nativeProfiles": 14,
+      "equipmentChecked": 11,
+      "recommendations": [
+        {
+          "key": "2c59c696c2551b122516503ab5b09647fbef091ba0d27985a364a3a5ca78320d",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              130215
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        },
+        {
+          "key": "3d2003ca49a50ccb8f8b84c2b7382c52bb43d4f13931988078e470119c385c06",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              130215
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        },
+        {
+          "key": "97fac26eb0289abc4aecb150c6784df80760dcb419d266d00b28f709e04f1bef",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              130215
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        }
+      ],
+      "seconds": 15.116791744
+    },
+    "experimentalGrouping": {
+      "nativeProfiles": 14,
+      "equipmentChecked": 6,
+      "recommendations": [
+        {
+          "key": "e64c64c987ff54930592b4023cb6ecfef404671e2f7e52f7413dbc5cd1b2a4f9",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60000000,
+          "score": 172336.26731993665,
+          "iterations": 750
+        },
+        {
+          "key": "3d2003ca49a50ccb8f8b84c2b7382c52bb43d4f13931988078e470119c385c06",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              130215
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        },
+        {
+          "key": "d37cdeea80fd7c61aa6199750908c08add75bbb66d383e640f6cacd170fe115a",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gems": [
+            [
+              130215
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        }
+      ],
+      "seconds": 22.416868965000003
+    },
+    "correctedDps": {
+      "nativeProfiles": 14,
+      "equipmentChecked": 11,
+      "recommendations": [
+        {
+          "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60000000,
+          "score": 172336.26731993665,
+          "iterations": 750
+        },
+        {
+          "key": "2c59c696c2551b122516503ab5b09647fbef091ba0d27985a364a3a5ca78320d",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              130215
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        },
+        {
+          "key": "97fac26eb0289abc4aecb150c6784df80760dcb419d266d00b28f709e04f1bef",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              130215
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        }
+      ],
+      "seconds": 30.867938559000002
+    },
+    "correctedValue": {
+      "nativeProfiles": 14,
+      "equipmentChecked": 11,
+      "recommendations": [
+        {
+          "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60000000,
+          "score": 172336.26731993665,
+          "iterations": 750
+        },
+        {
+          "key": "2c59c696c2551b122516503ab5b09647fbef091ba0d27985a364a3a5ca78320d",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              0
+            ],
+            [
+              130215
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        },
+        {
+          "key": "97fac26eb0289abc4aecb150c6784df80760dcb419d266d00b28f709e04f1bef",
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            [
+              130215
+            ],
+            [
+              0
+            ]
+          ],
+          "price": 60051800,
+          "score": 172506.37884442398,
+          "iterations": 750
+        }
+      ],
+      "seconds": 44.096175279
+    }
+  },
+  "oracle": {
+    "31459": {
+      "completeRawConfigurations": 21,
+      "screeningValue": {
+        "lots": [
+          1204211828,
+          1207977460
+        ],
+        "gems": [
+          0,
+          1
+        ],
+        "cost": 60051800,
+        "seed": 31459,
+        "mean": 173637.89052251788,
+        "se": 638.020849413643
+      },
+      "preciseValue": {
+        "lots": [
+          null,
+          1204211828
+        ],
+        "gems": [
+          0,
+          1
+        ],
+        "cost": 30051800,
+        "seed": 31459,
+        "mean": 165147.99998512628,
+        "se": 210.1756183886601
+      },
+      "preciseHighestDps": {
+        "lots": [
+          1204211828,
+          1207977460
+        ],
+        "gems": [
+          0,
+          1
+        ],
+        "cost": 60051800,
+        "seed": 31459,
+        "mean": 172506.37884442398,
+        "se": 224.75924627630806
+      },
+      "preferredDpsWithin95": {
+        "lots": [
+          1204211828,
+          1207977460
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "cost": 60000000,
+        "seed": 31459,
+        "mean": 172336.26731993665,
+        "se": 225.35098980063734
+      },
+      "baseline750": {
+        "lots": [
+          null,
+          null
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "cost": 0,
+        "seed": 31459,
+        "mean": 157544.75483217876,
+        "se": 206.80873618578957
+      },
+      "shortlistForAdditionalVerification": 16,
+      "paidAssignments": 20,
+      "shortlistContainsPreciseValue": true,
+      "bestDpsGainPerGold": 2.5300465040189017,
+      "publishedPurchaseGainPerGoldOnSeed": 2.465252081292982,
+      "relativeValueImprovementPercent": 2.62830820497415
+    },
+    "4862137": {
+      "completeRawConfigurations": 21,
+      "screeningValue": {
+        "lots": [
+          1204211828,
+          1207977460
+        ],
+        "gems": [
+          0,
+          1
+        ],
+        "cost": 60051800,
+        "seed": 4862137,
+        "mean": 173060.91616636672,
+        "se": 605.4436025188112
+      },
+      "preciseValue": {
+        "lots": [
+          null,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "cost": 30000000,
+        "seed": 4862137,
+        "mean": 165027.328760725,
+        "se": 202.37702574371013
+      },
+      "preciseHighestDps": {
+        "lots": [
+          1204211828,
+          1207977460
+        ],
+        "gems": [
+          0,
+          1
+        ],
+        "cost": 60051800,
+        "seed": 4862137,
+        "mean": 172110.0052624732,
+        "se": 214.6474570320644
+      },
+      "preferredDpsWithin95": {
+        "lots": [
+          1204211828,
+          1207977460
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "cost": 60000000,
+        "seed": 4862137,
+        "mean": 171917.3695101903,
+        "se": 221.50571141570623
+      },
+      "baseline750": {
+        "lots": [
+          null,
+          null
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "cost": 0,
+        "seed": 4862137,
+        "mean": 157387.24398567207,
+        "se": 203.41910988037964
+      },
+      "shortlistForAdditionalVerification": 16,
+      "paidAssignments": 20,
+      "shortlistContainsPreciseValue": true,
+      "bestDpsGainPerGold": 2.546694925017645,
+      "publishedPurchaseGainPerGoldOnSeed": 2.421687587419704,
+      "relativeValueImprovementPercent": 5.161992746188049
+    }
+  },
+  "fullMarketObservation": {
+    "status": "cancelled",
+    "elapsedMs": 120163.9654,
+    "battles": 304,
+    "pipelineAffinity": "6-7",
+    "observation": {
+      "status": "running",
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "elapsedMs": 120120.435566,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      }
+    }
+  },
+  "limitation": "100-iteration value leader can change at 750. Screening confidence calculations only generate extra verification candidates, never prove a bound or enable pruning.",
+  "independentGroupedOracle": {
+    "seeds": [
+      31459,
+      4862137
+    ],
+    "physicalPerSeed": 21,
+    "nativePerSeed": 11,
+    "actualFights": 22,
+    "receiptsAt750": 42,
+    "meanOrErrorMismatches": 0,
+    "elapsed": 44.46360607119277,
+    "method": "Retain original physical purchases, cost and order, then broadcast one independently simulated 750-iteration mean and standard error per proven ordered slot identity. The four actual inputs use the same native cap within each item-level group. No symmetry between ring slots was assumed."
+  },
+  "commit": "82f377a1a1"
+}

@@ -1,0 +1,107 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "zone": 2159,
+  "reported": "https://wowforeverbis.com/raids/onyxias-lair/",
+  "controls": [
+    {
+      "id": 15138,
+      "name": "Onyxia Scale Cloak",
+      "itemLevel": 60,
+      "sources": [
+        {
+          "crafted": {
+            "profession": 8,
+            "spellId": 19093
+          }
+        }
+      ],
+      "result": "noDrop"
+    },
+    {
+      "id": 15141,
+      "name": "Onyxia Scale Breastplate",
+      "itemLevel": 62,
+      "sources": [
+        {
+          "crafted": {
+            "profession": 8,
+            "spellId": 19106
+          }
+        }
+      ],
+      "result": "noDrop"
+    },
+    {
+      "id": 18403,
+      "name": "Dragonslayer's Signet",
+      "itemLevel": 65,
+      "sources": [
+        {
+          "quest": {
+            "id": 7491,
+            "name": "For All To See",
+            "faction": 2,
+            "zoneId": 1637
+          }
+        },
+        {
+          "quest": {
+            "id": 7496,
+            "name": "Celebrating Good Times",
+            "faction": 1,
+            "zoneId": 1519
+          }
+        }
+      ],
+      "result": "noDrop"
+    },
+    {
+      "id": 18404,
+      "name": "Onyxia Tooth Pendant",
+      "itemLevel": 65,
+      "sources": [
+        {
+          "quest": {
+            "id": 7491,
+            "name": "For All To See",
+            "faction": 2,
+            "zoneId": 1637
+          }
+        },
+        {
+          "quest": {
+            "id": 7496,
+            "name": "Celebrating Good Times",
+            "faction": 1,
+            "zoneId": 1519
+          }
+        }
+      ],
+      "result": "noDrop"
+    },
+    {
+      "id": 18406,
+      "name": "Onyxia Blood Talisman",
+      "itemLevel": 65,
+      "sources": [
+        {
+          "quest": {
+            "id": 7491,
+            "name": "For All To See",
+            "faction": 2,
+            "zoneId": 1637
+          }
+        },
+        {
+          "quest": {
+            "id": 7496,
+            "name": "Celebrating Good Times",
+            "faction": 1,
+            "zoneId": 1519
+          }
+        }
+      ],
+      "result": "noDrop"
+    }
+  ]
+}

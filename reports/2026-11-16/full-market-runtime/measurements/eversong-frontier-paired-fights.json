@@ -1,0 +1,80 @@
+[
+  {
+    "receiptIndices": [
+      201,
+      208
+    ],
+    "engine": "stock",
+    "iterations": 750,
+    "seed": 31459,
+    "reportedFights": 749,
+    "sharedFightSeeds": 749,
+    "delta": 51.23791092472675,
+    "pairedSE": 0.06927814933910124
+  },
+  {
+    "receiptIndices": [
+      201,
+      208
+    ],
+    "engine": "stock",
+    "iterations": 750,
+    "seed": 4862137,
+    "reportedFights": 749,
+    "sharedFightSeeds": 38,
+    "delta": -178.23134038106946,
+    "pairedSE": null
+  },
+  {
+    "receiptIndices": [
+      201,
+      208
+    ],
+    "engine": "stock",
+    "iterations": 750,
+    "seed": 19791119,
+    "reportedFights": 749,
+    "sharedFightSeeds": 749,
+    "delta": 51.44583031281945,
+    "pairedSE": 0.06841123472524269
+  },
+  {
+    "receiptIndices": [
+      201,
+      208
+    ],
+    "engine": "trial",
+    "iterations": 750,
+    "seed": 31459,
+    "reportedFights": 749,
+    "sharedFightSeeds": 157,
+    "delta": 56.19312114495733,
+    "pairedSE": null
+  },
+  {
+    "receiptIndices": [
+      201,
+      208
+    ],
+    "engine": "trial",
+    "iterations": 750,
+    "seed": 4862137,
+    "reportedFights": 749,
+    "sharedFightSeeds": 209,
+    "delta": 22.69246469495738,
+    "pairedSE": null
+  },
+  {
+    "receiptIndices": [
+      201,
+      208
+    ],
+    "engine": "trial",
+    "iterations": 750,
+    "seed": 19791119,
+    "reportedFights": 749,
+    "sharedFightSeeds": 299,
+    "delta": 74.29575019950425,
+    "pairedSE": null
+  }
+]

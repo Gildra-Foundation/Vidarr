@@ -1,0 +1,5627 @@
+[
+  {
+    "i": 130,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.0372681319713593e-10
+  },
+  {
+    "i": 130,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 130,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.4551915228366852e-10
+  },
+  {
+    "i": 130,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 130,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 130,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 130,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 130,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.4551915228366852e-10
+  },
+  {
+    "i": 130,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 130,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 130,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 131,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 131,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 9.094947017729282e-11
+  },
+  {
+    "i": 131,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 9.458744898438454e-11
+  },
+  {
+    "i": 131,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 131,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.0550138540565968e-10
+  },
+  {
+    "i": 131,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0550138540565968e-10
+  },
+  {
+    "i": 131,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 9.458744898438454e-11
+  },
+  {
+    "i": 131,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 131,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0550138540565968e-10
+  },
+  {
+    "i": 131,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 131,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 9.094947017729282e-11
+  },
+  {
+    "i": 132,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.092281986027956e-10
+  },
+  {
+    "i": 132,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.092281986027956e-10
+  },
+  {
+    "i": 132,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.092281986027956e-10
+  },
+  {
+    "i": 132,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 9,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 10,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 11,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 12,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 13,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.092281986027956e-10
+  },
+  {
+    "i": 132,
+    "it": 14,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 15,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.2014213502407074e-10
+  },
+  {
+    "i": 132,
+    "it": 16,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.092281986027956e-10
+  },
+  {
+    "i": 132,
+    "it": 17,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.5279510989785194e-10
+  },
+  {
+    "i": 132,
+    "it": 18,
+    "rejoined": true,
+    "firstError": [
+      85116,
+      "deep_wounds"
+    ],
+    "dpsError": -0.07130531195240716,
+    "worstHit": 8.5566374359787
+  },
+  {
+    "i": 132,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 132,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 132,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 132,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 132,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 133,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 133,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 133,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 133,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 4.656612873077393e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 133,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 133,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 4.656612873077393e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 133,
+    "it": 9,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 133,
+    "it": 10,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 133,
+    "it": 11,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.6921043172478676e-10
+  },
+  {
+    "i": 133,
+    "it": 12,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 133,
+    "it": 13,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 133,
+    "it": 14,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 15,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.1650415621697903e-10
+  },
+  {
+    "i": 133,
+    "it": 16,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.055902197957039e-10
+  },
+  {
+    "i": 133,
+    "it": 17,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.509761204943061e-10
+  },
+  {
+    "i": 133,
+    "it": 18,
+    "rejoined": true,
+    "firstError": [
+      85116,
+      "deep_wounds"
+    ],
+    "dpsError": -0.07119333310984075,
+    "worstHit": 8.543199974860727
+  },
+  {
+    "i": 133,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 133,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 4.656612873077393e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 133,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.019522409886122e-10
+  },
+  {
+    "i": 133,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 133,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 133,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 133,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 4.656612873077393e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 134,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 134,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 134,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 134,
+    "it": 9,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 10,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 11,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.7284841053187847e-10
+  },
+  {
+    "i": 134,
+    "it": 12,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 13,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 14,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 15,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.2741809263825417e-10
+  },
+  {
+    "i": 134,
+    "it": 16,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 17,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.5643308870494366e-10
+  },
+  {
+    "i": 134,
+    "it": 18,
+    "rejoined": true,
+    "firstError": [
+      85116,
+      "deep_wounds"
+    ],
+    "dpsError": -0.07106027652819952,
+    "worstHit": 8.527233185880505
+  },
+  {
+    "i": 134,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 4.656612873077393e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 4.656612873077393e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 3.128661774098873e-10
+  },
+  {
+    "i": 134,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 134,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.837623469531536e-10
+  },
+  {
+    "i": 135,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.3283064365386963e-10
+  },
+  {
+    "i": 135,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.6370904631912708e-10
+  },
+  {
+    "i": 135,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.000888343900442e-10
+  },
+  {
+    "i": 135,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.000888343900442e-10
+  },
+  {
+    "i": 135,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.000888343900442e-10
+  },
+  {
+    "i": 135,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 135,
+    "it": 9,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.8917489796876907e-10
+  },
+  {
+    "i": 135,
+    "it": 10,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 135,
+    "it": 11,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.6370904631912708e-10
+  },
+  {
+    "i": 135,
+    "it": 12,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 135,
+    "it": 13,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.000888343900442e-10
+  },
+  {
+    "i": 135,
+    "it": 14,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.3283064365386963e-10
+  },
+  {
+    "i": 135,
+    "it": 15,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 16,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.000888343900442e-10
+  },
+  {
+    "i": 135,
+    "it": 17,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.4551915228366852e-10
+  },
+  {
+    "i": 135,
+    "it": 18,
+    "rejoined": true,
+    "firstError": [
+      85116,
+      "deep_wounds"
+    ],
+    "dpsError": -0.07003069718678792,
+    "worstHit": 8.403683667206678
+  },
+  {
+    "i": 135,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.7826096154749393e-10
+  },
+  {
+    "i": 135,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 2.0372681319713593e-10
+  },
+  {
+    "i": 135,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 135,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.7826096154749393e-10
+  },
+  {
+    "i": 135,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 135,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 135,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 136,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 136,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.093170329928398e-11
+  },
+  {
+    "i": 136,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 136,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 137,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 11,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 12,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 13,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 14,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 15,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 16,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 17,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 18,
+    "rejoined": false,
+    "firstError": [
+      85116,
+      "deep_wounds"
+    ],
+    "dpsError": -0.06854504475680491,
+    "worstHit": 8.225405372517343
+  },
+  {
+    "i": 137,
+    "it": 19,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 20,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 21,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 22,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 23,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 24,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 25,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 26,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 27,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 28,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 29,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 30,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 31,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 32,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 33,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 34,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 35,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 9.094947017729282e-11
+  },
+  {
+    "i": 137,
+    "it": 36,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 37,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 38,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 39,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 40,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 41,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 9.094947017729282e-11
+  },
+  {
+    "i": 137,
+    "it": 42,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 43,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 44,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 45,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 46,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 47,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 48,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 49,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 50,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 51,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 54,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 55,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 56,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 57,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 58,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 137,
+    "it": 59,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 137,
+    "it": 60,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 61,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 62,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 63,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 64,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 65,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 66,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 67,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 68,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 69,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 70,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 71,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 72,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 73,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 74,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 75,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 76,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 77,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 78,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 79,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 80,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 81,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 82,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 83,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 84,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 85,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 9.094947017729282e-11
+  },
+  {
+    "i": 137,
+    "it": 86,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 87,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 88,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 89,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 90,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 91,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 92,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 94,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 137,
+    "it": 95,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 96,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 137,
+    "it": 97,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.36735125631094e-11
+  },
+  {
+    "i": 137,
+    "it": 98,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.639755494892597e-11
+  },
+  {
+    "i": 137,
+    "it": 99,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.0186340659856796e-10
+  },
+  {
+    "i": 140,
+    "it": 0,
+    "rejoined": false,
+    "firstError": [
+      12880,
+      "rampage2"
+    ],
+    "dpsError": -0.33275015046820045,
+    "worstHit": 39.93001805592212
+  },
+  {
+    "i": 140,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.639311322942376e-11
+  },
+  {
+    "i": 140,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 11,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 12,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 13,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 14,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 15,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 16,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 17,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 18,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 19,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 20,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 21,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.5643308870494366e-10
+  },
+  {
+    "i": 140,
+    "it": 22,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 23,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 24,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 25,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 26,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 140,
+    "it": 27,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 28,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 29,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 30,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 31,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 32,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.639311322942376e-11
+  },
+  {
+    "i": 140,
+    "it": 34,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 35,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 36,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.639311322942376e-11
+  },
+  {
+    "i": 140,
+    "it": 37,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 38,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 39,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 40,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 41,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 42,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 43,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 140,
+    "it": 44,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 45,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.639311322942376e-11
+  },
+  {
+    "i": 140,
+    "it": 46,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 47,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 48,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 49,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 50,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 51,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 52,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 53,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 54,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 55,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 56,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.639311322942376e-11
+  },
+  {
+    "i": 140,
+    "it": 57,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 58,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 59,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 60,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 61,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 62,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 63,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 64,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 65,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 66,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 67,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 68,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 69,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 70,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 71,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 72,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 73,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 74,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 75,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 76,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 77,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 78,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 79,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 80,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.639311322942376e-11
+  },
+  {
+    "i": 140,
+    "it": 82,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 83,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 84,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 85,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.5279510989785194e-10
+  },
+  {
+    "i": 140,
+    "it": 86,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 87,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 140,
+    "it": 88,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.003553375601768e-11
+  },
+  {
+    "i": 140,
+    "it": 89,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 91,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3096723705530167e-10
+  },
+  {
+    "i": 140,
+    "it": 93,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 94,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 95,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 96,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 97,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 140,
+    "it": 98,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3460521586239338e-10
+  },
+  {
+    "i": 140,
+    "it": 99,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.3278622645884752e-10
+  },
+  {
+    "i": 141,
+    "it": 0,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 11,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 12,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 13,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 14,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 15,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 16,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 17,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 18,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 19,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 20,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 21,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 22,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 23,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 24,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 25,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 26,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 27,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 28,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 29,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 30,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 31,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 32,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 33,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 34,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 35,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 36,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 37,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 38,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 39,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 40,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 41,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 42,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 43,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 44,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 45,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 46,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 47,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 48,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 49,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 50,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 51,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 52,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 141,
+    "it": 53,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 54,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 55,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 56,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 57,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 58,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 59,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 60,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 61,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 62,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 63,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 64,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 65,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 66,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 67,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 68,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 69,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 70,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 71,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 72,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 73,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 74,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 75,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 76,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 77,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 78,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 141,
+    "it": 79,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 80,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 81,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 82,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 83,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 84,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 85,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 86,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 87,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 88,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 89,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 90,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 91,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 92,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 141,
+    "it": 93,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 94,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 95,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 96,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 97,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 141,
+    "it": 98,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  },
+  {
+    "i": 141,
+    "it": 99,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 142,
+    "it": 0,
+    "rejoined": false,
+    "firstError": [
+      12880,
+      "rampage2"
+    ],
+    "dpsError": -0.33083851939688125,
+    "worstHit": 39.70062232695636
+  },
+  {
+    "i": 142,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 142,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 11,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 12,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 13,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 14,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 15,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 16,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 17,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 18,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 19,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 20,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 21,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 142,
+    "it": 22,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.366462912410498e-11
+  },
+  {
+    "i": 142,
+    "it": 23,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.366462912410498e-11
+  },
+  {
+    "i": 142,
+    "it": 24,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 25,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 26,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 142,
+    "it": 27,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.366462912410498e-11
+  },
+  {
+    "i": 142,
+    "it": 28,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 29,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 30,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.366462912410498e-11
+  },
+  {
+    "i": 142,
+    "it": 31,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 32,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.3651303965598345e-11
+  },
+  {
+    "i": 142,
+    "it": 34,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 35,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 36,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 37,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 38,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 39,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 40,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 41,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 42,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 43,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 44,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 45,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 46,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 47,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 48,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 49,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.366462912410498e-11
+  },
+  {
+    "i": 142,
+    "it": 50,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 51,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 52,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 8.731149137020111e-11
+  },
+  {
+    "i": 142,
+    "it": 53,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 54,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 55,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 56,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 57,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 58,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 59,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 60,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 61,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 62,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 63,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 64,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 65,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 66,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 67,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 68,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 69,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 70,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 71,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 72,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 73,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 74,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 75,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 76,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 77,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 78,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 79,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 80,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 81,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 82,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 83,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 84,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 85,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 8.003553375601768e-11
+  },
+  {
+    "i": 142,
+    "it": 86,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 87,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 88,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3655745685100555e-11
+  },
+  {
+    "i": 142,
+    "it": 89,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 91,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 6.366462912410498e-11
+  },
+  {
+    "i": 142,
+    "it": 93,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.2741809263825417e-11
+  },
+  {
+    "i": 142,
+    "it": 94,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 142,
+    "it": 95,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 96,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.548361852765083e-11
+  },
+  {
+    "i": 142,
+    "it": 97,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.820766091346741e-11
+  },
+  {
+    "i": 142,
+    "it": 98,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 142,
+    "it": 99,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 6.730260793119669e-11
+  },
+  {
+    "i": 143,
+    "it": 0,
+    "rejoined": false,
+    "firstError": [
+      12880,
+      "rampage2"
+    ],
+    "dpsError": -0.3483270016188423,
+    "worstHit": 41.79924019209284
+  },
+  {
+    "i": 143,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 143,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.9826984498649836e-10
+  },
+  {
+    "i": 143,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 11,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 12,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 13,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 14,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.9826984498649836e-10
+  },
+  {
+    "i": 143,
+    "it": 15,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 16,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 18,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.9826984498649836e-10
+  },
+  {
+    "i": 143,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.729372449219227e-10
+  },
+  {
+    "i": 143,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.8198777474462986e-10
+  },
+  {
+    "i": 143,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.8198777474462986e-10
+  },
+  {
+    "i": 143,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 143,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.8198777474462986e-10
+  },
+  {
+    "i": 143,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 30,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.8198777474462986e-10
+  },
+  {
+    "i": 143,
+    "it": 31,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 32,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 143,
+    "it": 34,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 35,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 36,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.964508555829525e-10
+  },
+  {
+    "i": 143,
+    "it": 39,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 3.92901711165905e-10
+  },
+  {
+    "i": 143,
+    "it": 40,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 41,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 42,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 3.965396899729967e-10
+  },
+  {
+    "i": 143,
+    "it": 43,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 144,
+    "it": 0,
+    "rejoined": false,
+    "firstError": [
+      12880,
+      "rampage2"
+    ],
+    "dpsError": -0.3510629244769613,
+    "worstHit": 42.12755093391024
+  },
+  {
+    "i": 144,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 2.6193447411060333e-10
+  },
+  {
+    "i": 144,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.219167072325945e-10
+  },
+  {
+    "i": 144,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -3.104408582051595e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 11,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -4.656612873077393e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 12,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 13,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -3.104408582051595e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 14,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.219167072325945e-10
+  },
+  {
+    "i": 144,
+    "it": 15,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 16,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 18,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 2.219167072325945e-10
+  },
+  {
+    "i": 144,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 5.420588422566652e-10
+  },
+  {
+    "i": 144,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.256435204297304e-10
+  },
+  {
+    "i": 144,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.256435204297304e-10
+  },
+  {
+    "i": 144,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -3.104408582051595e-11,
+    "worstHit": 2.219167072325945e-10
+  },
+  {
+    "i": 144,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.256435204297304e-10
+  },
+  {
+    "i": 144,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 30,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.256435204297304e-10
+  },
+  {
+    "i": 144,
+    "it": 31,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 32,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 2.219167072325945e-10
+  },
+  {
+    "i": 144,
+    "it": 34,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 35,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 36,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.219167072325945e-10
+  },
+  {
+    "i": 144,
+    "it": 39,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 40,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 41,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 42,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -3.104408582051595e-11,
+    "worstHit": 4.43833414465189e-10
+  },
+  {
+    "i": 144,
+    "it": 43,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.7462298274040222e-10
+  },
+  {
+    "i": 145,
+    "it": 0,
+    "rejoined": false,
+    "firstError": [
+      12880,
+      "rampage2"
+    ],
+    "dpsError": -0.35095931640826167,
+    "worstHit": 42.115117969267885
+  },
+  {
+    "i": 145,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.764863893389702e-10
+  },
+  {
+    "i": 145,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.2373569663614035e-10
+  },
+  {
+    "i": 145,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 11,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 12,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 13,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 14,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.2373569663614035e-10
+  },
+  {
+    "i": 145,
+    "it": 15,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 16,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -3.104408582051595e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 18,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 19,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 20,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.3283064365386963e-10
+  },
+  {
+    "i": 145,
+    "it": 21,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 5.384208634495735e-10
+  },
+  {
+    "i": 145,
+    "it": 22,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.220055416226387e-10
+  },
+  {
+    "i": 145,
+    "it": 23,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.220055416226387e-10
+  },
+  {
+    "i": 145,
+    "it": 24,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 25,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 26,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.1645973902195692e-10
+  },
+  {
+    "i": 145,
+    "it": 27,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.220055416226387e-10
+  },
+  {
+    "i": 145,
+    "it": 28,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 29,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 30,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.220055416226387e-10
+  },
+  {
+    "i": 145,
+    "it": 31,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 32,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.1645973902195692e-10
+  },
+  {
+    "i": 145,
+    "it": 34,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 35,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 36,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 2.1645973902195692e-10
+  },
+  {
+    "i": 145,
+    "it": 39,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 4.3291947804391384e-10
+  },
+  {
+    "i": 145,
+    "it": 40,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 41,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 42,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -3.104408582051595e-11,
+    "worstHit": 4.474713932722807e-10
+  },
+  {
+    "i": 145,
+    "it": 43,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.6007106751203537e-10
+  },
+  {
+    "i": 146,
+    "it": 0,
+    "rejoined": false,
+    "firstError": [
+      12880,
+      "rampage2"
+    ],
+    "dpsError": -0.33708426761440935,
+    "worstHit": 40.45011211444944
+  },
+  {
+    "i": 146,
+    "it": 1,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 2,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 146,
+    "it": 3,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 4,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 9.00399754755199e-11
+  },
+  {
+    "i": 146,
+    "it": 5,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 6,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 7,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 8,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 9,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 10,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 11,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 12,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 13,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 14,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 9.00399754755199e-11
+  },
+  {
+    "i": 146,
+    "it": 15,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 16,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 17,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 18,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 19,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 3.104408582051595e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 20,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.1641532182693481e-10
+  },
+  {
+    "i": 146,
+    "it": 21,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 2.1827872842550278e-10
+  },
+  {
+    "i": 146,
+    "it": 22,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.6916601452976465e-10
+  },
+  {
+    "i": 146,
+    "it": 23,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.6916601452976465e-10
+  },
+  {
+    "i": 146,
+    "it": 24,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 25,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 26,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 9.00399754755199e-11
+  },
+  {
+    "i": 146,
+    "it": 27,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.6916601452976465e-10
+  },
+  {
+    "i": 146,
+    "it": 28,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 29,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 30,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.6916601452976465e-10
+  },
+  {
+    "i": 146,
+    "it": 31,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 32,
+    "rejoined": false,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 9.00399754755199e-11
+  },
+  {
+    "i": 146,
+    "it": 34,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 35,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 36,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 9.00399754755199e-11
+  },
+  {
+    "i": 146,
+    "it": 38,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 39,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 40,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 41,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": -1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 42,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 1.5522042910257975e-11,
+    "worstHit": 1.800799509510398e-10
+  },
+  {
+    "i": 146,
+    "it": 43,
+    "rejoined": true,
+    "firstError": null,
+    "dpsError": 0.0,
+    "worstHit": 7.275957614183426e-11
+  }
+]

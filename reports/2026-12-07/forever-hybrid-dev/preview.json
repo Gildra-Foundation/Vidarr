@@ -1,0 +1,170 @@
+{
+  "zul-farrak": {
+    "winner": 18082,
+    "gain": 6.526619972608842,
+    "native": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 9467
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "count": 8
+  },
+  "blackrock-depths": {
+    "winner": 11750,
+    "gain": 47.60693242812101,
+    "native": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 219.92309118087732,
+      "dps": 192.9270298249604,
+      "gain": -26.9960613559169,
+      "standardError": 0.23547482768493394,
+      "changes": {
+        "main_hand": 11684
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "count": 13
+  },
+  "stratholme": {
+    "winner": 18725,
+    "gain": 25.820964593443705,
+    "native": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 13408
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "count": 12
+  },
+  "scholomance": {
+    "winner": 22394,
+    "gain": 11.140599434698743,
+    "native": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 280.2178999832838,
+      "gain": -4.588163707451844,
+      "standardError": 0.08533735427787505,
+      "changes": {
+        "main_hand": 14576
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "count": 10
+  }
+}

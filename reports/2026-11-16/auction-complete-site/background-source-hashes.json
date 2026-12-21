@@ -1,0 +1,9 @@
+{
+  "apps/web/app/api/wow/auction-gear-plans/route.ts": "7bb90e12fe9ad684cb51aa9c7d05c051ba152e42dcd04df420af9eb10a6db351",
+  "apps/web/lib/wow/auctionGearBackground.ts": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12",
+  "apps/web/lib/wow/auctionGearJobs.ts": "e1266b776356a9c67c7560d94f876280cc98975d32b51f584c5ff0f024875394",
+  "apps/web/lib/wow/auctionGearWork.ts": "773a14e1c20d982f7df97e0a33c8d9e0f59d9d7dfcb3cb146f97983ad2826ebf",
+  "apps/web/lib/wow/auctionGearClient.ts": "deaa59c50b7da1ac9a43030786fa7faba13131c94a188b423116a31a35ef7602",
+  "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "ef16521b4b58a9982eb2b21a25906e97731e266c57a8e7edae27f5ef3d29c545",
+  "apps/web/tests/auction/completion/background.test.mjs": "522c90b07e146e1ad68e92e52bcd1ceb4f5c5d5374a0a626f9931743c08f1e83"
+}

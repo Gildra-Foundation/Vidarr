@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-11-16T20:27:58.964737+00:00",
+  "revision": "e6edaa47985e8a689ca29bf706f626fa313a52e1",
+  "ciRun": 43945347415,
+  "deployRun": 43946742210,
+  "imagesMatchCI": true,
+  "services": {
+    "gildra-web-1": {
+      "image": "ghcr.io/gildra-foundation/gildra-web@sha256:5a523184970633d358dd8cd667faabb47e45f3dd57506a2867eda0a91e2bed0a",
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-16T20:10:40.510042474Z"
+    },
+    "gildra-api-1": {
+      "image": "ghcr.io/gildra-foundation/gildra-api@sha256:67583cc015fed9ea7089f8df4f0e9f389f948efa361f61738ff8c6164304f33d",
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-16T20:10:40.304782258Z"
+    },
+    "gildra-scraper-worker-1": {
+      "image": "ghcr.io/gildra-foundation/gildra-scraper@sha256:8337c130e239eb2802648a51d5005314735edd9a029cba28a1c4729c61f5d1f0",
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-16T20:10:34.54324095Z"
+    },
+    "gildra-rotation-sim-worker-1": {
+      "image": "ghcr.io/gildra-foundation/gildra-rotation-sim-worker@sha256:5b51b1b298514498ba6783e256e28e80e096f58bcccc2671abc9312af1accebf",
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-16T20:10:34.035920412Z"
+    }
+  },
+  "workerFromWeb": {
+    "status": 200,
+    "concurrency": "2",
+    "body": {
+      "status": "ok",
+      "engine": "simulationcraft"
+    }
+  },
+  "api": {
+    "livez": {
+      "status": "ok"
+    },
+    "readyz": {
+      "status": "ok"
+    }
+  }
+}

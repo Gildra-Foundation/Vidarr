@@ -1,0 +1,17 @@
+{
+  "spec": "paladin-retribution",
+  "id": 280016,
+  "slot": "chest",
+  "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+  "trial": "850e13b194f5cc76fcfca2521a189ee57e42b3e765a10883da8cc46b6fc9cfc7",
+  "row": "73ed462ea6513b71e6dab50704312c9febb125d72632057dcc7bd22e1737f21f",
+  "direct": "21dee8b5212d0fd19ef8946ed3b51de70a605c24576b32a8f4b0b12b262d0d7c",
+  "restored": "21dee8b5212d0fd19ef8946ed3b51de70a605c24576b32a8f4b0b12b262d0d7c",
+  "removed": "21dee8b5212d0fd19ef8946ed3b51de70a605c24576b32a8f4b0b12b262d0d7c",
+  "skill": null,
+  "withoutSkill": null,
+  "starts": 750,
+  "unresolved": 4,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

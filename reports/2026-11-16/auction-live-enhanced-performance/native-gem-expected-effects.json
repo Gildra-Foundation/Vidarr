@@ -1,0 +1,106 @@
+[
+  {
+    "itemId": 240869,
+    "gemProperties": {
+      "table": "GemProperties",
+      "id": 4381,
+      "artifactId": "00000000-0000-0000-0000-000000000000",
+      "payload": {
+        "ID": "4381",
+        "Type": "14",
+        "Enchant_ID": "8138"
+      }
+    },
+    "enchantment": {
+      "table": "SpellItemEnchantment",
+      "id": 8138,
+      "artifactId": "00000000-0000-0000-0000-000000000000",
+      "payload": {
+        "ID": "8138",
+        "Flags": "160",
+        "Charges": "0",
+        "Duration": "0",
+        "Effect_0": "5",
+        "Effect_1": "5",
+        "Effect_2": "0",
+        "MaxLevel": "80",
+        "MinLevel": "0",
+        "ItemLevel": "1",
+        "Name_lang": "+$k1 Mastery & +$k2 Versatility",
+        "ItemVisual": "0",
+        "EffectArg_0": "49",
+        "EffectArg_1": "40",
+        "EffectArg_2": "0",
+        "Condition_ID": "0",
+        "ItemLevelMax": "0",
+        "ItemLevelMin": "80",
+        "ScalingClass": "-7",
+        "TransmogCost": "0",
+        "HordeName_lang": "",
+        "IconFileDataID": "0",
+        "RequiredSkillID": "0",
+        "EffectPointsMin_0": "0",
+        "EffectPointsMin_1": "0",
+        "EffectPointsMin_2": "0",
+        "RequiredSkillRank": "0",
+        "EffectScalingPoints_0": "0.32707500458",
+        "EffectScalingPoints_1": "0.11893600225",
+        "EffectScalingPoints_2": "0",
+        "ScalingClassRestricted": "0",
+        "TransmogUseConditionID": "0"
+      }
+    }
+  },
+  {
+    "itemId": 240867,
+    "gemProperties": {
+      "table": "GemProperties",
+      "id": 4377,
+      "artifactId": "00000000-0000-0000-0000-000000000000",
+      "payload": {
+        "ID": "4377",
+        "Type": "14",
+        "Enchant_ID": "8134"
+      }
+    },
+    "enchantment": {
+      "table": "SpellItemEnchantment",
+      "id": 8134,
+      "artifactId": "00000000-0000-0000-0000-000000000000",
+      "payload": {
+        "ID": "8134",
+        "Flags": "160",
+        "Charges": "0",
+        "Duration": "0",
+        "Effect_0": "5",
+        "Effect_1": "5",
+        "Effect_2": "0",
+        "MaxLevel": "80",
+        "MinLevel": "0",
+        "ItemLevel": "1",
+        "Name_lang": "+$k1 Mastery & +$k2 Haste",
+        "ItemVisual": "0",
+        "EffectArg_0": "49",
+        "EffectArg_1": "36",
+        "EffectArg_2": "0",
+        "Condition_ID": "0",
+        "ItemLevelMax": "0",
+        "ItemLevelMin": "80",
+        "ScalingClass": "-7",
+        "TransmogCost": "0",
+        "HordeName_lang": "",
+        "IconFileDataID": "0",
+        "RequiredSkillID": "0",
+        "EffectPointsMin_0": "0",
+        "EffectPointsMin_1": "0",
+        "EffectPointsMin_2": "0",
+        "RequiredSkillRank": "0",
+        "EffectScalingPoints_0": "0.32707500458",
+        "EffectScalingPoints_1": "0.11893600225",
+        "EffectScalingPoints_2": "0",
+        "ScalingClassRestricted": "0",
+        "TransmogUseConditionID": "0"
+      }
+    }
+  }
+]

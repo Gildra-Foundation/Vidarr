@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "fbfd10aa19830995e025ab85d5ded55088104812",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1031.034347715852,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 18725
+        },
+        "name": "Peacemaker",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "stratholme",
+            "kind": "dungeon",
+            "zone": "Stratholme",
+            "zoneId": 2017,
+            "boss": "Magistrate Barthilas",
+            "npcId": 10435,
+            "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1056.8553123092956,
+    "gain": 25.820964593443705,
+    "gainPerGold": null,
+    "gainStandardError": 0.33196643880091187
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 287.5034797727419,
+    "gain": 2.69741608200629,
+    "standardError": 0.003857045330643605,
+    "changes": {
+      "main_hand": 18725
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 12,
+  "simulationFights": 9000,
+  "locations": [
+    "stratholme"
+  ],
+  "domainExhausted": true,
+  "visited": 12,
+  "domainSize": "12"
+}

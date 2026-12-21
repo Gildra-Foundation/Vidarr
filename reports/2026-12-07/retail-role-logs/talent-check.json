@@ -1,0 +1,204 @@
+{
+  "serializationBuild": "12.1.5.70529",
+  "comparisonBuild": "12.1.7.71319",
+  "rows": [
+    {
+      "spec": 257,
+      "matchedClassOrder": 227,
+      "hashChecked": true,
+      "verifiedHero": 20,
+      "checks": [
+        {
+          "id": 17,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 2061,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 2060,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 596,
+          "modeled": false,
+          "nodes": [
+            82632
+          ],
+          "selectedInExport": false
+        },
+        {
+          "id": 2050,
+          "modeled": false,
+          "nodes": [
+            82638
+          ],
+          "selectedInExport": true
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "matchedClassOrder": 227,
+      "hashChecked": true,
+      "verifiedHero": 20,
+      "checks": [
+        {
+          "id": 194509,
+          "modeled": true,
+          "nodes": [
+            82593
+          ],
+          "selectedInExport": true
+        },
+        {
+          "id": 17,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 2061,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "matchedClassOrder": 282,
+      "hashChecked": true,
+      "verifiedHero": 22,
+      "checks": [
+        {
+          "id": 774,
+          "modeled": true,
+          "nodes": [
+            82217
+          ],
+          "selectedInExport": true
+        },
+        {
+          "id": 8936,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        }
+      ]
+    },
+    {
+      "spec": 65,
+      "matchedClassOrder": 233,
+      "hashChecked": true,
+      "verifiedHero": 50,
+      "checks": [
+        {
+          "id": 20473,
+          "modeled": true,
+          "nodes": [
+            81555
+          ],
+          "selectedInExport": true
+        },
+        {
+          "id": 82326,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 19750,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "matchedClassOrder": 219,
+      "hashChecked": true,
+      "verifiedHero": 37,
+      "checks": [
+        {
+          "id": 366155,
+          "modeled": true,
+          "nodes": [
+            93338
+          ],
+          "selectedInExport": true
+        },
+        {
+          "id": 361469,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "matchedClassOrder": 253,
+      "hashChecked": true,
+      "verifiedHero": 66,
+      "checks": [
+        {
+          "id": 115151,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 124682,
+          "modeled": true,
+          "nodes": [
+            101134
+          ],
+          "selectedInExport": true
+        },
+        {
+          "id": 116670,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "matchedClassOrder": 214,
+      "hashChecked": true,
+      "verifiedHero": 56,
+      "checks": [
+        {
+          "id": 61295,
+          "modeled": true,
+          "nodes": [
+            81027
+          ],
+          "selectedInExport": true
+        },
+        {
+          "id": 8004,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        },
+        {
+          "id": 77472,
+          "modeled": true,
+          "nodes": [],
+          "selectedInExport": false
+        }
+      ]
+    }
+  ]
+}

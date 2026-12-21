@@ -1,0 +1,5 @@
+a661e9a8d Player Verify Silksand Star stat gains and absence of an off-hand swing against pinned WoWSims
+a4c79b92c Player Compare Silksand Star on four measured Forever presets with an exact off-hand replay
+7c0e435c1 Player Enumerate Zul Farrak off-hand drops and independently verify each DEV winner
+e255bfea7 Player Check Silksand Star source and both DPS estimates on the bilingual DEV results page
+ef0b8ea21 Player Verify Silksand Star search evidence and reject altered measurements

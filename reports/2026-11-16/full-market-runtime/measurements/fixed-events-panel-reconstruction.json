@@ -1,0 +1,50 @@
+[
+  {
+    "identicalInputDpsSpread": 0.0,
+    "valueWinnerCorrect": true,
+    "seed": 31459,
+    "group": 0,
+    "receipts": 126,
+    "uniqueInputs": 106,
+    "maximumUnderestimate": 26.44645612569002,
+    "maximumOverestimate": 20.902306880510878,
+    "exact": 0,
+    "winnerCorrect": true
+  },
+  {
+    "identicalInputDpsSpread": 0.0,
+    "valueWinnerCorrect": true,
+    "seed": 31459,
+    "group": 1,
+    "receipts": 266,
+    "uniqueInputs": 221,
+    "maximumUnderestimate": 25.19916792488948,
+    "maximumOverestimate": 25.325646869372576,
+    "exact": 0,
+    "winnerCorrect": true
+  },
+  {
+    "identicalInputDpsSpread": 0.0,
+    "valueWinnerCorrect": true,
+    "seed": 4862137,
+    "group": 0,
+    "receipts": 126,
+    "uniqueInputs": 106,
+    "maximumUnderestimate": 26.566700755560305,
+    "maximumOverestimate": 20.87607391360507,
+    "exact": 0,
+    "winnerCorrect": true
+  },
+  {
+    "identicalInputDpsSpread": 0.0,
+    "valueWinnerCorrect": true,
+    "seed": 4862137,
+    "group": 1,
+    "receipts": 266,
+    "uniqueInputs": 221,
+    "maximumUnderestimate": 25.297136390814558,
+    "maximumOverestimate": 25.448867272018106,
+    "exact": 0,
+    "winnerCorrect": true
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "belt": {
+    "empty": "8d04fadf02cf8d808cf1ed5a76948bd220683d1606727328453fc2b6ca565a6f",
+    "blank": "8d04fadf02cf8d808cf1ed5a76948bd220683d1606727328453fc2b6ca565a6f",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "strength": 12,
+          "stamina": 15,
+          "armor": 313
+        },
+        "scores": "93887b0fb0d0489b447e5095ac9b3e8374dfb8e8a590db5d3720f6d98f2f72e2",
+        "dpsPerUnit": 4.5754615642430565,
+        "standardError": 0.015918731405187132,
+        "identicalFights": 0
+      }
+    }
+  },
+  "belt-fury": {
+    "empty": "d4b75c61fe17305dcdb87b5361bda604e4a8a4ea4219254f69d2c67bd0da2a4d",
+    "blank": "d4b75c61fe17305dcdb87b5361bda604e4a8a4ea4219254f69d2c67bd0da2a4d",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "strength": 12,
+          "stamina": 15,
+          "armor": 313
+        },
+        "scores": "733e3d63edaf8fa1a1d56d74edb36a106841aa98898773b816eb6d0e664e73c9",
+        "dpsPerUnit": 3.422931474053254,
+        "standardError": 0.009034198480869577,
+        "identicalFights": 0
+      }
+    }
+  },
+  "chest": {
+    "empty": "a08cd103fd30368b31e86479fe1dc93c8d3e636c0bad68ade4158efb2ede1858",
+    "blank": "a08cd103fd30368b31e86479fe1dc93c8d3e636c0bad68ade4158efb2ede1858",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "strength": 13,
+          "armor": 509
+        },
+        "scores": "e13755a3aa3e86f76aa80aca1e5af245035016ffd607174aada14809c8537c1f",
+        "dpsPerUnit": 4.920033676082449,
+        "standardError": 0.0172547152753186,
+        "identicalFights": 0
+      }
+    }
+  },
+  "chest-fury": {
+    "empty": "d289da9a2479447c592624b25f77d55f73a828c2b249de6a7954924826cf357a",
+    "blank": "d289da9a2479447c592624b25f77d55f73a828c2b249de6a7954924826cf357a",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "strength": 13,
+          "armor": 509
+        },
+        "scores": "7af4e7d87e454ca26c88adc96d732712acb5ecd0b15146d9a6331db6eab6660e",
+        "dpsPerUnit": 3.6398017973654073,
+        "standardError": 0.009779841003963563,
+        "identicalFights": 0
+      }
+    }
+  },
+  "gloves": {
+    "empty": "f49d8446998ea402582d7eec84a000fd67b539cd065f8d0925e261c7da886a4d",
+    "blank": "f49d8446998ea402582d7eec84a000fd67b539cd065f8d0925e261c7da886a4d",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "strength": 9,
+          "armor": 386
+        },
+        "scores": "11d758334d040a043ae85568fa34234fa7236bddcd46371aeb12511bff3c5b0a",
+        "dpsPerUnit": 3.4031631915471685,
+        "standardError": 0.01184406021179065,
+        "identicalFights": 0
+      }
+    }
+  }
+}

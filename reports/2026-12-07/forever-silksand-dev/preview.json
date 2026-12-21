@@ -1,0 +1,142 @@
+{
+  "mage-fire": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 242.2438895534208,
+    "dps": 242.8594418690196,
+    "gain": 0.6155523155988147,
+    "standardError": 0.049395217391628464,
+    "changes": {
+      "off_hand": 15964
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "rogue-combat": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 207.51928723400653,
+    "dps": 207.51928723400653,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "off_hand": 15964
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "warlock-destruction": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 281.59349834322427,
+    "dps": 281.59349834322427,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "off_hand": 15964
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "warrior-fury": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 206.36652910220906,
+    "dps": 206.36652910220906,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "off_hand": 15964
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  }
+}

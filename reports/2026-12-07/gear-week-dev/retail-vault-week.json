@@ -1,0 +1,56 @@
+{
+  "basis": "Synthetic export text using an EU profile, real period API, inventory store and DEV simulation",
+  "week": {
+    "killed": [],
+    "startAt": 1796788800000,
+    "resetAt": "2026-12-16T04:00:00.000Z"
+  },
+  "rows": [
+    {
+      "name": "stale",
+      "exportedAt": 1796788740000,
+      "importedAt": 1796832954935,
+      "rejected": "vault_week_unverified"
+    },
+    {
+      "name": "reset",
+      "exportedAt": 1796788800000,
+      "importedAt": 1796832955402,
+      "source": "personal-vault",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084,
+      "slot": "HANDS",
+      "id": 159337,
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ]
+    },
+    {
+      "name": "fresh",
+      "exportedAt": 1796832900000,
+      "importedAt": 1796832966600,
+      "source": "personal-vault",
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084,
+      "slot": "HANDS",
+      "id": 159337,
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "origin": "https://dev.wowarcana.com",
+  "rows": [
+    {
+      "location": "barrow-deeps",
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "location": "hyjal-summit",
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "location": "onyxias-lair",
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    }
+  ],
+  "createdJobs": 0
+}

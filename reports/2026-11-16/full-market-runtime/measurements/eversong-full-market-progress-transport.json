@@ -1,0 +1,142 @@
+{
+  "revision": "5793b2c7e",
+  "parent": "7b8834364",
+  "scope": "Frozen public Eversong archive, 10000g, original 16 slots, original captured account replay (Blizzard I/O replayed), cold HTTP site/client and real pinned worker + native SimC on two cores. No online timing claim. Cutoff 180s. Unknown entries are not certified.",
+  "GETMeasurement": "Actual UTF-8 uncompressed JSON body vs serializing the restored full result on the same request sequence; not a time estimate. All compact responses matched a previously received full response for the same ID and revision. Terminal replies full.",
+  "modes": {
+    "equipment": {
+      "GETs": 62,
+      "sameRevisionProgressReplies": 30,
+      "actualGetBytes": 74532457,
+      "sameSequenceBytesWithFullResult": 180639551,
+      "getBytesSaved": 106107094,
+      "fractionSaved": 0.5874,
+      "allHttpBytes": 78464188,
+      "completedNativeProfiles": 55,
+      "deadlineStatus": "running",
+      "progressAtDeadline": {
+        "phase": "simulating",
+        "completed": 51,
+        "total": 1678
+      },
+      "coverageAtDeadline": {
+        "affordableLots": 14970,
+        "matchedLots": 2237,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 1355,
+        "variantsRejected": 841,
+        "referenceItemsVerified": 772,
+        "referenceItemsRejected": 583,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "phaseSeconds": {
+        "ownership": 0.003,
+        "armory": 0.001,
+        "market": 0.155,
+        "equippedPresentation": 0.002,
+        "equippedCatalog": 0.002,
+        "catalog": 0.002,
+        "details": 1.607,
+        "references": 0.881,
+        "variants": 35.43,
+        "search": 3.813,
+        "checkpoint": 7.63,
+        "assembly": 124.772
+      },
+      "sha256ResponseLedger": "9cd999dbaef11053a57d25a613ceeca1b3fcdf7c82c1bcb9cd2bb1ab31a31e72"
+    },
+    "enhanced": {
+      "GETs": 66,
+      "sameRevisionProgressReplies": 30,
+      "actualGetBytes": 96755252,
+      "sameSequenceBytesWithFullResult": 204984094,
+      "getBytesSaved": 108228842,
+      "fractionSaved": 0.52799,
+      "allHttpBytes": 100686978,
+      "completedNativeProfiles": 78,
+      "deadlineStatus": "running",
+      "progressAtDeadline": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "coverageAtDeadline": {
+        "affordableLots": 14970,
+        "matchedLots": 2237,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 1355,
+        "variantsRejected": 841,
+        "referenceItemsVerified": 772,
+        "referenceItemsRejected": 583,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "phaseSeconds": {
+        "ownership": 0.002,
+        "armory": 0.001,
+        "market": 0.172,
+        "equippedPresentation": 0.002,
+        "equippedCatalog": 0.002,
+        "catalog": 0.017,
+        "details": 0.201,
+        "references": 0.358,
+        "variants": 25.255,
+        "search": 2.407,
+        "checkpoint": 8.18,
+        "assembly": 1.485,
+        "enhancements": 136.924
+      },
+      "sha256ResponseLedger": "1954263b67e64d879b4536ed15d9f1915b06b70932c8b96b28f1c17371277046"
+    }
+  },
+  "immediateParentEquipment": {
+    "completedNativeProfiles": 55,
+    "GETs": 56,
+    "allHttpBytes": 173924362,
+    "deadlineStatus": "running"
+  },
+  "deployedBaseline": {
+    "revision": "3183dbd325afbf1e3841eb48e9812e1580164951",
+    "deadlineStatuses": {
+      "equipment": "running",
+      "enhanced": "running"
+    },
+    "sameSavedMarketButOlderReferenceArchive": "See eversong-recovered-http-3183dbd325-93751eaca.json; not a like-for-like time comparison."
+  },
+  "closedOracle": {
+    "scope": "Two slots, original real lots, all 18 Leech scrolls, original budget. Both public winners and all intermediate per-item measurements in the final public envelope compared. Only random search IDs excluded.",
+    "publicResultSHA256": "dcacccb4528f0ae30ac14a217835ded8fd68dab2dfed0be432b984849ec095a4",
+    "allFinalFieldsEqual": true,
+    "physicalProfiles": [
+      13,
+      13
+    ],
+    "seconds": [
+      18.641,
+      32.251
+    ],
+    "verifiedObjectives": {
+      "dps": "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+      "value": "19a9dafd3f8ad0f07737c22d6f16b75c948b210357c1f8561c45ee527630faef"
+    }
+  },
+  "tests": "34/34 client and job-wait cases, test:auction-gear suite, web TypeScript",
+  "qualifyingFullMarketRuns": 0
+}

@@ -1,0 +1,119 @@
+{
+  "scope": "Actual reference parser/cache/transport function vs actual bounded worker pool. Eight distinct synthetic items; latency80ms for items1and5,8ms others. No real HTTP.",
+  "rows": [
+    {
+      "pair": 1,
+      "mode": "waves",
+      "wallMs": 163.71371200000002,
+      "calls": 8,
+      "active": 0,
+      "peak": 4,
+      "starts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "pair": 1,
+      "mode": "pool",
+      "wallMs": 95.76611300000002,
+      "calls": 8,
+      "active": 0,
+      "peak": 4,
+      "starts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "pool",
+      "wallMs": 90.07850999999994,
+      "calls": 8,
+      "active": 0,
+      "peak": 4,
+      "starts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "waves",
+      "wallMs": 161.33155299999999,
+      "calls": 8,
+      "active": 0,
+      "peak": 4,
+      "starts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "waves",
+      "wallMs": 161.82709999999997,
+      "calls": 8,
+      "active": 0,
+      "peak": 4,
+      "starts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "pool",
+      "wallMs": 89.89129400000002,
+      "calls": 8,
+      "active": 0,
+      "peak": 4,
+      "starts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "summary": {
+    "waves": 161.82709999999997,
+    "pool": 90.07850999999994
+  },
+  "errorStopsNewRequests": true,
+  "cancellationStopsNewRequests": true
+}

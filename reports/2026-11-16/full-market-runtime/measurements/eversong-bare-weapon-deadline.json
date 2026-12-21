@@ -1,0 +1,16 @@
+{
+  "equipment": {
+    "complete": false,
+    "observed": "running",
+    "profiles": 456,
+    "elapsedMs": 120197.535032,
+    "affinity": "6-7"
+  },
+  "enhanced": {
+    "complete": false,
+    "observed": "running",
+    "profiles": 556,
+    "elapsedMs": 120151.98344499999,
+    "affinity": "6-7"
+  }
+}

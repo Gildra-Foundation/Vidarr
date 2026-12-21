@@ -1,0 +1,54 @@
+{
+  "source": "Recovered Eversong frozen own three sockets, 10,000 gold. Exhaustive 3×3×3 selection, other axes fixed to first real choices. All 27 physical hashes, original quote amounts and ranked receipt keys validated against the recorded menu before either run.",
+  "oldRevision": "21c02374dbd63ba7118fd69a9b1281424ad9e75e",
+  "newRevision": "4cdb54e608e6610bb8f12eaf7ffc41b92b4879c1",
+  "method": "Two sequential cold Node and Go processes on the same CPUs 4 and 5; identical real SimC binary, default APL from the frozen character, fixed seed 31459 and independent 750-iteration finalist measurements. The production simulation bridge negotiates worker capacity and receives each physical row in the same order. One independent equipped baseline and HTTP worker capability check are included in total time. The subset test excludes catalog discovery and search of other combinations.",
+  "receipts": 27,
+  "distinctCertifiedGemGroups": 12,
+  "matchedReceiptsIncludingPhysicalIdPriceDPSSEConfidenceAndIterations": 27,
+  "largestMeanDpsDifference": 0.0,
+  "largestStandardErrorDifference": 0.0,
+  "parent": {
+    "totalWallSeconds": 72.551812434,
+    "baselineAndCapabilityWallSeconds": 3.438733023,
+    "selectionWallSeconds": 69.113062903,
+    "nativeProcessesIncludingBaseline": 4,
+    "nativeRowsIncludingBaseline": 28,
+    "packetsAsNativeRows": [
+      1,
+      1,
+      12,
+      14
+    ],
+    "userAndSystemCpuSecondsOfMeteredChildren": 91.035593,
+    "goBatchSize": 25,
+    "ownedBatch": true,
+    "baseline": {
+      "meanDps": 180267.23038177157,
+      "seDps": 236.2091667416381
+    }
+  },
+  "candidate": {
+    "totalWallSeconds": 34.239721788000004,
+    "baselineAndCapabilityWallSeconds": 5.073254552000001,
+    "selectionWallSeconds": 29.166450942999997,
+    "nativeProcessesIncludingBaseline": 4,
+    "nativeRowsIncludingBaseline": 13,
+    "packetsAsNativeRows": [
+      1,
+      1,
+      5,
+      6
+    ],
+    "userAndSystemCpuSecondsOfMeteredChildren": 52.659456,
+    "goBatchSize": 25,
+    "ownedBatch": true,
+    "baseline": {
+      "meanDps": 180267.23038177157,
+      "seDps": 236.2091667416381
+    }
+  },
+  "relativeShorterWindowPercent": 57.798931608724914,
+  "relativeShorterTotalPercent": 52.80652455216375,
+  "samples": 1
+}

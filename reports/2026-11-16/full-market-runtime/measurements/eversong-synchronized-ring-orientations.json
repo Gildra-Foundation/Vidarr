@@ -1,0 +1,41 @@
+{
+  "market": 1263294428,
+  "completionsWithoutRingPurchases": 76593,
+  "feasiblePurchasedRingAssignments": 21854,
+  "cases": {
+    "all": {
+      "orientations": 10923,
+      "hypotheticalSavedMarketAssignments": 621433313,
+      "remaining": 641861115
+    },
+    "socketlessInert": {
+      "orientations": 2939,
+      "hypotheticalSavedMarketAssignments": 172624812,
+      "remaining": 1090669616
+    },
+    "socketlessInertSameLevel": {
+      "orientations": 383,
+      "hypotheticalSavedMarketAssignments": 22335563,
+      "remaining": 1240958865
+    },
+    "sameItemLevelAndBonuses": {
+      "orientations": 0,
+      "hypotheticalSavedMarketAssignments": 0,
+      "remaining": 1263294428
+    }
+  },
+  "windows": {
+    "equipment": {
+      "total": 405,
+      "bothRingsPurchased": 5,
+      "mirrorsOfPreviouslyFoughtLoadout": 1
+    },
+    "enhanced": {
+      "total": 309,
+      "bothRingsPurchased": 5,
+      "mirrorsOfPreviouslyFoughtLoadout": 1
+    }
+  },
+  "samePhysicalLotsReversed": 10923,
+  "scope": "Upper bounds conditional on interchangeability. Effects and order-sensitive procs can invalidate merging. The exact budget/receipt calculation alone does not certify combat equivalence."
+}

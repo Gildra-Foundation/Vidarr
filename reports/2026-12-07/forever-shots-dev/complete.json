@@ -1,0 +1,59 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "cases": {
+    "mage-fire": {
+      "rows": [
+        {
+          "id": 274425,
+          "npcs": [
+            7023
+          ],
+          "samples": "dbd94f55da88efcc71fb5214792cb36adbaf4e25030847946260f61ea98a49ed",
+          "dps": 586.7002808599265,
+          "dpsPerUnit": 3.2524945470158237,
+          "standardError": 0.009822572448853331,
+          "identicalFights": 0
+        }
+      ],
+      "winner": 274425,
+      "baseline": 583.4477863129106,
+      "samples": "a4dd1deec3c401b0b6d09811c82f706f9264cbab0bc501596e93dcbdf0e1e85e"
+    },
+    "priest-shadow": {
+      "rows": [
+        {
+          "id": 274425,
+          "npcs": [
+            7023
+          ],
+          "samples": "6bd5194554c8b135f6c48a528226ed261e66abf9a6826387b732bc0eec98d67f",
+          "dps": 831.078633535826,
+          "dpsPerUnit": 3.0483985515933014,
+          "standardError": 0.004201078962093821,
+          "identicalFights": 0
+        }
+      ],
+      "winner": 274425,
+      "baseline": 828.0302349842327,
+      "samples": "ed89bfbc47e5b56936b374cd2ad569ea2f031fabda9fa5f94a050bcf012b64ab"
+    },
+    "warlock-destruction": {
+      "rows": [
+        {
+          "id": 274425,
+          "npcs": [
+            7023
+          ],
+          "samples": "d010c37e7a7496a3f0850f87b4b247a8d7174e33939ff47a175dbe3dea100a4a",
+          "dps": 906.5428617365723,
+          "dpsPerUnit": 4.564968575328517,
+          "standardError": 0.008997099399718902,
+          "identicalFights": 0
+        }
+      ],
+      "winner": 274425,
+      "baseline": 901.9778931612437,
+      "samples": "7fffe65a9544da340198a5ec971cea782ea401600c148c25912ddb7664330976"
+    }
+  }
+}

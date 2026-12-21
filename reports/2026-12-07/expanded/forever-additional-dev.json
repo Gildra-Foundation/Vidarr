@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "minutes": 76.7,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "minutes": 76.7,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "minutes": 76.7,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "minutes": 76.7,
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "winner": {
+    "changes": [
+      {
+        "slot": "Neck",
+        "item": {
+          "id": 276740
+        },
+        "name": "Sentimental Locket",
+        "oldItem": {
+          "id": 6723
+        },
+        "oldName": "Medal of Courage",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "alcaz-prison",
+            "kind": "dungeon",
+            "zone": "Alcaz Prison",
+            "zoneId": 16620,
+            "boss": "Katerina the Cleaner",
+            "npcId": 257016,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 420.31902347503893,
+    "gain": 4.9299043574717984,
+    "gainPerGold": null,
+    "gainStandardError": 1.0878505729233285
+  },
+  "baseline": 415.38911911756713,
+  "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "observedRates": {
+    "alcaz-prison": {
+      "source": "alcaz-prison",
+      "samples": {
+        "257016/276740": [
+          32.6,
+          3248,
+          4
+        ]
+      }
+    }
+  }
+}

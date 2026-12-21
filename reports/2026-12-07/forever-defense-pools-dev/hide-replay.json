@@ -1,0 +1,136 @@
+{
+  "mage-fire-6629": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 243.90457736383547,
+    "dps": 243.90457736383547,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "back": 6629
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "back"
+    ]
+  },
+  "rogue-combat-6629": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 322.05134765206805,
+    "dps": 322.05134765206805,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "back": 6629
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "back"
+    ]
+  },
+  "warrior-fury-6629": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 291.7163789273197,
+    "dps": 291.7163789273197,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "back": 6629
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "back"
+    ]
+  },
+  "warrior-fury-6907": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 278.62542832425123,
+    "dps": 278.62542832425123,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "chest": 6907
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "chest"
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "smelting": {
+    "winner": 5199,
+    "gain": 0.9930385724358075,
+    "native": {
+      "unmodeledUtilitySpells": [
+        1291915
+      ],
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 270.9174603944114,
+      "dps": 265.7866335619759,
+      "gain": -5.1308268324355275,
+      "standardError": 0.23136321150883185,
+      "changes": {
+        "legs": 5199
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "legs"
+      ]
+    },
+    "count": 3
+  },
+  "revival": {
+    "winner": 7720,
+    "gain": 20.10734479549194,
+    "native": {
+      "unmodeledUtilitySpells": [
+        1293540
+      ],
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 235.67271360734202,
+      "dps": 242.01024114384754,
+      "gain": 6.337527536505519,
+      "standardError": 0.14468511656903574,
+      "changes": {
+        "head": 7720
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "head"
+      ]
+    },
+    "count": 3
+  },
+  "threat": {
+    "winner": 18526,
+    "gain": 18.62589372739228,
+    "native": {
+      "unmodeledUtilitySpells": [
+        1298505
+      ],
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 205.65979239542338,
+      "dps": 211.02953443730345,
+      "gain": 5.369742041880074,
+      "standardError": 0.17793549550540308,
+      "changes": {
+        "head": 18308
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "head"
+      ]
+    },
+    "count": 4
+  },
+  "movement": {
+    "winner": 6449,
+    "gain": 1.620284517475909,
+    "native": {
+      "unmodeledUtilitySpells": [
+        1291748,
+        1291749
+      ],
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 322.05134765206805,
+      "dps": 322.05134765206805,
+      "gain": 0.0,
+      "standardError": 0.0,
+      "changes": {
+        "back": 273084
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "back"
+      ]
+    },
+    "count": 4
+  }
+}

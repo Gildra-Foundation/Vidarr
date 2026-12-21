@@ -1,0 +1,186 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "priest-shadow",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 371.5184085515332,
+      "direct": "0da8dd15b3de1b91f626054161d18cc611ba4d2ef02c35bba32958148f59ec5c",
+      "probe": "0da8dd15b3de1b91f626054161d18cc611ba4d2ef02c35bba32958148f59ec5c",
+      "observed": "0da8dd15b3de1b91f626054161d18cc611ba4d2ef02c35bba32958148f59ec5c"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 364.1542581308108,
+      "direct": "90de1f5d5d466104ccd81352dc349aa2d2476a92d51f98bce040dbaa5633f6b3",
+      "probe": "90de1f5d5d466104ccd81352dc349aa2d2476a92d51f98bce040dbaa5633f6b3",
+      "observed": "90de1f5d5d466104ccd81352dc349aa2d2476a92d51f98bce040dbaa5633f6b3"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 364.1542581308108,
+      "direct": "599ca68ce044e897106b8ac0f3020a4656239f11bd1abfef5944dabc73c35edf",
+      "probe": "599ca68ce044e897106b8ac0f3020a4656239f11bd1abfef5944dabc73c35edf",
+      "observed": "599ca68ce044e897106b8ac0f3020a4656239f11bd1abfef5944dabc73c35edf"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 364.1542581308108,
+      "direct": "a0281bd09ddb06fedcfd1ecf2fa7109c110fd2ed111a0578093a8969a1dbd1cd",
+      "probe": "a0281bd09ddb06fedcfd1ecf2fa7109c110fd2ed111a0578093a8969a1dbd1cd",
+      "observed": "a0281bd09ddb06fedcfd1ecf2fa7109c110fd2ed111a0578093a8969a1dbd1cd"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 374.53101554182786,
+      "direct": "5cd472e755f9213302d82f922fcbc538ce48deaf50901fd0ef1f61326f5024ae",
+      "probe": "5cd472e755f9213302d82f922fcbc538ce48deaf50901fd0ef1f61326f5024ae",
+      "observed": "5cd472e755f9213302d82f922fcbc538ce48deaf50901fd0ef1f61326f5024ae"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 364.1542581308108,
+      "direct": "9aca4027c073e1c8a48933c33a991b1259e3da75ab596035725c467fb41f3b4c",
+      "probe": "9aca4027c073e1c8a48933c33a991b1259e3da75ab596035725c467fb41f3b4c",
+      "observed": "9aca4027c073e1c8a48933c33a991b1259e3da75ab596035725c467fb41f3b4c"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 364.1542581308108,
+      "direct": "71a15eb5bcb438e02818dac7a90491474d51a19524f7f56f6570b8669af48598",
+      "probe": "71a15eb5bcb438e02818dac7a90491474d51a19524f7f56f6570b8669af48598",
+      "observed": "71a15eb5bcb438e02818dac7a90491474d51a19524f7f56f6570b8669af48598"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 364.1542581308108,
+      "direct": "16d3fe243a6df9b51e90ce3ae4cea48e298eeb2971148ef986776861e95fe674",
+      "probe": "16d3fe243a6df9b51e90ce3ae4cea48e298eeb2971148ef986776861e95fe674",
+      "observed": "16d3fe243a6df9b51e90ce3ae4cea48e298eeb2971148ef986776861e95fe674"
+    }
+  ]
+}

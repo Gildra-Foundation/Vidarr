@@ -1,0 +1,79 @@
+[
+  {
+    "id": 596,
+    "sha256": "17914b5620ae1cda35404e6bf63af6c4e983dffad782553ce728cd08e20b87f1",
+    "fields": [
+      "Name             : Prayer of Healing (id=596) [Spell Family (6)]",
+      "Talent Entry     : Holy [tree=spec, row=3, col=2, max_rank=1, req_points=0]",
+      "Resource         : 4.347% Base Mana (0) (id=67)",
+      "Cast Time        : 2.5 seconds",
+      "Base Value: 0 | Scaled Value: 0 (delta=0.05) | SP Coefficient: 5.78742 | PvP Coefficient: 1.3 | Radius: 0 - 40 yards | Target: at Targeted Ally (132) -> At Ally in Area (31)"
+    ]
+  },
+  {
+    "id": 77489,
+    "sha256": "348191873796cbd9c29773a6e7d0ed2fac8e3d795aa64d5c79f541aaea0b0427",
+    "fields": [
+      "Name             : Echo of Light (id=77489) [Spell Family (6)]",
+      "Duration         : 4 seconds",
+      "#1 (id=68109)    : Apply Aura (6) | Periodic Heal (8): every 2 seconds | Attributes: Compute Points Only At Cast Time (15)"
+    ]
+  },
+  {
+    "id": 2050,
+    "sha256": "7394dd31dfafd8be15ea9b604be8e9e9e4be4f55ac0625f064c455ffc59eacf9",
+    "fields": [
+      "Name             : Holy Word: Serenity (id=2050) [Spell Family (6)]",
+      "Talent Entry     : Holy [tree=spec, row=1, col=4, max_rank=1, req_points=0]",
+      "Resource         : 2.375% Base Mana (0) (id=152)",
+      "Base Value: 0 | Scaled Value: 0 (delta=0.05) | Value Multiplier: 1 | SP Coefficient: 21.4493 | PvP Coefficient: 1.28 | Target: Targeted Ally (21)"
+    ]
+  },
+  {
+    "id": 1262763,
+    "sha256": "bb132cb6337536d7c65aeda9a3cba533413fe937d58bdabb5b6c12a57c8c317b",
+    "fields": [
+      "Name             : Benediction (id=1262763) [Spell Family (6)]",
+      "Resource         : 2.03% Base Mana (0) (id=312235) w/ Holy Priest (id=137031)",
+      "Cast Time        : 1.5 seconds",
+      "Base Value: 0 | Scaled Value: 0 (delta=0.05) | Value Multiplier: 1 | SP Coefficient: 7.843 | Target: Targeted Ally (21)"
+    ]
+  },
+  {
+    "id": 2061,
+    "sha256": "0d4c458880bb45b814af35c414ed5e34477812afdb2c6aa94a047633a985a892",
+    "fields": [
+      "Name             : Flash Heal (id=2061) [Spell Family (6)]",
+      "Resource         : 2.61% Base Mana (0) (id=154) w/ Holy Priest (id=137031)",
+      "Resource         : 10% Base Mana (0) (id=265712) w/ Shadow Priest (id=137033)",
+      "Resource         : 3.6% Base Mana (0) (id=265713) w/ Discipline Priest (id=137032)",
+      "Resource         : 10% Base Mana (0) (id=305229) w/ Initial Priest (id=417191)",
+      "Cast Time        : 1.5 seconds",
+      "Base Value: 0 | Scaled Value: 0 (delta=0.05) | Value Multiplier: 1 | SP Coefficient: 6.82 | Target: Targeted Ally (21)"
+    ]
+  },
+  {
+    "id": 2060,
+    "sha256": "7aa1fa5e553a9588be5aceab7ad6bca4aafc5703615230ba431ed19cec9075b5",
+    "fields": [
+      "Name             : Heal (id=2060) [Spell Family (6)]",
+      "Resource         : 2.28% Base Mana (0) (id=153)",
+      "Cast Time        : 2.5 seconds",
+      "Base Value: 0 | Scaled Value: 0 (delta=0.05) | Value Multiplier: 1 | SP Coefficient: 9.72861 | PvP Coefficient: 1.057 | Target: Targeted Ally (21)"
+    ]
+  },
+  {
+    "id": 17,
+    "sha256": "d9394f1c51f8186134cec515ef1f2dd67359f291349b63286ee0d3f8d302db64",
+    "fields": [
+      "Name             : Power Word: Shield (id=17) [Spell Family (6)]",
+      "Resource         : 2.6% Base Mana (0) (id=7) w/ Discipline Priest (id=137032)",
+      "Resource         : 3.1% Base Mana (0) (id=265783) w/ Holy Priest (id=137031)",
+      "Resource         : 10% Base Mana (0) (id=265784) w/ Shadow Priest (id=137033)",
+      "Resource         : 10% Base Mana (0) (id=305232) w/ Initial Priest (id=417191)",
+      "Duration         : 15 seconds",
+      "Cooldown         : 7.5 seconds",
+      "Base Value: 0 | Scaled Value: 0 (delta=0.05) | SP Coefficient: 4.638 | PvP Coefficient: 1.15 | Misc Value: 0x7f | Target: Targeted Ally (21)"
+    ]
+  }
+]

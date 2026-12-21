@@ -1,0 +1,31 @@
+{
+  "spec": "mage-fire",
+  "samples": 750,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "7e90d320e3edf5cdd7283f534d8dda1454c0a5eeda1f1b9e3407b9c979667598",
+  "before": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "after": "8ffdb4743713372fb9de9bbef746e0238190daea2cf0fd5934bc21a35f339680",
+  "baseline": 580.6565158007173,
+  "dps": 584.467541299294,
+  "observed": {
+    "casts": 52323,
+    "damage": 110855.29999999997,
+    "crits": 5510,
+    "misses": 2634
+  },
+  "humanoid": {
+    "casts": 52323,
+    "damage": 110855.29999999997,
+    "crits": 5510,
+    "misses": 2634
+  },
+  "murloc": {
+    "casts": 52323,
+    "damage": 443421.1999999999,
+    "crits": 5510,
+    "misses": 2634
+  },
+  "dpsPerUnit": 3.811025498576572,
+  "standardError": 1.8873581568077122,
+  "identicalFights": 0
+}

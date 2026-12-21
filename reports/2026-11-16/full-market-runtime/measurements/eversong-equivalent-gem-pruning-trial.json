@@ -1,0 +1,364 @@
+{
+  "census": {
+    "accepted": 812,
+    "withVerifiedSocket": 242,
+    "eligibleSlotOffers": 242,
+    "eligiblePhysicalLots": 150,
+    "slots": [
+      "FINGER_1",
+      "FINGER_2",
+      "NECK",
+      "WAIST",
+      "TRINKET_1",
+      "TRINKET_2"
+    ],
+    "families": [
+      {
+        "pair": [
+          22460,
+          22459
+        ],
+        "costs": [
+          {
+            "id": 22460,
+            "first": 586000,
+            "maxAt48": 586000
+          },
+          {
+            "id": 22459,
+            "first": 30000,
+            "maxAt48": 78500
+          }
+        ],
+        "expensive": 22460,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          153710,
+          130215
+        ],
+        "costs": [
+          {
+            "id": 153710,
+            "first": 25000,
+            "maxAt48": 300000
+          },
+          {
+            "id": 130215,
+            "first": 51800,
+            "maxAt48": 19890000
+          }
+        ],
+        "expensive": null,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          153711,
+          130216
+        ],
+        "costs": [
+          {
+            "id": 153711,
+            "first": 294100,
+            "maxAt48": 300000
+          },
+          {
+            "id": 130216,
+            "first": 35600,
+            "maxAt48": 210000
+          }
+        ],
+        "expensive": 153711,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          153712,
+          130217
+        ],
+        "costs": [
+          {
+            "id": 153712,
+            "first": 27900,
+            "maxAt48": 29000
+          },
+          {
+            "id": 130217,
+            "first": 19600,
+            "maxAt48": 19600
+          }
+        ],
+        "expensive": 153712,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          153713,
+          130218
+        ],
+        "costs": [
+          {
+            "id": 153713,
+            "first": 25600,
+            "maxAt48": 25700
+          },
+          {
+            "id": 130218,
+            "first": 19800,
+            "maxAt48": 112100
+          }
+        ],
+        "expensive": null,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          154126,
+          130219
+        ],
+        "costs": [
+          {
+            "id": 154126,
+            "first": 132100,
+            "maxAt48": 135900
+          },
+          {
+            "id": 130219,
+            "first": 128400,
+            "maxAt48": 9990000
+          }
+        ],
+        "expensive": null,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          154127,
+          130220
+        ],
+        "costs": [
+          {
+            "id": 154127,
+            "first": 85500,
+            "maxAt48": 200600
+          },
+          {
+            "id": 130220,
+            "first": 210000,
+            "maxAt48": 2000000
+          }
+        ],
+        "expensive": 130220,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          154128,
+          130221
+        ],
+        "costs": [
+          {
+            "id": 154128,
+            "first": 44800,
+            "maxAt48": 213000
+          },
+          {
+            "id": 130221,
+            "first": 159500,
+            "maxAt48": 1968800
+          }
+        ],
+        "expensive": null,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          168639,
+          151580
+        ],
+        "costs": [
+          {
+            "id": 168639,
+            "first": 100000,
+            "maxAt48": 100000
+          },
+          {
+            "id": 151580,
+            "first": 320000,
+            "maxAt48": 320000
+          }
+        ],
+        "expensive": 151580,
+        "slotOffers": 242
+      },
+      {
+        "pair": [
+          168641,
+          151583
+        ],
+        "costs": [
+          {
+            "id": 168641,
+            "first": 720000,
+            "maxAt48": 723600
+          },
+          {
+            "id": 151583,
+            "first": 407600,
+            "maxAt48": 19900000
+          }
+        ],
+        "expensive": null,
+        "slotOffers": 242
+      }
+    ]
+  },
+  "oracle": [
+    {
+      "seed": 31459,
+      "all": 53,
+      "dominated": 18,
+      "gold": {
+        "highest": 172535.16348965067,
+        "statisticalDpsPrice": 60000000,
+        "statisticalDps": 172336.26731993665,
+        "valuePrice": 30051800,
+        "valueDps": 165147.99998512628
+      }
+    },
+    {
+      "seed": 4862137,
+      "all": 53,
+      "dominated": 18,
+      "gold": {
+        "highest": 172138.7237682736,
+        "statisticalDpsPrice": 60000000,
+        "statisticalDps": 171917.3695101903,
+        "valuePrice": 30030000,
+        "valueDps": 165055.3898606672
+      }
+    }
+  ],
+  "endpoints": {
+    "ref-1": {
+      "gearLoadouts": 11,
+      "materializedDomain": 53,
+      "nativeProfiles": 20,
+      "elapsedSeconds": 16.149079316999998,
+      "valuePrice": 60081800,
+      "valueDps": 172535.16348965067,
+      "statisticalDpsPrice": 60081800,
+      "statisticalDps": 172535.16348965067
+    },
+    "opt-1": {
+      "gearLoadouts": 11,
+      "materializedDomain": 35,
+      "nativeProfiles": 20,
+      "elapsedSeconds": 15.179830748,
+      "valuePrice": 60051800,
+      "valueDps": 172506.37884442398,
+      "statisticalDpsPrice": 60051800,
+      "statisticalDps": 172506.37884442398
+    },
+    "opt-2": {
+      "gearLoadouts": 11,
+      "materializedDomain": 35,
+      "nativeProfiles": 20,
+      "elapsedSeconds": 15.918763154000002,
+      "valuePrice": 60051800,
+      "valueDps": 172506.37884442398,
+      "statisticalDpsPrice": 60051800,
+      "statisticalDps": 172506.37884442398
+    },
+    "ref-2": {
+      "gearLoadouts": 11,
+      "materializedDomain": 53,
+      "nativeProfiles": 20,
+      "elapsedSeconds": 15.664745736,
+      "valuePrice": 60081800,
+      "valueDps": 172535.16348965067,
+      "statisticalDpsPrice": 60081800,
+      "statisticalDps": 172535.16348965067
+    }
+  },
+  "scope": "Four actual Eversong rings, three gem SKUs and unchanged stock and gold. All affordable raw configurations scored at 750 on two seeds. Removing dominated gem choices preserves the exhaustive oracle, but changes the current screening finalist list and misses a legal winner. The experimental traversal is withheld.",
+  "certifiedExhaustivePrototype": {
+    "scope": "Offline exact reference kernel, four private Eversong ring listings, three gems, two fixed seeds; no production change.",
+    "rawPerSeed": 53,
+    "nativePerSeed": 18,
+    "branchesCutPerSeed": 12,
+    "receiptsCutPerSeed": 18,
+    "keptReceiptsPerSeed": 35,
+    "meanOrErrorMismatches": 0,
+    "physicalTieBreakAndPricesMatch": true,
+    "elapsedSecondsForBothSeeds": 61.779520276002586,
+    "winners": {
+      "31459": {
+        "dps": {
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            0,
+            0
+          ],
+          "cost": 60000000,
+          "seed": 31459,
+          "mean": 172336.26731993665,
+          "se": 225.35098980063734,
+          "configurationKey": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+        },
+        "value": {
+          "lots": [
+            1207977460,
+            null
+          ],
+          "gems": [
+            130215,
+            0
+          ],
+          "cost": 30051800,
+          "seed": 31459,
+          "mean": 165147.99998512628,
+          "se": 210.1756183886601,
+          "configurationKey": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+        }
+      },
+      "4862137": {
+        "dps": {
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            0,
+            0
+          ],
+          "cost": 60000000,
+          "seed": 4862137,
+          "mean": 171917.3695101903,
+          "se": 221.50571141570623,
+          "configurationKey": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+        },
+        "value": {
+          "lots": [
+            null,
+            1207977460
+          ],
+          "gems": [
+            0,
+            22459
+          ],
+          "cost": 30030000,
+          "seed": 4862137,
+          "mean": 165055.3898606672,
+          "se": 202.41143775284863,
+          "configurationKey": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060"
+        }
+      }
+    }
+  }
+}

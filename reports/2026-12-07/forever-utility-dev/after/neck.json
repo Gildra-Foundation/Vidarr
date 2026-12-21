@@ -1,0 +1,97 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "a02a3c96a3c40d243e02f93f483105d9a716e123",
+  "mode": "full",
+  "slots": [
+    1
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 572.915511132548,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Neck",
+        "item": {
+          "id": 273457
+        },
+        "name": "Sorcerer Collar",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "shadowfang-keep",
+            "kind": "dungeon",
+            "zone": "Shadowfang Keep",
+            "zoneId": 209,
+            "boss": "Rethilgore",
+            "npcId": 3914,
+            "evidence": "https://azeroth.wiki/forever/dungeons/shadowfang-keep"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 576.0061237164682,
+    "gain": 3.090612583920233,
+    "gainPerGold": null,
+    "gainStandardError": 0.5102851722771504
+  },
+  "native": {
+    "unmodeledUtilitySpell": 1292222,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 247.41331098114094,
+    "dps": 248.2899110373268,
+    "gain": 0.8766000561858309,
+    "standardError": 0.07355965735625275,
+    "changes": {
+      "neck": 273457
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "shadowfang-keep"
+  ],
+  "domainExhausted": true
+}

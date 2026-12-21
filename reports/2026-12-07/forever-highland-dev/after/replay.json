@@ -1,0 +1,270 @@
+[
+  {
+    "case": "warrior-empty",
+    "best": 14660,
+    "dps": {
+      "0": 419.1156014135616,
+      "9476": 423.6970712505805,
+      "14787": 423.7248052030667,
+      "14660": 423.91963013726155,
+      "274638": 419.1156014135616
+    },
+    "gain": 4.804028723699962,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 291.9329552923991,
+      "dps": 295.30487691186073,
+      "gain": 3.371921619461671,
+      "standardError": 0.4383637960204935,
+      "changes": {
+        "shoulders": 14660
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "shoulders"
+      ]
+    }
+  },
+  {
+    "case": "warrior-worn",
+    "best": 14660,
+    "dps": {
+      "0": 419.1156014135616,
+      "9476": 423.6970712505805,
+      "14787": 423.7248052030667,
+      "14660": 423.91963013726155,
+      "274638": 419.1156014135616
+    },
+    "gain": 4.804028723699962,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 295.30487691186073,
+      "gain": -6.428239869277341,
+      "standardError": 0.5395011183575965,
+      "changes": {
+        "shoulders": 14660
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "case": "warrior-set",
+    "best": 0,
+    "dps": {
+      "0": 436.7089424517318,
+      "9476": 421.75287388475965,
+      "14787": 421.3150017355235,
+      "14660": 421.39093843288725,
+      "274638": 417.18586598480164
+    },
+    "gain": 0.0,
+    "native": null
+  },
+  {
+    "case": "paladin-empty",
+    "best": 274638,
+    "dps": {
+      "0": 934.1061107189113,
+      "9476": 939.6745416479896,
+      "14787": 938.9036971483606,
+      "14660": 939.4023230206512,
+      "274638": 941.811681692287
+    },
+    "gain": 7.705570973375765,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 699.9838796697602,
+      "dps": 705.2043590244484,
+      "gain": 5.220479354688221,
+      "standardError": 0.22543026006699013,
+      "changes": {
+        "shoulders": 274638
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "healingPower": 15.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": [
+        "shoulders"
+      ]
+    }
+  },
+  {
+    "case": "paladin-worn",
+    "best": 274638,
+    "dps": {
+      "0": 934.1061107189113,
+      "9476": 939.6745416479896,
+      "14787": 938.9036971483606,
+      "14660": 939.4023230206512,
+      "274638": 941.811681692287
+    },
+    "gain": 7.705570973375765,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 712.820040297942,
+      "dps": 705.2043590244484,
+      "gain": -7.61568127349358,
+      "standardError": 0.29973739460002874,
+      "changes": {
+        "shoulders": 274638
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "healingPower": 15.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "case": "paladin-set",
+    "best": 0,
+    "dps": {
+      "0": 954.4166628259746,
+      "9476": 935.3404661293598,
+      "14787": 933.9228135718432,
+      "14660": 935.007673033459,
+      "274638": 937.046220045919
+    },
+    "gain": 0.0,
+    "native": null
+  }
+]

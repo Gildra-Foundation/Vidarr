@@ -1,0 +1,602 @@
+{
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "market": "EU Normal 110",
+  "updated": "Sat, 28 Nov 2026 10:22:01 GMT",
+  "auctionRows": 140447,
+  "owned": [
+    6660,
+    2163
+  ],
+  "baseline": {
+    "pair": [
+      6660,
+      2163
+    ],
+    "names": [
+      "Julie's Dagger",
+      "Shadowblade"
+    ],
+    "lots": [],
+    "cost": 0,
+    "dps": 261.6526419776945,
+    "ci": 0.9880429412584306,
+    "gain": 0
+  },
+  "skipped": {
+    "809": "no live weapon details",
+    "811": "no live weapon details",
+    "1721": "no live weapon details",
+    "2163": "no live weapon details",
+    "2244": "no live weapon details",
+    "5267": "no live weapon details",
+    "6660": "no live weapon details",
+    "8190": "no live weapon details",
+    "12777": "weapon data mismatch",
+    "13006": "no live weapon details",
+    "13014": "no live weapon details",
+    "13015": "no live weapon details",
+    "13027": "no live weapon details",
+    "13036": "no live weapon details",
+    "14555": "no live weapon details",
+    "17055": "no live weapon details",
+    "24222": "no live weapon details",
+    "274517": "no live weapon details",
+    "810": "effect or spell power mismatch",
+    "22383": "effect or spell power mismatch"
+  },
+  "controls": [
+    {
+      "pair": [
+        6660,
+        2163
+      ],
+      "first": 261.6526419776945,
+      "second": 261.6554407443752
+    },
+    {
+      "pair": [
+        22384,
+        2163
+      ],
+      "first": 271.1733049925867,
+      "second": 271.1406678655363
+    },
+    {
+      "pair": [
+        6660,
+        22384
+      ],
+      "first": 264.1671823877624,
+      "second": 264.121451731995
+    },
+    {
+      "pair": [
+        22384,
+        12794
+      ],
+      "first": 267.4640874458223,
+      "second": 267.44109572272345
+    },
+    {
+      "pair": [
+        12794,
+        22384
+      ],
+      "first": 262.9589202253738,
+      "second": 262.96662575311456
+    }
+  ],
+  "rows": [
+    {
+      "pair": [
+        6660,
+        2163
+      ],
+      "names": [
+        "Julie's Dagger",
+        "Shadowblade"
+      ],
+      "lots": [],
+      "cost": 0,
+      "dps": 261.6526419776945,
+      "ci": 0.9880429412584306,
+      "gain": 0
+    },
+    {
+      "pair": [
+        6660,
+        22384
+      ],
+      "names": [
+        "Julie's Dagger",
+        "Persuader"
+      ],
+      "lots": [
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        }
+      ],
+      "cost": 6509994,
+      "dps": 264.1671823877624,
+      "ci": 1.110167365952937,
+      "gain": 2.514540410067923
+    },
+    {
+      "pair": [
+        6660,
+        12794
+      ],
+      "names": [
+        "Julie's Dagger",
+        "Masterwork Stormhammer"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        }
+      ],
+      "cost": 630000,
+      "dps": 257.29949879714445,
+      "ci": 1.0896490224369957,
+      "gain": -4.353143180550035
+    },
+    {
+      "pair": [
+        6660,
+        12783
+      ],
+      "names": [
+        "Julie's Dagger",
+        "Heartseeker"
+      ],
+      "lots": [
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        }
+      ],
+      "cost": 4590000,
+      "dps": 266.3610278012969,
+      "ci": 1.0505366265560065,
+      "gain": 4.708385823602441
+    },
+    {
+      "pair": [
+        2163,
+        6660
+      ],
+      "names": [
+        "Shadowblade",
+        "Julie's Dagger"
+      ],
+      "lots": [],
+      "cost": 0,
+      "dps": 263.01150872970146,
+      "ci": 1.029266491639675,
+      "gain": 1.3588667520069748
+    },
+    {
+      "pair": [
+        2163,
+        22384
+      ],
+      "names": [
+        "Shadowblade",
+        "Persuader"
+      ],
+      "lots": [
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        }
+      ],
+      "cost": 6509994,
+      "dps": 269.3189316083084,
+      "ci": 1.172070400317082,
+      "gain": 7.666289630613903
+    },
+    {
+      "pair": [
+        2163,
+        12794
+      ],
+      "names": [
+        "Shadowblade",
+        "Masterwork Stormhammer"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        }
+      ],
+      "cost": 630000,
+      "dps": 261.45669821431153,
+      "ci": 1.0802501629538128,
+      "gain": -0.1959437633829566
+    },
+    {
+      "pair": [
+        2163,
+        12783
+      ],
+      "names": [
+        "Shadowblade",
+        "Heartseeker"
+      ],
+      "lots": [
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        }
+      ],
+      "cost": 4590000,
+      "dps": 271.7983908192657,
+      "ci": 1.0958899751555868,
+      "gain": 10.14574884157122
+    },
+    {
+      "pair": [
+        22384,
+        6660
+      ],
+      "names": [
+        "Persuader",
+        "Julie's Dagger"
+      ],
+      "lots": [
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        }
+      ],
+      "cost": 6509994,
+      "dps": 267.8108759005288,
+      "ci": 1.2895906712056193,
+      "gain": 6.158233922834313
+    },
+    {
+      "pair": [
+        22384,
+        2163
+      ],
+      "names": [
+        "Persuader",
+        "Shadowblade"
+      ],
+      "lots": [
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        }
+      ],
+      "cost": 6509994,
+      "dps": 271.1733049925867,
+      "ci": 1.2820062758675905,
+      "gain": 9.520663014892193
+    },
+    {
+      "pair": [
+        22384,
+        12794
+      ],
+      "names": [
+        "Persuader",
+        "Masterwork Stormhammer"
+      ],
+      "lots": [
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        },
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        }
+      ],
+      "cost": 7139994,
+      "dps": 267.4640874458223,
+      "ci": 1.3487485065608955,
+      "gain": 5.811445468127829
+    },
+    {
+      "pair": [
+        22384,
+        12783
+      ],
+      "names": [
+        "Persuader",
+        "Heartseeker"
+      ],
+      "lots": [
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        },
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        }
+      ],
+      "cost": 11099994,
+      "dps": 278.20215514668917,
+      "ci": 1.3242254947637162,
+      "gain": 16.54951316899468
+    },
+    {
+      "pair": [
+        12794,
+        6660
+      ],
+      "names": [
+        "Masterwork Stormhammer",
+        "Julie's Dagger"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        }
+      ],
+      "cost": 630000,
+      "dps": 256.40549511492793,
+      "ci": 1.0749958419221168,
+      "gain": -5.247146862766556
+    },
+    {
+      "pair": [
+        12794,
+        2163
+      ],
+      "names": [
+        "Masterwork Stormhammer",
+        "Shadowblade"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        }
+      ],
+      "cost": 630000,
+      "dps": 261.7562579091803,
+      "ci": 1.1238076322490498,
+      "gain": 0.1036159314858196
+    },
+    {
+      "pair": [
+        12794,
+        22384
+      ],
+      "names": [
+        "Masterwork Stormhammer",
+        "Persuader"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        },
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        }
+      ],
+      "cost": 7139994,
+      "dps": 262.9589202253738,
+      "ci": 1.2379626510944515,
+      "gain": 1.3062782476793018
+    },
+    {
+      "pair": [
+        12794,
+        12794
+      ],
+      "names": [
+        "Masterwork Stormhammer",
+        "Masterwork Stormhammer"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        },
+        {
+          "id": 318234668,
+          "itemId": 12794,
+          "buyout": 700000
+        }
+      ],
+      "cost": 1330000,
+      "dps": 260.1578507025279,
+      "ci": 1.147776970221218,
+      "gain": -1.4947912751665626
+    },
+    {
+      "pair": [
+        12794,
+        12783
+      ],
+      "names": [
+        "Masterwork Stormhammer",
+        "Heartseeker"
+      ],
+      "lots": [
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        },
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        }
+      ],
+      "cost": 5220000,
+      "dps": 265.17209588384213,
+      "ci": 1.1816389993194487,
+      "gain": 3.519453906147646
+    },
+    {
+      "pair": [
+        12783,
+        6660
+      ],
+      "names": [
+        "Heartseeker",
+        "Julie's Dagger"
+      ],
+      "lots": [
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        }
+      ],
+      "cost": 4590000,
+      "dps": 268.0311678400953,
+      "ci": 1.1164513276730892,
+      "gain": 6.3785258624008065
+    },
+    {
+      "pair": [
+        12783,
+        2163
+      ],
+      "names": [
+        "Heartseeker",
+        "Shadowblade"
+      ],
+      "lots": [
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        }
+      ],
+      "cost": 4590000,
+      "dps": 271.4314649534134,
+      "ci": 1.1529753306943622,
+      "gain": 9.778822975718924
+    },
+    {
+      "pair": [
+        12783,
+        22384
+      ],
+      "names": [
+        "Heartseeker",
+        "Persuader"
+      ],
+      "lots": [
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        },
+        {
+          "id": 318933522,
+          "itemId": 22384,
+          "buyout": 6509994
+        }
+      ],
+      "cost": 11099994,
+      "dps": 274.1343819133244,
+      "ci": 1.246406839834377,
+      "gain": 12.48173993562989
+    },
+    {
+      "pair": [
+        12783,
+        12794
+      ],
+      "names": [
+        "Heartseeker",
+        "Masterwork Stormhammer"
+      ],
+      "lots": [
+        {
+          "id": 318188403,
+          "itemId": 12783,
+          "buyout": 4590000
+        },
+        {
+          "id": 318909531,
+          "itemId": 12794,
+          "buyout": 630000
+        }
+      ],
+      "cost": 5220000,
+      "dps": 267.78932401406513,
+      "ci": 1.2141165511884444,
+      "gain": 6.136682036370644
+    }
+  ],
+  "best": {
+    "pair": [
+      22384,
+      12783
+    ],
+    "names": [
+      "Persuader",
+      "Heartseeker"
+    ],
+    "lots": [
+      {
+        "id": 318933522,
+        "itemId": 22384,
+        "buyout": 6509994
+      },
+      {
+        "id": 318188403,
+        "itemId": 12783,
+        "buyout": 4590000
+      }
+    ],
+    "cost": 11099994,
+    "dps": 278.20215514668917,
+    "ci": 1.3242254947637162,
+    "gain": 16.54951316899468
+  },
+  "value": {
+    "pair": [
+      2163,
+      12783
+    ],
+    "names": [
+      "Shadowblade",
+      "Heartseeker"
+    ],
+    "lots": [
+      {
+        "id": 318188403,
+        "itemId": 12783,
+        "buyout": 4590000
+      }
+    ],
+    "cost": 4590000,
+    "dps": 271.7983908192657,
+    "ci": 1.0958899751555868,
+    "gain": 10.14574884157122
+  }
+}

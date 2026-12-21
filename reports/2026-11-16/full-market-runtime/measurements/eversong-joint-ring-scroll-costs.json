@@ -1,0 +1,1317 @@
+{
+  "commit": "dec3e50c2180f333d0c82a3c87491534bf9b2cf6",
+  "parent": "e077dc70a",
+  "deployed": "3183dbd325",
+  "scope": "Frozen Eversong, two cores, 10,000 gold and 16 slots for full jobs. Finite controls select both rings, two genuine lots and three stocked haste scrolls, both ring slots initially empty. Arms ran on a shared host, some CPU affinities overlapped; use profile counts for comparison.",
+  "rule": "At native level 90, 92 direct ring enchants have pinned integer ratings. For two verified bare rings, preserve the identities, gems and all other equipment. Enumerate the real two-scroll price (both marginal units when buying the same scroll), keep all tied cheapest alternatives, and exclude strictly more costly assignments. An external consumer of the same SKU or a restricted enchant cannot serve as a substitute. Retained historical cursors keep their prior domain.",
+  "modeledDomain": {
+    "scope": "Modeled admitted 16-slot purchases under 10000 gold with the original bare or direct enchants on two verified unenchanted rings, all other equipment held bare. Counts after existing single-scroll rank pruning. No actual native workload or wall time is inferred.",
+    "ringAssignments": 9158,
+    "feasibleBefore": 174460673726,
+    "feasibleAfter": 151252476202,
+    "removed": 23208197524,
+    "ringAndScrollAssignmentsBefore": 3663763,
+    "ringAndScrollAssignmentsAfter": 3174433,
+    "stockedSku": 92,
+    "hist": [
+      {
+        "eligible": [
+          16,
+          16
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 132
+      },
+      {
+        "eligible": [
+          16,
+          40
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 39
+      },
+      {
+        "eligible": [
+          16,
+          76
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          35
+        ],
+        "equipmentReceipts": 61
+      },
+      {
+        "eligible": [
+          16,
+          52
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          35
+        ],
+        "equipmentReceipts": 713
+      },
+      {
+        "eligible": [
+          16,
+          0
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 32
+      },
+      {
+        "eligible": [
+          40,
+          16
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 18
+      },
+      {
+        "eligible": [
+          40,
+          40
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 6
+      },
+      {
+        "eligible": [
+          40,
+          76
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          35
+        ],
+        "equipmentReceipts": 10
+      },
+      {
+        "eligible": [
+          40,
+          52
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          35
+        ],
+        "equipmentReceipts": 126
+      },
+      {
+        "eligible": [
+          40,
+          0
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 8
+      },
+      {
+        "eligible": [
+          76,
+          16
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 109
+      },
+      {
+        "eligible": [
+          76,
+          40
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 30
+      },
+      {
+        "eligible": [
+          76,
+          76
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          35
+        ],
+        "equipmentReceipts": 47
+      },
+      {
+        "eligible": [
+          76,
+          52
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          35
+        ],
+        "equipmentReceipts": 570
+      },
+      {
+        "eligible": [
+          76,
+          0
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 20
+      },
+      {
+        "eligible": [
+          52,
+          16
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 1029
+      },
+      {
+        "eligible": [
+          52,
+          52
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          35
+        ],
+        "equipmentReceipts": 5267
+      },
+      {
+        "eligible": [
+          52,
+          0
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 202
+      },
+      {
+        "eligible": [
+          52,
+          76
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          35
+        ],
+        "equipmentReceipts": 448
+      },
+      {
+        "eligible": [
+          52,
+          40
+        ],
+        "alreadyExcludedSingleScrolls": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 280
+      },
+      {
+        "eligible": [
+          0,
+          16
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 2
+      },
+      {
+        "eligible": [
+          0,
+          52
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          35
+        ],
+        "equipmentReceipts": 8
+      },
+      {
+        "eligible": [
+          0,
+          0
+        ],
+        "alreadyExcludedSingleScrolls": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 1
+      }
+    ]
+  },
+  "physicalValidation": {
+    "profiles": 96,
+    "comparisons": 48,
+    "classes": [
+      "Fury",
+      "Fire"
+    ],
+    "hostItemLevels": [
+      35,
+      133,
+      253
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "compared": [
+      "sum of both item vectors",
+      "mean DPS",
+      "DPS error",
+      "event count"
+    ],
+    "fireExhaustiveProfiles": 32,
+    "fireExcludedPerPass": 5
+  },
+  "finite": {
+    "31459": {
+      "arms": {
+        "deployed": {
+          "seconds": 157.398,
+          "processes": 25,
+          "profiles": 57,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 49
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 9,
+            "unlistedIds": 0
+          }
+        },
+        "parent": {
+          "seconds": 146.131,
+          "processes": 25,
+          "profiles": 57,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 49
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 9,
+            "unlistedIds": 0
+          }
+        },
+        "candidate": {
+          "seconds": 229.508,
+          "processes": 25,
+          "profiles": 47,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 39
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 9,
+            "unlistedIds": 0
+          }
+        }
+      },
+      "objectives": [
+        {
+          "key": "47af86498ce3fb17447ff43c30f3870735e12dc5894671ba41992e52454f953d",
+          "physicalLots": [
+            "1205651720:FINGER_1:auction:f1338bca36a483b493cf13deb1732639",
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 94192900,
+          "consumables": [
+            {
+              "itemId": 128542,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 60000,
+              "levels": [
+                {
+                  "unitCopper": 60000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          "mean": 159282.15866918923,
+          "standardError": 204.80855700783053
+        },
+        {
+          "key": "07663d23841a175a77c5dd1ae81efc6291ce75b6b51aca1f71632b70358f808d",
+          "physicalLots": [
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 2550000,
+          "consumables": [
+            {
+              "itemId": 199954,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 50000,
+              "levels": [
+                {
+                  "unitCopper": 50000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          "mean": 158910.9734042254,
+          "standardError": 205.45217536426168
+        }
+      ]
+    },
+    "4862137": {
+      "arms": {
+        "deployed": {
+          "seconds": 269.383,
+          "processes": 25,
+          "profiles": 57,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 49
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 9,
+            "unlistedIds": 0
+          }
+        },
+        "parent": {
+          "seconds": 212.306,
+          "processes": 25,
+          "profiles": 57,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 49
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 9,
+            "unlistedIds": 0
+          }
+        },
+        "candidate": {
+          "seconds": 136.931,
+          "processes": 25,
+          "profiles": 47,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 39
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 2,
+            "pricedIds": 6,
+            "unlistedIds": 0
+          }
+        }
+      },
+      "objectives": [
+        {
+          "key": "4fb00111b143125b401f7aca2acd9526b99cf8b3db4159bb5a0de93f8cdd00b8",
+          "physicalLots": [
+            "1205651720:FINGER_1:auction:f1338bca36a483b493cf13deb1732639",
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 94132900,
+          "consumables": [],
+          "mean": 158983.38649976574,
+          "standardError": 208.19317242809615
+        },
+        {
+          "key": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728",
+          "physicalLots": [
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 2500000,
+          "consumables": [],
+          "mean": 158669.025655393,
+          "standardError": 212.8284730968459
+        }
+      ]
+    }
+  },
+  "full": {
+    "equipment": {
+      "seconds": 180.05801553,
+      "statusAtDeadline": "running",
+      "progress": {
+        "phase": "simulating",
+        "completed": 1,
+        "total": 393
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 34
+      },
+      "finalistsWithZeroAuctionGearChanges": 0,
+      "stageWallSeconds": {
+        "ownership": 0.005,
+        "armory": 0.001,
+        "market": 0.652,
+        "equippedPresentation": 0.003,
+        "equippedCatalog": 0.003,
+        "catalog": 0.004,
+        "details": 0.686,
+        "references": 0.153,
+        "search": 8.451,
+        "checkpoint": 11.078,
+        "variants": 44.868,
+        "assembly": 103.557
+      }
+    },
+    "enhanced": {
+      "seconds": 180.06110376899997,
+      "statusAtDeadline": "running",
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 23
+      },
+      "finalistsWithZeroAuctionGearChanges": 23,
+      "stageWallSeconds": {
+        "ownership": 0.004,
+        "armory": 0.001,
+        "market": 0.291,
+        "equippedPresentation": 0.003,
+        "equippedCatalog": 0.003,
+        "catalog": 0.002,
+        "details": 0.814,
+        "references": 0.178,
+        "search": 5.106,
+        "checkpoint": 10.259,
+        "variants": 39.844,
+        "assembly": 2.341,
+        "enhancements": 112.507
+      }
+    }
+  },
+  "accepted": false,
+  "ringIdentityStudy": {
+    "census": {
+      "physicalPlacements": 73908,
+      "minimumPricePerUnorderedIdentityAndStats": 7980,
+      "projections": {
+        "sameIdsAndLevels": {
+          "groups": 7980,
+          "strictlyCostlier": 0,
+          "cheapestTies": 0,
+          "samples": []
+        },
+        "sameLevels": {
+          "groups": 7282,
+          "strictlyCostlier": 698,
+          "cheapestTies": 0,
+          "samples": [
+            [
+              [
+                129500,
+                52316,
+                1207442834,
+                20906,
+                1209012376
+              ],
+              [
+                26951600,
+                45808,
+                1205688451,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                260100,
+                20820,
+                1207454887,
+                20906,
+                1209012376
+              ],
+              [
+                2391200,
+                30420,
+                1205651592,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                899500,
+                21765,
+                1205389759,
+                20906,
+                1209012376
+              ],
+              [
+                79394000,
+                21779,
+                1205757586,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                2074000,
+                24075,
+                1205789795,
+                20906,
+                1209012376
+              ],
+              [
+                93879300,
+                32774,
+                1205697930,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                8420300,
+                45809,
+                1205800991,
+                20906,
+                1209012376
+              ],
+              [
+                10996400,
+                75071,
+                1205661610,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                129900,
+                52316,
+                1207442834,
+                20818,
+                1209013363
+              ],
+              [
+                26952000,
+                45808,
+                1205688451,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                260500,
+                20820,
+                1207454887,
+                20818,
+                1209013363
+              ],
+              [
+                2391600,
+                30420,
+                1205651592,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                899900,
+                21765,
+                1205389759,
+                20818,
+                1209013363
+              ],
+              [
+                79394400,
+                21779,
+                1205757586,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                2074400,
+                24075,
+                1205789795,
+                20818,
+                1209013363
+              ],
+              [
+                93879700,
+                32774,
+                1205697930,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                8420700,
+                45809,
+                1205800991,
+                20818,
+                1209013363
+              ],
+              [
+                10996800,
+                75071,
+                1205661610,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                130400,
+                52316,
+                1207442834,
+                21931,
+                1209033406
+              ],
+              [
+                26952500,
+                45808,
+                1205688451,
+                21931,
+                1209033406
+              ]
+            ],
+            [
+              [
+                261000,
+                20820,
+                1207454887,
+                21931,
+                1209033406
+              ],
+              [
+                2392100,
+                30420,
+                1205651592,
+                21931,
+                1209033406
+              ]
+            ]
+          ]
+        },
+        "sameTotalLevel": {
+          "groups": 7268,
+          "strictlyCostlier": 712,
+          "cheapestTies": 0,
+          "samples": [
+            [
+              [
+                129500,
+                52316,
+                1207442834,
+                20906,
+                1209012376
+              ],
+              [
+                26951600,
+                45808,
+                1205688451,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                260100,
+                20820,
+                1207454887,
+                20906,
+                1209012376
+              ],
+              [
+                2391200,
+                30420,
+                1205651592,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                899500,
+                21765,
+                1205389759,
+                20906,
+                1209012376
+              ],
+              [
+                79394000,
+                21779,
+                1205757586,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                2074000,
+                24075,
+                1205789795,
+                20906,
+                1209012376
+              ],
+              [
+                93879300,
+                32774,
+                1205697930,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                8420300,
+                45809,
+                1205800991,
+                20906,
+                1209012376
+              ],
+              [
+                10996400,
+                75071,
+                1205661610,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                129900,
+                52316,
+                1207442834,
+                20818,
+                1209013363
+              ],
+              [
+                26952000,
+                45808,
+                1205688451,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                260500,
+                20820,
+                1207454887,
+                20818,
+                1209013363
+              ],
+              [
+                2391600,
+                30420,
+                1205651592,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                899900,
+                21765,
+                1205389759,
+                20818,
+                1209013363
+              ],
+              [
+                79394400,
+                21779,
+                1205757586,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                2074400,
+                24075,
+                1205789795,
+                20818,
+                1209013363
+              ],
+              [
+                93879700,
+                32774,
+                1205697930,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                8420700,
+                45809,
+                1205800991,
+                20818,
+                1209013363
+              ],
+              [
+                10996800,
+                75071,
+                1205661610,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                16228400,
+                20958,
+                1205666078,
+                29157,
+                1205707236
+              ],
+              [
+                49626800,
+                21753,
+                1205674274,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                130400,
+                52316,
+                1207442834,
+                21931,
+                1209033406
+              ],
+              [
+                26952500,
+                45808,
+                1205688451,
+                21931,
+                1209033406
+              ]
+            ]
+          ]
+        },
+        "vectorOnly": {
+          "groups": 6756,
+          "strictlyCostlier": 1224,
+          "cheapestTies": 0,
+          "samples": [
+            [
+              [
+                21000,
+                20906,
+                1209012376,
+                20828,
+                1209025262
+              ],
+              [
+                388900,
+                21932,
+                1205674477,
+                20818,
+                1209013363
+              ]
+            ],
+            [
+              [
+                28000,
+                20906,
+                1209012376,
+                25439,
+                1209034327
+              ],
+              [
+                10341900,
+                24074,
+                1205808747,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                129500,
+                52316,
+                1207442834,
+                20906,
+                1209012376
+              ],
+              [
+                26951600,
+                45808,
+                1205688451,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                260100,
+                20820,
+                1207454887,
+                20906,
+                1209012376
+              ],
+              [
+                4557500,
+                30421,
+                1205884000,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                397700,
+                20961,
+                1205691398,
+                20906,
+                1209012376
+              ],
+              [
+                622000,
+                30422,
+                1205881297,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                20300,
+                20818,
+                1209013363,
+                21931,
+                1209033406
+              ],
+              [
+                842500,
+                20958,
+                1205666078,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                899500,
+                21765,
+                1205389759,
+                20906,
+                1209012376
+              ],
+              [
+                79394000,
+                21779,
+                1205757586,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                2074000,
+                24075,
+                1205789795,
+                20906,
+                1209012376
+              ],
+              [
+                93879300,
+                32774,
+                1205697930,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                8420300,
+                45809,
+                1205800991,
+                20906,
+                1209012376
+              ],
+              [
+                10996400,
+                75071,
+                1205661610,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                1198300,
+                20958,
+                1205666078,
+                20823,
+                1205666114
+              ],
+              [
+                10759600,
+                32772,
+                1205779143,
+                20906,
+                1209012376
+              ]
+            ],
+            [
+              [
+                15404900,
+                29157,
+                1205707236,
+                20906,
+                1209012376
+              ],
+              [
+                57860400,
+                31399,
+                1205775581,
+                30422,
+                1205881297
+              ]
+            ],
+            [
+              [
+                46331500,
+                20833,
+                1205666183,
+                20906,
+                1209012376
+              ],
+              [
+                57257800,
+                31399,
+                1205775581,
+                20818,
+                1209013363
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "doubleChangesWithNoCheaperOneRingVectorExchange": 37,
+    "physicalProfiles": 292,
+    "validatedWebsiteProcurements": 74,
+    "native": {
+      "Fury100": {
+        "exchanges": 37,
+        "differences": {
+          "mean": 0,
+          "se": 0,
+          "events": 0,
+          "sum": 0,
+          "level": 0
+        }
+      },
+      "Fury750": {
+        "exchanges": 37,
+        "differences": {
+          "mean": 0,
+          "se": 0,
+          "events": 0,
+          "sum": 0,
+          "level": 0
+        }
+      },
+      "Fire100": {
+        "exchanges": 37,
+        "differences": {
+          "mean": 0,
+          "se": 0,
+          "events": 0,
+          "sum": 7,
+          "level": 0
+        }
+      },
+      "Fire750": {
+        "exchanges": 37,
+        "differences": {
+          "mean": 0,
+          "se": 0,
+          "events": 0,
+          "sum": 7,
+          "level": 0
+        }
+      }
+    },
+    "explicitGearPredicate": [
+      {
+        "iterations": 100,
+        "item": 20827,
+        "lots": [
+          1205674743,
+          1205680504
+        ],
+        "mean": 26607.663120003395
+      },
+      {
+        "iterations": 100,
+        "item": 20827,
+        "lots": [
+          1205666236,
+          1209025262
+        ],
+        "mean": 10339.769767641614
+      },
+      {
+        "iterations": 750,
+        "item": 20827,
+        "lots": [
+          1205674743,
+          1205680504
+        ],
+        "mean": 26592.637806678133
+      },
+      {
+        "iterations": 750,
+        "item": 20827,
+        "lots": [
+          1205666236,
+          1209025262
+        ],
+        "mean": 10654.68386123697
+      }
+    ],
+    "decision": "Cross-ID equivalence is not enabled. Seven Warrior-derived vector coincidences differ on Fire despite matching DPS here; a gear-conditioned Fury APL separates a real same-vector pair at both precisions."
+  },
+  "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/ring-prefix-prices.6aNcGo",
+  "sequentialSameCores": {
+    "seed": 31459,
+    "affinity": "4,5",
+    "order": [
+      "parent",
+      "candidate"
+    ],
+    "arms": {
+      "parent": {
+        "seconds": 81.121899805,
+        "nativeCPUSeconds": 147.548883,
+        "profiles": 57,
+        "processes": 25
+      },
+      "candidate": {
+        "seconds": 66.811305259,
+        "nativeCPUSeconds": 114.97601600000002,
+        "profiles": 47,
+        "processes": 25
+      }
+    },
+    "note": "Independent cold endpoint jobs on the identical logical CPUs, sharing host resources. A single sequential pair is not a market-wide speedup."
+  },
+  "checkpointPriceSkips": {
+    "candidate-enh-31459": [
+      [
+        [
+          "exhaustiveEnhancementState"
+        ],
+        {
+          "peak": {
+            "branches": "10",
+            "configurations": "10"
+          }
+        }
+      ]
+    ],
+    "parent-enh-31459": [],
+    "scroll-pair-enhanced": []
+  }
+}

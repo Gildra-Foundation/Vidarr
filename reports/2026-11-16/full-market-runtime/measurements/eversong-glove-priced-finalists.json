@@ -1,0 +1,65 @@
+[
+  {
+    "seed": 31459,
+    "enchant": 0,
+    "priceCopper": 40000,
+    "mean": 180914.5095284367,
+    "standardError": 231.11281487167435
+  },
+  {
+    "seed": 19791119,
+    "enchant": 0,
+    "priceCopper": 40000,
+    "mean": 180219.42624203963,
+    "standardError": 244.42304880995525
+  },
+  {
+    "seed": 4862137,
+    "enchant": 0,
+    "priceCopper": 40000,
+    "mean": 180374.30933392394,
+    "standardError": 245.74804491558174
+  },
+  {
+    "seed": 31459,
+    "enchant": 3238,
+    "priceCopper": 43100,
+    "mean": 180914.5095284367,
+    "standardError": 231.11281487167435
+  },
+  {
+    "seed": 19791119,
+    "enchant": 3238,
+    "priceCopper": 43100,
+    "mean": 180219.42624203963,
+    "standardError": 244.42304880995525
+  },
+  {
+    "seed": 4862137,
+    "enchant": 3238,
+    "priceCopper": 43100,
+    "mean": 180374.30933392394,
+    "standardError": 245.74804491558174
+  },
+  {
+    "seed": 31459,
+    "enchant": 5937,
+    "priceCopper": 49500,
+    "mean": 180914.5095284367,
+    "standardError": 231.11281487167435
+  },
+  {
+    "seed": 19791119,
+    "enchant": 5937,
+    "priceCopper": 49500,
+    "mean": 180219.42624203963,
+    "standardError": 244.42304880995525
+  },
+  {
+    "seed": 4862137,
+    "enchant": 5937,
+    "priceCopper": 49500,
+    "mean": 180374.30933392394,
+    "standardError": 245.74804491558174
+  }
+]

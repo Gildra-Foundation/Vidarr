@@ -1,0 +1,30 @@
+{
+  "discovery": {
+    "seconds": 30.533242429,
+    "nativeRequests": 66,
+    "previousNativeRequests": 90,
+    "options": 1657,
+    "fullOptionHashUnchanged": true,
+    "coverageIdentical": true
+  },
+  "routes": {
+    "equipment": {
+      "secondsToFirstRecommendation": 2.4609782030000007,
+      "secondsToFirstAssembly": 56.538708248999995,
+      "observedSeconds": 120.124811781,
+      "completedAtDeadline": false,
+      "profilesRequested": 406,
+      "assignmentsBeforeConstraints": "2369605949965998406207733760",
+      "commoditySnapshotMatched": false
+    },
+    "enhanced": {
+      "secondsToFirstRecommendation": 2.657567219,
+      "secondsToFirstAssembly": 57.589426706,
+      "observedSeconds": 120.00809031600001,
+      "completedAtDeadline": false,
+      "profilesRequested": 313,
+      "assignmentsBeforeConstraints": "2369605949965998406207733760",
+      "commoditySnapshotMatched": false
+    }
+  }
+}

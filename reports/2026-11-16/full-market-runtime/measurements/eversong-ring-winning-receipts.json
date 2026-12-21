@@ -1,0 +1,304 @@
+{
+  "scenario": "four archived auction lots with both equipped rings removed for this test",
+  "runs": [
+    [
+      "control",
+      24,
+      8242.600568,
+      9.767445
+    ],
+    [
+      "control",
+      24,
+      8448.995375999999,
+      10.024924
+    ],
+    [
+      "trial",
+      18,
+      7765.765530000001,
+      8.329025999999999
+    ],
+    [
+      "trial",
+      18,
+      7548.882978,
+      8.291815
+    ]
+  ],
+  "meansMs": [
+    8345.797972,
+    7657.324254
+  ],
+  "identicalInAllRuns": {
+    "bestDpsConfirmed": {
+      "purchases": [
+        {
+          "auctionId": 1208713842,
+          "itemId": 45874,
+          "name": "Перстень зимы",
+          "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+          "quality": 4,
+          "itemClassId": 4,
+          "slotType": "FINGER_1",
+          "variantKey": "auction:07d12dcb847268bdbce015e5159a7645",
+          "itemLevel": 26,
+          "requiredLevel": 30,
+          "bonusIds": [
+            9042
+          ],
+          "contextId": 5,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1020
+            }
+          ],
+          "stats": {
+            "crit_rating": 3,
+            "haste_rating": 4,
+            "stamina": 6,
+            "strength": 4,
+            "versatility_rating": 1
+          },
+          "effectsVerified": false,
+          "lotCostCopper": 3003500,
+          "quantity": 1,
+          "costBreakdown": {
+            "itemsCopper": 3003500,
+            "totalCopper": null,
+            "coverage": "enhancement_compatibility_unverified"
+          }
+        },
+        {
+          "auctionId": 1208717115,
+          "itemId": 45247,
+          "name": "Печатка землекрушителя",
+          "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+          "quality": 4,
+          "itemClassId": 4,
+          "slotType": "FINGER_2",
+          "variantKey": "auction:f81b25d5abc55ad312aaad6819bce371",
+          "itemLevel": 26,
+          "requiredLevel": 30,
+          "bonusIds": [
+            9042
+          ],
+          "contextId": 5,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1020
+            }
+          ],
+          "stats": {
+            "stamina": 6,
+            "strength": 4,
+            "versatility_rating": 5
+          },
+          "effectsVerified": false,
+          "lotCostCopper": 3503500,
+          "quantity": 1,
+          "costBreakdown": {
+            "itemsCopper": 3503500,
+            "totalCopper": null,
+            "coverage": "enhancement_compatibility_unverified"
+          }
+        }
+      ],
+      "spentCopper": 6507000,
+      "remainingCopper": 93493000,
+      "removedSlots": [],
+      "comparison": {
+        "baselineDps": 17659.88925360465,
+        "candidateDps": 17970.00221810276,
+        "deltaDps": 310.11296449810834,
+        "deltaPercent": 1.756030063635929,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 74,
+          "marginPercent": 0.41599045467618867,
+          "significant": true
+        }
+      }
+    },
+    "bestValueConfirmed": {
+      "purchases": [
+        {
+          "auctionId": 1205881297,
+          "itemId": 30422,
+          "name": "Бриллиантовое кольцо концентрации",
+          "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+          "quality": 2,
+          "itemClassId": 4,
+          "slotType": "FINGER_1",
+          "variantKey": "auction:704eb868d9cad19576d9a8b851197fde",
+          "itemLevel": 13,
+          "requiredLevel": 21,
+          "bonusIds": [],
+          "contextId": 0,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ],
+          "stats": {
+            "intellect": 2,
+            "versatility_rating": 4
+          },
+          "effectsVerified": false,
+          "lotCostCopper": 612500,
+          "quantity": 1,
+          "costBreakdown": {
+            "itemsCopper": 612500,
+            "totalCopper": null,
+            "coverage": "enhancement_compatibility_unverified"
+          }
+        },
+        {
+          "auctionId": 1208713842,
+          "itemId": 45874,
+          "name": "Перстень зимы",
+          "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+          "quality": 4,
+          "itemClassId": 4,
+          "slotType": "FINGER_2",
+          "variantKey": "auction:07d12dcb847268bdbce015e5159a7645",
+          "itemLevel": 26,
+          "requiredLevel": 30,
+          "bonusIds": [
+            9042
+          ],
+          "contextId": 5,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1020
+            }
+          ],
+          "stats": {
+            "crit_rating": 3,
+            "haste_rating": 4,
+            "stamina": 6,
+            "strength": 4,
+            "versatility_rating": 1
+          },
+          "effectsVerified": false,
+          "lotCostCopper": 3003500,
+          "quantity": 1,
+          "costBreakdown": {
+            "itemsCopper": 3003500,
+            "totalCopper": null,
+            "coverage": "enhancement_compatibility_unverified"
+          }
+        }
+      ],
+      "spentCopper": 3616000,
+      "remainingCopper": 96384000,
+      "removedSlots": [],
+      "comparison": {
+        "baselineDps": 17659.88925360465,
+        "candidateDps": 17876.797040995814,
+        "deltaDps": 216.90778739116286,
+        "deltaPercent": 1.2282511191110028,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 74,
+          "marginPercent": 0.4150378849832486,
+          "significant": true
+        }
+      }
+    },
+    "comparison": {
+      "baselineDps": 17659.88925360465,
+      "candidateDps": 17970.00221810276,
+      "deltaDps": 310.11296449810834,
+      "deltaPercent": 1.756030063635929,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 74,
+        "marginPercent": 0.41599045467618867,
+        "significant": true
+      }
+    },
+    "spentCopper": 6507000,
+    "purchases": [
+      {
+        "auctionId": 1208713842,
+        "itemId": 45874,
+        "name": "Перстень зимы",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "quality": 4,
+        "itemClassId": 4,
+        "slotType": "FINGER_1",
+        "variantKey": "auction:07d12dcb847268bdbce015e5159a7645",
+        "itemLevel": 26,
+        "requiredLevel": 30,
+        "bonusIds": [
+          9042
+        ],
+        "contextId": 5,
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 1020
+          }
+        ],
+        "stats": {
+          "crit_rating": 3,
+          "haste_rating": 4,
+          "stamina": 6,
+          "strength": 4,
+          "versatility_rating": 1
+        },
+        "effectsVerified": false,
+        "lotCostCopper": 3003500,
+        "quantity": 1,
+        "costBreakdown": {
+          "itemsCopper": 3003500,
+          "totalCopper": null,
+          "coverage": "enhancement_compatibility_unverified"
+        }
+      },
+      {
+        "auctionId": 1208717115,
+        "itemId": 45247,
+        "name": "Печатка землекрушителя",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "quality": 4,
+        "itemClassId": 4,
+        "slotType": "FINGER_2",
+        "variantKey": "auction:f81b25d5abc55ad312aaad6819bce371",
+        "itemLevel": 26,
+        "requiredLevel": 30,
+        "bonusIds": [
+          9042
+        ],
+        "contextId": 5,
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 1020
+          }
+        ],
+        "stats": {
+          "stamina": 6,
+          "strength": 4,
+          "versatility_rating": 5
+        },
+        "effectsVerified": false,
+        "lotCostCopper": 3503500,
+        "quantity": 1,
+        "costBreakdown": {
+          "itemsCopper": 3503500,
+          "totalCopper": null,
+          "coverage": "enhancement_compatibility_unverified"
+        }
+      }
+    ],
+    "validCombinations": 21,
+    "combinationsChecked": 25,
+    "exhaustiveComplete": true
+  }
+}

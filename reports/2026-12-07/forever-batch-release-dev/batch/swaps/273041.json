@@ -1,0 +1,32 @@
+{
+  "unmodeledUtilitySpells": [
+    1292706
+  ],
+  "noIncomingMelee": true,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "rogue-combat",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 319.83469076894653,
+  "dps": 322.25292829517605,
+  "gain": 2.4182375262295235,
+  "standardError": 0.15681977540529646,
+  "changes": {
+    "waist": 273041
+  },
+  "controlLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "waist"
+  ]
+}

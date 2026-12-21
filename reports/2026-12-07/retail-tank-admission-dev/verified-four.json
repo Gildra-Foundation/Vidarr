@@ -1,0 +1,112 @@
+{
+  "four": [
+    {
+      "spec": 250,
+      "waitMs": 32,
+      "elapsedMs": 265354,
+      "calls": 124,
+      "matched": 2,
+      "accepted": {
+        "HEAD": 239050,
+        "FEET": 193728,
+        "FINGER_1": 251148,
+        "WRIST": 159425,
+        "FINGER_2": 251148,
+        "WAIST": 159442,
+        "HANDS": 251221,
+        "SHOULDER": 271472
+      },
+      "responses": {
+        "catalog_200": 485,
+        "other_200": 12,
+        "blizzard_200": 89,
+        "fights_201": 124
+      },
+      "limited": true
+    },
+    {
+      "spec": 104,
+      "waitMs": 265378,
+      "elapsedMs": 156220,
+      "calls": 98,
+      "matched": 2,
+      "accepted": {
+        "FEET": 159327,
+        "FINGER_1": 251148,
+        "FINGER_2": 251148,
+        "LEGS": 251198,
+        "HEAD": 193751,
+        "WAIST": 251235,
+        "CHEST": 251226,
+        "MAIN_HAND": 251192,
+        "SHOULDER": 251146,
+        "HANDS": 271529,
+        "BACK": 193763,
+        "WRIST": 251135
+      },
+      "responses": {
+        "catalog_200": 485,
+        "blizzard_200": 51,
+        "other_200": 5,
+        "fights_201": 98
+      },
+      "limited": true
+    },
+    {
+      "spec": 66,
+      "waitMs": 421581,
+      "elapsedMs": 139479,
+      "calls": 98,
+      "matched": 2,
+      "accepted": {
+        "LEGS": 159435,
+        "FEET": 193728,
+        "HEAD": 239050,
+        "SHOULDER": 239051,
+        "CHEST": 273787,
+        "HANDS": 251221,
+        "WAIST": 159442,
+        "FINGER_1": 251148,
+        "WRIST": 159425,
+        "OFF_HAND": 193754,
+        "BACK": 268253,
+        "MAIN_HAND": 158373
+      },
+      "responses": {
+        "catalog_200": 489,
+        "blizzard_200": 19,
+        "other_200": 5,
+        "fights_201": 98
+      },
+      "limited": true
+    },
+    {
+      "spec": 73,
+      "waitMs": 561058,
+      "elapsedMs": 125978,
+      "calls": 98,
+      "matched": 2,
+      "accepted": {
+        "FINGER_1": 251148,
+        "CHEST": 273787,
+        "WAIST": 159442,
+        "LEGS": 271455,
+        "HEAD": 239050,
+        "FEET": 193728,
+        "HANDS": 251221,
+        "SHOULDER": 239051,
+        "FINGER_2": 251148,
+        "WRIST": 159425,
+        "OFF_HAND": 193754,
+        "BACK": 268248
+      },
+      "responses": {
+        "catalog_200": 489,
+        "blizzard_200": 7,
+        "other_200": 5,
+        "fights_201": 98
+      },
+      "limited": true
+    }
+  ]
+}

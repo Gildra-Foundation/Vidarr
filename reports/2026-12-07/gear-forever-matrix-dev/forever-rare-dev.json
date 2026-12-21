@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "minutes": 91.9,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "minutes": 91.9,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "minutes": 91.9,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "minutes": 91.9,
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "winner": {
+    "changes": [
+      {
+        "slot": "Neck",
+        "item": {
+          "id": 22340
+        },
+        "name": "Pendant of Celerity",
+        "oldItem": {
+          "id": 6723
+        },
+        "oldName": "Medal of Courage",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Lord Valthalak",
+            "npcId": 16042,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 331.61725281120914,
+    "gain": 5.162729400605031,
+    "gainPerGold": null,
+    "gainStandardError": 0.2789640111645112
+  },
+  "baseline": 326.4545234106041,
+  "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "observedRates": {
+    "blackrock-spire": {
+      "source": "blackrock-spire",
+      "samples": {
+        "16042/22340": [
+          27.2,
+          453,
+          18,
+          1
+        ]
+      }
+    }
+  }
+}

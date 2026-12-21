@@ -1,0 +1,67 @@
+[
+  {
+    "name": "nine-weapon",
+    "seed": 31459,
+    "matchedGroups": 33,
+    "receipts": 223,
+    "pruned": 101,
+    "dominancePairs": 253,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  },
+  {
+    "name": "nine-radiance",
+    "seed": 31459,
+    "matchedGroups": 31,
+    "receipts": 186,
+    "pruned": 79,
+    "dominancePairs": 176,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  },
+  {
+    "name": "nine-symbiosis",
+    "seed": 31459,
+    "matchedGroups": 31,
+    "receipts": 186,
+    "pruned": 79,
+    "dominancePairs": 176,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  },
+  {
+    "name": "exhaustive-envelope-weapon",
+    "seed": 31459,
+    "matchedGroups": 2,
+    "receipts": 392,
+    "pruned": 376,
+    "dominancePairs": 16351,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  },
+  {
+    "name": "exhaustive-envelope-weapon",
+    "seed": 4862137,
+    "matchedGroups": 2,
+    "receipts": 392,
+    "pruned": 376,
+    "dominancePairs": 16351,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  }
+]

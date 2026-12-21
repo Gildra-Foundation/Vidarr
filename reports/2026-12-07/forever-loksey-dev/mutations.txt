@@ -1,0 +1,22 @@
+REJECT reference ('cases', 'rogue-combat-1', 'winner') Changed evidence: reference.json
+REJECT table ('rows', 0, 'attempts') Changed evidence: table.json
+REJECT targets ('rogue-combat-1', 'bonusActive') Invalid native target measurement
+REJECT targets ('rogue-combat-8', 'bonusActive') Invalid native target measurement
+REJECT targets ('warrior-fury-4', 'targetType') Invalid native target measurement
+REJECT targets ('warrior-fury-6', 'gain') Invalid native target measurement
+REJECT preview ('warrior-fury-1', 'gain') Changed evidence: preview.json
+REJECT replay ('rogue-combat-3', 'unsupported') Incomplete native replay
+REJECT before/warrior-fury-1 ('revision',) Changed results or search domain
+REJECT after/rogue-combat-1 ('native', 'dps') Changed results or search domain
+REJECT after/rogue-combat-3 ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Changed results or search domain
+REJECT after/warrior-fury-1 ('bestDps', 'gain') Changed results or search domain
+REJECT after/warrior-fury-3 ('scored',) Changed results or search domain
+REJECT after/rogue-combat-1 ('slots', 0) Changed results or search domain
+REJECT smoke-final ('web',) Incorrect DEV release
+REJECT ui/forever-loksey-dev (0, 'foreignGuestHTTP') Different browser result or guest access
+REJECT ui/forever-loksey-dev (0, 'rows', 1, 'overflow') Invalid UI evidence
+REJECT ui/forever-loksey-dev (0, 'rows', 0, 'bosses', 0) Invalid UI evidence
+REJECT ui/forever-loksey-dev (0, 'rows', 2, 'bonus') Wrong bonus or preset
+REJECT ui/forever-loksey-dev (1, 'rows', 3, 'utilityNote') Unverified effect shown as measured
+REJECT ui/forever-loksey-dev (2, 'rows', 1, 'profileCaveat') Wrong bonus or preset
+REJECT ui/forever-loksey-dev (3, 'rows', 1, 'line') Unverified effect shown as measured

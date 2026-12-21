@@ -1,0 +1,88 @@
+{
+  "id": 273041,
+  "spec": "rogue-combat",
+  "slot": "waist",
+  "index": 7,
+  "item": "50607c12019a6dba967d1fd65c4b2d47d2b436fccd5fe63cb79621339fcc1c45",
+  "request": "e7ef4165f9eff710af787d2d6721709553df20b84e750bfc478067eda32b2b39",
+  "primary": "11ae40c9109e9d4534a4d6c05250b5922a8dc3b2b7bb44b4cc78dc8fffc9672e",
+  "stripped": "11ae40c9109e9d4534a4d6c05250b5922a8dc3b2b7bb44b4cc78dc8fffc9672e",
+  "events": {
+    "complete": 58393,
+    "harmful": 0,
+    "pets": null,
+    "taken": 0
+  },
+  "native": {
+    "spec": "rogue-combat",
+    "id": 273041,
+    "slot": "waist",
+    "item": "50607c12019a6dba967d1fd65c4b2d47d2b436fccd5fe63cb79621339fcc1c45",
+    "row": "36b7fe05c7a62dfd5b8743c3c2318792c5b53ca90877c71bf37bbe08c5820cca",
+    "trial": "c223ee31f1c452bd697b44632ecd8428d37ce86107c3e5153aaa9eb3a8bb2233",
+    "after": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+    "restored": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+    "observed": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+    "weak": null,
+    "starts": 750,
+    "attempts": 159567,
+    "dps": 322.25292829517605,
+    "actions": {
+      "Adrenaline Rush": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Blade Flurry": [
+        1500.0,
+        0.0,
+        0.0
+      ],
+      "Eviscerate": [
+        4216.0,
+        4112.0,
+        3823273.404050792
+      ],
+      "Instant Poison": [
+        26934.0,
+        25069.0,
+        2443735.257845434
+      ],
+      "Melee (Extra Attack)": [
+        7695.0,
+        6392.0,
+        1286718.9297485705
+      ],
+      "Melee (Main-Hand)": [
+        40776.0,
+        33714.0,
+        6767037.851303872
+      ],
+      "Melee (Off-Hand)": [
+        66165.0,
+        54790.0,
+        5090985.81958137
+      ],
+      "Shank": [
+        11250.0,
+        10972.0,
+        786918.8765907285
+      ],
+      "Sinister Strike": [
+        29465.0,
+        28703.0,
+        8804093.407445068
+      ],
+      "Slice and Dice": [
+        4053.0,
+        0.0,
+        0.0
+      ],
+      "Thistle Tea": [
+        750.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

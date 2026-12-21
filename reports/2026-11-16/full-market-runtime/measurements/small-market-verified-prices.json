@@ -1,0 +1,41 @@
+{
+  "seconds": 125.996704864,
+  "nativeProfiles": 461,
+  "budgetCopper": 1000000,
+  "selectedSlots": [
+    "NECK"
+  ],
+  "snapshot": {
+    "marketSource": "2026-11-18T21:23:38Z",
+    "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+    "matched": true,
+    "requests": 4,
+    "pricedIds": 936,
+    "unlistedIds": 20
+  },
+  "finalists": [
+    {
+      "totalCopper": 400000,
+      "meanDps": 181101.31567427886,
+      "iterations": 750
+    },
+    {
+      "totalCopper": 871500,
+      "meanDps": 181169.56614493948,
+      "iterations": 750
+    },
+    {
+      "totalCopper": 659800,
+      "meanDps": 181101.31567427886,
+      "iterations": 750
+    }
+  ],
+  "dataComplete": false,
+  "completeWithinCatalog": true,
+  "limitations": [
+    "enhancement_catalog_subset",
+    "price_unknown_or_insufficient_quantity",
+    "owned_equipment_preserved",
+    "over_budget"
+  ]
+}

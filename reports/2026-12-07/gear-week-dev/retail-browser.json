@@ -1,0 +1,1131 @@
+{
+  "source": "Local Playwright synthetic fixtures, DEV a02ef1867. First market run 63/76, then 12 and 4 targeted checks after test fixes.",
+  "auction": [
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "en-390",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "en-390",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "en-390",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "retest"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: catalog progress estimates the current stage and clears on enhancements",
+      "project": "en-390",
+      "status": "passed",
+      "run": "progress"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: catalog progress estimates the current stage and clears on enhancements",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "progress"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: catalog progress estimates the current stage and clears on enhancements",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "progress"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux flow: catalog progress estimates the current stage and clears on enhancements",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "progress"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "en-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "en-1440",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "ru-390",
+      "status": "passed",
+      "run": "auction"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "ru-1440",
+      "status": "passed",
+      "run": "auction"
+    }
+  ],
+  "farmStats": {
+    "startTime": "2026-12-09T15:46:27.887Z",
+    "duration": 218945.19199999998,
+    "expected": 132,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "farm": [
+    {
+      "project": "en-390",
+      "title": "progress keeps edits during focus refresh in both editions",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "progress hides prior edition while the next account or profile loads",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "progress keeps edits during focus refresh in both editions",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "progress hides prior edition while the next account or profile loads",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "progress keeps edits during focus refresh in both editions",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "progress hides prior edition while the next account or profile loads",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "progress keeps edits during focus refresh in both editions",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "progress hides prior edition while the next account or profile loads",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "show only significant attainable upgrades",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "empty results never suggest farming junk",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "progress cancellation and server errors stay usable",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "navigation preserves work and restores its completed result",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "continue with only combinations left and stop when exhausted",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "two browsers, conflict, logout and edition isolation",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mastery reverses a positive baseline for 65",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mastery reverses a positive baseline for 105",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mastery reverses a positive baseline for 256",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mastery reverses a positive baseline for 264",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mastery reverses a positive baseline for 270",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "mastery reverses a positive baseline for 1468",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "show only significant attainable upgrades",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "empty results never suggest farming junk",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "progress cancellation and server errors stay usable",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "navigation preserves work and restores its completed result",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "continue with only combinations left and stop when exhausted",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "two browsers, conflict, logout and edition isolation",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mastery reverses a positive baseline for 65",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mastery reverses a positive baseline for 105",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mastery reverses a positive baseline for 256",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mastery reverses a positive baseline for 264",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mastery reverses a positive baseline for 270",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "mastery reverses a positive baseline for 1468",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "show only significant attainable upgrades",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "empty results never suggest farming junk",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "progress cancellation and server errors stay usable",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "navigation preserves work and restores its completed result",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "continue with only combinations left and stop when exhausted",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "two browsers, conflict, logout and edition isolation",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mastery reverses a positive baseline for 65",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mastery reverses a positive baseline for 105",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mastery reverses a positive baseline for 256",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mastery reverses a positive baseline for 264",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mastery reverses a positive baseline for 270",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "mastery reverses a positive baseline for 1468",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "show only significant attainable upgrades",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "empty results never suggest farming junk",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "progress cancellation and server errors stay usable",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "navigation preserves work and restores its completed result",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "continue with only combinations left and stop when exhausted",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "two browsers, conflict, logout and edition isolation",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mastery reverses a positive baseline for 65",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mastery reverses a positive baseline for 105",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mastery reverses a positive baseline for 256",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mastery reverses a positive baseline for 264",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mastery reverses a positive baseline for 270",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "mastery reverses a positive baseline for 1468",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "status": "passed"
+    },
+    {
+      "project": "en-390",
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "status": "passed"
+    },
+    {
+      "project": "en-1440",
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "status": "passed"
+    },
+    {
+      "project": "ru-390",
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "status": "passed"
+    },
+    {
+      "project": "ru-1440",
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "status": "passed"
+    }
+  ]
+}

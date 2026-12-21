@@ -1,0 +1,252 @@
+{
+  "22395": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 219.92309118087732,
+    "dps": 220.40934506565415,
+    "gain": 0.4862538847768412,
+    "standardError": 0.001737847279800403,
+    "changes": {
+      "relic": 22395
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "relic"
+    ]
+  },
+  "22397": {
+    "unmodeledUtilitySpells": [
+      27851
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 310.40491939476277,
+    "dps": 310.40491939476277,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "relic": 22397
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "relic"
+    ]
+  },
+  "22400": {
+    "unmodeledUtilitySpells": [
+      27850
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 706.7693819917521,
+    "dps": 706.7693819917521,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "relic": 22400
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "emptySlots": [
+      "relic"
+    ]
+  },
+  "23198": {
+    "unmodeledUtilitySpells": [
+      28855
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 310.40491939476277,
+    "dps": 310.40491939476277,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "relic": 23198
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "relic"
+    ]
+  },
+  "23201": {
+    "unmodeledUtilitySpells": [
+      1302540
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 706.7693819917521,
+    "dps": 706.7693819917521,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "relic": 23201
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "emptySlots": [
+      "relic"
+    ]
+  }
+}

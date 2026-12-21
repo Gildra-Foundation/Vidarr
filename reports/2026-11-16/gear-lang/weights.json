@@ -1,0 +1,1630 @@
+{
+  "marketCounts": {
+    "baseBuyout": 24620,
+    "suffixBuyout": 16085,
+    "outsideCatalog": 147035,
+    "unresolvedPayload": 23571,
+    "bidOnly": 4
+  },
+  "weights": [
+    {
+      "stat": "StatStrength",
+      "step": 4,
+      "dpsPerUnit": 0.3813864616179365,
+      "pairedFights": 96,
+      "standardError": 0.002508156647944187,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.3855425699108519,
+          "standardError": 0.003447176754349003
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.37723035332502103,
+          "standardError": 0.003579530125099161
+        }
+      ]
+    },
+    {
+      "stat": "StatStrength",
+      "step": 14,
+      "dpsPerUnit": 0.3813864616179392,
+      "pairedFights": 96,
+      "standardError": 0.002508156647944328,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.3855425699108557,
+          "standardError": 0.0034471767543489003
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.37723035332502275,
+          "standardError": 0.0035795301250996074
+        }
+      ]
+    },
+    {
+      "stat": "StatAgility",
+      "step": 4,
+      "dpsPerUnit": 0.3369231698524701,
+      "pairedFights": 96,
+      "standardError": 0.2883558959510091,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.13160184723800286,
+          "standardError": 0.45412592833505927
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.5422444924669373,
+          "standardError": 0.3579252496742029
+        }
+      ]
+    },
+    {
+      "stat": "StatAgility",
+      "step": 14,
+      "dpsPerUnit": 0.5117633695161673,
+      "pairedFights": 96,
+      "standardError": 0.16318069770902688,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.43978228112886564,
+          "standardError": 0.2540686295291227
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.583744457903469,
+          "standardError": 0.20705920860151159
+        }
+      ]
+    },
+    {
+      "stat": "StatStamina",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatStamina",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatIntellect",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatIntellect",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHealingPower",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHealingPower",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatSpellDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatSpellDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArcaneDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArcaneDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFireDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFireDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFrostDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFrostDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHolyDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHolyDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatNatureDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatNatureDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatShadowDamage",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatShadowDamage",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatSpellPiercing",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatSpellPiercing",
+      "step": 14,
+      "dpsPerUnit": 0.03000633463989906,
+      "pairedFights": 96,
+      "standardError": 0.0018774619676348702,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.03156021119960572,
+          "standardError": 0.0030123683191312744
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.028452458080192398,
+          "standardError": 0.0022521853832437166
+        }
+      ]
+    },
+    {
+      "stat": "StatSpirit",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatSpirit",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatAttackPower",
+      "step": 4,
+      "dpsPerUnit": 0.1906932308089675,
+      "pairedFights": 96,
+      "standardError": 0.0012540783239720823,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.19277128495542536,
+          "standardError": 0.001723588377174709
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.18861517666250963,
+          "standardError": 0.001789765062549341
+        }
+      ]
+    },
+    {
+      "stat": "StatAttackPower",
+      "step": 14,
+      "dpsPerUnit": 0.190693230808969,
+      "pairedFights": 96,
+      "standardError": 0.0012540783239721291,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.1927712849554275,
+          "standardError": 0.001723588377174415
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.1886151766625105,
+          "standardError": 0.0017897650625497245
+        }
+      ]
+    },
+    {
+      "stat": "StatRangedAttackPower",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatRangedAttackPower",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFeralAttackPower",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFeralAttackPower",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHitRating",
+      "step": 4,
+      "dpsPerUnit": 0.6375776815711559,
+      "pairedFights": 96,
+      "standardError": 0.5217472881918513,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": -0.6448359433017906,
+          "standardError": 0.6232651765730387
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.9199913064441025,
+          "standardError": 0.8012633539736248
+        }
+      ]
+    },
+    {
+      "stat": "StatHitRating",
+      "step": 14,
+      "dpsPerUnit": 0.4150978776169788,
+      "pairedFights": 96,
+      "standardError": 0.22740742729830052,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.23025639831879638,
+          "standardError": 0.30515547201951665
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.5999393569151612,
+          "standardError": 0.3383539615324626
+        }
+      ]
+    },
+    {
+      "stat": "StatCritRating",
+      "step": 4,
+      "dpsPerUnit": 0.8753006644269022,
+      "pairedFights": 96,
+      "standardError": 0.3551593256000586,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.49539478280760135,
+          "standardError": 0.5021559569341408
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.2552065460462032,
+          "standardError": 0.5016153152202313
+        }
+      ]
+    },
+    {
+      "stat": "StatCritRating",
+      "step": 14,
+      "dpsPerUnit": 0.6133824967118607,
+      "pairedFights": 96,
+      "standardError": 0.17624673171076324,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.6332729151733218,
+          "standardError": 0.26632249587251433
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.5934920782503995,
+          "standardError": 0.2337283907817833
+        }
+      ]
+    },
+    {
+      "stat": "StatHasteRating",
+      "step": 4,
+      "dpsPerUnit": 0.8974833995660974,
+      "pairedFights": 96,
+      "standardError": 0.6933591705796959,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.7421699095150341,
+          "standardError": 0.7856253608903212
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.0527968896171604,
+          "standardError": 1.151178260130465
+        }
+      ]
+    },
+    {
+      "stat": "StatHasteRating",
+      "step": 14,
+      "dpsPerUnit": 0.6496193048658755,
+      "pairedFights": 96,
+      "standardError": 0.23743097998666093,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.44933619739933756,
+          "standardError": 0.3062545999031092
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.8499024123324135,
+          "standardError": 0.3638597562550374
+        }
+      ]
+    },
+    {
+      "stat": "StatArmorPenetration",
+      "step": 4,
+      "dpsPerUnit": 0.052326557315060786,
+      "pairedFights": 96,
+      "standardError": 0.00044260104315421066,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.052736990331152235,
+          "standardError": 0.0005737973267634468
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.051916124298969336,
+          "standardError": 0.0006749126157998126
+        }
+      ]
+    },
+    {
+      "stat": "StatArmorPenetration",
+      "step": 14,
+      "dpsPerUnit": 0.05240031145204217,
+      "pairedFights": 96,
+      "standardError": 0.00044322989553501085,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.05281132619516391,
+          "standardError": 0.0005746167910996366
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.05198929670892043,
+          "standardError": 0.0006758679991553723
+        }
+      ]
+    },
+    {
+      "stat": "StatExpertiseRating",
+      "step": 4,
+      "dpsPerUnit": 0.8776831112891118,
+      "pairedFights": 96,
+      "standardError": 0.551623867846783,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": -0.46214510024125105,
+          "standardError": 0.7285245949301272
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 2.2175113228194747,
+          "standardError": 0.7892826006367288
+        }
+      ]
+    },
+    {
+      "stat": "StatExpertiseRating",
+      "step": 14,
+      "dpsPerUnit": 0.19054391316892552,
+      "pairedFights": 96,
+      "standardError": 0.22412317518817448,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.2664697466406262,
+          "standardError": 0.31698382539034364
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.11461807969722482,
+          "standardError": 0.31990347776561917
+        }
+      ]
+    },
+    {
+      "stat": "StatDefenseRating",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatDefenseRating",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatBlockRating",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatBlockRating",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatBlockValue",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatBlockValue",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatDodgeRating",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatDodgeRating",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatParryRating",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatParryRating",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArmor",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArmor",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatBonusArmor",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatBonusArmor",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHealth",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatHealth",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatMana",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatMana",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatMP5",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatMP5",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArcaneResistance",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArcaneResistance",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFireResistance",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFireResistance",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFrostResistance",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatFrostResistance",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatNatureResistance",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatNatureResistance",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatShadowResistance",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatShadowResistance",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatPhysicalDamage",
+      "step": 4,
+      "dpsPerUnit": 1.5755885438998984,
+      "pairedFights": 96,
+      "standardError": 0.009588896383119166,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 1.585212389853492,
+          "standardError": 0.014530324470903027
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.5659646979463047,
+          "standardError": 0.012515144132680628
+        }
+      ]
+    },
+    {
+      "stat": "StatPhysicalDamage",
+      "step": 14,
+      "dpsPerUnit": 1.5755885438998982,
+      "pairedFights": 96,
+      "standardError": 0.009588896383119477,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 1.5852123898534936,
+          "standardError": 0.014530324470903182
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.5659646979463029,
+          "standardError": 0.012515144132681358
+        }
+      ]
+    },
+    {
+      "stat": "StatArmorNoMods",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "StatArmorNoMods",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    }
+  ],
+  "weaponWeights": [
+    {
+      "stat": "MainHand",
+      "step": 4,
+      "dpsPerUnit": 1.781728012579001,
+      "pairedFights": 96,
+      "standardError": 0.017754320684200034,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 1.809913269910136,
+          "standardError": 0.026071896828392355
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.7535427552478657,
+          "standardError": 0.023679709107901934
+        }
+      ]
+    },
+    {
+      "stat": "MainHand",
+      "step": 14,
+      "dpsPerUnit": 1.781728012579001,
+      "pairedFights": 96,
+      "standardError": 0.017754320684199906,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 1.809913269910135,
+          "standardError": 0.026071896828392005
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 1.753542755247867,
+          "standardError": 0.023679709107901986
+        }
+      ]
+    },
+    {
+      "stat": "OffHand",
+      "step": 4,
+      "dpsPerUnit": 0.8318210628511116,
+      "pairedFights": 96,
+      "standardError": 0.007894671081082225,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.8311470557517507,
+          "standardError": 0.012464472568642632
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.8324950699504724,
+          "standardError": 0.009827160385393432
+        }
+      ]
+    },
+    {
+      "stat": "OffHand",
+      "step": 14,
+      "dpsPerUnit": 0.8318210628511105,
+      "pairedFights": 96,
+      "standardError": 0.007894671081082398,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0.8311470557517495,
+          "standardError": 0.012464472568642974
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0.8324950699504714,
+          "standardError": 0.009827160385393564
+        }
+      ]
+    },
+    {
+      "stat": "Ranged",
+      "step": 4,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    },
+    {
+      "stat": "Ranged",
+      "step": 14,
+      "dpsPerUnit": 0,
+      "pairedFights": 96,
+      "standardError": 0,
+      "ranges": [
+        {
+          "seed": 4010521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        },
+        {
+          "seed": 4170521,
+          "dpsPerUnit": 0,
+          "standardError": 0
+        }
+      ]
+    }
+  ],
+  "budgetCopper": 100000000,
+  "candidatesPerSlot": {
+    "Head": 1000,
+    "Neck": 339,
+    "Shoulder": 941,
+    "Back": 854,
+    "Chest": 1008,
+    "Wrist": 850,
+    "Hands": 965,
+    "Waist": 937,
+    "Legs": 922,
+    "Feet": 882,
+    "Finger1": 452,
+    "Finger2": 452,
+    "Trinket1": 14,
+    "Trinket2": 14,
+    "MainHand": 1079,
+    "OffHand": 947,
+    "Ranged": 195
+  },
+  "updated": "Sun, 6 Dec 2026 14:18:51 GMT"
+}

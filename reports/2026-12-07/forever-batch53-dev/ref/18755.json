@@ -1,0 +1,27 @@
+{
+  "id": 18755,
+  "spec": "rogue-combat",
+  "index": 16,
+  "slot": "ranged",
+  "item": "410c3de8b0d2d4aa28e471b424f72835fac528aed5b75500d161246237bacadd",
+  "request": "86747677719f3eb367c75919101d117f784240bf0349b61e346128bd649e6921",
+  "sources": [
+    [
+      "dire-maul",
+      14506
+    ]
+  ],
+  "effects": [
+    1302343
+  ],
+  "samples": 750,
+  "primary": "5a3970d48c5af0f71d30930c4c311d36907b2a96985686ddbd03f96fe3170d1a",
+  "stripped": "5a3970d48c5af0f71d30930c4c311d36907b2a96985686ddbd03f96fe3170d1a",
+  "primaryDps": 333.68160124273777,
+  "hits": 189983,
+  "main": 89829,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

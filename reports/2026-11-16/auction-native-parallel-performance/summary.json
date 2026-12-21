@@ -1,0 +1,71 @@
+{
+  "method": "Compiled current production SimCEngine and WorkerHandler; actual loopback HTTP in isolated no-network container; two distinct inputs;3alternating pairs",
+  "image": "sha256:54e83e97d409d6e5b5aafca66637e7a0a4e8a3e2f5ccc4d3e3413707f1415035",
+  "limits": {
+    "cpus": 2,
+    "memoryBytes": 2147483648,
+    "network": "none"
+  },
+  "summary": {
+    "sequential": {
+      "medianWallMs": 8031.06,
+      "medianCpuMs": 7950.822,
+      "wallMs": [
+        8625.036,
+        8031.06,
+        7828.825
+      ]
+    },
+    "parallel": {
+      "medianWallMs": 4513.402,
+      "medianCpuMs": 8496.412,
+      "wallMs": [
+        4741.107,
+        3906.761,
+        4513.402
+      ]
+    },
+    "wallReductionPercent": 43.800668902984164,
+    "throughputMultiplier": 1.7793806091281035
+  },
+  "metrics": [
+    {
+      "case": "baseline",
+      "dps": 268764,
+      "dpsMean": 268763.66167683975,
+      "dpsError": 347.509956914623,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "collectedSamples": 749,
+      "nativeReportsCompared": 6,
+      "entireNativeDPSObjectExactlyEqual": true
+    },
+    {
+      "case": "candidate",
+      "dps": 216322,
+      "dpsMean": 216322.04529816585,
+      "dpsError": 292.312367439549,
+      "iterations": 750,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "collectedSamples": 749,
+      "nativeReportsCompared": 6,
+      "entireNativeDPSObjectExactlyEqual": true
+    }
+  ],
+  "peakCgroupMemoryBytes": 249888768,
+  "fullResponseSemanticEquality": true,
+  "responseNormalization": "request ID and proc IDs cleared; procs canonically sorted because pre-existing Go map iteration changes their IDs/order",
+  "capabilityHeader": "2",
+  "healthRequestMs": 0.762,
+  "cancelledNativeRequestDrained": true,
+  "queueFailures": 0,
+  "fixture": {
+    "source": "apps/web/tests/auction/item-effects/fury.simc",
+    "sourceSHA256": "ce1cf692ffdd50106b38e54cb128d5f8f50266d6894daceb74f8a17e52932599",
+    "inputSHA256": "fb97ef2b9fc2aa404cc6fa09b5e200b745d4e3314912f50e06afdca098d070ca",
+    "adaptation": "Public reference gear/talents translated to local armory contract; no account data. Consumables, explicit ilevel overrides, omnium talents and redirected-base-stat tokens from the .simc profile are omitted. The same adapted baseline is used in both modes. Candidate removes bonus13848 from main-hand268213, retaining bonus13335 and enchant8689."
+  },
+  "workerTestBinarySHA256": "9258a9506c88d1be86c63f2f5ab1672b7d82f735874606cc54355b6ae8e6c1f0"
+}

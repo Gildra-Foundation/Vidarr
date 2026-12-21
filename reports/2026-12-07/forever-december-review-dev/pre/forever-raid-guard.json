@@ -1,0 +1,373 @@
+{
+  "origin": "https://dev.wowarcana.com",
+  "raids": [
+    {
+      "id": "barrow-deeps",
+      "kind": "raid",
+      "name": "The Barrow Deeps",
+      "count": 0,
+      "randomCount": 0
+    },
+    {
+      "id": "hyjal-summit",
+      "kind": "raid",
+      "name": "Hyjal Summit",
+      "count": 0,
+      "randomCount": 0
+    },
+    {
+      "id": "onyxias-lair",
+      "kind": "raid",
+      "name": "Onyxia’s Lair",
+      "count": 0,
+      "randomCount": 0
+    }
+  ],
+  "refusals": [
+    {
+      "source": "loot",
+      "locations": [
+        "barrow-deeps"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "scholomance",
+        "barrow-deeps"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "barrow-deeps",
+        "scholomance"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "hyjal-summit"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "scholomance",
+        "hyjal-summit"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "hyjal-summit",
+        "scholomance"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "onyxias-lair"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "scholomance",
+        "onyxias-lair"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "loot",
+      "locations": [
+        "onyxias-lair",
+        "scholomance"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "barrow-deeps"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "scholomance",
+        "barrow-deeps"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "barrow-deeps",
+        "scholomance"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "hyjal-summit"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "scholomance",
+        "hyjal-summit"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "hyjal-summit",
+        "scholomance"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "onyxias-lair"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "scholomance",
+        "onyxias-lair"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    },
+    {
+      "source": "combined",
+      "locations": [
+        "onyxias-lair",
+        "scholomance"
+      ],
+      "status": 400,
+      "reason": "Select verified Forever locations"
+    }
+  ],
+  "controls": [
+    {
+      "source": "loot",
+      "revision": "90ea91abc9b63c5cf35775e60b0664860fa19923",
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "locations": [
+        "scholomance"
+      ],
+      "mode": "full",
+      "slots": [
+        5
+      ],
+      "domainExhausted": true,
+      "budgetCopper": 0,
+      "scored": 2,
+      "baselineDps": 557.5163456906934,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 14629
+            },
+            "name": "Necropile Cuffs",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lady Illucia Barov",
+                "npcId": 10502,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lord Alexei Barov",
+                "npcId": 10504,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Instructor Malicia",
+                "npcId": 10505,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "The Ravenian",
+                "npcId": 10507,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lorekeeper Polkelt",
+                "npcId": 10901,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Doctor Theolen Krastinov",
+                "npcId": 11261,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 570.1833811767299,
+        "gain": 12.667035486036525,
+        "gainPerGold": null,
+        "gainStandardError": 0.8807380328584002
+      }
+    },
+    {
+      "source": "combined",
+      "revision": "90ea91abc9b63c5cf35775e60b0664860fa19923",
+      "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+      "locations": [
+        "scholomance"
+      ],
+      "mode": "full",
+      "slots": [
+        5
+      ],
+      "domainExhausted": true,
+      "budgetCopper": 0,
+      "scored": 2,
+      "baselineDps": 557.5163456906934,
+      "bestDps": {
+        "changes": [
+          {
+            "slot": "Wrist",
+            "item": {
+              "id": 14629
+            },
+            "name": "Necropile Cuffs",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lady Illucia Barov",
+                "npcId": 10502,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lord Alexei Barov",
+                "npcId": 10504,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Instructor Malicia",
+                "npcId": 10505,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "The Ravenian",
+                "npcId": 10507,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Lorekeeper Polkelt",
+                "npcId": 10901,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              },
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Doctor Theolen Krastinov",
+                "npcId": 11261,
+                "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 570.1833811767299,
+        "gain": 12.667035486036525,
+        "gainPerGold": null,
+        "gainStandardError": 0.8807380328584002
+      }
+    }
+  ],
+  "createdByRefusals": 0
+}

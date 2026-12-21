@@ -1,0 +1,25 @@
+{
+  "offers": 15864,
+  "options": 1657,
+  "coverage": {
+    "affordableLots": 15864,
+    "matchedLots": 1183,
+    "itemsTotal": 4578,
+    "itemsScanned": 4578,
+    "itemsDetailed": 4550,
+    "supportedModifierLots": 15864,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 795,
+    "variantsRejected": 712,
+    "referenceItemsVerified": 630,
+    "referenceItemsRejected": 503,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 0,
+    "eligibilityUnverifiedItems": 59,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "medianRefreshMs": 124.62401900000032,
+  "medianOptionsMs": 2.0534880000004705
+}

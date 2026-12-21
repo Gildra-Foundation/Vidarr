@@ -1,0 +1,121 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "50b18ebb1abeb6088267780977bef2bb0f72dd84",
+  "mode": "full",
+  "slots": [
+    9
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 937.543350740746,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Feet",
+        "item": {
+          "id": 273842
+        },
+        "name": "Treacherous Treads",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackfathom-deeps",
+            "kind": "dungeon",
+            "zone": "Blackfathom Deeps",
+            "zoneId": 719,
+            "boss": "Lorgus Jett",
+            "npcId": 12902,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackfathom-deeps"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 939.9544658290037,
+    "gain": 2.411115088257702,
+    "gainPerGold": null,
+    "gainStandardError": 0.008537002448050482
+  },
+  "native": {
+    "unmodeledUtilitySpell": 1292683,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 700.208436940593,
+    "dps": 702.1095574531057,
+    "gain": 1.9011205125127448,
+    "standardError": 0.006615485315964301,
+    "changes": {
+      "feet": 273842
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "emptySlots": [
+      "feet"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "blackfathom-deeps"
+  ],
+  "domainExhausted": true
+}

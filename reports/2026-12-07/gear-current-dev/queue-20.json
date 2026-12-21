@@ -1,0 +1,327 @@
+{
+  "users": 20,
+  "peak": 2,
+  "elapsedMs": 915,
+  "cpuMs": 1054,
+  "peakRssKiB": 142160,
+  "rows": [
+    {
+      "index": 0,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [],
+      "waitMs": 384,
+      "endMs": 449,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 1,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [],
+      "waitMs": 385,
+      "endMs": 449,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 2,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        1
+      ],
+      "waitMs": 449,
+      "endMs": 504,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 3,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        2
+      ],
+      "waitMs": 449,
+      "endMs": 505,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 4,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        3,
+        1
+      ],
+      "waitMs": 504,
+      "endMs": 556,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 5,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        4,
+        2
+      ],
+      "waitMs": 505,
+      "endMs": 556,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 6,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        5,
+        3,
+        1
+      ],
+      "waitMs": 556,
+      "endMs": 608,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 7,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        6,
+        4,
+        2
+      ],
+      "waitMs": 556,
+      "endMs": 608,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 8,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "waitMs": 608,
+      "endMs": 660,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 9,
+      "posts": 1,
+      "refused": 0,
+      "starts": 1,
+      "positions": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "waitMs": 608,
+      "endMs": 660,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 10,
+      "posts": 3,
+      "refused": 2,
+      "starts": 1,
+      "positions": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "waitMs": 660,
+      "endMs": 710,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 11,
+      "posts": 3,
+      "refused": 2,
+      "starts": 1,
+      "positions": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "waitMs": 660,
+      "endMs": 710,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 12,
+      "posts": 5,
+      "refused": 4,
+      "starts": 1,
+      "positions": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "waitMs": 710,
+      "endMs": 760,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 13,
+      "posts": 5,
+      "refused": 4,
+      "starts": 1,
+      "positions": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "waitMs": 710,
+      "endMs": 760,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 14,
+      "posts": 7,
+      "refused": 6,
+      "starts": 1,
+      "positions": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "waitMs": 760,
+      "endMs": 810,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 15,
+      "posts": 7,
+      "refused": 6,
+      "starts": 1,
+      "positions": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "waitMs": 760,
+      "endMs": 810,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 16,
+      "posts": 9,
+      "refused": 8,
+      "starts": 1,
+      "positions": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "waitMs": 810,
+      "endMs": 860,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 17,
+      "posts": 9,
+      "refused": 8,
+      "starts": 1,
+      "positions": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "waitMs": 810,
+      "endMs": 860,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 18,
+      "posts": 12,
+      "refused": 11,
+      "starts": 1,
+      "positions": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "waitMs": 860,
+      "endMs": 910,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    },
+    {
+      "index": 19,
+      "posts": 11,
+      "refused": 10,
+      "starts": 1,
+      "positions": [
+        7,
+        5,
+        3,
+        1
+      ],
+      "waitMs": 860,
+      "endMs": 910,
+      "status": "completed",
+      "error": null,
+      "coverage": {}
+    }
+  ]
+}

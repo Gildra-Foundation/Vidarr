@@ -1,0 +1,19 @@
+{
+  "control": {
+    "profiles": 439,
+    "seconds": 117.17599483000001,
+    "cpu": 195.054709
+  },
+  "candidate": {
+    "profiles": 439,
+    "seconds": 116.962768889,
+    "cpu": 194.67623200000003
+  },
+  "independentFinalists": 3,
+  "allRecommendationsAndPricesIdentical": true,
+  "scope": [
+    "NECK"
+  ],
+  "budgetCopper": 1000000,
+  "catalogComplete": false
+}

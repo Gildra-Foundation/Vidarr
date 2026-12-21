@@ -1,0 +1,106 @@
+{
+  "database_bytes": 129865864883,
+  "schema": 184,
+  "backup": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "schema": 184,
+    "restore_completed_at": "2026-11-19T00:08:23.201593+00:00",
+    "age_seconds": 2466,
+    "byte_size": 14505802625,
+    "restore_mode": "light",
+    "restore_verified": "true",
+    "source_restore_match": "true"
+  },
+  "sessions": 12,
+  "long_transactions": 0,
+  "checkedAt": "2026-11-19T00:49:29.452573+00:00",
+  "freeBytes": 309255196672,
+  "requiredLightBytes": 21827403800,
+  "recoveryGateFresh": true,
+  "currentRelease": {
+    "SOURCE_REVISION": "c858a4ed3aba4015d7220d19316f9082807cab89",
+    "RELEASE_ID": "44424723616-c858a4ed3aba4015d7220d19316f9082807cab89",
+    "WEB_IMAGE": "ghcr.io/gildra-foundation/gildra-web@sha256:9aaf8e7918981c3b9b7a43ec1e29e1633f173d32c9917781317b5b976beaa42b",
+    "API_IMAGE": "ghcr.io/gildra-foundation/gildra-api@sha256:1831a63d4ce911e6d672ed30e3fcc2b0ceadc1877aa39a8b4d9ac5ad8f3bb6a8",
+    "SCRAPER_IMAGE": "ghcr.io/gildra-foundation/gildra-scraper@sha256:869348c3c3501c3761e729c41e1bec3410dd14c0942689a95fe8802f4cc1f4f6",
+    "ROTATION_WORKER_IMAGE": "ghcr.io/gildra-foundation/gildra-rotation-sim-worker@sha256:c7838e4ce09481daf38b78cd133f25c8e0955fcb47ce9781e5011e6bdfd5a7c5",
+    "DEPLOYED_AT": "2026-11-19T00:39:17Z"
+  },
+  "currentManifestSHA256": "673e98ea92e11cbd10e12a165f81c4390856a95d754f5cb4091f23665534ede8",
+  "rollbackImagesPresent": {
+    "WEB_IMAGE": true,
+    "API_IMAGE": true,
+    "SCRAPER_IMAGE": true,
+    "ROTATION_WORKER_IMAGE": true
+  },
+  "previous-release.envSHA256": "c851b3ffbf7bc0d3c2f5f0c22cb0d2c5f61e20428e4b073590c8a4c0d89a7c3a",
+  "previous-web-release.envSHA256": "f26a417a97bb89d9e73c51975f92e5db4f186806e923bf8c7359cb64acf89c5b",
+  "services": [
+    {
+      "name": "gildra-web-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-19T00:25:58.573085915Z"
+    },
+    {
+      "name": "gildra-api-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-19T00:25:58.348885257Z"
+    },
+    {
+      "name": "gildra-scraper-worker-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-19T00:25:52.616468618Z"
+    },
+    {
+      "name": "gildra-rotation-sim-worker-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-19T00:25:52.116162754Z"
+    },
+    {
+      "name": "gildra-nginx-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-14T18:40:26.056415567Z"
+    },
+    {
+      "name": "gildra-postgres-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-12T09:22:02.520804033Z"
+    },
+    {
+      "name": "gildra-redis-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-12T09:22:02.521947839Z"
+    }
+  ],
+  "lastRun": {
+    "STATUS": "verified",
+    "STARTED_AT": "2026-11-18T22:59:25Z",
+    "FINISHED_AT": "2026-11-19T00:08:24Z",
+    "EXIT_CODE": "0"
+  },
+  "lastSuccess": {
+    "manifestId": "00000000-0000-0000-0000-000000000000",
+    "sha256": "5e801c1e9ae78ceef96cc1c7396f33d843becce1784ce496caf73a2e1df19960",
+    "byteSize": 14505802625,
+    "databaseVersion": 184,
+    "restoreDurationMs": 533030,
+    "restoreMode": "light",
+    "restoreVerified": true,
+    "sourceRestoreMatch": true
+  },
+  "backupContainers": []
+}

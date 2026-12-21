@@ -1,0 +1,74 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "excluded": {
+    "9404": "Additional item effects"
+  },
+  "iterations": 750,
+  "loot": "2b179f1f72769dcb529931eac76a77b9cd4d9a8ee4f490695686e0961d06a94a",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "rejected": {},
+  "rows": [
+    {
+      "direct": "27531f49d95fe3f80bd6c55299f16e51bcb74885012e1eee391e496b0f4dd5cb",
+      "id": 9400,
+      "observed": "27531f49d95fe3f80bd6c55299f16e51bcb74885012e1eee391e496b0f4dd5cb",
+      "probe": "27531f49d95fe3f80bd6c55299f16e51bcb74885012e1eee391e496b0f4dd5cb",
+      "record": "87aaa9980456cf6bfc41a0ce4307ed24f5c53b917dc615cf756ead29dd508ae8",
+      "routes": [
+        [
+          "uldaman",
+          6906
+        ]
+      ],
+      "slot": "ranged",
+      "spec": "warrior-fury-orc-control"
+    },
+    {
+      "direct": "5ae8503d240f944f9e909d3f1ce5f07b3b73d9f841a52c8a8560d247b5548d3e",
+      "id": 9401,
+      "observed": "5ae8503d240f944f9e909d3f1ce5f07b3b73d9f841a52c8a8560d247b5548d3e",
+      "probe": "5ae8503d240f944f9e909d3f1ce5f07b3b73d9f841a52c8a8560d247b5548d3e",
+      "record": "9e597e8fa5958e22b4230558a33d84ad5c1e98806b66e45b58c9db67a963d75b",
+      "routes": [
+        [
+          "uldaman",
+          6906
+        ]
+      ],
+      "slot": "main_hand",
+      "spec": "warrior-fury-orc-control"
+    },
+    {
+      "direct": "5f02163df6e7259e3d419a859a2e874cc739d1a7eb6dbc54e5fd363d10479e36",
+      "id": 9401,
+      "observed": "5f02163df6e7259e3d419a859a2e874cc739d1a7eb6dbc54e5fd363d10479e36",
+      "probe": "5f02163df6e7259e3d419a859a2e874cc739d1a7eb6dbc54e5fd363d10479e36",
+      "record": "9e597e8fa5958e22b4230558a33d84ad5c1e98806b66e45b58c9db67a963d75b",
+      "routes": [
+        [
+          "uldaman",
+          6906
+        ]
+      ],
+      "slot": "off_hand",
+      "spec": "warrior-fury-orc-control"
+    },
+    {
+      "direct": "39cf366974597ca23268c148db78c2e08720728d84071767a2f26fb563dcd193",
+      "id": 9403,
+      "observed": "39cf366974597ca23268c148db78c2e08720728d84071767a2f26fb563dcd193",
+      "probe": "39cf366974597ca23268c148db78c2e08720728d84071767a2f26fb563dcd193",
+      "record": "d1fcbe7dfc225737c9e6f503b2d8e9a80464adc89a3a7fe27caa72595f4818ea",
+      "routes": [
+        [
+          "uldaman",
+          6908
+        ]
+      ],
+      "slot": "off_hand",
+      "spec": "warrior-fury-orc-control"
+    }
+  ],
+  "seconds": 120,
+  "seed": 3241701
+}

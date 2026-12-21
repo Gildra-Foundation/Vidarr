@@ -1,0 +1,750 @@
+[
+  {
+    "lang": "ru",
+    "width": 390,
+    "place": "dire-maul",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 253.54445154915643,
+      "gain": -0.5726600090401409,
+      "standardError": 0.1401514460589674,
+      "changes": {
+        "neck": 18397
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": {
+      "npc": 11487,
+      "item": 18397,
+      "kills": 836,
+      "percent": 19.9,
+      "minutesForTen": 50.3,
+      "minutesForTwenty": 100.5
+    },
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "ru",
+    "width": 390,
+    "place": "scholomance",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 250.05511256928716,
+      "gain": -4.061998988909419,
+      "standardError": 0.029020814329023276,
+      "changes": {
+        "neck": 13960
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": null,
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 13960
+          },
+          "name": "Heart of the Fiend",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Kirtonos the Herald",
+              "npcId": 10506,
+              "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 585.2158875437339,
+      "gain": 12.30037641118588,
+      "gainPerGold": null,
+      "gainStandardError": 0.6141546358027408
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "place": "dire-maul",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 253.54445154915643,
+      "gain": -0.5726600090401409,
+      "standardError": 0.1401514460589674,
+      "changes": {
+        "neck": 18397
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": {
+      "npc": 11487,
+      "item": 18397,
+      "kills": 836,
+      "percent": 19.9,
+      "minutesForTen": 50.3,
+      "minutesForTwenty": 100.5
+    },
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "place": "scholomance",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 250.05511256928716,
+      "gain": -4.061998988909419,
+      "standardError": 0.029020814329023276,
+      "changes": {
+        "neck": 13960
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": null,
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 13960
+          },
+          "name": "Heart of the Fiend",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Kirtonos the Herald",
+              "npcId": 10506,
+              "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 585.2158875437339,
+      "gain": 12.30037641118588,
+      "gainPerGold": null,
+      "gainStandardError": 0.6141546358027408
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "place": "dire-maul",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 253.54445154915643,
+      "gain": -0.5726600090401409,
+      "standardError": 0.1401514460589674,
+      "changes": {
+        "neck": 18397
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": {
+      "npc": 11487,
+      "item": 18397,
+      "kills": 836,
+      "percent": 19.9,
+      "minutesForTen": 50.3,
+      "minutesForTwenty": 100.5
+    },
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "place": "scholomance",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 250.05511256928716,
+      "gain": -4.061998988909419,
+      "standardError": 0.029020814329023276,
+      "changes": {
+        "neck": 13960
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": null,
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 13960
+          },
+          "name": "Heart of the Fiend",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Kirtonos the Herald",
+              "npcId": 10506,
+              "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 585.2158875437339,
+      "gain": 12.30037641118588,
+      "gainPerGold": null,
+      "gainStandardError": 0.6141546358027408
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "place": "dire-maul",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 253.54445154915643,
+      "gain": -0.5726600090401409,
+      "standardError": 0.1401514460589674,
+      "changes": {
+        "neck": 18397
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": {
+      "npc": 11487,
+      "item": 18397,
+      "kills": 836,
+      "percent": 19.9,
+      "minutesForTen": 50.3,
+      "minutesForTwenty": 100.5
+    },
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "place": "scholomance",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 250.05511256928716,
+      "gain": -4.061998988909419,
+      "standardError": 0.029020814329023276,
+      "changes": {
+        "neck": 13960
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "observed": null,
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 13960
+          },
+          "name": "Heart of the Fiend",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Kirtonos the Herald",
+              "npcId": 10506,
+              "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 585.2158875437339,
+      "gain": 12.30037641118588,
+      "gainPerGold": null,
+      "gainStandardError": 0.6141546358027408
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  }
+]

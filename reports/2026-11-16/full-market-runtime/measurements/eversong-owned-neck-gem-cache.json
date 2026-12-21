@@ -1,0 +1,30 @@
+{
+  "before": {
+    "ms": 44971.823463,
+    "nativeProfiles": 132,
+    "cpuAffinity": "2-3",
+    "completed": "completed",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "price_unknown_or_insufficient_quantity",
+      "owned_equipment_preserved",
+      "over_budget"
+    ]
+  },
+  "after": {
+    "ms": 42498.297364,
+    "nativeProfiles": 122,
+    "cpuAffinity": "2-3",
+    "completed": "completed",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "price_unknown_or_insufficient_quantity",
+      "owned_equipment_preserved",
+      "over_budget"
+    ]
+  },
+  "recommendationsIdentical": true,
+  "finalistRecheckIdentical": true,
+  "reasonsIdentical": true,
+  "scope": "Nov 18 Eversong two archived auction lots, owned neck, 300 gold"
+}

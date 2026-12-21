@@ -1,0 +1,19 @@
+{
+  "spec": "mage-fire",
+  "base": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "baseline": 580.6565158007173,
+  "rows": [
+    {
+      "id": 274641,
+      "dps": 586.1462997296226,
+      "sha": "f0989048d7c5f1d7fc15a940d3aeb151f324890f6dc284e4128dc8078a32dba6",
+      "dpsPerUnit": 5.489783928905154,
+      "standardError": 0.6538028640317236,
+      "identicalFights": 67
+    }
+  ],
+  "rejected": [
+    272438
+  ],
+  "winner": 274641
+}

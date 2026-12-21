@@ -1,0 +1,55 @@
+{
+  "affordableCombinations": 1099308672,
+  "maxCostCopper": 82357400,
+  "slots": [
+    "BACK",
+    "CHEST",
+    "FEET",
+    "HANDS",
+    "HEAD",
+    "LEGS",
+    "SHOULDER",
+    "WAIST",
+    "WRIST"
+  ],
+  "strongWeaponId": 224639,
+  "projections": [
+    {
+      "axes": [
+        27,
+        28
+      ],
+      "count": 6481,
+      "seconds": 0.0002914408687502146
+    },
+    {
+      "axes": [
+        27,
+        28,
+        0
+      ],
+      "count": 447139,
+      "seconds": 0.004467815859243274
+    },
+    {
+      "axes": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "count": 10636845,
+      "seconds": 0.6818052930757403
+    },
+    {
+      "axes": [
+        0,
+        27,
+        28,
+        29
+      ],
+      "count": 8346221,
+      "seconds": 0.8013793150894344
+    }
+  ]
+}

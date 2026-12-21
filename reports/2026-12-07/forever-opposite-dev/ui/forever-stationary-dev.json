@@ -1,0 +1,512 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "270,92 → 265,79 DPS · Δ -5,13 ± 0,23",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,16",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "utilityNote": "В расчёте DPS мог не учитываться эффект новой вещи.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Гилнид"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1 041,79",
+            "1 041,79"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "270,92 → 265,79 DPS · Δ -5,13 ± 0,23",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,16",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "utilityNote": "В расчёте DPS мог не учитываться эффект новой вещи.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Гилнид"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1 041,79",
+            "1 041,79"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "270.92 → 265.79 DPS · Δ -5.13 ± 0.23",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.16",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "utilityNote": "The DPS calculation may miss an effect on the new item.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Gilnid"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1,041.79",
+            "1,041.79"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "270.92 → 265.79 DPS · Δ -5.13 ± 0.23",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.16",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "utilityNote": "The DPS calculation may miss an effect on the new item.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Gilnid"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1,041.79",
+            "1,041.79"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "eebca937d778bcfd9cf55eed2c35d3bfd7e6b173",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1040.8016124944293,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 5199
+          },
+          "name": "Smelting Pants",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "the-deadmines",
+              "kind": "dungeon",
+              "zone": "The Deadmines",
+              "zoneId": 1581,
+              "boss": "Gilnid",
+              "npcId": 1763,
+              "evidence": "https://azeroth.wiki/forever/dungeons/the-deadmines"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1041.794651066865,
+      "gain": 0.9930385724358075,
+      "gainPerGold": null,
+      "gainStandardError": 0.15776290671992807
+    },
+    "native": {
+      "unmodeledUtilitySpells": [
+        1291915
+      ],
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 270.9174603944114,
+      "dps": 265.7866335619759,
+      "gain": -5.1308268324355275,
+      "standardError": 0.23136321150883185,
+      "changes": {
+        "legs": 5199
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "legs"
+      ]
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "the-deadmines"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "mage-fire",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "235,67 → 242,01 DPS · Δ 6,34 ± 0,14",
+        "summary": "Проверка на примере ForeverSims",
+        "primaryError": "± 0,98",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "utilityNote": "В расчёте DPS мог не учитываться эффект новой вещи.",
+        "profileLabel": "Маг, огонь · 120 с · 750 боёв",
+        "bosses": [
+          "Верховный инквизитор Вайтмейн"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "559,5",
+            "559,5"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "235,67 → 242,01 DPS · Δ 6,34 ± 0,14",
+        "summary": "Проверка на примере ForeverSims",
+        "primaryError": "± 0,98",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "utilityNote": "В расчёте DPS мог не учитываться эффект новой вещи.",
+        "profileLabel": "Маг, огонь · 120 с · 750 боёв",
+        "bosses": [
+          "Верховный инквизитор Вайтмейн"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "559,5",
+            "559,5"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "235.67 → 242.01 DPS · Δ 6.34 ± 0.14",
+        "summary": "ForeverSims preset check",
+        "primaryError": "± 0.98",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "utilityNote": "The DPS calculation may miss an effect on the new item.",
+        "profileLabel": "Fire mage · 120 s · 750 fights",
+        "bosses": [
+          "High Inquisitor Whitemane"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "559.5",
+            "559.5"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "235.67 → 242.01 DPS · Δ 6.34 ± 0.14",
+        "summary": "ForeverSims preset check",
+        "primaryError": "± 0.98",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "utilityNote": "The DPS calculation may miss an effect on the new item.",
+        "profileLabel": "Fire mage · 120 s · 750 fights",
+        "bosses": [
+          "High Inquisitor Whitemane"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "559.5",
+            "559.5"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "eebca937d778bcfd9cf55eed2c35d3bfd7e6b173",
+    "mode": "full",
+    "slots": [
+      0
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 539.3952320891049,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Head",
+          "item": {
+            "id": 7720
+          },
+          "name": "Whitemane's Chapeau",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scarlet-monastery",
+              "kind": "dungeon",
+              "zone": "Scarlet Monastery",
+              "zoneId": 796,
+              "boss": "High Inquisitor Whitemane",
+              "npcId": 3977,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scarlet-monastery"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 559.5025768845968,
+      "gain": 20.10734479549194,
+      "gainPerGold": null,
+      "gainStandardError": 0.9807268709598955
+    },
+    "native": {
+      "unmodeledUtilitySpells": [
+        1293540
+      ],
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 235.67271360734202,
+      "dps": 242.01024114384754,
+      "gain": 6.337527536505519,
+      "standardError": 0.14468511656903574,
+      "changes": {
+        "head": 7720
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "head"
+      ]
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "scarlet-monastery"
+    ],
+    "domainExhausted": true
+  }
+]

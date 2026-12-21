@@ -1,0 +1,947 @@
+{
+  "mode": "before-native",
+  "sourceRef": "30280ff234453a8d8f61ec9c75b14302deff7693",
+  "workerURL": "http://127.0.0.1:58991",
+  "budgetCopper": 5000000,
+  "selectedSlots": [
+    "SHOULDER"
+  ],
+  "scope": "Actual Runner start/search/full task/assembly/exact enhancement/Jobs/SearchStore with real recorded public profile, realm auction and commodity snapshots; local-record ownership/armory/catalog/reference/market transports. No production session or live market network. Native mode calls isolated worker; replay mode returns recorded actual worker responses.",
+  "preparationMs": 765.73534,
+  "fullWallMs": 63310.066774,
+  "counts": {
+    "searchWrites": 221,
+    "jobWrites": 281,
+    "assembly": 3,
+    "searchPlanning": 66,
+    "stage": 16,
+    "publications": 149,
+    "turns": 65,
+    "ownership": 65,
+    "armory": 65,
+    "market": 65,
+    "native": 15
+  },
+  "times": {
+    "searchWrites": 11181.702716,
+    "jobWrites": 411.37565499998755,
+    "assembly": 7.64677300000767,
+    "searchPlanning": 17847.064457999993,
+    "stage": 26167.537500000006
+  },
+  "serialization": {
+    "calls": 502,
+    "bytes": 492445271,
+    "ms": 4606.144008999996
+  },
+  "sharedHashes": {
+    "auctionGearPlanner": "3fa28fd912d8dadec6f10d8885374ac48af86c0f8f9f550047da10efd08d8dff",
+    "auctionGearEnhancedLoadouts": "5023c81c2e55458425ba1a30d21c9b53ee886ef55ed396c03bef87ab518f5bfd",
+    "auctionGearEnhancementStage": "f2ab6dd19ed1a91025ebe0e1498eb4c116cb055c88bb2bfff79da3eb3a5c3183",
+    "auctionGearEnhancementOptimizer": "a2eab982766a91de75740be1184a0bdafc339b0b3a95387aafe4c9655cc25e10",
+    "auctionGearPersistence": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d"
+  },
+  "elapsedMs": 62544.331434,
+  "status": "completed",
+  "error": null,
+  "equipmentChecked": 7,
+  "sourceHashes": {
+    "auctionGearRunner": "b07d1067fd6df7a7d106fb8f8177e8688d4bed18d9fc4561d9d18720f4e4a340",
+    "auctionGearExhaustiveEnhancements": "d8be0d92099e18536008f34fb677d70d57c095534b3d3de466c4430552dfe4f6",
+    "auctionGearSearchStore": "73fba8a35e535b2f9b80a10c3842f4ce57f8c8448de25abcc37b6b0b17b39e1a",
+    "auctionGearJobs": "fb7a6657fc4f621e9ca291e39e05f8a57091d21ea6674b5daf4f89c5382cee1d",
+    "auctionGearBackground": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12"
+  },
+  "coverage": {
+    "affordableLots": 6658,
+    "matchedLots": 6,
+    "itemsTotal": 1876,
+    "itemsScanned": 1876,
+    "itemsDetailed": 1850,
+    "supportedModifierLots": 6589,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 5,
+    "variantsRejected": 11,
+    "referenceItemsVerified": 5,
+    "referenceItemsRejected": 8,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 9,
+    "eligibilityUnverifiedItems": 16,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "options": 6,
+  "defaultCompareScenarios": [],
+  "nativePrecision": [
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    }
+  ],
+  "transportTrace": [
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 154.14461600000004,
+      "recordedMs": 154.11897399999998,
+      "workerTiming": "queue;dur=0.002, native;dur=125.352"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2913.3267929999997,
+      "recordedMs": 2913.319164,
+      "workerTiming": "queue;dur=0.002, native;dur=2885.180"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2845.923307,
+      "recordedMs": 2845.9155870000004,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2816.032"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 138.52328399999897,
+      "recordedMs": 138.5136079999993,
+      "workerTiming": "queue;dur=0.002, native;dur=134.623"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 164.85049299999991,
+      "recordedMs": 164.84231999999975,
+      "workerTiming": "queue;dur=0.003, native;dur=154.960"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 130.9639330000009,
+      "recordedMs": 130.95606300000145,
+      "workerTiming": "queue;dur=0.002, native;dur=126.359"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2699.476809,
+      "recordedMs": 2699.4545689999995,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 82904,
+          "bonusIds": [
+            1686
+          ],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 860
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2677.059"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 149.6067810000004,
+      "recordedMs": 149.5885049999997,
+      "workerTiming": "queue;dur=0.003, native;dur=144.243"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 170.0723739999994,
+      "recordedMs": 170.06882199999745,
+      "workerTiming": "queue;dur=0.002, native;dur=159.783"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3556.2669449999994,
+      "recordedMs": 3556.2638700000025,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 43865,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1734
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=3522.448"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 136.00165099999867,
+      "recordedMs": 135.9975749999976,
+      "workerTiming": "queue;dur=0.002, native;dur=131.269"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2941.044137000001,
+      "recordedMs": 2941.0418279999976,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 40950,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1701
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2920.280"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 138.28405000000203,
+      "recordedMs": 138.28089499999987,
+      "workerTiming": "queue;dur=0.002, native;dur=134.022"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 134.73241100000087,
+      "recordedMs": 134.7279120000021,
+      "workerTiming": "queue;dur=0.002, native;dur=130.012"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 132.42560400000002,
+      "recordedMs": 132.4223639999982,
+      "workerTiming": "queue;dur=0.002, native;dur=127.994"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 171.03903899999932,
+      "recordedMs": 171.035527,
+      "workerTiming": "queue;dur=0.002, native;dur=165.557"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2751.5122139999985,
+      "recordedMs": 2751.5085440000003,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 7918,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2717.169"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3217.9766240000026,
+      "recordedMs": 3217.9734480000043,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7970
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3197.280"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2860.6427360000016,
+      "recordedMs": 2860.6407089999993,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7998
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2836.596"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2744.092929999999,
+      "recordedMs": 2744.0911149999956,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8028
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2720.114"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2797.5933300000033,
+      "recordedMs": 2797.5890900000013,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7971
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2756.529"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3308.933778999999,
+      "recordedMs": 3308.9312779999964,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8029
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3284.096"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2739.1664440000022,
+      "recordedMs": 2739.162193999997,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7999
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2716.822"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2730.9244120000003,
+      "recordedMs": 2730.920637000003,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8030
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2694.127"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2637.08238,
+      "recordedMs": 2637.0790780000025,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8000
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2614.690"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2927.3205769999986,
+      "recordedMs": 2927.3175249999986,
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7972
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2894.094"
+    }
+  ],
+  "semantic": {
+    "exhaustiveComplete": true,
+    "stage": {
+      "traversal": "exhaustive",
+      "equipmentChecked": 7,
+      "complete": true,
+      "status": "ready",
+      "searchLimited": true,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "owned_equipment_preserved",
+        "over_budget",
+        "no_supported_enchant"
+      ],
+      "recommendations": [
+        {
+          "label": "exhaustive",
+          "configuration": {
+            "key": "d308c61a20ea7dc4c59a62b4cfd36cd301592e3c01c2360ba1d047051c94611f",
+            "slots": [
+              {
+                "slotType": "BACK",
+                "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "CHEST",
+                "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FEET",
+                "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FINGER_1",
+                "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "FINGER_2",
+                "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "HANDS",
+                "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "HEAD",
+                "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "LEGS",
+                "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "MAIN_HAND",
+                "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "NECK",
+                "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "OFF_HAND",
+                "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+                "enchantId": 7983,
+                "gemIds": []
+              },
+              {
+                "slotType": "SHOULDER",
+                "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TABARD",
+                "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_1",
+                "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_2",
+                "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WAIST",
+                "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WRIST",
+                "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+                "enchantId": 0,
+                "gemIds": []
+              }
+            ],
+            "consumables": [],
+            "itemsCopper": 0,
+            "totalCopper": 0,
+            "fullyEnhanced": true,
+            "status": "priced",
+            "sourceUpdatedAt": "2026-11-18T21:23:38Z"
+          },
+          "simulation": {
+            "dps": 180267.23038177157,
+            "dpsError": 236.2091667416381,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 180267.23038177157,
+            "deltaDps": 0,
+            "deltaPercent": 0,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 655,
+              "marginPercent": 0.36320434094018034,
+              "significant": false
+            }
+          },
+          "optionIds": [],
+          "removedSlots": [],
+          "purchases": [],
+          "enhancementNames": {
+            "gems": {},
+            "enchants": {
+              "7983": "Enchant Weapon - Berserker's Rage"
+            }
+          },
+          "consumableNames": {}
+        }
+      ],
+      "catalogRevision": "31df27791b487e7d45273a4272c77e432bd6dbdec21c6ee1bc67ffed388d7737"
+    },
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "diskFinal": true
+}

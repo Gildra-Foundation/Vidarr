@@ -1,0 +1,15 @@
+{
+  "spec": "rogue-combat",
+  "id": 274293,
+  "slot": "ranged",
+  "item": "647aec078423c3197ff528113cad75b0bf89d5992127c8d0f738778a695cfcf1",
+  "row": "bb099653b6fce1e6fed6ac79be07f28bee5b0b9635ffec0965cfa8f8ee0a0d87",
+  "trial": "5ca24b03e6faf7780648acaa926493c00d836d22c9faa87cef843106265a84d2",
+  "after": "be166be6d0aefd738bb3b62e4ea8a187d73afb3a42daec8923145199ca21f0dc",
+  "restored": "be166be6d0aefd738bb3b62e4ea8a187d73afb3a42daec8923145199ca21f0dc",
+  "observed": "be166be6d0aefd738bb3b62e4ea8a187d73afb3a42daec8923145199ca21f0dc",
+  "weak": "be166be6d0aefd738bb3b62e4ea8a187d73afb3a42daec8923145199ca21f0dc",
+  "starts": 750,
+  "attempts": 159626,
+  "dps": 330.5174928471556
+}

@@ -1,0 +1,115 @@
+{
+  "source": "saved Eversong archive, 16 slots, 10000 gold; captured upstreams, production website/Go worker/native SimC, original seeds and 100/750; local benchmark, not online. Independent cold domains on each two-CPU affinity, shared host. Full runs stopped deliberately at 180 s if still active. Discovery-only mode on same market is a separate experiment.",
+  "isolatedDiscovery": {
+    "before": {
+      "seconds": 27.868,
+      "metadataRequests": 79,
+      "metadataRows": 2678,
+      "referenceRequests": 24,
+      "nativeCPUSeconds": 35.277995
+    },
+    "after": {
+      "seconds": 23.155,
+      "metadataRequests": 59,
+      "metadataRows": 2678,
+      "referenceRequests": 11,
+      "nativeCPUSeconds": 31.58998000000001
+    }
+  },
+  "allOrderedOptionFieldsSHA256": "9f6596474fd3f10cd9e2987d4ff6f8c96cfbffd1742112e69950d2b277c82af0",
+  "matchedLots": 2237,
+  "orderedPlacements": 3463,
+  "allCoverageFieldsIdentical": true,
+  "site": {
+    "site-control-enhanced": {
+      "affinity": "6-7",
+      "transport": {
+        "POST": 1,
+        "GET": 72,
+        "DELETE": 1,
+        "responseBytes": 118664973
+      },
+      "firstComparisonSeconds": 6.201,
+      "firstVisibleCompleteDiscoverySeconds": 77.196613969,
+      "firstVisibleAssemblySeconds": 77.196613969,
+      "admittedLotsAtDeadline": 2237,
+      "dataCompleteAtDeadline": false,
+      "statusAtDeadline": "running",
+      "metadataRequests": 80,
+      "metadataRows": 2679,
+      "returnedFightProfiles": 29,
+      "variantWallSeconds": 48.384,
+      "resultDigest": "e2fadb975bf6904350963c59388c401954292a87185be8f8a09ec391145104b7"
+    },
+    "site-packed-enhanced": {
+      "affinity": "2-3",
+      "transport": {
+        "POST": 1,
+        "GET": 60,
+        "DELETE": 1,
+        "responseBytes": 83881618
+      },
+      "firstComparisonSeconds": 4.474,
+      "firstVisibleCompleteDiscoverySeconds": 55.236938097,
+      "firstVisibleAssemblySeconds": 55.236938097,
+      "admittedLotsAtDeadline": 2237,
+      "dataCompleteAtDeadline": false,
+      "statusAtDeadline": "running",
+      "metadataRequests": 62,
+      "metadataRows": 2679,
+      "returnedFightProfiles": 31,
+      "variantWallSeconds": 34.371,
+      "resultDigest": "db9aef127576fe0a3f76aadc4b06d7c68bf56e522710f188c26d004a45296e98"
+    },
+    "site-control-equipment": {
+      "affinity": "4-5",
+      "transport": {
+        "POST": 1,
+        "GET": 67,
+        "DELETE": 1,
+        "responseBytes": 91052976
+      },
+      "firstComparisonSeconds": 6.653,
+      "firstVisibleCompleteDiscoverySeconds": 93.427396295,
+      "firstVisibleAssemblySeconds": null,
+      "admittedLotsAtDeadline": 2237,
+      "dataCompleteAtDeadline": false,
+      "statusAtDeadline": "running",
+      "metadataRequests": 80,
+      "metadataRows": 2679,
+      "returnedFightProfiles": 5,
+      "variantWallSeconds": 49.675,
+      "resultDigest": "686257df20af8ad0287d8b53926bfe2329778307de019c0768dccb383a1b5c1b"
+    },
+    "site-packed-equipment": {
+      "affinity": "0-1",
+      "transport": {
+        "POST": 1,
+        "GET": 55,
+        "DELETE": 1,
+        "responseBytes": 56338805
+      },
+      "firstComparisonSeconds": 5.276,
+      "firstVisibleCompleteDiscoverySeconds": 60.151427792,
+      "firstVisibleAssemblySeconds": null,
+      "admittedLotsAtDeadline": 2237,
+      "dataCompleteAtDeadline": false,
+      "statusAtDeadline": "running",
+      "metadataRequests": 62,
+      "metadataRows": 2679,
+      "returnedFightProfiles": 5,
+      "variantWallSeconds": 36.93,
+      "resultDigest": "83aada983f1e6cf02169dc2e26daa568faeedbb6804faa0d0c83b45f7b060bea"
+    }
+  },
+  "qualifyingCompletedJobs": 0,
+  "timingLimitation": "Shared host; a separate closed-market parity test also ran on CPUs 4,5 during the latter portion of the control equipment job. Do not infer full search speedup from these wall times or completed profiles.",
+  "closedEnhancedCheck": {
+    "allPublicResultFieldsExceptRandomSearchIdsMatched": true,
+    "profiles": [
+      13,
+      13
+    ],
+    "recommendationCount": 4
+  }
+}

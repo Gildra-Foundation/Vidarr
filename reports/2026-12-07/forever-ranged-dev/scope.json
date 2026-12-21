@@ -1,0 +1,3085 @@
+{
+  "accepted": [
+    [
+      "mage-fire",
+      10766,
+      "ranged",
+      "0f71f572c49714a591c16c77abf789aa803ded87fee56238423a565ecd516616"
+    ],
+    [
+      "mage-fire",
+      10836,
+      "ranged",
+      "fe73017911a36b60a97f0dd00233c2f03c097a2a7a589e3113e813d935573e57"
+    ],
+    [
+      "mage-fire",
+      11748,
+      "ranged",
+      "8e0442f0c1ffee594e692609c61929b0c242145f881c1b69bb18f4056a9ceef0"
+    ],
+    [
+      "mage-fire",
+      13938,
+      "ranged",
+      "aaddc0b36ffa18069ecd407ce359e59870a6d8a06385e66538768e85895965d7"
+    ],
+    [
+      "mage-fire",
+      17745,
+      "ranged",
+      "9406dbc3c7033eebcff292a1c68698576e89d1bbfb981f0e69ea5c30a1787dc6"
+    ],
+    [
+      "mage-fire",
+      18301,
+      "ranged",
+      "66fbc5d45767104a16c4250122ee7dbc50a5495332029c0485b423b14e7ffb74"
+    ],
+    [
+      "mage-fire",
+      22254,
+      "ranged",
+      "4cd162cdc96b7999dc71cd0a1a1a0a2b81c4c7f5434489b057977afb8a9c4da7"
+    ],
+    [
+      "mage-fire",
+      22408,
+      "ranged",
+      "774806f29aa0ce4dbd71dd02fba4313d0c15d72934e06b0c2542cdf63f68b36d"
+    ],
+    [
+      "mage-fire",
+      273043,
+      "ranged",
+      "c540985c05d70317a682145d022da1e5653b8a92949dc799cb181fff4b975fd5"
+    ],
+    [
+      "mage-fire",
+      276735,
+      "ranged",
+      "a68d397a727197544ce7716c4126755f66bacd6652385ec9a460afb01a2c41e3"
+    ],
+    [
+      "mage-fire",
+      280031,
+      "ranged",
+      "11834ba08120127aad15da6aa606da3dcfd55aecea8005c647f40a93bfb18f08"
+    ],
+    [
+      "priest-shadow",
+      10766,
+      "ranged",
+      "0f71f572c49714a591c16c77abf789aa803ded87fee56238423a565ecd516616"
+    ],
+    [
+      "priest-shadow",
+      10836,
+      "ranged",
+      "fe73017911a36b60a97f0dd00233c2f03c097a2a7a589e3113e813d935573e57"
+    ],
+    [
+      "priest-shadow",
+      11748,
+      "ranged",
+      "8e0442f0c1ffee594e692609c61929b0c242145f881c1b69bb18f4056a9ceef0"
+    ],
+    [
+      "priest-shadow",
+      13938,
+      "ranged",
+      "aaddc0b36ffa18069ecd407ce359e59870a6d8a06385e66538768e85895965d7"
+    ],
+    [
+      "priest-shadow",
+      17745,
+      "ranged",
+      "9406dbc3c7033eebcff292a1c68698576e89d1bbfb981f0e69ea5c30a1787dc6"
+    ],
+    [
+      "priest-shadow",
+      18301,
+      "ranged",
+      "66fbc5d45767104a16c4250122ee7dbc50a5495332029c0485b423b14e7ffb74"
+    ],
+    [
+      "priest-shadow",
+      22254,
+      "ranged",
+      "4cd162cdc96b7999dc71cd0a1a1a0a2b81c4c7f5434489b057977afb8a9c4da7"
+    ],
+    [
+      "priest-shadow",
+      22408,
+      "ranged",
+      "774806f29aa0ce4dbd71dd02fba4313d0c15d72934e06b0c2542cdf63f68b36d"
+    ],
+    [
+      "priest-shadow",
+      273043,
+      "ranged",
+      "c540985c05d70317a682145d022da1e5653b8a92949dc799cb181fff4b975fd5"
+    ],
+    [
+      "priest-shadow",
+      276735,
+      "ranged",
+      "a68d397a727197544ce7716c4126755f66bacd6652385ec9a460afb01a2c41e3"
+    ],
+    [
+      "priest-shadow",
+      280031,
+      "ranged",
+      "11834ba08120127aad15da6aa606da3dcfd55aecea8005c647f40a93bfb18f08"
+    ],
+    [
+      "rogue-combat",
+      13173,
+      "ranged",
+      "f5afadff69172d17dabd5efb30f969c04e0a982de09d603bd6f52819b7ab4f99"
+    ],
+    [
+      "rogue-combat",
+      274643,
+      "ranged",
+      "f14fe63408bf28e45b7639b124d68561738a7fe7726d6ee62240a876acd77978"
+    ],
+    [
+      "rogue-combat",
+      285292,
+      "ranged",
+      "f944585af33a7ff7abfc751366b9bfcab2fd182077874769729d9acdabfee7be"
+    ],
+    [
+      "warlock-destruction",
+      10766,
+      "ranged",
+      "0f71f572c49714a591c16c77abf789aa803ded87fee56238423a565ecd516616"
+    ],
+    [
+      "warlock-destruction",
+      10836,
+      "ranged",
+      "fe73017911a36b60a97f0dd00233c2f03c097a2a7a589e3113e813d935573e57"
+    ],
+    [
+      "warlock-destruction",
+      11748,
+      "ranged",
+      "8e0442f0c1ffee594e692609c61929b0c242145f881c1b69bb18f4056a9ceef0"
+    ],
+    [
+      "warlock-destruction",
+      13938,
+      "ranged",
+      "aaddc0b36ffa18069ecd407ce359e59870a6d8a06385e66538768e85895965d7"
+    ],
+    [
+      "warlock-destruction",
+      17745,
+      "ranged",
+      "9406dbc3c7033eebcff292a1c68698576e89d1bbfb981f0e69ea5c30a1787dc6"
+    ],
+    [
+      "warlock-destruction",
+      18301,
+      "ranged",
+      "66fbc5d45767104a16c4250122ee7dbc50a5495332029c0485b423b14e7ffb74"
+    ],
+    [
+      "warlock-destruction",
+      22254,
+      "ranged",
+      "4cd162cdc96b7999dc71cd0a1a1a0a2b81c4c7f5434489b057977afb8a9c4da7"
+    ],
+    [
+      "warlock-destruction",
+      22408,
+      "ranged",
+      "774806f29aa0ce4dbd71dd02fba4313d0c15d72934e06b0c2542cdf63f68b36d"
+    ],
+    [
+      "warlock-destruction",
+      273043,
+      "ranged",
+      "c540985c05d70317a682145d022da1e5653b8a92949dc799cb181fff4b975fd5"
+    ],
+    [
+      "warlock-destruction",
+      276735,
+      "ranged",
+      "a68d397a727197544ce7716c4126755f66bacd6652385ec9a460afb01a2c41e3"
+    ],
+    [
+      "warlock-destruction",
+      280031,
+      "ranged",
+      "11834ba08120127aad15da6aa606da3dcfd55aecea8005c647f40a93bfb18f08"
+    ],
+    [
+      "warrior-fury",
+      13173,
+      "ranged",
+      "f5afadff69172d17dabd5efb30f969c04e0a982de09d603bd6f52819b7ab4f99"
+    ],
+    [
+      "warrior-fury",
+      274160,
+      "ranged",
+      "aeb00df421653a760db0351b53ab54ca989062ed9658741c3129de9cc123b492"
+    ],
+    [
+      "warrior-fury",
+      274643,
+      "ranged",
+      "f14fe63408bf28e45b7639b124d68561738a7fe7726d6ee62240a876acd77978"
+    ],
+    [
+      "warrior-fury",
+      285292,
+      "ranged",
+      "f944585af33a7ff7abfc751366b9bfcab2fd182077874769729d9acdabfee7be"
+    ]
+  ],
+  "refused": [
+    [
+      "druid-balance",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      10766,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      10836,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      11748,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      13173,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      13938,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      17745,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      18301,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      22254,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      22408,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      273043,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "druid-balance",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "druid-balance",
+      274160,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "druid-balance",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "druid-balance",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      274643,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      276735,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      280031,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "druid-balance",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "druid-balance",
+      285292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "hunter-marksmanship",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      5198,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      10766,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      10836,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      11748,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      13173,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      13534,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      13938,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      17745,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      18301,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      22254,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      22408,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      273043,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "hunter-marksmanship",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "hunter-marksmanship",
+      274160,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "hunter-marksmanship",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "hunter-marksmanship",
+      274292,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      274425,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      274643,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      276735,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      280031,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "hunter-marksmanship",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "hunter-marksmanship",
+      285292,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "mage-fire",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      13173,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "mage-fire",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "mage-fire",
+      274160,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "mage-fire",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "mage-fire",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      274643,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "mage-fire",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "mage-fire",
+      285292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "paladin-retribution",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      5198,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      10766,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      10836,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      11748,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      13173,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      13534,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      13938,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      17745,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      18301,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      22254,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      22408,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      273043,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "paladin-retribution",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "paladin-retribution",
+      274160,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "paladin-retribution",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "paladin-retribution",
+      274292,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      274425,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      274643,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      276735,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      280031,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "paladin-retribution",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "paladin-retribution",
+      285292,
+      "ranged",
+      "Unexpected passive ranged baseline"
+    ],
+    [
+      "priest-shadow",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      13173,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "priest-shadow",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "priest-shadow",
+      274160,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "priest-shadow",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "priest-shadow",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      274643,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "priest-shadow",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "priest-shadow",
+      285292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      10766,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      10836,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      11748,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      13938,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      17745,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      18301,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      22254,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      22408,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      273043,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "rogue-combat",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "rogue-combat",
+      274160,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "rogue-combat",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "rogue-combat",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      276735,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      280031,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "rogue-combat",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "rogue-combat",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      10766,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      10836,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      11748,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      13173,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      13938,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      17745,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      18301,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      22254,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      22408,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      273043,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "shaman-elemental",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "shaman-elemental",
+      274160,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "shaman-elemental",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "shaman-elemental",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      274643,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      276735,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      280031,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "shaman-elemental",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "shaman-elemental",
+      285292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      13173,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "warlock-destruction",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "warlock-destruction",
+      274160,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "warlock-destruction",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "warlock-destruction",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      274643,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warlock-destruction",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warlock-destruction",
+      285292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      5198,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      5198,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      5198,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      10766,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      10766,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      10766,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      10836,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      10836,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      10836,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      11748,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      11748,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      11748,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      13173,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      13173,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      13534,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      13534,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      13534,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      13938,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      13938,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      13938,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      17745,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      17745,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      17745,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      18301,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      18301,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      18301,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      22254,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      22254,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      22254,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      22408,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      22408,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      22408,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      273043,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      273043,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      273043,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      274160,
+      "main_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "warrior-fury",
+      274160,
+      "off_hand",
+      "Unverified bonus armor placement"
+    ],
+    [
+      "warrior-fury",
+      274292,
+      "main_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "warrior-fury",
+      274292,
+      "off_hand",
+      "Unverified conditional item or target"
+    ],
+    [
+      "warrior-fury",
+      274292,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      274425,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      274425,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      274425,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      274643,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      274643,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      276735,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      276735,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      276735,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      280031,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      280031,
+      "off_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      280031,
+      "ranged",
+      "Unverified passive ranged placement"
+    ],
+    [
+      "warrior-fury",
+      285292,
+      "main_hand",
+      "Unverified native placement"
+    ],
+    [
+      "warrior-fury",
+      285292,
+      "off_hand",
+      "Unverified native placement"
+    ]
+  ],
+  "mutations": 160
+}

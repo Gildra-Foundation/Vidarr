@@ -1,0 +1,31 @@
+{
+  "3456": {
+    "url": "https://azeroth.wiki/forever/items/dog-whistle",
+    "sha256": "b657b8175b9910b8034211c88d2cd66e5cd295f425b4035d2d9071144ae4224e",
+    "lines": [
+      "Use: Summons a tracking hound that will protect you for 3 minutes. (10 Min Cooldown)"
+    ]
+  },
+  "9492": {
+    "url": "https://azeroth.wiki/forever/items/electromagnetic-gigaflux-reactivator",
+    "sha256": "5b852ddf5096dcbe28c90d00d6ae1f54034e92ce36e2f6a3fe9cb8f9e59ee3ad",
+    "lines": [
+      "Equip: Increases damage and healing done by magical spells and effects by up to 8."
+    ]
+  },
+  "11808": {
+    "url": "https://azeroth.wiki/forever/items/circle-of-flame",
+    "sha256": "3c271bcca0fb5f50964c8ca73b87f150dee6a26b04088f26a5ec17deba7ade8f",
+    "lines": [
+      "Use: Channels 59 to 99 health into mana every 1 sec for 10 seconds. (5 Min Cooldown)"
+    ]
+  },
+  "13382": {
+    "url": "https://azeroth.wiki/forever/items/cannonball-runner",
+    "sha256": "8f8859e9569c76ad69f9c079a4c1fcba1c84429f2872378c8dc0faaa5a80bff8",
+    "lines": [
+      "Equip: Improves your chance to hit by 0.5%.",
+      "Use: Summons a Scarlet Cannon that fires at targets, dealing 85 to 139 Holy damage. This effect deals 2 times as much damage to Undead enemies. (5 Min Cooldown)"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "setId": 41,
+  "spell": 14056,
+  "rows": {
+    "warrior-fury": {
+      "armor": [
+        100,
+        100
+      ],
+      "armorSamples": [
+        "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669",
+        "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669"
+      ],
+      "enabled": "6c9569ad485e8f997eb468fba9cf35d2424f479c6a27e6db636be3170628d669",
+      "disabled": "6c5dd77bedb9fc35a6cdabb7d1fc341d2930bf8424ebaa6ce20d9935670445bb",
+      "minus": "6c5dd77bedb9fc35a6cdabb7d1fc341d2930bf8424ebaa6ce20d9935670445bb",
+      "dps": 396.93220254058275,
+      "dpsPerUnit": 9.275755527896147,
+      "standardError": 0.023403593296195478,
+      "identicalFights": 0
+    },
+    "hunter-marksmanship": {
+      "armor": [
+        100,
+        0
+      ],
+      "armorSamples": [
+        "ff3da422a3890c9c965f5dce471ebf94459e81964c38e1d7b11c93617e124b37",
+        "ff3da422a3890c9c965f5dce471ebf94459e81964c38e1d7b11c93617e124b37"
+      ],
+      "enabled": "ff3da422a3890c9c965f5dce471ebf94459e81964c38e1d7b11c93617e124b37",
+      "disabled": "851b9b3eafe1a8e2cf5bccf6137cea0a78edb92702e08479c6fbdbff7d37fe16",
+      "minus": "851b9b3eafe1a8e2cf5bccf6137cea0a78edb92702e08479c6fbdbff7d37fe16",
+      "dps": 1055.1070112094942,
+      "dpsPerUnit": 14.56917583168002,
+      "standardError": 0.024977679748941172,
+      "identicalFights": 0
+    },
+    "rogue-combat": {
+      "armor": [
+        100,
+        0
+      ],
+      "armorSamples": [
+        "b69f7c53bd171d9fc54f5f661b248363f29c8f5dc513d5859ff28d62f4c7a91a",
+        "b69f7c53bd171d9fc54f5f661b248363f29c8f5dc513d5859ff28d62f4c7a91a"
+      ],
+      "enabled": "b69f7c53bd171d9fc54f5f661b248363f29c8f5dc513d5859ff28d62f4c7a91a",
+      "disabled": "cfbe9ac4f45b0ce33df4db9d992a8acbcf7df116f8c24e751f64b4e7bc5f7d2c",
+      "minus": "cfbe9ac4f45b0ce33df4db9d992a8acbcf7df116f8c24e751f64b4e7bc5f7d2c",
+      "dps": 308.9215510032175,
+      "dpsPerUnit": 8.181637963129372,
+      "standardError": 0.013879993289460862,
+      "identicalFights": 0
+    }
+  }
+}

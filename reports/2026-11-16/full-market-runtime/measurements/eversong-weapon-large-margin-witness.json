@@ -1,0 +1,86 @@
+{
+  "cheapLot": 1206812940,
+  "expensiveLot": 1204277122,
+  "companionLots": [
+    1206747242,
+    1207148493
+  ],
+  "runs": {
+    "hands-100-worn.jsonl": {
+      "difference": 3444.577542569634,
+      "combinedSEsum": 1068.002974016434,
+      "seed": 31459,
+      "iterations": 100
+    },
+    "hands-100-joint-margin-onehand.jsonl": {
+      "difference": -22.90185324837512,
+      "combinedSEsum": 913.6581580431466,
+      "seed": 31459,
+      "iterations": 100
+    },
+    "hands-750-joint-margin-onehand.jsonl": {
+      "difference": 630.0762567909114,
+      "combinedSEsum": 332.5083521491196,
+      "seed": 4862137,
+      "iterations": 750
+    },
+    "margin-reversal-750-worn-172939.jsonl": {
+      "difference": 1141.5653624190309,
+      "combinedSEsum": 391.73603916004856,
+      "seed": 172939,
+      "iterations": 750
+    },
+    "margin-reversal-750-joint-margin-onehand-172939.jsonl": {
+      "difference": 331.20475235827325,
+      "combinedSEsum": 334.07395686947825,
+      "seed": 172939,
+      "iterations": 750
+    }
+  },
+  "sources": [
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/joint-margin-witness.py",
+      "sha256": "4fc52906ad2c4eadf348e29067999799349411fcab5f8b8d8fd622b7aec4d337"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/joint-margin-onehand-fights.py",
+      "sha256": "f948a20079ad62b9cc39820523d807730a42528d02c1759168a10c2cbcc483a0"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/joint-margin-study.py",
+      "sha256": "ccb0e2e574014cc051365f94aa58a804b5e512550c808bb047bb59221a9ae3c8"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/joint-margin-census.py",
+      "sha256": "cbc2bfe254682ca2e176d5d0ae39264a2d30ad5426b15665cd6b987a6e031a88"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/joint-margin-all-fights.py",
+      "sha256": "555f118281056b926907a9e36f4be4aab096bc88709ba4ddf7d047d5861d8cf6"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/joint-margin-audit.py",
+      "sha256": "652460a140550f3bf139f7af8ef1c7e3fd081875390f51f752fe45eaee61db6a"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/all.json",
+      "sha256": "d260cf5760a8b6915988768e24f760890ad3c48f955d371186d2b28214db7586"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO/hands.json",
+      "sha256": "f2c593bada5c3a115da07957406e366d29d2c2db642ea12d8776a4747965dceb"
+    },
+    {
+      "file": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/armor-missives.7MM7q7V6/certified-simc",
+      "sha256": "3d445de69c9abf2946ea4af7666d174f18a52f491d71ffe0ead6728f42eecc2f"
+    }
+  ],
+  "conditions": {
+    "spec": "Fury",
+    "budgetGold": 10000,
+    "durationSeconds": 120,
+    "targets": 1,
+    "selection": "Observed after testing 32 pairs deliberately chosen near the screen boundary. Not an estimate of frequency.",
+    "runnerBase": "5793b2c7e"
+  }
+}

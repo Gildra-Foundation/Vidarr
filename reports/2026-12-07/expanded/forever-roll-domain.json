@@ -1,0 +1,256 @@
+{
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "item": 11118,
+  "seed": 3241701,
+  "samples": 750,
+  "baseline": 571.6932416466618,
+  "otherRing": 22339,
+  "winner": 13093,
+  "rows": [
+    {
+      "suffix": 13012,
+      "dps": 577.3968850779256,
+      "gain": 5.70364343126383,
+      "error": 0.8045976987937591,
+      "confirmed": true
+    },
+    {
+      "suffix": 13013,
+      "dps": 578.8778581579104,
+      "gain": 7.1846165112485405,
+      "error": 0.5202228070102884,
+      "confirmed": true
+    },
+    {
+      "suffix": 13014,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13015,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13016,
+      "dps": 578.8778581579104,
+      "gain": 7.1846165112485405,
+      "error": 0.5202228070102884,
+      "confirmed": true
+    },
+    {
+      "suffix": 13017,
+      "dps": 578.8778581579104,
+      "gain": 7.1846165112485405,
+      "error": 0.5202228070102884,
+      "confirmed": true
+    },
+    {
+      "suffix": 13018,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13019,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13020,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13021,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13022,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13023,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13024,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13026,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13027,
+      "dps": 573.815987963344,
+      "gain": 2.1227463166822274,
+      "error": 0.006551653485545692,
+      "confirmed": true
+    },
+    {
+      "suffix": 13063,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13064,
+      "dps": 575.4856690559806,
+      "gain": 3.792427409318758,
+      "error": 0.6118329361600544,
+      "confirmed": true
+    },
+    {
+      "suffix": 13089,
+      "dps": 583.8918613019946,
+      "gain": 12.198619655332761,
+      "error": 0.888509454268008,
+      "confirmed": true
+    },
+    {
+      "suffix": 13090,
+      "dps": 583.5271564873556,
+      "gain": 11.833914840693776,
+      "error": 0.6732785920031811,
+      "confirmed": true
+    },
+    {
+      "suffix": 13091,
+      "dps": 581.3134578497763,
+      "gain": 9.62021620311458,
+      "error": 0.9387003076893174,
+      "confirmed": true
+    },
+    {
+      "suffix": 13092,
+      "dps": 579.5389512323009,
+      "gain": 7.845709585639029,
+      "error": 0.8061040335924378,
+      "confirmed": true
+    },
+    {
+      "suffix": 13093,
+      "dps": 584.2711286673882,
+      "gain": 12.577887020726385,
+      "error": 0.8492283937053358,
+      "confirmed": true
+    },
+    {
+      "suffix": 13094,
+      "dps": 578.1420711701547,
+      "gain": 6.448829523492947,
+      "error": 0.44614444648015456,
+      "confirmed": true
+    },
+    {
+      "suffix": 13095,
+      "dps": 583.7314199772821,
+      "gain": 12.038178330620385,
+      "error": 0.8489135737424084,
+      "confirmed": true
+    },
+    {
+      "suffix": 13096,
+      "dps": 576.4008832120396,
+      "gain": 4.707641565377861,
+      "error": 0.6698176949693467,
+      "confirmed": true
+    },
+    {
+      "suffix": 13097,
+      "dps": 577.6075362999128,
+      "gain": 5.914294653251048,
+      "error": 0.4459784462049956,
+      "confirmed": true
+    },
+    {
+      "suffix": 13099,
+      "dps": 577.3968850779256,
+      "gain": 5.70364343126383,
+      "error": 0.8045976987937591,
+      "confirmed": true
+    },
+    {
+      "suffix": 13100,
+      "dps": 577.3968850779256,
+      "gain": 5.70364343126383,
+      "error": 0.8045976987937591,
+      "confirmed": true
+    },
+    {
+      "suffix": 13177,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13178,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13179,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13180,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13181,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    },
+    {
+      "suffix": 13182,
+      "dps": 573.815987963344,
+      "gain": 2.1227463166822274,
+      "error": 0.006551653485545692,
+      "confirmed": true
+    },
+    {
+      "suffix": 13205,
+      "dps": 571.6932416466618,
+      "gain": 0.0,
+      "error": 0.0,
+      "confirmed": false
+    }
+  ]
+}

@@ -1,0 +1,1071 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6459,
+      "slot": "feet",
+      "hp5": 6,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "6bacbf0b90c6cd08f9d46b84207a6cba9779cfec44c366cc4adb2ba45db63fb2"
+      },
+      "item": "3e4aed516f878d70ae20aa2e94e89b78d7c81a332340a525e9f4acbd6907cc01",
+      "row": "d4b7097b47f6bc11d207b27e4622b448a03a5f6b6bd61e9abec1b2512c9192dd",
+      "trial": "9350d0a7a848b45bf40b0b3d7c8a35ed08902fa3cb243d592de6a6260fa3b868",
+      "starts": 750,
+      "losses": 0,
+      "direct": "a2570575e7a6f717429fd273d69873a925e04e6968016aee03114978f77efabe",
+      "probe": "a2570575e7a6f717429fd273d69873a925e04e6968016aee03114978f77efabe"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6461,
+      "slot": "shoulders",
+      "hp5": 10,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "6f330aeea3531c66d45efb32a9d6aa9d87bcaaa59f0fc93ef6d68095cfd6fa8f"
+      },
+      "item": "fac09ee7a0ff88d8a5e5e2c32c9b98a73188b88128e1da891219aec14ed8fcd5",
+      "row": "8969eedb2c205ac901337542e544cf01a65a1688cad34ee3404cc4e1deff1111",
+      "trial": "8190251491eec0cea968ce5e36469ee927ea2d6f90bb43c964faf61a7e8c26d6",
+      "starts": 750,
+      "losses": 0,
+      "direct": "81eafb20b8730d4b3a2ce9670f4bbc9e697481bce66e0ffaf4d29ceaeeafad41",
+      "probe": "81eafb20b8730d4b3a2ce9670f4bbc9e697481bce66e0ffaf4d29ceaeeafad41"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6910,
+      "slot": "legs",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "1a1b46456c751dc164732e2b7431c7d8150468a511728d5bb38db7fca4dd45d2"
+      },
+      "item": "b92a08823bc6a9f686358a328f10e0c69598c839daf15287898c0fb90c9ef831",
+      "row": "118c0e639e8dccfed724bbdc2ab9c5453a4bebe3aede14259caf2d3def76d56e",
+      "trial": "e685bc8ba7cff26c8baeb61882258d61caab4e8558c55a54626b56d16c0337a7",
+      "starts": 750,
+      "losses": 0,
+      "direct": "209817e6c398a298a99220165d27a416debd25e2a7e4d45935c72b913c8d4513",
+      "probe": "209817e6c398a298a99220165d27a416debd25e2a7e4d45935c72b913c8d4513"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 7684,
+      "slot": "shoulders",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "7486a7efa5fc43b1ffb4c17ebdc37c97eb46b435adeca68a1ff7bd9a5c992e4d"
+      },
+      "item": "9f2f7563d5e0f8b76f1ff4c9c2483ddd5da16e2d27aed6b1dfba026fb399dd93",
+      "row": "25ecead9871d586c8c5164d069cfd3cc2bbc95ff67e64549f1d16ed2f545c743",
+      "trial": "9a842e860eece5a7f1cb9e486331789fe6c075cdd8e82b03d62558a4a7a33e3d",
+      "starts": 750,
+      "losses": 0,
+      "direct": "34e2667646ae09e0f9ecdeb22b43cbd8fa753b8d99ec5f85c482948c74288954",
+      "probe": "34e2667646ae09e0f9ecdeb22b43cbd8fa753b8d99ec5f85c482948c74288954"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 9641,
+      "slot": "neck",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "96ee162d440a60b504228ae848acc9f656c41b7739987552b8f7d281be0c985f"
+      },
+      "item": "635193ddef3bc2800c2e4de4aeaf11a1d18a0d0c148beec16e4b4ea10299edb7",
+      "row": "2623954f99174799edacb4674e72cf43e0cac1ef7fa5c50dc441290ef69aa5dd",
+      "trial": "743b6c714583f0e77d15990e49d7d75f11194385025194f45359b413e9fde873",
+      "starts": 750,
+      "losses": 0,
+      "direct": "d64b259ceebd6ea98a582b20d4e6efb8c22a47c00a91835b9602652cabfe0a9b",
+      "probe": "d64b259ceebd6ea98a582b20d4e6efb8c22a47c00a91835b9602652cabfe0a9b"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11728,
+      "slot": "legs",
+      "hp5": 6,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "517a3d02dad7da8b766c7e7b0e474bdff17af9f460127cc5a551b1cd6d8c6572"
+      },
+      "item": "55ed070e3f5e41bec652c895f002f6a5f60aed0cf95d063a393aa460972fc2c3",
+      "row": "3b73b8e577df0ca581c2828b58ca55ebeb8d8974a704acbc86c9156ce121987b",
+      "trial": "eebc6ff6dfda8a2b6d95e7d460dad7d79a696a59278ca35e9d307f12e967c56d",
+      "starts": 750,
+      "losses": 0,
+      "direct": "746df2fbbd2bdef211ebb7a76587ea1a312b689946e3745e9e4815619ec9f629",
+      "probe": "746df2fbbd2bdef211ebb7a76587ea1a312b689946e3745e9e4815619ec9f629"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 14149,
+      "slot": "back",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "ab16123643e659987feaaf3d1b513bd8f7dbd5246d143870268681f50e989567"
+      },
+      "item": "b40d9f607ec078cca584aa48fb6cc2dc3bcb0565ed1f966679b1adfbf75d7274",
+      "row": "4134bc11bd28d756bd67f1a665973702dad07a59db3b7f1cf23693893de3fdb6",
+      "trial": "6998f88833fb972abc20197168e33b87cb49133ed93fcdaf8056b4112aeecd79",
+      "starts": 750,
+      "losses": 0,
+      "direct": "8390d06fd2a04f23df4bf469e5352c4dd014fec802ab0b3d095a0ae91e16b055",
+      "probe": "8390d06fd2a04f23df4bf469e5352c4dd014fec802ab0b3d095a0ae91e16b055"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18315,
+      "slot": "finger1",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "7007695544cbab6e75d8406bfddbc49db9aa8acc22fa8281c19247349d44719e"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "34badc95a4cd09fafa4a7f780553e0e2172db30df027c8567317318c793c4faf",
+      "trial": "dbfcc55d0078f8a61c662b9a114eb3d278c7fc819c2d01a1caee58393bfaad0d",
+      "starts": 750,
+      "losses": 0,
+      "direct": "bd05c4c1f6d71b2865c8bd9c460a5ee7cd66723c30c0f66ac42e21b2f46bbfde",
+      "probe": "bd05c4c1f6d71b2865c8bd9c460a5ee7cd66723c30c0f66ac42e21b2f46bbfde"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18315,
+      "slot": "finger2",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "2eec8d88ef20d82f14af1240a9cafe611d6d0b95c5bbb1f936a050e62a07e417"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "34badc95a4cd09fafa4a7f780553e0e2172db30df027c8567317318c793c4faf",
+      "trial": "ea68025df45d58258137f543963cb115f47e5c70d4f37b06e4fef25628c5f066",
+      "starts": 750,
+      "losses": 0,
+      "direct": "81e5c49527b1b582773ab76afe652b09b0a240255b09cdadf46ec57af237233f",
+      "probe": "81e5c49527b1b582773ab76afe652b09b0a240255b09cdadf46ec57af237233f"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273039,
+      "slot": "waist",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "ffec4d19cbb624dc577555be5d0e3dd3e529ad311b1312d4401ab8ba40d2bcb4"
+      },
+      "item": "7cfafd1bb87d8b58182cec017efd0064e7e5bc180b62cc48e1cdc771eab5897d",
+      "row": "41c4998f008050c92306a4a2115f5a89ce9ca651a1e53cf496161f4c671b15c5",
+      "trial": "ffd68025f7cc982fc485e81b21186a2868c72adcbcf1fff840f6e5c21975ed8f",
+      "starts": 750,
+      "losses": 0,
+      "direct": "f57c2d340311ed092620fde4a2caa0e4421d89e0a933ad2ee034410bf098dfd0",
+      "probe": "f57c2d340311ed092620fde4a2caa0e4421d89e0a933ad2ee034410bf098dfd0"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273053,
+      "slot": "main_hand",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "e9db4666982cca754d08e862b628c51d94d5aef2487f5b0746baff34b6b7fbd3"
+      },
+      "item": "ac2e3f12d37fc38706127b564438b5d6ef0ab37798e3effdf969edae60a5c0b6",
+      "row": "773c60f7a9762fe8502aedb5d4e9c0c44cb47b11cc493fbc18a292ec03b2bb37",
+      "trial": "e59d5e2e260ca53a62128b398032076f62f45a8a8db93b7c64af6445a4e4f7a2",
+      "starts": 750,
+      "losses": 0,
+      "direct": "4b7f70345997a5b360880612124d3c74922f15b25c7ea2ac866458d00bd26ae6",
+      "probe": "4b7f70345997a5b360880612124d3c74922f15b25c7ea2ac866458d00bd26ae6"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 274598,
+      "slot": "main_hand",
+      "hp5": 6,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "e9db4666982cca754d08e862b628c51d94d5aef2487f5b0746baff34b6b7fbd3"
+      },
+      "item": "2a949b3faa3b721012cef4cb8f50bd5b02d6ed6d9f3a3a152ee242c3987999b7",
+      "row": "ccc5fc2bbdb02f44e3d941c5c2e3ea9ccfb9b61fd24fd0d77b7bba3f6a1de283",
+      "trial": "1421c620a78fec15ce708557d609ca31c78456686b80c21045de5534066b3382",
+      "starts": 750,
+      "losses": 0,
+      "direct": "52475a9d274aec18ad70ebb2016171255be53e3df4c1aaba2175956e8afab977",
+      "probe": "52475a9d274aec18ad70ebb2016171255be53e3df4c1aaba2175956e8afab977"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 274644,
+      "slot": "head",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "948ebaaab5cdb0e32d218bc1618976a2b09a86ea332268a2edaf3a999729d537"
+      },
+      "item": "7956c6a946c47319b98d4605d8c7d60eafafc42e77057e5d46c9903785ce802a",
+      "row": "fd1f1b9267a41a16dc88fa8fc833076f50e7a7b20c7c9fc012671314a9856b6a",
+      "trial": "d4e83a9614692000f2c61dad47f9717bd7cff7db91e97d1dadd5a01271b26471",
+      "starts": 750,
+      "losses": 0,
+      "direct": "3ee6d9d0ff13b8aa22e403e3eb69a1c0fcc1d3ac62d07bc0d3f0db5cea78787d",
+      "probe": "3ee6d9d0ff13b8aa22e403e3eb69a1c0fcc1d3ac62d07bc0d3f0db5cea78787d"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 276734,
+      "slot": "finger1",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "05687d8d5851e7b619ade4f3aa8907fb8503821b95c3086998698805af4dbd4e"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "7e7aa24fcbc4a01dc54f0af79d50d70a05dc1830ac1d50966931fe03b7359fca",
+      "trial": "3d01285ef9d7e389b0759ba35fc40b016f3c02b1a720f0d10b3e5fb84b20b5cf",
+      "starts": 750,
+      "losses": 0,
+      "direct": "5f927916be46d9633ce9cf84706bce90f6c6e1038ffeb7acfefae67d546f6d7f",
+      "probe": "5f927916be46d9633ce9cf84706bce90f6c6e1038ffeb7acfefae67d546f6d7f"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 276734,
+      "slot": "finger2",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 32,
+        "scores": "1e1278cac2963dd659855045b988d83c18db6cf82ec9259bbd0a4175b5643b82"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "7e7aa24fcbc4a01dc54f0af79d50d70a05dc1830ac1d50966931fe03b7359fca",
+      "trial": "aaa09bdfd58a2cbc34a15da57855760edf7c5c42cd7e463dc8df0a1ec88d2274",
+      "starts": 750,
+      "losses": 0,
+      "direct": "036df484e59c1bbae4b6554d298164448a242ef5f4349a647be2179c516ade2b",
+      "probe": "036df484e59c1bbae4b6554d298164448a242ef5f4349a647be2179c516ade2b"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 2816,
+      "slot": "main_hand",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 64,
+        "scores": "2a3e6976767d2bc3dc5ba4e99ced832294ce13d01ec8fd48d85ab3bab51a1946"
+      },
+      "item": "e158b3ff987cd76a4ec0ec9576b678cac2cee366839571122cab8cb9dcbe8d6b",
+      "row": "34a97cf232ab5c115375f0d8905720b90708a321de7f279067e7d453abc96fe1",
+      "trial": "dbb4383c91439176eed4796a72ace7fbc6e157b13c8d4903f47b8c7714ad252c",
+      "starts": 750,
+      "losses": 0,
+      "direct": "74bcc894d3499c26525072366b2475d4fcb4d5d7ea7fd4732e21dfe7d0a6047e",
+      "probe": "74bcc894d3499c26525072366b2475d4fcb4d5d7ea7fd4732e21dfe7d0a6047e"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 6459,
+      "slot": "feet",
+      "hp5": 6,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "6f42777f3a348e6eec79e9f1642923a53d058287a5caf8fbdaa1267c41832dea"
+      },
+      "item": "3e4aed516f878d70ae20aa2e94e89b78d7c81a332340a525e9f4acbd6907cc01",
+      "row": "7735fac2a8c0c8cde6cfa1db053c4bfdb7cd9274617bfaba7fc16d9c4b349b0b",
+      "trial": "1797169c247aba73572cb4718517cdb440fe908b7fd76be4a998a1edf340972d",
+      "starts": 750,
+      "losses": 0,
+      "direct": "7761ad74df9d9249ae84f6d45a8a17c29ab346f63f9b6e5820d0d1b9be973b0b",
+      "probe": "7761ad74df9d9249ae84f6d45a8a17c29ab346f63f9b6e5820d0d1b9be973b0b"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 6461,
+      "slot": "shoulders",
+      "hp5": 10,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "ff26928a1dbfee21e5e6b532b8ae7f46eb2c81dc085f01c9a3cef9aead354b53"
+      },
+      "item": "fac09ee7a0ff88d8a5e5e2c32c9b98a73188b88128e1da891219aec14ed8fcd5",
+      "row": "4fcf9784d14c39d83891cb0aa0461f4b7dd398588a0d43d294e73838677fe7b5",
+      "trial": "28cbe4bfe7e37ff8e5f39d270e5e6ff53541c3ed070fd460e02b572c95fc25e5",
+      "starts": 750,
+      "losses": 0,
+      "direct": "cc994cec881d3f8cd8a2321d390e3ade84d4327329ce486ebb924d961c06d32d",
+      "probe": "cc994cec881d3f8cd8a2321d390e3ade84d4327329ce486ebb924d961c06d32d"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 6910,
+      "slot": "legs",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 57,
+        "scores": "d1f0d01b2a042ee0b6a649a17c129b05e77f8599d2a62ddf08d8fa6afd355ee6"
+      },
+      "item": "b92a08823bc6a9f686358a328f10e0c69598c839daf15287898c0fb90c9ef831",
+      "row": "f6284fff0f4c348c6f67a95cae7ef4fe3190b9cfdd2d2e39710e6c0d9df2b32c",
+      "trial": "1f334c51f7ea76164ae725b5803204f79472e6cd2a1b3d9226350e96771bdf5f",
+      "starts": 750,
+      "losses": 0,
+      "direct": "3fa84fe2fb19befad7d0d74ad034921f77b32b787b78aa11def91903eadf4c5b",
+      "probe": "3fa84fe2fb19befad7d0d74ad034921f77b32b787b78aa11def91903eadf4c5b"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 7684,
+      "slot": "shoulders",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "0d1544233a13ad2e5234fef4742bf78698a86a0c79c3fcda9b38acf237ded960"
+      },
+      "item": "9f2f7563d5e0f8b76f1ff4c9c2483ddd5da16e2d27aed6b1dfba026fb399dd93",
+      "row": "1c344ea50c4e1b61a5de20461c8b19c6299632087d388249fd4c38c73c05e95f",
+      "trial": "3a5b913f08be49d6040a0ca7ec0bc46d7cafc9d8d1826e103cd52f975dd521ee",
+      "starts": 750,
+      "losses": 0,
+      "direct": "746eda68e26ad7cad24eaa10abac898633053f4e7316d1be4c3f1d09852b71e7",
+      "probe": "746eda68e26ad7cad24eaa10abac898633053f4e7316d1be4c3f1d09852b71e7"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 9476,
+      "slot": "shoulders",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "2c5e83e44bddf9f897e7170bf033ecb15ca7555fe2fc6b8a4a63c32ac3a1a441"
+      },
+      "item": "4b25e0d888231d96a8dac5d3e97ef05a28aff91557b2c8859c25d1458f940bd2",
+      "row": "43b90fd459f6e5e4f9c6c18e7f8d87ac00e525ebb67307b0be774d94a4d5cb8e",
+      "trial": "f9c9dc3c59ce692f5ee4567997b2eecc40653a3f86beb0145e1eb13b1daf3f4f",
+      "starts": 750,
+      "losses": 0,
+      "direct": "1beb8ca617b630c62928ca75f584424758bf29c134bf62a31cd5499c602e41c2",
+      "probe": "1beb8ca617b630c62928ca75f584424758bf29c134bf62a31cd5499c602e41c2"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 9641,
+      "slot": "neck",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "8e87c1e019c0cdc7fa67c5dbd28fab91486feb1af018a6628bc090d2f0d8e14a"
+      },
+      "item": "635193ddef3bc2800c2e4de4aeaf11a1d18a0d0c148beec16e4b4ea10299edb7",
+      "row": "5846fbd8e99a50c3af17f5792adcacf24546ee4554ecb99f8b456fc750c566f3",
+      "trial": "33cecbb50c1c8995b8227e12121ee2b507b837d5857c43644a69657462563748",
+      "starts": 750,
+      "losses": 0,
+      "direct": "83f5b2c66ad84dfde7744338010a497dac85d307e4c4144e23d63ab73dce0306",
+      "probe": "83f5b2c66ad84dfde7744338010a497dac85d307e4c4144e23d63ab73dce0306"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 10798,
+      "slot": "waist",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "30c4011e89a34e0713fcd8becc714002ad733cd462360744d184282f9c5719d0"
+      },
+      "item": "e6fb6c3671e9479b14ad26cfe52d7ceae353f48b1a6b7354dd766501d0b6abcc",
+      "row": "ebe20a2e0a1f2d71054de66046ad764dbb1feda35815bc8bbd2f37a75c304ab4",
+      "trial": "a6332fcb3e5fd60747ef5f56f27eb5f7f0c095331dff4aa5a67682cb2baccdc5",
+      "starts": 750,
+      "losses": 0,
+      "direct": "d5f5bf4e97cf81a06e338e88291fafe56ff5dea9212841af9d74d36c4216c71c",
+      "probe": "d5f5bf4e97cf81a06e338e88291fafe56ff5dea9212841af9d74d36c4216c71c"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 11728,
+      "slot": "legs",
+      "hp5": 6,
+      "reference": {
+        "starts": 32,
+        "losses": 62,
+        "scores": "f3a9cd7a32ffa54b4cb63b126325555fa9a2018417cb0d2a4c1869829ac2d3aa"
+      },
+      "item": "55ed070e3f5e41bec652c895f002f6a5f60aed0cf95d063a393aa460972fc2c3",
+      "row": "5af928935ddd4246d4c9094edb792c667d686780498296ebbd6f848b1c2e259a",
+      "trial": "ddc14cab6dd5bdebe900a066396530dd66ce5555a28a68264adbfc6f0b391afb",
+      "starts": 750,
+      "losses": 0,
+      "direct": "5c155b1e137863bb9b9c5324aa3d38cbf33c270fc93b2a8a168a4c5dc6de2c21",
+      "probe": "5c155b1e137863bb9b9c5324aa3d38cbf33c270fc93b2a8a168a4c5dc6de2c21"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 14149,
+      "slot": "back",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "7d53df33397fef4be8b3b5512ec19e4ba3fcf98b1d18b772dd90ccb36b88c9e2"
+      },
+      "item": "b40d9f607ec078cca584aa48fb6cc2dc3bcb0565ed1f966679b1adfbf75d7274",
+      "row": "a2928074db7732f6cd8ff5bab88ce1bb64ac3671c0d6a67efc1c7e9537125cf8",
+      "trial": "0f5e17e6619b6ea6fd4293fbe5da7089af758c49dca1495cdcc6940a10c3e51e",
+      "starts": 750,
+      "losses": 0,
+      "direct": "f09a29f158621978c01e3a300ef1e64aec2c550f194aa29252638490eb09cd05",
+      "probe": "f09a29f158621978c01e3a300ef1e64aec2c550f194aa29252638490eb09cd05"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 16731,
+      "slot": "head",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 62,
+        "scores": "947b86ff9a0936337436c3bb6707de9a7c7bafd5118c33943378607809ea0d8a"
+      },
+      "item": "0e0ff9c0003b3ee722a255b392c6facc9f29ff02e56bc38713501d75f239c240",
+      "row": "f6d44b18be296f5786d518c55e5269c95bd6dcdf3e5389f5288170a0ee8f1a04",
+      "trial": "4cbc8d61fff62ce4bf41aee84b3b65a2c43fa561060fa2cd1aa0d8805c939bc4",
+      "starts": 750,
+      "losses": 0,
+      "direct": "8347c9873606920f4d26a52201225bc16aa3551269b5198c97c41feb0b59cfda",
+      "probe": "8347c9873606920f4d26a52201225bc16aa3551269b5198c97c41feb0b59cfda"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18315,
+      "slot": "finger1",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "b3a16851fecdc380f51a80d41dd781ce20f326a8be13a4fdb704719b41cea0d1"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "b7a5deb8277e2b4d0c6dd589f6d29efed9810fccb4c93fd43ac5d5f6ba36424d",
+      "trial": "4c08b246ba34c2f70205030f5348339e8d2feb7ba2c1575a14043ab768e1a25d",
+      "starts": 750,
+      "losses": 0,
+      "direct": "3f1a5774cd6dd74e009c6decee442362ba6ae9ae0be1e5b6eac0a27e71ce8439",
+      "probe": "3f1a5774cd6dd74e009c6decee442362ba6ae9ae0be1e5b6eac0a27e71ce8439"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18315,
+      "slot": "finger2",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "887c333b274cdf8bce62030609da1a6d0c4487c8a5b8ca24583035277e880627"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "b7a5deb8277e2b4d0c6dd589f6d29efed9810fccb4c93fd43ac5d5f6ba36424d",
+      "trial": "8e7929c6e5edc04607e7cd0c8e4380f6c869e297fa89c85599328416a8bc5c5b",
+      "starts": 750,
+      "losses": 0,
+      "direct": "5a60d89b868dfb82b6c0930b314f0800bfda4f8334567ecdf3adb8e7b631f70b",
+      "probe": "5a60d89b868dfb82b6c0930b314f0800bfda4f8334567ecdf3adb8e7b631f70b"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 273039,
+      "slot": "waist",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "c88c444d4d0037090d1e0c07ffe4e607130681f39ff4ad719334d4ba743c5167"
+      },
+      "item": "7cfafd1bb87d8b58182cec017efd0064e7e5bc180b62cc48e1cdc771eab5897d",
+      "row": "5e9fbe296b2e9afa2c318e7ffdb602ba40eb68ddd0d3e88db3d7fb3a0cdd02e2",
+      "trial": "90ba724160e4a47805946dddf31198f04b6a841b8ada939c6689296268b2e372",
+      "starts": 750,
+      "losses": 0,
+      "direct": "09fe514d192a717304924292e4788f8d9c08ebd60464e0bf8c52a55357e019ab",
+      "probe": "09fe514d192a717304924292e4788f8d9c08ebd60464e0bf8c52a55357e019ab"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 274598,
+      "slot": "main_hand",
+      "hp5": 6,
+      "reference": {
+        "starts": 32,
+        "losses": 63,
+        "scores": "3476dc092304ec71a217c833e72be8e128e008091bdc6f1b5196aff1273fd787"
+      },
+      "item": "2a949b3faa3b721012cef4cb8f50bd5b02d6ed6d9f3a3a152ee242c3987999b7",
+      "row": "5851819530a553db06ed655a606340233bf9509aad90914598c738a59215361c",
+      "trial": "d92af00bbaf767dcc26a88c292d412fe705bf7cfd64dcb41a73719c9c5c83d06",
+      "starts": 750,
+      "losses": 0,
+      "direct": "26a3dfbd6f655f46391c6f22a080c2460ff1d53d3a9f60b7302f22b7ae52bcbd",
+      "probe": "26a3dfbd6f655f46391c6f22a080c2460ff1d53d3a9f60b7302f22b7ae52bcbd"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 274644,
+      "slot": "head",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 62,
+        "scores": "83e9894949d2a9fe8c10efdb5aa6cd4fc01faeb0c3e4ac2f04ed995476995643"
+      },
+      "item": "7956c6a946c47319b98d4605d8c7d60eafafc42e77057e5d46c9903785ce802a",
+      "row": "c81cc86cd4bd63f7d296a0d2cc3faa4d253a8b5138863269698bd6ce5b7a1fb5",
+      "trial": "78a1303df4d47f14a93a8754fbe3b0ce68ff2d9c17e629f43a1953ac121d81ce",
+      "starts": 750,
+      "losses": 0,
+      "direct": "daff8a89c1f4173c37a6b72333e44f0b12d94946c41473af8de75fb6caa48266",
+      "probe": "daff8a89c1f4173c37a6b72333e44f0b12d94946c41473af8de75fb6caa48266"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 276734,
+      "slot": "finger1",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "f487db61a0e17d53cd62166e94b7a0f726a11f91844d88389d24ee5c90e79fd9"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "9c87433882e1325f44f0ae457ce79330ca3bc2d77aea59680b341a48d5ce349a",
+      "trial": "ebd3c98816dd5ca2031831227a8b67309aa6b7e507ddafc67a61287c83537e29",
+      "starts": 750,
+      "losses": 0,
+      "direct": "335eb8f35b9f52e700eb4eba2e4623332fd25e93ee2516294a281d05da9775c7",
+      "probe": "335eb8f35b9f52e700eb4eba2e4623332fd25e93ee2516294a281d05da9775c7"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 276734,
+      "slot": "finger2",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 60,
+        "scores": "cc84457d4beb6c0c2dc3686584151542b7ea51d8be6161d0d2f53e86f0481af7"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "9c87433882e1325f44f0ae457ce79330ca3bc2d77aea59680b341a48d5ce349a",
+      "trial": "9da968fe599ad311ad6cf8c3a211cb6b8338f6aae4103808126c4fa630bc09f6",
+      "starts": 750,
+      "losses": 0,
+      "direct": "ffceef27b6a4efe364112c964e12fc32bc573fc1cb1613d57a008beb7b9daac0",
+      "probe": "ffceef27b6a4efe364112c964e12fc32bc573fc1cb1613d57a008beb7b9daac0"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 2816,
+      "slot": "main_hand",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "ea94db2ed1ec62fa9f261184295ac046f5e79b4f1905dd215313ef7a2b45a605"
+      },
+      "item": "e158b3ff987cd76a4ec0ec9576b678cac2cee366839571122cab8cb9dcbe8d6b",
+      "row": "be5609808a4e3a1e2b0237f3945ed7b159191de63b3849675115d3fa59872b34",
+      "trial": "153136005c2f1ad5bdb8630051b532a5f3e3ab625803aec3b5281062c48f4894",
+      "starts": 750,
+      "losses": 0,
+      "direct": "d8bdc09ac72b96f8f78341f3ec671207d35d726547d546f76a9ad11fe4822280",
+      "probe": "d8bdc09ac72b96f8f78341f3ec671207d35d726547d546f76a9ad11fe4822280"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 6461,
+      "slot": "shoulders",
+      "hp5": 10,
+      "reference": {
+        "starts": 32,
+        "losses": 221,
+        "scores": "5d5ffe1c51476ba67bb054d2c5042603125c36f6ab4e847c5e00901cdefff09d"
+      },
+      "item": "fac09ee7a0ff88d8a5e5e2c32c9b98a73188b88128e1da891219aec14ed8fcd5",
+      "row": "8969eedb2c205ac901337542e544cf01a65a1688cad34ee3404cc4e1deff1111",
+      "trial": "e272ed2ef72c2ab0047447eba4c4583d1744c9c3be082ebe5de29b2e5a05e68f",
+      "starts": 750,
+      "losses": 0,
+      "direct": "efaf4ba85168748c3b39ff0032eb8c3d8c2705e6b3947c8c09369437f6cce5d2",
+      "probe": "efaf4ba85168748c3b39ff0032eb8c3d8c2705e6b3947c8c09369437f6cce5d2"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 7684,
+      "slot": "shoulders",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 221,
+        "scores": "e777abdf5279122123c945aa8555f87dceb54f1bb9a2e4613f79c173980b568a"
+      },
+      "item": "9f2f7563d5e0f8b76f1ff4c9c2483ddd5da16e2d27aed6b1dfba026fb399dd93",
+      "row": "25ecead9871d586c8c5164d069cfd3cc2bbc95ff67e64549f1d16ed2f545c743",
+      "trial": "ac91966c6b6d75878c4c955f45d9c1f54ee5a9a4637572802f3f0c6d05914ff9",
+      "starts": 750,
+      "losses": 0,
+      "direct": "98e1344d94fda1ed01528ccba4c2ed9d31c3a1402068b7b1ed2174e5b97e18c8",
+      "probe": "98e1344d94fda1ed01528ccba4c2ed9d31c3a1402068b7b1ed2174e5b97e18c8"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 9641,
+      "slot": "neck",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 221,
+        "scores": "8bfa4abf872a3f9a251de5a3baf05c29377df719e7027381a8812a0e42ca50b4"
+      },
+      "item": "635193ddef3bc2800c2e4de4aeaf11a1d18a0d0c148beec16e4b4ea10299edb7",
+      "row": "2623954f99174799edacb4674e72cf43e0cac1ef7fa5c50dc441290ef69aa5dd",
+      "trial": "ddf6c3c2ea06bd224ed5ca932046ce7ed84db2e99036575a2f616ae9869c72dc",
+      "starts": 750,
+      "losses": 0,
+      "direct": "9f589cefd11f93526d5467894bc10790eeb8644f394562ada8a51e5d326e99de",
+      "probe": "9f589cefd11f93526d5467894bc10790eeb8644f394562ada8a51e5d326e99de"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 14149,
+      "slot": "back",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 221,
+        "scores": "17bc0cabef38ad44a3b2d33e2ee829723d3dd0f8985b98c60e469c61d5d5bec6"
+      },
+      "item": "b40d9f607ec078cca584aa48fb6cc2dc3bcb0565ed1f966679b1adfbf75d7274",
+      "row": "4134bc11bd28d756bd67f1a665973702dad07a59db3b7f1cf23693893de3fdb6",
+      "trial": "4addb806ff02228df6e7459b2c638ea80c9f2d806b4373dd7048bb3e800e019c",
+      "starts": 750,
+      "losses": 0,
+      "direct": "f94b846a8335ac6bfd663fb1366eae8f2aa3bfa38cb5f1fdee52958457b4304e",
+      "probe": "f94b846a8335ac6bfd663fb1366eae8f2aa3bfa38cb5f1fdee52958457b4304e"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18315,
+      "slot": "finger1",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "9234a639f7b3628a33c7560f86eb1de71b86265cc20092f24e1910aecd901635"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "34badc95a4cd09fafa4a7f780553e0e2172db30df027c8567317318c793c4faf",
+      "trial": "87f5396444686a892c14e2c079970da8e2b37fbfebe1b559b809bfb29ca5255c",
+      "starts": 750,
+      "losses": 0,
+      "direct": "0388c45cc2f81640cf2eff85478dfd49bbed470495185133cc603f3a224ba156",
+      "probe": "0388c45cc2f81640cf2eff85478dfd49bbed470495185133cc603f3a224ba156"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18315,
+      "slot": "finger2",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "d52cfebf5835195e46917b736a4f7bbac78f2c7399ef1d366a44aadae4e40f3f"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "34badc95a4cd09fafa4a7f780553e0e2172db30df027c8567317318c793c4faf",
+      "trial": "92b55e4ecd8aaf9c2c12df50c880633f6dd6245d48b1fda46649cf286e10a9c9",
+      "starts": 750,
+      "losses": 0,
+      "direct": "999c4e23e7dc59ac4a73df7b27e7e259673c27e2510d4f8f6d5347cd7ee0c1e8",
+      "probe": "999c4e23e7dc59ac4a73df7b27e7e259673c27e2510d4f8f6d5347cd7ee0c1e8"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 273039,
+      "slot": "waist",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "64d8e1c7e1f4f94c7ddd5d6e4b23f21ce26792ab0a706baf1f91695e11d3ca3f"
+      },
+      "item": "7cfafd1bb87d8b58182cec017efd0064e7e5bc180b62cc48e1cdc771eab5897d",
+      "row": "41c4998f008050c92306a4a2115f5a89ce9ca651a1e53cf496161f4c671b15c5",
+      "trial": "2c32225e3841158f62a147a11233f401b7d71337ac59cd6c1a5ad13d13f47c5c",
+      "starts": 750,
+      "losses": 0,
+      "direct": "0e5c979e6c2f1b4fbfc48bc9530af5bcc44fc9259dd0700853b46b3b490d2367",
+      "probe": "0e5c979e6c2f1b4fbfc48bc9530af5bcc44fc9259dd0700853b46b3b490d2367"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 273053,
+      "slot": "main_hand",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "35617edcad638024bb3828f1b1d942ca36c84791596a3db607777c61d583a062"
+      },
+      "item": "ac2e3f12d37fc38706127b564438b5d6ef0ab37798e3effdf969edae60a5c0b6",
+      "row": "773c60f7a9762fe8502aedb5d4e9c0c44cb47b11cc493fbc18a292ec03b2bb37",
+      "trial": "04b8afe096d4a35ac11cb08c3f237d4b6f0fc17f7c426d3af2c649e6b64d2ef6",
+      "starts": 750,
+      "losses": 0,
+      "direct": "fbb802e0f3b786c73a998439c6e34053461aea658cc793921ecfa9e7c12285ee",
+      "probe": "fbb802e0f3b786c73a998439c6e34053461aea658cc793921ecfa9e7c12285ee"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276734,
+      "slot": "finger1",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "9234a639f7b3628a33c7560f86eb1de71b86265cc20092f24e1910aecd901635"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "7e7aa24fcbc4a01dc54f0af79d50d70a05dc1830ac1d50966931fe03b7359fca",
+      "trial": "4ba944b731b18ac30aea443f2bcedfa2fa81453e414fb14fde13d5fb35a69969",
+      "starts": 750,
+      "losses": 0,
+      "direct": "6711992711a9cf3a44e8ac1fcc4def633a621f275cfb6486b17e61739c12a3b1",
+      "probe": "6711992711a9cf3a44e8ac1fcc4def633a621f275cfb6486b17e61739c12a3b1"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276734,
+      "slot": "finger2",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "d52cfebf5835195e46917b736a4f7bbac78f2c7399ef1d366a44aadae4e40f3f"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "7e7aa24fcbc4a01dc54f0af79d50d70a05dc1830ac1d50966931fe03b7359fca",
+      "trial": "2ef38206d063f5526469ce677677968f525e94100f407f9c3d612786d24f9f84",
+      "starts": 750,
+      "losses": 0,
+      "direct": "19298bf496df863706bd4b418f308dbc4a5e77cf53dbf899c19ca94d621da5b6",
+      "probe": "19298bf496df863706bd4b418f308dbc4a5e77cf53dbf899c19ca94d621da5b6"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 6461,
+      "slot": "shoulders",
+      "hp5": 10,
+      "reference": {
+        "starts": 32,
+        "losses": 220,
+        "scores": "1d7ffbe52fc5b673657ad42ea61cfe1a3fc522e39e93c21c715842efdbd62be8"
+      },
+      "item": "fac09ee7a0ff88d8a5e5e2c32c9b98a73188b88128e1da891219aec14ed8fcd5",
+      "row": "8969eedb2c205ac901337542e544cf01a65a1688cad34ee3404cc4e1deff1111",
+      "trial": "1cef0913665621c3ddef46258e82b834acb7254b4788eee7c47451760764f402",
+      "starts": 750,
+      "losses": 9004,
+      "direct": "30c21f59e3abd7f64ca0cddeeed174ebaf71d3df5ccac22f959a3e8aab88935b",
+      "probe": "30c21f59e3abd7f64ca0cddeeed174ebaf71d3df5ccac22f959a3e8aab88935b"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 7684,
+      "slot": "shoulders",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 220,
+        "scores": "118087d6a90b57c1bea4cbb9873874130e49ffae1ef3a86e840b91de22799d7a"
+      },
+      "item": "9f2f7563d5e0f8b76f1ff4c9c2483ddd5da16e2d27aed6b1dfba026fb399dd93",
+      "row": "25ecead9871d586c8c5164d069cfd3cc2bbc95ff67e64549f1d16ed2f545c743",
+      "trial": "80f645effaaf7ffa74e141055123723a116cc8c8f44fb279616540714127836d",
+      "starts": 750,
+      "losses": 9000,
+      "direct": "96b28b1fea2ed3cd3ff1de7638f625079ec3ec44b23c7850812a70494683d1e9",
+      "probe": "96b28b1fea2ed3cd3ff1de7638f625079ec3ec44b23c7850812a70494683d1e9"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 9641,
+      "slot": "neck",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 223,
+        "scores": "89397b48f3ef67aaba27454d325b2c5ee1a5ee016c935504d814cd0928492d6d"
+      },
+      "item": "635193ddef3bc2800c2e4de4aeaf11a1d18a0d0c148beec16e4b4ea10299edb7",
+      "row": "2623954f99174799edacb4674e72cf43e0cac1ef7fa5c50dc441290ef69aa5dd",
+      "trial": "f38f18ea0ec00c93446f252f8445490157ab37f05c3431b9fa28f2b5aeb92179",
+      "starts": 750,
+      "losses": 9000,
+      "direct": "10d5d7a2f949354cb1b15fdc982e4583cdc0ff061e7d1b9c01d4bb6781d0df11",
+      "probe": "10d5d7a2f949354cb1b15fdc982e4583cdc0ff061e7d1b9c01d4bb6781d0df11"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 14149,
+      "slot": "back",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 222,
+        "scores": "d155511396ddd520a8aa41fac7621cc5015991672135e63cb8cacf41cee95dfe"
+      },
+      "item": "b40d9f607ec078cca584aa48fb6cc2dc3bcb0565ed1f966679b1adfbf75d7274",
+      "row": "4134bc11bd28d756bd67f1a665973702dad07a59db3b7f1cf23693893de3fdb6",
+      "trial": "24e8b408ad8ea2bd9b717f9c898ec005b67eedc30531bc6a6d495fa37765b117",
+      "starts": 750,
+      "losses": 9001,
+      "direct": "3292ae26ff6c7f93e43968bd92974aee831f4d6e93fecdf8f1816df4ab3944ba",
+      "probe": "3292ae26ff6c7f93e43968bd92974aee831f4d6e93fecdf8f1816df4ab3944ba"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18315,
+      "slot": "finger1",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 224,
+        "scores": "1f56b77430a16bba4d41af257562740971fae9bb66212f0668e90c0ab92089c5"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "34badc95a4cd09fafa4a7f780553e0e2172db30df027c8567317318c793c4faf",
+      "trial": "f7c35d86c949738dbc749a93308380689210ee5b40ace9ad32f09b58a14de476",
+      "starts": 750,
+      "losses": 9000,
+      "direct": "2fecad675f9937cd9c8f9f4c1412b296ebd1867eee1b24ea1392bcc9a0e138f2",
+      "probe": "2fecad675f9937cd9c8f9f4c1412b296ebd1867eee1b24ea1392bcc9a0e138f2"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18315,
+      "slot": "finger2",
+      "hp5": 12,
+      "reference": {
+        "starts": 32,
+        "losses": 222,
+        "scores": "7665b5d715bb6f5889a5633bc20e6dfa5edec65f67af4ea20906be153ccf28f1"
+      },
+      "item": "16822dcfc8996b09c728aeae81dfa2aa81df532c16ff6674faa8661059bda593",
+      "row": "34badc95a4cd09fafa4a7f780553e0e2172db30df027c8567317318c793c4faf",
+      "trial": "d183be5c697ef8a9de5305e70fbb9f67469883017a10961ebc443b5b9bc8d67d",
+      "starts": 750,
+      "losses": 9001,
+      "direct": "434dabc57ec8b002f064315c48c190cd3b605e1682a97777a7ee5f3471bf14d3",
+      "probe": "434dabc57ec8b002f064315c48c190cd3b605e1682a97777a7ee5f3471bf14d3"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 273039,
+      "slot": "waist",
+      "hp5": 5,
+      "reference": {
+        "starts": 32,
+        "losses": 219,
+        "scores": "1f64244b8a56e6748e986b042f89f21fd3dd5f4fa96eab870138b8a7b766706f"
+      },
+      "item": "7cfafd1bb87d8b58182cec017efd0064e7e5bc180b62cc48e1cdc771eab5897d",
+      "row": "41c4998f008050c92306a4a2115f5a89ce9ca651a1e53cf496161f4c671b15c5",
+      "trial": "bba9fa65ae5fdb4a2471c05853e88718f88b7b1d56ed05bc1f4379fc38ead877",
+      "starts": 750,
+      "losses": 9000,
+      "direct": "18186a9a6474ae134aca6ebd08e3bc5218e6df089b37dda28c5ddd742da2f981",
+      "probe": "18186a9a6474ae134aca6ebd08e3bc5218e6df089b37dda28c5ddd742da2f981"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 273053,
+      "slot": "main_hand",
+      "hp5": 8,
+      "reference": {
+        "starts": 32,
+        "losses": 204,
+        "scores": "dc5d156e121d79b17e67a2fb984dc6b1bf6c0e1c2b397173d7316db78018890e"
+      },
+      "item": "ac2e3f12d37fc38706127b564438b5d6ef0ab37798e3effdf969edae60a5c0b6",
+      "row": "773c60f7a9762fe8502aedb5d4e9c0c44cb47b11cc493fbc18a292ec03b2bb37",
+      "trial": "89d475b54e02ac2e67f4c23bcc3240a380a935880f14fd07fb5916e15c6677de",
+      "starts": 750,
+      "losses": 9221,
+      "direct": "4b343bed1a0920e330a8e50b748a42ee65f907e076b06401f1acdcd96e5da279",
+      "probe": "4b343bed1a0920e330a8e50b748a42ee65f907e076b06401f1acdcd96e5da279"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 276734,
+      "slot": "finger1",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 223,
+        "scores": "1f56b77430a16bba4d41af257562740971fae9bb66212f0668e90c0ab92089c5"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "7e7aa24fcbc4a01dc54f0af79d50d70a05dc1830ac1d50966931fe03b7359fca",
+      "trial": "ed17a20014725ab19d7c48dcefdd3ace6361a45f8a0bc29cfcfec72459174914",
+      "starts": 750,
+      "losses": 9000,
+      "direct": "083f4d3d7b7e353fa33b1323e6eb524f1a1737107eef9c4962a1d68ec1299a3d",
+      "probe": "083f4d3d7b7e353fa33b1323e6eb524f1a1737107eef9c4962a1d68ec1299a3d"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 276734,
+      "slot": "finger2",
+      "hp5": 9,
+      "reference": {
+        "starts": 32,
+        "losses": 222,
+        "scores": "7665b5d715bb6f5889a5633bc20e6dfa5edec65f67af4ea20906be153ccf28f1"
+      },
+      "item": "7f1cd4b6ea872e3faeca7009bfc7ca298f59d3df302404ae680caa2539a81a7f",
+      "row": "7e7aa24fcbc4a01dc54f0af79d50d70a05dc1830ac1d50966931fe03b7359fca",
+      "trial": "e06510e7fedcb638651b1f83d232a782d4068c9e1ce65db1530d72e9ca0fd6ad",
+      "starts": 750,
+      "losses": 9001,
+      "direct": "1ee2981984e1fc655df865362b5eb283a8799b5821d0f7cd0d99d24f6025f4ce",
+      "probe": "1ee2981984e1fc655df865362b5eb283a8799b5821d0f7cd0d99d24f6025f4ce"
+    }
+  ],
+  "skipped": [
+    [
+      "hunter-marksmanship",
+      1447,
+      "finger1",
+      "Conditional effect or set"
+    ],
+    [
+      "hunter-marksmanship",
+      1447,
+      "finger2",
+      "Conditional effect or set"
+    ],
+    [
+      "hunter-marksmanship",
+      18353,
+      "main_hand",
+      "StatBonusArmor has no verified market conversion for spec"
+    ],
+    [
+      "hunter-marksmanship",
+      274598,
+      "off_hand",
+      "Baseline violates weapon or unique-equipped restrictions"
+    ],
+    [
+      "paladin-retribution",
+      1447,
+      "finger1",
+      "Conditional effect or set"
+    ],
+    [
+      "paladin-retribution",
+      1447,
+      "finger2",
+      "Conditional effect or set"
+    ],
+    [
+      "paladin-retribution",
+      6320,
+      "off_hand",
+      "Incompatible native control"
+    ],
+    [
+      "priest-shadow",
+      1447,
+      "finger1",
+      "Conditional effect or set"
+    ],
+    [
+      "priest-shadow",
+      1447,
+      "finger2",
+      "Conditional effect or set"
+    ],
+    [
+      "priest-shadow",
+      6910,
+      "legs",
+      "Unverified set definition or equipment"
+    ],
+    [
+      "priest-shadow",
+      18353,
+      "main_hand",
+      "StatBonusArmor has no verified market conversion for spec"
+    ],
+    [
+      "warlock-destruction",
+      1447,
+      "finger1",
+      "Conditional effect or set"
+    ],
+    [
+      "warlock-destruction",
+      1447,
+      "finger2",
+      "Conditional effect or set"
+    ],
+    [
+      "warlock-destruction",
+      6910,
+      "legs",
+      "Unverified set definition or equipment"
+    ],
+    [
+      "warlock-destruction",
+      18353,
+      "main_hand",
+      "Incompatible native control"
+    ]
+  ]
+}

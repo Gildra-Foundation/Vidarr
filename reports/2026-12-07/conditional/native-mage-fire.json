@@ -1,0 +1,186 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "mage-fire",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 229.21171985038822,
+      "direct": "ef3fb0079ee8669fbbaa9a46716866b42cebafd6618f09b330cd27fed2021c20",
+      "probe": "ef3fb0079ee8669fbbaa9a46716866b42cebafd6618f09b330cd27fed2021c20",
+      "observed": "ef3fb0079ee8669fbbaa9a46716866b42cebafd6618f09b330cd27fed2021c20"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 223.16754359813712,
+      "direct": "a32a9beb5e004e6dba4e415c659ed79aeba904daed67d089a419f165609417db",
+      "probe": "a32a9beb5e004e6dba4e415c659ed79aeba904daed67d089a419f165609417db",
+      "observed": "a32a9beb5e004e6dba4e415c659ed79aeba904daed67d089a419f165609417db"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 223.16754359813712,
+      "direct": "b54207fed23349173d0472e47cdd07ca4449115e683140ecb25ea249657db451",
+      "probe": "b54207fed23349173d0472e47cdd07ca4449115e683140ecb25ea249657db451",
+      "observed": "b54207fed23349173d0472e47cdd07ca4449115e683140ecb25ea249657db451"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 223.16754359813712,
+      "direct": "ad8f6e9ab0d7163ef90a83265f5decd94fbe411f31ccbd7f1e54228297ec296e",
+      "probe": "ad8f6e9ab0d7163ef90a83265f5decd94fbe411f31ccbd7f1e54228297ec296e",
+      "observed": "ad8f6e9ab0d7163ef90a83265f5decd94fbe411f31ccbd7f1e54228297ec296e"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 231.68433740812725,
+      "direct": "e5035f3b38348da424cfff54119528d6ff8b06026547c8c573278606591a09e4",
+      "probe": "e5035f3b38348da424cfff54119528d6ff8b06026547c8c573278606591a09e4",
+      "observed": "e5035f3b38348da424cfff54119528d6ff8b06026547c8c573278606591a09e4"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 223.16754359813712,
+      "direct": "1f754770fd8e6c1e7268b4c205d16a0b84d2f196ecbfd69150cd0df886f041af",
+      "probe": "1f754770fd8e6c1e7268b4c205d16a0b84d2f196ecbfd69150cd0df886f041af",
+      "observed": "1f754770fd8e6c1e7268b4c205d16a0b84d2f196ecbfd69150cd0df886f041af"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 223.16754359813712,
+      "direct": "a16fa393bfb1b80936f0859d927df4bdd52a0b861cb9d5495e965ad4962eab08",
+      "probe": "a16fa393bfb1b80936f0859d927df4bdd52a0b861cb9d5495e965ad4962eab08",
+      "observed": "a16fa393bfb1b80936f0859d927df4bdd52a0b861cb9d5495e965ad4962eab08"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 223.16754359813712,
+      "direct": "26bbaa6e24d0f496caaf9293cd6e8409f5e06fbde6e048a528dad160f5508edb",
+      "probe": "26bbaa6e24d0f496caaf9293cd6e8409f5e06fbde6e048a528dad160f5508edb",
+      "observed": "26bbaa6e24d0f496caaf9293cd6e8409f5e06fbde6e048a528dad160f5508edb"
+    }
+  ]
+}

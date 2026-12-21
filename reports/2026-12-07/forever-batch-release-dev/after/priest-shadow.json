@@ -1,0 +1,95 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "97e4b5a693337d2ae1b63bd9c90c7d1a77a068ae",
+  "mode": "full",
+  "slots": [
+    4
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 810.2928646503314,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Chest",
+        "item": {
+          "id": 273044
+        },
+        "name": "Violet Sorcerer's Robes",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "city-of-dalaran",
+            "kind": "dungeon",
+            "zone": "City of Dalaran",
+            "zoneId": 16544,
+            "boss": "Arcanic Enigma",
+            "npcId": 246016,
+            "evidence": "https://azeroth.wiki/forever/items/violet-sorcerer-s-robes"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 816.680943044332,
+    "gain": 6.388078394000672,
+    "gainPerGold": null,
+    "gainStandardError": 0.11217246126782082
+  },
+  "native": {
+    "unmodeledUtilitySpells": [
+      12685
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 379.76131608092584,
+    "dps": 395.55754232130874,
+    "gain": 15.79622624038287,
+    "standardError": 0.12161563945760152,
+    "changes": {
+      "chest": 273044
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "chest"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "city-of-dalaran"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

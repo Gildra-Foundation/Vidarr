@@ -1,0 +1,216 @@
+{
+  "scope": "Completed worker responses from the first 180 seconds of the full baseline at 53cafc018. Only 750-iteration requests with three explicitly bought 115804 gems. Preserve all other input bytes and group by raw score equality for diagnostic purposes. Scalar equality is not a proof of equivalence. Interrupted/inflight and future full-search work excluded.",
+  "counts": {
+    "measured": 33,
+    "contextFamilies": 3,
+    "differentOutcomesWithinGroups": 8
+  },
+  "groups": {
+    "92f19f0cb2edb3167b8c26af7d8dc53a89a95e4255914523b231f05e5c302078": [
+      {
+        "feet": 7962,
+        "chest": 7956,
+        "dps": 183727.99365605193,
+        "error": 246.83299569280535
+      },
+      {
+        "feet": 7962,
+        "chest": 0,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7963,
+        "chest": 0,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7963,
+        "chest": 7985,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7963,
+        "chest": 7986,
+        "dps": 183923.7514683457,
+        "error": 247.05648591216243
+      },
+      {
+        "feet": 7963,
+        "chest": 7987,
+        "dps": 184588.9969382431,
+        "error": 247.94593891486252
+      },
+      {
+        "feet": 0,
+        "chest": 7956,
+        "dps": 183727.99365605193,
+        "error": 246.83299569280535
+      },
+      {
+        "feet": 0,
+        "chest": 7984,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 0,
+        "chest": 7957,
+        "dps": 184116.07457755404,
+        "error": 247.3332494688272
+      },
+      {
+        "feet": 0,
+        "chest": 8012,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 0,
+        "chest": 8013,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7962,
+        "chest": 7984,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7962,
+        "chest": 7957,
+        "dps": 184116.07457755404,
+        "error": 247.3332494688272
+      },
+      {
+        "feet": 7962,
+        "chest": 8012,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7962,
+        "chest": 8013,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7962,
+        "chest": 7985,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7962,
+        "chest": 7986,
+        "dps": 183923.7514683457,
+        "error": 247.05648591216243
+      },
+      {
+        "feet": 7962,
+        "chest": 7987,
+        "dps": 184588.9969382431,
+        "error": 247.94593891486252
+      },
+      {
+        "feet": 7963,
+        "chest": 7956,
+        "dps": 183727.99365605193,
+        "error": 246.83299569280535
+      },
+      {
+        "feet": 7963,
+        "chest": 7984,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7963,
+        "chest": 7957,
+        "dps": 184116.07457755404,
+        "error": 247.3332494688272
+      },
+      {
+        "feet": 7963,
+        "chest": 8012,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 7963,
+        "chest": 8013,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 0,
+        "chest": 7985,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 0,
+        "chest": 0,
+        "dps": 182213.1917857131,
+        "error": 244.8428020518806
+      },
+      {
+        "feet": 0,
+        "chest": 7986,
+        "dps": 183923.7514683457,
+        "error": 247.05648591216243
+      },
+      {
+        "feet": 0,
+        "chest": 7987,
+        "dps": 184588.9969382431,
+        "error": 247.94593891486252
+      }
+    ],
+    "3b30078a44ae89e7dd0d4bb24d3a236f910c49b3d0b6d7683bb5b60072cea848": [
+      {
+        "feet": 0,
+        "chest": 0,
+        "dps": 182136.55485504787,
+        "error": 244.81763615835814
+      },
+      {
+        "feet": 0,
+        "chest": 8012,
+        "dps": 182136.55485504787,
+        "error": 244.81763615835814
+      },
+      {
+        "feet": 0,
+        "chest": 8013,
+        "dps": 182136.55485504787,
+        "error": 244.81763615835814
+      },
+      {
+        "feet": 0,
+        "chest": 7986,
+        "dps": 183845.9801331593,
+        "error": 247.0289998303809
+      },
+      {
+        "feet": 7962,
+        "chest": 0,
+        "dps": 182136.55485504787,
+        "error": 244.81763615835814
+      }
+    ],
+    "e595c5ff637ded2be76cce9303a508cb7bdc9e9a87fefbdffe80ab68758cbd1e": [
+      {
+        "feet": 7963,
+        "chest": 0,
+        "dps": 181965.71198315456,
+        "error": 242.16945978218487
+      }
+    ]
+  },
+  "rawFile": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/weapon-spellpower.5ONYQADR/combined-enhanced.native.jsonl",
+  "rawDigest": "8480e6a2143e005590ea406362265d55863cbf981174f98ea3117a6d812aa82b"
+}

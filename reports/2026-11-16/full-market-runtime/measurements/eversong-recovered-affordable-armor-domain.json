@@ -1,0 +1,107 @@
+{
+  "engine": "18428cd",
+  "input": "Restored official Nov 18 Eversong item references, cab120089 full discovery checkpoint, 2237 admitted physical lots, 3463 placements (remaining eligibility unknowns outside this restricted lower bound).",
+  "budgetCopper": 100000000,
+  "inputs": {
+    "BACK": 42,
+    "CHEST": 29,
+    "FEET": 33,
+    "HANDS": 28,
+    "HEAD": 22,
+    "LEGS": 31,
+    "NECK": 49,
+    "SHOULDER": 22,
+    "WAIST": 32,
+    "WRIST": 36
+  },
+  "selection": "Choose just the lowest-priced physical representative for each distinct item ID in each of ten single-position armor/jewelry slots. Non-crafted, no set, unique or equip-category restriction, no item effect or required profession, verified engine metadata and nonzero applied stats. Exclude originally worn IDs. Every included option passed the actual loadout and cost validators. No selected lot or ID is shared between slots. Other six slots are retained; no enhancement purchase.",
+  "nonemptyPerSlot": {
+    "rawChoices": 953179896582144,
+    "affordablePhysicalReceipts": 42422363858803,
+    "unaffordable": 910757532723341
+  },
+  "optionalPurchase": {
+    "rawChoices": 1314491989536000,
+    "affordablePhysicalReceipts": 75914707483068,
+    "unaffordable": 1238577282052932
+  },
+  "countProof": {
+    "method": "Multiple-choice budget DP in 100-copper units (exact gcd for every physical lot and budget). An extra independent 3-slot brute force cross-check verifies the recurrence and boundaries. Counts are receipts, not SimC calls or unique DPS.",
+    "testSlots": [
+      "BACK",
+      "CHEST",
+      "FEET"
+    ],
+    "raw3Slots": [
+      40194,
+      43860
+    ],
+    "valid3Slots": [
+      30722,
+      33993
+    ],
+    "residues3Slots": 16147
+  },
+  "rawStatWidth": {
+    "minimumDistinctAffordableVectors": 1000003,
+    "modulus": 1000003,
+    "meaning": "All ten marked slots purchased, six other slots fixed. All 46 native applied-stat coordinates are combined without rounding. This is a count bound on distinct summed item stats, not on simulation output or on the number of fights required.",
+    "proof": "Project each integer vector using fixed coefficients modulo the stated prime. Compute exact minimum achievable receipt price for each residue with one local purchase per slot. Every counted residue has a witness under the original budget. Two projected differences imply different original vectors. Collisions only lower the bound.",
+    "coefficients": [
+      81032,
+      74289,
+      592891,
+      908673,
+      763007,
+      570976,
+      523138,
+      316264,
+      753061,
+      833033,
+      207143,
+      921182,
+      754982,
+      383012,
+      394528,
+      321689,
+      68439,
+      132211,
+      359234,
+      90141,
+      572795,
+      121193,
+      44590,
+      180102,
+      412137,
+      603706,
+      389337,
+      498667,
+      638115,
+      989937,
+      598953,
+      201587,
+      450269,
+      491767,
+      563307,
+      214943,
+      335112,
+      128625,
+      968310,
+      633932,
+      891330,
+      40925,
+      354188,
+      61925,
+      149709,
+      335185
+    ]
+  },
+  "scratch": "outputs/full-market-runtime/private-replay/requested-slot-product/fixed-target-domains.q4JVPJ",
+  "twoPurchasedWeapons": {
+    "source": "eversong-recovered-weapon-receipts.json",
+    "method": "Take the canonical cheapest legal receipt for each of 131,684 ordered native weapon group pairs; honor the original price and number of copies. Weapon lots and IDs are disjoint from these ten armor-slot families. Each armor alternative has no unique, category or crafting restriction, and can only remove constraints of the originally worn piece. Convolve the weapon price histogram with exact cumulative counts of the independent armor purchases at the remaining budget. The other four slots stay worn, and there are no enchant or gem purchases.",
+    "allTenArmorSlotsPurchased": "1964190004463318367",
+    "anyOfTenArmorSlotsPurchased": "3710099974444898439",
+    "meaning": "Feasible receipts before a further proof of equivalence or dominance; distinct DPS and calls cannot be inferred from this count."
+  }
+}

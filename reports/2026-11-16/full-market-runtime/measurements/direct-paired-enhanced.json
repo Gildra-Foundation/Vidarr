@@ -1,0 +1,66 @@
+[
+  {
+    "pair": "paired-1",
+    "mode": "control-small",
+    "cache": "cold",
+    "battles": 461,
+    "seconds": 153.41837015200002,
+    "combatCpu": 257.990407
+  },
+  {
+    "pair": "paired-1",
+    "mode": "control-small",
+    "cache": "warm",
+    "battles": 0,
+    "seconds": 2.355103132000018,
+    "combatCpu": 0
+  },
+  {
+    "pair": "paired-1",
+    "mode": "product-small",
+    "cache": "cold",
+    "battles": 461,
+    "seconds": 154.546867134,
+    "combatCpu": 256.93378300000006
+  },
+  {
+    "pair": "paired-1",
+    "mode": "product-small",
+    "cache": "warm",
+    "battles": 0,
+    "seconds": 2.220465736999991,
+    "combatCpu": 0
+  },
+  {
+    "pair": "paired-2",
+    "mode": "control-small",
+    "cache": "cold",
+    "battles": 461,
+    "seconds": 228.973653896,
+    "combatCpu": 323.495441
+  },
+  {
+    "pair": "paired-2",
+    "mode": "control-small",
+    "cache": "warm",
+    "battles": 0,
+    "seconds": 3.296005321000004,
+    "combatCpu": 0
+  },
+  {
+    "pair": "paired-2",
+    "mode": "product-small",
+    "cache": "cold",
+    "battles": 461,
+    "seconds": 201.963301598,
+    "combatCpu": 336.5009289999999
+  },
+  {
+    "pair": "paired-2",
+    "mode": "product-small",
+    "cache": "warm",
+    "battles": 0,
+    "seconds": 2.735505749999982,
+    "combatCpu": 0
+  }
+]

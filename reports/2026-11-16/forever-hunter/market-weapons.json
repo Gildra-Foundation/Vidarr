@@ -1,0 +1,7582 @@
+[
+  {
+    "cost": 26498,
+    "lot": 317926755,
+    "payload": {
+      "id": 2098,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 4549
+        }
+      ]
+    },
+    "base": 2098,
+    "suffix": 0,
+    "item": {
+      "id": 1000000,
+      "name": "Double-barreled Shotgun",
+      "requiredLevel": 22,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "agility": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 21,
+      "weaponDamageMax": 40
+    }
+  },
+  {
+    "cost": 662500,
+    "lot": 311444795,
+    "payload": {
+      "id": 2099,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 2099,
+    "suffix": 0,
+    "item": {
+      "id": 1000001,
+      "name": "Dwarven Hand Cannon",
+      "requiredLevel": 53,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [
+        "Chance on hit: Blasts a target for 39 to 59 Fire damage."
+      ],
+      "weaponSpeed": 2.9,
+      "weaponDamageMin": 66,
+      "weaponDamageMax": 124,
+      "foreverPpm": 4,
+      "rangedAutoOnly": false
+    }
+  },
+  {
+    "cost": 605000,
+    "lot": 319043614,
+    "payload": {
+      "id": 2100
+    },
+    "base": 2100,
+    "suffix": 0,
+    "item": {
+      "id": 1000002,
+      "name": "Precisely Calibrated Boomstick",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 7,
+        "meleeCrit": 0.5,
+        "rangedCrit": 0.5,
+        "spellCrit": 0.5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 52,
+      "weaponDamageMax": 98
+    }
+  },
+  {
+    "cost": 7994,
+    "lot": 315076869,
+    "payload": {
+      "id": 2504,
+      "context": 14
+    },
+    "base": 2504,
+    "suffix": 0,
+    "item": {
+      "id": 1000003,
+      "name": "Worn Shortbow",
+      "requiredLevel": 1,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 2,
+      "weaponDamageMax": 5
+    }
+  },
+  {
+    "cost": 4037,
+    "lot": 316320856,
+    "payload": {
+      "id": 2505,
+      "context": 14
+    },
+    "base": 2505,
+    "suffix": 0,
+    "item": {
+      "id": 1000004,
+      "name": "Polished Shortbow",
+      "requiredLevel": 1,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2,
+      "weaponDamageMin": 2,
+      "weaponDamageMax": 5
+    }
+  },
+  {
+    "cost": 789,
+    "lot": 317378336,
+    "payload": {
+      "id": 2506,
+      "context": 14
+    },
+    "base": 2506,
+    "suffix": 0,
+    "item": {
+      "id": 1000005,
+      "name": "Hornwood Recurve Bow",
+      "requiredLevel": 3,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.1,
+      "weaponDamageMin": 3,
+      "weaponDamageMax": 7
+    }
+  },
+  {
+    "cost": 1500,
+    "lot": 316718332,
+    "payload": {
+      "id": 2507,
+      "context": 14
+    },
+    "base": 2507,
+    "suffix": 0,
+    "item": {
+      "id": 1000006,
+      "name": "Laminated Recurve Bow",
+      "requiredLevel": 11,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 10,
+      "weaponDamageMax": 20
+    }
+  },
+  {
+    "cost": 900,
+    "lot": 312301479,
+    "payload": {
+      "id": 2508,
+      "context": 75
+    },
+    "base": 2508,
+    "suffix": 0,
+    "item": {
+      "id": 1000007,
+      "name": "Old Blunderbuss",
+      "requiredLevel": 1,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 2,
+      "weaponDamageMax": 5
+    }
+  },
+  {
+    "cost": 120,
+    "lot": 304938086,
+    "payload": {
+      "id": 2509,
+      "context": 14
+    },
+    "base": 2509,
+    "suffix": 0,
+    "item": {
+      "id": 1000008,
+      "name": "Ornate Blunderbuss",
+      "requiredLevel": 4,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 4,
+      "weaponDamageMax": 9
+    }
+  },
+  {
+    "cost": 9900,
+    "lot": 318806089,
+    "payload": {
+      "id": 2510,
+      "context": 14
+    },
+    "base": 2510,
+    "suffix": 0,
+    "item": {
+      "id": 1000009,
+      "name": "Solid Blunderbuss",
+      "requiredLevel": 1,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 3,
+      "weaponDamageMax": 6
+    }
+  },
+  {
+    "cost": 459998,
+    "lot": 318702880,
+    "payload": {
+      "id": 2824,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 2824,
+    "suffix": 0,
+    "item": {
+      "id": 1000010,
+      "name": "Hurricane",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [
+        "Chance on hit: Blasts a target for 6 to 10 Frost damage."
+      ],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 57,
+      "weaponDamageMax": 107,
+      "foreverPpm": 22.22222222222222,
+      "rangedAutoOnly": true
+    }
+  },
+  {
+    "cost": 698499,
+    "lot": 318307244,
+    "payload": {
+      "id": 2825
+    },
+    "base": 2825,
+    "suffix": 0,
+    "item": {
+      "id": 1000011,
+      "name": "Bow of Searing Arrows",
+      "requiredLevel": 37,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [
+        "Chance on hit: Blasts a target for 23 to 33 Fire damage."
+      ],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 47,
+      "weaponDamageMax": 88,
+      "foreverPpm": 4.9,
+      "rangedAutoOnly": false
+    }
+  },
+  {
+    "cost": 40000,
+    "lot": 318073131,
+    "payload": {
+      "id": 3021,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5246
+        }
+      ]
+    },
+    "base": 3021,
+    "suffix": 0,
+    "item": {
+      "id": 1000012,
+      "name": "Ranger Bow",
+      "requiredLevel": 20,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 23,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 1200,
+    "lot": 308016810,
+    "payload": {
+      "id": 3026,
+      "context": 14
+    },
+    "base": 3026,
+    "suffix": 0,
+    "item": {
+      "id": 1000013,
+      "name": "Reinforced Bow",
+      "requiredLevel": 16,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 11,
+      "weaponDamageMax": 22
+    }
+  },
+  {
+    "cost": 749,
+    "lot": 318878793,
+    "payload": {
+      "id": 3036
+    },
+    "base": 3036,
+    "suffix": 0,
+    "item": {
+      "id": 1000014,
+      "name": "Heavy Shortbow",
+      "requiredLevel": 10,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 10,
+      "weaponDamageMax": 20
+    }
+  },
+  {
+    "cost": 4820,
+    "lot": 317626012,
+    "payload": {
+      "id": 3037,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5247
+        }
+      ]
+    },
+    "base": 3037,
+    "suffix": 0,
+    "item": {
+      "id": 1000015,
+      "name": "Whipwood Recurve Bow",
+      "requiredLevel": 29,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 1.8,
+      "weaponDamageMin": 17,
+      "weaponDamageMax": 32
+    }
+  },
+  {
+    "cost": 1698,
+    "lot": 312490785,
+    "payload": {
+      "id": 3039,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5250
+        }
+      ]
+    },
+    "base": 3039,
+    "suffix": 0,
+    "item": {
+      "id": 1000016,
+      "name": "Short Ash Bow",
+      "requiredLevel": 18,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 2
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 12,
+      "weaponDamageMax": 23
+    }
+  },
+  {
+    "cost": 938,
+    "lot": 317757708,
+    "payload": {
+      "id": 3040
+    },
+    "base": 3040,
+    "suffix": 0,
+    "item": {
+      "id": 1000017,
+      "name": "Hunter's Muzzle Loader",
+      "requiredLevel": 14,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "rangedAttackPower": 5
+      },
+      "effects": [],
+      "weaponSpeed": 1.8,
+      "weaponDamageMin": 9,
+      "weaponDamageMax": 18
+    }
+  },
+  {
+    "cost": 3865,
+    "lot": 308956341,
+    "payload": {
+      "id": 3041
+    },
+    "base": 3041,
+    "suffix": 0,
+    "item": {
+      "id": 1000018,
+      "name": "\"Mage-Eye\" Blunderbuss",
+      "requiredLevel": 26,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 46
+    }
+  },
+  {
+    "cost": 4575,
+    "lot": 317668371,
+    "payload": {
+      "id": 3042,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5247
+        }
+      ]
+    },
+    "base": 3042,
+    "suffix": 0,
+    "item": {
+      "id": 1000019,
+      "name": "BKP \"Sparrow\" Smallbore",
+      "requiredLevel": 28,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 15,
+      "weaponDamageMax": 30
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 318883892,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12718
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5255
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12718,
+    "item": {
+      "id": 1000020,
+      "name": "Sniper Rifle of the Eagle",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 314403518,
+    "payload": {
+      "id": 3430,
+      "context": 11,
+      "bonus_lists": [
+        12719
+      ]
+    },
+    "base": 3430,
+    "suffix": 12719,
+    "item": {
+      "id": 1000021,
+      "name": "Sniper Rifle of the Whale",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11298,
+    "lot": 305684390,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12720
+      ]
+    },
+    "base": 3430,
+    "suffix": 12720,
+    "item": {
+      "id": 1000022,
+      "name": "Sniper Rifle of the Owl",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 19000,
+    "lot": 317155428,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12721
+      ]
+    },
+    "base": 3430,
+    "suffix": 12721,
+    "item": {
+      "id": 1000023,
+      "name": "Sniper Rifle of the Monkey",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 316210333,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12723
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5255
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12723,
+    "item": {
+      "id": 1000024,
+      "name": "Sniper Rifle of the Gorilla",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 20000,
+    "lot": 315819266,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12724
+      ]
+    },
+    "base": 3430,
+    "suffix": 12724,
+    "item": {
+      "id": 1000025,
+      "name": "Sniper Rifle of the Falcon",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 318255146,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12725
+      ]
+    },
+    "base": 3430,
+    "suffix": 12725,
+    "item": {
+      "id": 1000026,
+      "name": "Sniper Rifle of the Boar",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 20000,
+    "lot": 318272573,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12726
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5255
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12726,
+    "item": {
+      "id": 1000027,
+      "name": "Sniper Rifle of the Wolf",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 23374,
+    "lot": 316938238,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12727
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12727,
+    "item": {
+      "id": 1000028,
+      "name": "Sniper Rifle of the Tiger",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "agility": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 319037801,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12728
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12728,
+    "item": {
+      "id": 1000029,
+      "name": "Sniper Rifle of Agility",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 6
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 44100,
+    "lot": 315524360,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12729
+      ]
+    },
+    "base": 3430,
+    "suffix": 12729,
+    "item": {
+      "id": 1000030,
+      "name": "Sniper Rifle of Intellect",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 6
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 315787141,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12730
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5253
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12730,
+    "item": {
+      "id": 1000031,
+      "name": "Sniper Rifle of Spirit",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 6
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11298,
+    "lot": 309056905,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12732
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5255
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12732,
+    "item": {
+      "id": 1000032,
+      "name": "Sniper Rifle of Strength",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 6
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 20000,
+    "lot": 318302577,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12733
+      ]
+    },
+    "base": 3430,
+    "suffix": 12733,
+    "item": {
+      "id": 1000033,
+      "name": "Sniper Rifle of Power",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 12,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 314586484,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12736
+      ]
+    },
+    "base": 3430,
+    "suffix": 12736,
+    "item": {
+      "id": 1000034,
+      "name": "Sniper Rifle of Defense",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 19000,
+    "lot": 317960961,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12740
+      ]
+    },
+    "base": 3430,
+    "suffix": 12740,
+    "item": {
+      "id": 1000035,
+      "name": "Sniper Rifle of Arcane Protection",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "arcaneResistance": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 29974,
+    "lot": 315992015,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12742
+      ]
+    },
+    "base": 3430,
+    "suffix": 12742,
+    "item": {
+      "id": 1000036,
+      "name": "Sniper Rifle of Frost Protection",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "frostResistance": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 315468260,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12743
+      ]
+    },
+    "base": 3430,
+    "suffix": 12743,
+    "item": {
+      "id": 1000037,
+      "name": "Sniper Rifle of Nature Protection",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "natureResistance": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 11295,
+    "lot": 318961878,
+    "payload": {
+      "id": 3430,
+      "bonus_lists": [
+        12751
+      ]
+    },
+    "base": 3430,
+    "suffix": 12751,
+    "item": {
+      "id": 1000038,
+      "name": "Sniper Rifle of the Bandit",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 4,
+        "attackPower": 5,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 42874,
+    "lot": 318999079,
+    "payload": {
+      "id": 3430,
+      "context": 1,
+      "bonus_lists": [
+        12752
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5253
+        }
+      ]
+    },
+    "base": 3430,
+    "suffix": 12752,
+    "item": {
+      "id": 1000039,
+      "name": "Sniper Rifle of the Beast",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 2,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 3,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 8899,
+    "lot": 311787440,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12719
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6326
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12719,
+    "item": {
+      "id": 1000040,
+      "name": "Trueshot Bow of the Whale",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 3,
+        "spirit": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 8798,
+    "lot": 317196705,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12720
+      ]
+    },
+    "base": 4087,
+    "suffix": 12720,
+    "item": {
+      "id": 1000041,
+      "name": "Trueshot Bow of the Owl",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 3,
+        "spirit": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 18888,
+    "lot": 318957284,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12721
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5245
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12721,
+    "item": {
+      "id": 1000042,
+      "name": "Trueshot Bow of the Monkey",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "stamina": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 9000,
+    "lot": 306537857,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12723
+      ]
+    },
+    "base": 4087,
+    "suffix": 12723,
+    "item": {
+      "id": 1000043,
+      "name": "Trueshot Bow of the Gorilla",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "intellect": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 8798,
+    "lot": 317205317,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12725
+      ]
+    },
+    "base": 4087,
+    "suffix": 12725,
+    "item": {
+      "id": 1000044,
+      "name": "Trueshot Bow of the Boar",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "spirit": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 9899,
+    "lot": 318854589,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12726
+      ]
+    },
+    "base": 4087,
+    "suffix": 12726,
+    "item": {
+      "id": 1000045,
+      "name": "Trueshot Bow of the Wolf",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "spirit": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 30000,
+    "lot": 317594670,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12727
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6326
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12727,
+    "item": {
+      "id": 1000046,
+      "name": "Trueshot Bow of the Tiger",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "agility": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 60000,
+    "lot": 318440583,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12728
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5247
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12728,
+    "item": {
+      "id": 1000047,
+      "name": "Trueshot Bow of Agility",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 9000,
+    "lot": 304158497,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12730
+      ]
+    },
+    "base": 4087,
+    "suffix": 12730,
+    "item": {
+      "id": 1000048,
+      "name": "Trueshot Bow of Spirit",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 9898,
+    "lot": 318558912,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12731
+      ]
+    },
+    "base": 4087,
+    "suffix": 12731,
+    "item": {
+      "id": 1000049,
+      "name": "Trueshot Bow of Stamina",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 8745,
+    "lot": 317342772,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12733
+      ]
+    },
+    "base": 4087,
+    "suffix": 12733,
+    "item": {
+      "id": 1000050,
+      "name": "Trueshot Bow of Power",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 10,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 9320,
+    "lot": 315745727,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12736
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5253
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12736,
+    "item": {
+      "id": 1000051,
+      "name": "Trueshot Bow of Defense",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 8745,
+    "lot": 318182500,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12742
+      ]
+    },
+    "base": 4087,
+    "suffix": 12742,
+    "item": {
+      "id": 1000052,
+      "name": "Trueshot Bow of Frost Protection",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 3,
+        "frostResistance": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 8999,
+    "lot": 308952722,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12743
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6326
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12743,
+    "item": {
+      "id": 1000053,
+      "name": "Trueshot Bow of Nature Protection",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 3,
+        "natureResistance": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 8745,
+    "lot": 318550401,
+    "payload": {
+      "id": 4087,
+      "context": 1,
+      "bonus_lists": [
+        12744
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6326
+        }
+      ]
+    },
+    "base": 4087,
+    "suffix": 12744,
+    "item": {
+      "id": 1000054,
+      "name": "Trueshot Bow of Shadow Protection",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 3,
+        "shadowResistance": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 23332,
+    "lot": 318719520,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12751
+      ]
+    },
+    "base": 4087,
+    "suffix": 12751,
+    "item": {
+      "id": 1000055,
+      "name": "Trueshot Bow of the Bandit",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 4,
+        "attackPower": 4,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 38798,
+    "lot": 317973477,
+    "payload": {
+      "id": 4087,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 4087,
+    "suffix": 12752,
+    "item": {
+      "id": 1000056,
+      "name": "Trueshot Bow of the Beast",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 2,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 1.9,
+      "weaponDamageMin": 24,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 24400,
+    "lot": 316356921,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12719
+      ]
+    },
+    "base": 4089,
+    "suffix": 12719,
+    "item": {
+      "id": 1000057,
+      "name": "Ricochet Blunderbuss of the Whale",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 23500,
+    "lot": 317704437,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12720
+      ]
+    },
+    "base": 4089,
+    "suffix": 12720,
+    "item": {
+      "id": 1000058,
+      "name": "Ricochet Blunderbuss of the Owl",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 23500,
+    "lot": 318207103,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12721
+      ]
+    },
+    "base": 4089,
+    "suffix": 12721,
+    "item": {
+      "id": 1000059,
+      "name": "Ricochet Blunderbuss of the Monkey",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 318733102,
+    "payload": {
+      "id": 4089,
+      "context": 1,
+      "bonus_lists": [
+        12722
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6061
+        }
+      ]
+    },
+    "base": 4089,
+    "suffix": 12722,
+    "item": {
+      "id": 1000060,
+      "name": "Ricochet Blunderbuss of the Bear",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 318376062,
+    "payload": {
+      "id": 4089,
+      "context": 1,
+      "bonus_lists": [
+        12724
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 4089,
+    "suffix": 12724,
+    "item": {
+      "id": 1000061,
+      "name": "Ricochet Blunderbuss of the Falcon",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 23500,
+    "lot": 318323333,
+    "payload": {
+      "id": 4089,
+      "context": 1,
+      "bonus_lists": [
+        12726
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 4089,
+    "suffix": 12726,
+    "item": {
+      "id": 1000062,
+      "name": "Ricochet Blunderbuss of the Wolf",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 24400,
+    "lot": 316109588,
+    "payload": {
+      "id": 4089,
+      "context": 1,
+      "bonus_lists": [
+        12727
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6061
+        }
+      ]
+    },
+    "base": 4089,
+    "suffix": 12727,
+    "item": {
+      "id": 1000063,
+      "name": "Ricochet Blunderbuss of the Tiger",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "agility": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 24000,
+    "lot": 317581350,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12729
+      ]
+    },
+    "base": 4089,
+    "suffix": 12729,
+    "item": {
+      "id": 1000064,
+      "name": "Ricochet Blunderbuss of Intellect",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 29500,
+    "lot": 318877127,
+    "payload": {
+      "id": 4089,
+      "context": 1,
+      "bonus_lists": [
+        12732
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5255
+        }
+      ]
+    },
+    "base": 4089,
+    "suffix": 12732,
+    "item": {
+      "id": 1000065,
+      "name": "Ricochet Blunderbuss of Strength",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 23400,
+    "lot": 318639203,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12736
+      ]
+    },
+    "base": 4089,
+    "suffix": 12736,
+    "item": {
+      "id": 1000066,
+      "name": "Ricochet Blunderbuss of Defense",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 24400,
+    "lot": 316326262,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12741
+      ]
+    },
+    "base": 4089,
+    "suffix": 12741,
+    "item": {
+      "id": 1000067,
+      "name": "Ricochet Blunderbuss of Fire Protection",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "fireResistance": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 318905247,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12751
+      ]
+    },
+    "base": 4089,
+    "suffix": 12751,
+    "item": {
+      "id": 1000068,
+      "name": "Ricochet Blunderbuss of the Bandit",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 4,
+        "attackPower": 5,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 318874236,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 4089,
+    "suffix": 12752,
+    "item": {
+      "id": 1000069,
+      "name": "Ricochet Blunderbuss of the Beast",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 2,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 23500,
+    "lot": 318252287,
+    "payload": {
+      "id": 4089,
+      "bonus_lists": [
+        12753
+      ]
+    },
+    "base": 4089,
+    "suffix": 12753,
+    "item": {
+      "id": 1000070,
+      "name": "Ricochet Blunderbuss of the Champion",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "stamina": 4,
+        "defense": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 400,
+    "lot": 318327641,
+    "payload": {
+      "id": 4362
+    },
+    "base": 4362,
+    "suffix": 0,
+    "item": {
+      "id": 1000071,
+      "name": "Rough Boomstick",
+      "requiredLevel": 5,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 6,
+      "weaponDamageMax": 13
+    }
+  },
+  {
+    "cost": 1292,
+    "lot": 317835167,
+    "payload": {
+      "id": 4369
+    },
+    "base": 4369,
+    "suffix": 0,
+    "item": {
+      "id": 1000072,
+      "name": "Deadly Blunderbuss",
+      "requiredLevel": 16,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 15,
+      "weaponDamageMax": 28
+    }
+  },
+  {
+    "cost": 9000,
+    "lot": 318283176,
+    "payload": {
+      "id": 4372
+    },
+    "base": 4372,
+    "suffix": 0,
+    "item": {
+      "id": 1000073,
+      "name": "Lovingly Crafted Boomstick",
+      "requiredLevel": 19,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 3
+      },
+      "effects": [],
+      "weaponSpeed": 1.8,
+      "weaponDamageMin": 12,
+      "weaponDamageMax": 23
+    }
+  },
+  {
+    "cost": 4950,
+    "lot": 317550794,
+    "payload": {
+      "id": 4379
+    },
+    "base": 4379,
+    "suffix": 0,
+    "item": {
+      "id": 1000074,
+      "name": "Silver-plated Shotgun",
+      "requiredLevel": 21,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 19,
+      "weaponDamageMax": 37
+    }
+  },
+  {
+    "cost": 10200,
+    "lot": 319013687,
+    "payload": {
+      "id": 4383
+    },
+    "base": 4383,
+    "suffix": 0,
+    "item": {
+      "id": 1000075,
+      "name": "Moonsight Rifle",
+      "requiredLevel": 24,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "meleeHit": 0.3,
+        "spellHit": 0.3
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 14,
+      "weaponDamageMax": 26
+    }
+  },
+  {
+    "cost": 9800,
+    "lot": 315756960,
+    "payload": {
+      "id": 4474
+    },
+    "base": 4474,
+    "suffix": 0,
+    "item": {
+      "id": 1000076,
+      "name": "Ravenwood Bow",
+      "requiredLevel": 29,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "intellect": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 21,
+      "weaponDamageMax": 40
+    }
+  },
+  {
+    "cost": 1199,
+    "lot": 315846899,
+    "payload": {
+      "id": 4576,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5240
+        }
+      ]
+    },
+    "base": 4576,
+    "suffix": 0,
+    "item": {
+      "id": 1000077,
+      "name": "Light Bow",
+      "requiredLevel": 16,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 9,
+      "weaponDamageMax": 18
+    }
+  },
+  {
+    "cost": 375,
+    "lot": 316779190,
+    "payload": {
+      "id": 4577,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 7000
+        }
+      ]
+    },
+    "base": 4577,
+    "suffix": 0,
+    "item": {
+      "id": 1000078,
+      "name": "Compact Shotgun",
+      "requiredLevel": 8,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2,
+      "weaponDamageMin": 7,
+      "weaponDamageMax": 14
+    }
+  },
+  {
+    "cost": 12789,
+    "lot": 318873151,
+    "payload": {
+      "id": 6315
+    },
+    "base": 6315,
+    "suffix": 0,
+    "item": {
+      "id": 1000079,
+      "name": "Steelarrow Crossbow",
+      "requiredLevel": 22,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3
+      },
+      "effects": [],
+      "weaponSpeed": 3.4,
+      "weaponDamageMin": 29,
+      "weaponDamageMax": 45
+    }
+  },
+  {
+    "cost": 25800,
+    "lot": 318798668,
+    "payload": {
+      "id": 7729,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5247
+        }
+      ]
+    },
+    "base": 7729,
+    "suffix": 0,
+    "item": {
+      "id": 1000080,
+      "name": "Chesterfall Musket",
+      "requiredLevel": 28,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 26,
+      "weaponDamageMax": 50
+    }
+  },
+  {
+    "cost": 5500,
+    "lot": 317631346,
+    "payload": {
+      "id": 8179
+    },
+    "base": 8179,
+    "suffix": 0,
+    "item": {
+      "id": 1000081,
+      "name": "Cadet's Bow",
+      "requiredLevel": 1,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2,
+      "weaponDamageMin": 3,
+      "weaponDamageMax": 6
+    }
+  },
+  {
+    "cost": 977,
+    "lot": 315461746,
+    "payload": {
+      "id": 8180
+    },
+    "base": 8180,
+    "suffix": 0,
+    "item": {
+      "id": 1000082,
+      "name": "Hunting Bow",
+      "requiredLevel": 6,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 8,
+      "weaponDamageMax": 16
+    }
+  },
+  {
+    "cost": 79,
+    "lot": 316154266,
+    "payload": {
+      "id": 8181
+    },
+    "base": 8181,
+    "suffix": 0,
+    "item": {
+      "id": 1000083,
+      "name": "Hunting Rifle",
+      "requiredLevel": 4,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 5,
+      "weaponDamageMax": 11
+    }
+  },
+  {
+    "cost": 99,
+    "lot": 316956948,
+    "payload": {
+      "id": 8182
+    },
+    "base": 8182,
+    "suffix": 0,
+    "item": {
+      "id": 1000084,
+      "name": "Pellet Rifle",
+      "requiredLevel": 2,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 4,
+      "weaponDamageMax": 9
+    }
+  },
+  {
+    "cost": 2937,
+    "lot": 317017732,
+    "payload": {
+      "id": 8183
+    },
+    "base": 8183,
+    "suffix": 0,
+    "item": {
+      "id": 1000085,
+      "name": "Precision Bow",
+      "requiredLevel": 22,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "meleeHit": 0.3,
+        "spellHit": 0.3
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 20,
+      "weaponDamageMax": 37
+    }
+  },
+  {
+    "cost": 6489,
+    "lot": 318404635,
+    "payload": {
+      "id": 8188,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5245
+        }
+      ]
+    },
+    "base": 8188,
+    "suffix": 0,
+    "item": {
+      "id": 1000086,
+      "name": "Explosive Shotgun",
+      "requiredLevel": 32,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.1,
+      "weaponDamageMin": 22,
+      "weaponDamageMax": 42
+    }
+  },
+  {
+    "cost": 199997,
+    "lot": 318895239,
+    "payload": {
+      "id": 9422,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5253
+        }
+      ]
+    },
+    "base": 9422,
+    "suffix": 0,
+    "item": {
+      "id": 1000087,
+      "name": "Shadowforge Bushmaster",
+      "requiredLevel": 38,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "shadowResistance": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.9,
+      "weaponDamageMin": 46,
+      "weaponDamageMax": 86
+    }
+  },
+  {
+    "cost": 199987,
+    "lot": 318810254,
+    "payload": {
+      "id": 9426,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5253
+        }
+      ]
+    },
+    "base": 9426,
+    "suffix": 0,
+    "item": {
+      "id": 1000088,
+      "name": "Monolithic Bow",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 6,
+        "agility": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 39000,
+    "lot": 318173011,
+    "payload": {
+      "id": 9487,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5242
+        }
+      ]
+    },
+    "base": 9487,
+    "suffix": 0,
+    "item": {
+      "id": 1000089,
+      "name": "Hi-Tech Supergun",
+      "requiredLevel": 24,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 23,
+      "weaponDamageMax": 43
+    }
+  },
+  {
+    "cost": 15090,
+    "lot": 302825096,
+    "payload": {
+      "id": 10508
+    },
+    "base": 10508,
+    "suffix": 0,
+    "item": {
+      "id": 1000090,
+      "name": "Mithril Blunderbuss",
+      "requiredLevel": 36,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.9,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 68
+    }
+  },
+  {
+    "cost": 13999,
+    "lot": 314458687,
+    "payload": {
+      "id": 10510
+    },
+    "base": 10510,
+    "suffix": 0,
+    "item": {
+      "id": 1000091,
+      "name": "Mithril Heavy-bore Rifle",
+      "requiredLevel": 39,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "rangedAttackPower": 14
+      },
+      "effects": [],
+      "weaponSpeed": 2.9,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 76
+    }
+  },
+  {
+    "cost": 65000,
+    "lot": 319014924,
+    "payload": {
+      "id": 10624,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 10624,
+    "suffix": 0,
+    "item": {
+      "id": 1000092,
+      "name": "Stinging Bow",
+      "requiredLevel": 42,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 14,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.1,
+      "weaponDamageMin": 36,
+      "weaponDamageMax": 67
+    }
+  },
+  {
+    "cost": 4698,
+    "lot": 318971720,
+    "payload": {
+      "id": 11303,
+      "context": 14
+    },
+    "base": 11303,
+    "suffix": 0,
+    "item": {
+      "id": 1000093,
+      "name": "Fine Shortbow",
+      "requiredLevel": 11,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 1
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 7,
+      "weaponDamageMax": 14
+    }
+  },
+  {
+    "cost": 7000,
+    "lot": 318667922,
+    "payload": {
+      "id": 11304,
+      "context": 14
+    },
+    "base": 11304,
+    "suffix": 0,
+    "item": {
+      "id": 1000094,
+      "name": "Fine Longbow",
+      "requiredLevel": 14,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 4,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 14,
+      "weaponDamageMax": 26
+    }
+  },
+  {
+    "cost": 20000,
+    "lot": 317647304,
+    "payload": {
+      "id": 11306,
+      "context": 14
+    },
+    "base": 11306,
+    "suffix": 0,
+    "item": {
+      "id": 1000095,
+      "name": "Sturdy Recurve",
+      "requiredLevel": 27,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 20,
+      "weaponDamageMax": 37
+    }
+  },
+  {
+    "cost": 85002,
+    "lot": 318333809,
+    "payload": {
+      "id": 11307,
+      "context": 14
+    },
+    "base": 11307,
+    "suffix": 0,
+    "item": {
+      "id": 1000096,
+      "name": "Massive Longbow",
+      "requiredLevel": 42,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "blockValue": 9
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 90000,
+    "lot": 316469651,
+    "payload": {
+      "id": 11308,
+      "context": 14
+    },
+    "base": 11308,
+    "suffix": 0,
+    "item": {
+      "id": 1000097,
+      "name": "Sylvan Shortbow",
+      "requiredLevel": 44,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "natureResistance": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 59
+    }
+  },
+  {
+    "cost": 15470,
+    "lot": 311366880,
+    "payload": {
+      "id": 13019
+    },
+    "base": 13019,
+    "suffix": 0,
+    "item": {
+      "id": 1000098,
+      "name": "Harpyclaw Short Bow",
+      "requiredLevel": 27,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 1.8,
+      "weaponDamageMin": 20,
+      "weaponDamageMax": 38
+    }
+  },
+  {
+    "cost": 44000,
+    "lot": 318844913,
+    "payload": {
+      "id": 13020
+    },
+    "base": 13020,
+    "suffix": 0,
+    "item": {
+      "id": 1000099,
+      "name": "Skystriker Bow",
+      "requiredLevel": 34,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.1,
+      "weaponDamageMin": 30,
+      "weaponDamageMax": 57
+    }
+  },
+  {
+    "cost": 27900,
+    "lot": 318984998,
+    "payload": {
+      "id": 13021
+    },
+    "base": 13021,
+    "suffix": 0,
+    "item": {
+      "id": 1000100,
+      "name": "Needle Threader",
+      "requiredLevel": 42,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 6,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2,
+      "weaponDamageMin": 34,
+      "weaponDamageMax": 64
+    }
+  },
+  {
+    "cost": 0,
+    "lot": null,
+    "payload": {
+      "id": 13022
+    },
+    "base": 13022,
+    "suffix": 0,
+    "item": {
+      "id": 1000101,
+      "name": "Gryphonwing Long Bow",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 8,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 53,
+      "weaponDamageMax": 100
+    }
+  },
+  {
+    "cost": 1989998,
+    "lot": 318233205,
+    "payload": {
+      "id": 13023,
+      "context": 1
+    },
+    "base": 13023,
+    "suffix": 0,
+    "item": {
+      "id": 1000102,
+      "name": "Eaglehorn Long Bow",
+      "requiredLevel": 58,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 10,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 1.8,
+      "weaponDamageMin": 40,
+      "weaponDamageMax": 76
+    }
+  },
+  {
+    "cost": 28500,
+    "lot": 318379443,
+    "payload": {
+      "id": 13037
+    },
+    "base": 13037,
+    "suffix": 0,
+    "item": {
+      "id": 1000103,
+      "name": "Crystalpine Stinger",
+      "requiredLevel": 27,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 35,
+      "weaponDamageMax": 54
+    }
+  },
+  {
+    "cost": 39000,
+    "lot": 316906397,
+    "payload": {
+      "id": 13038
+    },
+    "base": 13038,
+    "suffix": 0,
+    "item": {
+      "id": 1000104,
+      "name": "Swiftwind",
+      "requiredLevel": 35,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2,
+      "weaponDamageMin": 34,
+      "weaponDamageMax": 51
+    }
+  },
+  {
+    "cost": 79998,
+    "lot": 319044924,
+    "payload": {
+      "id": 13039
+    },
+    "base": 13039,
+    "suffix": 0,
+    "item": {
+      "id": 1000105,
+      "name": "Skull Splitting Crossbow",
+      "requiredLevel": 43,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 14,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 52,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 109800,
+    "lot": 318933239,
+    "payload": {
+      "id": 13040
+    },
+    "base": 13040,
+    "suffix": 0,
+    "item": {
+      "id": 1000106,
+      "name": "Heartseeking Crossbow",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 9,
+        "stamina": 4
+      },
+      "effects": [
+        "Chance on hit: Blasts a target for 13 to 19 Shadow damage."
+      ],
+      "weaponSpeed": 3.1,
+      "weaponDamageMin": 71,
+      "weaponDamageMax": 108,
+      "foreverPpm": 2.7,
+      "rangedAutoOnly": false
+    }
+  },
+  {
+    "cost": 35900,
+    "lot": 319010275,
+    "payload": {
+      "id": 13136,
+      "context": 1
+    },
+    "base": 13136,
+    "suffix": 0,
+    "item": {
+      "id": 1000107,
+      "name": "Lil Timmy's Peashooter",
+      "requiredLevel": 16,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 20,
+      "weaponDamageMax": 37
+    }
+  },
+  {
+    "cost": 24900,
+    "lot": 316773451,
+    "payload": {
+      "id": 13137
+    },
+    "base": 13137,
+    "suffix": 0,
+    "item": {
+      "id": 1000108,
+      "name": "Ironweaver",
+      "requiredLevel": 29,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "defense": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 31,
+      "weaponDamageMax": 59
+    }
+  },
+  {
+    "cost": 45600,
+    "lot": 316008239,
+    "payload": {
+      "id": 13138
+    },
+    "base": 13138,
+    "suffix": 0,
+    "item": {
+      "id": 1000109,
+      "name": "The Silencer",
+      "requiredLevel": 37,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 14,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 82
+    }
+  },
+  {
+    "cost": 123799,
+    "lot": 318980063,
+    "payload": {
+      "id": 13139
+    },
+    "base": 13139,
+    "suffix": 0,
+    "item": {
+      "id": 1000110,
+      "name": "Guttbuster",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "agility": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 49,
+      "weaponDamageMax": 92
+    }
+  },
+  {
+    "cost": 39900,
+    "lot": 306360501,
+    "payload": {
+      "id": 13146,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 4550
+        }
+      ]
+    },
+    "base": 13146,
+    "suffix": 0,
+    "item": {
+      "id": 1000111,
+      "name": "Shell Launcher Shotgun",
+      "requiredLevel": 53,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [
+        "Chance on hit: Blasts a target for 32 to 46 Fire damage."
+      ],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 89,
+      "foreverPpm": 3.75,
+      "rangedAutoOnly": false
+    }
+  },
+  {
+    "cost": 3038,
+    "lot": 309852470,
+    "payload": {
+      "id": 15284,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 4512
+        }
+      ]
+    },
+    "base": 15284,
+    "suffix": 0,
+    "item": {
+      "id": 1000112,
+      "name": "Long Battle Bow",
+      "requiredLevel": 24,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 18,
+      "weaponDamageMax": 34
+    }
+  },
+  {
+    "cost": 4055,
+    "lot": 318539281,
+    "payload": {
+      "id": 15285
+    },
+    "base": 15285,
+    "suffix": 0,
+    "item": {
+      "id": 1000113,
+      "name": "Archer's Longbow",
+      "requiredLevel": 27,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "rangedAttackPower": 9
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 23,
+      "weaponDamageMax": 44
+    }
+  },
+  {
+    "cost": 5558,
+    "lot": 318861570,
+    "payload": {
+      "id": 15286,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5253
+        }
+      ]
+    },
+    "base": 15286,
+    "suffix": 0,
+    "item": {
+      "id": 1000114,
+      "name": "Long Redwood Bow",
+      "requiredLevel": 30,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 28,
+      "weaponDamageMax": 52
+    }
+  },
+  {
+    "cost": 12510,
+    "lot": 316274902,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12718
+      ]
+    },
+    "base": 15287,
+    "suffix": 12718,
+    "item": {
+      "id": 1000115,
+      "name": "Crusader Bow of the Eagle",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 49900,
+    "lot": 316259616,
+    "payload": {
+      "id": 15287,
+      "context": 1,
+      "bonus_lists": [
+        12719
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 15287,
+    "suffix": 12719,
+    "item": {
+      "id": 1000116,
+      "name": "Crusader Bow of the Whale",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 12510,
+    "lot": 318440427,
+    "payload": {
+      "id": 15287,
+      "context": 1,
+      "bonus_lists": [
+        12720
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15287,
+    "suffix": 12720,
+    "item": {
+      "id": 1000117,
+      "name": "Crusader Bow of the Owl",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 12510,
+    "lot": 318234295,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12724
+      ]
+    },
+    "base": 15287,
+    "suffix": 12724,
+    "item": {
+      "id": 1000118,
+      "name": "Crusader Bow of the Falcon",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "intellect": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 12510,
+    "lot": 316089983,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12725
+      ]
+    },
+    "base": 15287,
+    "suffix": 12725,
+    "item": {
+      "id": 1000119,
+      "name": "Crusader Bow of the Boar",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 20000,
+    "lot": 316949008,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12726
+      ]
+    },
+    "base": 15287,
+    "suffix": 12726,
+    "item": {
+      "id": 1000120,
+      "name": "Crusader Bow of the Wolf",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 4,
+        "spirit": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 14099,
+    "lot": 313645076,
+    "payload": {
+      "id": 15287,
+      "context": 1,
+      "bonus_lists": [
+        12730
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 15287,
+    "suffix": 12730,
+    "item": {
+      "id": 1000121,
+      "name": "Crusader Bow of Spirit",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 30000,
+    "lot": 315815259,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12733
+      ]
+    },
+    "base": 15287,
+    "suffix": 12733,
+    "item": {
+      "id": 1000122,
+      "name": "Crusader Bow of Power",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 12,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 12513,
+    "lot": 306771890,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12736
+      ]
+    },
+    "base": 15287,
+    "suffix": 12736,
+    "item": {
+      "id": 1000123,
+      "name": "Crusader Bow of Defense",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 40000,
+    "lot": 318640619,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12751
+      ]
+    },
+    "base": 15287,
+    "suffix": 12751,
+    "item": {
+      "id": 1000124,
+      "name": "Crusader Bow of the Bandit",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 4,
+        "attackPower": 5,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 19510,
+    "lot": 317606649,
+    "payload": {
+      "id": 15287,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 15287,
+    "suffix": 12752,
+    "item": {
+      "id": 1000125,
+      "name": "Crusader Bow of the Beast",
+      "requiredLevel": 40,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 2,
+        "stamina": 4
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 32,
+      "weaponDamageMax": 60
+    }
+  },
+  {
+    "cost": 80000,
+    "lot": 317150118,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12718
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12718,
+    "item": {
+      "id": 1000126,
+      "name": "Blasthorn Bow of the Eagle",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 86600,
+    "lot": 318796942,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12722
+      ]
+    },
+    "base": 15288,
+    "suffix": 12722,
+    "item": {
+      "id": 1000127,
+      "name": "Blasthorn Bow of the Bear",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 80000,
+    "lot": 316986492,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12724
+      ]
+    },
+    "base": 15288,
+    "suffix": 12724,
+    "item": {
+      "id": 1000128,
+      "name": "Blasthorn Bow of the Falcon",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 81900,
+    "lot": 317802747,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12725
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12725,
+    "item": {
+      "id": 1000129,
+      "name": "Blasthorn Bow of the Boar",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 99100,
+    "lot": 318959430,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12727
+      ]
+    },
+    "base": 15288,
+    "suffix": 12727,
+    "item": {
+      "id": 1000130,
+      "name": "Blasthorn Bow of the Tiger",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "agility": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 85400,
+    "lot": 317388066,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12728
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 7566
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12728,
+    "item": {
+      "id": 1000131,
+      "name": "Blasthorn Bow of Agility",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 80000,
+    "lot": 316293630,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12732
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 7566
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12732,
+    "item": {
+      "id": 1000132,
+      "name": "Blasthorn Bow of Strength",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 79999,
+    "lot": 318964349,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12736
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12736,
+    "item": {
+      "id": 1000133,
+      "name": "Blasthorn Bow of Defense",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 80000,
+    "lot": 317628147,
+    "payload": {
+      "id": 15288,
+      "bonus_lists": [
+        12741
+      ]
+    },
+    "base": 15288,
+    "suffix": 12741,
+    "item": {
+      "id": 1000134,
+      "name": "Blasthorn Bow of Fire Protection",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "fireResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 86000,
+    "lot": 302135419,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12743
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12743,
+    "item": {
+      "id": 1000135,
+      "name": "Blasthorn Bow of Nature Protection",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "natureResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 79999,
+    "lot": 318183398,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12751,
+    "item": {
+      "id": 1000136,
+      "name": "Blasthorn Bow of the Bandit",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "stamina": 6,
+        "attackPower": 7,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 80000,
+    "lot": 316347537,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 15288,
+    "suffix": 12752,
+    "item": {
+      "id": 1000137,
+      "name": "Blasthorn Bow of the Beast",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "agility": 3,
+        "stamina": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 80000,
+    "lot": 317919750,
+    "payload": {
+      "id": 15288,
+      "context": 1,
+      "bonus_lists": [
+        12753
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5241
+        }
+      ]
+    },
+    "base": 15288,
+    "suffix": 12753,
+    "item": {
+      "id": 1000138,
+      "name": "Blasthorn Bow of the Champion",
+      "requiredLevel": 56,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "stamina": 6,
+        "defense": 2
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 96
+    }
+  },
+  {
+    "cost": 23447,
+    "lot": 317035159,
+    "payload": {
+      "id": 15291,
+      "context": 1,
+      "bonus_lists": [
+        12718
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15291,
+    "suffix": 12718,
+    "item": {
+      "id": 1000139,
+      "name": "Harpy Needler of the Eagle",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 59999,
+    "lot": 316738859,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12721
+      ]
+    },
+    "base": 15291,
+    "suffix": 12721,
+    "item": {
+      "id": 1000140,
+      "name": "Harpy Needler of the Monkey",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 23348,
+    "lot": 318071568,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12722
+      ]
+    },
+    "base": 15291,
+    "suffix": 12722,
+    "item": {
+      "id": 1000141,
+      "name": "Harpy Needler of the Bear",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 33597,
+    "lot": 318540378,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12724
+      ]
+    },
+    "base": 15291,
+    "suffix": 12724,
+    "item": {
+      "id": 1000142,
+      "name": "Harpy Needler of the Falcon",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 54999,
+    "lot": 318608169,
+    "payload": {
+      "id": 15291,
+      "context": 1,
+      "bonus_lists": [
+        12727
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15291,
+    "suffix": 12727,
+    "item": {
+      "id": 1000143,
+      "name": "Harpy Needler of the Tiger",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "agility": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 89999,
+    "lot": 316734418,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12728
+      ]
+    },
+    "base": 15291,
+    "suffix": 12728,
+    "item": {
+      "id": 1000144,
+      "name": "Harpy Needler of Agility",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 23348,
+    "lot": 317965978,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12729
+      ]
+    },
+    "base": 15291,
+    "suffix": 12729,
+    "item": {
+      "id": 1000145,
+      "name": "Harpy Needler of Intellect",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 24999,
+    "lot": 316117218,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12733
+      ]
+    },
+    "base": 15291,
+    "suffix": 12733,
+    "item": {
+      "id": 1000146,
+      "name": "Harpy Needler of Power",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 14,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 78300,
+    "lot": 308117433,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12736
+      ]
+    },
+    "base": 15291,
+    "suffix": 12736,
+    "item": {
+      "id": 1000147,
+      "name": "Harpy Needler of Defense",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 39982,
+    "lot": 318212150,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12741
+      ]
+    },
+    "base": 15291,
+    "suffix": 12741,
+    "item": {
+      "id": 1000148,
+      "name": "Harpy Needler of Fire Protection",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "fireResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 23348,
+    "lot": 317452716,
+    "payload": {
+      "id": 15291,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15291,
+    "suffix": 12751,
+    "item": {
+      "id": 1000149,
+      "name": "Harpy Needler of the Bandit",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 5,
+        "attackPower": 6,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 23348,
+    "lot": 317804031,
+    "payload": {
+      "id": 15291,
+      "context": 1,
+      "bonus_lists": [
+        12752
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15291,
+    "suffix": 12752,
+    "item": {
+      "id": 1000150,
+      "name": "Harpy Needler of the Beast",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 3,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 23447,
+    "lot": 316171309,
+    "payload": {
+      "id": 15291,
+      "bonus_lists": [
+        12753
+      ]
+    },
+    "base": 15291,
+    "suffix": 12753,
+    "item": {
+      "id": 1000151,
+      "name": "Harpy Needler of the Champion",
+      "requiredLevel": 46,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "stamina": 5,
+        "defense": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 44,
+      "weaponDamageMax": 84
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 315985527,
+    "payload": {
+      "id": 15294,
+      "context": 1,
+      "bonus_lists": [
+        12719
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15294,
+    "suffix": 12719,
+    "item": {
+      "id": 1000152,
+      "name": "Siege Bow of the Whale",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 70024,
+    "lot": 316747266,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12721
+      ]
+    },
+    "base": 15294,
+    "suffix": 12721,
+    "item": {
+      "id": 1000153,
+      "name": "Siege Bow of the Monkey",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 50200,
+    "lot": 316914451,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12722
+      ]
+    },
+    "base": 15294,
+    "suffix": 12722,
+    "item": {
+      "id": 1000154,
+      "name": "Siege Bow of the Bear",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 70000,
+    "lot": 315809304,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12723
+      ]
+    },
+    "base": 15294,
+    "suffix": 12723,
+    "item": {
+      "id": 1000155,
+      "name": "Siege Bow of the Gorilla",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 49985,
+    "lot": 303964403,
+    "payload": {
+      "id": 15294,
+      "context": 1,
+      "bonus_lists": [
+        12724
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15294,
+    "suffix": 12724,
+    "item": {
+      "id": 1000156,
+      "name": "Siege Bow of the Falcon",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 99999,
+    "lot": 316733936,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12728
+      ]
+    },
+    "base": 15294,
+    "suffix": 12728,
+    "item": {
+      "id": 1000157,
+      "name": "Siege Bow of Agility",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 318622034,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12729
+      ]
+    },
+    "base": 15294,
+    "suffix": 12729,
+    "item": {
+      "id": 1000158,
+      "name": "Siege Bow of Intellect",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 315986545,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12730
+      ]
+    },
+    "base": 15294,
+    "suffix": 12730,
+    "item": {
+      "id": 1000159,
+      "name": "Siege Bow of Spirit",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 24400,
+    "lot": 307772150,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12732
+      ]
+    },
+    "base": 15294,
+    "suffix": 12732,
+    "item": {
+      "id": 1000160,
+      "name": "Siege Bow of Strength",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 308035057,
+    "payload": {
+      "id": 15294,
+      "context": 1,
+      "bonus_lists": [
+        12736
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5243
+        }
+      ]
+    },
+    "base": 15294,
+    "suffix": 12736,
+    "item": {
+      "id": 1000161,
+      "name": "Siege Bow of Defense",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 80200,
+    "lot": 303455011,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12740
+      ]
+    },
+    "base": 15294,
+    "suffix": 12740,
+    "item": {
+      "id": 1000162,
+      "name": "Siege Bow of Arcane Protection",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "arcaneResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 316818214,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12741
+      ]
+    },
+    "base": 15294,
+    "suffix": 12741,
+    "item": {
+      "id": 1000163,
+      "name": "Siege Bow of Fire Protection",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "fireResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 22400,
+    "lot": 315749325,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12751
+      ]
+    },
+    "base": 15294,
+    "suffix": 12751,
+    "item": {
+      "id": 1000164,
+      "name": "Siege Bow of the Bandit",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 5,
+        "attackPower": 6,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 80200,
+    "lot": 316318650,
+    "payload": {
+      "id": 15294,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 15294,
+    "suffix": 12752,
+    "item": {
+      "id": 1000165,
+      "name": "Siege Bow of the Beast",
+      "requiredLevel": 48,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 3,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 48,
+      "weaponDamageMax": 90
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 317811857,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12719
+      ]
+    },
+    "base": 15295,
+    "suffix": 12719,
+    "item": {
+      "id": 1000166,
+      "name": "Quillfire Bow of the Whale",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 43078,
+    "lot": 315150496,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12720
+      ]
+    },
+    "base": 15295,
+    "suffix": 12720,
+    "item": {
+      "id": 1000167,
+      "name": "Quillfire Bow of the Owl",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 59900,
+    "lot": 318758208,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12721
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12721,
+    "item": {
+      "id": 1000168,
+      "name": "Quillfire Bow of the Monkey",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 317619287,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12723
+      ]
+    },
+    "base": 15295,
+    "suffix": 12723,
+    "item": {
+      "id": 1000169,
+      "name": "Quillfire Bow of the Gorilla",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 24100,
+    "lot": 318955775,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12725
+      ]
+    },
+    "base": 15295,
+    "suffix": 12725,
+    "item": {
+      "id": 1000170,
+      "name": "Quillfire Bow of the Boar",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 33078,
+    "lot": 316875138,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12726
+      ]
+    },
+    "base": 15295,
+    "suffix": 12726,
+    "item": {
+      "id": 1000171,
+      "name": "Quillfire Bow of the Wolf",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 162401,
+    "lot": 318573414,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12728
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12728,
+    "item": {
+      "id": 1000172,
+      "name": "Quillfire Bow of Agility",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 60000,
+    "lot": 316063145,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12729
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 4550
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12729,
+    "item": {
+      "id": 1000173,
+      "name": "Quillfire Bow of Intellect",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 318399126,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12731
+      ]
+    },
+    "base": 15295,
+    "suffix": 12731,
+    "item": {
+      "id": 1000174,
+      "name": "Quillfire Bow of Stamina",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 99900,
+    "lot": 318245449,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12733
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12733,
+    "item": {
+      "id": 1000175,
+      "name": "Quillfire Bow of Power",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 14,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 34900,
+    "lot": 318554356,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12742
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12742,
+    "item": {
+      "id": 1000176,
+      "name": "Quillfire Bow of Frost Protection",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "frostResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 25000,
+    "lot": 318729070,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12751,
+    "item": {
+      "id": 1000177,
+      "name": "Quillfire Bow of the Bandit",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 5,
+        "attackPower": 6,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 44990,
+    "lot": 317639904,
+    "payload": {
+      "id": 15295,
+      "context": 1,
+      "bonus_lists": [
+        12752
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15295,
+    "suffix": 12752,
+    "item": {
+      "id": 1000178,
+      "name": "Quillfire Bow of the Beast",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 2,
+        "agility": 3,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 55000,
+    "lot": 318275705,
+    "payload": {
+      "id": 15295,
+      "bonus_lists": [
+        12753
+      ]
+    },
+    "base": 15295,
+    "suffix": 12753,
+    "item": {
+      "id": 1000179,
+      "name": "Quillfire Bow of the Champion",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "stamina": 5,
+        "defense": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 41,
+      "weaponDamageMax": 77
+    }
+  },
+  {
+    "cost": 82020,
+    "lot": 318334068,
+    "payload": {
+      "id": 15296,
+      "context": 1,
+      "bonus_lists": [
+        12718
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5241
+        }
+      ]
+    },
+    "base": 15296,
+    "suffix": 12718,
+    "item": {
+      "id": 1000180,
+      "name": "Hawkeye Bow of the Eagle",
+      "requiredLevel": 58,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 6,
+        "intellect": 6
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 35,
+      "weaponDamageMax": 65
+    }
+  },
+  {
+    "cost": 272020,
+    "lot": 316795902,
+    "payload": {
+      "id": 15296,
+      "context": 1,
+      "bonus_lists": [
+        12726
+      ]
+    },
+    "base": 15296,
+    "suffix": 12726,
+    "item": {
+      "id": 1000181,
+      "name": "Hawkeye Bow of the Wolf",
+      "requiredLevel": 58,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 6,
+        "spirit": 6
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 35,
+      "weaponDamageMax": 65
+    }
+  },
+  {
+    "cost": 82020,
+    "lot": 316911455,
+    "payload": {
+      "id": 15296,
+      "context": 1,
+      "bonus_lists": [
+        12744
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15296,
+    "suffix": 12744,
+    "item": {
+      "id": 1000182,
+      "name": "Hawkeye Bow of Shadow Protection",
+      "requiredLevel": 58,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 6,
+        "shadowResistance": 6
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 35,
+      "weaponDamageMax": 65
+    }
+  },
+  {
+    "cost": 82020,
+    "lot": 318956667,
+    "payload": {
+      "id": 15296,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ]
+    },
+    "base": 15296,
+    "suffix": 12751,
+    "item": {
+      "id": 1000183,
+      "name": "Hawkeye Bow of the Bandit",
+      "requiredLevel": 58,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "stamina": 7,
+        "attackPower": 7,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 35,
+      "weaponDamageMax": 65
+    }
+  },
+  {
+    "cost": 90000,
+    "lot": 317377798,
+    "payload": {
+      "id": 15296,
+      "bonus_lists": [
+        12753
+      ]
+    },
+    "base": 15296,
+    "suffix": 12753,
+    "item": {
+      "id": 1000184,
+      "name": "Hawkeye Bow of the Champion",
+      "requiredLevel": 58,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 4,
+        "stamina": 7,
+        "defense": 2
+      },
+      "effects": [],
+      "weaponSpeed": 1.7,
+      "weaponDamageMin": 35,
+      "weaponDamageMax": 65
+    }
+  },
+  {
+    "cost": 7737,
+    "lot": 309780939,
+    "payload": {
+      "id": 15322
+    },
+    "base": 15322,
+    "suffix": 0,
+    "item": {
+      "id": 1000185,
+      "name": "Smoothbore Gun",
+      "requiredLevel": 34,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 29,
+      "weaponDamageMax": 54
+    }
+  },
+  {
+    "cost": 41100,
+    "lot": 318721647,
+    "payload": {
+      "id": 15323,
+      "context": 1,
+      "bonus_lists": [
+        12718
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15323,
+    "suffix": 12718,
+    "item": {
+      "id": 1000186,
+      "name": "Percussion Shotgun of the Eagle",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 22760,
+    "lot": 318730447,
+    "payload": {
+      "id": 15323,
+      "bonus_lists": [
+        12719
+      ]
+    },
+    "base": 15323,
+    "suffix": 12719,
+    "item": {
+      "id": 1000187,
+      "name": "Percussion Shotgun of the Whale",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 50500,
+    "lot": 308646618,
+    "payload": {
+      "id": 15323,
+      "bonus_lists": [
+        12722
+      ]
+    },
+    "base": 15323,
+    "suffix": 12722,
+    "item": {
+      "id": 1000188,
+      "name": "Percussion Shotgun of the Bear",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 22760,
+    "lot": 317979034,
+    "payload": {
+      "id": 15323,
+      "context": 1,
+      "bonus_lists": [
+        12725
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15323,
+    "suffix": 12725,
+    "item": {
+      "id": 1000189,
+      "name": "Percussion Shotgun of the Boar",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 22760,
+    "lot": 318813895,
+    "payload": {
+      "id": 15323,
+      "bonus_lists": [
+        12726
+      ]
+    },
+    "base": 15323,
+    "suffix": 12726,
+    "item": {
+      "id": 1000190,
+      "name": "Percussion Shotgun of the Wolf",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 22760,
+    "lot": 318956771,
+    "payload": {
+      "id": 15323,
+      "bonus_lists": [
+        12728
+      ]
+    },
+    "base": 15323,
+    "suffix": 12728,
+    "item": {
+      "id": 1000191,
+      "name": "Percussion Shotgun of Agility",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 7
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 40500,
+    "lot": 317307271,
+    "payload": {
+      "id": 15323,
+      "context": 1,
+      "bonus_lists": [
+        12733
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15323,
+    "suffix": 12733,
+    "item": {
+      "id": 1000192,
+      "name": "Percussion Shotgun of Power",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 14,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 30000,
+    "lot": 317289640,
+    "payload": {
+      "id": 15323,
+      "context": 1,
+      "bonus_lists": [
+        12743
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6061
+        }
+      ]
+    },
+    "base": 15323,
+    "suffix": 12743,
+    "item": {
+      "id": 1000193,
+      "name": "Percussion Shotgun of Nature Protection",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "natureResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 27000,
+    "lot": 316598303,
+    "payload": {
+      "id": 15323,
+      "bonus_lists": [
+        12744
+      ]
+    },
+    "base": 15323,
+    "suffix": 12744,
+    "item": {
+      "id": 1000194,
+      "name": "Percussion Shotgun of Shadow Protection",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "shadowResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 33300,
+    "lot": 317069508,
+    "payload": {
+      "id": 15323,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5252
+        }
+      ]
+    },
+    "base": 15323,
+    "suffix": 12751,
+    "item": {
+      "id": 1000195,
+      "name": "Percussion Shotgun of the Bandit",
+      "requiredLevel": 45,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 2,
+        "stamina": 5,
+        "attackPower": 6,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.3,
+      "weaponDamageMin": 37,
+      "weaponDamageMax": 70
+    }
+  },
+  {
+    "cost": 80500,
+    "lot": 315868707,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12718
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12718,
+    "item": {
+      "id": 1000196,
+      "name": "Burnside Rifle of the Eagle",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 54400,
+    "lot": 318967738,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12720
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 4550
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12720,
+    "item": {
+      "id": 1000197,
+      "name": "Burnside Rifle of the Owl",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53853,
+    "lot": 315832989,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12721
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12721,
+    "item": {
+      "id": 1000198,
+      "name": "Burnside Rifle of the Monkey",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53854,
+    "lot": 311564331,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12722
+      ]
+    },
+    "base": 15324,
+    "suffix": 12722,
+    "item": {
+      "id": 1000199,
+      "name": "Burnside Rifle of the Bear",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53309,
+    "lot": 316284602,
+    "payload": {
+      "id": 15324,
+      "bonus_lists": [
+        12723
+      ]
+    },
+    "base": 15324,
+    "suffix": 12723,
+    "item": {
+      "id": 1000200,
+      "name": "Burnside Rifle of the Gorilla",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53303,
+    "lot": 317225387,
+    "payload": {
+      "id": 15324,
+      "bonus_lists": [
+        12724
+      ]
+    },
+    "base": 15324,
+    "suffix": 12724,
+    "item": {
+      "id": 1000201,
+      "name": "Burnside Rifle of the Falcon",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53853,
+    "lot": 312931005,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12725
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12725,
+    "item": {
+      "id": 1000202,
+      "name": "Burnside Rifle of the Boar",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53303,
+    "lot": 319015079,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12726
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12726,
+    "item": {
+      "id": 1000203,
+      "name": "Burnside Rifle of the Wolf",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53303,
+    "lot": 318342362,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12727
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5241
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12727,
+    "item": {
+      "id": 1000204,
+      "name": "Burnside Rifle of the Tiger",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "agility": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53848,
+    "lot": 315839545,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12728
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12728,
+    "item": {
+      "id": 1000205,
+      "name": "Burnside Rifle of Agility",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53840,
+    "lot": 316060535,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12729
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5241
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12729,
+    "item": {
+      "id": 1000206,
+      "name": "Burnside Rifle of Intellect",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53303,
+    "lot": 318970461,
+    "payload": {
+      "id": 15324,
+      "bonus_lists": [
+        12730
+      ]
+    },
+    "base": 15324,
+    "suffix": 12730,
+    "item": {
+      "id": 1000207,
+      "name": "Burnside Rifle of Spirit",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "spirit": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53853,
+    "lot": 312982674,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12731
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12731,
+    "item": {
+      "id": 1000208,
+      "name": "Burnside Rifle of Stamina",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53853,
+    "lot": 314525924,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12732
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12732,
+    "item": {
+      "id": 1000209,
+      "name": "Burnside Rifle of Strength",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53309,
+    "lot": 316804480,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12733
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 4550
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12733,
+    "item": {
+      "id": 1000210,
+      "name": "Burnside Rifle of Power",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "attackPower": 16,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53835,
+    "lot": 318481044,
+    "payload": {
+      "id": 15324,
+      "bonus_lists": [
+        12736
+      ]
+    },
+    "base": 15324,
+    "suffix": 12736,
+    "item": {
+      "id": 1000211,
+      "name": "Burnside Rifle of Defense",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 119382,
+    "lot": 316881515,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12740
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12740,
+    "item": {
+      "id": 1000212,
+      "name": "Burnside Rifle of Arcane Protection",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "arcaneResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 55098,
+    "lot": 305472733,
+    "payload": {
+      "id": 15324,
+      "bonus_lists": [
+        12742
+      ]
+    },
+    "base": 15324,
+    "suffix": 12742,
+    "item": {
+      "id": 1000213,
+      "name": "Burnside Rifle of Frost Protection",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "frostResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53848,
+    "lot": 316578424,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5238
+        }
+      ]
+    },
+    "base": 15324,
+    "suffix": 12751,
+    "item": {
+      "id": 1000214,
+      "name": "Burnside Rifle of the Bandit",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "stamina": 6,
+        "attackPower": 7,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 53840,
+    "lot": 315883586,
+    "payload": {
+      "id": 15324,
+      "context": 1,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 15324,
+    "suffix": 12752,
+    "item": {
+      "id": 1000215,
+      "name": "Burnside Rifle of the Beast",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "agility": 3,
+        "stamina": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 90000,
+    "lot": 316864299,
+    "payload": {
+      "id": 15324,
+      "bonus_lists": [
+        12753
+      ]
+    },
+    "base": 15324,
+    "suffix": 12753,
+    "item": {
+      "id": 1000216,
+      "name": "Burnside Rifle of the Champion",
+      "requiredLevel": 51,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "stamina": 6,
+        "defense": 2
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 45,
+      "weaponDamageMax": 85
+    }
+  },
+  {
+    "cost": 55000,
+    "lot": 316184169,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12719
+      ]
+    },
+    "base": 15325,
+    "suffix": 12719,
+    "item": {
+      "id": 1000217,
+      "name": "Sharpshooter Harquebus of the Whale",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53444,
+    "lot": 316312016,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12720
+      ]
+    },
+    "base": 15325,
+    "suffix": 12720,
+    "item": {
+      "id": 1000218,
+      "name": "Sharpshooter Harquebus of the Owl",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 317424655,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12721
+      ]
+    },
+    "base": 15325,
+    "suffix": 12721,
+    "item": {
+      "id": 1000219,
+      "name": "Sharpshooter Harquebus of the Monkey",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 317398846,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12722
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5239
+        }
+      ]
+    },
+    "base": 15325,
+    "suffix": 12722,
+    "item": {
+      "id": 1000220,
+      "name": "Sharpshooter Harquebus of the Bear",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 55000,
+    "lot": 318296838,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12723
+      ]
+    },
+    "base": 15325,
+    "suffix": 12723,
+    "item": {
+      "id": 1000221,
+      "name": "Sharpshooter Harquebus of the Gorilla",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "intellect": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 318975066,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12725
+      ]
+    },
+    "base": 15325,
+    "suffix": 12725,
+    "item": {
+      "id": 1000222,
+      "name": "Sharpshooter Harquebus of the Boar",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53495,
+    "lot": 315964381,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12726
+      ]
+    },
+    "base": 15325,
+    "suffix": 12726,
+    "item": {
+      "id": 1000223,
+      "name": "Sharpshooter Harquebus of the Wolf",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 5,
+        "spirit": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53495,
+    "lot": 316245020,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12727
+      ]
+    },
+    "base": 15325,
+    "suffix": 12727,
+    "item": {
+      "id": 1000224,
+      "name": "Sharpshooter Harquebus of the Tiger",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 5,
+        "agility": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 67995,
+    "lot": 316203858,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12728
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5248
+        }
+      ]
+    },
+    "base": 15325,
+    "suffix": 12728,
+    "item": {
+      "id": 1000225,
+      "name": "Sharpshooter Harquebus of Agility",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53500,
+    "lot": 317833275,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12729
+      ]
+    },
+    "base": 15325,
+    "suffix": 12729,
+    "item": {
+      "id": 1000226,
+      "name": "Sharpshooter Harquebus of Intellect",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "intellect": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 318073743,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12731
+      ]
+    },
+    "base": 15325,
+    "suffix": 12731,
+    "item": {
+      "id": 1000227,
+      "name": "Sharpshooter Harquebus of Stamina",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53499,
+    "lot": 317175597,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12732
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15325,
+    "suffix": 12732,
+    "item": {
+      "id": 1000228,
+      "name": "Sharpshooter Harquebus of Strength",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 8
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 318270946,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12736
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5248
+        }
+      ]
+    },
+    "base": 15325,
+    "suffix": 12736,
+    "item": {
+      "id": 1000229,
+      "name": "Sharpshooter Harquebus of Defense",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "defense": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 318966487,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12741
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5248
+        }
+      ]
+    },
+    "base": 15325,
+    "suffix": 12741,
+    "item": {
+      "id": 1000230,
+      "name": "Sharpshooter Harquebus of Fire Protection",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "fireResistance": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 318381588,
+    "payload": {
+      "id": 15325,
+      "context": 1,
+      "bonus_lists": [
+        12751
+      ],
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 5251
+        }
+      ]
+    },
+    "base": 15325,
+    "suffix": 12751,
+    "item": {
+      "id": 1000231,
+      "name": "Sharpshooter Harquebus of the Bandit",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "stamina": 6,
+        "attackPower": 7,
+        "rangedAttackPower": 0
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 53443,
+    "lot": 317389723,
+    "payload": {
+      "id": 15325,
+      "bonus_lists": [
+        12752
+      ]
+    },
+    "base": 15325,
+    "suffix": 12752,
+    "item": {
+      "id": 1000232,
+      "name": "Sharpshooter Harquebus of the Beast",
+      "requiredLevel": 55,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "strength": 3,
+        "agility": 3,
+        "stamina": 6
+      },
+      "effects": [],
+      "weaponSpeed": 2.2,
+      "weaponDamageMin": 43,
+      "weaponDamageMax": 80
+    }
+  },
+  {
+    "cost": 979,
+    "lot": 315110204,
+    "payload": {
+      "id": 15807,
+      "context": 14
+    },
+    "base": 15807,
+    "suffix": 0,
+    "item": {
+      "id": 1000233,
+      "name": "Light Crossbow",
+      "requiredLevel": 3,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 5,
+      "weaponDamageMax": 8
+    }
+  },
+  {
+    "cost": 49700,
+    "lot": 318601897,
+    "payload": {
+      "id": 15995
+    },
+    "base": 15995,
+    "suffix": 0,
+    "item": {
+      "id": 1000234,
+      "name": "Thorium Rifle",
+      "requiredLevel": 47,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "rangedAttackPower": 17
+      },
+      "effects": [],
+      "weaponSpeed": 2.5,
+      "weaponDamageMin": 42,
+      "weaponDamageMax": 79
+    }
+  },
+  {
+    "cost": 213800,
+    "lot": 318495851,
+    "payload": {
+      "id": 16004,
+      "context": 1
+    },
+    "base": 16004,
+    "suffix": 0,
+    "item": {
+      "id": 1000235,
+      "name": "Dark Iron Rifle",
+      "requiredLevel": 50,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {},
+      "effects": [
+        "Chance on hit: Blasts a target for 21 to 31 Shadow damage."
+      ],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 53,
+      "weaponDamageMax": 100,
+      "foreverPpm": 1,
+      "rangedAutoOnly": false
+    }
+  },
+  {
+    "cost": 101000,
+    "lot": 318480094,
+    "payload": {
+      "id": 282029
+    },
+    "base": 282029,
+    "suffix": 0,
+    "item": {
+      "id": 1000236,
+      "name": "Reaver's Repeater",
+      "requiredLevel": 53,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "stamina": 5,
+        "rangedAttackPower": 13
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 51,
+      "weaponDamageMax": 95
+    }
+  },
+  {
+    "cost": 24899,
+    "lot": 304292495,
+    "payload": {
+      "id": 284859
+    },
+    "base": 284859,
+    "suffix": 0,
+    "item": {
+      "id": 1000237,
+      "name": "Silithid Sinew Crossbow",
+      "requiredLevel": 44,
+      "slot": "Ranged",
+      "subclass": "Crossbow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 3,
+        "stamina": 5
+      },
+      "effects": [],
+      "weaponSpeed": 2.7,
+      "weaponDamageMin": 49,
+      "weaponDamageMax": 74
+    }
+  },
+  {
+    "cost": 6000,
+    "lot": 315206399,
+    "payload": {
+      "id": 286748
+    },
+    "base": 286748,
+    "suffix": 0,
+    "item": {
+      "id": 1000238,
+      "name": "Bristlebark Bow",
+      "requiredLevel": 7,
+      "slot": "Ranged",
+      "subclass": "Bow",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 1
+      },
+      "effects": [],
+      "weaponSpeed": 2.6,
+      "weaponDamageMin": 9,
+      "weaponDamageMax": 17
+    }
+  },
+  {
+    "cost": 419900,
+    "lot": 318151585,
+    "payload": {
+      "id": 287026,
+      "context": 1,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 6061
+        }
+      ]
+    },
+    "base": 287026,
+    "suffix": 0,
+    "item": {
+      "id": 1000239,
+      "name": "Escape Plan",
+      "requiredLevel": 49,
+      "slot": "Ranged",
+      "subclass": "Gun",
+      "equipSlots": [
+        "ranged"
+      ],
+      "stats": {
+        "agility": 11
+      },
+      "effects": [],
+      "weaponSpeed": 2.8,
+      "weaponDamageMin": 54,
+      "weaponDamageMax": 102
+    }
+  }
+]

@@ -1,0 +1,470 @@
+[
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "329,2 → 242,48 DPS · Δ -86,73 ± 0,66",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,39",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Durgen Dirgehammer"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "251,67",
+            "251,67"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "329,2 → 242,48 DPS · Δ -86,73 ± 0,66",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,39",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Durgen Dirgehammer"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "251,67",
+            "251,67"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "329.2 → 242.48 DPS · Δ -86.73 ± 0.66",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.39",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Durgen Dirgehammer"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "251.67",
+            "251.67"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "329.2 → 242.48 DPS · Δ -86.73 ± 0.66",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.39",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Durgen Dirgehammer"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "251.67",
+            "251.67"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8676d3cd0d0c3a8cd088b738c54a1ae5f5db4e35",
+    "mode": "full",
+    "slots": [
+      14
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 232.00709117905785,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 270256
+          },
+          "name": "Durgen's Crescent Axe",
+          "oldItem": {
+            "id": 271095
+          },
+          "oldName": "Fang of Magmatus",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "hall-of-thanes",
+              "kind": "dungeon",
+              "zone": "The Hall of Thanes",
+              "zoneId": 16919,
+              "boss": "Durgen Dirgehammer",
+              "npcId": 261319,
+              "evidence": "https://azeroth.wiki/forever/dungeons/hall-of-thanes"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 251.6731876865435,
+      "gain": 19.666096507485662,
+      "gainPerGold": null,
+      "gainStandardError": 0.3853283195394798
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 329.20371565394646,
+      "dps": 242.47691318344312,
+      "gain": -86.72680247050333,
+      "standardError": 0.6610737086944837,
+      "changes": {
+        "main_hand": 270256
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "hall-of-thanes"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "329,2 → 296,14 DPS · Δ -33,06 ± 0,75",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,44",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Чарлга Остробок"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "317,4",
+            "317,4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "329,2 → 296,14 DPS · Δ -33,06 ± 0,75",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,44",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Чарлга Остробок"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "317,4",
+            "317,4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "329.2 → 296.14 DPS · Δ -33.06 ± 0.75",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.44",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Charlga Razorflank"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "317.4",
+            "317.4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "329.2 → 296.14 DPS · Δ -33.06 ± 0.75",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.44",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Charlga Razorflank"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "317.4",
+            "317.4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8676d3cd0d0c3a8cd088b738c54a1ae5f5db4e35",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 311.5886647368149,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 6692
+          },
+          "name": "Pronged Reaver",
+          "oldItem": {
+            "id": 5196
+          },
+          "oldName": "Smite's Reaver",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "razorfen-kraul",
+              "kind": "dungeon",
+              "zone": "Razorfen Kraul",
+              "zoneId": 491,
+              "boss": "Charlga Razorflank",
+              "npcId": 4421,
+              "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-kraul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 317.4029683263307,
+      "gain": 5.814303589515816,
+      "gainPerGold": null,
+      "gainStandardError": 0.44265097636261247
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 329.20371565394646,
+      "dps": 296.1403745754509,
+      "gain": -33.063341078495526,
+      "standardError": 0.7508461117107941,
+      "changes": {
+        "off_hand": 6692
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "razorfen-kraul"
+    ],
+    "domainExhausted": true
+  }
+]

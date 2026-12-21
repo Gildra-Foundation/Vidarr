@@ -1,0 +1,48 @@
+{
+  "targetType": 3,
+  "bonusActive": true,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "mage-fire",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 237.12097389162403,
+  "dps": 239.6727751481403,
+  "gain": 2.5518012565162427,
+  "standardError": 0.944442151978757,
+  "changes": {
+    "trinket2": 22268
+  },
+  "controlLimitations": {
+    "effects": [
+      {
+        "item": "Field Marshal's Silk Spaulders",
+        "effect": "Equip: +3 Spell Penetration"
+      },
+      {
+        "item": "Weakness Analyzer",
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [
+      {
+        "item": "Field Marshal's Silk Spaulders",
+        "effect": "Equip: +3 Spell Penetration"
+      },
+      {
+        "item": "Weakness Analyzer",
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "trinket2"
+  ]
+}

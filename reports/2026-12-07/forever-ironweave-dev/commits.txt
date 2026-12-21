@@ -1,0 +1,9 @@
+19e7605bb Player Withhold incomplete set contribution when a swap gains or loses unsupported thresholds
+f5b2ef64d Player Isolate ordinary and bonus armor for all twelve legal Ironweave caster placements
+0ca8875a9 Player Bind Ironweave armor to measured encounter, loadout and independent combat replays
+ace18ce22 Player Enable isolated Ironweave comparisons and reject all twelve companion controls
+29c144bde Player Reconcile eight full searches with an independent Ironweave enumeration and a four-piece loss
+854530453 Player Check localized unavailable set breakdown and unaffected caster comparison on DEV
+9dd0597d4 Player Audit Ironweave trials, set warning, DEV rankings and twenty-one negative evidence checks
+c2f76d933 Player Extend DEV coverage history through the Ironweave release
+5fbb1e698 Player Record the new DEV baseline and outstanding coverage after Ironweave

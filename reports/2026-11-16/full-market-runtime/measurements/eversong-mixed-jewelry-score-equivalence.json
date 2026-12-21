@@ -1,0 +1,946 @@
+{
+  "sourceRevision": "cceccbb0e21ee37b10e77a2418ad4afff6801791",
+  "scope": "Worn jewelry on the recovered Eversong auction. Price and score census holds both ring enchant choices constant. Cold HTTP comparison covers a small closed submarket. Whole-market completion is measured separately.",
+  "marketScoreKeyCensus": {
+    "physical": 586752,
+    "priced": 212096,
+    "rejected": 374656,
+    "rankComparisons": 1671,
+    "distinctBefore": 212096,
+    "distinctAfter": 30143,
+    "previousScoresWithCheaperWitness": 58278,
+    "seconds": 65.61658312600001
+  },
+  "independentNativeAgreement": {
+    "pair-retain-neck": {
+      "inputs": [
+        [
+          7964,
+          240855,
+          7964,
+          240863,
+          0
+        ],
+        [
+          7964,
+          240863,
+          7964,
+          240855,
+          0
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "move-legacy-and-modern": {
+      "inputs": [
+        [
+          7964,
+          240855,
+          7964,
+          127761,
+          240863
+        ],
+        [
+          7964,
+          115804,
+          7964,
+          240863,
+          240856
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "different-skus-retained-neck": {
+      "inputs": [
+        [
+          7964,
+          240855,
+          7964,
+          127761,
+          0
+        ],
+        [
+          7964,
+          240856,
+          7964,
+          115804,
+          0
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "unchanged-observer-neck": {
+      "inputs": [
+        [
+          7964,
+          240855,
+          7964,
+          127761,
+          240966
+        ],
+        [
+          7964,
+          115804,
+          7964,
+          240856,
+          240966
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "scroll-and-gem-compensation": {
+      "inputs": [
+        [
+          7964,
+          240895,
+          7964,
+          115804,
+          0
+        ],
+        [
+          7965,
+          240864,
+          7964,
+          115804,
+          0
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "different-total": {
+      "inputs": [
+        [
+          7964,
+          240855,
+          7964,
+          127761,
+          240966
+        ],
+        [
+          7964,
+          240856,
+          7964,
+          127761,
+          240966
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": false,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 524.114833074389
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": false,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 1342.4356167738151
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": false,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 70.76478241643053
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": false,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": -863.524265104119
+        }
+      ]
+    }
+  },
+  "closedMarketHttp": {
+    "scope": "Closed local HTTP market on the frozen Eversong EU character. Original equipped jewelry and both other held armor witnesses were left unchanged. The real quote ladders for two gem SKUs and one enchant scroll were retained in full. All equipment-auction offers and other commodity SKUs were excluded to isolate the owned-equipment flow.",
+    "originalRevision": "cf5651cc406065fdc0bede94eb1396bb96202241",
+    "candidateRevision": "cceccbb0e21ee37b10e77a2418ad4afff6801791",
+    "engine": "18428cd",
+    "seed": 31459,
+    "cpus": "2,3",
+    "coldRunsPerRevision": 1,
+    "economicallyReachablePhysicalChoices": 108,
+    "filterEvidence": {
+      "originalCommodityRows": 227799,
+      "subsetBySku": {
+        "243954": 104,
+        "240855": 10,
+        "115804": 8
+      },
+      "subsetGearLots": 0,
+      "hash": "6b75deedfc284ab34f4a42486247bf3e2c0969281bff9567eabbd0be895d592a"
+    },
+    "minimumPrices": {
+      "243954": [
+        [
+          500,
+          4
+        ],
+        [
+          800,
+          16
+        ],
+        [
+          900,
+          827
+        ]
+      ],
+      "240855": [
+        [
+          258000,
+          36
+        ],
+        [
+          348000,
+          1
+        ],
+        [
+          9904600,
+          20
+        ]
+      ],
+      "115804": [
+        [
+          15000,
+          95
+        ],
+        [
+          16800,
+          3
+        ],
+        [
+          46700,
+          1
+        ]
+      ]
+    },
+    "old": {
+      "elapsedSeconds": 181.10199675799998,
+      "nativeCpuSeconds": 319.88162700000004,
+      "actualSimcProcesses": 20,
+      "actualSimcProfiles": 106,
+      "measuredScoresRequestedByPrecision": {
+        "auction-candidate": 1,
+        "auction-finalist": 105
+      },
+      "cacheHits": 218,
+      "requests": {
+        "POST": 1,
+        "GET": 50,
+        "DELETE": 0,
+        "responseBytes": 211517
+      }
+    },
+    "new": {
+      "elapsedSeconds": 119.50715074499999,
+      "nativeCpuSeconds": 222.55978399999998,
+      "actualSimcProcesses": 20,
+      "actualSimcProfiles": 75,
+      "measuredScoresRequestedByPrecision": {
+        "auction-candidate": 1,
+        "auction-finalist": 74
+      },
+      "cacheHits": 249,
+      "requests": {
+        "POST": 1,
+        "GET": 39,
+        "DELETE": 0,
+        "responseBytes": 183822
+      }
+    },
+    "allPhysicalAndRankingFieldsMatch": true,
+    "commonResult": {
+      "completed": true,
+      "allOwnedEquipmentOptimized": true,
+      "exhaustiveComplete": true,
+      "dataComplete": true,
+      "searchLimited": true,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved"
+      ],
+      "selectedSlots": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "catalogRevision": "bdeffdaa3fa7fd953615716f7c7a1900ed30fc039e64f9cf70b8794c70abbf7d",
+      "budgetCopper": 100000000,
+      "allRankedPhysicalReceipts": [
+        {
+          "key": "1c2729de6dc62e4d0acebf0e957fbce9875677bbb2c67799ce23b316c0087c50",
+          "costCopper": 532000,
+          "simulation": {
+            "dps": 182985.492936052,
+            "dpsError": 240.12414507782108,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 182985.492936052,
+            "deltaDps": 2718.262554280431,
+            "deltaPercent": 1.5079072045006015,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 661,
+              "marginPercent": 0.36622662091841324,
+              "significant": true
+            }
+          },
+          "ownedChanges": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 240855
+                }
+              ],
+              "enchantId": 7964
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 240855
+                }
+              ],
+              "enchantId": 7964
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ]
+            }
+          ],
+          "consumables": [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 240855,
+              "kind": "gem",
+              "quantity": 2,
+              "quotedCopper": 516000,
+              "levels": [
+                {
+                  "unitCopper": 258000,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 243954,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 1000,
+              "levels": [
+                {
+                  "unitCopper": 500,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        },
+        {
+          "key": "2d5919df2b78f567a69c8911023bdd274362620ca7d3ac7cca6a727d291e0e8c",
+          "costCopper": 274000,
+          "simulation": {
+            "dps": 182705.88215546866,
+            "dpsError": 239.8031036237283,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 182705.88215546866,
+            "deltaDps": 2438.6517736970854,
+            "deltaPercent": 1.3527981588958162,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 660,
+              "marginPercent": 0.36597785968000207,
+              "significant": true
+            }
+          },
+          "ownedChanges": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 240855
+                }
+              ],
+              "enchantId": 7964
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 7964
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ]
+            }
+          ],
+          "consumables": [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 240855,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 258000,
+              "levels": [
+                {
+                  "unitCopper": 258000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 243954,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 1000,
+              "levels": [
+                {
+                  "unitCopper": 500,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        },
+        {
+          "key": "4c7013abb39dfa47c6799d69da78f1925dd9f8bf099dcaa154e4622632cf65ca",
+          "costCopper": 500,
+          "simulation": {
+            "dps": 181021.60813243515,
+            "dpsError": 237.1088400297928,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 181021.60813243515,
+            "deltaDps": 754.3777506635815,
+            "deltaPercent": 0.4184774731746605,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 656,
+              "marginPercent": 0.3638966845149409,
+              "significant": true
+            }
+          },
+          "ownedChanges": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 7964
+            }
+          ],
+          "consumables": [
+            {
+              "itemId": 243954,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 500,
+              "levels": [
+                {
+                  "unitCopper": 500,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        },
+        {
+          "key": "c5f7ae90a1a99c876270b15dc6f4ef271cb5859c98bcb7b314e264f30ea472d3",
+          "costCopper": 532000,
+          "simulation": {
+            "dps": 182985.492936052,
+            "dpsError": 240.12414507782108,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 182985.492936052,
+            "deltaDps": 2718.262554280431,
+            "deltaPercent": 1.5079072045006015,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 661,
+              "marginPercent": 0.36622662091841324,
+              "significant": true
+            }
+          },
+          "ownedChanges": [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 240855
+                }
+              ],
+              "enchantId": 7964
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ],
+              "enchantId": 7964
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 240855
+                }
+              ]
+            }
+          ],
+          "consumables": [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 240855,
+              "kind": "gem",
+              "quantity": 2,
+              "quotedCopper": 516000,
+              "levels": [
+                {
+                  "unitCopper": 258000,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 243954,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 1000,
+              "levels": [
+                {
+                  "unitCopper": 500,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        }
+      ],
+      "objectives": {
+        "dps": {
+          "receipt": "2d5919df2b78f567a69c8911023bdd274362620ca7d3ac7cca6a727d291e0e8c",
+          "costCopper": 274000,
+          "dps": 182705.88215546866,
+          "standardError": 239.8031036237283
+        },
+        "value": {
+          "receipt": "4c7013abb39dfa47c6799d69da78f1925dd9f8bf099dcaa154e4622632cf65ca",
+          "costCopper": 500,
+          "dps": 181021.60813243515,
+          "standardError": 237.1088400297928
+        }
+      },
+      "ties": {
+        "keys": [
+          "2d5919df2b78f567a69c8911023bdd274362620ca7d3ac7cca6a727d291e0e8c",
+          "4c7013abb39dfa47c6799d69da78f1925dd9f8bf099dcaa154e4622632cf65ca",
+          "1c2729de6dc62e4d0acebf0e957fbce9875677bbb2c67799ce23b316c0087c50",
+          "c5f7ae90a1a99c876270b15dc6f4ef271cb5859c98bcb7b314e264f30ea472d3"
+        ],
+        "leaderKey": "1c2729de6dc62e4d0acebf0e957fbce9875677bbb2c67799ce23b316c0087c50",
+        "preferredKey": "2d5919df2b78f567a69c8911023bdd274362620ca7d3ac7cca6a727d291e0e8c",
+        "significant": false,
+        "marginDps": 666,
+        "indistinguishableKeys": [
+          "2d5919df2b78f567a69c8911023bdd274362620ca7d3ac7cca6a727d291e0e8c",
+          "1c2729de6dc62e4d0acebf0e957fbce9875677bbb2c67799ce23b316c0087c50",
+          "c5f7ae90a1a99c876270b15dc6f4ef271cb5859c98bcb7b314e264f30ea472d3"
+        ]
+      },
+      "sourceTime": "2026-11-18T21:23:38Z"
+    },
+    "allPhysicalScores": {
+      "physicalConfigurationKeysCompared": 108,
+      "all750IterationMeansSeConfidenceAndEngineIdentical": true,
+      "maxMeanDifference": 0,
+      "maxStandardErrorDifference": 0,
+      "physicalScoreDigest": "c62ab799db0a9ce9b6293018cfa44936e96540bedb6d5be9eaa6a06d7ac03337"
+    },
+    "speedup": 1.5154072005651682,
+    "wallPercentShorter": 34.01113577742986,
+    "note": "Both versions use the same real Go worker and SimC. Time includes a fresh application job from the HTTP POST to final publication, revision-aware GET polling, baseline and all required simulations. The price-domain and catalog-coverage flags are included as returned by the actual site."
+  },
+  "optionalProcessTreeCpuSampler": "unavailable in both HTTP arms; native process CPU and wall time were captured"
+}

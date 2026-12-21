@@ -1,0 +1,727 @@
+{
+  "revision": "e4c60abcaf2895854732796d72051f4f3d412ce5",
+  "parent": "47711db7a094fda03d297cbb6d8cbe94fe532abb",
+  "market": {
+    "rows": {
+      "auctions": {
+        "originalRows": 21221,
+        "kept": 4,
+        "sha256": "682ed3cdd0e5a10638077b83c7e03897a144034e85af2c62ab390976769b4535"
+      },
+      "commodities": {
+        "originalRows": 227799,
+        "kept": 47,
+        "sha256": "8608c96911f227aca778d3e51b3eef265b99ce2ac5df34a3273f60801537205c"
+      }
+    },
+    "lots": {
+      "slot": "MAIN_HAND",
+      "src": 5,
+      "win": 119,
+      "offers": [
+        {
+          "id": 1204254183,
+          "item": 258959,
+          "qty": 1,
+          "price": 33339900,
+          "variant": "auction:4a7fb6d5f5b997857800716ed0190c0c"
+        }
+      ],
+      "witness": [
+        {
+          "id": 1205178472,
+          "item": 258959,
+          "qty": 1,
+          "price": 33339900,
+          "variant": "auction:31a07bb2d3ff02b2cd7e149a66e81840"
+        },
+        {
+          "id": 1206242095,
+          "item": 258959,
+          "qty": 1,
+          "price": 1000000,
+          "variant": "auction:31a07bb2d3ff02b2cd7e149a66e81840"
+        },
+        {
+          "id": 1207819615,
+          "item": 258959,
+          "qty": 1,
+          "price": 3000000,
+          "variant": "auction:31a07bb2d3ff02b2cd7e149a66e81840"
+        }
+      ]
+    }
+  },
+  "coldHttp": {
+    "parent": {
+      "combinationCount": "9",
+      "combinationsChecked": 9,
+      "validCombinations": 8,
+      "equipmentChecked": 8,
+      "elapsedSeconds": 24.947105518,
+      "nativeCPU": 38.518277,
+      "nativeProfiles": 17,
+      "nativeInvocations": 15,
+      "precisionResponses": [
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations/batch",
+          "auction-finalist",
+          2,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations/batch",
+          "auction-finalist",
+          2,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ]
+      ],
+      "transport": {
+        "POST": 1,
+        "GET": 22,
+        "DELETE": 0,
+        "responseBytes": 373971
+      }
+    },
+    "candidate": {
+      "combinationCount": "4",
+      "combinationsChecked": 4,
+      "validCombinations": 4,
+      "equipmentChecked": 4,
+      "elapsedSeconds": 26.470591119,
+      "nativeCPU": 40.309895,
+      "nativeProfiles": 17,
+      "nativeInvocations": 15,
+      "precisionResponses": [
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-candidate",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations/batch",
+          "auction-finalist",
+          2,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations",
+          "auction-finalist",
+          1,
+          201
+        ],
+        [
+          "/v1/wow/rotation/simulations/batch",
+          "auction-finalist",
+          2,
+          201
+        ]
+      ],
+      "transport": {
+        "POST": 1,
+        "GET": 19,
+        "DELETE": 0,
+        "responseBytes": 316011
+      }
+    }
+  },
+  "protocol": "Physical EU Eversong 2026-11-18 lots and original level-90 Fury; four actual Tarnished Dawnlit Blade listings (two variants) and all 47 offers of weapon scroll 243973. Cold site-request to final verified response; real Go worker and native SimC 100/750, seed 31459, CPUs 2,3 in sequence. These are two complete reduced-market runs; the full auction is measured separately.",
+  "identicalPublicPayloadExceptSearchIdAndCoverageCounts": true,
+  "commonObjectives": {
+    "dps": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+    "value": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f"
+  },
+  "commonTieDecision": {
+    "keys": [
+      "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+      "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98"
+    ],
+    "leaderKey": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+    "preferredKey": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+    "significant": true,
+    "marginDps": 672,
+    "indistinguishableKeys": [
+      "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f"
+    ]
+  },
+  "fullMarket": {
+    "legalEquipmentAssignments": {
+      "old": 3543025119614081714315193939,
+      "oldThreeComponentsChecked": 267401,
+      "fresh": 2965098697327790705831096554,
+      "freshThreeComponentsChecked": 257939,
+      "eliminated": 577926422286291008484097385,
+      "percent": 16.311665957063287,
+      "scope": "Complete joint enhanced equipment group choices before buying consumables. Local equipment compatibility, stock and snapshot prices checked. Unique item IDs, equip categories and auction IDs confined to their single component; weapons and hand removal are joint.",
+      "budgetCopper": 100000000,
+      "componentCount": 13
+    },
+    "pairEconomics": {
+      "counts": [
+        [
+          "HEAD",
+          59,
+          2
+        ],
+        [
+          "NECK",
+          101,
+          0
+        ],
+        [
+          "SHOULDER",
+          50,
+          0
+        ],
+        [
+          "BACK",
+          49,
+          0
+        ],
+        [
+          "CHEST",
+          99,
+          1
+        ],
+        [
+          "WRIST",
+          79,
+          0
+        ],
+        [
+          "HANDS",
+          63,
+          1
+        ],
+        [
+          "WAIST",
+          60,
+          0
+        ],
+        [
+          "LEGS",
+          64,
+          1
+        ],
+        [
+          "FEET",
+          67,
+          1
+        ],
+        [
+          "FINGER_1",
+          143,
+          0
+        ],
+        [
+          "FINGER_2",
+          143,
+          0
+        ],
+        [
+          "TRINKET_1",
+          26,
+          0
+        ],
+        [
+          "TRINKET_2",
+          26,
+          0
+        ],
+        [
+          "MAIN_HAND",
+          429,
+          7
+        ],
+        [
+          "OFF_HAND",
+          418,
+          7
+        ]
+      ],
+      "original": "5867440023493327926067200000000",
+      "reduced": "5186910859437135458919776256000",
+      "rawEliminated": "680529164056192467147423744000",
+      "percentDropped": 11.59840000632888,
+      "pairStats": {
+        "visited": 180170,
+        "legal": 165913,
+        "checkedDiscarded": 5700,
+        "unavailable": 261,
+        "overBudget": 13996,
+        "leastSavingCopper": 100,
+        "priceTies": 0
+      },
+      "plan": [
+        [
+          "HEAD",
+          [
+            [
+              0,
+              11
+            ],
+            [
+              8,
+              10
+            ]
+          ]
+        ],
+        [
+          "NECK",
+          []
+        ],
+        [
+          "SHOULDER",
+          []
+        ],
+        [
+          "BACK",
+          []
+        ],
+        [
+          "CHEST",
+          [
+            [
+              53,
+              13
+            ]
+          ]
+        ],
+        [
+          "WRIST",
+          []
+        ],
+        [
+          "HANDS",
+          [
+            [
+              0,
+              5
+            ]
+          ]
+        ],
+        [
+          "WAIST",
+          []
+        ],
+        [
+          "LEGS",
+          [
+            [
+              14,
+              0
+            ]
+          ]
+        ],
+        [
+          "FEET",
+          [
+            [
+              10,
+              20
+            ]
+          ]
+        ],
+        [
+          "FINGER_1",
+          []
+        ],
+        [
+          "FINGER_2",
+          []
+        ],
+        [
+          "TRINKET_1",
+          []
+        ],
+        [
+          "TRINKET_2",
+          []
+        ],
+        [
+          "MAIN_HAND",
+          [
+            [
+              5,
+              119
+            ],
+            [
+              234,
+              22
+            ],
+            [
+              253,
+              22
+            ],
+            [
+              100,
+              22
+            ],
+            [
+              212,
+              24
+            ],
+            [
+              125,
+              122
+            ],
+            [
+              296,
+              369
+            ]
+          ]
+        ],
+        [
+          "OFF_HAND",
+          [
+            [
+              5,
+              112
+            ],
+            [
+              226,
+              22
+            ],
+            [
+              245,
+              22
+            ],
+            [
+              93,
+              22
+            ],
+            [
+              204,
+              24
+            ],
+            [
+              118,
+              115
+            ],
+            [
+              286,
+              358
+            ]
+          ]
+        ]
+      ]
+    },
+    "productionIterator": {
+      "iterations": [
+        {
+          "version": 3,
+          "ms": 354.78929199999993,
+          "raw": "5867440023493327926067200000000"
+        },
+        {
+          "version": 4,
+          "ms": 249.08019799999965,
+          "raw": "5186910859437135458919776256000"
+        },
+        {
+          "version": 4,
+          "ms": 277.8705580000001,
+          "raw": "5186910859437135458919776256000"
+        },
+        {
+          "version": 3,
+          "ms": 140.6221929999997,
+          "raw": "5867440023493327926067200000000"
+        },
+        {
+          "version": 3,
+          "ms": 142.85173299999997,
+          "raw": "5867440023493327926067200000000"
+        },
+        {
+          "version": 4,
+          "ms": 193.8664100000001,
+          "raw": "5186910859437135458919776256000"
+        }
+      ],
+      "actual": [
+        {
+          "slot": "HEAD",
+          "before": 60,
+          "after": 58
+        },
+        {
+          "slot": "NECK",
+          "before": 102,
+          "after": 102
+        },
+        {
+          "slot": "SHOULDER",
+          "before": 51,
+          "after": 51
+        },
+        {
+          "slot": "BACK",
+          "before": 50,
+          "after": 50
+        },
+        {
+          "slot": "CHEST",
+          "before": 100,
+          "after": 99
+        },
+        {
+          "slot": "WRIST",
+          "before": 80,
+          "after": 80
+        },
+        {
+          "slot": "HANDS",
+          "before": 64,
+          "after": 63
+        },
+        {
+          "slot": "WAIST",
+          "before": 61,
+          "after": 61
+        },
+        {
+          "slot": "LEGS",
+          "before": 65,
+          "after": 64
+        },
+        {
+          "slot": "FEET",
+          "before": 68,
+          "after": 67
+        },
+        {
+          "slot": "FINGER_1",
+          "before": 144,
+          "after": 144
+        },
+        {
+          "slot": "FINGER_2",
+          "before": 144,
+          "after": 144
+        },
+        {
+          "slot": "TRINKET_1",
+          "before": 27,
+          "after": 27
+        },
+        {
+          "slot": "TRINKET_2",
+          "before": 27,
+          "after": 27
+        }
+      ]
+    }
+  },
+  "nativeRankInputs": {
+    "orderedWitnessPairs": 44,
+    "distinctCostlierMarketGroups": 32,
+    "allSocketlessOriginalFinalistKeyComparisons": 856,
+    "unequal": 0
+  },
+  "releaseCondition": "Equal native cap, physical item ID, same slot and bonus program, same non-tuning modifiers and all resolution data including each validated native curve. Groups can merge only into a strictly cheaper surviving purchase. Reserve enough units for all competing slots; retain a multi-slot source stack and equal-price competitors. The new traversal is enabled for fresh direct precision full searches; earlier checkpoints keep their original cursor.",
+  "fixtureSetupNote": "An initial setup run rejected the trimmed commodity manifest; its timings are excluded. Both measured arms use the same corrected fixture and cold site request.",
+  "evidenceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/cap-lot-coverage.RbUCgFng",
+  "testRun": {
+    "focusedPassed": 84,
+    "typecheck": true,
+    "auctionGearSuite": true
+  },
+  "completeHandsIterator": [
+    {
+      "version": 3,
+      "raw": "180170",
+      "valid": 165913,
+      "checkedPriceBuckets": 21259,
+      "visited": "180170",
+      "elapsedSeconds": 7.630445776
+    },
+    {
+      "version": 4,
+      "raw": "174276",
+      "valid": 160213,
+      "checkedPriceBuckets": 20876,
+      "visited": "174276",
+      "elapsedSeconds": 6.814199532000001
+    }
+  ],
+  "independentNativeMarkets": {
+    "fights": 52,
+    "eliminatedInputsCompared": 28,
+    "marketBudgetChecks": 60,
+    "byActor": [
+      {
+        "actor": "Fury",
+        "iterations": 100,
+        "seed": 31459,
+        "physicalChoices": 21,
+        "choicesAfter": 9
+      },
+      {
+        "actor": "Fury",
+        "iterations": 750,
+        "seed": 4862137,
+        "physicalChoices": 21,
+        "choicesAfter": 9
+      },
+      {
+        "actor": "Arms",
+        "iterations": 100,
+        "seed": 19791119,
+        "physicalChoices": 5,
+        "choicesAfter": 3
+      },
+      {
+        "actor": "Arms",
+        "iterations": 750,
+        "seed": 91703,
+        "physicalChoices": 5,
+        "choicesAfter": 3
+      }
+    ]
+  },
+  "nativeControlsProtocol": "All legal retained/cheap/costly sword and scroll placements on the two Fury hands and on the Arms main hand, including zero purchases. Source lot may be used only once. Stock from actual 4 listings; enchant price from actual EU ladders. Compare independent physical mean, SE, processed events, worn weapon stat vector and every reported fight sample (99/749 after warmup). Validate ranking at each observed cost and one copper below, maintaining the old finalist class.",
+  "exactCountMethod": "All slots split into 13 independent components after checking every lot, unique item ID and limit category for cross-component dependencies, including current equipment. The two hands, two trinkets and two rings are each allocated jointly. Multiply 13 integer price-frequency polynomials in 100-copper steps, truncate at the original budget, and sum coefficients. 104-bit radix exceeds the product of all domain sizes; independent enumeration of three component prices matches both polynomial counts. Both physical hand cursors were also exhausted through the actual application and all cost histogram buckets were identical to the independent enumerator.",
+  "sourceDigests": {
+    "price-components.mjs": "2d4fbc2bdf6243d54b5c01563d370a89e55ef2f6c902855306b1e2180137aa84",
+    "component-histograms.json": "2c8328d52c4ae66bb13f0489023d8dfad8e893fba1d0d1c3a16aefae49bcfc13",
+    "exact-cap-money.py": "7459677749fdbe76f230ed62d6adeb0c3d39063dede56ebb05341e3c8d763710",
+    "real-hands.mjs": "83873a1d16ef54126a74088472e904cdaf35ad2777d66a09282bba00895c97e0",
+    "native-caps.py": "52ed0cd7686e08c6fd86c40a0f664b9db33888bb3129ccbc5d80d66ba08ef39d",
+    "verify-native-caps.mjs": "adcdb10acb14327d1ffe49f3760bdd4208d319269b8d331d5b2814682b8dab4c",
+    "focused.tap": "0b5c3b99f1cb1086630754c7a4c4492dcf0076122804d2da9369cfa6dd2e7a5e"
+  }
+}

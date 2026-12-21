@@ -1,0 +1,35 @@
+[
+  {
+    "spec": "druid-balance",
+    "id": 17943,
+    "slot": "main_hand",
+    "amount": 40,
+    "bonus": 184.0,
+    "field": 184,
+    "armor": 184.0,
+    "native": 183.99999999999955,
+    "request": "84406fb0e5ed9c175a99c85928c8f4695e73c14f5f43f4835846c621412ed361"
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 17943,
+    "slot": "main_hand",
+    "amount": 40,
+    "bonus": 0,
+    "field": 40,
+    "armor": 40,
+    "native": 40.0,
+    "request": "f5b60ea1941c9ddd2dd378107a729072004b3e2339f1f9047bb72b9e2317b0b2"
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 17943,
+    "slot": "main_hand",
+    "amount": 40,
+    "bonus": 40,
+    "field": 40,
+    "armor": 40,
+    "native": 40.0,
+    "request": "c735ed2ffe79d5432af045033cc0c469716392a9497ad5e13e9968706fcbd46b"
+  }
+]

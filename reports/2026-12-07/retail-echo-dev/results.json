@@ -1,0 +1,108 @@
+[
+  {
+    "afterLastRefresh": {
+      "0": 7,
+      "1": 6,
+      "2": 3,
+      "3": 191
+    },
+    "calibration": false,
+    "client": "12.0.5",
+    "counts": {
+      "effectiveHealing": 6026446,
+      "ticks": 1745,
+      "tiedIntervals": 14,
+      "unfinished": 22
+    },
+    "duration": {
+      "count": 75,
+      "maximumMs": 4033.0,
+      "medianMs": 4003.0,
+      "minimumMs": 3975.0
+    },
+    "encounters": 7,
+    "firstTick": {
+      "count": 75,
+      "maximumMs": 2033.0,
+      "medianMs": 2004.0,
+      "minimumMs": 1975.0
+    },
+    "intervalWithRefresh": {
+      "count": 725,
+      "maximumMs": 2030.0,
+      "medianMs": 2000.0,
+      "minimumMs": 1968.0
+    },
+    "intervalWithoutRefresh": {
+      "count": 557,
+      "maximumMs": 2032.0,
+      "medianMs": 2000.0,
+      "minimumMs": 1967.0
+    },
+    "secondTickInterval": {
+      "count": 75,
+      "maximumMs": 2013.0,
+      "medianMs": 2000.0,
+      "minimumMs": 1980.0
+    },
+    "spell": 77489,
+    "withoutRefresh": {
+      "0": 1,
+      "2": 75
+    },
+    "source": "https://github.com/RaiderIO/keystone.guru/blob/e15f39952a47bfc9377d78e014e4cfd6efa57192/tests/CombatLogs/mn_s1/WoWCombatLog-061126_213150_10_magisters-terrace.zip",
+    "sha256": "59902d96e6a1eb0052eecb216fe8490a215b6e5958a5e96651bd85beb1c4919a"
+  },
+  {
+    "afterLastRefresh": {
+      "0": 1,
+      "1": 1,
+      "3": 103
+    },
+    "calibration": false,
+    "client": "12.0.5",
+    "counts": {
+      "effectiveHealing": 5872054,
+      "ticks": 1099,
+      "tiedIntervals": 17,
+      "unfinished": 15
+    },
+    "duration": {
+      "count": 39,
+      "maximumMs": 4019.0,
+      "medianMs": 4005.0,
+      "minimumMs": 3990.0
+    },
+    "encounters": 3,
+    "firstTick": {
+      "count": 39,
+      "maximumMs": 2017.0,
+      "medianMs": 2005.0,
+      "minimumMs": 1991.0
+    },
+    "intervalWithRefresh": {
+      "count": 490,
+      "maximumMs": 2022.0,
+      "medianMs": 2000.0,
+      "minimumMs": 1979.0
+    },
+    "intervalWithoutRefresh": {
+      "count": 311,
+      "maximumMs": 2016.0,
+      "medianMs": 2000.0,
+      "minimumMs": 1984.0
+    },
+    "secondTickInterval": {
+      "count": 39,
+      "maximumMs": 2015.0,
+      "medianMs": 1999.0,
+      "minimumMs": 1985.0
+    },
+    "spell": 77489,
+    "withoutRefresh": {
+      "2": 39
+    },
+    "source": "https://github.com/RaiderIO/keystone.guru/blob/e15f39952a47bfc9377d78e014e4cfd6efa57192/tests/CombatLogs/mn_s1/WoWCombatLog-061126_213150_10_pit-of-saron.zip",
+    "sha256": "b674ee0a7c10499472c8b5e16833b376b3f5fc2447f8171afed93399c45b4185"
+  }
+]

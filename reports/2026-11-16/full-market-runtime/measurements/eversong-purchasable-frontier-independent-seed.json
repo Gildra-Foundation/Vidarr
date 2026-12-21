@@ -1,0 +1,71 @@
+[
+  {
+    "name": "frontier-third-individual",
+    "seed": 4862137,
+    "matchedGroups": 2,
+    "receipts": 392,
+    "pruned": 376,
+    "dominancePairs": 16351,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  },
+  {
+    "name": "frontier-radiance-individual",
+    "seed": 4862137,
+    "matchedGroups": 2,
+    "receipts": 297,
+    "pruned": 281,
+    "dominancePairs": 10269,
+    "reversals": 2,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 102,
+    "maxDpsLost": 32.03106164604833,
+    "worstPair": {
+      "group": [
+        53,
+        62
+      ],
+      "lower": [
+        201,
+        91773400,
+        [
+          138,
+          85,
+          49,
+          394
+        ],
+        94316.5082517384,
+        317.1302892495355
+      ],
+      "higher": [
+        208,
+        87600000,
+        [
+          140,
+          85,
+          49,
+          394
+        ],
+        94078.88541085312,
+        330.1050919446828
+      ],
+      "delta": 237.62284088527667
+    }
+  },
+  {
+    "name": "frontier-symbiosis-individual",
+    "seed": 4862137,
+    "matchedGroups": 2,
+    "receipts": 297,
+    "pruned": 281,
+    "dominancePairs": 10269,
+    "reversals": 0,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": null
+  }
+]

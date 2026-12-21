@@ -1,0 +1,111 @@
+{
+  "scope": "Standalone native same-item +1 crit intervention, other gear unchanged, 750 iterations on each of three explicit seeds. Not a certificate of monotonic expected DPS.",
+  "rows": [
+    {
+      "seed": 4862137,
+      "item": 75076,
+      "extraCrit": 0,
+      "mean": 172436.5746899872,
+      "standardError": 233.14082977488698
+    },
+    {
+      "seed": 4862137,
+      "item": 75076,
+      "extraCrit": 1,
+      "mean": 173112.83094065604,
+      "standardError": 229.82607435806932
+    },
+    {
+      "seed": 4862137,
+      "item": 85851,
+      "extraCrit": 0,
+      "mean": 173112.83094065604,
+      "standardError": 229.82607435806932
+    },
+    {
+      "seed": 4862137,
+      "item": 85851,
+      "extraCrit": 1,
+      "mean": 172993.0592076339,
+      "standardError": 226.69509499952403
+    },
+    {
+      "seed": 172939,
+      "item": 75076,
+      "extraCrit": 0,
+      "mean": 172792.71010056813,
+      "standardError": 232.000919852225
+    },
+    {
+      "seed": 172939,
+      "item": 75076,
+      "extraCrit": 1,
+      "mean": 173168.7414417765,
+      "standardError": 223.73702404631425
+    },
+    {
+      "seed": 172939,
+      "item": 85851,
+      "extraCrit": 0,
+      "mean": 173168.7414417765,
+      "standardError": 223.73702404631425
+    },
+    {
+      "seed": 172939,
+      "item": 85851,
+      "extraCrit": 1,
+      "mean": 172717.85173185545,
+      "standardError": 234.47826642785571
+    },
+    {
+      "seed": 31459,
+      "item": 75076,
+      "extraCrit": 0,
+      "mean": 173057.53854658717,
+      "standardError": 227.17463677694735
+    },
+    {
+      "seed": 31459,
+      "item": 75076,
+      "extraCrit": 1,
+      "mean": 172575.9024503144,
+      "standardError": 233.2613174143371
+    },
+    {
+      "seed": 31459,
+      "item": 85851,
+      "extraCrit": 0,
+      "mean": 172575.9024503144,
+      "standardError": 233.2613174143371
+    },
+    {
+      "seed": 31459,
+      "item": 85851,
+      "extraCrit": 1,
+      "mean": 172916.9756441999,
+      "standardError": 226.77601882480624
+    }
+  ],
+  "contrasts": {
+    "31459": {
+      "lowerSameItemPlusOneCrit": -481.6360962727631,
+      "higherSameItemPlusOneCrit": 341.0731938855024,
+      "matchedEqualizedStats": true
+    },
+    "172939": {
+      "lowerSameItemPlusOneCrit": 376.03134120837785,
+      "higherSameItemPlusOneCrit": -450.88970992105897,
+      "matchedEqualizedStats": true
+    },
+    "4862137": {
+      "lowerSameItemPlusOneCrit": 676.256250668841,
+      "higherSameItemPlusOneCrit": -119.77173302214942,
+      "matchedEqualizedStats": true
+    }
+  },
+  "controlledItems": {
+    "75076": "2 crit rating before intervention",
+    "85851": "3 crit rating before intervention"
+  },
+  "decision": "At fixed finite seeds, even on the very same item, adding one critical strike rating can decrease the measured mean. A componentwise increase is not a guaranteed upper bound for the existing SimC score. The experiment does not establish the sign of the infinite-sample expected effect."
+}

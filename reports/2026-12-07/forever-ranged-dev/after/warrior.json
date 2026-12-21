@@ -1,0 +1,78 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "894c576ec7e4bdf54e1cec6631d7635a6db4fd6f",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 424.0752545851355,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 274160
+        },
+        "name": "Quilrager Throwing Axe",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "razorfen-kraul",
+            "kind": "dungeon",
+            "zone": "Razorfen Kraul",
+            "zoneId": 491,
+            "boss": "Agathelos the Raging",
+            "npcId": 4422,
+            "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-kraul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 425.6130169338322,
+    "gain": 1.537762348696731,
+    "gainPerGold": null,
+    "gainStandardError": 0.0035491501436746725
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 301.73311678113805,
+    "dps": 302.8967914552334,
+    "gain": 1.1636746740953339,
+    "standardError": 0.0031160525472716635,
+    "changes": {
+      "ranged": 274160
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "razorfen-kraul"
+  ],
+  "domainExhausted": true
+}

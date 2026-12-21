@@ -1,0 +1,163 @@
+[
+  {
+    "file": "bonuses",
+    "path": [
+      "rows",
+      1,
+      "both"
+    ],
+    "reason": "Changed defensive control"
+  },
+  {
+    "file": "first",
+    "path": [
+      "rows",
+      0,
+      "areas",
+      0,
+      "scores"
+    ],
+    "reason": "Unverified area-set replay"
+  },
+  {
+    "file": "repeat",
+    "path": [
+      "rows",
+      0,
+      "id"
+    ],
+    "reason": "Unverified area-set replay"
+  },
+  {
+    "file": "first",
+    "path": [
+      "rows",
+      0,
+      "stats",
+      "armor"
+    ],
+    "reason": "Unverified area-set replay"
+  },
+  {
+    "file": "smoke-after",
+    "path": [
+      "origin"
+    ],
+    "reason": "Incorrect environment or service state"
+  },
+  {
+    "file": "smoke-after",
+    "path": [
+      "unverifiedRaidRequest"
+    ],
+    "reason": "Incorrect environment or service state"
+  },
+  {
+    "file": "before/271214",
+    "path": [
+      "native",
+      "unsupported"
+    ],
+    "reason": "Changed DEV baseline"
+  },
+  {
+    "file": "preview/replay",
+    "path": [
+      0,
+      "gain"
+    ],
+    "reason": "Direct replay changed"
+  },
+  {
+    "file": "after/replay",
+    "path": [
+      1,
+      "effect",
+      "gained",
+      0,
+      "count"
+    ],
+    "reason": "Direct replay changed"
+  },
+  {
+    "file": "after/275006",
+    "path": [
+      "slots"
+    ],
+    "reason": "Primary or secondary result changed"
+  },
+  {
+    "file": "after/271214",
+    "path": [
+      "native",
+      "gain"
+    ],
+    "reason": "Primary or secondary result changed"
+  },
+  {
+    "file": "after/275006-pair",
+    "path": [
+      "setEffects",
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Set decision changed"
+  },
+  {
+    "file": "after/276741-pair",
+    "path": [
+      "native"
+    ],
+    "reason": "Primary or secondary result changed"
+  },
+  {
+    "file": "after/271207",
+    "path": [
+      "bestDps",
+      "changes",
+      0,
+      "sources",
+      0,
+      "npcId"
+    ],
+    "reason": "Primary or secondary result changed"
+  },
+  {
+    "file": "ui/forever-area-sets-dev",
+    "path": [
+      0,
+      "foreignGuestHTTP"
+    ],
+    "reason": "Inconsistent DEV browser response"
+  },
+  {
+    "file": "ui/forever-area-sets-dev",
+    "path": [
+      0,
+      "rows",
+      0,
+      "overflow"
+    ],
+    "reason": "Wrong set or native details"
+  },
+  {
+    "file": "ui/forever-area-sets-dev",
+    "path": [
+      1,
+      "rows",
+      0,
+      "setLines"
+    ],
+    "reason": "Wrong set or native details"
+  },
+  {
+    "file": "ui/forever-area-sets-dev",
+    "path": [
+      0,
+      "rows",
+      0,
+      "width"
+    ],
+    "reason": "Missing viewport"
+  }
+]

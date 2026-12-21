@@ -1,0 +1,22 @@
+[
+  {
+    "spec": 66,
+    "serialMs": 49564,
+    "parallelMs": 33530
+  },
+  {
+    "spec": 73,
+    "serialMs": 43079,
+    "parallelMs": 33066
+  },
+  {
+    "spec": 104,
+    "serialMs": 53747,
+    "parallelMs": 40055
+  },
+  {
+    "spec": 250,
+    "serialMs": 79429,
+    "parallelMs": 50719
+  }
+]

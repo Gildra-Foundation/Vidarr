@@ -1,0 +1,473 @@
+{
+  "scope": "Saved Eversong 18 November, three originally empty slots for a purchased necklace and two rings, each with one prismatic socket. Two actual stocked gem IDs and three actual lots. No additional cross-date item references. Only these lots and gems were offered. Price and eligibility parity checked for every native finalist. Each run used two pinned cores.",
+  "runs": {
+    "ref": {
+      "ms": 44239.582862999996,
+      "nativeFights": 121,
+      "workerCpuSeconds": 69.49354799999998,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [],
+          "copper": 2000000,
+          "mean": 156000.20029457193,
+          "error": 203.9687748409504,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 9119.590425999995,
+      "peakActiveFinalistRequests": 2
+    },
+    "new": {
+      "ms": 31374.426674,
+      "nativeFights": 77,
+      "workerCpuSeconds": 47.699805999999995,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [],
+          "copper": 2000000,
+          "mean": 156000.20029457193,
+          "error": 203.9687748409504,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 8761.110605999998,
+      "peakActiveFinalistRequests": 2
+    },
+    "new2": {
+      "ms": 46825.296024,
+      "nativeFights": 77,
+      "workerCpuSeconds": 58.87946099999999,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [],
+          "copper": 2000000,
+          "mean": 156000.20029457193,
+          "error": 203.9687748409504,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 10467.082975000005,
+      "peakActiveFinalistRequests": 2
+    },
+    "ref2": {
+      "ms": 47157.329878,
+      "nativeFights": 121,
+      "workerCpuSeconds": 73.60851399999999,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1205388564,
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130215,
+              1
+            ],
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 18123000,
+          "mean": 167142.6327788604,
+          "error": 224.5228746018556,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [],
+          "copper": 2000000,
+          "mean": 156000.20029457193,
+          "error": 203.9687748409504,
+          "baseline": 148413.3577916071,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 10258.988951,
+      "peakActiveFinalistRequests": 2
+    }
+  },
+  "nativeFinalistRechecks": [
+    {
+      "label": "new2",
+      "seed": 31459,
+      "mean": 167142.6327788604,
+      "error": 224.5228746018556,
+      "source": "0f83ca2895fb1cd7ed9d5e75f1ed8d2fbf12f15b852bccf549ab5673d3842aec"
+    },
+    {
+      "label": "new2",
+      "seed": 4862137,
+      "mean": 167106.4636972611,
+      "error": 219.74119655459472,
+      "source": "0f83ca2895fb1cd7ed9d5e75f1ed8d2fbf12f15b852bccf549ab5673d3842aec"
+    },
+    {
+      "label": "new2",
+      "seed": 31459,
+      "mean": 167142.6327788604,
+      "error": 224.5228746018556,
+      "source": "53974cc2b863ccfef4ef44d6403164be496756b62864ed0efc11a29424b08c3c"
+    },
+    {
+      "label": "new2",
+      "seed": 4862137,
+      "mean": 167106.4636972611,
+      "error": 219.74119655459472,
+      "source": "53974cc2b863ccfef4ef44d6403164be496756b62864ed0efc11a29424b08c3c"
+    },
+    {
+      "label": "new2",
+      "seed": 31459,
+      "mean": 156000.20029457193,
+      "error": 203.9687748409504,
+      "source": "d228692c5f317c3898eeb69f230e25125b32b8856a12ec1e36899bb42b32c762"
+    },
+    {
+      "label": "new2",
+      "seed": 4862137,
+      "mean": 155513.0634064029,
+      "error": 207.08537132806745,
+      "source": "d228692c5f317c3898eeb69f230e25125b32b8856a12ec1e36899bb42b32c762"
+    },
+    {
+      "label": "new2",
+      "seed": 31459,
+      "mean": 148413.3577916071,
+      "error": 200.38150615649494,
+      "source": "102c9367e38a82a974deaaa47a962ac93e8f9e270dc888d938f9f37b9efff4cc"
+    },
+    {
+      "label": "new2",
+      "seed": 4862137,
+      "mean": 148681.36589912476,
+      "error": 208.60376489861173,
+      "source": "102c9367e38a82a974deaaa47a962ac93e8f9e270dc888d938f9f37b9efff4cc"
+    },
+    {
+      "label": "new2",
+      "seed": 31459,
+      "mean": 167142.6327788604,
+      "error": 224.5228746018556,
+      "source": "1fb43ff8590a60d231ec6aa5e3582fa8ed38a0a15439474a332646f582517c09"
+    },
+    {
+      "label": "new2",
+      "seed": 4862137,
+      "mean": 167106.4636972611,
+      "error": 219.74119655459472,
+      "source": "1fb43ff8590a60d231ec6aa5e3582fa8ed38a0a15439474a332646f582517c09"
+    }
+  ],
+  "fullMarket": {
+    "equipment": {
+      "statusAtCutoff": "running",
+      "seconds": 120.223,
+      "cores": "0-1",
+      "visibleFights": 214,
+      "capturedProfiles": 214,
+      "withBoughtEnhancementsOrOwnedEdits": 0,
+      "end": {
+        "seconds": 120.129488026,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 214,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      }
+    },
+    "enhanced": {
+      "statusAtCutoff": "running",
+      "seconds": 120.087,
+      "cores": "4-5",
+      "visibleFights": 213,
+      "capturedProfiles": 213,
+      "withBoughtEnhancementsOrOwnedEdits": 0,
+      "end": {
+        "seconds": 120.029580591,
+        "status": "running",
+        "kind": "search",
+        "phase": "enhancements",
+        "battles": 213,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      }
+    }
+  },
+  "comparison": {
+    "controlMedianSeconds": 45.6984563705,
+    "changedMedianSeconds": 39.099861349,
+    "fewerFights": 44,
+    "fractionFewerFights": 0.36363636363636365,
+    "fractionShorterMedian": 0.14439426504917197,
+    "numberOfRunsPerVersion": 2
+  }
+}

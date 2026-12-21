@@ -1,0 +1,247 @@
+[
+  {
+    "slot": "NECK",
+    "id": 27944,
+    "enchant": 5285,
+    "dpsDelta": 13.430117721196439,
+    "statsChanged": true
+  },
+  {
+    "slot": "SHOULDER",
+    "id": 40950,
+    "enchant": 6686,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "WRIST",
+    "id": 55033,
+    "enchant": 4093,
+    "dpsDelta": 46.94509319038116,
+    "statsChanged": true
+  },
+  {
+    "slot": "WRIST",
+    "id": 41116,
+    "enchant": 4730,
+    "dpsDelta": 0.0,
+    "statsChanged": true
+  },
+  {
+    "slot": "HANDS",
+    "id": 41975,
+    "enchant": 5937,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 260900,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 260904,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 260905,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 164343,
+    "enchant": 854,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 12781,
+    "enchant": 2668,
+    "dpsDelta": 150.70446727940362,
+    "statsChanged": true
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 7945,
+    "enchant": 3790,
+    "dpsDelta": 43.50327702850336,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 2534,
+    "enchant": 4217,
+    "dpsDelta": 57.15026004766696,
+    "statsChanged": true
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 2520,
+    "enchant": 5948,
+    "dpsDelta": 0.0,
+    "statsChanged": true
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 2522,
+    "enchant": 6628,
+    "dpsDelta": 219.75242564509972,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 2527,
+    "enchant": 5948,
+    "dpsDelta": 0.0,
+    "statsChanged": true
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 2208,
+    "enchant": 7001,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 853,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 12282,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 23346,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 52532,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "MAIN_HAND",
+    "id": 271001,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 260900,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 260904,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 260905,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 164343,
+    "enchant": 2567,
+    "dpsDelta": 100.88370112403936,
+    "statsChanged": true
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 12781,
+    "enchant": 3731,
+    "dpsDelta": 116.80963299196083,
+    "statsChanged": true
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 7945,
+    "enchant": 4097,
+    "dpsDelta": -177.77027329805787,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 2534,
+    "enchant": 5337,
+    "dpsDelta": 175.71457719373575,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 2527,
+    "enchant": 2673,
+    "dpsDelta": 113.86467584734055,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 2208,
+    "enchant": 6642,
+    "dpsDelta": 247.4676451653031,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 853,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 12282,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 23346,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 52532,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  },
+  {
+    "slot": "OFF_HAND",
+    "id": 271001,
+    "enchant": 37,
+    "dpsDelta": 0.0,
+    "statsChanged": false
+  }
+]

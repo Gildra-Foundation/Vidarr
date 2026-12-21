@@ -1,0 +1,36 @@
+{
+  "spec": "hunter-marksmanship",
+  "id": 18505,
+  "slot": "waist",
+  "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+  "trial": "437857784a86d929de56d6d7c9525a82a12732dfaf091ea58acc4c50a807fad6",
+  "row": "aaa61e1dbee5feda443cbdf968472a5fe102bbd0d232eec79e7ee978ef9bfc25",
+  "direct": "269e8fa8a3c9f369b80b02845951ffa7a20041eb63029039081499127be12ac9",
+  "restored": "269e8fa8a3c9f369b80b02845951ffa7a20041eb63029039081499127be12ac9",
+  "removed": "269e8fa8a3c9f369b80b02845951ffa7a20041eb63029039081499127be12ac9",
+  "skill": {
+    "bonuses": {
+      "Bow": 8,
+      "Gun": 8,
+      "Crossbow": 8,
+      "Dagger": 1
+    },
+    "main": 301.0,
+    "off": 300.0,
+    "ranged": 308.0
+  },
+  "withoutSkill": {
+    "bonuses": {
+      "Bow": 8,
+      "Gun": 8,
+      "Crossbow": 8
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 308.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

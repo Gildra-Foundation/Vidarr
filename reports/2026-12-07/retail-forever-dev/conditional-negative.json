@@ -1,0 +1,118 @@
+[
+  {
+    "case": "missing ref-11628.json",
+    "error": "Missing or unexpected series"
+  },
+  {
+    "case": "unexpected ref-11628.json",
+    "error": "Missing or unexpected series"
+  },
+  {
+    "case": "missing native-mage-fire.json",
+    "error": "Missing or unexpected series"
+  },
+  {
+    "case": "unexpected native-mage-fire.json",
+    "error": "Missing or unexpected series"
+  },
+  {
+    "case": "reference revision",
+    "error": "Different combat settings"
+  },
+  {
+    "case": "native revision",
+    "error": "Different combat settings"
+  },
+  {
+    "case": "catalog",
+    "error": "Different combat settings"
+  },
+  {
+    "case": "duration",
+    "error": "Different combat settings"
+  },
+  {
+    "case": "iterations",
+    "error": "Different combat settings"
+  },
+  {
+    "case": "seed",
+    "error": "Different combat settings"
+  },
+  {
+    "case": "item",
+    "error": "Duplicate or unknown placement"
+  },
+  {
+    "case": "slot",
+    "error": "Duplicate or unknown placement"
+  },
+  {
+    "case": "equipped",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "route",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "bonus",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "inactive",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "active",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "error",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "gain",
+    "error": "Incorrect primary samples or route"
+  },
+  {
+    "case": "duplicate",
+    "error": "Unknown or duplicate native row"
+  },
+  {
+    "case": "truncated",
+    "error": "Incomplete coverage"
+  },
+  {
+    "case": "active flag",
+    "error": "Wrong target"
+  },
+  {
+    "case": "target",
+    "error": "Wrong target"
+  },
+  {
+    "case": "DPS",
+    "error": "Incorrect native report"
+  },
+  {
+    "case": "preset",
+    "error": "Unknown or duplicate native row"
+  },
+  {
+    "case": "record",
+    "error": "Incorrect native report"
+  },
+  {
+    "case": "stats",
+    "error": "Incorrect native report"
+  },
+  {
+    "case": "measurement",
+    "error": "Incorrect native report"
+  },
+  {
+    "case": "input probe",
+    "error": "Incorrect native report"
+  }
+]

@@ -1,0 +1,8073 @@
+[
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 42,
+          "value": 152
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496
+    ],
+    "pair": [
+      40,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 240
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 240
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 252
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 42,
+          "value": 59
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      40,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 110
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12493
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12493
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 4
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 42,
+          "value": 24
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 237917,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12493
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 237917,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12493
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 4
+        },
+        {
+          "type": 39,
+          "value": 52364
+        },
+        {
+          "type": 40,
+          "value": 2718
+        },
+        {
+          "type": 42,
+          "value": 14
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 237918,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 237918,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52363
+        },
+        {
+          "type": 40,
+          "value": 2717
+        },
+        {
+          "type": 42,
+          "value": 152
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 237918,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 237918,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52363
+        },
+        {
+          "type": 40,
+          "value": 2717
+        },
+        {
+          "type": 42,
+          "value": 140
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 237918,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 237918,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52363
+        },
+        {
+          "type": 40,
+          "value": 2717
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 240
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 237918,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 237918,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52363
+        },
+        {
+          "type": 40,
+          "value": 2717
+        },
+        {
+          "type": 41,
+          "value": 67
+        },
+        {
+          "type": 42,
+          "value": 219
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 237918,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 237918,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52363
+        },
+        {
+          "type": 40,
+          "value": 2717
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 252
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495,
+      12667
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 42,
+          "value": 152
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495,
+      12667
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 42,
+          "value": 140
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497,
+      12667
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 252
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496,
+      12667
+    ],
+    "pair": [
+      40,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 240
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496,
+      12667
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 240
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497,
+      12667
+    ],
+    "pair": [
+      40,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 252
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494,
+      12667
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 42,
+          "value": 123
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 237923,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494,
+      12667
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 237923,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494,
+        12667
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52358
+        },
+        {
+          "type": 40,
+          "value": 2712
+        },
+        {
+          "type": 42,
+          "value": 119
+        },
+        {
+          "type": 48,
+          "value": 246211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 217143,
+    "bonuses": [
+      9627,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 217143,
+      "bonusIds": [
+        9627,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49927
+        },
+        {
+          "type": 40,
+          "value": 1313
+        },
+        {
+          "type": 41,
+          "value": 55
+        },
+        {
+          "type": 42,
+          "value": 380
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 217144,
+    "bonuses": [
+      9627,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 217144,
+      "bonusIds": [
+        9627,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49928
+        },
+        {
+          "type": 40,
+          "value": 1314
+        },
+        {
+          "type": 41,
+          "value": 55
+        },
+        {
+          "type": 42,
+          "value": 320
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "hands",
+    "itemId": 217145,
+    "bonuses": [
+      9627,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "hands",
+      "itemId": 217145,
+      "bonusIds": [
+        9627,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49929
+        },
+        {
+          "type": 40,
+          "value": 1315
+        },
+        {
+          "type": 41,
+          "value": 55
+        },
+        {
+          "type": 42,
+          "value": 320
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 217146,
+    "bonuses": [
+      9627,
+      10833,
+      10837,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      40,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 217146,
+      "bonusIds": [
+        9627,
+        10833,
+        10837,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49930
+        },
+        {
+          "type": 40,
+          "value": 1316
+        },
+        {
+          "type": 41,
+          "value": 46
+        },
+        {
+          "type": 42,
+          "value": 311
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "legs",
+    "itemId": 217147,
+    "bonuses": [
+      9627,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "legs",
+      "itemId": 217147,
+      "bonusIds": [
+        9627,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49931
+        },
+        {
+          "type": 40,
+          "value": 1317
+        },
+        {
+          "type": 41,
+          "value": 55
+        },
+        {
+          "type": 42,
+          "value": 380
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "shoulder",
+    "itemId": 217148,
+    "bonuses": [
+      9627,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "shoulder",
+      "itemId": 217148,
+      "bonusIds": [
+        9627,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49932
+        },
+        {
+          "type": 40,
+          "value": 1318
+        },
+        {
+          "type": 41,
+          "value": 68
+        },
+        {
+          "type": 42,
+          "value": 333
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "waist",
+    "itemId": 217149,
+    "bonuses": [
+      9627,
+      10833,
+      10837,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "waist",
+      "itemId": 217149,
+      "bonusIds": [
+        9627,
+        10833,
+        10837,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49933
+        },
+        {
+          "type": 40,
+          "value": 1319
+        },
+        {
+          "type": 41,
+          "value": 55
+        },
+        {
+          "type": 42,
+          "value": 320
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 217150,
+    "bonuses": [
+      9627,
+      10832,
+      10837,
+      11318,
+      12036,
+      12037
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 217150,
+      "bonusIds": [
+        9627,
+        10832,
+        10837,
+        11318,
+        12036,
+        12037
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 49934
+        },
+        {
+          "type": 40,
+          "value": 1320
+        },
+        {
+          "type": 41,
+          "value": 76
+        },
+        {
+          "type": 42,
+          "value": 341
+        },
+        {
+          "type": 43,
+          "value": 230285
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222465,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222465,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51002
+        },
+        {
+          "type": 40,
+          "value": 2172
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222465,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222465,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51002
+        },
+        {
+          "type": 40,
+          "value": 2172
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222465,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222465,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51002
+        },
+        {
+          "type": 40,
+          "value": 2172
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222465,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222465,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51002
+        },
+        {
+          "type": 40,
+          "value": 2172
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13627
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 41,
+          "value": 23
+        },
+        {
+          "type": 42,
+          "value": 200
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222466,
+    "bonuses": [
+      11297,
+      11298,
+      13627
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222466,
+      "bonusIds": [
+        11297,
+        11298,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51003
+        },
+        {
+          "type": 40,
+          "value": 2173
+        },
+        {
+          "type": 41,
+          "value": 23
+        },
+        {
+          "type": 42,
+          "value": 200
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222467,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222467,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51004
+        },
+        {
+          "type": 40,
+          "value": 2174
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222467,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222467,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51004
+        },
+        {
+          "type": 40,
+          "value": 2174
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222467,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222467,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51004
+        },
+        {
+          "type": 40,
+          "value": 2174
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222467,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222467,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51004
+        },
+        {
+          "type": 40,
+          "value": 2174
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222467,
+    "bonuses": [
+      11297,
+      11298,
+      13628
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222467,
+      "bonusIds": [
+        11297,
+        11298,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51004
+        },
+        {
+          "type": 40,
+          "value": 2174
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 250
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222467,
+    "bonuses": [
+      11297,
+      11298,
+      13628
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222467,
+      "bonusIds": [
+        11297,
+        11298,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51004
+        },
+        {
+          "type": 40,
+          "value": 2174
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 250
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 20
+        },
+        {
+          "type": 42,
+          "value": 100
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 20
+        },
+        {
+          "type": 42,
+          "value": 100
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      40,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 20
+        },
+        {
+          "type": 42,
+          "value": 100
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222468,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      40,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222468,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51005
+        },
+        {
+          "type": 40,
+          "value": 2175
+        },
+        {
+          "type": 41,
+          "value": 20
+        },
+        {
+          "type": 42,
+          "value": 100
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222469,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222469,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51006
+        },
+        {
+          "type": 40,
+          "value": 2176
+        },
+        {
+          "type": 41,
+          "value": 54
+        },
+        {
+          "type": 42,
+          "value": 134
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222469,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222469,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51006
+        },
+        {
+          "type": 40,
+          "value": 2176
+        },
+        {
+          "type": 41,
+          "value": 54
+        },
+        {
+          "type": 42,
+          "value": 134
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222469,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222469,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51006
+        },
+        {
+          "type": 40,
+          "value": 2176
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222469,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222469,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51006
+        },
+        {
+          "type": 40,
+          "value": 2176
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 222470,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 222470,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51007
+        },
+        {
+          "type": 40,
+          "value": 2177
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 222470,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 222470,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51007
+        },
+        {
+          "type": 40,
+          "value": 2177
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "waist",
+    "itemId": 222473,
+    "bonuses": [
+      10876,
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "waist",
+      "itemId": 222473,
+      "bonusIds": [
+        10876,
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51010
+        },
+        {
+          "type": 40,
+          "value": 2180
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "waist",
+    "itemId": 222473,
+    "bonuses": [
+      10876,
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "waist",
+      "itemId": 222473,
+      "bonusIds": [
+        10876,
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51010
+        },
+        {
+          "type": 40,
+          "value": 2180
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "waist",
+    "itemId": 222473,
+    "bonuses": [
+      10877,
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "waist",
+      "itemId": 222473,
+      "bonusIds": [
+        10877,
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51010
+        },
+        {
+          "type": 40,
+          "value": 2180
+        },
+        {
+          "type": 41,
+          "value": 47
+        },
+        {
+          "type": 42,
+          "value": 127
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "waist",
+    "itemId": 222473,
+    "bonuses": [
+      10877,
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "waist",
+      "itemId": 222473,
+      "bonusIds": [
+        10877,
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51010
+        },
+        {
+          "type": 40,
+          "value": 2180
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 222475,
+    "bonuses": [
+      10877,
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 222475,
+      "bonusIds": [
+        10877,
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51012
+        },
+        {
+          "type": 40,
+          "value": 2182
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 222475,
+    "bonuses": [
+      10876,
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 222475,
+      "bonusIds": [
+        10876,
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51012
+        },
+        {
+          "type": 40,
+          "value": 2182
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 222475,
+    "bonuses": [
+      10877,
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 222475,
+      "bonusIds": [
+        10877,
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51012
+        },
+        {
+          "type": 40,
+          "value": 2182
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 222475,
+    "bonuses": [
+      10877,
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 222475,
+      "bonusIds": [
+        10877,
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51012
+        },
+        {
+          "type": 40,
+          "value": 2182
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 222475,
+    "bonuses": [
+      10877,
+      11297,
+      11298,
+      13628
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 222475,
+      "bonusIds": [
+        10877,
+        11297,
+        11298,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51012
+        },
+        {
+          "type": 40,
+          "value": 2182
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 250
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "legs",
+    "itemId": 222476,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "legs",
+      "itemId": 222476,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51013
+        },
+        {
+          "type": 40,
+          "value": 2183
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "legs",
+    "itemId": 222476,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "legs",
+      "itemId": 222476,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51013
+        },
+        {
+          "type": 40,
+          "value": 2183
+        },
+        {
+          "type": 41,
+          "value": 20
+        },
+        {
+          "type": 42,
+          "value": 100
+        }
+      ]
+    }
+  },
+  {
+    "slot": "legs",
+    "itemId": 222476,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "legs",
+      "itemId": 222476,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51013
+        },
+        {
+          "type": 40,
+          "value": 2183
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "legs",
+    "itemId": 222476,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "legs",
+      "itemId": 222476,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51013
+        },
+        {
+          "type": 40,
+          "value": 2183
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "shoulder",
+    "itemId": 222478,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "shoulder",
+      "itemId": 222478,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51015
+        },
+        {
+          "type": 40,
+          "value": 2185
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "shoulder",
+    "itemId": 222478,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "shoulder",
+      "itemId": 222478,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51015
+        },
+        {
+          "type": 40,
+          "value": 2185
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "shoulder",
+    "itemId": 222478,
+    "bonuses": [
+      11297,
+      11298,
+      13628
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "shoulder",
+      "itemId": 222478,
+      "bonusIds": [
+        11297,
+        11298,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51015
+        },
+        {
+          "type": 40,
+          "value": 2185
+        },
+        {
+          "type": 41,
+          "value": 100
+        },
+        {
+          "type": 42,
+          "value": 250
+        }
+      ]
+    }
+  },
+  {
+    "slot": "hands",
+    "itemId": 222479,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "hands",
+      "itemId": 222479,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51016
+        },
+        {
+          "type": 40,
+          "value": 2186
+        },
+        {
+          "type": 41,
+          "value": 15
+        },
+        {
+          "type": 42,
+          "value": 95
+        }
+      ]
+    }
+  },
+  {
+    "slot": "hands",
+    "itemId": 222479,
+    "bonuses": [
+      11297,
+      11298,
+      13625
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "hands",
+      "itemId": 222479,
+      "bonusIds": [
+        11297,
+        11298,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51016
+        },
+        {
+          "type": 40,
+          "value": 2186
+        },
+        {
+          "type": 41,
+          "value": 35
+        },
+        {
+          "type": 42,
+          "value": 115
+        }
+      ]
+    }
+  },
+  {
+    "slot": "hands",
+    "itemId": 222479,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "hands",
+      "itemId": 222479,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51016
+        },
+        {
+          "type": 40,
+          "value": 2186
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "hands",
+    "itemId": 222479,
+    "bonuses": [
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "hands",
+      "itemId": 222479,
+      "bonusIds": [
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51016
+        },
+        {
+          "type": 40,
+          "value": 2186
+        },
+        {
+          "type": 41,
+          "value": 50
+        },
+        {
+          "type": 42,
+          "value": 130
+        }
+      ]
+    }
+  },
+  {
+    "slot": "head",
+    "itemId": 222475,
+    "bonuses": [
+      10876,
+      11297,
+      11298,
+      13626
+    ],
+    "pair": [
+      40,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "head",
+      "itemId": 222475,
+      "bonusIds": [
+        10876,
+        11297,
+        11298,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51012
+        },
+        {
+          "type": 40,
+          "value": 2182
+        },
+        {
+          "type": 41,
+          "value": 15
+        },
+        {
+          "type": 42,
+          "value": 155
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 222471,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13624
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 222471,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13624
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 4
+        },
+        {
+          "type": 39,
+          "value": 51008
+        },
+        {
+          "type": 40,
+          "value": 2178
+        },
+        {
+          "type": 42,
+          "value": 20
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 222471,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13625
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 222471,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51008
+        },
+        {
+          "type": 40,
+          "value": 2178
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 222471,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      40,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 222471,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51008
+        },
+        {
+          "type": 40,
+          "value": 2178
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 222471,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 222471,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51008
+        },
+        {
+          "type": 40,
+          "value": 2178
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 222471,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13625
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 222471,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51008
+        },
+        {
+          "type": 40,
+          "value": 2178
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 222472,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13625
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 222472,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51009
+        },
+        {
+          "type": 40,
+          "value": 2179
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 222472,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 222472,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51009
+        },
+        {
+          "type": 40,
+          "value": 2179
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 222472,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13625
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 222472,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51009
+        },
+        {
+          "type": 40,
+          "value": 2179
+        },
+        {
+          "type": 42,
+          "value": 80
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 222472,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13628
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 222472,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51009
+        },
+        {
+          "type": 40,
+          "value": 2179
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 221
+        }
+      ]
+    }
+  },
+  {
+    "slot": "chest",
+    "itemId": 222472,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13624
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "chest",
+      "itemId": 222472,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13624
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 4
+        },
+        {
+          "type": 39,
+          "value": 51009
+        },
+        {
+          "type": 40,
+          "value": 2179
+        },
+        {
+          "type": 42,
+          "value": 16
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10877,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10877,
+      11295,
+      11296,
+      13626
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10876,
+      11295,
+      11296,
+      13625
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10876,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10877,
+      11295,
+      11296,
+      13626
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10877,
+      11295,
+      11296,
+      13625
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 222477,
+    "bonuses": [
+      4785,
+      10876,
+      11295,
+      11296,
+      13628
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 222477,
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 59
+        },
+        {
+          "type": 42,
+          "value": 200
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ]
+    }
+  },
+  {
+    "slot": "back",
+    "itemId": 222835,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "back",
+      "itemId": 222835,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 50730
+        },
+        {
+          "type": 40,
+          "value": 2370
+        },
+        {
+          "type": 41,
+          "value": 60
+        },
+        {
+          "type": 42,
+          "value": 121
+        }
+      ]
+    }
+  },
+  {
+    "slot": "back",
+    "itemId": 222835,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13627
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "back",
+      "itemId": 222835,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 50730
+        },
+        {
+          "type": 40,
+          "value": 2370
+        },
+        {
+          "type": 41,
+          "value": 60
+        },
+        {
+          "type": 42,
+          "value": 126
+        }
+      ]
+    }
+  },
+  {
+    "slot": "back",
+    "itemId": 222835,
+    "bonuses": [
+      4785,
+      11295,
+      11296,
+      13628
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "back",
+      "itemId": 222835,
+      "bonusIds": [
+        4785,
+        11295,
+        11296,
+        13628
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 50730
+        },
+        {
+          "type": 40,
+          "value": 2370
+        },
+        {
+          "type": 41,
+          "value": 30
+        },
+        {
+          "type": 42,
+          "value": 188
+        }
+      ]
+    }
+  },
+  {
+    "slot": "legs",
+    "itemId": 171378,
+    "bonuses": [
+      6885
+    ],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "legs",
+      "itemId": 171378,
+      "bonusIds": [
+        6885
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 82
+        },
+        {
+          "type": 28,
+          "value": 391
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        }
+      ]
+    }
+  },
+  {
+    "slot": "feet",
+    "itemId": 171375,
+    "bonuses": [],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "feet",
+      "itemId": 171375,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "waist",
+    "itemId": 171380,
+    "bonuses": [
+      6885
+    ],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "waist",
+      "itemId": 171380,
+      "bonusIds": [
+        6885
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 81
+        },
+        {
+          "type": 28,
+          "value": 391
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "wrist",
+    "itemId": 171381,
+    "bonuses": [],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "wrist",
+      "itemId": 171381,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 171382,
+    "bonuses": [],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 171382,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 171382,
+    "bonuses": [],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 171382,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 171383,
+    "bonuses": [],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 171383,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 171383,
+    "bonuses": [],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 171383,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 171385,
+    "bonuses": [],
+    "pair": [
+      40,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 171385,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 171385,
+    "bonuses": [],
+    "pair": [
+      40,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 171385,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 171386,
+    "bonuses": [],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 171386,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 171386,
+    "bonuses": [],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 171386,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 171387,
+    "bonuses": [],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 171387,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 171387,
+    "bonuses": [],
+    "pair": [
+      32,
+      49
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 171387,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 49
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 171388,
+    "bonuses": [],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 171388,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 171388,
+    "bonuses": [],
+    "pair": [
+      36,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 171388,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 32
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 172349,
+    "bonuses": [],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 172349,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 172349,
+    "bonuses": [],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 172349,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        }
+      ]
+    }
+  },
+  {
+    "slot": "main_hand",
+    "itemId": 173428,
+    "bonuses": [],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "main_hand",
+      "itemId": 173428,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        }
+      ]
+    }
+  },
+  {
+    "slot": "off_hand",
+    "itemId": 173428,
+    "bonuses": [],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "off_hand",
+      "itemId": 173428,
+      "bonusIds": [],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2142
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger1",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger1",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 41,
+          "value": 40
+        },
+        {
+          "type": 42,
+          "value": 216
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger2",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497
+    ],
+    "pair": [
+      40,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger2",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 40
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 41,
+          "value": 40
+        },
+        {
+          "type": 42,
+          "value": 216
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger1",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger1",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 42,
+          "value": 176
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger2",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12496
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger2",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12496
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 42,
+          "value": 176
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger1",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger1",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 41,
+          "value": 40
+        },
+        {
+          "type": 42,
+          "value": 83
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger2",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger2",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 41,
+          "value": 40
+        },
+        {
+          "type": 42,
+          "value": 83
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger1",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "finger1",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 41,
+          "value": 40
+        },
+        {
+          "type": 42,
+          "value": 141
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger2",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "finger2",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 41,
+          "value": 40
+        },
+        {
+          "type": 42,
+          "value": 141
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger1",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger1",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 42,
+          "value": 95
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger2",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger2",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 42,
+          "value": 95
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger1",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger1",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 42,
+          "value": 95
+        }
+      ]
+    }
+  },
+  {
+    "slot": "finger2",
+    "itemId": 240947,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "finger2",
+      "itemId": 240947,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52622
+        },
+        {
+          "type": 40,
+          "value": 3126
+        },
+        {
+          "type": 42,
+          "value": 95
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 41,
+          "value": 35
+        },
+        {
+          "type": 42,
+          "value": 211
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 41,
+          "value": 35
+        },
+        {
+          "type": 42,
+          "value": 136
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      36,
+      49
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 49
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 56
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      32,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 58
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      49,
+      32
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 56
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      36,
+      40
+    ],
+    "bothOnMarket": true,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 56
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12495
+    ],
+    "pair": [
+      49,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12495
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 95
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "pair": [
+      49,
+      40
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12494
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 82
+        }
+      ]
+    }
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonuses": [
+      4785,
+      12248,
+      12249,
+      12497
+    ],
+    "pair": [
+      32,
+      36
+    ],
+    "bothOnMarket": false,
+    "equal": true,
+    "change": {
+      "slot": "neck",
+      "itemId": 240948,
+      "bonusIds": [
+        4785,
+        12248,
+        12249,
+        12497
+      ],
+      "contextId": 13,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 3615
+        },
+        {
+          "type": 29,
+          "value": 32
+        },
+        {
+          "type": 30,
+          "value": 36
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 52623
+        },
+        {
+          "type": 40,
+          "value": 3127
+        },
+        {
+          "type": 42,
+          "value": 210
+        }
+      ]
+    }
+  }
+]

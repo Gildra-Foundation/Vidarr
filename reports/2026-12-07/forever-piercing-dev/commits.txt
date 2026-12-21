@@ -1,0 +1,5 @@
+d7a881a5b Player Model level 60 spell piercing in the ForeverSims bridge and check the roll boundaries against WoWSims
+5d5b1294f Player Measure Echo of Light timing by caster and target without disclosing combat log identities
+d9f8b6a9d Player Check 149 native piercing placements for nine classes and reject incompatible loadouts
+3093776f2 Player Compare eight DEV piercing searches and verify four browser cases in both locales
+a5d147793 Player Reconcile the piercing measurements with DEV responses and test 20 evidence mutations

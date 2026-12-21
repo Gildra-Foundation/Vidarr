@@ -1,0 +1,224 @@
+{
+  "control": "mage-fire with Neck and Finger1 cleared",
+  "foreignGuestHTTP": 404,
+  "source": "combined",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "6bf06f8815ca0e2707475eeb573437d15569af8b",
+  "mode": "quick",
+  "slots": [
+    1,
+    10
+  ],
+  "budgetCopper": 1000000000,
+  "baselineDps": 551.1862535447357,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Neck",
+        "item": {
+          "id": 1443
+        },
+        "name": "Jeweled Amulet of Cainwyn",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "market"
+      },
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 18395
+        },
+        "name": "Emerald Flame Ring",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "Prince Tortheldrin",
+            "npcId": 11486,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      }
+    ],
+    "lots": [
+      527757264
+    ],
+    "purchases": [
+      {
+        "id": 527757264,
+        "name": "Jeweled Amulet of Cainwyn",
+        "copper": 1420090,
+        "quantity": 1
+      }
+    ],
+    "copper": 1420090,
+    "dps": 589.9706370093301,
+    "gain": 38.784383464594384,
+    "gainPerGold": 0.273112151093201,
+    "gainStandardError": 1.2136408213333978
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 241.35887142721344,
+    "dps": 256.5280192197292,
+    "gain": 15.16914779251571,
+    "standardError": 0.22491682368005134,
+    "changes": {
+      "neck": 1443,
+      "finger1": 18395
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck",
+      "finger1"
+    ]
+  },
+  "scored": 68,
+  "simulationFights": 51400,
+  "locations": [
+    "dire-maul",
+    "scholomance"
+  ],
+  "domainExhausted": false,
+  "bestValue": {
+    "changes": [
+      {
+        "slot": "Neck",
+        "item": {
+          "id": 18397
+        },
+        "name": "Elder Magus Pendant",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "Magister Kalendris",
+            "npcId": 11487,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      },
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 5011
+        },
+        "name": "Welken Ring",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "market"
+      }
+    ],
+    "lots": [
+      528628884
+    ],
+    "purchases": [
+      {
+        "id": 528628884,
+        "name": "Welken Ring",
+        "copper": 2055,
+        "quantity": 1
+      }
+    ],
+    "copper": 2055,
+    "dps": 576.7232664636065,
+    "gain": 25.5370129188708,
+    "gainPerGold": 124.26770276822774,
+    "gainStandardError": 1.0639136931706032
+  },
+  "nativeValue": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 241.35887142721344,
+    "dps": 249.69930826416814,
+    "gain": 8.340436836954712,
+    "standardError": 0.16021611234301966,
+    "changes": {
+      "neck": 18397,
+      "finger1": 5011
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck",
+      "finger1"
+    ]
+  },
+  "house": 111,
+  "region": "eu",
+  "marketUpdated": "Wed, 9 Dec 2026 11:18:23 GMT",
+  "expiresAt": 1796836703
+}

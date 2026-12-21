@@ -1,0 +1,3340 @@
+{
+  "basis": "All 53 real native gem measurements; associated exact physical options under100g. One gem per measured change, so first commodity price level covers quantity1. Duplicated physical offers share measured mechanics, not costs.",
+  "sourceUpdatedAt": "2026-11-18T21:23:38Z",
+  "budgetCopper": 1000000,
+  "rows": [
+    {
+      "mechanicalKey": "e5ae29e27261593dea951dfd741302600befb06aa72832196d3c3ba53052e3a5",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240869
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174659.27578356978,
+        "dpsError": 223.3875099858388,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240869,
+          "unitCopper": 18600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 18600,
+          "totalCopper": 518600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "ac2d0d8b01b84eb9049a1f4ddd8947f12fbf218cde019fa712e3342ddef96a31",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240867
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174299.57763495296,
+        "dpsError": 228.53725276709565,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240867,
+          "unitCopper": 20000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 20000,
+          "totalCopper": 520000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "2aa7ef33b74947ac98bf82882ca9393ff15249aeac49a7c47763ab2b892a2bfe",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240877
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175031.36958609615,
+        "dpsError": 235.71257698088166,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240877,
+          "unitCopper": 27600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 27600,
+          "totalCopper": 527600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "faf61da6b91abf990f8bef4e661a8345c561a66159093132b80f474f613d394a",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240873
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174110.5053199677,
+        "dpsError": 238.3777310093467,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240873,
+          "unitCopper": 30000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 30000,
+          "totalCopper": 530000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "babd060834a4735a886685ec7e838dc15a45de61da410a15932afdfb75a3fc0e",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240865
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174935.85996653835,
+        "dpsError": 219.14402592531653,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240865,
+          "unitCopper": 35800,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 35800,
+          "totalCopper": 535800
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "92843717c4dd567317d5e963a785b6897dbacbf06d073e1b28f8575c22b28879",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240879
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174534.3495818688,
+        "dpsError": 223.26680828344766,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240879,
+          "unitCopper": 37500,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 37500,
+          "totalCopper": 537500
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "c3825f39d87683aa56a5b9af076b7b620e39ba97146aec3b3aa561c2358b4f17",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240885
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174635.94111810322,
+        "dpsError": 223.38250169486284,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240885,
+          "unitCopper": 39900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 39900,
+          "totalCopper": 539900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "7b93c0ddab262679ac04a7848e1d67c54117e31ba5a41401ac01634b2a4d8f34",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240861
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174416.29053783373,
+        "dpsError": 233.00191413525332,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240861,
+          "unitCopper": 40000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 40000,
+          "totalCopper": 540000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "d2d31b0efa7834ba211f0b2e7a25b28e8ba4a135fd1e16e389b52e49f2035ebc",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240881
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174898.82480686918,
+        "dpsError": 219.1116406069118,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240881,
+          "unitCopper": 40000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 40000,
+          "totalCopper": 540000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "4a1becfd0f4ec59d2469fdc93dbd9fbc3220f3a298709ef0801542a3501cf539",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240871
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174821.42104283968,
+        "dpsError": 233.21634359755018,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240871,
+          "unitCopper": 69900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 69900,
+          "totalCopper": 569900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "afd2440f59ca6b576fc1ea08dda22ad94acf423e3097766474e468aec62882c0",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240875
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175044.87241143765,
+        "dpsError": 235.72069460724364,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240875,
+          "unitCopper": 99600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 99600,
+          "totalCopper": 599600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "a014386cee93313fa029bccf90b52ec544000702160eae11e5adedebe546965a",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240859
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174429.72844133867,
+        "dpsError": 233.00854683619244,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240859,
+          "unitCopper": 132900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 132900,
+          "totalCopper": 632900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "6025b35cf86e8eb206da6f30dcf12312e92f32859120273a2646644c9466d5a9",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240883
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174262.62129002452,
+        "dpsError": 228.5322542168296,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240883,
+          "unitCopper": 140000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 140000,
+          "totalCopper": 640000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "26f34744cc06bed1ef3a81367a97f2432f2a74d84895a28fe1d84f9ba806b266",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240863
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174574.35186552588,
+        "dpsError": 223.27535927289657,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240863,
+          "unitCopper": 149900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 149900,
+          "totalCopper": 649900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "4f1f5f2f3d6e864b570ad08ea9b24025780b54495894b7db179977e0c1f4dead",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240911
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174622.36488675114,
+        "dpsError": 223.3793987061824,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240911,
+          "unitCopper": 250000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 250000,
+          "totalCopper": 750000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "17c7117b75a39b8642df76454b022b374256d91187062499da138ccd84a445c8",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240855
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174666.58494508453,
+        "dpsError": 231.62388030617754,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240855,
+          "unitCopper": 258000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 258000,
+          "totalCopper": 758000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "74a6acb00dc4ca6c05d58516d6744dae568146219670c7611615ae9aa9e2d6c0",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240882
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175055.1978717872,
+        "dpsError": 226.97262139393618,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240882,
+          "unitCopper": 349900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 349900,
+          "totalCopper": 849900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "40d397006b77d1102db6daa21b53314755ba1c9bf664000866cd2f0c43a3de6c",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240968
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174986.41146574766,
+        "dpsError": 223.78929564536153,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240968,
+          "unitCopper": 400000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 400000,
+          "totalCopper": 900000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "7873903522c4f550f6a42a78b0970ceff1a4220805a1047453d4fc0260789c7c",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240880
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174563.6880168297,
+        "dpsError": 223.3043384243593,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240880,
+          "unitCopper": 409900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 409900,
+          "totalCopper": 909900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "5b9ecc56f3e9a462033a774f437d6426b9e3ccc935181f72c7ba6f88090f9ac8",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240857
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174211.89821522517,
+        "dpsError": 228.1021050476596,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240857,
+          "unitCopper": 451400,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 451400,
+          "totalCopper": 951400
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "2e80bd5846eb8026952d96088cc54d8d1ef4d8c494cfc59882c60a43f2f051d9",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240866
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175095.49618503964,
+        "dpsError": 227.00544068291708,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240866,
+          "unitCopper": 469900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 469900,
+          "totalCopper": 969900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "8c34775b6d0ae56def4166766cdde224833644fe19955174634faf2cfd919c29",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240870
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174721.37422687485,
+        "dpsError": 223.4633964627845,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240870,
+          "unitCopper": 469900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 469900,
+          "totalCopper": 969900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "3255eb65cbf8c042d80e2501c17f88f7fa77e2e7a4d05a9ca50ea28407ec4527",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240872
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174371.63196497003,
+        "dpsError": 235.01605574676884,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240872,
+          "unitCopper": 480000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "auctionId": 1206866517,
+          "itemCopper": 500000,
+          "consumablesCopper": 480000,
+          "totalCopper": 980000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "557400af41e940afd4096388ad114318d3bcb782b4e013c05d0ff3a4fb539eec",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240869
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175617.59377043153,
+        "dpsError": 234.42491524123986,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240869,
+          "unitCopper": 18600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 18600,
+          "totalCopper": 788600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "929d85f0831c1c575bcd53de5513f6c32c3ecdbc9d3f223213bf7f89c7368d97",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240867
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175186.0555862613,
+        "dpsError": 231.54224903613036,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240867,
+          "unitCopper": 20000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 20000,
+          "totalCopper": 790000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "b0954b8261d2b1a2f6bd5888d9814a86cecce5e3cb3ff81f302575787943058a",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240877
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175361.05420513055,
+        "dpsError": 224.08398720650237,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240877,
+          "unitCopper": 27600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 27600,
+          "totalCopper": 797600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "fc3c4045ddf589d9845b6adecc8188060321abea24739413e48050c07db0402b",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240873
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175427.77957883495,
+        "dpsError": 230.30994066876553,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240873,
+          "unitCopper": 30000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 30000,
+          "totalCopper": 800000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "8d214a005a379489a3730780855adab39e29974a828ec49781e4998d4f811388",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240865
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175262.91013046636,
+        "dpsError": 233.4204773120971,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240865,
+          "unitCopper": 35800,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 35800,
+          "totalCopper": 805800
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "86d9ff1818572df5457325b9048f94c7251fd1b0d21620d7f29dcf4d263ab283",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240879
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175489.58814008487,
+        "dpsError": 234.2837454150447,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240879,
+          "unitCopper": 37500,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 37500,
+          "totalCopper": 807500
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "761a305568d0efc910a1dbb4866651aa70a718505c0503c4634117cba5736ffd",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240885
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175593.2425818469,
+        "dpsError": 234.41128107327336,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240885,
+          "unitCopper": 39900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 39900,
+          "totalCopper": 809900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "2e76286cb45d7afe95068b583954404b60c59ce8a710f5aa5de2ca224bbc3a09",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240861
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175164.7838404838,
+        "dpsError": 228.57851142315468,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240861,
+          "unitCopper": 40000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 40000,
+          "totalCopper": 810000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "6ff334254aa03a96172d60c71489d0eb0db4b5308e90fff14249f00f2f6151cc",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240881
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175224.5502775128,
+        "dpsError": 233.3986931142059,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240881,
+          "unitCopper": 40000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 40000,
+          "totalCopper": 810000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "7854159fa58149ac9b82e06d53031f7b419fd35b38c6d60c055ee6fc3ff929ad",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240871
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175270.03646574632,
+        "dpsError": 229.69799774078848,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240871,
+          "unitCopper": 69900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 69900,
+          "totalCopper": 839900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "35fe6628acfd6ec8debf085cc12126693594e2c32b34d7b1ff971745eacc5a29",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240875
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175375.0669599655,
+        "dpsError": 224.09835896184757,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240875,
+          "unitCopper": 99600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 99600,
+          "totalCopper": 869600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "528b88973d9ec84adae569193d3ff9e028eb309ffa135667181f70184e9da095",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240859
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175178.63931470955,
+        "dpsError": 228.5837240691747,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240859,
+          "unitCopper": 132900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 132900,
+          "totalCopper": 902900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "6004e116ef6fdfbccbe70a9dec024643f21fb78ff3c74e895c5342c407ac6f2d",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240883
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175148.01129329714,
+        "dpsError": 231.53517109395324,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240883,
+          "unitCopper": 140000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 140000,
+          "totalCopper": 910000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "4dfef8739e95ca1faea6302121d284636a079e96df16396763eea8b4a0414ad3",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240863
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175531.33303480165,
+        "dpsError": 234.30708559989554,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240863,
+          "unitCopper": 149900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+          "auctionId": 1208295754,
+          "itemCopper": 770000,
+          "consumablesCopper": 149900,
+          "totalCopper": 919900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "972a78170ff0912ab1dcf3c49cec377824825c8af2ce1493dfc9c4493e3434ae",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240869
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175165.20631386916,
+        "dpsError": 238.46152456656148,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240869,
+          "unitCopper": 18600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 18600,
+          "totalCopper": 678600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "dd4f82846a0bce43cf61931575cfa2be98fd56634769ca233c1d0c144b98fa8c",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240867
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174918.14036921118,
+        "dpsError": 227.628365159769,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240867,
+          "unitCopper": 20000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 20000,
+          "totalCopper": 680000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "646983d489cd8a65e88ea39edc1b49abcb8448a633706f501f0150c0a19e297b",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240877
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175121.1120533626,
+        "dpsError": 232.97671893891422,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240877,
+          "unitCopper": 27600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 27600,
+          "totalCopper": 687600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "a092e25d6055f30953bd8a2c2ab645f7e096c898d9ac94e18a9aae42192c18a3",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240873
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174970.4017042842,
+        "dpsError": 228.95243243602968,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240873,
+          "unitCopper": 30000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 30000,
+          "totalCopper": 690000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "e181a1a3f3afa85a2b97ae6eeefc8542a204f34b718951074186fb89e505be03",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240865
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174811.58390984227,
+        "dpsError": 233.68189495395995,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240865,
+          "unitCopper": 35800,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 35800,
+          "totalCopper": 695800
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "905662bb036b0b3ae1d1b12e5ed76e6befe857ca5bc8b2085f5a03a9f7e55281",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240879
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175034.4465650115,
+        "dpsError": 238.31915310384858,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240879,
+          "unitCopper": 37500,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 37500,
+          "totalCopper": 697500
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "70645dfbc9a9e2e8be4a65428833624b9373e4c8edcd590a880c86ba95cc3f0b",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240885
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175138.25634552032,
+        "dpsError": 238.44748638240353,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240885,
+          "unitCopper": 39900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 39900,
+          "totalCopper": 699900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "9fdcb4fb38a52fb2864e7e9af4afb0a00fa8238595744e33d8558330c4d9072e",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240861
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175009.50745683687,
+        "dpsError": 232.79697797010147,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240861,
+          "unitCopper": 40000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 40000,
+          "totalCopper": 700000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "1b7fd66cc3c8203723f47c5f97899e76f57157fb86bd85c4a5e5f415779bb1bb",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240881
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174769.42338156395,
+        "dpsError": 233.6518421218685,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240881,
+          "unitCopper": 40000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 40000,
+          "totalCopper": 700000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "5022e710b67af83d4ef6dc43d4811e1b2ba756869b0d28dbc9d9741a4bbf0c7c",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240871
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175118.32009125652,
+        "dpsError": 230.80040809995958,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240871,
+          "unitCopper": 69900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 69900,
+          "totalCopper": 729900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "cfd72ff104219af09b7c13695d53d73430306457a0d8748ccf77c348cab2b780",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240875
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175136.50466789026,
+        "dpsError": 232.98603130842292,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240875,
+          "unitCopper": 99600,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 99600,
+          "totalCopper": 759600
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "fd425d12958c082b6e7144ac39dc3a1c5c6e70e7992e5bbe51d3227034d41f80",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240859
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175024.9273359896,
+        "dpsError": 232.81214838888542,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240859,
+          "unitCopper": 132900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 132900,
+          "totalCopper": 792900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "aad38ef5f0334a680018c0b6a8498a4eef6e477f3cafc812fe99c4b64795da47",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240883
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174875.8808617129,
+        "dpsError": 227.61854426132786,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240883,
+          "unitCopper": 140000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 140000,
+          "totalCopper": 800000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "06869394af94489a329d695a8a1c5c3b42701fef2ff8f56b68370198a564901a",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240863
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175080.64651075253,
+        "dpsError": 238.34318627152115,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240863,
+          "unitCopper": 149900,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 149900,
+          "totalCopper": 809900
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "f92eedb942bb9971c01b4aa82b685be36e1f0db32273e7c4ecadcaf374ef7394",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240911
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175122.6103225158,
+        "dpsError": 238.4391929727727,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240911,
+          "unitCopper": 250000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 250000,
+          "totalCopper": 910000
+        }
+      ]
+    },
+    {
+      "mechanicalKey": "15add2b55347a8d13297d59afa2085bdbf052ec5114c85cd903fe2f512a1c466",
+      "gearChanges": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240855
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 174866.299146147,
+        "dpsError": 225.6631732399138,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "gemPrices": [
+        {
+          "itemId": 240855,
+          "unitCopper": 258000,
+          "quantity": 1
+        }
+      ],
+      "affordablePhysicalOptions": [
+        {
+          "optionId": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+          "auctionId": 1208692066,
+          "itemCopper": 660000,
+          "consumablesCopper": 258000,
+          "totalCopper": 918000
+        }
+      ]
+    }
+  ]
+}

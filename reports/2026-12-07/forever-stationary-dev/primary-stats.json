@@ -1,0 +1,40 @@
+{
+  "stamina": {
+    "stats": {
+      "2": 7
+    },
+    "scores": "f19d8eac6d0b6862bd1564c005811c0908fecb0bfe11156ec3d90e5c1b683221",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  "spirit": {
+    "stats": {
+      "13": 5
+    },
+    "scores": "993003d0208fddce8130876c4dd2f26d39dd3976cadadf56ca42f8f8a9e13dc4",
+    "dpsPerUnit": 0.9930385724357436,
+    "standardError": 0.15776290671992807,
+    "identicalFights": 521
+  },
+  "armor": {
+    "stats": {
+      "27": 76
+    },
+    "scores": "f19d8eac6d0b6862bd1564c005811c0908fecb0bfe11156ec3d90e5c1b683221",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  "all": {
+    "stats": {
+      "2": 7,
+      "13": 5,
+      "27": 76
+    },
+    "scores": "993003d0208fddce8130876c4dd2f26d39dd3976cadadf56ca42f8f8a9e13dc4",
+    "dpsPerUnit": 0.9930385724357436,
+    "standardError": 0.15776290671992807,
+    "identicalFights": 521
+  }
+}

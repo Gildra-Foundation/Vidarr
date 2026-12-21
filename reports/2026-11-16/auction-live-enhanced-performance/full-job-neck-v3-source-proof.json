@@ -1,0 +1,50 @@
+{
+  "recordedUTC": "2026-11-18T22:36:51Z",
+  "gitHead": "df63a1fcd2b9fbdccab9a7fcdc2426cb1cd782f5",
+  "workerExecutable": "~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/native/rotation-sim-worker-v3",
+  "workerBinarySha256": "f9a6b0153e035cd2b41b9e2bafb72a417c77284168aab1b38599cdfa63d417e8",
+  "workerThreadsAffinity": {
+    "2672122": [
+      3,
+      4
+    ],
+    "2672123": [
+      3,
+      4
+    ],
+    "2672124": [
+      3,
+      4
+    ],
+    "2672126": [
+      3,
+      4
+    ],
+    "2672127": [
+      3,
+      4
+    ],
+    "2672128": [
+      3,
+      4
+    ],
+    "2672129": [
+      3,
+      4
+    ],
+    "2672133": [
+      3,
+      4
+    ]
+  },
+  "sources": {
+    "apps/web/lib/wow/auctionGearRunner.ts": "0b3a10e04cc1ab14a60aef14dc9752bdf8e488b401237eded5e42cac681fe9cd",
+    "apps/web/lib/wow/auctionGearEnhancementStage.ts": "42462f7c48724bad688c45787295c0deea7802adfd0500d4a40319e15fe4e240",
+    "apps/web/lib/wow/auctionGearEnhancementOptimizer.ts": "ca276a2273df863eaf905ba01059ff0d3de7ff865fee4fa40860eeb5ae96357b",
+    "apps/web/lib/wow/auctionGearExhaustiveEnhancements.ts": "ea71039451aa4aa85e74e17f5061f6c806e9921a05e1cf7b4fdba323f29da9c9",
+    "apps/web/lib/wow/auctionGearDiscovery.ts": "e47fcd0f22911c35f77b04bdbb22909c1361ad80ce797aa31a143000c57a4c5c",
+    "apps/web/lib/wow/auctionItemVariant.ts": "8185a550a70b1453a400551177579f9430a4521e14d665f7e706ccb6bac85794",
+    "apps/web/lib/wow/auctionGearSearchStore.ts": "162e89effb8431bc9a030c193e6971e3731ac5697f050f27f9baea636ac42a4f",
+    "backend/internal/rotationlab/gear_variants.go": "edef7018e199f7aa5c0c5669ee0a76fb3a176e0f16382a39488bb8be8d9d38da"
+  }
+}

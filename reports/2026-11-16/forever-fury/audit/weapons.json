@@ -1,0 +1,780 @@
+[
+  {
+    "id": 809,
+    "name": "Bloodrazor",
+    "slot": "Main Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 70,
+    "weaponDamageMax": 130,
+    "weaponSpeed": 2.7,
+    "requiredLevel": 45,
+    "stats": {
+      "attackPower": 20
+    },
+    "effects": [
+      "Chance on hit: Wounds the target causing them to bleed for 155 damage over 15 sec."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/809",
+    "spellIds": [
+      17504
+    ],
+    "previous": {
+      "stats": {},
+      "effects": [
+        "Chance on hit: Wounds the target causing them to bleed for 120 damage over 30 sec."
+      ]
+    },
+    "periodic": {
+      "tick": 31,
+      "ticks": 5,
+      "interval": 3,
+      "school": "physical"
+    },
+    "auraSource": "https://forever.warcraftdb.com/api/v1/tooltip/spell/17504",
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/809",
+    "ppm": 1,
+    "ppmStatusCode": 1,
+    "clientStats": {
+      "14": 20,
+      "15": 20
+    },
+    "rateEvidence": "measured",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 810,
+    "name": "Hammer of the Northern Wind",
+    "slot": "Main Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 58,
+    "weaponDamageMax": 108,
+    "weaponSpeed": 2.1,
+    "requiredLevel": 49,
+    "stats": {},
+    "effects": [
+      "Chance on hit: Launches a bolt of frost at the enemy causing 40 to 60 Frost damage and slowing movement speed by 50% for 5 sec."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/810",
+    "spellIds": [
+      13439
+    ],
+    "previous": {
+      "effects": [
+        "Chance on hit: Launches a bolt of frost at the enemy causing 20 to 30 Frost damage and slowing movement speed by 50% for 5 sec."
+      ]
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/810",
+    "ppm": 4.6,
+    "ppmStatusCode": 3,
+    "clientStats": {},
+    "rateEvidence": "observed",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 811,
+    "name": "Axe of the Deep Woods",
+    "slot": "Main Hand",
+    "subclass": "Axe",
+    "weaponDamageMin": 78,
+    "weaponDamageMax": 146,
+    "weaponSpeed": 2.7,
+    "requiredLevel": 52,
+    "stats": {},
+    "effects": [
+      "Chance on hit: Blasts a target for 105 to 147 Nature damage."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/811",
+    "spellIds": [
+      18104
+    ],
+    "previous": {
+      "effects": [
+        "Chance on hit: Blasts a target for 90 to 126 Nature damage."
+      ]
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/811",
+    "ppm": 1.9,
+    "ppmStatusCode": 1,
+    "clientStats": {},
+    "rateEvidence": "measured",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 1721,
+    "name": "Viking Warhammer",
+    "slot": "Main Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 60,
+    "weaponDamageMax": 112,
+    "weaponSpeed": 2.4,
+    "requiredLevel": 49,
+    "stats": {
+      "strength": 5,
+      "stamina": 11
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1721",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/1721",
+    "clientStats": {
+      "0": 5,
+      "2": 11
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 2163,
+    "name": "Shadowblade",
+    "slot": "One-Hand",
+    "subclass": "Dagger",
+    "weaponDamageMin": 49,
+    "weaponDamageMax": 91,
+    "weaponSpeed": 1.8,
+    "requiredLevel": 48,
+    "stats": {
+      "agility": 5,
+      "meleeHit": 1.0,
+      "spellHit": 1.0
+    },
+    "effects": [
+      "Chance on hit: Sends a shadowy bolt at the enemy causing 110 to 140 Shadow damage."
+    ],
+    "unique": true,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2163",
+    "spellIds": [
+      18138
+    ],
+    "previous": {
+      "weaponDamageMin": 38.0,
+      "weaponDamageMax": 71.0,
+      "weaponSpeed": 1.4,
+      "stats": {}
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/2163",
+    "ppm": 1,
+    "ppmStatusCode": 3,
+    "clientStats": {
+      "1": 5,
+      "17": 10
+    },
+    "rateEvidence": "observed",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 2244,
+    "name": "Krol Blade",
+    "slot": "Main Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 80,
+    "weaponDamageMax": 149,
+    "weaponSpeed": 2.8,
+    "requiredLevel": 51,
+    "stats": {
+      "strength": 7,
+      "stamina": 5,
+      "meleeCrit": 1.0,
+      "spellCrit": 1.0
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2244",
+    "spellIds": [],
+    "previous": {
+      "stats": {
+        "strength": 7.0,
+        "stamina": 5.0,
+        "meleeCrit": 1.0
+      },
+      "effects": [
+        "Equip: Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/2244",
+    "clientStats": {
+      "0": 7,
+      "2": 5,
+      "18": 14
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 5267,
+    "name": "Scarlet Kris",
+    "slot": "One-Hand",
+    "subclass": "Dagger",
+    "weaponDamageMin": 43,
+    "weaponDamageMax": 81,
+    "weaponSpeed": 1.5,
+    "requiredLevel": 58,
+    "stats": {
+      "agility": 10,
+      "stamina": 10
+    },
+    "effects": [],
+    "unique": true,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/5267",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/5267",
+    "clientStats": {
+      "1": 10,
+      "2": 10
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 6660,
+    "name": "Julie's Dagger",
+    "slot": "One-Hand",
+    "subclass": "Dagger",
+    "weaponDamageMin": 33,
+    "weaponDamageMax": 62,
+    "weaponSpeed": 1.3,
+    "requiredLevel": 50,
+    "stats": {},
+    "effects": [
+      "Chance on hit: Heals wielder of 78 damage over 12 sec."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6660",
+    "spellIds": [
+      8348
+    ],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/6660",
+    "ppm": 1.05,
+    "ppmStatusCode": 3,
+    "clientStats": {},
+    "rateEvidence": "observed",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 8190,
+    "name": "Hanzo Sword",
+    "slot": "One-Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 38,
+    "weaponDamageMax": 71,
+    "weaponSpeed": 1.5,
+    "requiredLevel": 50,
+    "stats": {},
+    "effects": [
+      "Chance on hit: Wounds the target for 75 damage."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/8190",
+    "spellIds": [
+      16405
+    ],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/8190",
+    "ppm": 1,
+    "ppmStatusCode": 3,
+    "clientStats": {},
+    "rateEvidence": "observed",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 12777,
+    "name": "Blazing Rapier",
+    "slot": "One-Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 62,
+    "weaponDamageMax": 116,
+    "weaponSpeed": 2.4,
+    "requiredLevel": 51,
+    "stats": {},
+    "effects": [
+      "Chance on hit: Burns the enemy for 200 damage over 30 sec."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12777",
+    "spellIds": [
+      16898
+    ],
+    "previous": {
+      "weaponDamageMin": 44.0,
+      "weaponDamageMax": 82.0,
+      "weaponSpeed": 1.7,
+      "effects": [
+        "Chance on hit: Burns the enemy for 100 damage over 30 sec."
+      ]
+    },
+    "periodic": {
+      "tick": 20,
+      "ticks": 10,
+      "interval": 3,
+      "school": "fire"
+    },
+    "auraSource": "https://forever.warcraftdb.com/api/v1/tooltip/spell/16898",
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/12777",
+    "ppm": 1,
+    "ppmStatusCode": 5,
+    "clientStats": {},
+    "rateEvidence": "Vanilla carryover",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 12783,
+    "name": "Heartseeker",
+    "slot": "One-Hand",
+    "subclass": "Dagger",
+    "weaponDamageMin": 55,
+    "weaponDamageMax": 102,
+    "weaponSpeed": 1.9,
+    "requiredLevel": 58,
+    "stats": {
+      "agility": 4,
+      "meleeCrit": 1.0,
+      "spellCrit": 1.0
+    },
+    "effects": [],
+    "unique": true,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12783",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/12783",
+    "clientStats": {
+      "1": 4,
+      "18": 14
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 12794,
+    "name": "Masterwork Stormhammer",
+    "slot": "One-Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 46,
+    "weaponDamageMax": 86,
+    "weaponSpeed": 1.6,
+    "requiredLevel": 57,
+    "stats": {},
+    "effects": [
+      "Chance on hit: Blasts up to 3 targets for 105 to 145 Nature damage."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/12794",
+    "spellIds": [
+      16921
+    ],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/12794",
+    "ppm": 0.9,
+    "ppmStatusCode": 3,
+    "clientStats": {},
+    "rateEvidence": "observed",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 13006,
+    "name": "Mass of McGowan",
+    "slot": "Main Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 80,
+    "weaponDamageMax": 149,
+    "weaponSpeed": 2.8,
+    "requiredLevel": 57,
+    "stats": {
+      "strength": 10,
+      "stamina": 10
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13006",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/13006",
+    "clientStats": {
+      "0": 10,
+      "2": 10
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 13014,
+    "name": "Axe of Rin'ji",
+    "slot": "One-Hand",
+    "subclass": "Axe",
+    "weaponDamageMin": 46,
+    "weaponDamageMax": 87,
+    "weaponSpeed": 1.9,
+    "requiredLevel": 48,
+    "stats": {
+      "agility": 5,
+      "stamina": 11
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13014",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/13014",
+    "clientStats": {
+      "1": 5,
+      "2": 11
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 13015,
+    "name": "Serathil",
+    "slot": "One-Hand",
+    "subclass": "Axe",
+    "weaponDamageMin": 53,
+    "weaponDamageMax": 99,
+    "weaponSpeed": 1.9,
+    "requiredLevel": 56,
+    "stats": {
+      "strength": 9,
+      "armor": 100
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13015",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/13015",
+    "clientStats": {
+      "0": 9,
+      "28": 100
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 13027,
+    "name": "Bonesnapper",
+    "slot": "Main Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 66,
+    "weaponDamageMax": 124,
+    "weaponSpeed": 2.7,
+    "requiredLevel": 48,
+    "stats": {
+      "strength": 11,
+      "stamina": 5
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13027",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/13027",
+    "clientStats": {
+      "0": 11,
+      "2": 5
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 13036,
+    "name": "Assassination Blade",
+    "slot": "One-Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 71,
+    "weaponDamageMax": 132,
+    "weaponSpeed": 2.7,
+    "requiredLevel": 52,
+    "stats": {
+      "strength": 3,
+      "meleeCrit": 1.0,
+      "spellCrit": 1.0
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13036",
+    "spellIds": [],
+    "previous": {
+      "stats": {
+        "strength": 3.0,
+        "meleeCrit": 1.0
+      },
+      "effects": [
+        "Equip: Improves your chance to get a critical strike by 1%."
+      ]
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/13036",
+    "clientStats": {
+      "0": 3,
+      "18": 14
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 14555,
+    "name": "Alcor's Sunrazor",
+    "slot": "One-Hand",
+    "subclass": "Dagger",
+    "weaponDamageMin": 41,
+    "weaponDamageMax": 77,
+    "weaponSpeed": 1.3,
+    "requiredLevel": 58,
+    "stats": {
+      "fireResistance": 10
+    },
+    "effects": [
+      "Chance on hit: Blasts a target for 95 to 116 Fire damage."
+    ],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/14555",
+    "spellIds": [
+      18833
+    ],
+    "previous": {
+      "effects": [
+        "Chance on hit: Blasts a target for 75 to 105 Fire damage."
+      ]
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/14555",
+    "ppm": 1.95,
+    "ppmStatusCode": 1,
+    "uncertainty": "Wowhead Firebolt 95–116, Warcraft DB 94–116; simulation uses Wowhead.",
+    "clientStats": {
+      "33": 10
+    },
+    "rateEvidence": "measured",
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 17055,
+    "name": "Changuk Smasher",
+    "slot": "One-Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 46,
+    "weaponDamageMax": 86,
+    "weaponSpeed": 1.9,
+    "requiredLevel": 47,
+    "stats": {
+      "stamina": 7,
+      "intellect": 7,
+      "spirit": 5
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/17055",
+    "spellIds": [],
+    "previous": {
+      "weaponDamageMin": 44.0,
+      "weaponDamageMax": 83.0,
+      "requiredLevel": 45,
+      "stats": {
+        "intellect": 6.0,
+        "stamina": 6.0,
+        "spirit": 5.0
+      }
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/17055",
+    "clientStats": {
+      "2": 7,
+      "3": 7,
+      "13": 5
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 22383,
+    "name": "Sageblade",
+    "slot": "Main Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 39,
+    "weaponDamageMax": 73,
+    "weaponSpeed": 1.8,
+    "requiredLevel": 59,
+    "stats": {
+      "stamina": 14,
+      "intellect": 6,
+      "meleeHit": 1.0,
+      "spellHit": 1.0,
+      "spellPower": 94.0
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22383",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/22383",
+    "clientStats": {
+      "2": 14,
+      "3": 6,
+      "4": 94,
+      "5": 94,
+      "17": 10
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 22384,
+    "name": "Persuader",
+    "slot": "One-Hand",
+    "subclass": "Mace",
+    "weaponDamageMin": 89,
+    "weaponDamageMax": 167,
+    "weaponSpeed": 2.8,
+    "requiredLevel": 58,
+    "stats": {
+      "meleeHit": 1.0,
+      "spellHit": 1.0,
+      "meleeCrit": 1.0,
+      "spellCrit": 1.0
+    },
+    "effects": [],
+    "unique": true,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/22384",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/22384",
+    "clientStats": {
+      "17": 10,
+      "18": 14
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 24222,
+    "name": "The Shadowfoot Stabber",
+    "slot": "One-Hand",
+    "subclass": "Dagger",
+    "weaponDamageMin": 47,
+    "weaponDamageMax": 88,
+    "weaponSpeed": 1.8,
+    "requiredLevel": 52,
+    "stats": {
+      "stamina": 8,
+      "attackPower": 18
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/24222",
+    "spellIds": [],
+    "previous": {
+      "stats": {
+        "stamina": 8.0
+      },
+      "effects": [
+        "Equip: +18 Attack Power."
+      ]
+    },
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/24222",
+    "clientStats": {
+      "2": 8,
+      "14": 18,
+      "15": 18
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  },
+  {
+    "id": 274517,
+    "name": "Unerring Purpose",
+    "slot": "One-Hand",
+    "subclass": "Sword",
+    "weaponDamageMin": 65,
+    "weaponDamageMax": 122,
+    "weaponSpeed": 2.8,
+    "requiredLevel": 56,
+    "stats": {
+      "strength": 5,
+      "attackPower": 16
+    },
+    "effects": [],
+    "unique": false,
+    "equipSlots": [
+      "main_hand",
+      "off_hand"
+    ],
+    "source": "https://nether.wowhead.com/forever/tooltip/item/274517",
+    "spellIds": [],
+    "previous": {},
+    "crossCheck": "https://forever.warcraftdb.com/api/v1/tooltip/item/274517",
+    "clientStats": {
+      "0": 5,
+      "14": 16,
+      "15": 16
+    },
+    "databaseRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2"
+  }
+]

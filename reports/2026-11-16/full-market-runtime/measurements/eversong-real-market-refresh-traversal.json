@@ -1,0 +1,33 @@
+{
+  "snapshot": "Eversong 2026-11-18",
+  "mode": "equipment",
+  "cores": 2,
+  "selectedSlotCount": 16,
+  "budgetCopper": 100000000,
+  "observationSeconds": 180.16,
+  "statusAtCutoff": "running",
+  "visibleBattlesAtCutoff": 607,
+  "completedTransportCandidateResponses": 607,
+  "uniqueCandidateInputs": 607,
+  "duplicateCandidateInputs": 0,
+  "maxPhysicalOptions": 812,
+  "refreshes": 17,
+  "refreshesChangingLots": 0,
+  "discoveryInvalidationsBeforeAssembly": 23,
+  "invalidationsAfterAssembly": 0,
+  "assembledAtRefresh": [
+    65,
+    158,
+    227,
+    295,
+    363,
+    429,
+    512,
+    592,
+    672,
+    751,
+    832,
+    914
+  ],
+  "timingNote": "The native trace includes responses drained during cancellation. The UI battle count is sampled at cutoff."
+}

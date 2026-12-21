@@ -1,0 +1,48 @@
+{
+  "ref": {
+    "options": 812,
+    "searchSimulations": 436,
+    "nativeFights": 412,
+    "batches": 27,
+    "searchSeconds": 140.007121833
+  },
+  "optimized": {
+    "options": 812,
+    "searchSimulations": 412,
+    "nativeFights": 412,
+    "batches": 27,
+    "searchSeconds": 138.41810575099998
+  },
+  "ref-first-split": {
+    "options": 71,
+    "searchSimulations": 19,
+    "nativeFights": 9,
+    "batches": 3,
+    "searchSeconds": 2.688061326
+  },
+  "ref-second-split": {
+    "options": 71,
+    "searchSimulations": 40,
+    "nativeFights": 12,
+    "batches": 3,
+    "searchSeconds": 16.996820836999998
+  },
+  "opt-first-split": {
+    "options": 71,
+    "searchSimulations": 9,
+    "nativeFights": 9,
+    "batches": 3,
+    "searchSeconds": 12.42287754
+  },
+  "opt-second-split": {
+    "options": 71,
+    "searchSimulations": 16,
+    "nativeFights": 7,
+    "batches": 3,
+    "searchSeconds": 7.512199571000001
+  },
+  "continuousOffersMatched": 812,
+  "resumedOffersMatched": 71,
+  "splitAfter": 35,
+  "scope": "Recorded auction. Continuous runs use the complete singles pool. Restart runs use the complete subset sharing new cap groups across formerly distinct keys, with fresh Node and Go processes and the same persisted cursor after the first 35 offers. Traffic counts candidate profiles submitted to native batches, excluding baseline. No wall-time claim."
+}

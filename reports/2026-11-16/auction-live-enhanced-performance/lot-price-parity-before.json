@@ -1,0 +1,34 @@
+[
+  {
+    "file": "prepared-neck100-v3-lvl90",
+    "assignments": "39",
+    "rows": 39,
+    "distinct": 16,
+    "digest": "1b47949ec17f2e91896bc45d99934b2efac1ea04ecc7e1070ca576fc74bdd33a",
+    "ms": 22
+  },
+  {
+    "file": "prepared-finger500-lvl90",
+    "assignments": "159",
+    "rows": 159,
+    "distinct": 48,
+    "digest": "82dbad8f9105660984c45a027ddcf4d71f51ac6ec7bea71e510feaaa26c9675c",
+    "ms": 19
+  },
+  {
+    "file": "prepared-shoulder500-lvl90",
+    "assignments": "7",
+    "rows": 7,
+    "distinct": 6,
+    "digest": "e04ac2c5f518b7b94ea09d5e5a8559eedea38b5d54f46df21210a29942f06039",
+    "ms": 1
+  },
+  {
+    "file": "paired-rings",
+    "assignments": "25281",
+    "rows": 22859,
+    "distinct": 1942,
+    "digest": "f442e1fdaf94a13b128d35f8afccd40f10d318f7b1466be049a093502b445e90",
+    "ms": 1408
+  }
+]

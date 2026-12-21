@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "854530453240106e7df097669da7ef4bcb2775c1",
+  "mode": "full",
+  "slots": [
+    8
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 810.7559765252058,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Legs",
+        "item": {
+          "id": 14577
+        },
+        "name": "Skullsmoke Pants",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Vectus",
+            "npcId": 10432,
+            "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 819.6131508265456,
+    "gain": 8.857174301339796,
+    "gainPerGold": null,
+    "gainStandardError": 0.24936537503584852
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 386.12017625893463,
+    "dps": 400.1600379371105,
+    "gain": 14.039861678175857,
+    "standardError": 0.19534069734441709,
+    "changes": {
+      "legs": 14577
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "legs"
+    ]
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "scholomance"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4"
+}

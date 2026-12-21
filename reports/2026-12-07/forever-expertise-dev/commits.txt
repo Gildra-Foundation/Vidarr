@@ -1,0 +1,11 @@
+92037622c Player Record remaining cross-edition DEV acceptance criteria and evidence requirements
+7b3b34fff Player Isolate expertise on nine legal placements and restore every raw stat and paired fight
+dd004f0b2 Player Count native melee rolls in a dedicated offline diagnostic build
+f4a4b3db2 Player Repeat each warrior expertise comparison across eight independently seeded 750-fight batches
+473dc820b Player Prove zero melee rolls for two hunter trials and reject the unsupported druid polearm
+346d456d6 Player Enumerate both dungeon pools independently and capture occupied-slot hunter searches on DEV
+a8f970650 Player Allow only measured hunter expertise swaps with no melee rolls and exact native replays
+52b666800 Player Reconcile both DEV winners independently of the two lower-ranked expertise candidates
+2c1991eef Player Exercise both occupied hunter main-hand searches on DEV at 390 and 1440 pixels in RU and EN
+f30eb4f7d Player Audit both hunter placements, eight browser results and twenty deliberate evidence mutations
+80ca7575f Player Extend the cross-edition release audit through the verified hunter comparisons

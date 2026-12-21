@@ -1,0 +1,349 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "views": {
+        "comparison": {
+          "heading": "Лучший прирост за золото",
+          "collapsed": false
+        },
+        "dps": [
+          "Получено · Necropile Raiment ×2",
+          "Без изменения бонусов · +24,1 DPS",
+          "Вклад бонусов уже в итоге · +2,74 ± 0,59 DPS",
+          "WoWSims · 750 боёв"
+        ],
+        "value": [
+          "Получено · Necropile Raiment ×2",
+          "Без изменения бонусов · +21,87 DPS",
+          "Вклад бонусов уже в итоге · +2,75 ± 0,6 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "views": {
+        "comparison": {
+          "heading": "Лучший прирост за золото",
+          "collapsed": false
+        },
+        "dps": [
+          "Получено · Necropile Raiment ×2",
+          "Без изменения бонусов · +24,1 DPS",
+          "Вклад бонусов уже в итоге · +2,74 ± 0,59 DPS",
+          "WoWSims · 750 боёв"
+        ],
+        "value": [
+          "Получено · Necropile Raiment ×2",
+          "Без изменения бонусов · +21,87 DPS",
+          "Вклад бонусов уже в итоге · +2,75 ± 0,6 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "views": {
+        "comparison": {
+          "heading": "Best gain per gold",
+          "collapsed": false
+        },
+        "dps": [
+          "Gained · Necropile Raiment ×2",
+          "Item change alone · +24.1 DPS",
+          "Bonus effect included in total · +2.74 ± 0.59 DPS",
+          "WoWSims · 750 fights"
+        ],
+        "value": [
+          "Gained · Necropile Raiment ×2",
+          "Item change alone · +21.87 DPS",
+          "Bonus effect included in total · +2.75 ± 0.6 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "views": {
+        "comparison": {
+          "heading": "Best gain per gold",
+          "collapsed": false
+        },
+        "dps": [
+          "Gained · Necropile Raiment ×2",
+          "Item change alone · +24.1 DPS",
+          "Bonus effect included in total · +2.74 ± 0.59 DPS",
+          "WoWSims · 750 fights"
+        ],
+        "value": [
+          "Gained · Necropile Raiment ×2",
+          "Item change alone · +21.87 DPS",
+          "Bonus effect included in total · +2.75 ± 0.6 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "foreignGuestHTTP": 404,
+  "source": "combined",
+  "locations": [
+    "scholomance"
+  ],
+  "slots": [
+    5,
+    10
+  ],
+  "mode": "quick",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "341b62ae407a4d4d815517901a785bf578651098",
+  "baselineDps": 511.3458911729844,
+  "marketUpdated": "Tue, 8 Dec 2026 18:19:00 GMT",
+  "house": 111,
+  "region": "eu",
+  "budgetCopper": 10000,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Wrist",
+        "item": {
+          "id": 14629
+        },
+        "name": "Necropile Cuffs",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Lady Illucia Barov",
+            "npcId": 10502,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Lord Alexei Barov",
+            "npcId": 10504,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Instructor Malicia",
+            "npcId": 10505,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "The Ravenian",
+            "npcId": 10507,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Lorekeeper Polkelt",
+            "npcId": 10901,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Doctor Theolen Krastinov",
+            "npcId": 11261,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          }
+        ]
+      },
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 11977,
+          "randomSuffix": 12730
+        },
+        "name": "Serpentine Loop of Spirit",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "market"
+      }
+    ],
+    "lots": [
+      516814203
+    ],
+    "purchases": [
+      {
+        "id": 516814203,
+        "name": "Serpentine Loop of Spirit",
+        "copper": 9999,
+        "quantity": 1
+      }
+    ],
+    "copper": 9999,
+    "dps": 538.1859548834211,
+    "gain": 26.84006371043671,
+    "gainPerGold": 26.84274798523523,
+    "gainStandardError": 1.0666103493255452
+  },
+  "bestValue": {
+    "changes": [
+      {
+        "slot": "Wrist",
+        "item": {
+          "id": 14629
+        },
+        "name": "Necropile Cuffs",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Lady Illucia Barov",
+            "npcId": 10502,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Lord Alexei Barov",
+            "npcId": 10504,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Instructor Malicia",
+            "npcId": 10505,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "The Ravenian",
+            "npcId": 10507,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Lorekeeper Polkelt",
+            "npcId": 10901,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          },
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Doctor Theolen Krastinov",
+            "npcId": 11261,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+          }
+        ]
+      },
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 5011
+        },
+        "name": "Welken Ring",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "market"
+      }
+    ],
+    "lots": [
+      515849216
+    ],
+    "purchases": [
+      {
+        "id": 515849216,
+        "name": "Welken Ring",
+        "copper": 2100,
+        "quantity": 1
+      }
+    ],
+    "copper": 2100,
+    "dps": 535.9630988644532,
+    "gain": 24.617207691468764,
+    "gainPerGold": 117.22479853080364,
+    "gainStandardError": 1.1012331092375849
+  },
+  "setEffects": {
+    "bestDps": {
+      "gained": [
+        {
+          "id": 122,
+          "name": "Necropile Raiment",
+          "count": 2
+        }
+      ],
+      "lost": [],
+      "gain": 2.736629947973588,
+      "standardError": 0.588834818863788,
+      "withoutGain": 24.103433762463133,
+      "iterations": 750,
+      "controlFights": 750
+    },
+    "bestValue": {
+      "gained": [
+        {
+          "id": 122,
+          "name": "Necropile Raiment",
+          "count": 2
+        }
+      ],
+      "lost": [],
+      "gain": 2.7510777583703074,
+      "standardError": 0.6013310154983802,
+      "withoutGain": 21.866129933098474,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  },
+  "scored": 65,
+  "domainExhausted": false,
+  "visited": 66,
+  "candidatesPerSlot": {
+    "Wrist": 74,
+    "Finger1": 71
+  }
+}

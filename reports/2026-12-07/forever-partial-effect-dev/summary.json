@@ -1,0 +1,159 @@
+{
+  "pairs": 39750,
+  "results": {
+    "9449": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 47.66204257190597,
+      "se": 0.8879319954100163,
+      "includesZero": false
+    },
+    "9477": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 12.501371316283453,
+      "se": 1.0220326994448208,
+      "includesZero": false
+    },
+    "10844": {
+      "engine": "native",
+      "pairs": 750,
+      "delta": 8.250825331059914,
+      "se": 0.017145882387033157,
+      "includesZero": false
+    },
+    "10847": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 15.950395927106722,
+      "se": 0.7770748463074367,
+      "includesZero": false
+    },
+    "11086": {
+      "engine": "primary",
+      "pairs": 3000,
+      "delta": -0.011898566590522592,
+      "se": 0.02776782900431077,
+      "includesZero": true
+    },
+    "11808": {
+      "engine": "native",
+      "pairs": 750,
+      "delta": 21.231864273503604,
+      "se": 0.30008752619579676,
+      "includesZero": false
+    },
+    "11816": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 12.833882282886465,
+      "se": 0.9057321057611313,
+      "includesZero": false
+    },
+    "12243": {
+      "engine": "native",
+      "pairs": 750,
+      "delta": 3.5640403942774066,
+      "se": 0.9136139345716974,
+      "includesZero": false
+    },
+    "12592": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 20.670007537620105,
+      "se": 0.8127170106438258,
+      "includesZero": false
+    },
+    "13213": {
+      "engine": "native",
+      "pairs": 750,
+      "delta": 2.4113056676398603,
+      "se": 0.6927542637221723,
+      "includesZero": false
+    },
+    "13353": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 13.365370521598637,
+      "se": 0.270335554717322,
+      "includesZero": false
+    },
+    "13408": {
+      "engine": "native",
+      "pairs": 3000,
+      "delta": 1.5832952019906483,
+      "se": 0.405998245369003,
+      "includesZero": false
+    },
+    "13515": {
+      "engine": "native",
+      "pairs": 750,
+      "delta": 2.4113056676398603,
+      "se": 0.6927542637221723,
+      "includesZero": false
+    },
+    "13937": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 2.424113214260494,
+      "se": 0.8391172366265037,
+      "includesZero": false
+    },
+    "14576": {
+      "engine": "native",
+      "pairs": 750,
+      "delta": 3.875018086266606,
+      "se": 0.7233793674827168,
+      "includesZero": false
+    },
+    "17780": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 5.288670191444077,
+      "se": 1.12769648786419,
+      "includesZero": false
+    },
+    "17943": {
+      "engine": "primary",
+      "pairs": 3000,
+      "delta": 0.04109325878059606,
+      "se": 0.024109694220095835,
+      "includesZero": true
+    },
+    "18324": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 9.014200821529517,
+      "se": 0.23915764084323674,
+      "includesZero": false
+    },
+    "18371": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": -7.904497095897077,
+      "se": 1.1161530742197834,
+      "includesZero": false
+    },
+    "18383": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 4.512322948767665,
+      "se": 0.29895927935455224,
+      "includesZero": false
+    },
+    "18388": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 5.931248525307298,
+      "se": 0.909626999135524,
+      "includesZero": false
+    },
+    "22321": {
+      "engine": "primary",
+      "pairs": 750,
+      "delta": 16.555695854949082,
+      "se": 0.35263667712884605,
+      "includesZero": false
+    }
+  }
+}

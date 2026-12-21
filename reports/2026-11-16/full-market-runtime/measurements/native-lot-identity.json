@@ -1,0 +1,30 @@
+[
+  {
+    "version": "before",
+    "calls": 39,
+    "receipts": 20,
+    "measurements": 40,
+    "seconds": 34.458940669
+  },
+  {
+    "version": "after",
+    "calls": 20,
+    "receipts": 20,
+    "measurements": 40,
+    "seconds": 16.417621324
+  },
+  {
+    "version": "after",
+    "calls": 20,
+    "receipts": 20,
+    "measurements": 40,
+    "seconds": 16.957038676000003
+  },
+  {
+    "version": "before",
+    "calls": 39,
+    "receipts": 20,
+    "measurements": 40,
+    "seconds": 39.523252668999994
+  }
+]

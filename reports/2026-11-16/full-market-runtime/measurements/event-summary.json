@@ -1,0 +1,42 @@
+{
+  "strength": {
+    "31459": 1,
+    "19791119": 1
+  },
+  "mastery_rating": {
+    "31459": 1,
+    "19791119": 1
+  },
+  "versatility_rating": {
+    "31459": 1,
+    "19791119": 1
+  },
+  "crit_rating": {
+    "31459": 19,
+    "19791119": 18
+  },
+  "haste_rating": {
+    "31459": 21,
+    "19791119": 21
+  },
+  "mixed": {
+    "profiles": 128,
+    "iterationStreamsCompared": 12800,
+    "diverged": 0,
+    "maximumInteriorInterpolationErrorDps": 97.73440843685239
+  },
+  "actualGear": {
+    "31459": {
+      "profiles": 305,
+      "groups": 78,
+      "groupsWithDifferentEventStreams": 0,
+      "differentStreamsWithinGroups": 78
+    },
+    "19791119": {
+      "profiles": 305,
+      "groups": 78,
+      "groupsWithDifferentEventStreams": 0,
+      "differentStreamsWithinGroups": 78
+    }
+  }
+}

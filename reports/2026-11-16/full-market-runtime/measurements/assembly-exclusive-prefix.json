@@ -1,0 +1,112 @@
+{
+  "100000000-old": {
+    "runs": 8,
+    "median": 870.9599599999999,
+    "timings": [
+      993.9145270000001,
+      997.0135690000002,
+      794.3300359999994,
+      775.6554729999998,
+      894.304959,
+      920.0487170000001,
+      847.6149609999998,
+      728.6021209999999
+    ],
+    "calls": 16383,
+    "hash": "15aa2fc503c34ccb98aff58c8a86f8c4365bb8f03ea28ceab9196e0aacbeb670",
+    "checked": 16384,
+    "valid": 16384,
+    "winner": [
+      "1209558221:BACK:auction:487a53744381a71a1692f309d8dce20e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209356217:HANDS:auction:b8b886023693856c2f2f5d378e6daafd",
+      "1210968975:HEAD:auction:b7ab42867d366a6b6a3d32a02573aee5",
+      "1209265475:MAIN_HAND:auction:4db9f57fa6ac5580e61bfc337cfa1b4d",
+      "1208152808:SHOULDER:auction:41304802516ec2d7c4995d54b97b3b8a",
+      "1210643111:TRINKET_2:auction:d103b1a08c00eaed0b8e43a9838b9515",
+      "1210584603:WRIST:auction:e3d6ced9678639eaa7be48462520cfc8"
+    ]
+  },
+  "100000000-new": {
+    "runs": 8,
+    "median": 793.267894,
+    "timings": [
+      825.6105060000002,
+      726.7362859999998,
+      1019.3511399999998,
+      826.7132619999993,
+      890.4942099999998,
+      760.9252819999997,
+      641.1518690000003,
+      657.245985
+    ],
+    "calls": 16383,
+    "hash": "15aa2fc503c34ccb98aff58c8a86f8c4365bb8f03ea28ceab9196e0aacbeb670",
+    "checked": 16384,
+    "valid": 16384,
+    "winner": [
+      "1209558221:BACK:auction:487a53744381a71a1692f309d8dce20e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209356217:HANDS:auction:b8b886023693856c2f2f5d378e6daafd",
+      "1210968975:HEAD:auction:b7ab42867d366a6b6a3d32a02573aee5",
+      "1209265475:MAIN_HAND:auction:4db9f57fa6ac5580e61bfc337cfa1b4d",
+      "1208152808:SHOULDER:auction:41304802516ec2d7c4995d54b97b3b8a",
+      "1210643111:TRINKET_2:auction:d103b1a08c00eaed0b8e43a9838b9515",
+      "1210584603:WRIST:auction:e3d6ced9678639eaa7be48462520cfc8"
+    ]
+  },
+  "55000000-old": {
+    "runs": 8,
+    "median": 433.1214180000002,
+    "timings": [
+      539.9427069999999,
+      434.74126000000024,
+      407.8380860000002,
+      382.1369179999997,
+      560.4105380000001,
+      544.1846500000001,
+      431.5015760000001,
+      402.06575599999996
+    ],
+    "calls": 8212,
+    "hash": "f0c0f5777a505cfc9f86e9c41b5768f8b9f576bad396129dd023783d2345a8e6",
+    "checked": 10302,
+    "valid": 8213,
+    "winner": [
+      "1209558221:BACK:auction:487a53744381a71a1692f309d8dce20e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209356217:HANDS:auction:b8b886023693856c2f2f5d378e6daafd",
+      "1210968975:HEAD:auction:b7ab42867d366a6b6a3d32a02573aee5",
+      "1209265475:MAIN_HAND:auction:4db9f57fa6ac5580e61bfc337cfa1b4d",
+      "1208152808:SHOULDER:auction:41304802516ec2d7c4995d54b97b3b8a",
+      "1210584603:WRIST:auction:e3d6ced9678639eaa7be48462520cfc8"
+    ]
+  },
+  "55000000-new": {
+    "runs": 8,
+    "median": 378.286284,
+    "timings": [
+      469.97071400000004,
+      375.53657599999997,
+      381.0359920000001,
+      346.19452100000035,
+      588.2266539999998,
+      418.33215299999983,
+      369.619968,
+      321.980689
+    ],
+    "calls": 8212,
+    "hash": "f0c0f5777a505cfc9f86e9c41b5768f8b9f576bad396129dd023783d2345a8e6",
+    "checked": 10302,
+    "valid": 8213,
+    "winner": [
+      "1209558221:BACK:auction:487a53744381a71a1692f309d8dce20e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209356217:HANDS:auction:b8b886023693856c2f2f5d378e6daafd",
+      "1210968975:HEAD:auction:b7ab42867d366a6b6a3d32a02573aee5",
+      "1209265475:MAIN_HAND:auction:4db9f57fa6ac5580e61bfc337cfa1b4d",
+      "1208152808:SHOULDER:auction:41304802516ec2d7c4995d54b97b3b8a",
+      "1210584603:WRIST:auction:e3d6ced9678639eaa7be48462520cfc8"
+    ]
+  }
+}

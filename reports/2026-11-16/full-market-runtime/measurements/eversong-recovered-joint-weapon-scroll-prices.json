@@ -1,0 +1,168 @@
+{
+  "correctedMarket": "public-eu-1925-20261118",
+  "equipmentRows": 165065,
+  "afterSingle": 1384282,
+  "skuCountEligible": 16,
+  "stockedSku": 11,
+  "twoOrMoreAtSameUnit": 11,
+  "noThirdSlotDemand": true,
+  "scope": "0/1/2 paid scrolls from the 11 ID five level-90 equivalence groups on the two bought weapons. Both hands have an independently allowed scroll set; use exact two-unit joint prices and strict inequality. No other socket or equipment changed.",
+  "methods": {
+    "sameEffectInEachHand": {
+      "additionalStrictlyDearer": 0,
+      "rowsWithSomeCut": 0,
+      "breakdown": {},
+      "largest": [],
+      "examples": []
+    },
+    "sameTwoEffectsAllowHandSwap": {
+      "additionalStrictlyDearer": 0,
+      "rowsWithSomeCut": 0,
+      "breakdown": {},
+      "largest": [],
+      "examples": []
+    },
+    "sameTotalStatsAcrossHands": {
+      "additionalStrictlyDearer": 60520,
+      "rowsWithSomeCut": 30260,
+      "breakdown": {
+        "onePaid": 60520
+      },
+      "largest": [
+        {
+          "strengthSignature": [
+            [
+              0,
+              0
+            ],
+            [
+              45,
+              14
+            ],
+            [
+              45,
+              7
+            ],
+            [
+              45,
+              7
+            ]
+          ],
+          "count": 30260
+        },
+        {
+          "strengthSignature": [
+            [
+              45,
+              14
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              45,
+              7
+            ],
+            [
+              45,
+              7
+            ]
+          ],
+          "count": 30260
+        }
+      ],
+      "examples": [
+        {
+          "source": [
+            0,
+            2505
+          ],
+          "witness": [
+            3830,
+            3830
+          ],
+          "sourceCopper": 5447500,
+          "witnessCopper": 364000,
+          "hosts": [
+            {
+              "lot": 1203902082,
+              "itemId": 163927,
+              "level": 19
+            },
+            {
+              "lot": 1204272416,
+              "itemId": 173428,
+              "level": 26
+            }
+          ]
+        },
+        {
+          "source": [
+            2505,
+            0
+          ],
+          "witness": [
+            3830,
+            3830
+          ],
+          "sourceCopper": 5447500,
+          "witnessCopper": 364000,
+          "hosts": [
+            {
+              "lot": 1203902082,
+              "itemId": 163927,
+              "level": 19
+            },
+            {
+              "lot": 1204272416,
+              "itemId": 173428,
+              "level": 26
+            }
+          ]
+        },
+        {
+          "source": [
+            0,
+            2505
+          ],
+          "witness": [
+            3830,
+            3830
+          ],
+          "sourceCopper": 5447500,
+          "witnessCopper": 364000,
+          "hosts": [
+            {
+              "lot": 1203902082,
+              "itemId": 163927,
+              "level": 19
+            },
+            {
+              "lot": 1204372844,
+              "itemId": 2209,
+              "level": 11
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "revision": "69cf208948f6178710c55986537cdaceb44d321c",
+  "status": "Completed diagnostic, no application changes or additional combat simulations.",
+  "marketPrices": "Stock and exact first two marginal unit prices were recalculated from the archived EU commodity book. 16 SKU IDs could exist for these enchantments on the admitted character; 11 actually had a price. All 11 had at least two units at the same lowest price.",
+  "handSwap": "Both equipment IDs, modifiers, sockets and all outside purchases remain fixed. Compared every initially surviving (main enchant,off enchant) against all independently eligible pairs at the exact total price including same-SKU quantity two. Only a positive saving counts; both equal-price permutations survive. No already selected suffix consumes these weapons-only scrolls outside the two weapon slots.",
+  "researchOnly": "Only additional total-vector witness was one 14 spell-power scroll at 544.75g versus two +7 spell-power scrolls at 36.40g together. Both orientations were counted independently. Equality of the aggregate stat does not by itself establish equivalence of these different per-hand profiles; no deployment or certification of this rule.",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/joint-weapon-scrolls.tDwjWS",
+  "catalogAudit": {
+    "sku": 16,
+    "records": 16,
+    "classes": [
+      2
+    ],
+    "inventoryMasks": [
+      0
+    ],
+    "noExternalThirdSlotDemand": true
+  }
+}

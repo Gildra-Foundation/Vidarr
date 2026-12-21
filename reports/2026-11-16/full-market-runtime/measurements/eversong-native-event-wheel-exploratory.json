@@ -1,0 +1,88 @@
+[
+  {
+    "options": [],
+    "profiles": 25,
+    "elapsed": 9.12985343602486,
+    "cpu": 8.408904,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=3"
+    ],
+    "profiles": 25,
+    "elapsed": 9.159605022985488,
+    "cpu": 9.087972,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=4"
+    ],
+    "profiles": 25,
+    "elapsed": 8.770257012918591,
+    "cpu": 8.614628999999997,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=6"
+    ],
+    "profiles": 25,
+    "elapsed": 8.350968709914014,
+    "cpu": 8.331029999999998,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=7"
+    ],
+    "profiles": 25,
+    "elapsed": 8.63845290709287,
+    "cpu": 8.597962000000006,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=7"
+    ],
+    "profiles": 25,
+    "elapsed": 8.673610287019983,
+    "cpu": 8.556449,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=6"
+    ],
+    "profiles": 25,
+    "elapsed": 8.360746074002236,
+    "cpu": 8.322033999999995,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=4"
+    ],
+    "profiles": 25,
+    "elapsed": 8.805802455870435,
+    "cpu": 8.765501000000008,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [
+      "wheel_shift=3"
+    ],
+    "profiles": 25,
+    "elapsed": 8.818569832947105,
+    "cpu": 8.751462999999998,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "options": [],
+    "profiles": 25,
+    "elapsed": 8.392364190891385,
+    "cpu": 8.371301000000003,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  }
+]

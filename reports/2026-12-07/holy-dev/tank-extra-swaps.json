@@ -1,0 +1,407 @@
+[
+  {
+    "spec": 66,
+    "checked": {
+      "executions": 4,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 4,
+      "simulations": 4,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "NECK",
+        "itemId": 251142,
+        "currentItemId": 0,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 1689,
+          "haste": 111,
+          "mastery": 242,
+          "versatility": 0,
+          "crit": 0,
+          "model": {
+            "before": 1438814.9250602464,
+            "after": 1472932.9461815297,
+            "percent": 2.3712584938507364
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 36.017768918058145,
+              "profile": "[redacted]",
+              "dtps": 1886.719906822941,
+              "healing": 1698.3838972037283,
+              "absorption": 7281.039618668279,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 35.67620273740997,
+              "profile": "[redacted]",
+              "dtps": 1893.064042621346,
+              "healing": 1690.4788884539505,
+              "absorption": 7151.6584708470455,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 85.82945465555582,
+              "profile": "[redacted]",
+              "dtps": 5762.299119512137,
+              "healing": 4854.409734874707,
+              "absorption": 13760.385235229567,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 77.22149314702123,
+              "profile": "[redacted]",
+              "dtps": 4702.956080743034,
+              "healing": 4027.3660635265182,
+              "absorption": 13166.791893772383,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 104,
+    "checked": {
+      "executions": 4,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 4,
+      "simulations": 4,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "NECK",
+        "itemId": 251142,
+        "currentItemId": 0,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 1689,
+          "haste": 111,
+          "mastery": 242,
+          "versatility": 0,
+          "crit": 0,
+          "model": {
+            "before": 1168975.4182786823,
+            "after": 1210475.3233037516,
+            "percent": 3.5501092988061256
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 0,
+              "profile": "[redacted]",
+              "dtps": 0,
+              "healing": 9998.657777417566,
+              "absorption": 9448.771139650196,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 0,
+              "profile": "[redacted]",
+              "dtps": 0,
+              "healing": 10305.125963821938,
+              "absorption": 9341.71282703621,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 11.444534447567875,
+              "profile": "[redacted]",
+              "dtps": 112.17826598574314,
+              "healing": 10090.625265653953,
+              "absorption": 27318.66982855683,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 6.208787982828161,
+              "profile": "[redacted]",
+              "dtps": 34.249213003570134,
+              "healing": 10300.28324813429,
+              "absorption": 27356.051257627012,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 581,
+    "checked": {
+      "executions": 4,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 4,
+      "simulations": 4,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "NECK",
+        "itemId": 251142,
+        "currentItemId": 0,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 1689,
+          "haste": 111,
+          "mastery": 242,
+          "versatility": 0,
+          "crit": 0,
+          "model": {
+            "before": 1633411.543933716,
+            "after": 1670785.989822196,
+            "percent": 2.2881218164083617
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 35.6938674859408,
+              "profile": "[redacted]",
+              "dtps": 7858.872672829796,
+              "healing": 7741.97596221473,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 31.92457013583717,
+              "profile": "[redacted]",
+              "dtps": 7535.324462438741,
+              "healing": 7431.5448577714205,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 30.164452842031718,
+              "profile": "[redacted]",
+              "dtps": 24488.141882372576,
+              "healing": 23508.866657223352,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 29.907302419606488,
+              "profile": "[redacted]",
+              "dtps": 24432.36687990898,
+              "healing": 23385.132271247294,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 268,
+    "checked": {
+      "executions": 4,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 4,
+      "simulations": 4,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "NECK",
+        "itemId": 251142,
+        "currentItemId": 0,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 1689,
+          "haste": 111,
+          "mastery": 242,
+          "versatility": 0,
+          "crit": 0,
+          "model": {
+            "before": 1427063.9009063262,
+            "after": 1463317.9007954844,
+            "percent": 2.5404608627639824
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 44.64636789784655,
+              "profile": "[redacted]",
+              "dtps": 9161.698303262103,
+              "healing": 10285.027584575175,
+              "absorption": 2109.2790317944155,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 43.70186500429824,
+              "profile": "[redacted]",
+              "dtps": 8871.413501898429,
+              "healing": 10113.946901244479,
+              "absorption": 2026.4766972670723,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 32.77341503954995,
+              "profile": "[redacted]",
+              "dtps": 26239.109515138727,
+              "healing": 27244.7856495487,
+              "absorption": 4892.0299507458985,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 30.504281315690957,
+              "profile": "[redacted]",
+              "dtps": 26046.540400283262,
+              "healing": 27115.27760575445,
+              "absorption": 4906.215345415555,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 250,
+    "checked": {
+      "executions": 4,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 4,
+      "simulations": 4,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "NECK",
+        "itemId": 251142,
+        "currentItemId": 0,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 1689,
+          "haste": 111,
+          "mastery": 242,
+          "versatility": 0,
+          "crit": 0,
+          "model": {
+            "before": 1570505.95978944,
+            "after": 1605021.0023523115,
+            "percent": 2.197702106619137
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 4.611037861139035,
+              "profile": "[redacted]",
+              "dtps": 88.27321923526176,
+              "healing": 4455.098269400558,
+              "absorption": 13755.846539624354,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 4.781969731698609,
+              "profile": "[redacted]",
+              "dtps": 99.79672182950843,
+              "healing": 4667.65013210399,
+              "absorption": 13528.69723277283,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 30.85680097136213,
+              "profile": "[redacted]",
+              "dtps": 41984.12259131396,
+              "healing": 44673.47040224349,
+              "absorption": 2169.466487720173,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 31.963823981934897,
+              "profile": "[redacted]",
+              "dtps": 41963.05989773145,
+              "healing": 45251.05918708785,
+              "absorption": 2267.0155142323906,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

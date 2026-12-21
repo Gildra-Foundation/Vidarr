@@ -1,0 +1,4 @@
+f405a36fa Player Check single pieces of three area-dependent sets on eligible ForeverSims presets
+ace66e50b Player Replay area-set searches across both engines and verify the two-piece boundary in the browser
+1687533cf Player Measure the three defensive two-piece bonuses independently of DPS
+249975c81 Player Audit the extended ForeverSims coverage and cross-check exclusions against WoWSims handlers

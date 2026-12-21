@@ -1,0 +1,2031 @@
+{
+  "commit": "f808fe21e4aa46c86ff2f738a9df7b030a231d2e",
+  "parent": "864b7b99e",
+  "deployed": "3183dbd325",
+  "snapshot": "Frozen Eversong EU 2026-11-18, 10000 gold; 16 slots and 2 CPUs for full runs. Two real gemmed rings and four dated stocked scrolls for the finite website control, two empty ring slots initially. Paired settings with disjoint affinities on shared host.",
+  "certificate": "52 permanent ring enchants in 16 families at authenticated native player level 90. DBC verification checks pure STAT, scaling table, binary32 coefficient, integer native rounding, and zero spell contribution where an associated spell exists. The substitution only replaces a legal paid scroll when the maximum marginal price for the available quantity across both fingers is strictly cheaper than the other scroll. Retained, restricted and tied purchases stay. Old checkpoints keep their original price axes.",
+  "census": {
+    "scope": "Modeled admitted 16-slot budgeted bare equipment receipts with zero, one or two of the verified 52 paid ring enchants. Other equipment kept bare. Each admitted ring receipt has its recorded assignment. Worn rings have no eligible legacy enchants.",
+    "ringAssignments": 9158,
+    "feasibleBefore": 869650635184,
+    "feasibleAfter": 102558804334,
+    "removed": 767091830850,
+    "ringAndScrollAssignmentsBefore": 17878906,
+    "ringAndScrollAssignmentsAfter": 2097214,
+    "stockedSku": 52,
+    "hist": [
+      {
+        "eligible": [
+          0,
+          0
+        ],
+        "excluded": [
+          0,
+          0
+        ],
+        "equipmentReceipts": 238
+      },
+      {
+        "eligible": [
+          0,
+          52
+        ],
+        "excluded": [
+          0,
+          35
+        ],
+        "equipmentReceipts": 918
+      },
+      {
+        "eligible": [
+          52,
+          0
+        ],
+        "excluded": [
+          35,
+          0
+        ],
+        "equipmentReceipts": 1670
+      },
+      {
+        "eligible": [
+          52,
+          52
+        ],
+        "excluded": [
+          35,
+          35
+        ],
+        "equipmentReceipts": 6332
+      }
+    ]
+  },
+  "finite": {
+    "31459": {
+      "arms": {
+        "deployed": {
+          "seconds": 226.549,
+          "processes": 31,
+          "profiles": 79,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 71
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 12,
+            "unlistedIds": 0
+          },
+          "seenPurchasedRingEnchants": [
+            0,
+            5325,
+            5326,
+            5424,
+            5425
+          ]
+        },
+        "parent": {
+          "seconds": 226.983,
+          "processes": 31,
+          "profiles": 79,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 71
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 12,
+            "unlistedIds": 0
+          },
+          "seenPurchasedRingEnchants": [
+            0,
+            5325,
+            5326,
+            5424,
+            5425
+          ]
+        },
+        "candidate": {
+          "seconds": 136.257,
+          "processes": 21,
+          "profiles": 39,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 31
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 2,
+            "pricedIds": 8,
+            "unlistedIds": 0
+          },
+          "seenPurchasedRingEnchants": [
+            0,
+            5424,
+            5425
+          ]
+        }
+      },
+      "objectives": [
+        {
+          "key": "4fb00111b143125b401f7aca2acd9526b99cf8b3db4159bb5a0de93f8cdd00b8",
+          "physicalLots": [
+            "1205651720:FINGER_1:auction:f1338bca36a483b493cf13deb1732639",
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 94132900,
+          "consumables": [],
+          "mean": 158846.3432019042,
+          "standardError": 212.89825949396382
+        },
+        {
+          "key": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728",
+          "physicalLots": [
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 2500000,
+          "consumables": [],
+          "mean": 158468.03696783146,
+          "standardError": 200.49583381590165
+        }
+      ]
+    },
+    "4862137": {
+      "arms": {
+        "deployed": {
+          "seconds": 262.462,
+          "processes": 31,
+          "profiles": 79,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 71
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 12,
+            "unlistedIds": 0
+          },
+          "seenPurchasedRingEnchants": [
+            0,
+            5325,
+            5326,
+            5424,
+            5425
+          ]
+        },
+        "parent": {
+          "seconds": 266.529,
+          "processes": 31,
+          "profiles": 79,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 71
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 3,
+            "pricedIds": 12,
+            "unlistedIds": 0
+          },
+          "seenPurchasedRingEnchants": [
+            0,
+            5325,
+            5326,
+            5424,
+            5425
+          ]
+        },
+        "candidate": {
+          "seconds": 138.014,
+          "processes": 21,
+          "profiles": 39,
+          "networkMeasurements": {
+            "auction-candidate": 6,
+            "auction-finalist": 31
+          },
+          "quoted": {
+            "marketSource": "2026-11-18T21:23:38Z",
+            "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+            "matched": true,
+            "requests": 2,
+            "pricedIds": 8,
+            "unlistedIds": 0
+          },
+          "seenPurchasedRingEnchants": [
+            0,
+            5424,
+            5425
+          ]
+        }
+      },
+      "objectives": [
+        {
+          "key": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728",
+          "physicalLots": [
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 2500000,
+          "consumables": [],
+          "mean": 158669.025655393,
+          "standardError": 212.8284730968459
+        },
+        {
+          "key": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728",
+          "physicalLots": [
+            "1206252494:FINGER_2:auction:174ca7a83993592dd3f6d4ede3b56e27"
+          ],
+          "spendCopper": 2500000,
+          "consumables": [],
+          "mean": 158669.025655393,
+          "standardError": 212.8284730968459
+        }
+      ]
+    }
+  },
+  "physicalChecks": {
+    "binary": "deployed SimC",
+    "fixedOtherRing": "frozen socketed 173132 with an installed prismatic gem and fixed mastery enchant",
+    "twoCharacters": [
+      "Fury",
+      "Fire Mage"
+    ],
+    "all52Profiles": 208,
+    "matchedGroups": 64,
+    "seeds": [
+      31459,
+      4862137
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "compared": [
+      "mean DPS",
+      "standard error",
+      "events processed"
+    ],
+    "additionalFireTwoRingConfigurations": {
+      "receipts": 25,
+      "measuredProfiles": 50,
+      "seeds": [
+        19791119,
+        31459
+      ],
+      "observed": "every expensive enchant combination exactly matched the purchasable cheaper receipt on both independent passes"
+    }
+  },
+  "full": {
+    "equipment": {
+      "seconds": 180.112139492,
+      "statusAtDeadline": "running",
+      "progress": {
+        "phase": "simulating",
+        "completed": 51,
+        "total": 393
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 92
+      },
+      "finalistsWithZeroAuctionGearChanges": 0,
+      "stageWallSeconds": {
+        "ownership": 0.004,
+        "armory": 0.001,
+        "market": 0.2,
+        "equippedPresentation": 0.002,
+        "equippedCatalog": 0.002,
+        "catalog": 0.003,
+        "details": 0.28,
+        "references": 0.054,
+        "search": 2.153,
+        "checkpoint": 2.94,
+        "variants": 14.783,
+        "assembly": 156.568
+      }
+    },
+    "enhanced": {
+      "seconds": 180.084215221,
+      "statusAtDeadline": "running",
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 67
+      },
+      "finalistsWithZeroAuctionGearChanges": 67,
+      "stageWallSeconds": {
+        "ownership": 0.004,
+        "armory": 0.012,
+        "market": 0.384,
+        "equippedPresentation": 0.003,
+        "equippedCatalog": 0.003,
+        "catalog": 0.004,
+        "details": 0.601,
+        "references": 0.112,
+        "search": 6.475,
+        "checkpoint": 10.567,
+        "variants": 35.058,
+        "assembly": 1.747,
+        "enhancements": 118.43
+      }
+    }
+  },
+  "accepted": false,
+  "researchOnly": {
+    "armor": {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST",
+        "FEET",
+        "LEGS"
+      ],
+      "axes": [
+        7,
+        13,
+        7,
+        7,
+        9
+      ],
+      "inBudget": 40131,
+      "distinctExactIntegerTotals": 34587,
+      "higherPricedRawArmorReceipts": 5544,
+      "largestGroup": [
+        [
+          [
+            61,
+            39
+          ]
+        ],
+        [
+          [
+            149600,
+            [
+              0,
+              7971,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            314000,
+            [
+              7989,
+              7970,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "samples": [
+        [
+          [
+            149600,
+            [
+              0,
+              7971,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            314000,
+            [
+              7989,
+              7970,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            166400,
+            [
+              0,
+              7971,
+              0,
+              0,
+              7938
+            ]
+          ],
+          [
+            330800,
+            [
+              7989,
+              7970,
+              0,
+              0,
+              7938
+            ]
+          ]
+        ],
+        [
+          [
+            269800,
+            [
+              0,
+              8029,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            223800,
+            [
+              7959,
+              8028,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            228400,
+            [
+              0,
+              7971,
+              0,
+              0,
+              7939
+            ]
+          ],
+          [
+            392800,
+            [
+              7989,
+              7970,
+              0,
+              0,
+              7939
+            ]
+          ]
+        ]
+      ],
+      "observedRecent": {
+        "total": 54,
+        "cheaperVectorAnywhere": 0,
+        "exactVectorGroups": 54,
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "note": "Exploratory projection, all other slots fixed. No assumptions of unread stats; stat codes above 63 are not converted. A retained slot contributes zero delta only when verified bare. Source and adversarial native controls required before applying."
+    },
+    "legIntellect": [
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 0,
+        "threshold": null,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 183522.58029156475,
+        "se": 698.521791246233,
+        "events": 427926
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 183522.58029156475,
+        "se": 698.521791246233,
+        "events": 427926
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 183522.58029156475,
+        "se": 698.521791246233,
+        "events": 427926
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 0,
+        "threshold": null,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 183623.95199968596,
+        "se": 237.8054300885336,
+        "events": 3207060
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 183623.95199968596,
+        "se": 237.8054300885336,
+        "events": 3207060
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 183623.95199968596,
+        "se": 237.8054300885336,
+        "events": 3207060
+      },
+      {
+        "prefix": 3,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 0,
+        "threshold": null,
+        "intellect": 466.0,
+        "spellPower": 466.0,
+        "mean": 182010.70376202237,
+        "se": 692.951908472777,
+        "events": 427926
+      },
+      {
+        "prefix": 3,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 483.0,
+        "spellPower": 483.0,
+        "mean": 182010.70376202237,
+        "se": 692.951908472777,
+        "events": 427926
+      },
+      {
+        "prefix": 3,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 491.0,
+        "spellPower": 491.0,
+        "mean": 182010.70376202237,
+        "se": 692.951908472777,
+        "events": 427926
+      },
+      {
+        "prefix": 3,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 0,
+        "threshold": null,
+        "intellect": 466.0,
+        "spellPower": 466.0,
+        "mean": 182109.99939806288,
+        "se": 235.85761344961608,
+        "events": 3207060
+      },
+      {
+        "prefix": 3,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 483.0,
+        "spellPower": 483.0,
+        "mean": 182109.99939806288,
+        "se": 235.85761344961608,
+        "events": 3207060
+      },
+      {
+        "prefix": 3,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 491.0,
+        "spellPower": 491.0,
+        "mean": 182109.99939806288,
+        "se": 235.85761344961608,
+        "events": 3207060
+      },
+      {
+        "prefix": 7,
+        "market": [
+          393
+        ],
+        "n": 100,
+        "seed": 31459,
+        "en": 0,
+        "threshold": null,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 171488.69007914528,
+        "se": 526.5272789174888,
+        "events": 403197
+      },
+      {
+        "prefix": 7,
+        "market": [
+          393
+        ],
+        "n": 100,
+        "seed": 31459,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 171488.69007914528,
+        "se": 526.5272789174888,
+        "events": 403197
+      },
+      {
+        "prefix": 7,
+        "market": [
+          393
+        ],
+        "n": 100,
+        "seed": 31459,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 171488.69007914528,
+        "se": 526.5272789174888,
+        "events": 403197
+      },
+      {
+        "prefix": 7,
+        "market": [
+          393
+        ],
+        "n": 750,
+        "seed": 4862137,
+        "en": 0,
+        "threshold": null,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 171305.21445326382,
+        "se": 218.0708478579331,
+        "events": 3023925
+      },
+      {
+        "prefix": 7,
+        "market": [
+          393
+        ],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 171305.21445326382,
+        "se": 218.0708478579331,
+        "events": 3023925
+      },
+      {
+        "prefix": 7,
+        "market": [
+          393
+        ],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 171305.21445326382,
+        "se": 218.0708478579331,
+        "events": 3023925
+      },
+      {
+        "prefix": 15,
+        "market": [
+          393,
+          395,
+          398
+        ],
+        "n": 100,
+        "seed": 31459,
+        "en": 0,
+        "threshold": null,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 108089.8200416671,
+        "se": 429.27281410903015,
+        "events": 333370
+      },
+      {
+        "prefix": 15,
+        "market": [
+          393,
+          395,
+          398
+        ],
+        "n": 100,
+        "seed": 31459,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 108089.8200416671,
+        "se": 429.27281410903015,
+        "events": 333370
+      },
+      {
+        "prefix": 15,
+        "market": [
+          393,
+          395,
+          398
+        ],
+        "n": 100,
+        "seed": 31459,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 108089.8200416671,
+        "se": 429.27281410903015,
+        "events": 333370
+      },
+      {
+        "prefix": 15,
+        "market": [
+          393,
+          395,
+          398
+        ],
+        "n": 750,
+        "seed": 4862137,
+        "en": 0,
+        "threshold": null,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 107675.32407833732,
+        "se": 142.7030491260758,
+        "events": 2499118
+      },
+      {
+        "prefix": 15,
+        "market": [
+          393,
+          395,
+          398
+        ],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7938,
+        "threshold": null,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 107675.32407833732,
+        "se": 142.7030491260758,
+        "events": 2499118
+      },
+      {
+        "prefix": 15,
+        "market": [
+          393,
+          395,
+          398
+        ],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7939,
+        "threshold": null,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 107675.32407833732,
+        "se": 142.7030491260758,
+        "events": 2499118
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 0,
+        "threshold": 454.0,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 10893.826049345753,
+        "se": 146.78640993759942,
+        "events": 311462
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 7938,
+        "threshold": 454.0,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 10893.826049345753,
+        "se": 146.78640993759942,
+        "events": 311462
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 100,
+        "seed": 31459,
+        "en": 7939,
+        "threshold": 454.0,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 29231.409875431913,
+        "se": 260.1124941826541,
+        "events": 248574
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 0,
+        "threshold": 454.0,
+        "intellect": 433.0,
+        "spellPower": 433.0,
+        "mean": 11230.214129042408,
+        "se": 63.87144445220512,
+        "events": 2342414
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7938,
+        "threshold": 454.0,
+        "intellect": 450.0,
+        "spellPower": 450.0,
+        "mean": 11230.214129042408,
+        "se": 63.87144445220512,
+        "events": 2342414
+      },
+      {
+        "prefix": 0,
+        "market": [],
+        "n": 750,
+        "seed": 4862137,
+        "en": 7939,
+        "threshold": 454.0,
+        "intellect": 458.0,
+        "spellPower": 458.0,
+        "mean": 29223.72326819788,
+        "se": 89.07882196158428,
+        "events": 1863243
+      }
+    ],
+    "twentyAffordableWeaponScrollControls": {
+      "actualReachableCosts": {
+        "7978": 2446200,
+        "7979": 6088800,
+        "7980": 2338700,
+        "7981": 8118600,
+        "7982": 4568700,
+        "7983": 6135100,
+        "8006": 3238700,
+        "8007": 8937200,
+        "8008": 2247600,
+        "8009": 4878700,
+        "8010": 4767800,
+        "8011": 6638700,
+        "8036": 3888700,
+        "8037": 6444200,
+        "8038": 5885600,
+        "8039": 7631700,
+        "8040": 2257500,
+        "8041": 6988700,
+        "8688": 5938700,
+        "8689": 7462900
+      },
+      "rows": [
+        {
+          "weapon": 7978,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 184441.11449909117,
+          "se": 609.6260059794139,
+          "events": 434097
+        },
+        {
+          "weapon": 7978,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 184441.11449909117,
+          "se": 609.6260059794139,
+          "events": 434097
+        },
+        {
+          "weapon": 7979,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 184607.0501104237,
+          "se": 609.8995461442161,
+          "events": 434097
+        },
+        {
+          "weapon": 7979,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 184607.0501104237,
+          "se": 609.8995461442161,
+          "events": 434097
+        },
+        {
+          "weapon": 7980,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185599.48217065405,
+          "se": 729.5435811054638,
+          "events": 429329
+        },
+        {
+          "weapon": 7980,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185599.48217065405,
+          "se": 729.5435811054638,
+          "events": 429329
+        },
+        {
+          "weapon": 7981,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 186106.04164959272,
+          "se": 650.6859288451992,
+          "events": 429355
+        },
+        {
+          "weapon": 7981,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 186106.04164959272,
+          "se": 650.6859288451992,
+          "events": 429355
+        },
+        {
+          "weapon": 7982,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185348.57074185385,
+          "se": 701.9268356966749,
+          "events": 429929
+        },
+        {
+          "weapon": 7982,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185348.57074185385,
+          "se": 701.9268356966749,
+          "events": 429929
+        },
+        {
+          "weapon": 7983,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 186503.80640975872,
+          "se": 645.1544713357365,
+          "events": 430603
+        },
+        {
+          "weapon": 7983,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 186503.80640975872,
+          "se": 645.1544713357365,
+          "events": 430603
+        },
+        {
+          "weapon": 8006,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8006,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8007,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8007,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8008,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8008,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8009,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8009,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 183522.58029156475,
+          "se": 698.521791246233,
+          "events": 427926
+        },
+        {
+          "weapon": 8010,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185151.42803161484,
+          "se": 710.1626564729416,
+          "events": 428984
+        },
+        {
+          "weapon": 8010,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185151.42803161484,
+          "se": 710.1626564729416,
+          "events": 428984
+        },
+        {
+          "weapon": 8011,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185570.71465433674,
+          "se": 711.4520205366277,
+          "events": 428984
+        },
+        {
+          "weapon": 8011,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185570.71465433674,
+          "se": 711.4520205366277,
+          "events": 428984
+        },
+        {
+          "weapon": 8036,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 183791.5397313113,
+          "se": 659.1362140607538,
+          "events": 431916
+        },
+        {
+          "weapon": 8036,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 183791.5397313113,
+          "se": 659.1362140607538,
+          "events": 431916
+        },
+        {
+          "weapon": 8037,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 183907.5868233912,
+          "se": 659.0823967849003,
+          "events": 431916
+        },
+        {
+          "weapon": 8037,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 183907.5868233912,
+          "se": 659.0823967849003,
+          "events": 431916
+        },
+        {
+          "weapon": 8038,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 184835.69494802313,
+          "se": 709.0043502643584,
+          "events": 428984
+        },
+        {
+          "weapon": 8038,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 184835.69494802313,
+          "se": 709.0043502643584,
+          "events": 428984
+        },
+        {
+          "weapon": 8039,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185180.0873304648,
+          "se": 709.8539254581425,
+          "events": 428984
+        },
+        {
+          "weapon": 8039,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185180.0873304648,
+          "se": 709.8539254581425,
+          "events": 428984
+        },
+        {
+          "weapon": 8040,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185333.3239827956,
+          "se": 710.3766808826307,
+          "events": 428984
+        },
+        {
+          "weapon": 8040,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185333.3239827956,
+          "se": 710.3766808826307,
+          "events": 428984
+        },
+        {
+          "weapon": 8041,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185798.0845933126,
+          "se": 711.7951920357689,
+          "events": 428984
+        },
+        {
+          "weapon": 8041,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185798.0845933126,
+          "se": 711.7951920357689,
+          "events": 428984
+        },
+        {
+          "weapon": 8688,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 185215.73795399335,
+          "se": 629.962129301298,
+          "events": 429703
+        },
+        {
+          "weapon": 8688,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 185215.73795399335,
+          "se": 629.962129301298,
+          "events": 429703
+        },
+        {
+          "weapon": 8689,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 0,
+          "threshold": null,
+          "intellect": 433.0,
+          "spellPower": 433.0,
+          "mean": 187088.77597811894,
+          "se": 649.2912625034478,
+          "events": 430444
+        },
+        {
+          "weapon": 8689,
+          "prefix": 0,
+          "market": [],
+          "n": 100,
+          "seed": 31459,
+          "en": 7939,
+          "threshold": null,
+          "intellect": 458.0,
+          "spellPower": 458.0,
+          "mean": 187088.77597811894,
+          "se": 649.2912625034478,
+          "events": 430444
+        }
+      ]
+    },
+    "intellectReadSites": {
+      "reads-0-100-7938-454.0": [
+        [
+          "gear.stat(INT)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "player.attribute(INT)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "composite_spell_power",
+          "player_stat_cache_t::spell_power(school_e) const",
+          4
+        ],
+        [
+          "cache.intellect",
+          "player_t::composite_spell_power(school_e) const",
+          4
+        ],
+        [
+          "player.attribute(INT)",
+          "player_stat_cache_t::intellect() const",
+          4
+        ],
+        [
+          "cache.attribute(INT)",
+          "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()",
+          120000
+        ],
+        [
+          "player.attribute(INT)",
+          "player_stat_cache_t::get_attribute(attribute_e) const",
+          99
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.attribute(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "player_t::composite_total_spell_power(school_e) const",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ],
+      "reads-0-100-7938-None": [
+        [
+          "gear.stat(INT)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "player.attribute(INT)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "composite_spell_power",
+          "player_stat_cache_t::spell_power(school_e) const",
+          4
+        ],
+        [
+          "cache.intellect",
+          "player_t::composite_spell_power(school_e) const",
+          4
+        ],
+        [
+          "player.attribute(INT)",
+          "player_stat_cache_t::intellect() const",
+          4
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.attribute(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "player_t::composite_total_spell_power(school_e) const",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ],
+      "reads-15-100-7938-None": [
+        [
+          "gear.stat(INT)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "player.attribute(INT)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "composite_spell_power",
+          "player_stat_cache_t::spell_power(school_e) const",
+          4
+        ],
+        [
+          "cache.intellect",
+          "player_t::composite_spell_power(school_e) const",
+          4
+        ],
+        [
+          "player.attribute(INT)",
+          "player_stat_cache_t::intellect() const",
+          4
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.attribute(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "player_t::composite_total_spell_power(school_e) const",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ],
+      "reads-3-100-7938-None": [
+        [
+          "gear.stat(INT)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "player.attribute(INT)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "composite_spell_power",
+          "player_stat_cache_t::spell_power(school_e) const",
+          4
+        ],
+        [
+          "cache.intellect",
+          "player_t::composite_spell_power(school_e) const",
+          4
+        ],
+        [
+          "player.attribute(INT)",
+          "player_stat_cache_t::intellect() const",
+          4
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.attribute(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "player_t::composite_total_spell_power(school_e) const",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ],
+      "reads-7-100-7938-None": [
+        [
+          "gear.stat(INT)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::init_initial_stats()",
+          1
+        ],
+        [
+          "player.attribute(INT)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "composite_spell_power",
+          "player_stat_cache_t::spell_power(school_e) const",
+          4
+        ],
+        [
+          "cache.intellect",
+          "player_t::composite_spell_power(school_e) const",
+          4
+        ],
+        [
+          "player.attribute(INT)",
+          "player_stat_cache_t::intellect() const",
+          4
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.attribute(INT)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "cache.spell_power",
+          "player_t::composite_total_spell_power(school_e) const",
+          2
+        ],
+        [
+          "gear.stat(INT)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          1
+        ],
+        [
+          "gear.stat(INT)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ]
+    },
+    "note": "Current default Fury and frozen trinket/weapon branches independently match for +0/+16/+24 leg intellect, but a native APL consuming intellect changes combat at both precisions. External call-site traces cannot prove absence of inline or raw reads. No intellect or cross-slot armor cutoff enabled."
+  },
+  "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/ring-scroll-prices.pF9iVM"
+}

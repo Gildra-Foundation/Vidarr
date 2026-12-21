@@ -1,0 +1,135 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "604d3d6595367fec8f2c4763d1a6faa69c569249",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 339.3268951247451,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 12940
+        },
+        "name": "Dal'Rend's Sacred Charge",
+        "oldItem": {
+          "id": 5191
+        },
+        "oldName": "Cruel Barb",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 396.93220254058275,
+    "gain": 57.60530741583767,
+    "gainPerGold": null,
+    "gainStandardError": 0.7345418000442815
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 280.3836492604606,
+    "dps": 266.51907318420575,
+    "gain": -13.864576076254822,
+    "standardError": 0.83475226449276,
+    "changes": {
+      "main_hand": 12940
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 6,
+  "simulationFights": 4500,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 13,
+  "domainSize": "13",
+  "setEffects": {
+    "bestDps": {
+      "gained": [
+        {
+          "id": 41,
+          "name": "Dal'Rend's Arms",
+          "count": 2
+        }
+      ],
+      "lost": [],
+      "gain": 9.275755527896147,
+      "standardError": 0.023403593296195478,
+      "withoutGain": 48.32955188794153,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  },
+  "quickComparison": {
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 12590
+          },
+          "name": "Felstriker",
+          "oldItem": {
+            "id": 5191
+          },
+          "oldName": "Cruel Barb",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Warchief Rend Blackhand",
+              "npcId": 10429,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 382.11987544672104,
+      "gain": 42.79298032197596,
+      "gainPerGold": null,
+      "gainStandardError": 1.0887336248962898
+    },
+    "bestValue": null,
+    "scored": 2
+  }
+}

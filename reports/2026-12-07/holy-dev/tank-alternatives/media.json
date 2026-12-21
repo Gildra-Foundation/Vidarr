@@ -1,0 +1,20 @@
+{
+  "244553": {
+    "item": 244553,
+    "url": "https://dev.wowarcana.com/api/wow/transmog/icon?item=244553",
+    "icon": "https://render.worldofwarcraft.com/eu/icons/56/7287088.jpg",
+    "sha256": "5074aa522945b20529ca92b03bd13e6487d32ddbf5ef4415f9da90888afc07b1"
+  },
+  "251153": {
+    "item": 251153,
+    "url": "https://dev.wowarcana.com/api/wow/transmog/icon?item=251153",
+    "icon": "https://render.worldofwarcraft.com/eu/icons/56/7232468.jpg",
+    "sha256": "c54d3f5266bccaeb26b0b3cb1c0333593f817c8a5ea3fcfa4adfa2a1b5e9c0bb"
+  },
+  "159327": {
+    "item": 159327,
+    "url": "https://dev.wowarcana.com/api/wow/transmog/icon?item=159327",
+    "icon": "https://render.worldofwarcraft.com/eu/icons/56/1892754.jpg",
+    "sha256": "b376b5c9c0368c1444490204d14e6932f99722644b877f3d3c02e4df8348babf"
+  }
+}

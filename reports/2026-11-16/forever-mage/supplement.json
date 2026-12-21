@@ -1,0 +1,378 @@
+[
+  {
+    "id": 1411,
+    "group": "staff",
+    "record": "Withered Staff Item Level 8 Two-Hand Staff 8 - 12 Damage Speed 3.00 (3.33 damage per second) Durability 40 / 40 Requires Level 3",
+    "name": "Withered Staff",
+    "cost": 79,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1411"
+  },
+  {
+    "id": 1413,
+    "group": "one",
+    "record": "Feeble Sword Item Level 8 Main Hand Sword 3 - 7 Damage Speed 2.00 (2.50 damage per second) Durability 35 / 35 Requires Level 3",
+    "name": "Feeble Sword",
+    "cost": 59,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1413"
+  },
+  {
+    "id": 1511,
+    "group": "one",
+    "record": "Commoner's Sword Item Level 13 Main Hand Sword 6 - 12 Damage Speed 2.30 (3.91 damage per second) Durability 45 / 45 Requires Level 8",
+    "name": "Commoner's Sword",
+    "cost": 193,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1511"
+  },
+  {
+    "id": 1515,
+    "group": "staff",
+    "record": "Rough Wooden Staff Item Level 12 Two-Hand Staff 13 - 20 Damage Speed 3.30 (5.00 damage per second) Durability 50 / 50 Requires Level 7",
+    "name": "Rough Wooden Staff",
+    "cost": 194,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1515"
+  },
+  {
+    "id": 1813,
+    "group": "staff",
+    "record": "Chipped Quarterstaff Item Level 18 Two-Hand Staff 17 - 27 Damage Speed 3.10 (7.10 damage per second) Durability 60 / 60 Requires Level 13",
+    "name": "Chipped Quarterstaff",
+    "cost": 511,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1813"
+  },
+  {
+    "id": 1817,
+    "group": "one",
+    "record": "Stock Shortsword Item Level 19 Main Hand Sword 7 - 14 Damage Speed 1.80 (5.83 damage per second) Durability 55 / 55 Requires Level 14",
+    "name": "Stock Shortsword",
+    "cost": 500,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1817"
+  },
+  {
+    "id": 1821,
+    "group": "one",
+    "record": "Warped Blade Item Level 24 Main Hand Sword 8 - 15 Damage Speed 1.60 (7.19 damage per second) Durability 65 / 65 Requires Level 19",
+    "name": "Warped Blade",
+    "cost": 983,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1821"
+  },
+  {
+    "id": 1822,
+    "group": "staff",
+    "record": "Cedar Walking Stick Item Level 23 Two-Hand Staff 20 - 31 Damage Speed 2.80 (9.11 damage per second) Durability 70 / 70 Requires Level 18",
+    "name": "Cedar Walking Stick",
+    "cost": 1700,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1822"
+  },
+  {
+    "id": 1829,
+    "group": "one",
+    "record": "Short Cutlass Item Level 29 Main Hand Sword 17 - 32 Damage Speed 2.70 (9.07 damage per second) Durability 75 / 75 Requires Level 24",
+    "name": "Short Cutlass",
+    "cost": 1544,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1829"
+  },
+  {
+    "id": 1831,
+    "group": "staff",
+    "record": "Oaken War Staff Item Level 28 Two-Hand Staff 33 - 51 Damage Speed 3.70 (11.35 damage per second) Durability 80 / 80 Requires Level 23",
+    "name": "Oaken War Staff",
+    "cost": 1789,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/1831"
+  },
+  {
+    "id": 2138,
+    "group": "one",
+    "record": "Sharpened Letter Opener Item Level 7 One-Hand Dagger 2 - 5 Damage Speed 1.70 (2.06 damage per second) Durability 25 / 25 Requires Level 2",
+    "name": "Sharpened Letter Opener",
+    "cost": 110,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2138"
+  },
+  {
+    "id": 2763,
+    "group": "one",
+    "record": "Fisherman Knife Item Level 14 One-Hand Dagger 4 - 8 Damage Speed 1.40 (4.29 damage per second) Durability 35 / 35 Requires Level 9",
+    "name": "Fisherman Knife",
+    "cost": 240,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2763"
+  },
+  {
+    "id": 2764,
+    "group": "one",
+    "record": "Small Dagger Item Level 18 One-Hand Dagger 5 - 10 Damage Speed 1.40 (5.36 damage per second) Durability 40 / 40 Requires Level 13",
+    "name": "Small Dagger",
+    "cost": 440,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2764"
+  },
+  {
+    "id": 2765,
+    "group": "one",
+    "record": "Hunting Knife Item Level 23 One-Hand Dagger 8 - 16 Damage Speed 1.70 (7.06 damage per second) Durability 45 / 45 Requires Level 18",
+    "name": "Hunting Knife",
+    "cost": 1300,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2765"
+  },
+  {
+    "id": 2766,
+    "group": "one",
+    "record": "Deft Stiletto Item Level 29 One-Hand Dagger 8 - 17 Damage Speed 1.40 (8.93 damage per second) Durability 55 / 55 Requires Level 24",
+    "name": "Deft Stiletto",
+    "cost": 5400,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/2766"
+  },
+  {
+    "id": 3783,
+    "group": "one",
+    "record": "Light Scimitar Item Level 36 Main Hand Sword 15 - 28 Damage Speed 1.90 (11.32 damage per second) Durability 75 / 75 Requires Level 31",
+    "name": "Light Scimitar",
+    "cost": 3047,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/3783"
+  },
+  {
+    "id": 3784,
+    "group": "staff",
+    "record": "Metal Stave Item Level 37 Two-Hand Staff 38 - 57 Damage Speed 3.10 (15.32 damage per second) Durability 85 / 85 Requires Level 32",
+    "name": "Metal Stave",
+    "cost": 4208,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/3784"
+  },
+  {
+    "id": 3786,
+    "group": "one",
+    "record": "Shiny Dirk Item Level 39 One-Hand Dagger 14 - 27 Damage Speed 1.60 (12.81 damage per second) Durability 55 / 55 Requires Level 34",
+    "name": "Shiny Dirk",
+    "cost": 3980,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/3786"
+  },
+  {
+    "id": 4017,
+    "group": "one",
+    "record": "Sharp Shortsword Item Level 46 Main Hand Sword 20 - 39 Damage Speed 1.80 (16.39 damage per second) Durability 75 / 75 Requires Level 41",
+    "name": "Sharp Shortsword",
+    "cost": 6949,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/4017"
+  },
+  {
+    "id": 4023,
+    "group": "one",
+    "record": "Fine Pointed Dagger Item Level 44 One-Hand Dagger 15 - 28 Damage Speed 1.40 (15.36 damage per second) Durability 55 / 55 Requires Level 39",
+    "name": "Fine Pointed Dagger",
+    "cost": 6229,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/4023"
+  },
+  {
+    "id": 4024,
+    "group": "staff",
+    "record": "Heavy War Staff Item Level 47 Two-Hand Staff 59 - 90 Damage Speed 3.40 (21.91 damage per second) Durability 85 / 85 Requires Level 42",
+    "name": "Heavy War Staff",
+    "cost": 9850,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/4024"
+  },
+  {
+    "id": 5516,
+    "group": "one",
+    "record": "Threshadon Fang Item Level 16 One-Hand Dagger 5 - 10 Damage Speed 1.50 (5.00 damage per second) Durability 35 / 35 Requires Level 11",
+    "name": "Threshadon Fang",
+    "cost": 369,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/5516"
+  },
+  {
+    "id": 6292,
+    "group": "off",
+    "record": "10 Pound Mud Snapper Item Level 15 Held In Off-hand",
+    "name": "10 Pound Mud Snapper",
+    "cost": 999,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6292"
+  },
+  {
+    "id": 6294,
+    "group": "off",
+    "record": "12 Pound Mud Snapper Item Level 15 Held In Off-hand",
+    "name": "12 Pound Mud Snapper",
+    "cost": 3500,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6294"
+  },
+  {
+    "id": 6295,
+    "group": "off",
+    "record": "15 Pound Mud Snapper Item Level 15 Held In Off-hand",
+    "name": "15 Pound Mud Snapper",
+    "cost": 1997,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6295"
+  },
+  {
+    "id": 6309,
+    "group": "off",
+    "record": "17 Pound Catfish Item Level 15 Held In Off-hand",
+    "name": "17 Pound Catfish",
+    "cost": 1699,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6309"
+  },
+  {
+    "id": 6310,
+    "group": "off",
+    "record": "19 Pound Catfish Item Level 15 Held In Off-hand",
+    "name": "19 Pound Catfish",
+    "cost": 1898,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6310"
+  },
+  {
+    "id": 6311,
+    "group": "off",
+    "record": "22 Pound Catfish Item Level 15 Held In Off-hand",
+    "name": "22 Pound Catfish",
+    "cost": 2198,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6311"
+  },
+  {
+    "id": 6363,
+    "group": "off",
+    "record": "26 Pound Catfish Item Level 25 Held In Off-hand",
+    "name": "26 Pound Catfish",
+    "cost": 2750,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6363"
+  },
+  {
+    "id": 6364,
+    "group": "off",
+    "record": "32 Pound Catfish Item Level 25 Held In Off-hand",
+    "name": "32 Pound Catfish",
+    "cost": 9603,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/6364"
+  },
+  {
+    "id": 13816,
+    "group": "one",
+    "record": "Fine Longsword Item Level 52 Main Hand Sword 28 - 53 Damage Speed 2.20 (18.41 damage per second) Durability 75 / 75 Requires Level 47",
+    "name": "Fine Longsword",
+    "cost": 11000,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13816"
+  },
+  {
+    "id": 13822,
+    "group": "one",
+    "record": "Spiked Dagger Item Level 53 One-Hand Dagger 21 - 40 Damage Speed 1.60 (19.06 damage per second) Durability 55 / 55 Requires Level 48",
+    "name": "Spiked Dagger",
+    "cost": 12000,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13822"
+  },
+  {
+    "id": 13823,
+    "group": "staff",
+    "record": "Stout War Staff Item Level 51 Two-Hand Staff 59 - 89 Damage Speed 3.10 (23.87 damage per second) Durability 85 / 85 Requires Level 46",
+    "name": "Stout War Staff",
+    "cost": 12053,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13823"
+  },
+  {
+    "id": 13882,
+    "group": "off",
+    "record": "42 Pound Redgill Item Level 45 Held In Off-hand",
+    "name": "42 Pound Redgill",
+    "cost": 6400,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13882"
+  },
+  {
+    "id": 13883,
+    "group": "off",
+    "record": "45 Pound Redgill Item Level 45 Held In Off-hand",
+    "name": "45 Pound Redgill",
+    "cost": 9990,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13883"
+  },
+  {
+    "id": 13884,
+    "group": "off",
+    "record": "49 Pound Redgill Item Level 45 Held In Off-hand",
+    "name": "49 Pound Redgill",
+    "cost": 10000,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13884"
+  },
+  {
+    "id": 13885,
+    "group": "off",
+    "record": "34 Pound Redgill Item Level 45 Held In Off-hand",
+    "name": "34 Pound Redgill",
+    "cost": 3400,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13885"
+  },
+  {
+    "id": 13886,
+    "group": "off",
+    "record": "37 Pound Redgill Item Level 45 Held In Off-hand",
+    "name": "37 Pound Redgill",
+    "cost": 3700,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13886"
+  },
+  {
+    "id": 13901,
+    "group": "off",
+    "record": "15 Pound Salmon Item Level 55 Held In Off-hand",
+    "name": "15 Pound Salmon",
+    "cost": 2099,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13901"
+  },
+  {
+    "id": 13902,
+    "group": "off",
+    "record": "18 Pound Salmon Item Level 55 Held In Off-hand",
+    "name": "18 Pound Salmon",
+    "cost": 1999,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13902"
+  },
+  {
+    "id": 13903,
+    "group": "off",
+    "record": "22 Pound Salmon Item Level 55 Held In Off-hand",
+    "name": "22 Pound Salmon",
+    "cost": 4998,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13903"
+  },
+  {
+    "id": 13904,
+    "group": "off",
+    "record": "25 Pound Salmon Item Level 55 Held In Off-hand",
+    "name": "25 Pound Salmon",
+    "cost": 20000,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13904"
+  },
+  {
+    "id": 13905,
+    "group": "off",
+    "record": "29 Pound Salmon Item Level 55 Held In Off-hand",
+    "name": "29 Pound Salmon",
+    "cost": 20083,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13905"
+  },
+  {
+    "id": 13914,
+    "group": "off",
+    "record": "70 Pound Mightfish Item Level 55 Held In Off-hand",
+    "name": "70 Pound Mightfish",
+    "cost": 10600,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13914"
+  },
+  {
+    "id": 13915,
+    "group": "off",
+    "record": "85 Pound Mightfish Item Level 55 Held In Off-hand",
+    "name": "85 Pound Mightfish",
+    "cost": 49900,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13915"
+  },
+  {
+    "id": 13916,
+    "group": "off",
+    "record": "92 Pound Mightfish Item Level 55 Held In Off-hand",
+    "name": "92 Pound Mightfish",
+    "cost": 39999,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/13916"
+  },
+  {
+    "id": 217287,
+    "group": "wand",
+    "name": "Greater Mystic Wand",
+    "cost": 4377,
+    "source": "https://nether.wowhead.com/forever/tooltip/item/217287",
+    "record": "Ranged Wand 40 - 76 Arcane Damage Speed 2.00. Equip: Increases damage and healing done by magical spells and effects by up to 5."
+  }
+]

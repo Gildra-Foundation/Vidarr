@@ -1,0 +1,6 @@
+fd923fb1b Player Check Scarlet Monastery slot 17 against WoWSims with the beast bonus disabled and restored
+db4377bc3 Player Verify localized Scarlet Monastery results and missing proc warnings for both target types
+10d08ca35 Player Measure both Loksey presets on six creature types with independent stat and attack controls
+6778602a6 Player Bind Houndmaster Boomerang to measured class and target profiles without changing shared gear
+ff5a7081b Player Replay target-specific Loksey comparisons and reconcile both dungeon winners across releases
+179c1142c Player Audit both Scarlet Monastery winners, twelve target comparisons and sixteen DEV views

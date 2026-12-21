@@ -1,0 +1,17 @@
+{
+  "spec": "paladin-retribution",
+  "id": 18505,
+  "slot": "waist",
+  "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+  "trial": "f93a839cf93262f60d07072f983c1a36f92bf90538e3e993dee2bbb946910ebb",
+  "row": "8e4f38b2d4853209068157fbfad627c930a9d3d695147d537076bb0ef1baef97",
+  "direct": "f8d698b44e1cc6fd2f474f6f052ab16e1ca935f9bdd1d20d366a6ac7d72a03b7",
+  "restored": "f8d698b44e1cc6fd2f474f6f052ab16e1ca935f9bdd1d20d366a6ac7d72a03b7",
+  "removed": "f8d698b44e1cc6fd2f474f6f052ab16e1ca935f9bdd1d20d366a6ac7d72a03b7",
+  "skill": null,
+  "withoutSkill": null,
+  "starts": 750,
+  "unresolved": 4,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

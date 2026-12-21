@@ -1,0 +1,26 @@
+{
+  "5198": {
+    "url": "https://azeroth.wiki/forever/items/cookie-s-stirring-rod",
+    "sha256": "37e6f4a5cb2b7af76b75f6d474965a96f7c45fa06081ae08d21bde1a5ba47870",
+    "profile": "[redacted]",
+    "condition": "noRangedAttacks",
+    "trial": "2484366f059d3bd625dae39e97fb0151f3323fab872ec4cc2ca42d42f00c6c49",
+    "gain": 0.0
+  },
+  "18354": {
+    "url": "https://azeroth.wiki/forever/items/pimgib-s-collar",
+    "sha256": "c5d2d0a3bf1fa9f8adb6ae2a3cf076164ebdc1cd7886aa53a73fabac7dffbd44",
+    "profile": "[redacted]",
+    "condition": "petFamily",
+    "trial": "9eca78b0a418d70c02cd575138f13382811c4df8bbe4d2dad4311002104da5b7",
+    "gain": 4.5210331465398355
+  },
+  "276743": {
+    "url": "https://azeroth.wiki/forever/items/fingerbreaker-stamp",
+    "sha256": "21d0115db4eb7f032c3e6356a2da10cf4e6808395d69af41751a5925c44434e9",
+    "profile": "[redacted]",
+    "condition": "noIncomingBleed",
+    "trial": "806615d9ef6213e9999464557c32fc49c84d6ebdbc30ffe0a75a81920d0fe358",
+    "gain": 0.0
+  }
+}

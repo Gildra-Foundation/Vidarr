@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "eebca937d778bcfd9cf55eed2c35d3bfd7e6b173",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1031.034347715852,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 17719
+        },
+        "name": "Inventor's Focal Sword",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "maraudon",
+            "kind": "dungeon",
+            "zone": "Maraudon",
+            "zoneId": 2100,
+            "boss": "Tinkerer Gizlock",
+            "npcId": 13601,
+            "evidence": "https://azeroth.wiki/forever/dungeons/maraudon"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1040.5378353778142,
+    "gain": 9.503487661962254,
+    "gainPerGold": null,
+    "gainStandardError": 0.32634161428372077
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 282.10864760872926,
+    "gain": -2.6974160820063973,
+    "standardError": 0.0038570453306429504,
+    "changes": {
+      "main_hand": 17719
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 6,
+  "simulationFights": 4500,
+  "locations": [
+    "maraudon"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6"
+}

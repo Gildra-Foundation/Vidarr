@@ -1,0 +1,58 @@
+[
+  {
+    "run": "stock",
+    "seconds": 4.567116037942469,
+    "cpuSeconds": 4.564704,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "probe",
+    "seconds": 5.088510685833171,
+    "cpuSeconds": 5.084298,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "probe",
+    "seconds": 4.373116818955168,
+    "cpuSeconds": 4.370597,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "stock",
+    "seconds": 5.056580218952149,
+    "cpuSeconds": 5.044929999999997,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "stock",
+    "seconds": 4.968637092970312,
+    "cpuSeconds": 4.964350000000001,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "probe",
+    "seconds": 5.356325514847413,
+    "cpuSeconds": 5.3494969999999995,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "probe",
+    "seconds": 5.5044775530695915,
+    "cpuSeconds": 5.5015290000000014,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  },
+  {
+    "run": "stock",
+    "seconds": 5.160024869022891,
+    "cpuSeconds": 5.152316999999995,
+    "digest": "0a400991e85d99c9b7e93d179000cc1a5666583f5dae79614f0f7a7b7253c4ad",
+    "profiles": 25
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "index": 13,
+    "family": null,
+    "control": {
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1375,
+      "damage": {
+        "27655": 1578033.2515813347
+      },
+      "enemyDamage": 0,
+      "hits": 9196,
+      "mana": 0,
+      "misses": 308,
+      "procs": 0,
+      "taken": 0
+    },
+    "after": "20051a7acc10743ba856bfc1e3b1ff5813412dfe21c2fce73662565eaa5bca44",
+    "clone": "92bf822c17f782297e8c23fcb722551adc62b706474bd33a1acc26d1528fd400",
+    "gain": 17.495851095978026
+  },
+  {
+    "index": 13,
+    "family": 10,
+    "control": {
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1375,
+      "damage": {
+        "27655": 4734099.75474401
+      },
+      "enemyDamage": 0,
+      "hits": 9196,
+      "mana": 0,
+      "misses": 308,
+      "procs": 0,
+      "taken": 0
+    },
+    "after": "de63603f85119754dc2a3a6678a96b3de599c04142c4cc39912af6b880d527ab",
+    "clone": "92bf822c17f782297e8c23fcb722551adc62b706474bd33a1acc26d1528fd400",
+    "gain": 52.56325668667432
+  }
+]

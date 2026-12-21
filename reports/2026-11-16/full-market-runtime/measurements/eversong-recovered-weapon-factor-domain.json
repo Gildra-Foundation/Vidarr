@@ -1,0 +1,1110 @@
+{
+  "native": "18428cd",
+  "input": "Corrected 4e9fe47a8 bare pair domain; 10000 gold, both hands paid; graph edges are individually purchasable joint receipts including inventory availability and slot legality, after existing exact grouping. A graph vertex is a current full physical effect group, not rounded weapon DPS.",
+  "hypothesis": "For fixed remaining gear, if per-iteration DPS admits the sum of one arbitrary main-hand and one arbitrary off-hand function throughout a component, a spanning forest of legal receipts determines its edge values. |E|-|V|+components is the maximum number of available independent edge checks in this representation. Equality of base stats and no explicit native effects do not prove that premise. Identity, temporary oil, mixed weapon AP, fight decisions, floating-point ties and error bars matter.",
+  "variants": {
+    "base": {
+      "receipts": 125000,
+      "graphComponents": 63630,
+      "forestMeasurements": 114819,
+      "potentialIndependentCrossChecks": 10181,
+      "componentsWithHeldOutEdges": 522,
+      "receiptsInThoseComponents": 15403,
+      "completeRectangles": 421,
+      "allLegalPairs": 129110,
+      "outsideFamily": 4110,
+      "fractionWholeLegalPotential": 0.07885523971806986,
+      "largest": [
+        {
+          "legal": 284,
+          "independentForest": 33,
+          "projectedHeldOut": 251,
+          "left": 17,
+          "right": 17,
+          "mainType": 10,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 270,
+          "independentForest": 32,
+          "projectedHeldOut": 238,
+          "left": 17,
+          "right": 16,
+          "mainType": 10,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 270,
+          "independentForest": 32,
+          "projectedHeldOut": 238,
+          "left": 16,
+          "right": 17,
+          "mainType": 1,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 253,
+          "independentForest": 31,
+          "projectedHeldOut": 222,
+          "left": 17,
+          "right": 15,
+          "mainType": 10,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 253,
+          "independentForest": 31,
+          "projectedHeldOut": 222,
+          "left": 15,
+          "right": 17,
+          "mainType": 5,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 251,
+          "independentForest": 31,
+          "projectedHeldOut": 220,
+          "left": 16,
+          "right": 16,
+          "mainType": 1,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 238,
+          "independentForest": 30,
+          "projectedHeldOut": 208,
+          "left": 14,
+          "right": 17,
+          "mainType": 8,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 238,
+          "independentForest": 30,
+          "projectedHeldOut": 208,
+          "left": 17,
+          "right": 14,
+          "mainType": 10,
+          "offType": 8,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 236,
+          "independentForest": 30,
+          "projectedHeldOut": 206,
+          "left": 16,
+          "right": 15,
+          "mainType": 1,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 236,
+          "independentForest": 30,
+          "projectedHeldOut": 206,
+          "left": 15,
+          "right": 16,
+          "mainType": 5,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 222,
+          "independentForest": 29,
+          "projectedHeldOut": 193,
+          "left": 14,
+          "right": 16,
+          "mainType": 8,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 222,
+          "independentForest": 29,
+          "projectedHeldOut": 193,
+          "left": 16,
+          "right": 14,
+          "mainType": 1,
+          "offType": 8,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            7,
+            10,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 221,
+          "independentForest": 29,
+          "projectedHeldOut": 192,
+          "left": 15,
+          "right": 15,
+          "mainType": 5,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 208,
+          "independentForest": 28,
+          "projectedHeldOut": 180,
+          "left": 14,
+          "right": 15,
+          "mainType": 8,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "legal": 208,
+          "independentForest": 28,
+          "projectedHeldOut": 180,
+          "left": 15,
+          "right": 14,
+          "mainType": 5,
+          "offType": 8,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            12,
+            13
+          ],
+          "offLevel": [
+            1,
+            2,
+            3,
+            5,
+            8,
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    "same-level": {
+      "receipts": 125000,
+      "graphComponents": 93516,
+      "forestMeasurements": 122743,
+      "potentialIndependentCrossChecks": 2257,
+      "componentsWithHeldOutEdges": 458,
+      "receiptsInThoseComponents": 4799,
+      "completeRectangles": 380,
+      "allLegalPairs": 129110,
+      "outsideFamily": 4110,
+      "fractionWholeLegalPotential": 0.017481217566416234,
+      "largest": [
+        {
+          "legal": 77,
+          "independentForest": 17,
+          "projectedHeldOut": 60,
+          "left": 9,
+          "right": 9,
+          "mainType": 10,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 63,
+          "independentForest": 15,
+          "projectedHeldOut": 48,
+          "left": 9,
+          "right": 7,
+          "mainType": 10,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 63,
+          "independentForest": 15,
+          "projectedHeldOut": 48,
+          "left": 7,
+          "right": 9,
+          "mainType": 1,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 61,
+          "independentForest": 15,
+          "projectedHeldOut": 46,
+          "left": 9,
+          "right": 7,
+          "mainType": 10,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 61,
+          "independentForest": 15,
+          "projectedHeldOut": 46,
+          "left": 7,
+          "right": 9,
+          "mainType": 5,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 54,
+          "independentForest": 14,
+          "projectedHeldOut": 40,
+          "left": 6,
+          "right": 9,
+          "mainType": 8,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 54,
+          "independentForest": 14,
+          "projectedHeldOut": 40,
+          "left": 9,
+          "right": 6,
+          "mainType": 10,
+          "offType": 8,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 52,
+          "independentForest": 14,
+          "projectedHeldOut": 38,
+          "left": 9,
+          "right": 6,
+          "mainType": 10,
+          "offType": 6,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 52,
+          "independentForest": 14,
+          "projectedHeldOut": 38,
+          "left": 6,
+          "right": 9,
+          "mainType": 6,
+          "offType": 10,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 48,
+          "independentForest": 13,
+          "projectedHeldOut": 35,
+          "left": 7,
+          "right": 7,
+          "mainType": 1,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 48,
+          "independentForest": 13,
+          "projectedHeldOut": 35,
+          "left": 7,
+          "right": 7,
+          "mainType": 5,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 47,
+          "independentForest": 13,
+          "projectedHeldOut": 34,
+          "left": 7,
+          "right": 7,
+          "mainType": 1,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 47,
+          "independentForest": 13,
+          "projectedHeldOut": 34,
+          "left": 7,
+          "right": 7,
+          "mainType": 5,
+          "offType": 5,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 42,
+          "independentForest": 12,
+          "projectedHeldOut": 30,
+          "left": 6,
+          "right": 7,
+          "mainType": 8,
+          "offType": 1,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        },
+        {
+          "legal": 42,
+          "independentForest": 12,
+          "projectedHeldOut": 30,
+          "left": 7,
+          "right": 6,
+          "mainType": 1,
+          "offType": 8,
+          "mainStatsNonzero": 0,
+          "offStatsNonzero": 0,
+          "mainLevel": [
+            1
+          ],
+          "offLevel": [
+            1
+          ]
+        }
+      ]
+    },
+    "same-template": {
+      "receipts": 125000,
+      "graphComponents": 122863,
+      "forestMeasurements": 124994,
+      "potentialIndependentCrossChecks": 6,
+      "componentsWithHeldOutEdges": 6,
+      "receiptsInThoseComponents": 24,
+      "completeRectangles": 6,
+      "allLegalPairs": 129110,
+      "outsideFamily": 4110,
+      "fractionWholeLegalPotential": 4.6472000619626676e-05,
+      "largest": [
+        {
+          "legal": 4,
+          "independentForest": 3,
+          "projectedHeldOut": 1,
+          "left": 2,
+          "right": 2,
+          "mainType": 0,
+          "offType": 10,
+          "mainStatsNonzero": 4,
+          "offStatsNonzero": 4,
+          "mainLevel": [
+            220
+          ],
+          "offLevel": [
+            260
+          ]
+        },
+        {
+          "legal": 4,
+          "independentForest": 3,
+          "projectedHeldOut": 1,
+          "left": 2,
+          "right": 2,
+          "mainType": 0,
+          "offType": 4,
+          "mainStatsNonzero": 4,
+          "offStatsNonzero": 4,
+          "mainLevel": [
+            220
+          ],
+          "offLevel": [
+            23
+          ]
+        },
+        {
+          "legal": 4,
+          "independentForest": 3,
+          "projectedHeldOut": 1,
+          "left": 2,
+          "right": 2,
+          "mainType": 10,
+          "offType": 0,
+          "mainStatsNonzero": 4,
+          "offStatsNonzero": 4,
+          "mainLevel": [
+            260
+          ],
+          "offLevel": [
+            220
+          ]
+        },
+        {
+          "legal": 4,
+          "independentForest": 3,
+          "projectedHeldOut": 1,
+          "left": 2,
+          "right": 2,
+          "mainType": 10,
+          "offType": 4,
+          "mainStatsNonzero": 4,
+          "offStatsNonzero": 4,
+          "mainLevel": [
+            260
+          ],
+          "offLevel": [
+            23
+          ]
+        },
+        {
+          "legal": 4,
+          "independentForest": 3,
+          "projectedHeldOut": 1,
+          "left": 2,
+          "right": 2,
+          "mainType": 4,
+          "offType": 0,
+          "mainStatsNonzero": 4,
+          "offStatsNonzero": 4,
+          "mainLevel": [
+            23
+          ],
+          "offLevel": [
+            220
+          ]
+        },
+        {
+          "legal": 4,
+          "independentForest": 3,
+          "projectedHeldOut": 1,
+          "left": 2,
+          "right": 2,
+          "mainType": 4,
+          "offType": 10,
+          "mainStatsNonzero": 4,
+          "offStatsNonzero": 4,
+          "mainLevel": [
+            23
+          ],
+          "offLevel": [
+            260
+          ]
+        }
+      ]
+    }
+  },
+  "heldOutOnFourMixedFamilies": [
+    {
+      "tag": [
+        "one-statted",
+        10,
+        4
+      ],
+      "eligible": 51,
+      "n": 100,
+      "seed": 31459,
+      "independentEquippedProfiles": 51,
+      "forestAnchors": 19,
+      "heldOut": 32,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 7.275957614183426e-11,
+      "maxMeanError": 4.3655745685100555e-11,
+      "worst": [
+        289,
+        266,
+        12503100,
+        118022.40776789322
+      ]
+    },
+    {
+      "tag": [
+        "both-statted",
+        4,
+        4
+      ],
+      "eligible": 7,
+      "n": 100,
+      "seed": 31459,
+      "independentEquippedProfiles": 7,
+      "forestAnchors": 5,
+      "heldOut": 2,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 5.820766091346741e-11,
+      "maxMeanError": 4.3655745685100555e-11,
+      "worst": [
+        269,
+        293,
+        40011600,
+        118390.28998204236
+      ]
+    },
+    {
+      "tag": [
+        "both-zero",
+        7,
+        0
+      ],
+      "eligible": 12,
+      "n": 100,
+      "seed": 31459,
+      "independentEquippedProfiles": 12,
+      "forestAnchors": 6,
+      "heldOut": 6,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 4.3655745685100555e-11,
+      "maxMeanError": 1.4551915228366852e-11,
+      "worst": [
+        335,
+        359,
+        17500100,
+        118186.01234102242
+      ]
+    },
+    {
+      "tag": [
+        "both-statted",
+        10,
+        5
+      ],
+      "eligible": 4,
+      "n": 100,
+      "seed": 31459,
+      "independentEquippedProfiles": 4,
+      "forestAnchors": 3,
+      "heldOut": 1,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 0.0,
+      "maxMeanError": 0,
+      "worst": [
+        112,
+        285,
+        65218100,
+        132713.6561541342
+      ]
+    },
+    {
+      "tag": [
+        "one-statted",
+        10,
+        4
+      ],
+      "eligible": 51,
+      "n": 750,
+      "seed": 4862137,
+      "independentEquippedProfiles": 21,
+      "forestAnchors": 19,
+      "heldOut": 2,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 0.0,
+      "maxMeanError": 5.820766091346741e-11,
+      "worst": [
+        149,
+        266,
+        10993100,
+        118058.46462927194
+      ]
+    },
+    {
+      "tag": [
+        "both-statted",
+        4,
+        4
+      ],
+      "eligible": 7,
+      "n": 750,
+      "seed": 4862137,
+      "independentEquippedProfiles": 7,
+      "forestAnchors": 5,
+      "heldOut": 2,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 5.820766091346741e-11,
+      "maxMeanError": 5.820766091346741e-11,
+      "worst": [
+        269,
+        293,
+        40011600,
+        118240.44681239345
+      ]
+    },
+    {
+      "tag": [
+        "both-zero",
+        7,
+        0
+      ],
+      "eligible": 12,
+      "n": 750,
+      "seed": 4862137,
+      "independentEquippedProfiles": 12,
+      "forestAnchors": 6,
+      "heldOut": 6,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 4.3655745685100555e-11,
+      "maxMeanError": 4.3655745685100555e-11,
+      "worst": [
+        335,
+        359,
+        17500100,
+        117721.72711397495
+      ]
+    },
+    {
+      "tag": [
+        "both-statted",
+        10,
+        5
+      ],
+      "eligible": 4,
+      "n": 750,
+      "seed": 4862137,
+      "independentEquippedProfiles": 4,
+      "forestAnchors": 3,
+      "heldOut": 1,
+      "distinctTraces": 1,
+      "maxErrorInIndividualDps": 0.0,
+      "maxMeanError": 2.0372681319713593e-10,
+      "worst": [
+        112,
+        285,
+        65218100,
+        132614.46807181623
+      ]
+    }
+  ],
+  "sameAggregateStatControls": {
+    "valid": 125000,
+    "distinctTotalStatAndHandTypeGroups": 60017,
+    "groupsCombiningDifferentPerHandStatSplits": 3593,
+    "receiptsInSplits": 12241,
+    "largestDifferentStatSplits": 4,
+    "topTen": [
+      {
+        "receipts": 68,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 58,
+        "splits": 2,
+        "mainClass": 5,
+        "offClass": 5
+      },
+      {
+        "receipts": 36,
+        "splits": 2,
+        "mainClass": 4,
+        "offClass": 4
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      },
+      {
+        "receipts": 34,
+        "splits": 2,
+        "mainClass": 10,
+        "offClass": 10
+      }
+    ]
+  }
+}

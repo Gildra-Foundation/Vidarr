@@ -1,0 +1,27 @@
+{
+  "spec": "warrior-fury",
+  "id": 9414,
+  "slot": "legs",
+  "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+  "trial": "491305ca7f05ade34001fe5acaf0284c8ae5b19d026f6f40dac885c00ce49860",
+  "row": "ed7dfed47e72f6de39d430aab5119921a7dad80d812a0123f028edb26b645f55",
+  "direct": "302c1cb12bd8f66aa42e16c42bfce1b79f25d3c185c6901f60297a559bf7cc50",
+  "restored": "302c1cb12bd8f66aa42e16c42bfce1b79f25d3c185c6901f60297a559bf7cc50",
+  "removed": "302c1cb12bd8f66aa42e16c42bfce1b79f25d3c185c6901f60297a559bf7cc50",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

@@ -1,0 +1,57 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 18353,
+      "slot": "main_hand",
+      "item": "fb9c30af7ea9fd42b7b61e55ad66236da3b63d4c1b2d8c7d7ffc09ffbce7082c",
+      "bonusDelta": 506.0,
+      "armorDelta": 506.0,
+      "starts": 750,
+      "losses": 1500,
+      "scores": "030a6f9c7aebe4ae93bfb625279e76839ea69b437ddb26d9ae98fe383d32d19f"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18353,
+      "slot": "main_hand",
+      "item": "fb9c30af7ea9fd42b7b61e55ad66236da3b63d4c1b2d8c7d7ffc09ffbce7082c",
+      "bonusDelta": 0,
+      "armorDelta": 110,
+      "starts": 750,
+      "losses": 750,
+      "scores": "a32c6eb7f1e3ce7dd0efa0e0bc5ce243beea9a7aa903e510b727e008ecabc8e3"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18353,
+      "slot": "main_hand",
+      "item": "fb9c30af7ea9fd42b7b61e55ad66236da3b63d4c1b2d8c7d7ffc09ffbce7082c",
+      "bonusDelta": 0,
+      "armorDelta": 110,
+      "starts": 750,
+      "losses": 5151,
+      "scores": "b35035418238dfc36aa7d1a271b70beaebc712888815c1dbbb35459f927c1697"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18353,
+      "slot": "main_hand",
+      "item": "fb9c30af7ea9fd42b7b61e55ad66236da3b63d4c1b2d8c7d7ffc09ffbce7082c",
+      "bonusDelta": 110,
+      "armorDelta": 110,
+      "starts": 750,
+      "losses": 750,
+      "scores": "60c9af545cc8fecfb18cbde793c4c7395759106f6d26c3099c32cc096a51b2cb"
+    }
+  ],
+  "excluded": {
+    "mage-fire": "off_hand",
+    "paladin-retribution": "ineligible",
+    "rogue-combat": "ineligible",
+    "warlock-destruction": "off_hand",
+    "warrior-fury": "off_hand"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "sixSlotChoices": 2544696,
+  "sameOther45NativeStats": {
+    "distinctOtherStats": 2020359,
+    "costStrengthFrontier": 2039238
+  },
+  "sameFourSecondaryOffensiveStats": {
+    "distinctOtherStats": 280194,
+    "costStrengthFrontier": 426223
+  },
+  "distinctCritHastePairs": 3266,
+  "scope": "Optimistic grouping by totals; ignores per-item identity, equipment mechanics and measurement error. No live exclusions."
+}

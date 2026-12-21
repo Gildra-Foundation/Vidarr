@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "e255bfea7b0121d3943b1a35573c6733a78dc43e",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 318.71111726462,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 12940
+        },
+        "name": "Dal'Rend's Sacred Charge",
+        "oldItem": {
+          "id": 5191
+        },
+        "oldName": "Cruel Barb",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 366.961167170103,
+    "gain": 48.250049905483024,
+    "gainPerGold": null,
+    "gainStandardError": 0.7280824417059961
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 11,
+  "simulationFights": 8250,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": false
+}

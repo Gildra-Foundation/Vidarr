@@ -1,0 +1,15 @@
+{
+  "spec": "warrior-fury-orc-control",
+  "id": 9394,
+  "slot": "head",
+  "item": "b40d16b5ce216404d17799197691da4f979d90b8c60edec6fc6c7044bc210068",
+  "row": "5eea84e2d17070c731e6de361a852cf554f1b340af69155f491e620241fad6bb",
+  "trial": "e410d8eafe71517bdf78cf957d13f80f83b7c291284962c0efbe30ec7437ea58",
+  "after": "f19e3320add6676be2166d82e7b678f847d2a46770e80dff18b7b69cf1fc0a70",
+  "restored": "f19e3320add6676be2166d82e7b678f847d2a46770e80dff18b7b69cf1fc0a70",
+  "observed": "f19e3320add6676be2166d82e7b678f847d2a46770e80dff18b7b69cf1fc0a70",
+  "weak": null,
+  "starts": 750,
+  "attempts": 116070,
+  "dps": 241.9585011561123
+}

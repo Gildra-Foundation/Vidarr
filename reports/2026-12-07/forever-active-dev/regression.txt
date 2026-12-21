@@ -1,0 +1,40 @@
+Ran 305 tests in 10.054s
+OK
+Ran 12 tests in 0.010s
+OK
+TEST scripts/test-farm-archive.mjs
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+TEST scripts/test-farm-dps-format.mjs
+TEST scripts/test-farm-drops.mjs
+TEST scripts/test-farm-editions.mjs
+TEST scripts/test-farm-effects.mjs
+PASS 496 effects plus partial Corruption, old/new/both, empty slots, build isolation and localized copy
+TEST scripts/test-farm-frequency.mjs
+TEST scripts/test-farm-healing.mjs
+TEST scripts/test-farm-import.mjs
+TEST scripts/test-farm-library.mjs
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-mastery.mjs
+TEST scripts/test-farm-measurements.mjs
+TEST scripts/test-farm-next.mjs
+TEST scripts/test-farm-npc.mjs
+TEST scripts/test-farm-owned-ranking.mjs
+TEST scripts/test-farm-picker-media.mjs
+TEST scripts/test-farm-progress.mjs
+TEST scripts/test-farm-queue.mjs
+TEST scripts/test-farm-routes.mjs
+TEST scripts/test-farm-season.mjs
+TEST scripts/test-farm-storage.mjs
+TEST scripts/test-farm-tank-queue.mjs
+TEST scripts/test-farm-tank.mjs
+TEST scripts/test-farm-tier.mjs
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+TEST scripts/test-gear-farm-settings.mjs
+TEST scripts/test-gear-farm-upgrades.mjs
+TEST scripts/test-gear-farm.mjs
+# pass 130
+# fail 0

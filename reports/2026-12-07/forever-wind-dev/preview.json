@@ -1,0 +1,225 @@
+{
+  "druid-balance": {
+    "winner": 11819,
+    "gain": 2.228228713363592,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 293.65454138643753,
+      "dps": 311.9099430155236,
+      "gain": 18.255401629086048,
+      "standardError": 0.2884879549289426,
+      "changes": {
+        "trinket2": 11819
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "count": 5
+  },
+  "mage-fire": {
+    "winner": 11819,
+    "gain": 18.151239079312063,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 237.12097389162403,
+      "dps": 253.09876417960533,
+      "gain": 15.97779028798128,
+      "standardError": 0.2069594486731824,
+      "changes": {
+        "trinket2": 11819
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "count": 5
+  },
+  "priest-shadow": {
+    "winner": 11819,
+    "gain": 2.6162776461507065,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 384.40388640161876,
+      "dps": 417.0163063598257,
+      "gain": 32.61241995820691,
+      "standardError": 0.20955897954339725,
+      "changes": {
+        "trinket2": 11819
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "count": 5
+  },
+  "shaman-elemental": {
+    "winner": 11819,
+    "gain": 3.10385231700468,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 204.94049971377746,
+      "dps": 219.694583926832,
+      "gain": 14.75408421305453,
+      "standardError": 0.2719789292901376,
+      "changes": {
+        "trinket2": 11819
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "count": 5
+  },
+  "warlock-destruction": {
+    "winner": 11819,
+    "gain": 8.538246542645197,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warlock-destruction",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 286.0201546160142,
+      "dps": 287.805298318454,
+      "gain": 1.785143702439802,
+      "standardError": 0.39197704769852726,
+      "changes": {
+        "trinket2": 11819
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "count": 5
+  }
+}

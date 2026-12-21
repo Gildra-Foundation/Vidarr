@@ -1,0 +1,27 @@
+{
+  "spec": "rogue-combat",
+  "id": 280016,
+  "slot": "chest",
+  "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+  "trial": "8ce9153b8dbf1dc7907816339876c41f244c129959a859042956adac6b0118c8",
+  "row": "d323ee33631cf632f9eee3d8f3866dceb43fa1eec5b40282a44988804181c653",
+  "direct": "8b7becb4b55c3fcc60e3a67e083c9b24a4de311660aa3b1745ef656cf0d9c820",
+  "restored": "8b7becb4b55c3fcc60e3a67e083c9b24a4de311660aa3b1745ef656cf0d9c820",
+  "removed": "8b7becb4b55c3fcc60e3a67e083c9b24a4de311660aa3b1745ef656cf0d9c820",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

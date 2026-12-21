@@ -1,0 +1,581 @@
+{
+  "sourceRevision": "93751eaca5dec5795a0e5bfe58d6bab626878933",
+  "nativeEngine": "18428cd3902412abc8ee274d19567d603e674e66",
+  "input": "Frozen Eversong, 21221 auction rows, eligible native weapon subset before the durability grouping. Original Fury, unchanged 120s fixed combat length. The geometry comparison uses 128405 legal two-slot gear assignments after durability grouping.",
+  "selectors": {
+    "worn": "Original equipped gear except the tested hand",
+    "partner": "Original gear with 1000g auction staff 258956 in opposite hand, stock and total budget enforced",
+    "trinket": "Original gear with the 1100g Eversong trinket 245750 replacing trinket1, budget enforced",
+    "stockFury": "Independent MID2 Warrior Fury profile with its own rotation, equipment and talents; same tested hand and frozen auction options."
+  },
+  "seeds": {
+    "100": 31459,
+    "750": 4862137
+  },
+  "singleLoadoutCoverage": {
+    "worn100-MAIN_HAND": {
+      "considered": 380,
+      "betterThanKeepingWorn": 0,
+      "bestBoughtMean": 161120.17391901094,
+      "keptMean": 180478.89036971674
+    },
+    "worn100-OFF_HAND": {
+      "considered": 369,
+      "betterThanKeepingWorn": 0,
+      "bestBoughtMean": 169504.42945849398,
+      "keptMean": 180478.89036971674
+    },
+    "partner100-MAIN_HAND": {
+      "considered": 370,
+      "betterThanKeepingWorn": 0,
+      "bestBoughtMean": 144874.50655677056,
+      "keptMean": 164707.8579871247
+    },
+    "partner100-OFF_HAND": {
+      "considered": 359,
+      "betterThanKeepingWorn": 0,
+      "bestBoughtMean": 144455.8057116041,
+      "keptMean": 154961.20958961552
+    }
+  },
+  "canonicalWeaponMetadata": "Actual native weapon (unrounded weapon DPS plus min, max, speed) and all 46 applied stats. Positive rule also fixes hand, weapon subclass, inventory type, speed; excludes effects, sockets, sets, crafted, unique, limited and profession-gated hosts.",
+  "allEconomicNumericOrders": {
+    "rawDamageEqualStats": {
+      "worn100": {
+        "profiles": 749,
+        "compared": 644,
+        "distinctWeaker": 151,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 82,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "partner100": {
+        "profiles": 729,
+        "compared": 620,
+        "distinctWeaker": 147,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 78,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "trinket100": {
+        "profiles": 727,
+        "compared": 620,
+        "distinctWeaker": 147,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 78,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "stockFury100": {
+        "profiles": 204,
+        "compared": 644,
+        "distinctWeaker": 151,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 82,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "worn750": {
+        "profiles": 204,
+        "compared": 644,
+        "distinctWeaker": 151,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 82,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "stockFury750": {
+        "profiles": 204,
+        "compared": 644,
+        "distinctWeaker": 151,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 82,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      }
+    },
+    "rawDamageAndStats": {
+      "worn100": {
+        "profiles": 749,
+        "compared": 3064,
+        "distinctWeaker": 465,
+        "strictlyWorseMean": 138,
+        "exactMeanTies": 96,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 142,
+        "smallestConfidenceSlack": -1525.6975154067622
+      },
+      "partner100": {
+        "profiles": 729,
+        "compared": 2836,
+        "distinctWeaker": 451,
+        "strictlyWorseMean": 79,
+        "exactMeanTies": 92,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 81,
+        "smallestConfidenceSlack": -1498.1110656175297
+      },
+      "trinket100": {
+        "profiles": 727,
+        "compared": 2832,
+        "distinctWeaker": 449,
+        "strictlyWorseMean": 49,
+        "exactMeanTies": 92,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 53,
+        "smallestConfidenceSlack": -928.1301500304835
+      }
+    },
+    "fullNumericTie": {
+      "worn100": {
+        "profiles": 749,
+        "compared": 190,
+        "distinctWeaker": 90,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 190,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "partner100": {
+        "profiles": 729,
+        "compared": 160,
+        "distinctWeaker": 80,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 160,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      },
+      "trinket100": {
+        "profiles": 727,
+        "compared": 162,
+        "distinctWeaker": 82,
+        "strictlyWorseMean": 0,
+        "exactMeanTies": 162,
+        "violationsOfSufficientCommonBaselineConfidenceOrder": 0,
+        "smallestConfidenceSlack": 0.0
+      }
+    }
+  },
+  "hypothesisItemLevelRange": [
+    1,
+    14
+  ],
+  "empiricalEqualities": {
+    "distinctSlotMeanSePairs": 519,
+    "multiGroups": 91,
+    "maxGroup": 30,
+    "repeats": {
+      "worn100": {
+        "profiles": 749,
+        "groups": 91,
+        "includedMembers": 321,
+        "splitGroups": 0
+      },
+      "partner100": {
+        "profiles": 729,
+        "groups": 89,
+        "includedMembers": 309,
+        "splitGroups": 0
+      },
+      "trinket100": {
+        "profiles": 727,
+        "groups": 91,
+        "includedMembers": 313,
+        "splitGroups": 0
+      },
+      "worn750": {
+        "profiles": 321,
+        "groups": 91,
+        "includedMembers": 321,
+        "splitGroups": 0
+      }
+    }
+  },
+  "challenge750": {
+    "worn": {
+      "selectedPairs": 12,
+      "nativeProfiles": 16,
+      "numericallyStrongerLosesAt750": 1
+    },
+    "other-hand-all": {
+      "selectedPairs": 12,
+      "nativeProfiles": 16,
+      "numericallyStrongerLosesAt750": 0
+    },
+    "trinket-all": {
+      "selectedPairs": 9,
+      "nativeProfiles": 14,
+      "numericallyStrongerLosesAt750": 0
+    }
+  },
+  "confirmedSiteCounterexample": {
+    "condition": "For this closed two-lot test only, unequip the archived off hand to make each purchase an upgrade. Use the ordinary equipment website, real Go worker and native executable, independently seeded 100/750 and original prices.",
+    "completed": true,
+    "actualNativeProfiles": 6,
+    "bestDps": {
+      "item": 52492,
+      "name": "Carnelian Spikes",
+      "lot": 1205658007,
+      "priceCopper": 50334600,
+      "mean": 156621.01797127526,
+      "gain": 97738.30648635875,
+      "significantAgainstEquipped": true
+    },
+    "bestValue": {
+      "item": 172349,
+      "name": "Bone Bound Knuckles",
+      "lot": 1206649272,
+      "priceCopper": 48885900,
+      "mean": 156405.65909955106,
+      "gain": 97522.94761463456,
+      "significantAgainstEquipped": true
+    },
+    "deltaBetweenWinners": 215.35887172419461,
+    "interpretation": "The difference is in the public mean-DPS ordering. Each purchase was significant versus the empty-hand baseline. This does not establish statistical separation between purchases."
+  },
+  "perFightSubstudy": {
+    "selected": "Within each hand and changed native damage field mask select a tied pair if present and the smallest/largest positive 100-screen gap among pairs admitted in all three frozen gear contexts.",
+    "note": "For the exact per-fight improvement vector d, mean(d) >= 1.96*populationSE(d) suffices to preserve the positive improvement significance gate for any common fixed baseline. Follows from the triangle inequality for the centered score vector and the 1-Lipschitz norm for the combined baseline/candidate errors. An empirical check on paired outcomes is conditional on that gear and seed; it cannot prefilter other loadouts by itself.",
+    "summaries": {
+      "worn100": {
+        "pairs": 20,
+        "sampleDifferences": 1980,
+        "negativeIndividualDifferences": 0,
+        "negativePairs": 0,
+        "allEqualPairs": 2,
+        "failSufficientConfidenceBound": 0,
+        "minimumDifference": 0.0,
+        "minimumSlack": 0.0,
+        "highestGain": 343.5200202970591
+      },
+      "worn750": {
+        "pairs": 20,
+        "sampleDifferences": 14980,
+        "negativeIndividualDifferences": 0,
+        "negativePairs": 0,
+        "allEqualPairs": 2,
+        "failSufficientConfidenceBound": 0,
+        "minimumDifference": 0.0,
+        "minimumSlack": 0.0,
+        "highestGain": 349.0059699555859
+      },
+      "partner100": {
+        "pairs": 20,
+        "sampleDifferences": 1980,
+        "negativeIndividualDifferences": 0,
+        "negativePairs": 0,
+        "allEqualPairs": 2,
+        "failSufficientConfidenceBound": 0,
+        "minimumDifference": 0.0,
+        "minimumSlack": 0.0,
+        "highestGain": 329.93260410931543
+      },
+      "partner750": {
+        "pairs": 20,
+        "sampleDifferences": 14980,
+        "negativeIndividualDifferences": 0,
+        "negativePairs": 0,
+        "allEqualPairs": 2,
+        "failSufficientConfidenceBound": 0,
+        "minimumDifference": 0.0,
+        "minimumSlack": 0.0,
+        "highestGain": 346.32886010064976
+      }
+    }
+  },
+  "economicUpperBound": {
+    "scope": "Economic compatibility diagnostic. Prices and per-weapon scroll eligibility are from the same capture. Matching scrolls still require a proof of damage, uncertainty, effects and full receipt ordering.",
+    "eligible": 128405,
+    "marketSource": "2026-11-18T21:23:38Z",
+    "priceCapture": {
+      "marketSource": "2026-11-18T21:23:38Z",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": true,
+      "requests": 1,
+      "pricedIds": 1310,
+      "unlistedIds": 66
+    },
+    "pricedCatalogChoiceKeysAcrossEdges": 147,
+    "maxPricedChoicesOfOneHost": 146,
+    "filters": {
+      "bare": {
+        "supported": 39729,
+        "strictlyCheaper": 26812,
+        "equalCostEarlierReceipt": 12917,
+        "distinctWitnessEdges": 160748
+      },
+      "priced": {
+        "supported": 39729,
+        "strictlyCheaper": 26812,
+        "equalCostEarlierReceipt": 12917,
+        "distinctWitnessEdges": 160748
+      },
+      "catalog": {
+        "supported": 39729,
+        "strictlyCheaper": 26812,
+        "equalCostEarlierReceipt": 12917,
+        "distinctWitnessEdges": 160748
+      },
+      "sameCoverageGapsAndPriced": {
+        "supported": 39729,
+        "strictlyCheaper": 26812,
+        "equalCostEarlierReceipt": 12917,
+        "distinctWitnessEdges": 160748
+      },
+      "pricedAndSameLevel": {
+        "supported": 7658,
+        "strictlyCheaper": 7658,
+        "equalCostEarlierReceipt": 0,
+        "distinctWitnessEdges": 10926
+      },
+      "pricedAndSameLevelQuality": {
+        "supported": 1360,
+        "strictlyCheaper": 1360,
+        "equalCostEarlierReceipt": 0,
+        "distinctWitnessEdges": 1362
+      },
+      "sameItemLevelQualityAndPriced": {
+        "supported": 0,
+        "strictlyCheaper": 0,
+        "equalCostEarlierReceipt": 0,
+        "distinctWitnessEdges": 0
+      }
+    }
+  },
+  "integrity": {
+    "standaloneMultiSeedAgreements": 16,
+    "overlapping750RowsMatched": 170,
+    "preliminaryDiscard": "An early experimental batch omitted GILDRA_SIMC_BATCH_SINGLE_INIT, so child profiles used default seed 31459 instead of the requested 4862137. All independent 750 rows here use the corrected mode or a single standalone profile. Excludes wrong-batch-seed-750.jsonl.",
+    "sourceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO",
+    "sha256": {
+      "hands.json": "f2c593bada5c3a115da07957406e366d29d2c2db642ea12d8776a4747965dceb",
+      "raw-weapons.json": "f07febe84eb7abe4aa62fd8b573a528fbf41202632acd2ec051e118988827ad0",
+      "sample-pairs.json": "4b93e76e1fe6098a06eb8d9f4673ef47596d026342ce02cf3c9115e174e47431",
+      "sample-probes.jsonl": "0703e5964550ffe3f7fc1b64ab443dd8edf4fd621d56fa7421efa52222841f5f",
+      "counterexample/equipment.cold.json": "1606d5b5f1283c8f6032c32d4da5568c4f0fd5749942b037b86587cb2e8dcbda",
+      "economic-dominance-headroom.json": "64a97ffc7be0ad1e9f8824b936b52e5a20bdae833dfd38586254b84ac4aef9f9",
+      "enhancement-witness-economics.json": "e3a6d1b739a033ab4f2add3c084b6c2b19d63cab0fa39e60cefb783ee40895ce",
+      "fights.jsonl": "d6483fa06b33003b6ef19aac791605f6ca95012e300db00fa7abf26b48d48c40",
+      "baselines.json": "71d8796af6d08e59321b4b9a26b1dcf40a3530ceaa0595fa7d11d5a23b6d6e35",
+      "hands-100-other-hand-all.jsonl": "d622b73a9d4d5e9302df32d3c3617a74f5fd300579abc7e30eb28aca3119e94a",
+      "hands-100-stock-fury.jsonl": "af11c9d044ae435b09c2c792804a7b77a59fcdf724f72cd30cb374ba05c4e7a6",
+      "hands-100-trinket-all.jsonl": "7c0cf758ed6386303d82366b7c021314d60d16534967b1d93c12973878bf8605",
+      "hands-100-worn.jsonl": "d10b99c2ced0371643283aafdf233c8afae5faa55662ef4a9638d3954ae0ff8f",
+      "hands-750-challenge-other-hand-all.jsonl": "64dd53ebad6c106a73dd65887d6005c5c4de772cd58f53da16caa34f3a52d3bc",
+      "hands-750-challenge-trinket-all.jsonl": "8345c97c3fabaf7b5d660fb43bb05917a9b85359803647ae585a530b9cbfdd40",
+      "hands-750-challenge-worn.jsonl": "3e1545910328c0cc9c17362d0b48d3d875c4de160d754fd343d025588e18ba25",
+      "hands-750-equal.jsonl": "f7e2d0a72c15301b9c00a620d08d56a90af05580be5f44c4992147381af2f9f3",
+      "hands-750-narrow-worn.jsonl": "6efe418db13a8bd0f6f4db6f2af78ca0c91351faeb29f0772a0e70ca13d849b7",
+      "hands-750-stock-fury.jsonl": "cfc97c03b8dbb7ef4f90a5ad4028f23467c456ef64afa5d66541a971b9ad7152",
+      "enchanted-probes-100.jsonl": "cd10157537ebe1e1c6ba5154a0da38ea1583a4355cce2aa1a61323e90e37cbf9",
+      "enchanted-probes-750.jsonl": "3d30e7faa166d0ae146a29f76142e9d5dc9f86d410633afa00f0bd48be2a44f2",
+      "enchanted-probe-pairs.json": "c02d104fa623d5c1c1330be6a931d6f1d27b938ee34f0021f64c32d59436010d"
+    },
+    "nativeEnchantStudy": "One research profileset batch failed. Retry any failed batch as independent native profiles and count every unscored price/host combination explicitly. The full-market deadline tests use the actual website and Go worker."
+  },
+  "decision": "The wider rule changes a real winner. Keeping the conditional raw-damage-only inequality out of production pending proof of all remaining gear continuations, item identity, proc magnitude, action decisions, prices, confidence, and ranking. This study supplies no whole-market timing result.",
+  "purchasableEnchantStress": [
+    {
+      "iterations": 100,
+      "strongerWeaponId": 20853,
+      "weakerWeaponId": 266384,
+      "offHandLotIds": [
+        1204007208,
+        1206452091
+      ],
+      "realAffordableEnchantChoices": 1,
+      "attemptedEnchantIdsExcludingBare": 1,
+      "scoredEnchantIdsExcludingBare": 1,
+      "unscoredEnchantIds": [],
+      "strictMeanReversals": 0,
+      "equalMeans": 2,
+      "failSufficientConfidenceOrder": 0,
+      "minimumStrongerMinusWeakerDps": 0.0,
+      "minimumAtEnchantId": 0
+    },
+    {
+      "iterations": 100,
+      "strongerWeaponId": 927,
+      "weakerWeaponId": 2029,
+      "offHandLotIds": [
+        1204387501,
+        1204373781
+      ],
+      "realAffordableEnchantChoices": 127,
+      "attemptedEnchantIdsExcludingBare": 127,
+      "scoredEnchantIdsExcludingBare": 125,
+      "unscoredEnchantIds": [
+        2674,
+        6149
+      ],
+      "strictMeanReversals": 0,
+      "equalMeans": 0,
+      "failSufficientConfidenceOrder": 0,
+      "minimumStrongerMinusWeakerDps": 8.101267895865021,
+      "minimumAtEnchantId": 3833
+    },
+    {
+      "iterations": 100,
+      "strongerWeaponId": 260904,
+      "weakerWeaponId": 2361,
+      "offHandLotIds": [
+        1206510277,
+        1204387796
+      ],
+      "realAffordableEnchantChoices": 1,
+      "attemptedEnchantIdsExcludingBare": 1,
+      "scoredEnchantIdsExcludingBare": 1,
+      "unscoredEnchantIds": [],
+      "strictMeanReversals": 0,
+      "equalMeans": 2,
+      "failSufficientConfidenceOrder": 0,
+      "minimumStrongerMinusWeakerDps": 0.0,
+      "minimumAtEnchantId": 0
+    },
+    {
+      "iterations": 750,
+      "strongerWeaponId": 20853,
+      "weakerWeaponId": 266384,
+      "offHandLotIds": [
+        1204007208,
+        1206452091
+      ],
+      "realAffordableEnchantChoices": 1,
+      "attemptedEnchantIdsExcludingBare": 1,
+      "scoredEnchantIdsExcludingBare": 1,
+      "unscoredEnchantIds": [],
+      "strictMeanReversals": 0,
+      "equalMeans": 2,
+      "failSufficientConfidenceOrder": 0,
+      "minimumStrongerMinusWeakerDps": 0.0,
+      "minimumAtEnchantId": 0
+    },
+    {
+      "iterations": 750,
+      "strongerWeaponId": 927,
+      "weakerWeaponId": 2029,
+      "offHandLotIds": [
+        1204387501,
+        1204373781
+      ],
+      "realAffordableEnchantChoices": 127,
+      "attemptedEnchantIdsExcludingBare": 12,
+      "scoredEnchantIdsExcludingBare": 12,
+      "unscoredEnchantIds": [],
+      "strictMeanReversals": 0,
+      "equalMeans": 0,
+      "failSufficientConfidenceOrder": 0,
+      "minimumStrongerMinusWeakerDps": 8.13356495051994,
+      "minimumAtEnchantId": 3833
+    },
+    {
+      "iterations": 750,
+      "strongerWeaponId": 260904,
+      "weakerWeaponId": 2361,
+      "offHandLotIds": [
+        1206510277,
+        1204387796
+      ],
+      "realAffordableEnchantChoices": 1,
+      "attemptedEnchantIdsExcludingBare": 1,
+      "scoredEnchantIdsExcludingBare": 1,
+      "unscoredEnchantIds": [],
+      "strictMeanReversals": 0,
+      "equalMeans": 2,
+      "failSufficientConfidenceOrder": 0,
+      "minimumStrongerMinusWeakerDps": 0.0,
+      "minimumAtEnchantId": 0
+    }
+  ],
+  "sixteenSlotEconomicCoverage": {
+    "interpretation": "Exact economic counts of affordable equipment effect-group assignments before separate combat or armor dominance. All other slots can vary, while the hand under comparison is replaced on the same slot by one of the candidates with equal stats. Strictly better price or a locally earlier two-hand receipt preserves the residual budget. Global receipt ordering and combat dominance still require proof. Scroll compatibility checks the supported catalog only; these counts describe bare equipment assignments with no purchased enhancements.",
+    "data": "Same dated market, admitted physical lots only",
+    "coveredByBudget": {
+      "250": {
+        "all": "3068987887",
+        "strict": "26",
+        "earlierTieOnly": "41",
+        "sameItemLevelQuality": "0",
+        "keepBoth": "22806513",
+        "buyMainOnly": "254634225",
+        "buyOffOnly": "254634217",
+        "buyBoth": "2536912932",
+        "coveredBySomeEconomicWitness": "67",
+        "coveredPercent": 0.0
+      },
+      "1000": {
+        "all": "433559262600529",
+        "strict": "24901734661167",
+        "earlierTieOnly": "37435955338193",
+        "sameItemLevelQuality": "0",
+        "keepBoth": "597353297713",
+        "buyMainOnly": "16294867875368",
+        "buyOffOnly": "15964822297130",
+        "buyBoth": "400702219130318",
+        "coveredBySomeEconomicWitness": "62337689999360",
+        "coveredPercent": 14.3781
+      },
+      "10000": {
+        "all": "1221174210939323590005240446",
+        "strict": "245510194463486996247682707",
+        "earlierTieOnly": "192556098110151455760985359",
+        "sameItemLevelQuality": "3763753114068808614080642",
+        "keepBoth": "35798565697433698276496",
+        "buyMainOnly": "6825506569443238922536986",
+        "buyOffOnly": "6540025392265702829515226",
+        "buyBoth": "1207772880411917214554911738",
+        "coveredBySomeEconomicWitness": "438066292573638452008668066",
+        "coveredPercent": 35.8725
+      }
+    },
+    "evidenceSha256": "e51d092b4f81f5997fa45180a822526fa1edc7678b5da831d797618555add3af",
+    "isolatedSlotClusters": [
+      [
+        "BACK"
+      ],
+      [
+        "CHEST"
+      ],
+      [
+        "FEET"
+      ],
+      [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      [
+        "HANDS"
+      ],
+      [
+        "HEAD"
+      ],
+      [
+        "LEGS"
+      ],
+      [
+        "NECK"
+      ],
+      [
+        "SHOULDER"
+      ],
+      [
+        "TRINKET_1",
+        "TRINKET_2"
+      ],
+      [
+        "WAIST"
+      ],
+      [
+        "WRIST"
+      ],
+      [
+        "MAIN_HAND",
+        "OFF_HAND"
+      ]
+    ],
+    "randomFullProcurementChecks": {
+      "trials": 2000,
+      "accepted": 882
+    },
+    "arbitraryPrecisionBruteForcePriceControls": 28
+  }
+}

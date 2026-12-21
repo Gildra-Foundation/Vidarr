@@ -1,0 +1,32 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "dc7e8312f9d4a45178a4c5014aa6f83afe182509",
+  "mode": "full",
+  "slots": [
+    11
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 329.2966736922246,
+  "bestDps": {
+    "changes": [],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 329.2966736922246,
+    "gain": 0,
+    "gainPerGold": null,
+    "gainStandardError": 0
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "zul-farrak"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

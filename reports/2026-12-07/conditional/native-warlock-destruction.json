@@ -1,0 +1,186 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "warlock-destruction",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 262.24768138797674,
+      "direct": "5e57a10d05ed4353c251c56ae7a41dfc1b59cb56daf9e65345a454afc62a7559",
+      "probe": "5e57a10d05ed4353c251c56ae7a41dfc1b59cb56daf9e65345a454afc62a7559",
+      "observed": "5e57a10d05ed4353c251c56ae7a41dfc1b59cb56daf9e65345a454afc62a7559"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 252.658114208386,
+      "direct": "c2648775d5ec1af302112cf58629ecd47d7dc85989eecd98a1eea619d661e896",
+      "probe": "c2648775d5ec1af302112cf58629ecd47d7dc85989eecd98a1eea619d661e896",
+      "observed": "c2648775d5ec1af302112cf58629ecd47d7dc85989eecd98a1eea619d661e896"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 252.658114208386,
+      "direct": "df08617c6ea0d830ce20c057f37fa98c5daa68fe854ba3e65052bc4862b5a031",
+      "probe": "df08617c6ea0d830ce20c057f37fa98c5daa68fe854ba3e65052bc4862b5a031",
+      "observed": "df08617c6ea0d830ce20c057f37fa98c5daa68fe854ba3e65052bc4862b5a031"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 252.658114208386,
+      "direct": "afece87d07f18896f77e872ef260ff9780f625877b0171385eabdf5689316908",
+      "probe": "afece87d07f18896f77e872ef260ff9780f625877b0171385eabdf5689316908",
+      "observed": "afece87d07f18896f77e872ef260ff9780f625877b0171385eabdf5689316908"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 265.35473710590986,
+      "direct": "a0fcbf69f21df621a951a33f8a555a0a0f698601104e08619ede0e3808ebeab2",
+      "probe": "a0fcbf69f21df621a951a33f8a555a0a0f698601104e08619ede0e3808ebeab2",
+      "observed": "a0fcbf69f21df621a951a33f8a555a0a0f698601104e08619ede0e3808ebeab2"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 252.658114208386,
+      "direct": "38183bb60af4283bc03792b433c53b96c649b09726a5f0920a6fa272a52a0b4c",
+      "probe": "38183bb60af4283bc03792b433c53b96c649b09726a5f0920a6fa272a52a0b4c",
+      "observed": "38183bb60af4283bc03792b433c53b96c649b09726a5f0920a6fa272a52a0b4c"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 252.658114208386,
+      "direct": "c93ab13d20041ef38e42019cc23acb80ea1ed11b9ac2fdad7624bd03c92493c2",
+      "probe": "c93ab13d20041ef38e42019cc23acb80ea1ed11b9ac2fdad7624bd03c92493c2",
+      "observed": "c93ab13d20041ef38e42019cc23acb80ea1ed11b9ac2fdad7624bd03c92493c2"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 252.658114208386,
+      "direct": "b7ca336b52c0ac74dd773fbcb98255fc2421ae2d5906c369508a3d3731e29a53",
+      "probe": "b7ca336b52c0ac74dd773fbcb98255fc2421ae2d5906c369508a3d3731e29a53",
+      "observed": "b7ca336b52c0ac74dd773fbcb98255fc2421ae2d5906c369508a3d3731e29a53"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "text": "Проверка на примере ForeverSims\n\nПаладин, воздаяние · 120 с · 750 боёв\n\n693,22 → 697,79 DPS · Δ 4,58 ± 0,02\n\nУ примера своя экипировка и ротация. Персонаж не получает ударов в ближнем бою, поэтому эффекты от входящих ударов и блокирования не срабатывают.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "text": "Проверка на примере ForeverSims\n\nПаладин, воздаяние · 120 с · 750 боёв\n\n693,22 → 697,79 DPS · Δ 4,58 ± 0,02\n\nУ примера своя экипировка и ротация. Персонаж не получает ударов в ближнем бою, поэтому эффекты от входящих ударов и блокирования не срабатывают.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "text": "ForeverSims preset check\n\nRetribution paladin · 120 s · 750 fights\n\n693.22 → 697.79 DPS · Δ 4.58 ± 0.02\n\nThis preset uses its own gear and rotation. The character takes no melee hits, so effects triggered by hits taken or blocks are inactive.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "text": "ForeverSims preset check\n\nRetribution paladin · 120 s · 750 fights\n\n693.22 → 697.79 DPS · Δ 4.58 ± 0.02\n\nThis preset uses its own gear and rotation. The character takes no melee hits, so effects triggered by hits taken or blocks are inactive.",
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "winner": {
+    "changes": [
+      {
+        "slot": "Waist",
+        "item": {
+          "id": 276742
+        },
+        "name": "Girdle of Extracted Answers",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "alcaz-prison",
+            "kind": "dungeon",
+            "zone": "Alcaz Prison",
+            "zoneId": 16620,
+            "boss": "The Questioner",
+            "npcId": 256236,
+            "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 947.489475862343,
+    "gain": 5.644212699101445,
+    "gainPerGold": null,
+    "gainStandardError": 0.020010593831551696
+  },
+  "baseline": 941.8452631632416,
+  "revision": "c2e78d9dcd97424443ccc92b050ac49f34a88181",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "native": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 693.2156816178552,
+    "dps": 697.7911431820983,
+    "gain": 4.5754615642430565,
+    "standardError": 0.015918731405187132,
+    "changes": {
+      "waist": 276742
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "emptySlots": [
+      "waist"
+    ]
+  }
+}

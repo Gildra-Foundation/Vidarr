@@ -1,0 +1,860 @@
+{
+  "iterations": 750,
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "rows": [
+    {
+      "direct": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+      "effective": {
+        "main_hand": [
+          18873,
+          "Grand Marshal's Stave"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 18510,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 271945,
+        "head": 252561,
+        "legs": 19683,
+        "main_hand": 18873,
+        "neck": 19426,
+        "shoulders": 20061,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 272401,
+        "wrist": 19687
+      },
+      "observed": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+      "removed": "full",
+      "spec": "druid-balance"
+    },
+    {
+      "direct": "ace23b8d3c77455eb421d1f9239db0f6529dc91afce022b6cb0c1c6cc5688f6e",
+      "effective": {
+        "main_hand": [
+          null,
+          "Unarmed"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 18510,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 271945,
+        "head": 252561,
+        "legs": 19683,
+        "main_hand": 0,
+        "neck": 19426,
+        "shoulders": 20061,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 272401,
+        "wrist": 19687
+      },
+      "observed": "ace23b8d3c77455eb421d1f9239db0f6529dc91afce022b6cb0c1c6cc5688f6e",
+      "removed": "main_hand",
+      "spec": "druid-balance"
+    },
+    {
+      "direct": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "effective": {
+        "main_hand": [
+          18838,
+          "Grand Marshal's Dirk"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          18836,
+          "Grand Marshal's Repeater"
+        ]
+      },
+      "gear": {
+        "back": 272414,
+        "chest": 16466,
+        "feet": 16462,
+        "finger1": 275981,
+        "finger2": 20624,
+        "hands": 13255,
+        "head": 21517,
+        "legs": 16467,
+        "main_hand": 18838,
+        "neck": 20622,
+        "ranged": 18836,
+        "shoulders": 16468,
+        "trinket1": 11832,
+        "trinket2": 11819,
+        "waist": 272397,
+        "wrist": 19582
+      },
+      "observed": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "removed": "full",
+      "spec": "hunter-marksmanship"
+    },
+    {
+      "direct": "322508802014df8c0211a5e8419d94bf3658ccf7e9b666e0ec6c163dd3332949",
+      "effective": {
+        "main_hand": [
+          null,
+          "Unarmed"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          18836,
+          "Grand Marshal's Repeater"
+        ]
+      },
+      "gear": {
+        "back": 272414,
+        "chest": 16466,
+        "feet": 16462,
+        "finger1": 275981,
+        "finger2": 20624,
+        "hands": 13255,
+        "head": 21517,
+        "legs": 16467,
+        "main_hand": 0,
+        "neck": 20622,
+        "ranged": 18836,
+        "shoulders": 16468,
+        "trinket1": 11832,
+        "trinket2": 11819,
+        "waist": 272397,
+        "wrist": 19582
+      },
+      "observed": "322508802014df8c0211a5e8419d94bf3658ccf7e9b666e0ec6c163dd3332949",
+      "removed": "main_hand",
+      "spec": "hunter-marksmanship"
+    },
+    {
+      "direct": "ebd07a78ab725d999b3127c3df1b49f89900630554fccf4d46f8c34685223dd3",
+      "effective": {
+        "main_hand": [
+          18838,
+          "Grand Marshal's Dirk"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          "No ranged weapon"
+        ]
+      },
+      "gear": {
+        "back": 272414,
+        "chest": 16466,
+        "feet": 16462,
+        "finger1": 275981,
+        "finger2": 20624,
+        "hands": 13255,
+        "head": 21517,
+        "legs": 16467,
+        "main_hand": 18838,
+        "neck": 20622,
+        "ranged": 0,
+        "shoulders": 16468,
+        "trinket1": 11832,
+        "trinket2": 11819,
+        "waist": 272397,
+        "wrist": 19582
+      },
+      "observed": "ebd07a78ab725d999b3127c3df1b49f89900630554fccf4d46f8c34685223dd3",
+      "removed": "ranged",
+      "spec": "hunter-marksmanship"
+    },
+    {
+      "direct": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+      "effective": {
+        "main_hand": [
+          22383,
+          "Sageblade"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 272411,
+        "chest": 14152,
+        "feet": 16437,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 16440,
+        "head": 16441,
+        "legs": 19683,
+        "main_hand": 22383,
+        "neck": 19426,
+        "off_hand": 23452,
+        "shoulders": 16444,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+      "removed": "full",
+      "spec": "mage-fire"
+    },
+    {
+      "direct": "30afc9ebaa49806edc4de2c0d934d2f5d8c745b893a2ca3d0fc99e75d242d907",
+      "effective": {
+        "main_hand": [
+          null,
+          "Unarmed"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 272411,
+        "chest": 14152,
+        "feet": 16437,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 16440,
+        "head": 16441,
+        "legs": 19683,
+        "main_hand": 0,
+        "neck": 19426,
+        "off_hand": 23452,
+        "shoulders": 16444,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "30afc9ebaa49806edc4de2c0d934d2f5d8c745b893a2ca3d0fc99e75d242d907",
+      "removed": "main_hand",
+      "spec": "mage-fire"
+    },
+    {
+      "direct": "fc807ec9595a7d096f682441797d91b0e0ac10011b33c6b53a5bbee3b2d2816f",
+      "effective": {
+        "main_hand": [
+          22383,
+          "Sageblade"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 272411,
+        "chest": 14152,
+        "feet": 16437,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 16440,
+        "head": 16441,
+        "legs": 19683,
+        "main_hand": 22383,
+        "neck": 19426,
+        "off_hand": 0,
+        "shoulders": 16444,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "fc807ec9595a7d096f682441797d91b0e0ac10011b33c6b53a5bbee3b2d2816f",
+      "removed": "off_hand",
+      "spec": "mage-fire"
+    },
+    {
+      "direct": "ab9b99c3c26abc0d8272c794cd216a5ecb3b8381bf48860c3c2f81361af2c81f",
+      "effective": {
+        "main_hand": 17182,
+        "max": 372.0,
+        "min": 223.0
+      },
+      "gear": {
+        "back": 272414,
+        "chest": 16473,
+        "feet": 21612,
+        "finger1": 20632,
+        "finger2": 275982,
+        "hands": 16471,
+        "head": 12640,
+        "legs": 22753,
+        "main_hand": 17182,
+        "neck": 18404,
+        "off_hand": 0,
+        "relic": 23203,
+        "shoulders": 20058,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 272404,
+        "wrist": 19578
+      },
+      "observed": "ab9b99c3c26abc0d8272c794cd216a5ecb3b8381bf48860c3c2f81361af2c81f",
+      "removed": "full",
+      "spec": "paladin-retribution"
+    },
+    {
+      "direct": "bcfa97f0e66d3e2a3e55667062786d1f1ca55cb7a4d1068a66d6cdd2bd05d2a9",
+      "effective": {
+        "main_hand": 0,
+        "max": 2.0,
+        "min": 1.0
+      },
+      "gear": {
+        "back": 272414,
+        "chest": 16473,
+        "feet": 21612,
+        "finger1": 20632,
+        "finger2": 275982,
+        "hands": 16471,
+        "head": 12640,
+        "legs": 22753,
+        "main_hand": 0,
+        "neck": 18404,
+        "off_hand": 0,
+        "relic": 23203,
+        "shoulders": 20058,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 272404,
+        "wrist": 19578
+      },
+      "observed": "bcfa97f0e66d3e2a3e55667062786d1f1ca55cb7a4d1068a66d6cdd2bd05d2a9",
+      "removed": "main_hand",
+      "spec": "paladin-retribution"
+    },
+    {
+      "direct": "a636b4b4525db1aad2c8942b58e79e6cb8edde0485fc9ff2dd865be02f3ebc48",
+      "effective": {
+        "main_hand": [
+          18873,
+          "Grand Marshal's Stave"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 18510,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 17608,
+        "head": 19999,
+        "legs": 19683,
+        "main_hand": 18873,
+        "neck": 19426,
+        "shoulders": 17604,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "a636b4b4525db1aad2c8942b58e79e6cb8edde0485fc9ff2dd865be02f3ebc48",
+      "removed": "full",
+      "spec": "priest-shadow"
+    },
+    {
+      "direct": "57922ea9e7ada926fc2b04e3e5f6d9bf1991ecfef961e34f8fc48798223c7b06",
+      "effective": {
+        "main_hand": [
+          null,
+          "Unarmed"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 18510,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 17608,
+        "head": 19999,
+        "legs": 19683,
+        "main_hand": 0,
+        "neck": 19426,
+        "shoulders": 17604,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "57922ea9e7ada926fc2b04e3e5f6d9bf1991ecfef961e34f8fc48798223c7b06",
+      "removed": "main_hand",
+      "spec": "priest-shadow"
+    },
+    {
+      "direct": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "effective": {
+        "main_hand": [
+          12584,
+          "Grand Marshal's Longsword"
+        ],
+        "off_hand": [
+          23456,
+          "Grand Marshal's Swiftblade"
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 20073,
+        "chest": 252483,
+        "feet": 18506,
+        "finger1": 275981,
+        "finger2": 272408,
+        "hands": 19686,
+        "head": 16455,
+        "legs": 16456,
+        "main_hand": 12584,
+        "neck": 18404,
+        "off_hand": 23456,
+        "shoulders": 271955,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 272395,
+        "wrist": 19687
+      },
+      "observed": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+      "removed": "full",
+      "spec": "rogue-combat"
+    },
+    {
+      "direct": "cc598cadcacace58e28ddd8286b4d206568735e5a2302a92cef34e3f4c6e1756",
+      "effective": {
+        "main_hand": [
+          23456,
+          "Grand Marshal's Swiftblade"
+        ],
+        "off_hand": [
+          23456,
+          "Grand Marshal's Swiftblade"
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 20073,
+        "chest": 252483,
+        "feet": 18506,
+        "finger1": 275981,
+        "finger2": 272408,
+        "hands": 19686,
+        "head": 16455,
+        "legs": 16456,
+        "main_hand": 0,
+        "neck": 18404,
+        "off_hand": 23456,
+        "shoulders": 271955,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 272395,
+        "wrist": 19687
+      },
+      "observed": "cc598cadcacace58e28ddd8286b4d206568735e5a2302a92cef34e3f4c6e1756",
+      "removed": "main_hand",
+      "spec": "rogue-combat"
+    },
+    {
+      "direct": "c3635e1382762e49d16e94d630021da141ca2df530d8518b317ce323777abbc5",
+      "effective": {
+        "main_hand": [
+          12584,
+          "Grand Marshal's Longsword"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 20073,
+        "chest": 252483,
+        "feet": 18506,
+        "finger1": 275981,
+        "finger2": 272408,
+        "hands": 19686,
+        "head": 16455,
+        "legs": 16456,
+        "main_hand": 12584,
+        "neck": 18404,
+        "off_hand": 0,
+        "shoulders": 271955,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 272395,
+        "wrist": 19687
+      },
+      "observed": "c3635e1382762e49d16e94d630021da141ca2df530d8518b317ce323777abbc5",
+      "removed": "off_hand",
+      "spec": "rogue-combat"
+    },
+    {
+      "direct": "38f94b6142bcd529d4cc45dbbb3b1eb92ab215faada7171ba79b9459030f1802",
+      "effective": {
+        "main_hand": [
+          18873,
+          "Grand Marshal's Stave"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 18510,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 271945,
+        "head": 252604,
+        "legs": 19683,
+        "main_hand": 18873,
+        "neck": 19426,
+        "shoulders": 19050,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 272399,
+        "wrist": 19687
+      },
+      "observed": "38f94b6142bcd529d4cc45dbbb3b1eb92ab215faada7171ba79b9459030f1802",
+      "removed": "full",
+      "spec": "shaman-elemental"
+    },
+    {
+      "direct": "0afb02142ec3b065b6e5eb499cd5c7c76b22850d1eed82fb8d4f559feba86ecd",
+      "effective": {
+        "main_hand": [
+          null,
+          "Unarmed"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 18510,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 271945,
+        "head": 252604,
+        "legs": 19683,
+        "main_hand": 0,
+        "neck": 19426,
+        "shoulders": 19050,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 272399,
+        "wrist": 19687
+      },
+      "observed": "0afb02142ec3b065b6e5eb499cd5c7c76b22850d1eed82fb8d4f559feba86ecd",
+      "removed": "main_hand",
+      "spec": "shaman-elemental"
+    },
+    {
+      "direct": "3e0f67eaffec213b878ad563b70e74575d96ab6251ebf0d37de2cf19a9c0ea72",
+      "effective": {
+        "main_hand": [
+          22383,
+          "Sageblade"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 272411,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 23282,
+        "head": 23310,
+        "legs": 19683,
+        "main_hand": 22383,
+        "neck": 19426,
+        "off_hand": 23452,
+        "shoulders": 17580,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "3e0f67eaffec213b878ad563b70e74575d96ab6251ebf0d37de2cf19a9c0ea72",
+      "removed": "full",
+      "spec": "warlock-destruction"
+    },
+    {
+      "direct": "8b752b3e177355a674c692898644dfc05eaffedfd431b54b1d92a4563faa0087",
+      "effective": {
+        "main_hand": [
+          null,
+          "Unarmed"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 272411,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 23282,
+        "head": 23310,
+        "legs": 19683,
+        "main_hand": 0,
+        "neck": 19426,
+        "off_hand": 23452,
+        "shoulders": 17580,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "8b752b3e177355a674c692898644dfc05eaffedfd431b54b1d92a4563faa0087",
+      "removed": "main_hand",
+      "spec": "warlock-destruction"
+    },
+    {
+      "direct": "43e7657d73a32cafd2b848fc95802fd7a41be61eccf5f6d8a2f73878f7de74b0",
+      "effective": {
+        "main_hand": [
+          22383,
+          "Sageblade"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 272411,
+        "chest": 19682,
+        "feet": 19684,
+        "finger1": 272407,
+        "finger2": 272406,
+        "hands": 23282,
+        "head": 23310,
+        "legs": 19683,
+        "main_hand": 22383,
+        "neck": 19426,
+        "off_hand": 0,
+        "shoulders": 17580,
+        "trinket1": 272438,
+        "trinket2": 11832,
+        "waist": 18405,
+        "wrist": 19595
+      },
+      "observed": "43e7657d73a32cafd2b848fc95802fd7a41be61eccf5f6d8a2f73878f7de74b0",
+      "removed": "off_hand",
+      "spec": "warlock-destruction"
+    },
+    {
+      "direct": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "effective": {
+        "main_hand": [
+          12584,
+          "Grand Marshal's Longsword"
+        ],
+        "off_hand": [
+          18838,
+          "Grand Marshal's Dirk"
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 20073,
+        "chest": 252484,
+        "feet": 16483,
+        "finger1": 275981,
+        "finger2": 19325,
+        "hands": 19686,
+        "head": 12640,
+        "legs": 22385,
+        "main_hand": 12584,
+        "neck": 18404,
+        "off_hand": 18838,
+        "shoulders": 20057,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 16482,
+        "wrist": 19578
+      },
+      "observed": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+      "removed": "full",
+      "spec": "warrior-fury"
+    },
+    {
+      "direct": "750ae787fb40ed4edaa614aa028d835dd8d4a3c85a439aab17cfabf3c5e759cf",
+      "effective": {
+        "main_hand": [
+          18838,
+          "Grand Marshal's Dirk"
+        ],
+        "off_hand": [
+          18838,
+          "Grand Marshal's Dirk"
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 20073,
+        "chest": 252484,
+        "feet": 16483,
+        "finger1": 275981,
+        "finger2": 19325,
+        "hands": 19686,
+        "head": 12640,
+        "legs": 22385,
+        "main_hand": 0,
+        "neck": 18404,
+        "off_hand": 18838,
+        "shoulders": 20057,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 16482,
+        "wrist": 19578
+      },
+      "observed": "750ae787fb40ed4edaa614aa028d835dd8d4a3c85a439aab17cfabf3c5e759cf",
+      "removed": "main_hand",
+      "spec": "warrior-fury"
+    },
+    {
+      "direct": "86aa1043d755a7d98664bbe9b9e07e30620f44a93147dc652a1f0f75a9ab372f",
+      "effective": {
+        "main_hand": [
+          12584,
+          "Grand Marshal's Longsword"
+        ],
+        "off_hand": [
+          null,
+          ""
+        ],
+        "ranged": [
+          null,
+          ""
+        ]
+      },
+      "gear": {
+        "back": 20073,
+        "chest": 252484,
+        "feet": 16483,
+        "finger1": 275981,
+        "finger2": 19325,
+        "hands": 19686,
+        "head": 12640,
+        "legs": 22385,
+        "main_hand": 12584,
+        "neck": 18404,
+        "off_hand": 0,
+        "shoulders": 20057,
+        "trinket1": 11815,
+        "trinket2": 13965,
+        "waist": 16482,
+        "wrist": 19578
+      },
+      "observed": "86aa1043d755a7d98664bbe9b9e07e30620f44a93147dc652a1f0f75a9ab372f",
+      "removed": "off_hand",
+      "spec": "warrior-fury"
+    }
+  ],
+  "seconds": 120,
+  "seed": 3241701
+}

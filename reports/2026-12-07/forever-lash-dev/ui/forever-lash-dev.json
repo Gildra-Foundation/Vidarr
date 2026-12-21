@@ -1,0 +1,228 @@
+[
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "323,32 → 339,34 DPS · Δ 16,02 ± 0,82",
+        "primaryError": "± 0,17",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Властитель Змейталак"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "320,13",
+            "335,45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "323,32 → 339,34 DPS · Δ 16,02 ± 0,82",
+        "primaryError": "± 0,17",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Властитель Змейталак"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "320,13",
+            "335,45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "323.32 → 339.34 DPS · Δ 16.02 ± 0.82",
+        "primaryError": "± 0.17",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Overlord Wyrmthalak"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "320.13",
+            "335.45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "323.32 → 339.34 DPS · Δ 16.02 ± 0.82",
+        "primaryError": "± 0.17",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Overlord Wyrmthalak"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "320.13",
+            "335.45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "35ad348a88fe850a0646236bd17b9baa7b007b13",
+    "mode": "full",
+    "slots": [
+      13
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 317.9544312737055,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket2",
+          "item": {
+            "id": 22321
+          },
+          "name": "Heart of Wyrmthalak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Overlord Wyrmthalak",
+              "npcId": 9568,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 335.4502823696835,
+      "gain": 17.495851095978026,
+      "gainPerGold": null,
+      "gainStandardError": 0.17081796519111378
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 323.3185173041618,
+      "dps": 339.3420654358211,
+      "gain": 16.023548131659286,
+      "standardError": 0.8224275094513908,
+      "changes": {
+        "trinket2": 22321
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-spire"
+    ],
+    "domainExhausted": true
+  }
+]

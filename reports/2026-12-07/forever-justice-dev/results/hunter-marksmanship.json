@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "base",
+    "id": 0,
+    "slot": "",
+    "trial": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+    "previous": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+    "current": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0,
+    "oldDps": 284.80606369073564,
+    "newDps": 284.80606369073564
+  }
+]

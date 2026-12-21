@@ -1,0 +1,37 @@
+{
+  "commit": "df3424a5c64450a37f2e396a72884527a4521b70",
+  "author": "Player <redacted@example.invalid>",
+  "pr": "https://github.com/Gildra-Foundation/Gildra/pull/12",
+  "prCI": 43964066785,
+  "status": "Deployed and public checks passed",
+  "localChecks": {
+    "typecheck": "passed",
+    "plannerSuites": 17,
+    "reliabilitySuites": 66,
+    "focusedTests": 39,
+    "performancePassed": 70,
+    "performanceSkipped": 1,
+    "lintErrors": 0,
+    "existingComponentLintWarnings": 2
+  },
+  "mergeCommit": "7b219512e0dd98b6107ad528c859c394247b4f82",
+  "masterCI": 43965156850,
+  "prCIConclusion": "success",
+  "masterCIConclusion": "success",
+  "deployRun": 43966454597,
+  "deployConclusion": "success",
+  "deployCompletedAt": "2026-11-16T22:05:51Z",
+  "webImage": "ghcr.io/gildra-foundation/gildra-web@sha256:50521c725eed82b9810e6952cd422cd85533ec89bc9843627c815faeb52c2d02",
+  "runtimeReadiness": "readiness-after.json",
+  "workerHealth": {
+    "status": 200,
+    "concurrency": 2
+  },
+  "publicChecks": {
+    "passed": true,
+    "ui": 8,
+    "api": 7,
+    "report": "~/Documents/Codex/2026-11-16/new-chat/outputs/gear-planner-live-checks/deployed-delivery-2026-11-16T22-06-53-361Z/report.json"
+  },
+  "authenticatedSearch": "Not verified live: no signed-in session; user will test"
+}

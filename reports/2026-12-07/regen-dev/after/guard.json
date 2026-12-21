@@ -1,0 +1,28 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "a9a823f7e584ba9d665037b1bbdecaf25a14b65e",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 846.3748475372158,
+  "bestDps": {
+    "changes": [],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 846.3748475372158,
+    "gain": 0,
+    "gainPerGold": null,
+    "gainStandardError": 0
+  },
+  "scored": 1,
+  "simulationFights": 750,
+  "locations": [
+    "shadowfang-keep"
+  ],
+  "domainExhausted": true
+}

@@ -1,0 +1,763 @@
+{
+  "historicalChecks": {
+    "dungeons": "pass",
+    "restoredDrops": "pass",
+    "missingRateReview": "pass",
+    "itemCountUI": "pass",
+    "dropEquipment": "pass",
+    "conditionalCatalog": "pass",
+    "conditionalWinner": "pass",
+    "foreverBagFormat": "pass",
+    "foreverBagCopies": "pass",
+    "controlledBank": "pass",
+    "dungeonCrosscheck": "pass",
+    "additionalUI": "pass",
+    "raidRoster": "pass",
+    "raidDrops": "unmet",
+    "nativePresets": "pass",
+    "handArmor": "pass",
+    "inventorySearches": "pass",
+    "conditionalControls": "pass",
+    "conditionalSearches": "pass",
+    "handControls": "pass",
+    "hordeControls": "pass",
+    "handSearches": "pass",
+    "hordeSearches": "pass",
+    "nativeVectors": "pass",
+    "armorControls": "pass",
+    "setControls": "pass",
+    "hunterControls": "pass",
+    "armorSwaps": "pass",
+    "armorViews": "pass",
+    "pairEffects": "pass",
+    "setTransitions": "pass",
+    "setMarket": "pass",
+    "paidAlternative": "pass",
+    "creatureControls": "pass",
+    "creatureSearches": "pass",
+    "localizedComparison": "pass",
+    "nativeUI": "pass",
+    "nineClasses": "pass",
+    "winnerReplay": "pass",
+    "mixedReceipt": "pass",
+    "mixedResume": "pass",
+    "publishedRates": "pass",
+    "rareBossUI": "pass",
+    "devSmoke": "pass",
+    "foreverPositiveUI": "pass",
+    "foreverNoGainUI": "pass",
+    "tier": "pass",
+    "tankParity": "pass",
+    "roleCoverage": "pass",
+    "tankAlternatives": "pass",
+    "roleSwaps": "pass",
+    "roleRoutes": "pass",
+    "queue": "pass",
+    "itemEffects": "pass",
+    "holyTalents": "pass",
+    "healerTiming": "pass",
+    "healerRoutes": "pass",
+    "retailBrowser": "pass",
+    "healerScenarioAccounting": "pass",
+    "vaultExportWeek": "pass",
+    "retailNpc": "pass",
+    "inventoryRanks": "pass",
+    "rankBoundaries": "pass",
+    "importedControl": "pass"
+  },
+  "terrace": {
+    "gains": {
+      "280026": 11.076440768526481,
+      "280027": 12.678004688897772,
+      "280031": 6.3052586979368925,
+      "280032": 7.069650148986739
+    },
+    "newSources": 6,
+    "searches": 12,
+    "screens": 4,
+    "raidRefusals": 36,
+    "raidDrops": 0,
+    "classes": 9,
+    "verifiedWinners": 11,
+    "mixedCopper": 2074,
+    "mixedGain": 25.5370129188708
+  },
+  "forever": [
+    {
+      "release": "area-sets-dev",
+      "items": 671,
+      "placements": 1401,
+      "sha256": "000a19fce216a181c109113646e7e88da5a09995abd94c1f83d73bd723b965cc"
+    },
+    {
+      "release": "regen-dev",
+      "items": 688,
+      "placements": 1504,
+      "sha256": "fe2715aefc934f10fb7762030c4cc17bc6af1044a0a45403673d3e48513ca7f0"
+    },
+    {
+      "release": "forever-ranged-dev",
+      "items": 703,
+      "placements": 1544,
+      "sha256": "77fb90dcb2238b716286aece8e32dbe51f14f3f52f98ded9c3912ccc8e21c931"
+    },
+    {
+      "release": "forever-piercing-dev",
+      "items": 722,
+      "placements": 1693,
+      "sha256": "537555befe2497fa309b7a70c7c07e7073635b8478a10aef228bbcef8127f072"
+    },
+    {
+      "release": "forever-highland-dev",
+      "items": 723,
+      "placements": 1699,
+      "sha256": "3c013a3904d7d94dddf83a980208a346f853598f7bcca02c27cfb1a6135c89b4"
+    },
+    {
+      "release": "forever-utility-dev",
+      "items": 742,
+      "placements": 1821,
+      "sha256": "bd3428c1536f6b0fcde16dfef20abb744615aac907ef4e40a6642f20714e3523"
+    },
+    {
+      "release": "forever-utility-extra-dev",
+      "items": 750,
+      "placements": 1888,
+      "sha256": "45a5bdd14effd76ca29ce7391b9ba6cddfd7329b1eff52e104204b3fdcf5e214"
+    },
+    {
+      "release": "forever-justice-dev",
+      "items": 751,
+      "placements": 1894,
+      "sha256": "a192517b7dc28c8ba99faa4ac59729189da5393af3fe6a71023fff180ce6bedf"
+    },
+    {
+      "release": "forever-silksand-dev",
+      "items": 752,
+      "placements": 1898,
+      "sha256": "1778ba2c3a4a8d654981e6ea12a46ec1b5ac229b16facb2ae003ee628e191e9f"
+    },
+    {
+      "release": "forever-dalrend-dev",
+      "items": 754,
+      "placements": 1905,
+      "sha256": "a28b2e8ab678b997c5ff1a65df55f130fc072ccef16b52293e44b49d0019474d"
+    },
+    {
+      "release": "forever-loksey-dev",
+      "items": 755,
+      "placements": 1907,
+      "sha256": "69ff329e6e5357a0f8127f2a1dd67121e1e1d462226291a08564653cf717908a"
+    },
+    {
+      "release": "forever-skills-dev",
+      "items": 762,
+      "placements": 1944,
+      "sha256": "849b8f43584ea958dc6b215d22a764637ec61161baaf1af4c6a3412acc29f2d1"
+    },
+    {
+      "release": "forever-expertise-dev",
+      "items": 764,
+      "placements": 1946,
+      "sha256": "b82dc7a2c6a51773602987dc1c21c4f6d657aae53a3a545d76cf53c3c25b3a07"
+    },
+    {
+      "release": "forever-ironweave-dev",
+      "items": 768,
+      "placements": 1958,
+      "sha256": "45f190c67d49f0d2c2b343ef8585fa645821d88cfdc1870421cbc7f3890915c4"
+    },
+    {
+      "release": "forever-stoneflower-dev",
+      "items": 769,
+      "placements": 1962,
+      "sha256": "fe75d02824472dba093f8ec18fdbbe6a2d937fc8f16b60d74909039915a18a10"
+    },
+    {
+      "release": "forever-dire-offhand-dev",
+      "items": 770,
+      "placements": 1966,
+      "sha256": "613be812259c0279773e86388a0bd573203132c5a0c2e71315e47ea841969ef4"
+    },
+    {
+      "release": "forever-trueaim-dev",
+      "items": 771,
+      "placements": 1968,
+      "sha256": "e82986e7f0e09a2f7d4c28026a94ba8db61dea5d336bceec72dadcd906c45196"
+    },
+    {
+      "release": "forever-stationary-dev",
+      "items": 775,
+      "placements": 1995,
+      "sha256": "eb19e8773db04d237429db1ac9ce4546895db77b301117b67bb7a2cc48621bd8"
+    },
+    {
+      "release": "forever-mainhand-dev",
+      "items": 802,
+      "placements": 2072,
+      "sha256": "2f88eba23b00508b297963ec62db50606c19f30db8a504d6032986080e0f3a98"
+    },
+    {
+      "release": "forever-reactive-dev",
+      "items": 805,
+      "placements": 2077,
+      "sha256": "c9b03c4e1e5d378a2b3b499a16e060d0f80ebec771abb8e8de87e6e3c9c97cf1"
+    },
+    {
+      "release": "forever-wind-dev",
+      "items": 806,
+      "placements": 2082,
+      "sha256": "acb3efc18217fd207ba38f8479f51e77c865950770a9fda3befd1be8637ff03c"
+    },
+    {
+      "release": "forever-defensive-dev",
+      "items": 810,
+      "placements": 2121,
+      "sha256": "6a3c1c5d4a3d895dc6be6393c1882df89e1deb2dbb31b56ac034b460dc7d0487"
+    },
+    {
+      "release": "forever-swine-dev",
+      "items": 811,
+      "placements": 2127,
+      "sha256": "63468d8eff1848895c1bb6968faf5e6da2b7e92a364ee0d057a9e99e80943ed1"
+    },
+    {
+      "release": "forever-trigger-dev",
+      "items": 826,
+      "placements": 2160,
+      "sha256": "d9c58e131c1f85a7064cd700fb9f1c1d16f7c7b49f60b7f16675fa72e8f805e7"
+    },
+    {
+      "release": "forever-shots-dev",
+      "items": 831,
+      "placements": 2172,
+      "sha256": "1a7b1b5e31548aa4e0b3a05e7fd40a15cc20dd4d75eb8b4cd52165fa77606c7e"
+    },
+    {
+      "release": "forever-hybrid-dev",
+      "items": 835,
+      "placements": 2186,
+      "sha256": "05b5af62a95c0b0058ba7e01441659c421d3e81277b767b56d28cd03fa10dcb5"
+    },
+    {
+      "release": "forever-shields-dev",
+      "items": 839,
+      "placements": 2190,
+      "sha256": "51103c033cfbe46ef393cfacdd942286ad2c8e5c6373e66465eeb5c4659e0064"
+    },
+    {
+      "release": "forever-relics-dev",
+      "items": 844,
+      "placements": 2195,
+      "sha256": "7b6de7c111f582601cbd1dff360334508836e8f276dd88a887f14c4922a50896"
+    },
+    {
+      "release": "forever-dispels-dev",
+      "items": 848,
+      "placements": 2243,
+      "sha256": "209c69429767f675c2d44a49b70f1b5d95d819a66b95b36c75aa4429d1735993"
+    },
+    {
+      "release": "forever-rod-dev",
+      "items": 851,
+      "placements": 2249,
+      "sha256": "068aa334da5806cc0cb8683758196ab03622520d190fcb3a1a98c27cb780ece8"
+    },
+    {
+      "release": "forever-axes-dev",
+      "items": 855,
+      "placements": 2267,
+      "sha256": "75379cbab2378928ccebfd13109d7d113e0e71870e98c8838b797e9580322fe5"
+    },
+    {
+      "release": "forever-trinkets-dev",
+      "items": 858,
+      "placements": 2293,
+      "sha256": "021d4b2d29b52a74006502cacea589fcdc9326015f6d7f53ed228dbf6701d2a3"
+    },
+    {
+      "release": "forever-survival-dev",
+      "items": 861,
+      "placements": 2319,
+      "sha256": "3ed0b2b7b751a1a7f3ab3850ded13813e1927b8a082542a948ad770301609da6"
+    },
+    {
+      "release": "forever-active-dev",
+      "items": 865,
+      "placements": 2329,
+      "sha256": "01753ff321be58391677cfc23e9c47b649578e65ca2e001ba21f68dabfc34ada"
+    },
+    {
+      "release": "forever-lash-dev",
+      "items": 866,
+      "placements": 2330,
+      "sha256": "43162f783b29635aa3fc4e15e39b4f3d009f29608300c32ace720bddf9484b43"
+    },
+    {
+      "release": "forever-force-dev",
+      "items": 867,
+      "placements": 2331,
+      "sha256": "48817a95753ec78783753084a3fe1d33dbae62e933eb00625cda9fe1b30d6c0a"
+    },
+    {
+      "release": "forever-crowd-dev",
+      "items": 871,
+      "placements": 2403,
+      "sha256": "6128e7aa968d34d54f75fa40473ec08d30994dc3aa75be1ccda53c69f10f2394"
+    },
+    {
+      "release": "forever-defense-pools-dev",
+      "items": 875,
+      "placements": 2415,
+      "sha256": "7059059e1c8e78b974cec4ed92e5726d7861f87e8a9be2b63713b1897b759e47"
+    },
+    {
+      "release": "forever-batch-release-dev",
+      "items": 919,
+      "placements": 2467,
+      "sha256": "a9c448ceb48cb3fca1a990b21b737643600ef78ebb979e9b4477cc3ff6375663"
+    }
+  ],
+  "mixed": {
+    "268": {
+      "WRIST": 251135,
+      "FEET": 251153
+    },
+    "581": {
+      "WRIST": 251135
+    }
+  },
+  "roster": [
+    {
+      "spec": 66,
+      "options": 5,
+      "independent": 42,
+      "service": 21,
+      "accepted": {
+        "FEET": 193728,
+        "WRIST": 159425
+      },
+      "searchLimited": true
+    },
+    {
+      "spec": 73,
+      "options": 4,
+      "independent": 35,
+      "service": 21,
+      "accepted": {
+        "FEET": 193728,
+        "WRIST": 159425
+      },
+      "searchLimited": true
+    },
+    {
+      "spec": 104,
+      "options": 7,
+      "independent": 56,
+      "service": 21,
+      "accepted": {
+        "FEET": 159327,
+        "WRIST": 251135
+      },
+      "searchLimited": true
+    },
+    {
+      "spec": 250,
+      "options": 7,
+      "independent": 56,
+      "service": 21,
+      "accepted": {
+        "FEET": 193728,
+        "WRIST": 159425
+      },
+      "searchLimited": true
+    }
+  ],
+  "load": [
+    {
+      "spec": 268,
+      "options": 34,
+      "slots": 11,
+      "attempted": 14,
+      "accepted": {
+        "WAIST": 251235,
+        "LEGS": 251198,
+        "CHEST": 193764,
+        "SHOULDER": 251146,
+        "FINGER_1": 162544,
+        "HANDS": 159337,
+        "WRIST": 251135,
+        "FEET": 251153,
+        "BACK": 268253
+      },
+      "executions": 105,
+      "elapsedMs": 304058,
+      "peak": 2,
+      "saved": 0,
+      "optimized": 105,
+      "optimizedMs": 252803
+    },
+    {
+      "spec": 581,
+      "options": 58,
+      "slots": 13,
+      "attempted": 36,
+      "accepted": {
+        "HEAD": 193751,
+        "LEGS": 251198,
+        "WRIST": 251135,
+        "WAIST": 251235,
+        "HANDS": 159337,
+        "MAIN_HAND": 158714
+      },
+      "executions": 259,
+      "elapsedMs": 552739,
+      "peak": 2,
+      "saved": 65,
+      "optimized": 194,
+      "optimizedMs": 407182
+    }
+  ],
+  "healerRoutes": {
+    "counts": {
+      "baseline": 55,
+      "listed": 30
+    },
+    "sha256": {
+      "healer-swaps": "4098b02954bf852711f4e0ebb975325b4d5dcfa28f5ede38387369f536e666ad",
+      "healer-routes": "4fbbc1a73ab40d5efba14269b9c48b960fe4a0efcc2bcd98c06565c599ffec51",
+      "conditions": "3a736657b900e59010fd3af4eca4be99e6a89e16af257467ba4d139d4ce5c5c3",
+      "echo": "44b2e8d4f6f50fdaab3b1e29474714f9f4be59676330fd5d2ac9ecd3e020a0a9"
+    }
+  },
+  "queue": {
+    "four": [
+      {
+        "spec": 250,
+        "waitMs": 2,
+        "elapsedMs": 407269,
+        "calls": 128,
+        "matched": 2,
+        "accepted": {
+          "HEAD": 239050,
+          "FEET": 193728,
+          "FINGER_1": 251148,
+          "WRIST": 159425,
+          "FINGER_2": 251148,
+          "WAIST": 159442,
+          "HANDS": 251221,
+          "SHOULDER": 271472
+        },
+        "responses": {
+          "catalog_200": 485,
+          "blizzard_200": 69,
+          "other_200": 5,
+          "fights_201": 128
+        },
+        "limited": true
+      },
+      {
+        "spec": 104,
+        "waitMs": 0,
+        "elapsedMs": 300413,
+        "calls": 98,
+        "matched": 2,
+        "accepted": {
+          "FEET": 159327,
+          "FINGER_1": 251148,
+          "FINGER_2": 251148,
+          "LEGS": 251198,
+          "HEAD": 193751,
+          "WAIST": 251235,
+          "CHEST": 251226,
+          "MAIN_HAND": 251192,
+          "SHOULDER": 251146,
+          "HANDS": 271529,
+          "BACK": 193763,
+          "WRIST": 251135
+        },
+        "responses": {
+          "catalog_200": 485,
+          "other_200": 12,
+          "blizzard_200": 75,
+          "fights_201": 98
+        },
+        "limited": true
+      },
+      {
+        "spec": 66,
+        "waitMs": 300409,
+        "elapsedMs": 257042,
+        "calls": 98,
+        "matched": 2,
+        "accepted": {
+          "LEGS": 159435,
+          "FEET": 193728,
+          "HEAD": 239050,
+          "SHOULDER": 239051,
+          "CHEST": 273787,
+          "HANDS": 251221,
+          "WAIST": 159442,
+          "FINGER_1": 251148,
+          "WRIST": 159425,
+          "OFF_HAND": 193754,
+          "BACK": 268253,
+          "MAIN_HAND": 158373
+        },
+        "responses": {
+          "catalog_200": 489,
+          "blizzard_200": 19,
+          "other_200": 5,
+          "fights_201": 98
+        },
+        "limited": true
+      },
+      {
+        "spec": 73,
+        "waitMs": 407250,
+        "elapsedMs": 201623,
+        "calls": 98,
+        "matched": 2,
+        "accepted": {
+          "FINGER_1": 251148,
+          "CHEST": 273787,
+          "WAIST": 159442,
+          "LEGS": 271455,
+          "HEAD": 239050,
+          "FEET": 193728,
+          "HANDS": 251221,
+          "SHOULDER": 239051,
+          "FINGER_2": 251148,
+          "WRIST": 159425,
+          "OFF_HAND": 193754,
+          "BACK": 268248
+        },
+        "responses": {
+          "catalog_200": 489,
+          "blizzard_200": 7,
+          "other_200": 5,
+          "fights_201": 98
+        },
+        "limited": true
+      }
+    ]
+  },
+  "reserved": {
+    "pair": [
+      {
+        "spec": 268,
+        "waitMs": 8,
+        "elapsedMs": 292722,
+        "calls": 105,
+        "matched": 14,
+        "accepted": {
+          "WAIST": 251235,
+          "LEGS": 251198,
+          "CHEST": 193764,
+          "SHOULDER": 251146,
+          "FINGER_1": 162544,
+          "HANDS": 159337,
+          "WRIST": 251135,
+          "FEET": 251153,
+          "BACK": 268253
+        },
+        "responses": {
+          "catalog_200": 487,
+          "other_200": 12,
+          "blizzard_200": 93,
+          "fights_201": 105
+        },
+        "limited": true
+      },
+      {
+        "spec": 581,
+        "waitMs": 292723,
+        "elapsedMs": 401690,
+        "calls": 180,
+        "matched": 36,
+        "accepted": {
+          "HEAD": 193751,
+          "LEGS": 251198,
+          "WRIST": 251135,
+          "WAIST": 251235,
+          "HANDS": 159337,
+          "MAIN_HAND": 158714
+        },
+        "responses": {
+          "catalog_200": 487,
+          "blizzard_200": 10,
+          "other_200": 5,
+          "fights_201": 180
+        },
+        "limited": true
+      }
+    ],
+    "four": [
+      {
+        "spec": 250,
+        "waitMs": 32,
+        "elapsedMs": 265354,
+        "calls": 124,
+        "matched": 2,
+        "accepted": {
+          "HEAD": 239050,
+          "FEET": 193728,
+          "FINGER_1": 251148,
+          "WRIST": 159425,
+          "FINGER_2": 251148,
+          "WAIST": 159442,
+          "HANDS": 251221,
+          "SHOULDER": 271472
+        },
+        "responses": {
+          "catalog_200": 485,
+          "other_200": 12,
+          "blizzard_200": 89,
+          "fights_201": 124
+        },
+        "limited": true,
+        "previousMatches": 28
+      },
+      {
+        "spec": 104,
+        "waitMs": 265378,
+        "elapsedMs": 156220,
+        "calls": 98,
+        "matched": 2,
+        "accepted": {
+          "FEET": 159327,
+          "FINGER_1": 251148,
+          "FINGER_2": 251148,
+          "LEGS": 251198,
+          "HEAD": 193751,
+          "WAIST": 251235,
+          "CHEST": 251226,
+          "MAIN_HAND": 251192,
+          "SHOULDER": 251146,
+          "HANDS": 271529,
+          "BACK": 193763,
+          "WRIST": 251135
+        },
+        "responses": {
+          "catalog_200": 485,
+          "blizzard_200": 51,
+          "other_200": 5,
+          "fights_201": 98
+        },
+        "limited": true,
+        "previousMatches": 13
+      },
+      {
+        "spec": 66,
+        "waitMs": 421581,
+        "elapsedMs": 139479,
+        "calls": 98,
+        "matched": 2,
+        "accepted": {
+          "LEGS": 159435,
+          "FEET": 193728,
+          "HEAD": 239050,
+          "SHOULDER": 239051,
+          "CHEST": 273787,
+          "HANDS": 251221,
+          "WAIST": 159442,
+          "FINGER_1": 251148,
+          "WRIST": 159425,
+          "OFF_HAND": 193754,
+          "BACK": 268253,
+          "MAIN_HAND": 158373
+        },
+        "responses": {
+          "catalog_200": 489,
+          "blizzard_200": 19,
+          "other_200": 5,
+          "fights_201": 98
+        },
+        "limited": true,
+        "previousMatches": 13
+      },
+      {
+        "spec": 73,
+        "waitMs": 561058,
+        "elapsedMs": 125978,
+        "calls": 98,
+        "matched": 2,
+        "accepted": {
+          "FINGER_1": 251148,
+          "CHEST": 273787,
+          "WAIST": 159442,
+          "LEGS": 271455,
+          "HEAD": 239050,
+          "FEET": 193728,
+          "HANDS": 251221,
+          "SHOULDER": 239051,
+          "FINGER_2": 251148,
+          "WRIST": 159425,
+          "OFF_HAND": 193754,
+          "BACK": 268248
+        },
+        "responses": {
+          "catalog_200": 489,
+          "blizzard_200": 7,
+          "other_200": 5,
+          "fights_201": 98
+        },
+        "limited": true,
+        "previousMatches": 13
+      }
+    ]
+  },
+  "latestSmoke": {
+    "checkedAt": "2026-12-09T14:55:34.586324+00:00",
+    "origin": "https://dev.wowarcana.com",
+    "status": {
+      "/ru/wow/characters": 200,
+      "/wow/characters": 200,
+      "/ru/wow/forever/auction": 200,
+      "/wow/forever/auction": 200,
+      "/api/wow/gear-progress anonymous": 401,
+      "/api/wow/gear-progress cross origin": 403,
+      "/api/wow/gear-inventory?character=qa anonymous": 401,
+      "/api/wow/gear-inventory?character=qa cross origin": 403
+    },
+    "guestSaved": 0,
+    "locations": 31,
+    "unverifiedRaidRequest": 400,
+    "web": "healthy",
+    "webImage": "wowarcana-dev-web:97e4b5a69",
+    "simulation": "healthy",
+    "simulationImage": "wowarcana-dev-sim:0d4d04f93",
+    "forever-market": "healthy",
+    "api": "healthy",
+    "postgres": "healthy",
+    "edge": "healthy",
+    "foreverWorker": "97e4b5a693337d2ae1b63bd9c90c7d1a77a068ae"
+  },
+  "smoke": {
+    "checkedAt": "2026-12-09T01:04:29.529221+00:00",
+    "origin": "https://dev.wowarcana.com",
+    "status": {
+      "/ru/wow/characters": 200,
+      "/wow/characters": 200,
+      "/ru/wow/forever/auction": 200,
+      "/wow/forever/auction": 200,
+      "/api/wow/gear-progress anonymous": 401,
+      "/api/wow/gear-progress cross origin": 403,
+      "/api/wow/gear-inventory?character=qa anonymous": 401,
+      "/api/wow/gear-inventory?character=qa cross origin": 403
+    },
+    "guestSaved": 0,
+    "locations": 31,
+    "unverifiedRaidRequest": 400,
+    "web": "healthy",
+    "webImage": "wowarcana-dev-web:3deb9e7d0",
+    "simulation": "healthy",
+    "simulationImage": "wowarcana-dev-sim:0d4d04f93",
+    "forever-market": "healthy",
+    "api": "healthy",
+    "postgres": "healthy",
+    "edge": "healthy",
+    "foreverWorker": "a02a3c96a3c40d243e02f93f483105d9a716e123"
+  },
+  "scope": "Archived measurements at their respective releases. Not a full fresh sweep or an in-game validation."
+}

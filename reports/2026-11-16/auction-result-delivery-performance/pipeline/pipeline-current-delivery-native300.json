@@ -1,0 +1,4484 @@
+{
+  "scope": "Actual component run loop (no DOM), Client, Policy, Jobs, Runner, Planner and durable checkpoints. Synthetic upstream/native facts and explicit timer/HTTP boundaries. No account, native process or external request.",
+  "version": "current",
+  "baselineRef": "b0a977b96dac1f005a5bcd2ee0fb48b8fe4c8463",
+  "sourceHashes": {
+    "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+    "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+    "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+    "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+    "jobs": "c10d06ac2b312d2b1db0ade9a1615dbfe76f3003b09a67191c3eccd5939d855b",
+    "client": "35e641dcbab09b636b5d875197906490913bbf17bd023ef1a8051dcee998d56b"
+  },
+  "sharedImports": {
+    "auctionGearPersistence.ts": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d",
+    "auctionGearRunPolicy.ts": "e8a7cd2c0c8dcdafe44261008897f3083941a04a94f13fdf9de7a90019c5f016"
+  },
+  "fixture": {
+    "delays": {
+      "clientRttMs": 10,
+      "healthMs": 5,
+      "nativeMs": 300,
+      "metadataMs": 15,
+      "ownershipMs": 15,
+      "armoryMs": 25,
+      "marketMs": 25
+    },
+    "distinctItems": 24,
+    "slots": [
+      "WRIST"
+    ],
+    "baselineDps": 1000
+  },
+  "summary": [
+    {
+      "kind": "quick",
+      "repeats": 3,
+      "medianTotalMs": 5686.028298,
+      "medianFirstComparisonMs": 759.485184000001,
+      "medianFirstLoadoutMs": 4125.417547,
+      "medianPollSleepMs": 0,
+      "posts": [
+        4,
+        4,
+        4
+      ],
+      "polls": [
+        22,
+        22,
+        22
+      ],
+      "healthProbes": [
+        2,
+        2,
+        2
+      ],
+      "nativeCalls": [
+        25,
+        25,
+        25
+      ],
+      "verifiedItems": [
+        24,
+        24,
+        24
+      ],
+      "exhaustiveComplete": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "kind": "full",
+      "repeats": 3,
+      "medianTotalMs": 4796.289507000001,
+      "medianFirstComparisonMs": 761.3422580000006,
+      "medianFirstLoadoutMs": 4796.1831109999985,
+      "medianPollSleepMs": 0,
+      "posts": [
+        5,
+        5,
+        5
+      ],
+      "polls": [
+        20,
+        20,
+        20
+      ],
+      "healthProbes": [
+        3,
+        3,
+        3
+      ],
+      "nativeCalls": [
+        25,
+        25,
+        25
+      ],
+      "verifiedItems": [
+        24,
+        24,
+        24
+      ],
+      "exhaustiveComplete": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "version": "current",
+      "kind": "quick",
+      "repeat": 0,
+      "totalMs": 5757.999204,
+      "transport": {
+        "responseBytes": 318551,
+        "getBytes": 317503,
+        "postBytes": 1048,
+        "changedGets": 22,
+        "unchangedGets": 0
+      },
+      "firstServerCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstClientCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstServerComparisonMs": 803.2558280000001,
+      "firstClientComparisonMs": 809.8698629999999,
+      "firstServerLoadoutMs": 4188.34633,
+      "firstClientLoadoutMs": 4200.60742,
+      "firstComparisonDeliveryLagMs": 6.614034999999831,
+      "phases": {
+        "ownership": {
+          "calls": 4,
+          "totalMs": 59.703441000000566
+        },
+        "armory": {
+          "calls": 4,
+          "totalMs": 101.24424099999987
+        },
+        "ownedHttpWait": {
+          "calls": 22,
+          "totalMs": 5362.798907
+        },
+        "market": {
+          "calls": 4,
+          "totalMs": 101.92552299999988
+        },
+        "metadata": {
+          "calls": 4,
+          "totalMs": 61.71785799999975
+        },
+        "nativeFixture": {
+          "calls": 25,
+          "totalMs": 7515.823982999999
+        },
+        "verification": {
+          "calls": 3,
+          "totalMs": 136.56460899999956
+        },
+        "searchDurableFlush": {
+          "calls": 3,
+          "totalMs": 10.41450099999929
+        },
+        "health": {
+          "calls": 2,
+          "totalMs": 11.07864600000039
+        }
+      },
+      "serialization": {
+        "calls": 49,
+        "bytes": 1504048,
+        "ms": 13.532410999999229
+      },
+      "postCount": 4,
+      "pollCount": 22,
+      "interJobGaps": [
+        14.649675000000116,
+        13.541106000000127,
+        7.381003999999848
+      ],
+      "completedDeliveryTails": [
+        13.794409000000087,
+        13.1974909999999,
+        6.721349000000373,
+        16.037437999999383
+      ],
+      "clientContinuationDispatchMs": [
+        0.8552660000000287,
+        0.34361500000022716,
+        0.659654999999475
+      ],
+      "fixtureSetupBeforePostMs": 50.112926000000016,
+      "postToDoneMs": 5707.886278,
+      "postToFirstComparisonMs": 759.7569369999999,
+      "postToFirstLoadoutMs": 4150.4944940000005,
+      "turns": [
+        {
+          "action": "search",
+          "postSentMs": 50.112926000000016,
+          "requestAtMs": 55.45146199999999,
+          "publications": [
+            {
+              "atMs": 495.82421499999987,
+              "kind": "search"
+            },
+            {
+              "atMs": 803.2558280000001,
+              "kind": "search"
+            },
+            {
+              "atMs": 1111.7170809999998,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 63.674080000000004,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 1115.504629,
+          "serverCompletedMs": 1117.0379779999998,
+          "clientObservedCompletedMs": 1130.832387,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.5992570000000796,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1055.3729170000001,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 5698.26188,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 1131.687653,
+          "requestAtMs": 1136.92639,
+          "publications": [
+            {
+              "atMs": 1191.4403499999999,
+              "kind": "search"
+            },
+            {
+              "atMs": 2449.217007,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 1145.457257,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 2452.265708,
+          "serverCompletedMs": 2453.736371,
+          "clientObservedCompletedMs": 2466.933862,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.09480600000006234,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1309.6898700000002,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 4615.54467,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 2467.277477,
+          "requestAtMs": 2472.551865,
+          "publications": [
+            {
+              "atMs": 2524.178307,
+              "kind": "search"
+            },
+            {
+              "atMs": 3769.2723619999997,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 2478.959893,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 3779.120839,
+          "serverCompletedMs": 3783.2255379999997,
+          "clientObservedCompletedMs": 3789.946887,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.09517400000004272,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1305.6941220000003,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 3282.042523,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "assemble",
+          "postSentMs": 3790.6065419999995,
+          "requestAtMs": 3795.9980050000004,
+          "publications": [
+            {
+              "atMs": 3865.0049010000002,
+              "kind": "search"
+            },
+            {
+              "atMs": 4188.34633,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 4499.641097,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 4810.267686,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5119.049827,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5429.759006,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5739.635098,
+              "kind": "assembly"
+            }
+          ],
+          "taskStartMs": 3812.5701419999996,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 5740.100893,
+          "serverCompletedMs": 5741.678931,
+          "clientObservedCompletedMs": 5757.716369,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.14386199999989913,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1932.2492149999998,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 1950.1508489999997,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "action": "search",
+          "atMs": 55.45146199999999
+        },
+        {
+          "method": "GET",
+          "atMs": 79.72231399999987,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 497.1209449999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 804.0526709999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1112.5399750000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1124.3477629999998,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 1136.92639
+        },
+        {
+          "method": "GET",
+          "atMs": 1157.5673969999998,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1192.2716380000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2450.073487,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2461.142746,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 2472.551865
+        },
+        {
+          "method": "GET",
+          "atMs": 2490.322428,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2524.852118,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3770.560343,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3783.472186,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "assemble",
+          "atMs": 3795.9980050000004
+        },
+        {
+          "method": "GET",
+          "atMs": 3823.903558,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3872.982406,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4193.234951,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4501.960668,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4812.158901,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5120.853316,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5431.362809,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5739.992134,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5751.537911,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        }
+      ],
+      "orchestration": {
+        "kind": "quick",
+        "phase": "done",
+        "startedAt": 1794864656323,
+        "searchTurns": 3,
+        "assemblyTurns": 1,
+        "lastCompletedJobId": "[redacted]"
+      },
+      "runnerDiagnostics": {
+        "discovery": 77.1862530000003,
+        "queue": 0,
+        "compute": null,
+        "workerQueue": null,
+        "simulation": 7524.277050999999,
+        "candidates": 24,
+        "simulations": 25,
+        "task": 0,
+        "aborts": 0,
+        "timeouts": 0,
+        "steps": 4,
+        "cacheHits": 42,
+        "errors": 0,
+        "comparisons": 18,
+        "firstComparisonMs": 737.8209399999998,
+        "totalMs": 5695.937264,
+        "activeStepMs": 5358.120498,
+        "stepDurations": [
+          {
+            "kind": "search",
+            "durationMs": 961.6978119999999
+          },
+          {
+            "kind": "search",
+            "durationMs": 1262.069101
+          },
+          {
+            "kind": "search",
+            "durationMs": 1256.1854430000003
+          },
+          {
+            "kind": "assembly",
+            "durationMs": 1878.1681419999995
+          }
+        ],
+        "stages": {
+          "ownership": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 59.98038899999892,
+            "wallMs": 59.98038899999892
+          },
+          "armory": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 101.42196999999987,
+            "wallMs": 101.42196999999987
+          },
+          "market": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 102.14857400000005,
+            "wallMs": 102.14857400000005
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.16103799999996227,
+            "wallMs": 0.16103799999996227
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.09644200000002456,
+            "wallMs": 0.09644200000002456
+          },
+          "catalog": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.1588219999998728,
+            "wallMs": 0.1588219999998728
+          },
+          "details": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.0761779999997998,
+            "wallMs": 0.0761779999997998
+          },
+          "references": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.20235000000025138,
+            "wallMs": 0.20235000000025138
+          },
+          "variants": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 61.99906100000044,
+            "wallMs": 61.99906100000044
+          },
+          "search": {
+            "calls": 11,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3337.2681839999996,
+            "wallMs": 3337.2681839999996
+          },
+          "checkpoint": {
+            "calls": 18,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 74.34298700000045,
+            "wallMs": 74.34298700000045
+          },
+          "capacity": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 12.151843000000099,
+            "wallMs": 12.151843000000099
+          },
+          "assembly": {
+            "calls": 6,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1829.444747999999,
+            "wallMs": 1829.444747999999
+          }
+        }
+      },
+      "verifiedItems": 24,
+      "offeredItems": 24,
+      "exhaustiveComplete": true,
+      "finalItems": [
+        [
+          90023,
+          1240,
+          "upgrade"
+        ],
+        [
+          90022,
+          1230,
+          "upgrade"
+        ],
+        [
+          90021,
+          1220,
+          "upgrade"
+        ],
+        [
+          90020,
+          1210,
+          "upgrade"
+        ],
+        [
+          90019,
+          1200,
+          "upgrade"
+        ],
+        [
+          90018,
+          1190,
+          "upgrade"
+        ],
+        [
+          90017,
+          1180,
+          "upgrade"
+        ],
+        [
+          90016,
+          1170,
+          "upgrade"
+        ],
+        [
+          90015,
+          1160,
+          "upgrade"
+        ],
+        [
+          90014,
+          1150,
+          "upgrade"
+        ],
+        [
+          90013,
+          1140,
+          "upgrade"
+        ],
+        [
+          90012,
+          1130,
+          "upgrade"
+        ],
+        [
+          90011,
+          1120,
+          "upgrade"
+        ],
+        [
+          90010,
+          1110,
+          "upgrade"
+        ],
+        [
+          90009,
+          1100,
+          "upgrade"
+        ],
+        [
+          90008,
+          1090,
+          "upgrade"
+        ],
+        [
+          90007,
+          1080,
+          "upgrade"
+        ],
+        [
+          90006,
+          1070,
+          "upgrade"
+        ],
+        [
+          90005,
+          1060,
+          "upgrade"
+        ],
+        [
+          90004,
+          1050,
+          "upgrade"
+        ],
+        [
+          90003,
+          1040,
+          "upgrade"
+        ],
+        [
+          90002,
+          1030,
+          "upgrade"
+        ],
+        [
+          90001,
+          1020,
+          "upgrade"
+        ],
+        [
+          90000,
+          1010,
+          "upgrade"
+        ]
+      ],
+      "selectedItems": [
+        [
+          90023,
+          "auction:1908d4d30f07664cc2010eb4b26c7912",
+          "WRIST"
+        ]
+      ],
+      "nativeCalls": 25,
+      "workerRequestPrecision": {
+        "actionListMode": "native",
+        "iterations": 1000,
+        "dpsError": 1,
+        "confidence": 95
+      }
+    },
+    {
+      "version": "current",
+      "kind": "quick",
+      "repeat": 1,
+      "totalMs": 5686.028298,
+      "transport": {
+        "responseBytes": 318551,
+        "getBytes": 317503,
+        "postBytes": 1048,
+        "changedGets": 22,
+        "unchangedGets": 0
+      },
+      "firstServerCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstClientCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstServerComparisonMs": 752.5592859999997,
+      "firstClientComparisonMs": 758.9130559999994,
+      "firstServerLoadoutMs": 4118.0475830000005,
+      "firstClientLoadoutMs": 4125.417547,
+      "firstComparisonDeliveryLagMs": 6.353769999999713,
+      "phases": {
+        "ownership": {
+          "calls": 4,
+          "totalMs": 60.151639999999134
+        },
+        "ownedHttpWait": {
+          "calls": 22,
+          "totalMs": 5323.640360999998
+        },
+        "armory": {
+          "calls": 4,
+          "totalMs": 100.25584399999843
+        },
+        "market": {
+          "calls": 4,
+          "totalMs": 100.27551399999902
+        },
+        "metadata": {
+          "calls": 4,
+          "totalMs": 63.456779999999526
+        },
+        "nativeFixture": {
+          "calls": 25,
+          "totalMs": 7519.494692999993
+        },
+        "verification": {
+          "calls": 3,
+          "totalMs": 140.8118910000012
+        },
+        "searchDurableFlush": {
+          "calls": 3,
+          "totalMs": 16.19473299999845
+        },
+        "health": {
+          "calls": 2,
+          "totalMs": 11.45650999999998
+        }
+      },
+      "serialization": {
+        "calls": 49,
+        "bytes": 1504050,
+        "ms": 14.864156999999977
+      },
+      "postCount": 4,
+      "pollCount": 22,
+      "interJobGaps": [
+        6.429979999999887,
+        12.155142999999953,
+        14.29918600000019
+      ],
+      "completedDeliveryTails": [
+        5.992543999999725,
+        11.879689999999755,
+        13.915563000000475,
+        17.224339999998847
+      ],
+      "clientContinuationDispatchMs": [
+        0.4374360000001616,
+        0.2754530000001978,
+        0.38362299999971583
+      ],
+      "fixtureSetupBeforePostMs": 40.30082200000015,
+      "postToDoneMs": 5645.727476,
+      "postToFirstComparisonMs": 718.6122339999993,
+      "postToFirstLoadoutMs": 4085.116725,
+      "turns": [
+        {
+          "action": "search",
+          "postSentMs": 40.30082200000015,
+          "requestAtMs": 45.59961199999998,
+          "publications": [
+            {
+              "atMs": 446.6427469999999,
+              "kind": "search"
+            },
+            {
+              "atMs": 752.5592859999997,
+              "kind": "search"
+            },
+            {
+              "atMs": 1063.5525049999997,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 49.8970589999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 1072.3462519999994,
+          "serverCompletedMs": 1077.214586,
+          "clientObservedCompletedMs": 1083.2071299999998,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.12190800000007584,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1028.539519,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 5639.240108999999,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 1083.644566,
+          "requestAtMs": 1088.9052039999997,
+          "publications": [
+            {
+              "atMs": 1154.3716349999995,
+              "kind": "search"
+            },
+            {
+              "atMs": 2413.24896,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 1100.914796,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 2416.5503130000006,
+          "serverCompletedMs": 2418.8427810000003,
+          "clientObservedCompletedMs": 2430.722471,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.08970399999998335,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1320.6765609999993,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 4589.6796380000005,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 2430.9979240000002,
+          "requestAtMs": 2436.197874999999,
+          "publications": [
+            {
+              "atMs": 2487.6094789999997,
+              "kind": "search"
+            },
+            {
+              "atMs": 3728.2620899999993,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 2440.4831910000003,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 3732.003465999999,
+          "serverCompletedMs": 3733.841657,
+          "clientObservedCompletedMs": 3747.7572200000004,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.058900999998513726,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1294.3152390000014,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 3248.297553999999,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "assemble",
+          "postSentMs": 3748.140843,
+          "requestAtMs": 3753.3849180000007,
+          "publications": [
+            {
+              "atMs": 3805.815071,
+              "kind": "search"
+            },
+            {
+              "atMs": 4118.0475830000005,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 4428.537232,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 4737.243334,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5044.085318999999,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5355.708556999999,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5666.827268,
+              "kind": "assembly"
+            }
+          ],
+          "taskStartMs": 3758.6489219999994,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 5667.082369999999,
+          "serverCompletedMs": 5668.581739,
+          "clientObservedCompletedMs": 5685.806078999999,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.0938029999997525,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1911.2151910000011,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 1930.494971,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "action": "search",
+          "atMs": 45.59961199999998
+        },
+        {
+          "method": "GET",
+          "atMs": 61.306337999999414,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 447.7096729999994,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 753.1993000000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1064.1256039999998,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1077.5444969999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 1088.9052039999997
+        },
+        {
+          "method": "GET",
+          "atMs": 1112.1107270000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1154.9567579999994,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2414.2619139999997,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2424.9463380000007,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 2436.197874999999
+        },
+        {
+          "method": "GET",
+          "atMs": 2451.3154139999997,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2488.8052689999995,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3729.7416669999993,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3741.5947069999993,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "assemble",
+          "atMs": 3753.3849180000007
+        },
+        {
+          "method": "GET",
+          "atMs": 3769.844096,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3810.847836,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4119.452595,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4431.2905390000005,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4738.6971,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5045.526733,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5359.332761000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5666.98945,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5679.339933,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        }
+      ],
+      "orchestration": {
+        "kind": "quick",
+        "phase": "done",
+        "startedAt": 1794864662077,
+        "searchTurns": 3,
+        "assemblyTurns": 1,
+        "lastCompletedJobId": "[redacted]"
+      },
+      "runnerDiagnostics": {
+        "discovery": 75.58787200000006,
+        "queue": 0,
+        "compute": null,
+        "workerQueue": null,
+        "simulation": 7526.934684000005,
+        "candidates": 24,
+        "simulations": 25,
+        "task": 0,
+        "aborts": 0,
+        "timeouts": 0,
+        "steps": 4,
+        "cacheHits": 42,
+        "errors": 0,
+        "comparisons": 18,
+        "firstComparisonMs": 701.1572529999994,
+        "totalMs": 5637.885877999999,
+        "activeStepMs": 5325.5746770000005,
+        "stepDurations": [
+          {
+            "kind": "search",
+            "durationMs": 951.1742409999997
+          },
+          {
+            "kind": "search",
+            "durationMs": 1264.9448760000005
+          },
+          {
+            "kind": "search",
+            "durationMs": 1246.4256050000004
+          },
+          {
+            "kind": "assembly",
+            "durationMs": 1863.029955
+          }
+        ],
+        "stages": {
+          "ownership": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 60.21636000000126,
+            "wallMs": 60.21636000000126
+          },
+          "armory": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 100.33670000000075,
+            "wallMs": 100.33670000000075
+          },
+          "market": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 100.37921099999949,
+            "wallMs": 100.37921099999949
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.055818999999246444,
+            "wallMs": 0.055818999999246444
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.035357000000658445,
+            "wallMs": 0.035357000000658445
+          },
+          "catalog": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.036504999999124266,
+            "wallMs": 0.036504999999124266
+          },
+          "details": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.04173899999932473,
+            "wallMs": 0.04173899999932473
+          },
+          "references": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.1232399999998961,
+            "wallMs": 0.1232399999998961
+          },
+          "variants": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 63.60579499999858,
+            "wallMs": 63.60579499999858
+          },
+          "search": {
+            "calls": 11,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3331.995068999998,
+            "wallMs": 3331.995068999998
+          },
+          "checkpoint": {
+            "calls": 18,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 66.67380000000321,
+            "wallMs": 66.67380000000321
+          },
+          "capacity": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 11.935537000000295,
+            "wallMs": 11.935537000000295
+          },
+          "assembly": {
+            "calls": 6,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1822.4360119999965,
+            "wallMs": 1822.4360119999965
+          }
+        }
+      },
+      "verifiedItems": 24,
+      "offeredItems": 24,
+      "exhaustiveComplete": true,
+      "finalItems": [
+        [
+          90023,
+          1240,
+          "upgrade"
+        ],
+        [
+          90022,
+          1230,
+          "upgrade"
+        ],
+        [
+          90021,
+          1220,
+          "upgrade"
+        ],
+        [
+          90020,
+          1210,
+          "upgrade"
+        ],
+        [
+          90019,
+          1200,
+          "upgrade"
+        ],
+        [
+          90018,
+          1190,
+          "upgrade"
+        ],
+        [
+          90017,
+          1180,
+          "upgrade"
+        ],
+        [
+          90016,
+          1170,
+          "upgrade"
+        ],
+        [
+          90015,
+          1160,
+          "upgrade"
+        ],
+        [
+          90014,
+          1150,
+          "upgrade"
+        ],
+        [
+          90013,
+          1140,
+          "upgrade"
+        ],
+        [
+          90012,
+          1130,
+          "upgrade"
+        ],
+        [
+          90011,
+          1120,
+          "upgrade"
+        ],
+        [
+          90010,
+          1110,
+          "upgrade"
+        ],
+        [
+          90009,
+          1100,
+          "upgrade"
+        ],
+        [
+          90008,
+          1090,
+          "upgrade"
+        ],
+        [
+          90007,
+          1080,
+          "upgrade"
+        ],
+        [
+          90006,
+          1070,
+          "upgrade"
+        ],
+        [
+          90005,
+          1060,
+          "upgrade"
+        ],
+        [
+          90004,
+          1050,
+          "upgrade"
+        ],
+        [
+          90003,
+          1040,
+          "upgrade"
+        ],
+        [
+          90002,
+          1030,
+          "upgrade"
+        ],
+        [
+          90001,
+          1020,
+          "upgrade"
+        ],
+        [
+          90000,
+          1010,
+          "upgrade"
+        ]
+      ],
+      "selectedItems": [
+        [
+          90023,
+          "auction:1908d4d30f07664cc2010eb4b26c7912",
+          "WRIST"
+        ]
+      ],
+      "nativeCalls": 25,
+      "workerRequestPrecision": {
+        "actionListMode": "native",
+        "iterations": 1000,
+        "dpsError": 1,
+        "confidence": 95
+      }
+    },
+    {
+      "version": "current",
+      "kind": "quick",
+      "repeat": 2,
+      "totalMs": 5679.085971000002,
+      "transport": {
+        "responseBytes": 318551,
+        "getBytes": 317503,
+        "postBytes": 1048,
+        "changedGets": 22,
+        "unchangedGets": 0
+      },
+      "firstServerCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstClientCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstServerComparisonMs": 753.180260000001,
+      "firstClientComparisonMs": 759.485184000001,
+      "firstServerLoadoutMs": 4113.040158000002,
+      "firstClientLoadoutMs": 4121.920172,
+      "firstComparisonDeliveryLagMs": 6.304924000000028,
+      "phases": {
+        "ownership": {
+          "calls": 4,
+          "totalMs": 61.31484900000032
+        },
+        "ownedHttpWait": {
+          "calls": 22,
+          "totalMs": 5314.195706999997
+        },
+        "armory": {
+          "calls": 4,
+          "totalMs": 101.94171899999856
+        },
+        "market": {
+          "calls": 4,
+          "totalMs": 102.93374500000391
+        },
+        "metadata": {
+          "calls": 4,
+          "totalMs": 61.6002869999993
+        },
+        "nativeFixture": {
+          "calls": 25,
+          "totalMs": 7518.234866000004
+        },
+        "verification": {
+          "calls": 3,
+          "totalMs": 137.47086900000068
+        },
+        "searchDurableFlush": {
+          "calls": 3,
+          "totalMs": 10.235929000000397
+        },
+        "health": {
+          "calls": 2,
+          "totalMs": 10.901997000002666
+        }
+      },
+      "serialization": {
+        "calls": 49,
+        "bytes": 1504050,
+        "ms": 14.649159000002328
+      },
+      "postCount": 4,
+      "pollCount": 22,
+      "interJobGaps": [
+        13.769548000000214,
+        12.944486000000325,
+        13.57021000000168
+      ],
+      "completedDeliveryTails": [
+        12.92540800000097,
+        12.542144000000917,
+        13.293511000001672,
+        15.56835399999909
+      ],
+      "clientContinuationDispatchMs": [
+        0.8441399999992427,
+        0.40234199999940756,
+        0.2766990000000078
+      ],
+      "fixtureSetupBeforePostMs": 40.850650000000314,
+      "postToDoneMs": 5638.235321000002,
+      "postToFirstComparisonMs": 718.6345340000007,
+      "postToFirstLoadoutMs": 4081.069522,
+      "turns": [
+        {
+          "action": "search",
+          "postSentMs": 40.850650000000314,
+          "requestAtMs": 46.15946900000017,
+          "publications": [
+            {
+              "atMs": 446.10115100000075,
+              "kind": "search"
+            },
+            {
+              "atMs": 753.180260000001,
+              "kind": "search"
+            },
+            {
+              "atMs": 1062.9938650000004,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 49.860930000000735,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 1067.4990690000013,
+          "serverCompletedMs": 1070.149593,
+          "clientObservedCompletedMs": 1083.075001000001,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.09255500000108441,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1021.3549219999986,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 5632.216687,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 1083.9191410000003,
+          "requestAtMs": 1089.340169000001,
+          "publications": [
+            {
+              "atMs": 1146.9833640000015,
+              "kind": "search"
+            },
+            {
+              "atMs": 2409.1254200000003,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 1100.496688000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 2412.9071860000004,
+          "serverCompletedMs": 2416.3539390000005,
+          "clientObservedCompletedMs": 2428.8960830000015,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.15722099999948114,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1317.971533,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 4582.704117999998,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 2429.298425000001,
+          "requestAtMs": 2433.6719390000017,
+          "publications": [
+            {
+              "atMs": 2488.2284470000013,
+              "kind": "search"
+            },
+            {
+              "atMs": 3723.2915190000003,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 2439.897183000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 3726.2425760000006,
+          "serverCompletedMs": 3727.740769,
+          "clientObservedCompletedMs": 3741.0342800000017,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.08045499999934691,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1289.4229840000007,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 3242.677029000002,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "assemble",
+          "postSentMs": 3741.3109790000017,
+          "requestAtMs": 3746.581432000001,
+          "publications": [
+            {
+              "atMs": 3799.6131510000014,
+              "kind": "search"
+            },
+            {
+              "atMs": 4113.040158000002,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 4423.409881000001,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 4734.837766000002,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5043.146590000002,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5350.717774999999,
+              "kind": "assembly"
+            },
+            {
+              "atMs": 5660.727758999999,
+              "kind": "assembly"
+            }
+          ],
+          "taskStartMs": 3752.1247600000006,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 5661.074146000001,
+          "serverCompletedMs": 5663.305891000002,
+          "clientObservedCompletedMs": 5678.874245000001,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.0770699999993667,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1912.530863,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 1930.2472559999987,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "action": "search",
+          "atMs": 46.15946900000017
+        },
+        {
+          "method": "GET",
+          "atMs": 60.69450300000062,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 447.13204399999995,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 753.8035870000003,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1064.1704410000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1076.9024630000004,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 1089.340169000001
+        },
+        {
+          "method": "GET",
+          "atMs": 1112.129699000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1148.687328,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2410.437852000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2422.889637,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 2433.6719390000017
+        },
+        {
+          "method": "GET",
+          "atMs": 2451.181501000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2489.166413000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3724.052106000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3735.0862070000003,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "assemble",
+          "atMs": 3746.581432000001
+        },
+        {
+          "method": "GET",
+          "atMs": 3763.1576540000005,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3802.226356000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4115.4924660000015,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4425.541792000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4737.032228000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5044.326883,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5351.996009,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5660.956393000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 5672.593682000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        }
+      ],
+      "orchestration": {
+        "kind": "quick",
+        "phase": "done",
+        "startedAt": 1794864667766,
+        "searchTurns": 3,
+        "assemblyTurns": 1,
+        "lastCompletedJobId": "[redacted]"
+      },
+      "runnerDiagnostics": {
+        "discovery": 71.44056399999863,
+        "queue": 0,
+        "compute": null,
+        "workerQueue": null,
+        "simulation": 7525.0629850000005,
+        "candidates": 24,
+        "simulations": 25,
+        "task": 0,
+        "aborts": 0,
+        "timeouts": 0,
+        "steps": 4,
+        "cacheHits": 42,
+        "errors": 0,
+        "comparisons": 18,
+        "firstComparisonMs": 701.8845179999989,
+        "totalMs": 5631.086630999998,
+        "activeStepMs": 5317.153298000001,
+        "stepDurations": [
+          {
+            "kind": "search",
+            "durationMs": 947.2768159999996
+          },
+          {
+            "kind": "search",
+            "durationMs": 1267.325764000001
+          },
+          {
+            "kind": "search",
+            "durationMs": 1239.8304700000008
+          },
+          {
+            "kind": "assembly",
+            "durationMs": 1862.7202479999996
+          }
+        ],
+        "stages": {
+          "ownership": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 61.397124999997686,
+            "wallMs": 61.397124999997686
+          },
+          "armory": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 102.03036899999825,
+            "wallMs": 102.03036899999825
+          },
+          "market": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 103.06772000000092,
+            "wallMs": 103.06772000000092
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.07998499999848718,
+            "wallMs": 0.07998499999848718
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.04087299999991956,
+            "wallMs": 0.04087299999991956
+          },
+          "catalog": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.03669199999967532,
+            "wallMs": 0.03669199999967532
+          },
+          "details": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.02862000000095577,
+            "wallMs": 0.02862000000095577
+          },
+          "references": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.3988039999985631,
+            "wallMs": 0.3988039999985631
+          },
+          "variants": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 61.77017800000067,
+            "wallMs": 61.77017800000067
+          },
+          "search": {
+            "calls": 11,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3328.3415950000017,
+            "wallMs": 3328.3415950000017
+          },
+          "checkpoint": {
+            "calls": 18,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 65.5618670000058,
+            "wallMs": 65.5618670000058
+          },
+          "capacity": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 11.273871999999756,
+            "wallMs": 11.273871999999756
+          },
+          "assembly": {
+            "calls": 6,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 1818.9675569999981,
+            "wallMs": 1818.9675569999981
+          }
+        }
+      },
+      "verifiedItems": 24,
+      "offeredItems": 24,
+      "exhaustiveComplete": true,
+      "finalItems": [
+        [
+          90023,
+          1240,
+          "upgrade"
+        ],
+        [
+          90022,
+          1230,
+          "upgrade"
+        ],
+        [
+          90021,
+          1220,
+          "upgrade"
+        ],
+        [
+          90020,
+          1210,
+          "upgrade"
+        ],
+        [
+          90019,
+          1200,
+          "upgrade"
+        ],
+        [
+          90018,
+          1190,
+          "upgrade"
+        ],
+        [
+          90017,
+          1180,
+          "upgrade"
+        ],
+        [
+          90016,
+          1170,
+          "upgrade"
+        ],
+        [
+          90015,
+          1160,
+          "upgrade"
+        ],
+        [
+          90014,
+          1150,
+          "upgrade"
+        ],
+        [
+          90013,
+          1140,
+          "upgrade"
+        ],
+        [
+          90012,
+          1130,
+          "upgrade"
+        ],
+        [
+          90011,
+          1120,
+          "upgrade"
+        ],
+        [
+          90010,
+          1110,
+          "upgrade"
+        ],
+        [
+          90009,
+          1100,
+          "upgrade"
+        ],
+        [
+          90008,
+          1090,
+          "upgrade"
+        ],
+        [
+          90007,
+          1080,
+          "upgrade"
+        ],
+        [
+          90006,
+          1070,
+          "upgrade"
+        ],
+        [
+          90005,
+          1060,
+          "upgrade"
+        ],
+        [
+          90004,
+          1050,
+          "upgrade"
+        ],
+        [
+          90003,
+          1040,
+          "upgrade"
+        ],
+        [
+          90002,
+          1030,
+          "upgrade"
+        ],
+        [
+          90001,
+          1020,
+          "upgrade"
+        ],
+        [
+          90000,
+          1010,
+          "upgrade"
+        ]
+      ],
+      "selectedItems": [
+        [
+          90023,
+          "auction:1908d4d30f07664cc2010eb4b26c7912",
+          "WRIST"
+        ]
+      ],
+      "nativeCalls": 25,
+      "workerRequestPrecision": {
+        "actionListMode": "native",
+        "iterations": 1000,
+        "dpsError": 1,
+        "confidence": 95
+      }
+    },
+    {
+      "version": "current",
+      "kind": "full",
+      "repeat": 0,
+      "totalMs": 4825.7909199999995,
+      "transport": {
+        "responseBytes": 232563,
+        "getBytes": 231241,
+        "postBytes": 1322,
+        "changedGets": 20,
+        "unchangedGets": 0
+      },
+      "firstServerCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstClientCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstServerComparisonMs": 781.3522750000011,
+      "firstClientComparisonMs": 788.7011390000007,
+      "firstServerLoadoutMs": 4815.939611000002,
+      "firstClientLoadoutMs": 4825.632732999999,
+      "firstComparisonDeliveryLagMs": 7.348863999999594,
+      "phases": {
+        "ownership": {
+          "calls": 5,
+          "totalMs": 75.71121999999377
+        },
+        "ownedHttpWait": {
+          "calls": 20,
+          "totalMs": 4453.956257000009
+        },
+        "armory": {
+          "calls": 5,
+          "totalMs": 125.62066299999788
+        },
+        "market": {
+          "calls": 5,
+          "totalMs": 125.83062300000529
+        },
+        "metadata": {
+          "calls": 4,
+          "totalMs": 61.26230000000214
+        },
+        "nativeFixture": {
+          "calls": 25,
+          "totalMs": 7515.102926
+        },
+        "verification": {
+          "calls": 4,
+          "totalMs": 178.13675800000055
+        },
+        "searchDurableFlush": {
+          "calls": 4,
+          "totalMs": 12.954891999997926
+        },
+        "health": {
+          "calls": 3,
+          "totalMs": 27.84381900000153
+        }
+      },
+      "serialization": {
+        "calls": 48,
+        "bytes": 1350064,
+        "ms": 13.153835999990406
+      },
+      "postCount": 5,
+      "pollCount": 20,
+      "interJobGaps": [
+        13.106637000000774,
+        14.333644999998796,
+        13.294681999999739,
+        14.750576000002184
+      ],
+      "completedDeliveryTails": [
+        12.658035000000382,
+        14.064955999998347,
+        13.029274000000441,
+        14.490184000002046,
+        6.9936779999989085
+      ],
+      "clientContinuationDispatchMs": [
+        0.44860200000039185,
+        0.2686890000004496,
+        0.2654079999992973,
+        0.26039200000013807
+      ],
+      "fixtureSetupBeforePostMs": 66.01903999999922,
+      "postToDoneMs": 4759.77188,
+      "postToFirstComparisonMs": 722.6820990000015,
+      "postToFirstLoadoutMs": 4759.613692999999,
+      "turns": [
+        {
+          "action": "search",
+          "postSentMs": 66.01903999999922,
+          "requestAtMs": 71.35231399999975,
+          "publications": [
+            {
+              "atMs": 472.6785000000018,
+              "kind": "search"
+            },
+            {
+              "atMs": 781.3522750000011,
+              "kind": "search"
+            },
+            {
+              "atMs": 1087.2483490000013,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 76.70103000000017,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 1089.7774500000014,
+          "serverCompletedMs": 1091.1387509999986,
+          "clientObservedCompletedMs": 1103.796785999999,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.10672100000010687,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1016.0413769999977,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 4752.156415000001,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 1104.2453879999994,
+          "requestAtMs": 1109.4812730000012,
+          "publications": [
+            {
+              "atMs": 1159.660484,
+              "kind": "search"
+            },
+            {
+              "atMs": 2425.178637000001,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 1114.3392480000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 2427.9473819999985,
+          "serverCompletedMs": 2429.387587000001,
+          "clientObservedCompletedMs": 2443.4525429999994,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.06462599999940721,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1316.193185,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 3714.0520190000025,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 2443.721232,
+          "requestAtMs": 2449.040376000001,
+          "publications": [
+            {
+              "atMs": 2498.8091449999993,
+              "kind": "search"
+            },
+            {
+              "atMs": 3735.3233440000004,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 2453.8983460000018,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 3738.220755999999,
+          "serverCompletedMs": 3739.722052000001,
+          "clientObservedCompletedMs": 3752.7513260000014,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.06438800000250922,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1286.9478139999992,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 2374.463875999998,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 3753.0167340000007,
+          "requestAtMs": 3758.240160000001,
+          "publications": [
+            {
+              "atMs": 3809.571172,
+              "kind": "search"
+            },
+            {
+              "atMs": 4727.013668,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 3762.999584000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 4729.9727109999985,
+          "serverCompletedMs": 4731.228557999999,
+          "clientObservedCompletedMs": 4745.718742000001,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.041483000000880565,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 969.3884810000018,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 1065.381856,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "assemble",
+          "postSentMs": 4745.979134000001,
+          "requestAtMs": 4751.158368,
+          "publications": [
+            {
+              "atMs": 4804.273079999999,
+              "kind": "search"
+            },
+            {
+              "atMs": 4815.939611000002,
+              "kind": "assembly"
+            }
+          ],
+          "taskStartMs": 4756.621711,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 4816.321442,
+          "serverCompletedMs": 4818.515993000001,
+          "clientObservedCompletedMs": 4825.509671,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.04826799999864306,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 63.35065599999871,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 72.07346900000266,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "action": "search",
+          "atMs": 71.35231399999975
+        },
+        {
+          "method": "GET",
+          "atMs": 88.15499400000044,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 473.58770500000173,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 782.5053210000005,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1087.73733,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1098.0836479999998,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 1109.4812730000012
+        },
+        {
+          "method": "GET",
+          "atMs": 1124.7150360000014,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1160.175568999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2425.846010000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2437.665578,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 2449.040376000001
+        },
+        {
+          "method": "GET",
+          "atMs": 2464.882418000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2499.398236000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3736.194553000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3746.9883999999984,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 3758.240160000001
+        },
+        {
+          "method": "GET",
+          "atMs": 3773.9474459999983,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3810.077752000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4727.747854000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4739.850595,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "assemble",
+          "atMs": 4751.158368
+        },
+        {
+          "method": "GET",
+          "atMs": 4767.6672770000005,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4806.902279000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4818.894149,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        }
+      ],
+      "orchestration": {
+        "kind": "full",
+        "phase": "done",
+        "startedAt": 1794864673470,
+        "searchTurns": 4,
+        "assemblyTurns": 1,
+        "lastCompletedJobId": "[redacted]"
+      },
+      "runnerDiagnostics": {
+        "discovery": 71.5572379999976,
+        "queue": 0,
+        "compute": null,
+        "workerQueue": null,
+        "simulation": 7522.064052999987,
+        "candidates": 24,
+        "simulations": 25,
+        "task": 0,
+        "aborts": 0,
+        "timeouts": 0,
+        "steps": 5,
+        "cacheHits": 51,
+        "errors": 0,
+        "comparisons": 24,
+        "firstComparisonMs": 702.2971890000008,
+        "totalMs": 4750.4658899999995,
+        "activeStepMs": 4388.8518600000025,
+        "stepDurations": [
+          {
+            "kind": "search",
+            "durationMs": 942.7852300000013
+          },
+          {
+            "kind": "search",
+            "durationMs": 1269.864786000002
+          },
+          {
+            "kind": "search",
+            "durationMs": 1240.6486409999998
+          },
+          {
+            "kind": "search",
+            "durationMs": 921.8130710000005
+          },
+          {
+            "kind": "assembly",
+            "durationMs": 13.740131999998994
+          }
+        ],
+        "stages": {
+          "ownership": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 75.78572700000223,
+            "wallMs": 75.78572700000223
+          },
+          "armory": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 125.73071899999923,
+            "wallMs": 125.73071899999923
+          },
+          "market": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 125.93095800000083,
+            "wallMs": 125.93095800000083
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.07331499999781954,
+            "wallMs": 0.07331499999781954
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.042934999997669365,
+            "wallMs": 0.042934999997669365
+          },
+          "catalog": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.03895600000032573,
+            "wallMs": 0.03895600000032573
+          },
+          "details": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.04179900000235648,
+            "wallMs": 0.04179900000235648
+          },
+          "references": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.10140799999862793,
+            "wallMs": 0.10140799999862793
+          },
+          "variants": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 61.394233999999415,
+            "wallMs": 61.394233999999415
+          },
+          "search": {
+            "calls": 7,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 4228.5368250000065,
+            "wallMs": 4228.5368250000065
+          },
+          "checkpoint": {
+            "calls": 16,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 47.35767800000394,
+            "wallMs": 47.35767800000394
+          },
+          "capacity": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 28.591581000000588,
+            "wallMs": 28.591581000000588
+          },
+          "assembly": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3.151091000003362,
+            "wallMs": 3.151091000003362
+          }
+        }
+      },
+      "verifiedItems": 24,
+      "offeredItems": 24,
+      "exhaustiveComplete": true,
+      "finalItems": [
+        [
+          90023,
+          1240,
+          "upgrade"
+        ],
+        [
+          90022,
+          1230,
+          "upgrade"
+        ],
+        [
+          90021,
+          1220,
+          "upgrade"
+        ],
+        [
+          90020,
+          1210,
+          "upgrade"
+        ],
+        [
+          90019,
+          1200,
+          "upgrade"
+        ],
+        [
+          90018,
+          1190,
+          "upgrade"
+        ],
+        [
+          90017,
+          1180,
+          "upgrade"
+        ],
+        [
+          90016,
+          1170,
+          "upgrade"
+        ],
+        [
+          90015,
+          1160,
+          "upgrade"
+        ],
+        [
+          90014,
+          1150,
+          "upgrade"
+        ],
+        [
+          90013,
+          1140,
+          "upgrade"
+        ],
+        [
+          90012,
+          1130,
+          "upgrade"
+        ],
+        [
+          90011,
+          1120,
+          "upgrade"
+        ],
+        [
+          90010,
+          1110,
+          "upgrade"
+        ],
+        [
+          90009,
+          1100,
+          "upgrade"
+        ],
+        [
+          90008,
+          1090,
+          "upgrade"
+        ],
+        [
+          90007,
+          1080,
+          "upgrade"
+        ],
+        [
+          90006,
+          1070,
+          "upgrade"
+        ],
+        [
+          90005,
+          1060,
+          "upgrade"
+        ],
+        [
+          90004,
+          1050,
+          "upgrade"
+        ],
+        [
+          90003,
+          1040,
+          "upgrade"
+        ],
+        [
+          90002,
+          1030,
+          "upgrade"
+        ],
+        [
+          90001,
+          1020,
+          "upgrade"
+        ],
+        [
+          90000,
+          1010,
+          "upgrade"
+        ]
+      ],
+      "selectedItems": [
+        [
+          90023,
+          "auction:1908d4d30f07664cc2010eb4b26c7912",
+          "WRIST"
+        ]
+      ],
+      "nativeCalls": 25,
+      "workerRequestPrecision": {
+        "actionListMode": "native",
+        "iterations": 1000,
+        "dpsError": 1,
+        "confidence": 95
+      }
+    },
+    {
+      "version": "current",
+      "kind": "full",
+      "repeat": 1,
+      "totalMs": 4795.1376850000015,
+      "transport": {
+        "responseBytes": 232563,
+        "getBytes": 231241,
+        "postBytes": 1322,
+        "changedGets": 20,
+        "unchangedGets": 0
+      },
+      "firstServerCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstClientCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstServerComparisonMs": 755.1382880000019,
+      "firstClientComparisonMs": 761.3422580000006,
+      "firstServerLoadoutMs": 4786.320370000001,
+      "firstClientLoadoutMs": 4795.031197,
+      "firstComparisonDeliveryLagMs": 6.203969999998662,
+      "phases": {
+        "ownership": {
+          "calls": 5,
+          "totalMs": 75.8016749999988
+        },
+        "ownedHttpWait": {
+          "calls": 20,
+          "totalMs": 4449.115996999997
+        },
+        "armory": {
+          "calls": 5,
+          "totalMs": 125.86153999999806
+        },
+        "market": {
+          "calls": 5,
+          "totalMs": 125.8940709999988
+        },
+        "metadata": {
+          "calls": 4,
+          "totalMs": 60.476589999998396
+        },
+        "nativeFixture": {
+          "calls": 25,
+          "totalMs": 7519.0380150000055
+        },
+        "verification": {
+          "calls": 4,
+          "totalMs": 179.81270600000062
+        },
+        "searchDurableFlush": {
+          "calls": 4,
+          "totalMs": 13.878802999999607
+        },
+        "health": {
+          "calls": 3,
+          "totalMs": 16.583269000002474
+        }
+      },
+      "serialization": {
+        "calls": 48,
+        "bytes": 1350064,
+        "ms": 12.208885999993072
+      },
+      "postCount": 5,
+      "pollCount": 20,
+      "interJobGaps": [
+        13.123101999997743,
+        15.310833000003186,
+        14.910927000000811,
+        13.495828999999503
+      ],
+      "completedDeliveryTails": [
+        12.743846999997913,
+        14.988705000003392,
+        14.575810999998794,
+        13.206858000001375,
+        7.175093999998353
+      ],
+      "clientContinuationDispatchMs": [
+        0.37925499999983003,
+        0.32212799999979325,
+        0.33511600000201724,
+        0.2889709999981278
+      ],
+      "fixtureSetupBeforePostMs": 39.74490700000024,
+      "postToDoneMs": 4755.392778000001,
+      "postToFirstComparisonMs": 721.5973510000003,
+      "postToFirstLoadoutMs": 4755.28629,
+      "turns": [
+        {
+          "action": "search",
+          "postSentMs": 39.74490700000024,
+          "requestAtMs": 44.13222300000052,
+          "publications": [
+            {
+              "atMs": 448.58458800000153,
+              "kind": "search"
+            },
+            {
+              "atMs": 755.1382880000019,
+              "kind": "search"
+            },
+            {
+              "atMs": 1060.0020590000022,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 49.80650400000013,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 1062.4946420000015,
+          "serverCompletedMs": 1064.0405770000034,
+          "clientObservedCompletedMs": 1076.7844240000013,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.17681900000025053,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1015.8093289999997,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 4748.432848,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 1077.1636790000011,
+          "requestAtMs": 1082.4272390000006,
+          "publications": [
+            {
+              "atMs": 1131.4268590000029,
+              "kind": "search"
+            },
+            {
+              "atMs": 2384.5870190000023,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 1087.0209540000033,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 2387.326384,
+          "serverCompletedMs": 2388.823611,
+          "clientObservedCompletedMs": 2403.812316000003,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.05255600000236882,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1302.8490319999983,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 3710.6135870000035,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 2404.134444000003,
+          "requestAtMs": 2409.3907340000005,
+          "publications": [
+            {
+              "atMs": 2458.315778,
+              "kind": "search"
+            },
+            {
+              "atMs": 3694.5293100000017,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 2413.6315170000016,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 3699.305953000003,
+          "serverCompletedMs": 3701.2573230000016,
+          "clientObservedCompletedMs": 3715.8331340000004,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.03875300000072457,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1288.6322020000007,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 2383.957341999998,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 3716.1682500000024,
+          "requestAtMs": 3721.382651,
+          "publications": [
+            {
+              "atMs": 3780.3455670000003,
+              "kind": "search"
+            },
+            {
+              "atMs": 4698.884346000003,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 3729.548646000003,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 4702.444989000003,
+          "serverCompletedMs": 4704.084189000001,
+          "clientObservedCompletedMs": 4717.291047000002,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.040887999999540625,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 975.7834169999987,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 1068.2721490000004,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "assemble",
+          "postSentMs": 4717.580018000001,
+          "requestAtMs": 4722.837450000003,
+          "publications": [
+            {
+              "atMs": 4775.404543000001,
+              "kind": "search"
+            },
+            {
+              "atMs": 4786.320370000001,
+              "kind": "assembly"
+            }
+          ],
+          "taskStartMs": 4728.9135940000015,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 4786.514659,
+          "serverCompletedMs": 4787.777990000002,
+          "clientObservedCompletedMs": 4794.953084000001,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.060805000000982545,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 60.40054299999974,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 69.19151099999726,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "action": "search",
+          "atMs": 44.13222300000052
+        },
+        {
+          "method": "GET",
+          "atMs": 60.23127400000158,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 449.4910200000013,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 755.7489460000033,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1060.5874280000025,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1071.1660020000018,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 1082.4272390000006
+        },
+        {
+          "method": "GET",
+          "atMs": 1097.9891610000013,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1131.8646150000022,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2385.3801790000034,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2397.950369000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 2409.3907340000005
+        },
+        {
+          "method": "GET",
+          "atMs": 2424.607436000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2458.917072,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3695.2761820000014,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3707.9379340000014,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 3721.382651
+        },
+        {
+          "method": "GET",
+          "atMs": 3740.7055710000022,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3781.2061630000026,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4699.974135,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4711.426016000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "assemble",
+          "atMs": 4722.837450000003
+        },
+        {
+          "method": "GET",
+          "atMs": 4739.9522590000015,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4778.464876000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4788.932697,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        }
+      ],
+      "orchestration": {
+        "kind": "full",
+        "phase": "done",
+        "startedAt": 1794864678274,
+        "searchTurns": 4,
+        "assemblyTurns": 1,
+        "lastCompletedJobId": "[redacted]"
+      },
+      "runnerDiagnostics": {
+        "discovery": 69.67700600000171,
+        "queue": 0,
+        "compute": null,
+        "workerQueue": null,
+        "simulation": 7525.277801000004,
+        "candidates": 24,
+        "simulations": 25,
+        "task": 0,
+        "aborts": 0,
+        "timeouts": 0,
+        "steps": 5,
+        "cacheHits": 51,
+        "errors": 0,
+        "comparisons": 24,
+        "firstComparisonMs": 703.8339640000013,
+        "totalMs": 4746.676224999999,
+        "activeStepMs": 4377.700030999993,
+        "stepDurations": [
+          {
+            "kind": "search",
+            "durationMs": 941.4249739999977
+          },
+          {
+            "kind": "search",
+            "durationMs": 1257.1243689999974
+          },
+          {
+            "kind": "search",
+            "durationMs": 1242.508711999999
+          },
+          {
+            "kind": "search",
+            "durationMs": 924.0077339999989
+          },
+          {
+            "kind": "assembly",
+            "durationMs": 12.634242000000086
+          }
+        ],
+        "stages": {
+          "ownership": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 75.89619800000219,
+            "wallMs": 75.89619800000219
+          },
+          "armory": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 125.97067999999854,
+            "wallMs": 125.97067999999854
+          },
+          "market": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 126.00550199999998,
+            "wallMs": 126.00550199999998
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.06281800000215298,
+            "wallMs": 0.06281800000215298
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.03701999999975669,
+            "wallMs": 0.03701999999975669
+          },
+          "catalog": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.06273900000087451,
+            "wallMs": 0.06273900000087451
+          },
+          "details": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.0368239999988873,
+            "wallMs": 0.0368239999988873
+          },
+          "references": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.09490800000276067,
+            "wallMs": 0.09490800000276067
+          },
+          "variants": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 60.607136000002356,
+            "wallMs": 60.607136000002356
+          },
+          "search": {
+            "calls": 7,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 4229.473614999999,
+            "wallMs": 4229.473614999999
+          },
+          "checkpoint": {
+            "calls": 16,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 49.51613499999439,
+            "wallMs": 49.51613499999439
+          },
+          "capacity": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 17.202989000001253,
+            "wallMs": 17.202989000001253
+          },
+          "assembly": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3.686809999999241,
+            "wallMs": 3.686809999999241
+          }
+        }
+      },
+      "verifiedItems": 24,
+      "offeredItems": 24,
+      "exhaustiveComplete": true,
+      "finalItems": [
+        [
+          90023,
+          1240,
+          "upgrade"
+        ],
+        [
+          90022,
+          1230,
+          "upgrade"
+        ],
+        [
+          90021,
+          1220,
+          "upgrade"
+        ],
+        [
+          90020,
+          1210,
+          "upgrade"
+        ],
+        [
+          90019,
+          1200,
+          "upgrade"
+        ],
+        [
+          90018,
+          1190,
+          "upgrade"
+        ],
+        [
+          90017,
+          1180,
+          "upgrade"
+        ],
+        [
+          90016,
+          1170,
+          "upgrade"
+        ],
+        [
+          90015,
+          1160,
+          "upgrade"
+        ],
+        [
+          90014,
+          1150,
+          "upgrade"
+        ],
+        [
+          90013,
+          1140,
+          "upgrade"
+        ],
+        [
+          90012,
+          1130,
+          "upgrade"
+        ],
+        [
+          90011,
+          1120,
+          "upgrade"
+        ],
+        [
+          90010,
+          1110,
+          "upgrade"
+        ],
+        [
+          90009,
+          1100,
+          "upgrade"
+        ],
+        [
+          90008,
+          1090,
+          "upgrade"
+        ],
+        [
+          90007,
+          1080,
+          "upgrade"
+        ],
+        [
+          90006,
+          1070,
+          "upgrade"
+        ],
+        [
+          90005,
+          1060,
+          "upgrade"
+        ],
+        [
+          90004,
+          1050,
+          "upgrade"
+        ],
+        [
+          90003,
+          1040,
+          "upgrade"
+        ],
+        [
+          90002,
+          1030,
+          "upgrade"
+        ],
+        [
+          90001,
+          1020,
+          "upgrade"
+        ],
+        [
+          90000,
+          1010,
+          "upgrade"
+        ]
+      ],
+      "selectedItems": [
+        [
+          90023,
+          "auction:1908d4d30f07664cc2010eb4b26c7912",
+          "WRIST"
+        ]
+      ],
+      "nativeCalls": 25,
+      "workerRequestPrecision": {
+        "actionListMode": "native",
+        "iterations": 1000,
+        "dpsError": 1,
+        "confidence": 95
+      }
+    },
+    {
+      "version": "current",
+      "kind": "full",
+      "repeat": 2,
+      "totalMs": 4796.289507000001,
+      "transport": {
+        "responseBytes": 232563,
+        "getBytes": 231241,
+        "postBytes": 1322,
+        "changedGets": 20,
+        "unchangedGets": 0
+      },
+      "firstServerCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstClientCandidate": [
+        90000,
+        "auction:c0b58f4cbe04f5485ceb2a53db4786ae",
+        1000,
+        1010,
+        3
+      ],
+      "firstServerComparisonMs": 750.968753000001,
+      "firstClientComparisonMs": 757.1812759999993,
+      "firstServerLoadoutMs": 4782.544848000001,
+      "firstClientLoadoutMs": 4796.1831109999985,
+      "firstComparisonDeliveryLagMs": 6.212522999998328,
+      "phases": {
+        "ownership": {
+          "calls": 5,
+          "totalMs": 75.16315300000133
+        },
+        "ownedHttpWait": {
+          "calls": 20,
+          "totalMs": 4443.137293000007
+        },
+        "armory": {
+          "calls": 5,
+          "totalMs": 126.65540699999838
+        },
+        "market": {
+          "calls": 5,
+          "totalMs": 126.57118600000103
+        },
+        "metadata": {
+          "calls": 4,
+          "totalMs": 60.97977400000309
+        },
+        "nativeFixture": {
+          "calls": 25,
+          "totalMs": 7518.639154000004
+        },
+        "verification": {
+          "calls": 4,
+          "totalMs": 182.5854990000007
+        },
+        "searchDurableFlush": {
+          "calls": 4,
+          "totalMs": 15.997154000000592
+        },
+        "health": {
+          "calls": 3,
+          "totalMs": 16.2851219999975
+        }
+      },
+      "serialization": {
+        "calls": 48,
+        "bytes": 1350064,
+        "ms": 12.869273000007524
+      },
+      "postCount": 5,
+      "pollCount": 20,
+      "interJobGaps": [
+        14.362601000000723,
+        14.03326499999821,
+        12.765143000000535,
+        14.426197000000684
+      ],
+      "completedDeliveryTails": [
+        13.945042999999714,
+        13.778700999999273,
+        12.486258000000817,
+        14.1449500000017,
+        6.1270050000021
+      ],
+      "clientContinuationDispatchMs": [
+        0.4175580000010086,
+        0.2545639999989362,
+        0.2788849999997183,
+        0.2812469999989844
+      ],
+      "fixtureSetupBeforePostMs": 38.237575999999535,
+      "postToDoneMs": 4758.051931000002,
+      "postToFirstComparisonMs": 718.9436999999998,
+      "postToFirstLoadoutMs": 4757.945534999999,
+      "turns": [
+        {
+          "action": "search",
+          "postSentMs": 38.237575999999535,
+          "requestAtMs": 43.50022199999876,
+          "publications": [
+            {
+              "atMs": 443.6706010000016,
+              "kind": "search"
+            },
+            {
+              "atMs": 750.968753000001,
+              "kind": "search"
+            },
+            {
+              "atMs": 1057.074235,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 48.023573999998916,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 1059.5647129999998,
+          "serverCompletedMs": 1060.908144000001,
+          "clientObservedCompletedMs": 1074.8531870000006,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.12635100000261446,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1014.3521760000003,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 4751.113455000002,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 1075.2707450000016,
+          "requestAtMs": 1080.4557810000006,
+          "publications": [
+            {
+              "atMs": 1130.2231690000008,
+              "kind": "search"
+            },
+            {
+              "atMs": 2381.731352999999,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 1085.7136539999992,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 2384.525977000001,
+          "serverCompletedMs": 2385.9259500000007,
+          "clientObservedCompletedMs": 2399.704651,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.0536790000005567,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1301.537527999997,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 3713.2307290000026,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 2399.959214999999,
+          "requestAtMs": 2405.2035829999986,
+          "publications": [
+            {
+              "atMs": 2463.795897,
+              "kind": "search"
+            },
+            {
+              "atMs": 3701.905554000001,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 2413.041653,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 3706.7991110000003,
+          "serverCompletedMs": 3709.0773599999993,
+          "clientObservedCompletedMs": 3721.563618,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.17700600000171107,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 1298.2241069999982,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 2386.893468000002,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "resume",
+          "postSentMs": 3721.842503,
+          "requestAtMs": 3727.057439,
+          "publications": [
+            {
+              "atMs": 3781.7960200000016,
+              "kind": "search"
+            },
+            {
+              "atMs": 4696.978777,
+              "kind": "search"
+            }
+          ],
+          "taskStartMs": 3733.211062999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 4699.982849,
+          "serverCompletedMs": 4701.477164,
+          "clientObservedCompletedMs": 4715.622114000002,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.0663219999987632,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 969.7657209999998,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 1065.9236659999988,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        },
+        {
+          "action": "assemble",
+          "postSentMs": 4715.903361000001,
+          "requestAtMs": 4721.123968,
+          "publications": [
+            {
+              "atMs": 4771.253596999999,
+              "kind": "search"
+            },
+            {
+              "atMs": 4782.544848000001,
+              "kind": "assembly"
+            }
+          ],
+          "taskStartMs": 4725.426675999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "taskEndMs": 4782.883914000002,
+          "serverCompletedMs": 4789.978795999999,
+          "clientObservedCompletedMs": 4796.1058010000015,
+          "jobsDiagnostics": {
+            "discovery": 0,
+            "queue": 0.03754599999956554,
+            "compute": null,
+            "workerQueue": null,
+            "simulation": 0,
+            "candidates": 0,
+            "simulations": 0,
+            "task": 65.52146400000129,
+            "aborts": 0,
+            "timeouts": 0,
+            "steps": 0,
+            "cacheHits": 0,
+            "errors": 0,
+            "comparisons": 0,
+            "firstComparisonMs": null,
+            "totalMs": 73.16497700000036,
+            "activeStepMs": 0,
+            "stepDurations": [],
+            "stages": {}
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "action": "search",
+          "atMs": 43.50022199999876
+        },
+        {
+          "method": "GET",
+          "atMs": 59.57912299999953,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 444.7035189999988,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 751.5098609999986,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1057.8005989999983,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1069.0885909999997,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 1080.4557810000006
+        },
+        {
+          "method": "GET",
+          "atMs": 1096.6708130000006,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 1130.8355940000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2382.413059999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2393.948445000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 2405.2035829999986
+        },
+        {
+          "method": "GET",
+          "atMs": 2424.0300739999984,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 2464.5057579999993,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3703.785251000001,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3715.6999849999993,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "resume",
+          "atMs": 3727.057439
+        },
+        {
+          "method": "GET",
+          "atMs": 3744.4651449999983,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 3782.330221,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4697.691556999998,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4709.760961,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        },
+        {
+          "method": "POST",
+          "action": "assemble",
+          "atMs": 4721.123968
+        },
+        {
+          "method": "GET",
+          "atMs": 4736.307707,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4773.787748999999,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "running"
+        },
+        {
+          "method": "GET",
+          "atMs": 4790.151924000002,
+          "id": "00000000-0000-0000-0000-000000000000",
+          "status": "completed"
+        }
+      ],
+      "orchestration": {
+        "kind": "full",
+        "phase": "done",
+        "startedAt": 1794864683070,
+        "searchTurns": 4,
+        "assemblyTurns": 1,
+        "lastCompletedJobId": "[redacted]"
+      },
+      "runnerDiagnostics": {
+        "discovery": 68.73043600000528,
+        "queue": 0,
+        "compute": null,
+        "workerQueue": null,
+        "simulation": 7524.3718469999985,
+        "candidates": 24,
+        "simulations": 25,
+        "task": 0,
+        "aborts": 0,
+        "timeouts": 0,
+        "steps": 5,
+        "cacheHits": 51,
+        "errors": 0,
+        "comparisons": 24,
+        "firstComparisonMs": 701.3592180000014,
+        "totalMs": 4749.558467999999,
+        "activeStepMs": 4374.957618000004,
+        "stepDurations": [
+          {
+            "kind": "search",
+            "durationMs": 941.1353759999984
+          },
+          {
+            "kind": "search",
+            "durationMs": 1255.623910000002
+          },
+          {
+            "kind": "search",
+            "durationMs": 1245.2240670000028
+          },
+          {
+            "kind": "search",
+            "durationMs": 919.9233490000006
+          },
+          {
+            "kind": "assembly",
+            "durationMs": 13.050916000000143
+          }
+        ],
+        "stages": {
+          "ownership": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 75.27489900000364,
+            "wallMs": 75.27489900000364
+          },
+          "armory": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 126.73949600000196,
+            "wallMs": 126.73949600000196
+          },
+          "market": {
+            "calls": 5,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 126.65307900000334,
+            "wallMs": 126.65307900000334
+          },
+          "equippedPresentation": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.0446059999994759,
+            "wallMs": 0.0446059999994759
+          },
+          "equippedCatalog": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.026303999999072403,
+            "wallMs": 0.026303999999072403
+          },
+          "catalog": {
+            "calls": 2,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.036929999998392304,
+            "wallMs": 0.036929999998392304
+          },
+          "details": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.02719999999681022,
+            "wallMs": 0.02719999999681022
+          },
+          "references": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 0.09169499999916297,
+            "wallMs": 0.09169499999916297
+          },
+          "variants": {
+            "calls": 4,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 61.0832829999963,
+            "wallMs": 61.0832829999963
+          },
+          "search": {
+            "calls": 7,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 4226.779636000003,
+            "wallMs": 4226.779636000003
+          },
+          "checkpoint": {
+            "calls": 16,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 52.379314000001614,
+            "wallMs": 52.379314000001614
+          },
+          "capacity": {
+            "calls": 3,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 16.807443000001513,
+            "wallMs": 16.807443000001513
+          },
+          "assembly": {
+            "calls": 1,
+            "errors": 0,
+            "active": 0,
+            "operationMs": 3.2390459999987797,
+            "wallMs": 3.2390459999987797
+          }
+        }
+      },
+      "verifiedItems": 24,
+      "offeredItems": 24,
+      "exhaustiveComplete": true,
+      "finalItems": [
+        [
+          90023,
+          1240,
+          "upgrade"
+        ],
+        [
+          90022,
+          1230,
+          "upgrade"
+        ],
+        [
+          90021,
+          1220,
+          "upgrade"
+        ],
+        [
+          90020,
+          1210,
+          "upgrade"
+        ],
+        [
+          90019,
+          1200,
+          "upgrade"
+        ],
+        [
+          90018,
+          1190,
+          "upgrade"
+        ],
+        [
+          90017,
+          1180,
+          "upgrade"
+        ],
+        [
+          90016,
+          1170,
+          "upgrade"
+        ],
+        [
+          90015,
+          1160,
+          "upgrade"
+        ],
+        [
+          90014,
+          1150,
+          "upgrade"
+        ],
+        [
+          90013,
+          1140,
+          "upgrade"
+        ],
+        [
+          90012,
+          1130,
+          "upgrade"
+        ],
+        [
+          90011,
+          1120,
+          "upgrade"
+        ],
+        [
+          90010,
+          1110,
+          "upgrade"
+        ],
+        [
+          90009,
+          1100,
+          "upgrade"
+        ],
+        [
+          90008,
+          1090,
+          "upgrade"
+        ],
+        [
+          90007,
+          1080,
+          "upgrade"
+        ],
+        [
+          90006,
+          1070,
+          "upgrade"
+        ],
+        [
+          90005,
+          1060,
+          "upgrade"
+        ],
+        [
+          90004,
+          1050,
+          "upgrade"
+        ],
+        [
+          90003,
+          1040,
+          "upgrade"
+        ],
+        [
+          90002,
+          1030,
+          "upgrade"
+        ],
+        [
+          90001,
+          1020,
+          "upgrade"
+        ],
+        [
+          90000,
+          1010,
+          "upgrade"
+        ]
+      ],
+      "selectedItems": [
+        [
+          90023,
+          "auction:1908d4d30f07664cc2010eb4b26c7912",
+          "WRIST"
+        ]
+      ],
+      "nativeCalls": 25,
+      "workerRequestPrecision": {
+        "actionListMode": "native",
+        "iterations": 1000,
+        "dpsError": 1,
+        "confidence": 95
+      }
+    }
+  ]
+}

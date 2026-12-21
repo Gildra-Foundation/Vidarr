@@ -1,0 +1,26 @@
+[
+  {
+    "version": "raw",
+    "options": 11,
+    "combinationCount": "84",
+    "turns": 25,
+    "calls": 23,
+    "seconds": 7.765188743,
+    "bestDps": 83837.59560407232,
+    "bestDpsCost": 1296900,
+    "bestValue": 81268.7227747397,
+    "bestValueCost": 636900
+  },
+  {
+    "version": "grouped",
+    "options": 11,
+    "combinationCount": "24",
+    "turns": 8,
+    "calls": 23,
+    "seconds": 7.599892119,
+    "bestDps": 83837.59560407232,
+    "bestDpsCost": 1296900,
+    "bestValue": 81268.7227747397,
+    "bestValueCost": 636900
+  }
+]

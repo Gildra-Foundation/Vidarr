@@ -1,0 +1,313 @@
+{
+  "scope": "Published endpoint on 2 actual Eversong lots and 4 listed ring scrolls, using the 18 Nov commodity ladders. Compared cold runs on two pinned CPUs. Empty fixture removes both worn rings to force a winning purchase.",
+  "runs": {
+    "exactwornref": {
+      "ms": 72252.669485,
+      "nativeFights": 169,
+      "cpu": 90.373123,
+      "equipment": 7,
+      "winners": [
+        {
+          "baseline": 180267.23038177157,
+          "gain": 1884.0225246837363,
+          "lots": [],
+          "cost": 4900,
+          "mean": 182151.2529064553,
+          "error": 231.89504686537805,
+          "iterations": 750
+        },
+        {
+          "baseline": 180267.23038177157,
+          "gain": 1884.0225246837363,
+          "lots": [],
+          "cost": 4900,
+          "mean": 182151.2529064553,
+          "error": 231.89504686537805,
+          "iterations": 750
+        },
+        {
+          "baseline": 180267.23038177157,
+          "gain": 1804.3784796083637,
+          "lots": [],
+          "cost": 5700,
+          "mean": 182071.60886137994,
+          "error": 231.83873442247864,
+          "iterations": 750
+        }
+      ]
+    },
+    "exactworntrial": {
+      "ms": 101414.885495,
+      "nativeFights": 133,
+      "cpu": 106.40979000000002,
+      "equipment": 7,
+      "winners": [
+        {
+          "baseline": 180267.23038177157,
+          "gain": 1884.0225246837363,
+          "lots": [],
+          "cost": 4900,
+          "mean": 182151.2529064553,
+          "error": 231.89504686537805,
+          "iterations": 750
+        },
+        {
+          "baseline": 180267.23038177157,
+          "gain": 1884.0225246837363,
+          "lots": [],
+          "cost": 4900,
+          "mean": 182151.2529064553,
+          "error": 231.89504686537805,
+          "iterations": 750
+        },
+        {
+          "baseline": 180267.23038177157,
+          "gain": 1804.3784796083637,
+          "lots": [],
+          "cost": 5700,
+          "mean": 182071.60886137994,
+          "error": 231.83873442247864,
+          "iterations": 750
+        }
+      ]
+    },
+    "preciseref": {
+      "ms": 33546.138764,
+      "nativeFights": 76,
+      "cpu": 44.293928,
+      "equipment": 7,
+      "winners": [
+        {
+          "baseline": 157544.75483217876,
+          "gain": 13720.936991353141,
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "cost": 4002000,
+          "mean": 171265.6918235319,
+          "error": 215.73535650819167,
+          "iterations": 750
+        },
+        {
+          "baseline": 157544.75483217876,
+          "gain": 13720.936991353141,
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "cost": 4002000,
+          "mean": 171265.6918235319,
+          "error": 215.73535650819167,
+          "iterations": 750
+        },
+        {
+          "baseline": 157544.75483217876,
+          "gain": 13720.936991353141,
+          "lots": [
+            1208295473,
+            1206324938
+          ],
+          "cost": 4002000,
+          "mean": 171265.6918235319,
+          "error": 215.73535650819167,
+          "iterations": 750
+        },
+        {
+          "baseline": 157544.75483217876,
+          "gain": 8358.279338374705,
+          "lots": [
+            1206324938
+          ],
+          "cost": 2001500,
+          "mean": 165903.03417055347,
+          "error": 209.2662348534057,
+          "iterations": 750
+        }
+      ]
+    },
+    "precisetrial": {
+      "ms": 37578.87477,
+      "nativeFights": 64,
+      "cpu": 43.01342199999999,
+      "equipment": 7,
+      "winners": [
+        {
+          "baseline": 157544.75483217876,
+          "gain": 13720.936991353141,
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "cost": 4002000,
+          "mean": 171265.6918235319,
+          "error": 215.73535650819167,
+          "iterations": 750
+        },
+        {
+          "baseline": 157544.75483217876,
+          "gain": 13720.936991353141,
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "cost": 4002000,
+          "mean": 171265.6918235319,
+          "error": 215.73535650819167,
+          "iterations": 750
+        },
+        {
+          "baseline": 157544.75483217876,
+          "gain": 13720.936991353141,
+          "lots": [
+            1208295473,
+            1206324938
+          ],
+          "cost": 4002000,
+          "mean": 171265.6918235319,
+          "error": 215.73535650819167,
+          "iterations": 750
+        },
+        {
+          "baseline": 157544.75483217876,
+          "gain": 8358.279338374705,
+          "lots": [
+            1206324938
+          ],
+          "cost": 2001500,
+          "mean": 165903.03417055347,
+          "error": 209.2662348534057,
+          "iterations": 750
+        }
+      ]
+    }
+  },
+  "nativeFinalistRechecks": [
+    {
+      "label": "exactworntrial",
+      "seed": 31459,
+      "mean": 182151.2529064553,
+      "error": 231.89504686537805,
+      "source": "bf20012e3d0c2261ab4d449424e0035a286ca04f36274736112d4998cae066f8"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 4862137,
+      "mean": 181698.216669628,
+      "error": 238.80307904881633,
+      "source": "bf20012e3d0c2261ab4d449424e0035a286ca04f36274736112d4998cae066f8"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 31459,
+      "mean": 180267.23038177157,
+      "error": 236.2091667416381,
+      "source": "cc05d9295463959a2852de50a39e21988c70d09314ff85eb41c6ace08a6f754c"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 4862137,
+      "mean": 180373.08095612383,
+      "error": 237.10109708865798,
+      "source": "cc05d9295463959a2852de50a39e21988c70d09314ff85eb41c6ace08a6f754c"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 31459,
+      "mean": 182151.2529064553,
+      "error": 231.89504686537805,
+      "source": "916d9a812da7c2ad1cdba38f9c6826b4a5e73002727cfd79b3ed497c2d5512e0"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 4862137,
+      "mean": 181698.216669628,
+      "error": 238.80307904881633,
+      "source": "916d9a812da7c2ad1cdba38f9c6826b4a5e73002727cfd79b3ed497c2d5512e0"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 31459,
+      "mean": 182071.60886137994,
+      "error": 231.83873442247864,
+      "source": "0be636663afec8e3c1e2b14c40d942f0d1ff82cbaf3e4ea66b607046299e4b5e"
+    },
+    {
+      "label": "exactworntrial",
+      "seed": 4862137,
+      "mean": 181619.42086924773,
+      "error": 238.76920887103478,
+      "source": "0be636663afec8e3c1e2b14c40d942f0d1ff82cbaf3e4ea66b607046299e4b5e"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 31459,
+      "mean": 171265.6918235319,
+      "error": 215.73535650819167,
+      "source": "08b6c83cf39ab4dd927b974472ac4c5ba75957886e4db57358a7c4b102792cd7"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 4862137,
+      "mean": 170710.1254586251,
+      "error": 217.0986008110831,
+      "source": "08b6c83cf39ab4dd927b974472ac4c5ba75957886e4db57358a7c4b102792cd7"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 31459,
+      "mean": 165903.03417055347,
+      "error": 209.2662348534057,
+      "source": "be7c656142a9c74c4880bd28c8a966a169ab581797fb155023acd841c02f2705"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 4862137,
+      "mean": 165365.54008638035,
+      "error": 210.51162154831647,
+      "source": "be7c656142a9c74c4880bd28c8a966a169ab581797fb155023acd841c02f2705"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 31459,
+      "mean": 157544.75483217876,
+      "error": 206.80873618578957,
+      "source": "26c9d02b6750181e8beb5b0b6bdd8505e3fef531af3d3e1cd64a379eded585ff"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 4862137,
+      "mean": 157387.24398567207,
+      "error": 203.41910988037964,
+      "source": "26c9d02b6750181e8beb5b0b6bdd8505e3fef531af3d3e1cd64a379eded585ff"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 31459,
+      "mean": 171265.6918235319,
+      "error": 215.73535650819167,
+      "source": "80d9d981e0ef5f41babb65ac87b33e425155a7efb4ae9d9a8a99a154cfa12c7f"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 4862137,
+      "mean": 170710.1254586251,
+      "error": 217.0986008110831,
+      "source": "80d9d981e0ef5f41babb65ac87b33e425155a7efb4ae9d9a8a99a154cfa12c7f"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 31459,
+      "mean": 171265.6918235319,
+      "error": 215.73535650819167,
+      "source": "17e881bb3c88c8b5024f489b25159430380e8dbffb9d4fad8d049437823ebc8a"
+    },
+    {
+      "label": "precisetrial",
+      "seed": 4862137,
+      "mean": 170710.1254586251,
+      "error": 217.0986008110831,
+      "source": "17e881bb3c88c8b5024f489b25159430380e8dbffb9d4fad8d049437823ebc8a"
+    }
+  ]
+}

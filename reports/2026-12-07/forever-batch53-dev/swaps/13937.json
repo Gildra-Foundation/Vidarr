@@ -1,0 +1,36 @@
+{
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "druid-balance",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 310.40491939476277,
+  "dps": 311.7783190247037,
+  "gain": 1.3733996299409117,
+  "standardError": 0.2744018839089311,
+  "changes": {
+    "main_hand": 13937
+  },
+  "controlLimitations": {
+    "effects": [
+      {
+        "item": "Weakness Analyzer",
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [
+      {
+        "item": "Weakness Analyzer",
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,50 @@
+{
+  "wrist": {
+    "winner": 12626,
+    "gain": 11.490515264262172,
+    "missing": false,
+    "count": 3
+  },
+  "legs": {
+    "winner": 14577,
+    "gain": 8.857174301339796,
+    "missing": false,
+    "count": 4
+  },
+  "feet": {
+    "winner": 18102,
+    "gain": 18.61591920639114,
+    "missing": false,
+    "count": 5
+  },
+  "head": {
+    "winner": 22267,
+    "gain": 36.04941130287898,
+    "missing": false,
+    "count": 3
+  },
+  "magelegs": {
+    "winner": 14632,
+    "gain": 26.83667346782147,
+    "missing": false,
+    "count": 4
+  },
+  "locklegs": {
+    "winner": 14577,
+    "gain": 11.920082569953365,
+    "missing": false,
+    "count": 4
+  },
+  "lost4": {
+    "winner": 22247,
+    "gain": 13.27196521051178,
+    "missing": true,
+    "count": 4
+  },
+  "pair": {
+    "winner": 12626,
+    "gain": 12.671153043609706,
+    "missing": false,
+    "count": 3
+  }
+}

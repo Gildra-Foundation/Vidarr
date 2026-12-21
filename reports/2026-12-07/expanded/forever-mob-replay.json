@@ -1,0 +1,363 @@
+{
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "paladin-retribution",
+      "goal": "bestDps",
+      "creature": "Beast",
+      "changes": {
+        "3": {
+          "id": 6314
+        }
+      },
+      "baseline": 951.5966899289438,
+      "dps": 955.4178496791238,
+      "gain": 3.821159750180001,
+      "standardError": 0.013529989367232775,
+      "presetCheck": {
+        "targetType": 1,
+        "bonusActive": true,
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "paladin-retribution",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 701.1734201172548,
+        "dps": 704.1625465231062,
+        "gain": 2.9891264058515916,
+        "standardError": 0.01046779157672117,
+        "changes": {
+          "back": 6314
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+            },
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+            },
+            {
+              "item": "Marshal's Lamellar Gloves",
+              "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+            },
+            {
+              "item": "Libram of Fervor",
+              "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+            }
+          ],
+          "sets": null,
+          "stats": {
+            "fireResistance": 40.0,
+            "rangedCrit": 6.0,
+            "rangedAttackPower": 100.0
+          }
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+            },
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+            },
+            {
+              "item": "Marshal's Lamellar Gloves",
+              "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+            },
+            {
+              "item": "Libram of Fervor",
+              "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+            }
+          ],
+          "sets": null,
+          "stats": {
+            "fireResistance": 40.0,
+            "rangedAttackPower": 119.0,
+            "rangedCrit": 6.0
+          }
+        },
+        "emptySlots": [
+          "back"
+        ]
+      }
+    },
+    {
+      "spec": "paladin-retribution",
+      "goal": "bestDps",
+      "creature": "Dragonkin",
+      "changes": {
+        "3": {
+          "id": 6314
+        }
+      },
+      "baseline": 951.5966899289438,
+      "dps": 953.6078266395649,
+      "gain": 2.011136710621046,
+      "standardError": 0.007121047035385791,
+      "presetCheck": {
+        "targetType": 3,
+        "bonusActive": false,
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "paladin-retribution",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 701.1734201172548,
+        "dps": 702.7466445413871,
+        "gain": 1.5732244241324083,
+        "standardError": 0.0055093639877474955,
+        "changes": {
+          "back": 6314
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+            },
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+            },
+            {
+              "item": "Marshal's Lamellar Gloves",
+              "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+            },
+            {
+              "item": "Libram of Fervor",
+              "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+            }
+          ],
+          "sets": null,
+          "stats": {
+            "fireResistance": 40.0,
+            "rangedCrit": 6.0,
+            "rangedAttackPower": 100.0
+          }
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+            },
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+            },
+            {
+              "item": "Marshal's Lamellar Gloves",
+              "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+            },
+            {
+              "item": "Libram of Fervor",
+              "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+            }
+          ],
+          "sets": null,
+          "stats": {
+            "fireResistance": 40.0,
+            "rangedAttackPower": 110.0,
+            "rangedCrit": 6.0
+          }
+        },
+        "emptySlots": [
+          "back"
+        ]
+      }
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "creature": "Beast",
+      "changes": {
+        "6": {
+          "id": 7756
+        }
+      },
+      "baseline": 1043.5738922278997,
+      "dps": 1056.3045141126033,
+      "gain": 12.730621884703599,
+      "standardError": 0.021869847212958746,
+      "presetCheck": {
+        "unsupported": true
+      }
+    },
+    {
+      "spec": "paladin-retribution",
+      "goal": "bestDps",
+      "creature": "Beast",
+      "changes": {
+        "6": {
+          "id": 7756
+        }
+      },
+      "baseline": 929.6929934304886,
+      "dps": 938.6806059797333,
+      "gain": 8.987612549244712,
+      "standardError": 0.0318162904152534,
+      "presetCheck": {
+        "targetType": 1,
+        "bonusActive": true,
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "paladin-retribution",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 697.9268116970048,
+        "dps": 705.0286115242587,
+        "gain": 7.101799827253973,
+        "standardError": 0.02505369987980446,
+        "changes": {
+          "hands": 7756
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+            },
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+            },
+            {
+              "item": "Libram of Fervor",
+              "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+            }
+          ],
+          "sets": null,
+          "stats": {
+            "fireResistance": 40.0,
+            "rangedCrit": 6.0,
+            "rangedAttackPower": 100.0
+          }
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+            },
+            {
+              "item": "Sulfuras, Hand of Ragnaros",
+              "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+            },
+            {
+              "item": "Libram of Fervor",
+              "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+            }
+          ],
+          "sets": null,
+          "stats": {
+            "fireResistance": 40.0,
+            "rangedAttackPower": 145.0,
+            "rangedCrit": 6.0
+          }
+        },
+        "emptySlots": [
+          "hands"
+        ]
+      }
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "creature": "Beast",
+      "changes": {
+        "6": {
+          "id": 7756
+        }
+      },
+      "baseline": 320.5615983427427,
+      "dps": 328.2211422118113,
+      "gain": 7.659543869068614,
+      "standardError": 0.012889391849014031,
+      "presetCheck": {
+        "targetType": 1,
+        "bonusActive": true,
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "rogue-combat",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 327.2489175040215,
+        "dps": 334.6004735486449,
+        "gain": 7.351556044623366,
+        "standardError": 0.012742630007453794,
+        "changes": {
+          "hands": 7756
+        },
+        "controlLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "hands"
+        ]
+      }
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "creature": "Dragonkin",
+      "changes": {
+        "6": {
+          "id": 7756
+        }
+      },
+      "baseline": 320.5615983427427,
+      "dps": 324.64668840624597,
+      "gain": 4.085090063503259,
+      "standardError": 0.006874342319474108,
+      "presetCheck": {
+        "targetType": 3,
+        "bonusActive": false,
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "rogue-combat",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 327.2489175040215,
+        "dps": 331.16974739448733,
+        "gain": 3.920829890465787,
+        "standardError": 0.006796069337309036,
+        "changes": {
+          "hands": 7756
+        },
+        "controlLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "hands"
+        ]
+      }
+    }
+  ]
+}

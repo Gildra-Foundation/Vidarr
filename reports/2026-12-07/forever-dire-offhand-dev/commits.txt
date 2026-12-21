@@ -1,0 +1,9 @@
+d30f2ab67 Player Measure dagger skill and expertise separately and together on a legal hunter loadout
+4645b5b33 Player Verify the hunter off-hand pool and exclude a duplicate copy of the equipped item
+df6aa081d Player Compare the entire Dire Maul off-hand pool on dragonkin and elemental targets
+d6ba8bce1 Player Validate three hunter off-hand items with measured target and rotation constraints
+2632dace6 Player Check localized off-hand bonus states and sources on DEV
+240e60ce2 Player Replay all five hunter off-hand drops and compare both winning target variants
+430225a99 Player Audit hunter off-hand coverage, duplicate rejection and localized target evidence
+4cf65b03a Player Validate the sixteenth DEV coverage release and the hunter off-hand evidence
+339c04686 Player Record the hunter off-hand release and remaining coverage

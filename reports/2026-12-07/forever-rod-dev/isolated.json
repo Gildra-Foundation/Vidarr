@@ -1,0 +1,120 @@
+{
+  "mode": "isolated",
+  "revision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 18321,
+      "slot": 14,
+      "clear": false,
+      "request": "56b39fa5bfbdcee87a1b09bbcea69e633c6d77ca0fe6979c2ce92a9b320d678d",
+      "full": "3ce6fcab40e402cf9ed031d04b6248c449b1b0daf732b907e69f2b4090d5147c",
+      "plain": "f583d8ae7ecfab4d334d9aed297e2edb661835ed64a53bcfd4e277f623b9b685",
+      "dps": 823.8794430619325,
+      "mana": {
+        "actual": 138258.95296379988,
+        "casts": 0,
+        "events": 2910,
+        "gain": 139680
+      },
+      "dpsPerUnit": -0.06653152498079393,
+      "standardError": 0.42296429821196474,
+      "identicalFights": 363
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18321,
+      "slot": 14,
+      "clear": false,
+      "request": "0476ca9adf44948d4edf97115c0b366cb96c5227c10cc9425df4becb13c06891",
+      "full": "d0de7f7426dc0c4e869fd2287d23ac60ad6138ce8de34a36c8a6477190304b08",
+      "plain": "9c33284ccc7e26b5ec03e55b67aef2791a0c85519e575ab9793ff3ca507ed29f",
+      "dps": 743.1728490835219,
+      "mana": {
+        "actual": 21744,
+        "casts": 0,
+        "events": 453,
+        "gain": 21744
+      },
+      "dpsPerUnit": 0.013241352163410283,
+      "standardError": 0.015627160324075445,
+      "identicalFights": 648
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18321,
+      "slot": 14,
+      "clear": false,
+      "request": "7eae4993918557549ba4a03a2ab97fef3f5cc555ee47523d40739fabe0f2f2ac",
+      "full": "af566c8c6af985de1894e03f1e4eb358f5c7210c00f99077f547948a496059f7",
+      "plain": "75a6587d7bea6ec5a941cb1f23f1a7d3fb87e08fa31203c08dd0886f16603f1e",
+      "dps": 789.6389453589385,
+      "mana": {
+        "actual": 91680,
+        "casts": 0,
+        "events": 1910,
+        "gain": 91680
+      },
+      "dpsPerUnit": 0.08674234257586629,
+      "standardError": 0.11729281736737734,
+      "identicalFights": 418
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18321,
+      "slot": 14,
+      "clear": false,
+      "request": "7a0cdab68011163813b7991cf83c6bbab941f1a7c059e64935c11f9b59a73579",
+      "full": "034ae69d15665f269949c79146d5504641dc4ee929c1bd9157c29460bf60700f",
+      "plain": "034ae69d15665f269949c79146d5504641dc4ee929c1bd9157c29460bf60700f",
+      "dps": 281.38272319007694,
+      "mana": {
+        "actual": 0,
+        "casts": 0,
+        "events": 0,
+        "gain": 0
+      },
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18321,
+      "slot": 14,
+      "clear": false,
+      "request": "f1b716b024b80993dd856956056963c753ac53ede0cf37c6cba4ccf038525b1e",
+      "full": "7e784db5851aae767fe52063cf26a1d646d1a7108e984f16790ee35145f91fc6",
+      "plain": "c45c122a3b1cd21f7a3e369f789e8d1860f0afe81fe8c6639c98c5a37724e31b",
+      "dps": 790.252935884883,
+      "mana": {
+        "actual": 133104,
+        "casts": 0,
+        "events": 2813,
+        "gain": 135024
+      },
+      "dpsPerUnit": 0.047347135907206545,
+      "standardError": 0.13821393056436143,
+      "identicalFights": 415
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18321,
+      "slot": 14,
+      "clear": false,
+      "request": "0a0272146e8278799d319edeee70e9d7d4d5eb8e8ff4cbb8e03160f49c8a46e1",
+      "full": "5f81f545e2f0cbbc2e32314462d20047f16f02526731265771bdf3080fa147b2",
+      "plain": "5f81f545e2f0cbbc2e32314462d20047f16f02526731265771bdf3080fa147b2",
+      "dps": 362.8263144447451,
+      "mana": {
+        "actual": 0,
+        "casts": 0,
+        "events": 0,
+        "gain": 0
+      },
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    }
+  ]
+}

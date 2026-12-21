@@ -1,0 +1,143 @@
+{
+  "rows": [
+    {
+      "spec": "mage-fire",
+      "goal": "bestDps",
+      "changes": {
+        "1": {
+          "id": 18397
+        },
+        "10": {
+          "id": 13001
+        }
+      },
+      "baseline": 551.1862535447357,
+      "dps": 587.188672234875,
+      "gain": 36.0024186901393,
+      "standardError": 1.092649983024218,
+      "presetCheck": {
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "mage-fire",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 241.35887142721344,
+        "dps": 255.46081742690532,
+        "gain": 14.101945999691882,
+        "standardError": 0.1709584726273923,
+        "changes": {
+          "neck": 18397,
+          "finger1": 13001
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Field Marshal's Silk Spaulders",
+              "effect": "Equip: +3 Spell Penetration"
+            },
+            {
+              "item": "Weakness Analyzer",
+              "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Field Marshal's Silk Spaulders",
+              "effect": "Equip: +3 Spell Penetration"
+            },
+            {
+              "item": "Weakness Analyzer",
+              "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "neck",
+          "finger1"
+        ]
+      }
+    },
+    {
+      "spec": "mage-fire",
+      "goal": "bestValue",
+      "changes": {
+        "1": {
+          "id": 18397
+        },
+        "10": {
+          "id": 11987,
+          "randomSuffix": 12730
+        }
+      },
+      "baseline": 551.1862535447357,
+      "dps": 576.4098027898953,
+      "gain": 25.223549245159504,
+      "standardError": 0.9949737622952214,
+      "presetCheck": {
+        "randomSuffixes": {
+          "finger1": 12730
+        },
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "mage-fire",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 241.35887142721344,
+        "dps": 247.97347575685473,
+        "gain": 6.614604329641297,
+        "standardError": 0.13501494583773743,
+        "changes": {
+          "neck": 18397,
+          "finger1": 11987
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Field Marshal's Silk Spaulders",
+              "effect": "Equip: +3 Spell Penetration"
+            },
+            {
+              "item": "Weakness Analyzer",
+              "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Field Marshal's Silk Spaulders",
+              "effect": "Equip: +3 Spell Penetration"
+            },
+            {
+              "item": "Weakness Analyzer",
+              "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "neck",
+          "finger1"
+        ]
+      }
+    }
+  ],
+  "ring": 11987,
+  "randomSuffix": 12730,
+  "stats": {
+    "spirit": 10
+  },
+  "identicalSamples": 750,
+  "mean": 576.4098027898953
+}

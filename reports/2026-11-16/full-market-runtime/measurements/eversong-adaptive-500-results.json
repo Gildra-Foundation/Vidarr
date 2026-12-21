@@ -1,0 +1,427 @@
+{
+  "market": "Eversong, 2026-11-19 17:23:39 UTC, 10000g; archived Fury player; equipment-only",
+  "sample": "250 every second receipt of original measured 500 window, plus 125 legal builds each around prior value and DPS incumbents; SHA-256 ordering of alternatives, includes incumbents; none selected using new 750 outcomes",
+  "precision": "Full equipment control independently simulates every legal cohort member on 750, following screening at 100. 31459 screening and default 750 sensitivity; primary timed comparison uses independent finalist seed 4862137; on 2 CPUs per path. All counts include worn baseline every pass.",
+  "filter": "Single preliminary pass at 1 / 8 / 32 on all rows. Half width=3*max(native stderr, 0.10*mean/sqrt(n)); keep if upper DPS >= max lower DPS (including baseline), OR optimistic (upper candidate minus lower worn)/price >= max(0,best pessimistic value). Experimental intervals, not formal confidence guarantee. All retained resimulated from scratch at 100 and 750.",
+  "inputSha256": "1a6a88af22f3d87e6aa2413245fa8c7b5f04212da32d253c00ce2a6345996692",
+  "validatedHistorical100": 250,
+  "maxDeltaHistorical100": 0.0,
+  "standaloneParityChecks": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "255"
+    ],
+    [
+      "1",
+      "381"
+    ],
+    [
+      "8",
+      "1"
+    ],
+    [
+      "8",
+      "255"
+    ],
+    [
+      "8",
+      "381"
+    ],
+    [
+      "32",
+      "1"
+    ],
+    [
+      "32",
+      "255"
+    ],
+    [
+      "32",
+      "381"
+    ],
+    [
+      "100",
+      "1"
+    ],
+    [
+      "100",
+      "255"
+    ],
+    [
+      "100",
+      "381"
+    ],
+    [
+      "750",
+      "1"
+    ],
+    [
+      "750",
+      "255"
+    ],
+    [
+      "750",
+      "381"
+    ]
+  ],
+  "control": {
+    "builds": 500,
+    "iterationsIncludingBaseline": 425850,
+    "seconds": 495.2314997520298,
+    "stagesSeconds": [
+      69.00438539404422,
+      426.22711435798556
+    ],
+    "winners": [
+      {
+        "row": 418,
+        "lotIds": [
+          "1205881480",
+          "1208091350",
+          "1208160565",
+          "1208229904",
+          "1208823187",
+          "1209160092",
+          "1209265475",
+          "1209402856",
+          "1209402891",
+          "1209402941"
+        ],
+        "costGold": 7708.73,
+        "dps": 111059.48411613167,
+        "standardError": 144.04672189637324,
+        "gain": 90829.43253531546,
+        "dpsPerGold": 11.782671404409736
+      },
+      {
+        "row": 250,
+        "lotIds": [
+          "1209265475"
+        ],
+        "costGold": 63.69,
+        "dps": 101383.09461783787,
+        "standardError": 130.76849119402328,
+        "gain": 81153.04303702165,
+        "dpsPerGold": 1274.1881462870413
+      }
+    ],
+    "screeningWinners": [
+      486,
+      250
+    ],
+    "default750Seconds": 558.5130823520012,
+    "default750Winners": [
+      {
+        "row": 474,
+        "lotIds": [
+          "1205881480",
+          "1208063391",
+          "1208152096",
+          "1208160565",
+          "1208229904",
+          "1208823187",
+          "1209160092",
+          "1209265475",
+          "1209402856",
+          "1209402891",
+          "1209402941"
+        ],
+        "costGold": 9559.46,
+        "dps": 110879.32781259829,
+        "standardError": 147.26722043789061,
+        "gain": 90657.24480356877,
+        "dpsPerGold": 9.483511077358845
+      },
+      {
+        "row": 250,
+        "lotIds": [
+          "1209265475"
+        ],
+        "costGold": 63.69,
+        "dps": 101511.61594426334,
+        "standardError": 126.76049711606436,
+        "gain": 81289.53293523382,
+        "dpsPerGold": 1276.3311812723161
+      }
+    ],
+    "wornFinalDps": 20230.051580816213,
+    "nativeInvocations": 88
+  },
+  "cuts": [
+    {
+      "n": 1,
+      "kept": 177,
+      "removed": 323,
+      "iterations": 151801,
+      "savedIterations": 274049,
+      "seconds": 203.73694922029972,
+      "secondsSaved": 291.49455053173006,
+      "stageSeconds": [
+        10.410952834412456,
+        27.06702255876735,
+        166.25897382711992
+      ],
+      "winners": [
+        418,
+        250
+      ],
+      "matchingWinners": [
+        true,
+        true
+      ],
+      "defaultFinalWinners": [
+        474,
+        250
+      ],
+      "matchingDefaultWinners": [
+        true,
+        true
+      ],
+      "keptByOrigin": {
+        "bestValueConfirmed": 88,
+        "bestDpsConfirmed": 89
+      },
+      "highestEliminatedDps": 22193.36145193263,
+      "dpsWinnerMarginVsEliminated": 88866.12266419904,
+      "eliminatedConfirmedUpgrades": 9,
+      "bestEliminatedGainPerGold": 0.21096000893095904,
+      "nativeInvocations": 100
+    },
+    {
+      "n": 8,
+      "kept": 175,
+      "removed": 325,
+      "iterations": 153608,
+      "savedIterations": 272242,
+      "seconds": 206.01324740378186,
+      "secondsSaved": 289.2182523482479,
+      "stageSeconds": [
+        15.970153679139912,
+        25.32453298382461,
+        164.71856074081734
+      ],
+      "winners": [
+        418,
+        250
+      ],
+      "matchingWinners": [
+        true,
+        true
+      ],
+      "defaultFinalWinners": [
+        474,
+        250
+      ],
+      "matchingDefaultWinners": [
+        true,
+        true
+      ],
+      "keptByOrigin": {
+        "bestValueConfirmed": 86,
+        "bestDpsConfirmed": 89
+      },
+      "highestEliminatedDps": 22193.36145193263,
+      "dpsWinnerMarginVsEliminated": 88866.12266419904,
+      "eliminatedConfirmedUpgrades": 9,
+      "bestEliminatedGainPerGold": 0.21096000893095904,
+      "nativeInvocations": 100
+    },
+    {
+      "n": 32,
+      "kept": 97,
+      "removed": 403,
+      "iterations": 99332,
+      "savedIterations": 326518,
+      "seconds": 139.33670983836055,
+      "secondsSaved": 355.89478991366923,
+      "stageSeconds": [
+        28.866634428035468,
+        16.069535499904305,
+        94.40053991042078
+      ],
+      "winners": [
+        418,
+        250
+      ],
+      "matchingWinners": [
+        true,
+        true
+      ],
+      "defaultFinalWinners": [
+        474,
+        250
+      ],
+      "matchingDefaultWinners": [
+        true,
+        true
+      ],
+      "keptByOrigin": {
+        "bestValueConfirmed": 8,
+        "bestDpsConfirmed": 89
+      },
+      "highestEliminatedDps": 100593.8379750499,
+      "dpsWinnerMarginVsEliminated": 10465.646141081772,
+      "eliminatedConfirmedUpgrades": 87,
+      "bestEliminatedGainPerGold": 1070.2183411880887,
+      "nativeInvocations": 78
+    }
+  ],
+  "timingScope": "Wall clock including local native input/report IO and batching; 2 single-thread processes, 2 separate physical cores per lane. Clean control and pilot stages used CPUs 2/3 after sensitivity runs, retained jobs CPUs 0/1 after sibling cores were freed. Same host, distinct runs; no online queue, catalog or rendering.",
+  "pilotSeedChecks": [
+    {
+      "seed": 31459,
+      "n": 1,
+      "kept": 177,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 31459,
+      "n": 8,
+      "kept": 175,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 31459,
+      "n": 32,
+      "kept": 97,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 172939,
+      "n": 1,
+      "kept": 177,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 172939,
+      "n": 8,
+      "kept": 175,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 172939,
+      "n": 32,
+      "kept": 110,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 19791119,
+      "n": 1,
+      "kept": 177,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 19791119,
+      "n": 8,
+      "kept": 175,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    },
+    {
+      "seed": 19791119,
+      "n": 32,
+      "kept": 97,
+      "independentFinalWinners": [
+        418,
+        250
+      ],
+      "siteDefaultWinners": [
+        474,
+        250
+      ]
+    }
+  ],
+  "staircase": {
+    "counts": [
+      501,
+      178,
+      176,
+      98,
+      98
+    ],
+    "sources": [
+      "controlTiming1",
+      "stair8",
+      "stair32",
+      "pass32_100",
+      "pass32_750"
+    ],
+    "iterations": 90857,
+    "stageSeconds": [
+      10.410952834412456,
+      6.3493598429486156,
+      13.175139195751399,
+      16.069535499904305,
+      94.40053991042078
+    ],
+    "seconds": 140.40552728343755,
+    "independentWinners": [
+      418,
+      250
+    ],
+    "defaultWinners": [
+      474,
+      250
+    ],
+    "nativeInvocations": 134
+  }
+}

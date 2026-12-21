@@ -1,0 +1,41 @@
+{
+  "source": "actual full POST→GET job native HTTP archive",
+  "worker": "http://127.0.0.1:58993",
+  "metadataVersion": 3,
+  "requestFile": "neck-v3-real-gem-smoke-request.json",
+  "responseFile": "neck-v3-real-gem-smoke-response.json",
+  "gearChanges": [
+    {
+      "slot": "neck",
+      "itemId": 258911,
+      "bonusIds": [
+        6652,
+        13668,
+        13901
+      ],
+      "contextId": 134,
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 84
+        },
+        {
+          "type": 28,
+          "value": 3322
+        }
+      ],
+      "gemIds": [
+        240867
+      ]
+    }
+  ],
+  "exactPurePhaseMetricsMatched": 58,
+  "gemRequests": 53,
+  "nativeMetrics": {
+    "dpsMean": 174299.57763495296,
+    "dpsError": 228.53725276709565,
+    "iterations": 750,
+    "confidence": 95,
+    "engine": "SimulationCraft 1210-01 · 18428cd"
+  }
+}

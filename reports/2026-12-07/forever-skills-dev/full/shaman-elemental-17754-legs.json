@@ -1,0 +1,27 @@
+{
+  "spec": "shaman-elemental",
+  "id": 17754,
+  "slot": "legs",
+  "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+  "trial": "4bd4fc1a7f501decf3ea985c3af070b177d963600febb726f39bcd18129c39b1",
+  "row": "c4cbb1d22928abec0051ba34570a5401277d3c1480b24c55a1cbb6b1150ad0b4",
+  "direct": "5467afe189d9bbcfa44341bf6332fd885f094afcc50e874d3559217f02df30e0",
+  "restored": "5467afe189d9bbcfa44341bf6332fd885f094afcc50e874d3559217f02df30e0",
+  "removed": "7d9638fed4910c4ad50558b504ffb046d662ff806e6b452320d6c0f2a56f3967",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

@@ -1,0 +1,44 @@
+{
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "rows": [
+    {
+      "spec": "mage-fire",
+      "setId": 2133,
+      "item": 271214,
+      "companion": 271207,
+      "stat": "StatShadowResistance",
+      "neither": 23,
+      "other": 23,
+      "single": 23,
+      "both": 28,
+      "isolated": 5,
+      "afterSubtraction": 23
+    },
+    {
+      "spec": "warrior-fury",
+      "setId": 2135,
+      "item": 275006,
+      "companion": 275005,
+      "stat": "StatArmor",
+      "neither": 1816,
+      "other": 2306,
+      "single": 2214,
+      "both": 2804,
+      "isolated": 100,
+      "afterSubtraction": 2704
+    },
+    {
+      "spec": "rogue-combat",
+      "setId": 2136,
+      "item": 276741,
+      "companion": 287020,
+      "stat": "StatFireResistance",
+      "neither": 21,
+      "other": 21,
+      "single": 21,
+      "both": 31,
+      "isolated": 10,
+      "afterSubtraction": 21
+    }
+  ]
+}

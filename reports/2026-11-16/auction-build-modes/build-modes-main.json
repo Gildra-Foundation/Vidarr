@@ -1,0 +1,2538 @@
+{
+  "status": "verified",
+  "phase": "green",
+  "sourceRevision": "d3243e4e31a49ddae799b9d61db0047b397ec4a5",
+  "startedAt": "2026-11-17T18:04:10.612Z",
+  "harnessReactStrictMode": true,
+  "actualFontBundle": {
+    "fonts": [
+      {
+        "file": "inter-400.ttf",
+        "css": "@font-face{font-family:\"Inter\";font-style:normal;font-weight:400;src:url(\"/audit-fonts/inter-400.ttf\") format(\"truetype\");font-display:swap;}",
+        "sha256": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba"
+      },
+      {
+        "file": "alegreya-500.ttf",
+        "css": "@font-face{font-family:\"Alegreya\";font-style:normal;font-weight:500;src:url(\"/audit-fonts/alegreya-500.ttf\") format(\"truetype\");font-display:swap;}",
+        "sha256": "3ae790f5b3f70bf2a9d990c07bbbfc22af476fb5835f309128f5978baf7a9bd6"
+      }
+    ]
+  },
+  "scope": "Versioned Playwright tests of actual current UI in a generated private loopback harness. All market/item/DPS/job facts are synthetic. No auth, upstream/native, or production jobs.",
+  "sourceFilesSHA256AtStart": {
+    "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "c6c95977d032539a641b82fd24654482ed69733c93363cc9491beff18d859449",
+    "apps/web/components/wow/audit/AuctionGearResult.tsx": "4d84de269530dd09512de8aee1b2733cc19417f65a94fc31b0153466e1a0516a",
+    "apps/web/components/wow/audit/AuctionShoppingList.tsx": "4239bc49eefe8e06053f5092756696ebe95afd4202d55fb66f5e313c452ce22a",
+    "apps/web/lib/wow/auctionGearResult.ts": "e2498470fbc0bb39f513b6e592307dabf3e043ccbdc1fcd8033e3840866f2859",
+    "apps/web/lib/wow/auctionShoppingList.ts": "dd3d138c6d1e2c1cfad6df67a2b0aa8b71c95b4133ec2621a15c2ff7f11e17fe",
+    "apps/web/lib/wow/auctionShoppingProgress.ts": "1b39109be055618f12f230fca544467e3be30f2a77d7c684c0a3c5324e96fa6a",
+    "apps/web/components/wow/audit/AuctionGearSuggestions.tsx": "a6127d0c8fbb3ff1cce7dcb318d1c595cc87b9661b332bdb28f99d12de03ca77",
+    "apps/web/components/wow/audit/GearPlannerItem.tsx": "5feb65304939750e30ac127d33dd51903f178014dd3a24d1e5cbeca3514d7ee5",
+    "apps/web/components/wow/audit/auctionGearOptimizer.module.css": "ec6ce1ab6ef3c5447fb560971d6bacb27d19aaeb8a4666a0c53d18a74f038b88",
+    "apps/web/lib/wow/auctionGearRecommendations.ts": "a25556df06b6dafd37bd2a77208de9e1a7d7f5e0f70d23b96624595ba4a31719",
+    "apps/web/lib/wow/auctionGearCoverage.ts": "70f8b15f1be61251b0753e48c4e77041c124ae6544d126ee3628d5b135a4ce43",
+    "apps/web/lib/wow/auctionGearCoverageCopy.ts": "b5209389b23a4e2149ea4b5e0547cdd718a1a46ba95f47b1f8c519a6805ea874",
+    "apps/web/lib/wow/auctionGearClient.ts": "28bfa618842a4029448f1274646115edebba22916ef4e16645d334e39e54287a",
+    "apps/web/lib/wow/auctionGearRunPolicy.ts": "4136492b88b0c9f6b55789b0bb4c000ab646065be8a3819820fbaa17ccc7fb6c",
+    "apps/web/lib/wow/auctionGearEnhancementMode.ts": "719189679eb1ace953bc919c2b825b902cafe3093e04243bc68d3ba9a9596c57",
+    "apps/web/lib/wow/auctionGearFreshness.ts": "648d4876e81bc0bb4f68dacffebaaae58a1972f0f7f42a3350d302d882ef4bc3",
+    "apps/web/lib/wow/auctionGearBudget.ts": "d27e0cdefaa5c91b306d32d946889cb570a6be1cea92f5bf407709c15e1bd82d",
+    "apps/web/lib/wow/auctionGearCopy.ts": "346173b7246fb16eb3f01770bee68780b643ed2a7f2b73b5fd07e5f39a15637f",
+    "apps/web/lib/wow/auctionGearSelectionTransport.ts": "d6d4a804fef25f643205df0acc0ac261326ef32297febae93bc2b453f7245877",
+    "apps/web/app/globals.css": "feddcc0eea390ffda97e482a2b0a46cba4293e04daea4a672f90a24dc848ee3d",
+    "apps/web/app/styles/site-theme.css": "807ba1e2f2c843bc2facc62dfe5c746ba689a45eb7a5943f7e662df5cbaf8b0e",
+    "apps/web/components/wow/audit/WarcraftTooltip.tsx": "7074cd37693d4797dc39e354b0d20df9a089fdeacd94797e1baa8f9a0e539d33",
+    "apps/web/components/wow/audit/gearPlannerItem.module.css": "d1908ec17c7c04435bbc68a1ea720bcacf8c392adf24b9c6ffd9a27d0711d47d"
+  },
+  "cases": [
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 11
+      }
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 22
+      }
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 29
+      }
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 68
+      }
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 76
+      }
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 89
+      }
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 11
+      }
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 22
+      }
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 29
+      }
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 68
+      }
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 76
+      }
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 89
+      }
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 11
+      }
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 22
+      }
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 29
+      }
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 68
+      }
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 76
+      }
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 89
+      }
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 11
+      }
+    },
+    {
+      "title": "build modes: quick sends equipment only and keeps its bounded turn budget",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 22
+      }
+    },
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 29
+      }
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "build modes: enhanced unavailable terminates honestly without fabricated purchases",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: enhanced no_affordable_configuration terminates honestly without fabricated purchases",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 57
+      }
+    },
+    {
+      "title": "build modes: changing from equipment to enhanced starts a new search with the new goal",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 68
+      }
+    },
+    {
+      "title": "build modes: pending enhancements survive reload and cancellation prevents more work",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 76
+      }
+    },
+    {
+      "title": "build modes: explicit enhanced submit replaces a legacy search that never recorded an enhancement goal",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 89
+      }
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-initial-bu-19f2d--lead-to-one-primary-action-en-390/attachments/synthetic-initial-cecab158b2cca43dbd0474b05b2fcf984025f37b.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 23
+      }
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-working",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-working-st-ce8d8-no-premature-recommendation-en-390/attachments/synthetic-working-2cc83ed6cd7be2938b7492bd48c2914a21df269d.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 35
+      }
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-recommendation-shopping",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-recommenda-e1360-and-alternatives-stay-lower-en-390/attachments/synthetic-recommendation-shopping-dc2a5c8ef70f927ae153df4102f7e15535c6d5a9.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 51
+      }
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-empty",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-empty-completed-search-stays-honest-and-idle-en-390/attachments/synthetic-empty-1ceb06793f7fd9cd94ea70ec778de84c8367266b.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 77
+      }
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-error",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-server-err-85494-ry-without-a-purchase-claim-en-390/attachments/synthetic-error-bacfa100e0c8a873c90b41d017221efb9e4c149a.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 90
+      }
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-stale",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-stale-reco-0fd3b-nd-visibly-requires-refresh-en-390/attachments/synthetic-stale-7ed3e5be8d21bf5df1d706d5532db9ba093b8d3a.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-keyboard-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-keyboard-o-0c42c-id-hidden-input-is-revealed-en-390/attachments/synthetic-keyboard-validation-40a76cd6301311d4c6089756d220733be223f556.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "ux flow: reduced motion and folded slot validation remain usable",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-reduced-motion-slot-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-reduced-mo-113ee-ot-validation-remain-usable-en-390/attachments/synthetic-reduced-motion-slot-validation-8f8656e223ffb098bc6efab3d06006974f26fcf4.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 132
+      }
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-initial-bu-19f2d--lead-to-one-primary-action-en-1440/attachments/synthetic-initial-b3e63759aa2b44224d0832e6346e38f39a99eba3.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 23
+      }
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-working",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-working-st-ce8d8-no-premature-recommendation-en-1440/attachments/synthetic-working-29592f97a0e1eb867b6bdc9dc37885ccf1371e5b.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 35
+      }
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-recommendation-shopping",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-recommenda-e1360-and-alternatives-stay-lower-en-1440/attachments/synthetic-recommendation-shopping-ef366881fefd584b8dbcc6255441a915268b76bd.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 51
+      }
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-empty",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-empty-completed-search-stays-honest-and-idle-en-1440/attachments/synthetic-empty-2d135578ed007ce1704da8d677b2865406218fa2.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 77
+      }
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-error",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-server-err-85494-ry-without-a-purchase-claim-en-1440/attachments/synthetic-error-ce2177d05456faf8d243f3869a9112bac0fb3416.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 90
+      }
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-stale",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-stale-reco-0fd3b-nd-visibly-requires-refresh-en-1440/attachments/synthetic-stale-3d5e73608b5c8e33dd79aa1d50f0d2f57feababb.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-keyboard-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-keyboard-o-0c42c-id-hidden-input-is-revealed-en-1440/attachments/synthetic-keyboard-validation-b85d25fba2566dece075d1170c23be824272d504.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "ux flow: reduced motion and folded slot validation remain usable",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-reduced-motion-slot-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-reduced-mo-113ee-ot-validation-remain-usable-en-1440/attachments/synthetic-reduced-motion-slot-validation-971905c48cae2e500b9905ea02f1cc51503bb033.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 132
+      }
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-initial-bu-19f2d--lead-to-one-primary-action-ru-390/attachments/synthetic-initial-4d228323b06621b0fe6583ea5cad34cc1bc3d644.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 23
+      }
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-working",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-working-st-ce8d8-no-premature-recommendation-ru-390/attachments/synthetic-working-c43555ce5ee1b1f518a0b52ea02ae8a6c502ab5d.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 35
+      }
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-recommendation-shopping",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-recommenda-e1360-and-alternatives-stay-lower-ru-390/attachments/synthetic-recommendation-shopping-c8eff95b509bd35bde4a653d4ebc4811893522ea.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 51
+      }
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-empty",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-empty-completed-search-stays-honest-and-idle-ru-390/attachments/synthetic-empty-9a23cf5134c87731387e3b671f38b38b62593f02.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 77
+      }
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-error",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-server-err-85494-ry-without-a-purchase-claim-ru-390/attachments/synthetic-error-fb8261db83f234e9b877c44a581be3d9b5760d08.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 90
+      }
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-stale",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-stale-reco-0fd3b-nd-visibly-requires-refresh-ru-390/attachments/synthetic-stale-b8a5f1b0f79ba6b081554023b55bb0d582a3f223.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-keyboard-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-keyboard-o-0c42c-id-hidden-input-is-revealed-ru-390/attachments/synthetic-keyboard-validation-ac32f7f88bce62833b5f1c974f173669cbbdc087.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "ux flow: reduced motion and folded slot validation remain usable",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-reduced-motion-slot-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-reduced-mo-113ee-ot-validation-remain-usable-ru-390/attachments/synthetic-reduced-motion-slot-validation-606d4f21d7dbba994c11d7f04bc06d7d08d2074f.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 132
+      }
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-initial-bu-19f2d--lead-to-one-primary-action-ru-1440/attachments/synthetic-initial-3061a549901adb17cc4ce606e0726c3f8ea8b357.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 23
+      }
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-working",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-working-st-ce8d8-no-premature-recommendation-ru-1440/attachments/synthetic-working-bc0d425ed998f1fb31eab9f878a0a36bac65bdeb.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 35
+      }
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-recommendation-shopping",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-recommenda-e1360-and-alternatives-stay-lower-ru-1440/attachments/synthetic-recommendation-shopping-35171af8083d26d3ff1cabc672b49d6a3357d756.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 51
+      }
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-empty",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-empty-completed-search-stays-honest-and-idle-ru-1440/attachments/synthetic-empty-38fc7b79e6ff8b4ad802b3d72c415b64ae1a02ba.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 77
+      }
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-error",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-server-err-85494-ry-without-a-purchase-claim-ru-1440/attachments/synthetic-error-77b0603b1923b3b654bcf99d6cf92b8ccd050f71.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 90
+      }
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-stale",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-stale-reco-0fd3b-nd-visibly-requires-refresh-ru-1440/attachments/synthetic-stale-d63beffa4ad2415bb588d5133ad70b3075a23de2.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-keyboard-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-keyboard-o-0c42c-id-hidden-input-is-revealed-ru-1440/attachments/synthetic-keyboard-validation-20404a9aee0f3c8a3c38a4067c8ec739cfe4f2f1.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "ux flow: reduced motion and folded slot validation remain usable",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-reduced-motion-slot-validation",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-flow-ux-flow-reduced-mo-113ee-ot-validation-remain-usable-ru-1440/attachments/synthetic-reduced-motion-slot-validation-5481ab1c4cac1e9f4c64bf38f1e7d8ccf2a4d6c5.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-flow.spec.ts",
+        "line": 132
+      }
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial-768",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-en-390/attachments/synthetic-initial-768-1d75a023dee99f1588be21722fb901ccab251fe5.png"
+        },
+        {
+          "name": "synthetic-recommendation-768",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-en-390/attachments/synthetic-recommendation-768-1c35f3e74a29ce5ab6d90ac3ead5b59fda9e769d.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-layout.spec.ts",
+        "line": 4
+      }
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial-1280",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-en-1440/attachments/synthetic-initial-1280-524495e41a698db878d268d7918dc6c00060dfb1.png"
+        },
+        {
+          "name": "synthetic-recommendation-1280",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-en-1440/attachments/synthetic-recommendation-1280-2b1315398f760a223828ba2570d41ee22847b1c3.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-layout.spec.ts",
+        "line": 4
+      }
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial-768",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-ru-390/attachments/synthetic-initial-768-b874c38a13b0ed370f2a4d37b7f815c422b64ae3.png"
+        },
+        {
+          "name": "synthetic-recommendation-768",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-ru-390/attachments/synthetic-recommendation-768-0587d6b33e4180d767e06f0c680e57dec33ed360.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-layout.spec.ts",
+        "line": 4
+      }
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-initial-1280",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-ru-1440/attachments/synthetic-initial-1280-5b3f3e05dbf5d1452465899fb3ec4777edcd3c03.png"
+        },
+        {
+          "name": "synthetic-recommendation-1280",
+          "contentType": "image/png",
+          "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/results/ui-layout-ux-layout-interm-9e1a2-tings-and-shopping-readable-ru-1440/attachments/synthetic-recommendation-1280-d011bcb2b3aa53e24de85e3b67db9d74c5e7fa7b.png"
+        },
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-layout.spec.ts",
+        "line": 4
+      }
+    },
+    {
+      "title": "quick/full: default stops after three search turns and one partial assembly without claiming exhaustive completion",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 14
+      }
+    },
+    {
+      "title": "quick/full: a completed search automatically assembles measured negative single replacements",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 26
+      }
+    },
+    {
+      "title": "quick/full: no measured options stops after its search budget without an empty assembly loop",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "quick/full: eligible combination-only options still trigger one assembly",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 46
+      }
+    },
+    {
+      "title": "quick/full: elapsed quick budget waits for the active job then transitions once to assembly",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 53
+      }
+    },
+    {
+      "title": "quick/full: explicit full search reuses the same search and exact exclusions until assembly finishes",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 64
+      }
+    },
+    {
+      "title": "quick/full: reloading a completed quick result restores it without upgrading to full",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 93
+      }
+    },
+    {
+      "title": "quick/full: recovering active quick work keeps its consumed turn budget",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "quick/full: legacy completed recovery displays retained facts without automatically starting full search",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 116
+      }
+    },
+    {
+      "title": "quick/full: cancellation during automatic assembly prevents further steps",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 124
+      }
+    },
+    {
+      "title": "quick/full: lost automatic assembly response recovers the same request without escalating or duplicating work",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 138
+      }
+    },
+    {
+      "title": "quick/full: explicit full after a lost quick assembly first recovers ownership then resumes discovery",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 151
+      }
+    },
+    {
+      "title": "quick/full: full retries failed saved-context recovery without cancelling it or starting a new search",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 166
+      }
+    },
+    {
+      "title": "quick/full: default stops after three search turns and one partial assembly without claiming exhaustive completion",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 14
+      }
+    },
+    {
+      "title": "quick/full: a completed search automatically assembles measured negative single replacements",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 26
+      }
+    },
+    {
+      "title": "quick/full: no measured options stops after its search budget without an empty assembly loop",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "quick/full: eligible combination-only options still trigger one assembly",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 46
+      }
+    },
+    {
+      "title": "quick/full: elapsed quick budget waits for the active job then transitions once to assembly",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 53
+      }
+    },
+    {
+      "title": "quick/full: explicit full search reuses the same search and exact exclusions until assembly finishes",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 64
+      }
+    },
+    {
+      "title": "quick/full: reloading a completed quick result restores it without upgrading to full",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 93
+      }
+    },
+    {
+      "title": "quick/full: recovering active quick work keeps its consumed turn budget",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "quick/full: legacy completed recovery displays retained facts without automatically starting full search",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 116
+      }
+    },
+    {
+      "title": "quick/full: cancellation during automatic assembly prevents further steps",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 124
+      }
+    },
+    {
+      "title": "quick/full: lost automatic assembly response recovers the same request without escalating or duplicating work",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 138
+      }
+    },
+    {
+      "title": "quick/full: explicit full after a lost quick assembly first recovers ownership then resumes discovery",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 151
+      }
+    },
+    {
+      "title": "quick/full: full retries failed saved-context recovery without cancelling it or starting a new search",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 166
+      }
+    },
+    {
+      "title": "quick/full: default stops after three search turns and one partial assembly without claiming exhaustive completion",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 14
+      }
+    },
+    {
+      "title": "quick/full: a completed search automatically assembles measured negative single replacements",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 26
+      }
+    },
+    {
+      "title": "quick/full: no measured options stops after its search budget without an empty assembly loop",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "quick/full: eligible combination-only options still trigger one assembly",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 46
+      }
+    },
+    {
+      "title": "quick/full: elapsed quick budget waits for the active job then transitions once to assembly",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 53
+      }
+    },
+    {
+      "title": "quick/full: explicit full search reuses the same search and exact exclusions until assembly finishes",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 64
+      }
+    },
+    {
+      "title": "quick/full: reloading a completed quick result restores it without upgrading to full",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 93
+      }
+    },
+    {
+      "title": "quick/full: recovering active quick work keeps its consumed turn budget",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "quick/full: legacy completed recovery displays retained facts without automatically starting full search",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 116
+      }
+    },
+    {
+      "title": "quick/full: cancellation during automatic assembly prevents further steps",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 124
+      }
+    },
+    {
+      "title": "quick/full: lost automatic assembly response recovers the same request without escalating or duplicating work",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 138
+      }
+    },
+    {
+      "title": "quick/full: explicit full after a lost quick assembly first recovers ownership then resumes discovery",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 151
+      }
+    },
+    {
+      "title": "quick/full: full retries failed saved-context recovery without cancelling it or starting a new search",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 166
+      }
+    },
+    {
+      "title": "quick/full: default stops after three search turns and one partial assembly without claiming exhaustive completion",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 14
+      }
+    },
+    {
+      "title": "quick/full: a completed search automatically assembles measured negative single replacements",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 26
+      }
+    },
+    {
+      "title": "quick/full: no measured options stops after its search budget without an empty assembly loop",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 38
+      }
+    },
+    {
+      "title": "quick/full: eligible combination-only options still trigger one assembly",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 46
+      }
+    },
+    {
+      "title": "quick/full: elapsed quick budget waits for the active job then transitions once to assembly",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 53
+      }
+    },
+    {
+      "title": "quick/full: explicit full search reuses the same search and exact exclusions until assembly finishes",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 64
+      }
+    },
+    {
+      "title": "quick/full: reloading a completed quick result restores it without upgrading to full",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 93
+      }
+    },
+    {
+      "title": "quick/full: recovering active quick work keeps its consumed turn budget",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 103
+      }
+    },
+    {
+      "title": "quick/full: legacy completed recovery displays retained facts without automatically starting full search",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 116
+      }
+    },
+    {
+      "title": "quick/full: cancellation during automatic assembly prevents further steps",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 124
+      }
+    },
+    {
+      "title": "quick/full: lost automatic assembly response recovers the same request without escalating or duplicating work",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 138
+      }
+    },
+    {
+      "title": "quick/full: explicit full after a lost quick assembly first recovers ownership then resumes discovery",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 151
+      }
+    },
+    {
+      "title": "quick/full: full retries failed saved-context recovery without cancelling it or starting a new search",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-quick-full.spec.ts",
+        "line": 166
+      }
+    }
+  ],
+  "browserErrors": [],
+  "unresolvedFailures": [],
+  "listener": "LISTEN 0      511    127.0.0.1:58091 0.0.0.0:* users:((\"next-server (v1\",pid=1083464,fd=22))",
+  "server": {
+    "pid": 1083441,
+    "cwd": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/auction-completion-20261016/ui/build-modes-main-run-1794938650563/harness",
+    "argv": [
+      "~/.local/bin/node",
+      "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/node_modules/next/dist/bin/next",
+      "dev",
+      "--webpack",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "58091"
+    ],
+    "baseURL": "http://127.0.0.1:58091"
+  },
+  "testExecution": {
+    "code": 0,
+    "signal": null
+  },
+  "runnerErrors": [],
+  "allRegressionsRed": false,
+  "allRegressionsGreen": true,
+  "cleanup": {
+    "status": "verified",
+    "ownProcessGroup": 1083441,
+    "privatePortClosed": true
+  },
+  "sourceFilesSHA256AtEnd": {
+    "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "c6c95977d032539a641b82fd24654482ed69733c93363cc9491beff18d859449",
+    "apps/web/components/wow/audit/AuctionGearResult.tsx": "4d84de269530dd09512de8aee1b2733cc19417f65a94fc31b0153466e1a0516a",
+    "apps/web/components/wow/audit/AuctionShoppingList.tsx": "4239bc49eefe8e06053f5092756696ebe95afd4202d55fb66f5e313c452ce22a",
+    "apps/web/lib/wow/auctionGearResult.ts": "e2498470fbc0bb39f513b6e592307dabf3e043ccbdc1fcd8033e3840866f2859",
+    "apps/web/lib/wow/auctionShoppingList.ts": "dd3d138c6d1e2c1cfad6df67a2b0aa8b71c95b4133ec2621a15c2ff7f11e17fe",
+    "apps/web/lib/wow/auctionShoppingProgress.ts": "1b39109be055618f12f230fca544467e3be30f2a77d7c684c0a3c5324e96fa6a",
+    "apps/web/components/wow/audit/AuctionGearSuggestions.tsx": "a6127d0c8fbb3ff1cce7dcb318d1c595cc87b9661b332bdb28f99d12de03ca77",
+    "apps/web/components/wow/audit/GearPlannerItem.tsx": "5feb65304939750e30ac127d33dd51903f178014dd3a24d1e5cbeca3514d7ee5",
+    "apps/web/components/wow/audit/auctionGearOptimizer.module.css": "ec6ce1ab6ef3c5447fb560971d6bacb27d19aaeb8a4666a0c53d18a74f038b88",
+    "apps/web/lib/wow/auctionGearRecommendations.ts": "a25556df06b6dafd37bd2a77208de9e1a7d7f5e0f70d23b96624595ba4a31719",
+    "apps/web/lib/wow/auctionGearCoverage.ts": "70f8b15f1be61251b0753e48c4e77041c124ae6544d126ee3628d5b135a4ce43",
+    "apps/web/lib/wow/auctionGearCoverageCopy.ts": "b5209389b23a4e2149ea4b5e0547cdd718a1a46ba95f47b1f8c519a6805ea874",
+    "apps/web/lib/wow/auctionGearClient.ts": "28bfa618842a4029448f1274646115edebba22916ef4e16645d334e39e54287a",
+    "apps/web/lib/wow/auctionGearRunPolicy.ts": "4136492b88b0c9f6b55789b0bb4c000ab646065be8a3819820fbaa17ccc7fb6c",
+    "apps/web/lib/wow/auctionGearEnhancementMode.ts": "719189679eb1ace953bc919c2b825b902cafe3093e04243bc68d3ba9a9596c57",
+    "apps/web/lib/wow/auctionGearFreshness.ts": "648d4876e81bc0bb4f68dacffebaaae58a1972f0f7f42a3350d302d882ef4bc3",
+    "apps/web/lib/wow/auctionGearBudget.ts": "d27e0cdefaa5c91b306d32d946889cb570a6be1cea92f5bf407709c15e1bd82d",
+    "apps/web/lib/wow/auctionGearCopy.ts": "346173b7246fb16eb3f01770bee68780b643ed2a7f2b73b5fd07e5f39a15637f",
+    "apps/web/lib/wow/auctionGearSelectionTransport.ts": "d6d4a804fef25f643205df0acc0ac261326ef32297febae93bc2b453f7245877",
+    "apps/web/app/globals.css": "feddcc0eea390ffda97e482a2b0a46cba4293e04daea4a672f90a24dc848ee3d",
+    "apps/web/app/styles/site-theme.css": "807ba1e2f2c843bc2facc62dfe5c746ba689a45eb7a5943f7e662df5cbaf8b0e",
+    "apps/web/components/wow/audit/WarcraftTooltip.tsx": "7074cd37693d4797dc39e354b0d20df9a089fdeacd94797e1baa8f9a0e539d33",
+    "apps/web/components/wow/audit/gearPlannerItem.module.css": "d1908ec17c7c04435bbc68a1ea720bcacf8c392adf24b9c6ffd9a27d0711d47d"
+  },
+  "productUnchangedDuringRun": true,
+  "finishedAt": "2026-11-17T18:11:16.672Z"
+}

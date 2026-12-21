@@ -1,0 +1,202 @@
+{
+  "spec": "rogue-combat",
+  "slot": "off_hand",
+  "item": "6d6ae140a4ec61d2ed5852958d9fed7dd861eba69534bca5673e63106bcb7983",
+  "trial": "85333aa2efe50e44ab07aefdb00e4e60681be99d3f861f87a1450ac8cef9c7d6",
+  "row": "d81c158321734a39600a060fad99ff23305eee26035992a05f0bafedf7183e70",
+  "after": "1df4c0ba899565817cde454b7fa289163897ea76ea3d8590c53e70beb0b651e9",
+  "rotation": "81b5dd6482fac28d993f3e463587bc059f80bf81cc306fbfe789498cafd09c7e",
+  "events": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "ItemId": 13353
+          }
+        },
+        "targets": [
+          {
+            "casts": 750,
+            "manual_casts": 750
+          },
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ],
+        "spell_school": 1
+      }
+    ],
+    "auras": null,
+    "resources": null,
+    "skeleton": [
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 20
+          }
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ]
+      },
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 20
+          },
+          "tag": 1
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ]
+      },
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 3
+          },
+          "tag": 14
+        },
+        "is_melee": true,
+        "targets": [
+          {
+            "casts": 23250,
+            "hits": 10714,
+            "misses": 1785,
+            "dodges": 1528,
+            "glances": 9223,
+            "damage": 1204760.2287825914,
+            "glance_damage": 431579.2817583027,
+            "threat": 1204760.2287825914,
+            "ranges": {
+              "0": {
+                "avg": 72.1654794683865,
+                "stdev": 5.832299143988103,
+                "max": 82.12176245625707,
+                "min": 61.95490915375828,
+                "aggregator_data": {
+                  "n": 10714
+                }
+              },
+              "8": {
+                "avg": 46.793806978022644,
+                "stdev": 5.652847294849328,
+                "max": 61.192582667721084,
+                "min": 34.2662051539118,
+                "aggregator_data": {
+                  "n": 9223
+                }
+              }
+            }
+          },
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ],
+        "spell_school": 1
+      },
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 3
+          },
+          "tag": 15
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ],
+        "spell_school": 1
+      }
+    ],
+    "skeletonDps": 13.38622476425101
+  },
+  "actions": {
+    "Adrenaline Rush": [
+      750.0,
+      0.0,
+      0.0
+    ],
+    "Blade Flurry": [
+      1500.0,
+      0.0,
+      0.0
+    ],
+    "Eviscerate": [
+      2470.0,
+      2405.0,
+      2234271.4806705406
+    ],
+    "Instant Poison": [
+      13300.0,
+      12610.0,
+      1220758.7642678127
+    ],
+    "Melee (Extra Attack)": [
+      3798.0,
+      3690.0,
+      707662.5974386121
+    ],
+    "Melee (Main-Hand)": [
+      40997.0,
+      39989.0,
+      7761397.925288537
+    ],
+    "Sinister Strike": [
+      22934.0,
+      22361.0,
+      6752645.0833950825
+    ],
+    "Slice and Dice": [
+      3816.0,
+      0.0,
+      0.0
+    ],
+    "Summon Skeleton": [
+      750.0,
+      0.0,
+      0.0
+    ],
+    "Summoned Skeleton - Melee": [
+      23250.0,
+      19923.0,
+      1199592.6350160667
+    ],
+    "Thistle Tea": [
+      750.0,
+      0.0,
+      0.0
+    ]
+  },
+  "delta": 13.328807055734075,
+  "samples": 750,
+  "request": "840f33f1f4af55f29a6e7d26ade86226d9a1a2cb6306dca77916911f470594b4",
+  "primary": "06f2f35dd77f4e1ffd258decedb4d6ace0717edba911c8f58e8dd9d8436ad6c7",
+  "baseline": "cface771cffa62baca8462e543e3f0403bb95daa52166efb289858f8afc7db11"
+}

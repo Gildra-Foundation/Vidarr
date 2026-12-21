@@ -1,0 +1,65 @@
+{
+  "revision": "5f5759514",
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "activeText": "У вас уже идёт подбор. \nОткрыть текущий подбор",
+      "started": 202,
+      "duplicateStatus": 429,
+      "openedSameId": true,
+      "cancelled": true,
+      "retriedWithSettings": true,
+      "retryStatus": 202,
+      "distinctId": true,
+      "cancelledRetry": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "activeText": "У вас уже идёт подбор. \nОткрыть текущий подбор",
+      "started": 202,
+      "duplicateStatus": 429,
+      "openedSameId": true,
+      "cancelled": true,
+      "retriedWithSettings": true,
+      "retryStatus": 202,
+      "distinctId": true,
+      "cancelledRetry": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "activeText": "You already have a search in progress. \nOpen current search",
+      "started": 202,
+      "duplicateStatus": 429,
+      "openedSameId": true,
+      "cancelled": true,
+      "retriedWithSettings": true,
+      "retryStatus": 202,
+      "distinctId": true,
+      "cancelledRetry": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "activeText": "You already have a search in progress. \nOpen current search",
+      "started": 202,
+      "duplicateStatus": 429,
+      "openedSameId": true,
+      "cancelled": true,
+      "retriedWithSettings": true,
+      "retryStatus": 202,
+      "distinctId": true,
+      "cancelledRetry": true,
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}

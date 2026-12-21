@@ -1,0 +1,1098 @@
+{
+  "druid-balance-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 310.40491939476277,
+    "dps": 300.2055942685565,
+    "gain": -10.199325126206265,
+    "standardError": 0.018378511456765074,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "druid-balance-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 310.40491939476277,
+    "dps": 293.65454138643753,
+    "gain": -16.750378008325242,
+    "standardError": 0.2656823291382588,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "hunter-marksmanship-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 276.33351334345235,
+    "gain": -8.472550347283297,
+    "standardError": 0.40572471663801596,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "hunter-marksmanship-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 276.1938419231557,
+    "gain": -8.612221767579953,
+    "standardError": 0.3753460137058333,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "mage-fire-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 254.11711155819657,
+    "dps": 247.95097872156384,
+    "gain": -6.166132836632743,
+    "standardError": 0.019200683847171576,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "mage-fire-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 254.11711155819657,
+    "dps": 237.12097389162403,
+    "gain": -16.996137666572537,
+    "standardError": 0.21137140379582536,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "paladin-retribution-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 706.7693819917521,
+    "dps": 710.3212079340408,
+    "gain": 3.5518259422887053,
+    "standardError": 2.6123766065350433,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "emptySlots": []
+  },
+  "paladin-retribution-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 706.7693819917521,
+    "dps": 702.3305570643065,
+    "gain": -4.438824927445565,
+    "standardError": 0.3024724554220902,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "emptySlots": []
+  },
+  "priest-shadow-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 412.04316155083444,
+    "dps": 404.23665885661785,
+    "gain": -7.8065026942165865,
+    "standardError": 0.008845055093552703,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "priest-shadow-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 412.04316155083444,
+    "dps": 384.40388640161876,
+    "gain": -27.639275149215674,
+    "standardError": 0.1955342123638331,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-11832-trinket1": {
+    "unmodeledUtilitySpells": [
+      15646
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 326.071971321382,
+    "gain": -3.1317443325644083,
+    "standardError": 0.8054086700354288,
+    "changes": {
+      "trinket1": 11832
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-11832-trinket2": {
+    "unmodeledUtilitySpells": [
+      15646
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 323.3185173041618,
+    "gain": -5.8851983497846465,
+    "standardError": 0.34547573575359636,
+    "changes": {
+      "trinket2": 11832
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-11832-trinket2-empty": {
+    "unmodeledUtilitySpells": [
+      15646
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 323.3185173041618,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "trinket2": 11832
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "rogue-combat-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 327.7030872448101,
+    "gain": -1.5006284091363282,
+    "standardError": 0.8071221867131958,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 324.92645402622566,
+    "gain": -4.2772616277207645,
+    "standardError": 0.345961757437003,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-18370-trinket2-empty": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 324.92645402622566,
+    "gain": 1.607936722063882,
+    "standardError": 0.0027687235587674592,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "rogue-combat-18371-trinket1": {
+    "unmodeledUtilitySpells": [
+      1302205
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 326.071971321382,
+    "gain": -3.1317443325644083,
+    "standardError": 0.8054086700354288,
+    "changes": {
+      "trinket1": 18371
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-18371-trinket2": {
+    "unmodeledUtilitySpells": [
+      1302205
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 323.3185173041618,
+    "gain": -5.8851983497846465,
+    "standardError": 0.34547573575359636,
+    "changes": {
+      "trinket2": 18371
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-18371-trinket2-empty": {
+    "unmodeledUtilitySpells": [
+      1302205
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 323.3185173041618,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "trinket2": 18371
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "shaman-elemental-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 219.92309118087732,
+    "dps": 214.42070157054496,
+    "gain": -5.50238961033235,
+    "standardError": 0.019816418277390543,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "shaman-elemental-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 219.92309118087732,
+    "dps": 204.94049971377746,
+    "gain": -14.982591467099843,
+    "standardError": 0.2508167282906178,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warlock-destruction-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 294.6647723832931,
+    "dps": 282.60303543611917,
+    "gain": -12.061736947173909,
+    "standardError": 0.2545336462554779,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warlock-destruction-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 294.6647723832931,
+    "dps": 286.0201546160142,
+    "gain": -8.644617767278872,
+    "standardError": 0.4148207063076833,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-11832-trinket1": {
+    "unmodeledUtilitySpells": [
+      15646
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 291.83821381595686,
+    "gain": -6.493231731580965,
+    "standardError": 1.070164519895015,
+    "changes": {
+      "trinket1": 11832
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-11832-trinket2": {
+    "unmodeledUtilitySpells": [
+      15646
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 286.90916812740886,
+    "gain": -11.422277420128964,
+    "standardError": 0.8027722009864703,
+    "changes": {
+      "trinket2": 11832
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-11832-trinket2-empty": {
+    "unmodeledUtilitySpells": [
+      15646
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.90916812740886,
+    "dps": 286.90916812740886,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "trinket2": 11832
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "warrior-fury-18370-trinket1": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 294.6801400014856,
+    "gain": -3.6513055460522246,
+    "standardError": 1.0745649390977152,
+    "changes": {
+      "trinket1": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-18370-trinket2": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 289.70162545590574,
+    "gain": -8.62982009163208,
+    "standardError": 0.805733803435483,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-18370-trinket2-empty": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.90916812740886,
+    "dps": 289.70162545590574,
+    "gain": 2.7924573284968837,
+    "standardError": 0.007540866015381972,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "warrior-fury-18371-trinket1": {
+    "unmodeledUtilitySpells": [
+      1302205
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 291.83821381595686,
+    "gain": -6.493231731580965,
+    "standardError": 1.070164519895015,
+    "changes": {
+      "trinket1": 18371
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-18371-trinket2": {
+    "unmodeledUtilitySpells": [
+      1302205
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 286.90916812740886,
+    "gain": -11.422277420128964,
+    "standardError": 0.8027722009864703,
+    "changes": {
+      "trinket2": 18371
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-18371-trinket2-empty": {
+    "unmodeledUtilitySpells": [
+      1302205
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.90916812740886,
+    "dps": 286.90916812740886,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "trinket2": 18371
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  }
+}

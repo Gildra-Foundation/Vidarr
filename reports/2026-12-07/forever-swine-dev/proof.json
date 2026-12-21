@@ -1,0 +1,135 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 10760,
+      "slot": "hands",
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "sources": [
+        [
+          "razorfen-downs",
+          7356
+        ]
+      ],
+      "effects": [
+        1293782
+      ],
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "3041884a2ff4f519e1c38b695db8511aa84df0bdaed93dac486de471ee0fbbc4",
+      "after": "e994d024ead6830f2dedeee2d68f4008c17879147ecc18360ee1f331cb3c2488",
+      "injected": "e994d024ead6830f2dedeee2d68f4008c17879147ecc18360ee1f331cb3c2488",
+      "diagnostic": "e994d024ead6830f2dedeee2d68f4008c17879147ecc18360ee1f331cb3c2488",
+      "primary": "81d75c9b327c02c17b5e652e863c345be0fc3e526922e4685f851a2a47d3ff41",
+      "stripped": "81d75c9b327c02c17b5e652e863c345be0fc3e526922e4685f851a2a47d3ff41",
+      "primaryDps": 849.1247834960302,
+      "nativeDps": 294.91149609310537,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 10760,
+      "slot": "hands",
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "sources": [
+        [
+          "razorfen-downs",
+          7356
+        ]
+      ],
+      "effects": [
+        1293782
+      ],
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "667d3928364ae287251c63434e50d93b77897eb06bdc032338dbd164b52a1978",
+      "after": "b2666ebe960e5d71c58b082aed5880f1479464610860ec356bb6d2f91a1ed6b8",
+      "injected": "b2666ebe960e5d71c58b082aed5880f1479464610860ec356bb6d2f91a1ed6b8",
+      "diagnostic": "b2666ebe960e5d71c58b082aed5880f1479464610860ec356bb6d2f91a1ed6b8",
+      "primary": "2a47479eb55f7cf430978adcd46844ee1779ac2411814eaa4b5e31dc521c4823",
+      "stripped": "2a47479eb55f7cf430978adcd46844ee1779ac2411814eaa4b5e31dc521c4823",
+      "primaryDps": 1050.6514698112705,
+      "nativeDps": 281.3270390768005,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 10760,
+      "slot": "hands",
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "sources": [
+        [
+          "razorfen-downs",
+          7356
+        ]
+      ],
+      "effects": [
+        1293782
+      ],
+      "row": "fb4a188af751b399bb1bac08ac388125ccea5a11d89610a9a8625f2d6fad6dee",
+      "trial": "d69c65a8124e607f1657cf0f1d182c06b5ca789b6418e05bb857024f03798612",
+      "after": "0f865a004b93ea42beb502f604d2dd60efdd94b543a8491c5a049764fa47d3dc",
+      "injected": "0f865a004b93ea42beb502f604d2dd60efdd94b543a8491c5a049764fa47d3dc",
+      "diagnostic": "0f865a004b93ea42beb502f604d2dd60efdd94b543a8491c5a049764fa47d3dc",
+      "primary": "ff7326fa1fa40a3696cfc459bacca12d4486b7ddd375908bc9520248a93981b0",
+      "stripped": "ff7326fa1fa40a3696cfc459bacca12d4486b7ddd375908bc9520248a93981b0",
+      "primaryDps": 936.289915557039,
+      "nativeDps": 696.6469596098211,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 10760,
+      "slot": "hands",
+      "item": "0aeb08e0766a3771822328c5884567489f56deb92d46fc9755acef8bcbc74c29",
+      "sources": [
+        [
+          "razorfen-downs",
+          7356
+        ]
+      ],
+      "effects": [
+        1293782
+      ],
+      "row": "6531eaa159799cbb670a7b08f12e0d3ea644f3d19cffde603725227d228289be",
+      "trial": "45b5dce54dc04c6e105fc860bd44a1d3c67dd42816998026e88f34a22c42bc1d",
+      "after": "b772b92064154bc5e5020ba78934ba1dc3fa2b7148969dca18e6c112ab6cf4e2",
+      "injected": "b772b92064154bc5e5020ba78934ba1dc3fa2b7148969dca18e6c112ab6cf4e2",
+      "diagnostic": "b772b92064154bc5e5020ba78934ba1dc3fa2b7148969dca18e6c112ab6cf4e2",
+      "primary": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+      "stripped": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+      "primaryDps": 802.7421217338751,
+      "nativeDps": 207.58965157673566,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 0
+    }
+  ],
+  "skipped": [
+    [
+      "rogue-combat",
+      10760,
+      "hands",
+      "Unverified set definition or equipment"
+    ],
+    [
+      "warrior-fury",
+      10760,
+      "hands",
+      "Unverified set definition or equipment"
+    ]
+  ]
+}

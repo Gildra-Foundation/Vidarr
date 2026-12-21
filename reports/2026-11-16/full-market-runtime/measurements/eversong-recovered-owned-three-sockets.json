@@ -1,0 +1,1234 @@
+{
+  "engine": "18428cd",
+  "commit": "abbca97a4",
+  "scope": "Three owned sockets, all other enhancement choices fixed to the first real physical choice. Recovered Eversong 16-slot 10k budget. Candidate rows from the site receipt enumerator and precise finalist key. Counts are not completed fights or whole-market times.",
+  "axis": [
+    143,
+    144,
+    121
+  ],
+  "physicalOrdinals": 2491632,
+  "alreadyEliminated": 893062,
+  "pricedReceipts": 1598570,
+  "distinctFinalistKeys": 1598445,
+  "strictlyCostlierSameKey": 0,
+  "equalPriceSameKeyWithLosingPhysicalHash": 125,
+  "largestKeyClass": 3,
+  "modern": {
+    "physicalOrdinals": 262144,
+    "pricedReceipts": 262144,
+    "keys": {
+      "actual": {
+        "distinct": 262144,
+        "strictlyMoreExpensive": 0,
+        "equalPriceLosingPhysicalHash": 0
+      },
+      "permutations": {
+        "distinct": 179904,
+        "strictlyMoreExpensive": 0,
+        "equalPriceLosingPhysicalHash": 82240
+      },
+      "sumWithTags": {
+        "distinct": 139872,
+        "strictlyMoreExpensive": 55615,
+        "equalPriceLosingPhysicalHash": 66657
+      }
+    },
+    "scope": "Last two projections are research hypotheses pending native validation including socket host and gem observers; the tag remains fixed in each slot.",
+    "examples": [
+      {
+        "tags": [
+          14277,
+          14277,
+          14262
+        ],
+        "stats": [
+          7,
+          12,
+          5,
+          28
+        ],
+        "ordinal": 2075582,
+        "gems": [
+          240914,
+          240879,
+          240860
+        ],
+        "price": 6328000,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14276,
+          14277,
+          14277
+        ],
+        "stats": [
+          12,
+          7,
+          5,
+          28
+        ],
+        "ordinal": 1204412,
+        "gems": [
+          240876,
+          240879,
+          240916
+        ],
+        "price": 5909800,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14276,
+          14276,
+          14276
+        ],
+        "stats": [
+          41,
+          5,
+          0,
+          6
+        ],
+        "ordinal": 1735221,
+        "gems": [
+          240909,
+          240874,
+          240903
+        ],
+        "price": 6775900,
+        "ties": 6
+      },
+      {
+        "tags": [
+          14276,
+          14276,
+          14277
+        ],
+        "stats": [
+          24,
+          5,
+          0,
+          17
+        ],
+        "ordinal": 409405,
+        "gems": [
+          240871,
+          240878,
+          240884
+        ],
+        "price": 3589600,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14278,
+          14278,
+          14262
+        ],
+        "stats": [
+          0,
+          16,
+          28,
+          5
+        ],
+        "ordinal": 1081083,
+        "gems": [
+          240870,
+          240867,
+          240860
+        ],
+        "price": 3530400,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14262,
+          14262,
+          14276
+        ],
+        "stats": [
+          22,
+          26,
+          6,
+          0
+        ],
+        "ordinal": 1699068,
+        "gems": [
+          240891,
+          240858,
+          240904
+        ],
+        "price": 8094900,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14278,
+          14278,
+          14262
+        ],
+        "stats": [
+          6,
+          12,
+          30,
+          12
+        ],
+        "ordinal": 2014854,
+        "gems": [
+          240902,
+          240897,
+          240862
+        ],
+        "price": 8609500,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14278,
+          14278,
+          14276
+        ],
+        "stats": [
+          18,
+          11,
+          32,
+          0
+        ],
+        "ordinal": 1947748,
+        "gems": [
+          240898,
+          240900,
+          240873
+        ],
+        "price": 7890400,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14278,
+          14276,
+          14276
+        ],
+        "stats": [
+          29,
+          5,
+          16,
+          7
+        ],
+        "ordinal": 2018715,
+        "gems": [
+          240902,
+          240904,
+          240874
+        ],
+        "price": 9990300,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14262,
+          14278,
+          14262
+        ],
+        "stats": [
+          0,
+          33,
+          21,
+          6
+        ],
+        "ordinal": 1390258,
+        "gems": [
+          240860,
+          240900,
+          240893
+        ],
+        "price": 8320900,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14276,
+          14262,
+          14262
+        ],
+        "stats": [
+          14,
+          29,
+          4,
+          0
+        ],
+        "ordinal": 1589984,
+        "gems": [
+          240905,
+          240859,
+          240855
+        ],
+        "price": 4090400,
+        "ties": 2
+      },
+      {
+        "tags": [
+          14276,
+          14278,
+          14278
+        ],
+        "stats": [
+          12,
+          5,
+          25,
+          10
+        ],
+        "ordinal": 1456721,
+        "gems": [
+          240874,
+          240901,
+          240869
+        ],
+        "price": 4854300,
+        "ties": 2
+      }
+    ],
+    "projectionCountsWithGlobalObservers": {
+      "tag_histo_and_sum": {
+        "keys": 36268,
+        "cheaper": 55615,
+        "tied": 170261
+      },
+      "sum_only": {
+        "keys": 33934,
+        "cheaper": 68899,
+        "tied": 159311
+      },
+      "sku_multiset": {
+        "keys": 45760,
+        "cheaper": 0,
+        "tied": 216384
+      }
+    },
+    "conditionalOuterCoverage": {
+      "optionalOuterChoices": {
+        "BACK": 1,
+        "CHEST": 9,
+        "FEET": 7,
+        "FINGER_1": 1,
+        "FINGER_2": 1,
+        "HANDS": 1,
+        "HEAD": 11,
+        "LEGS": 13,
+        "MAIN_HAND": 19,
+        "OFF_HAND": 19,
+        "SHOULDER": 9,
+        "WAIST": 1,
+        "WRIST": 1
+      },
+      "fixedRingEnchants": [
+        7964,
+        7964
+      ],
+      "maxUnitForAnyModernTrioCopper": 11059200,
+      "guaranteedMaxTotalCopper": 69843100,
+      "budget": 100000000,
+      "admissibleOuterCombinations": 29270241,
+      "strictlyCostlierModernTriples": 55615,
+      "physicalUpperScopeCoverage": "1627864453215",
+      "scope": "Purchasable physical receipts before other joint/tie or runner-up proofs; a conditional coverage lower bound only if stratified three-socket equivalence is proven for those outside edits. Counts no SimC savings or actual traversal coverage."
+    }
+  },
+  "nativeControls": {
+    "engine": "18428cd",
+    "evidence": "outputs/full-market-runtime/private-replay/requested-slot-product/owned-three-gem-domain.O5DTMVnI",
+    "method": "Separate native profile calls with fixed seeds, comparing all individual DPS values, DPS mean/SE, 46 applied stats and event totals. The ordinary second actor is a stock MID2 Fire mage with the actual three owned hosts, and keeps its own compatible head item. Cases with 750 iterations have Powerful Eversong Diamond on the head. The separate observer run equips both Loa Worshiper’s Band (251513) and Signet of Azerothian Blessings (241140), with Eyes of the Eagle fixed as 7966 and 7967.",
+    "profileTrials": 104,
+    "results": {
+      "modern": [
+        {
+          "case": "add-14262",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184745.19155502407,
+          "rightDps": 184745.19155502407,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14262",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 228509.6120996737,
+          "rightDps": 228509.6120996737,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14262",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186368.24199750306,
+          "rightDps": 186368.24199750306,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14262",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 229094.96788807437,
+          "rightDps": 229094.96788807437,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14276",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184937.7464282225,
+          "rightDps": 184937.7464282225,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14276",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 230242.27063917843,
+          "rightDps": 230242.27063917843,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14276",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186061.9237138057,
+          "rightDps": 186061.9237138057,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14276",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 228349.91897380658,
+          "rightDps": 228349.91897380658,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14277",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184661.1766235872,
+          "rightDps": 184661.1766235872,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14277",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 228402.81421236423,
+          "rightDps": 228402.81421236423,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14277",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 185774.63399642325,
+          "rightDps": 185774.63399642325,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14277",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 228202.01981113065,
+          "rightDps": 228202.01981113065,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14278",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184054.4543889478,
+          "rightDps": 184054.4543889478,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14278",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 228438.16250073432,
+          "rightDps": 228438.16250073432,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14278",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186028.56537748664,
+          "rightDps": 186028.56537748664,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14278",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 229446.88328347198,
+          "rightDps": 229446.88328347198,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184932.27301792288,
+          "rightDps": 184932.27301792288,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 229445.80330238046,
+          "rightDps": 229445.80330238046,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186147.93763744237,
+          "rightDps": 186147.93763744237,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 228917.04445918277,
+          "rightDps": 228917.04445918277,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 185278.1233665237,
+          "rightDps": 185278.1233665237,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 229250.982727062,
+          "rightDps": 229250.982727062,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186202.88463580384,
+          "rightDps": 186380.88773409885,
+          "equal": {
+            "mean": false,
+            "se": false,
+            "events": true,
+            "stats": true,
+            "fightSamples": false
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 749
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 229115.3005911749,
+          "rightDps": 229115.3005911749,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14262",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 185365.627585298,
+          "rightDps": 185365.627585298,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14262",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 228484.347803957,
+          "rightDps": 228484.347803957,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14262",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186137.0537981202,
+          "rightDps": 186137.0537981202,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14262",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 229523.35005358438,
+          "rightDps": 229523.35005358438,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14276",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184368.75958852487,
+          "rightDps": 184368.75958852487,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14276",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 228632.4761231412,
+          "rightDps": 228632.4761231412,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14276",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 185871.54155189046,
+          "rightDps": 185871.54155189046,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14276",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 228265.64235045627,
+          "rightDps": 228265.64235045627,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 185198.2548063731,
+          "rightDps": 185198.2548063731,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 229673.70746717925,
+          "rightDps": 229673.70746717925,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186112.9650596623,
+          "rightDps": 186112.9650596623,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 229578.24332247727,
+          "rightDps": 229578.24332247727,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14278",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 184890.53021115455,
+          "rightDps": 184890.53021115455,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14278",
+          "actor": "Fire",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 229803.63986510664,
+          "rightDps": 229803.63986510664,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14278",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186214.34729276795,
+          "rightDps": 186214.34729276795,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14278",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 228429.21180840489,
+          "rightDps": 228429.21180840489,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        }
+      ],
+      "observer": [
+        {
+          "case": "add-14277",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 186513.75438353998,
+          "rightDps": 186513.75438353998,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14277",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 185672.95948959878,
+          "rightDps": 185672.95948959878,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "add-14277",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 31459,
+          "leftDps": 232701.11050014233,
+          "rightDps": 232701.11050014233,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 186741.37403761956,
+          "rightDps": 186741.37403761956,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186704.78214614507,
+          "rightDps": 186704.78214614507,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "perm-14277",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 31459,
+          "leftDps": 231385.60877226642,
+          "rightDps": 231385.60877226642,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 187126.11361379488,
+          "rightDps": 187126.11361379488,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186528.48640270584,
+          "rightDps": 186528.48640270584,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "histogram-permutation",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 31459,
+          "leftDps": 231261.24788486245,
+          "rightDps": 231261.24788486245,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "leftDps": 186322.77899162305,
+          "rightDps": 185577.98846877587,
+          "equal": {
+            "mean": false,
+            "se": false,
+            "events": false,
+            "stats": true,
+            "fightSamples": false
+          },
+          "scoredIterations": 99,
+          "mismatchedFights": 99
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "leftDps": 186614.33487959398,
+          "rightDps": 186682.8847610675,
+          "equal": {
+            "mean": false,
+            "se": false,
+            "events": false,
+            "stats": true,
+            "fightSamples": false
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 749
+        },
+        {
+          "case": "negative-tag",
+          "actor": "Fire",
+          "iterations": 750,
+          "seed": 31459,
+          "leftDps": 230966.0396189886,
+          "rightDps": 230966.0396189886,
+          "equal": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "scoredIterations": 749,
+          "mismatchedFights": 0
+        }
+      ]
+    }
+  }
+}

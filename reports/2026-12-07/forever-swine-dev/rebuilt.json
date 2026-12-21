@@ -1,0 +1,26 @@
+[
+  [
+    "druid-balance",
+    "e994d024ead6830f2dedeee2d68f4008c17879147ecc18360ee1f331cb3c2488"
+  ],
+  [
+    "hunter-marksmanship",
+    "b2666ebe960e5d71c58b082aed5880f1479464610860ec356bb6d2f91a1ed6b8"
+  ],
+  [
+    "paladin-retribution",
+    "0f865a004b93ea42beb502f604d2dd60efdd94b543a8491c5a049764fa47d3dc"
+  ],
+  [
+    "shaman-elemental",
+    "b772b92064154bc5e5020ba78934ba1dc3fa2b7148969dca18e6c112ab6cf4e2"
+  ],
+  [
+    "rogue-combat",
+    "5f9e0bbb3ac2ef2f253a26dfcf145d29577dcee1f5fd9d56bc8168a71643cf44"
+  ],
+  [
+    "warrior-fury",
+    "61e96ea351cee772d69856c87c9f09a221e30ea0c8d5410fa021071f3c7f4be0"
+  ]
+]

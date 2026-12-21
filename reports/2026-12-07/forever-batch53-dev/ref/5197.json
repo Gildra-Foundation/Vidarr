@@ -1,0 +1,27 @@
+{
+  "id": 5197,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "d26c53447bd27107f05dc300f2d3745984e369996c8df3b1c1a5f79ed9384056",
+  "request": "6e92a42b901f010a7261b2a0c3c51de8ce7f0e5145360a3bb5d529109a3d947c",
+  "sources": [
+    [
+      "the-deadmines",
+      645
+    ]
+  ],
+  "effects": [
+    1292008
+  ],
+  "samples": 750,
+  "primary": "f91ead3868f78ed17cae3cb5bb30dd15931f45e5150a4d48ffc4cbb8a531bed5",
+  "stripped": "f91ead3868f78ed17cae3cb5bb30dd15931f45e5150a4d48ffc4cbb8a531bed5",
+  "primaryDps": 770.374596456184,
+  "hits": 52761,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

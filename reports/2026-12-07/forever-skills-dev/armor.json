@@ -1,0 +1,872 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 3230,
+      "slot": "wrist",
+      "amount": 20,
+      "baseArmor": 3140,
+      "withoutBonus": 3140,
+      "converted": 3160,
+      "request": "0e8dc314784674abc578d50eb72c72f91ecbf0f889bb5845b188989e719e8e87"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 5254,
+      "slot": "shoulders",
+      "amount": 20,
+      "baseArmor": 3069,
+      "withoutBonus": 3069,
+      "converted": 3089,
+      "request": "cd307c652fcd7bb631d056fe5ea04ab97328b68abcc89869f30874425d806f8f"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6686,
+      "slot": "head",
+      "amount": 120,
+      "baseArmor": 3123,
+      "withoutBonus": 3123,
+      "converted": 3243,
+      "request": "02e5ba34aa9ee49095ba7787a889f04accc37fd1de8a25b3c0c74bbd4205f242"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6907,
+      "slot": "chest",
+      "amount": 40,
+      "baseArmor": 3249,
+      "withoutBonus": 3249,
+      "converted": 3289,
+      "request": "3ed624b9cabcdea40e52007d13641ca1809f11bba81ac6a542b4bee37c2c68ae"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11669,
+      "slot": "finger1",
+      "amount": 60,
+      "baseArmor": 3288,
+      "withoutBonus": 3288,
+      "converted": 3348,
+      "request": "40f7d3603a7681e1916678ef993b73940f3ad7d088ca79c662bf92e68fff5955"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11669,
+      "slot": "finger2",
+      "amount": 60,
+      "baseArmor": 3318,
+      "withoutBonus": 3318,
+      "converted": 3378,
+      "request": "9e60284c3ffd99f41469103839a31f606dd448c6e1953c4de06cb1dc6d6cb531"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11677,
+      "slot": "back",
+      "amount": 40,
+      "baseArmor": 3268,
+      "withoutBonus": 3268,
+      "converted": 3308,
+      "request": "763a4fd13f66a7f878fd4af6350513d8085a5af1f044138eca6f4715939aec2d"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13252,
+      "slot": "waist",
+      "amount": 120,
+      "baseArmor": 3174,
+      "withoutBonus": 3174,
+      "converted": 3294,
+      "request": "bf8535b2904dec323232c970dc45771a40066ef91d5ef24ffd79ff6ac0ba0203"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13373,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 3294,
+      "withoutBonus": 3294,
+      "converted": 3334,
+      "request": "60c8390831787641721c1deee34271f7755a55cb396c469b899d64cfe7b5e0b2"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13373,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 3326,
+      "withoutBonus": 3326,
+      "converted": 3366,
+      "request": "8c295caa78f634031b4b4b7484aec167030dede2a9037651ff68b70d873c3d4a"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 14640,
+      "slot": "hands",
+      "amount": 30,
+      "baseArmor": 3300,
+      "withoutBonus": 3300,
+      "converted": 3330,
+      "request": "f83ed0d421dbbff3352fbc80b5df08dbf0b5c1b3903d8655897b67f41e2e74e1"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 14641,
+      "slot": "feet",
+      "amount": 40,
+      "baseArmor": 3145,
+      "withoutBonus": 3145,
+      "converted": 3185,
+      "request": "2096e6db5d03fbc0890a74f4ab77c7676937088a644b214d1d8ee04cc28dc06a"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18451,
+      "slot": "waist",
+      "amount": 70,
+      "baseArmor": 3136,
+      "withoutBonus": 3136,
+      "converted": 3206,
+      "request": "8c34405997bc8da9a65a947b0abf5d6fc7698fe83fca457e925a59a1adba6c2c"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18689,
+      "slot": "back",
+      "amount": 70,
+      "baseArmor": 3273,
+      "withoutBonus": 3273,
+      "converted": 3343,
+      "request": "390dd829a9d1316c0d7a70a09a49834de0b1822c3b6d90b6d011a51ac49ae211"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 19509,
+      "slot": "feet",
+      "amount": 90,
+      "baseArmor": 3207,
+      "withoutBonus": 3207,
+      "converted": 3297,
+      "request": "9ac7c14def87c2037b37e09fb7e9c6ae1f154e04fc6479155094a3c4564bc03e"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 22410,
+      "slot": "hands",
+      "amount": 60,
+      "baseArmor": 3468,
+      "withoutBonus": 3468,
+      "converted": 3528,
+      "request": "20934193078363d2d1f9fac7fa91d4fa9f870d4f16f5c93ebb87fe9b20d9ca65"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 270229,
+      "slot": "feet",
+      "amount": 50,
+      "baseArmor": 3149,
+      "withoutBonus": 3149,
+      "converted": 3199,
+      "request": "5c89dae9bdefdfc36d687b41d82b9a02138bdb8bfebec5869c7390f4f2bc282a"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 271096,
+      "slot": "wrist",
+      "amount": 30,
+      "baseArmor": 3112,
+      "withoutBonus": 3112,
+      "converted": 3142,
+      "request": "f25ab3ef80ecfbde54a9ecb8631fed30e75178a06650a28584424084c66c6a50"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 271098,
+      "slot": "chest",
+      "amount": 60,
+      "baseArmor": 3219,
+      "withoutBonus": 3219,
+      "converted": 3279,
+      "request": "814fbec8ac184d8aba724e54f8d2b03e9e9309123496444dfe0038ceca291201"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273032,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 3288,
+      "withoutBonus": 3288,
+      "converted": 3328,
+      "request": "c793b4e3721dbeaf5b039bbf03450bfe16b57008757d5c5f3d264389c433c74f"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273032,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 3318,
+      "withoutBonus": 3318,
+      "converted": 3358,
+      "request": "badadf3fde3d83086988b57db7c123834e05b5b27f71f4c9dd77a146ec3f06ac"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273048,
+      "slot": "legs",
+      "amount": 100,
+      "baseArmor": 3353,
+      "withoutBonus": 3353,
+      "converted": 3453,
+      "request": "f1efc8a0514dff15990f0851e65068c4a35841c14704a7141aea2e5623b16f41"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 274605,
+      "slot": "waist",
+      "amount": 30,
+      "baseArmor": 3082,
+      "withoutBonus": 3082,
+      "converted": 3112,
+      "request": "0a8e9f3ae517f8493ada4affcf1eddf006becf87948ead687e6eaa825290a6f5"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 276737,
+      "slot": "back",
+      "amount": 60,
+      "baseArmor": 3266,
+      "withoutBonus": 3266,
+      "converted": 3326,
+      "request": "efe94f24d9412cccd5f709794db3708698eed25acf81ecff58bb23019d9c2bd1"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 11669,
+      "slot": "finger1",
+      "amount": 60,
+      "baseArmor": 649,
+      "withoutBonus": 649,
+      "converted": 709,
+      "request": "c4f8c8e7800191160a507060d623b5ac04e92f46d894fcd297f16436e2ca1e97"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 11669,
+      "slot": "finger2",
+      "amount": 60,
+      "baseArmor": 649,
+      "withoutBonus": 649,
+      "converted": 709,
+      "request": "f1ea8e87f9bdecc79746e63d0a65d1581ce2e0892c382bdff538cf779044c580"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 11677,
+      "slot": "back",
+      "amount": 40,
+      "baseArmor": 642,
+      "withoutBonus": 642,
+      "converted": 682,
+      "request": "0b5c0dbd5abeda5215ef0767de67aeed46d65bb2afb4bbae6b61e1f8e0a7d902"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 13373,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 655,
+      "withoutBonus": 655,
+      "converted": 695,
+      "request": "a0f5cc6477715c257a6b6087b2b527985d15bbeb8f41c4d385ab93fa938f8dbf"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 13373,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 655,
+      "withoutBonus": 655,
+      "converted": 695,
+      "request": "85fd9ef09d391eb5beef432c85b478a3ea9e4c8a6595c7ee49aef9cefe3b2de1"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 18689,
+      "slot": "back",
+      "amount": 70,
+      "baseArmor": 647,
+      "withoutBonus": 647,
+      "converted": 717,
+      "request": "cea994739f2b2a35454cd97804c8c7251709547ecf9f7c37a9e8fc381f0cd45d"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 22302,
+      "slot": "head",
+      "amount": 130,
+      "baseArmor": 647,
+      "withoutBonus": 647,
+      "converted": 777,
+      "request": "3b37de5defe2add0e7e2c773529c798c89197915d5c06fc574dfecfc847831cd"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 22303,
+      "slot": "legs",
+      "amount": 70,
+      "baseArmor": 645,
+      "withoutBonus": 645,
+      "converted": 715,
+      "request": "74649caab3c0e2b9a939cce465e93b336d5139eea42947b3085955c3f7468b6d"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 22311,
+      "slot": "feet",
+      "amount": 90,
+      "baseArmor": 645,
+      "withoutBonus": 645,
+      "converted": 735,
+      "request": "2482b8270632bbc8e48a2fb2f7c1496cbc9f2549849b1b7c20cf1b809c48cce9"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 22313,
+      "slot": "wrist",
+      "amount": 70,
+      "baseArmor": 647,
+      "withoutBonus": 647,
+      "converted": 717,
+      "request": "7ccd01ce3795d75bf91ad3547e66daea7a370a1ecc1a1a5e4a2ab8f03a55e113"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 271096,
+      "slot": "wrist",
+      "amount": 30,
+      "baseArmor": 624,
+      "withoutBonus": 624,
+      "converted": 654,
+      "request": "5d8c2cd294a9f659f5d6b73cfc530123bfbad929225751499cc027ed2192ff3b"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 273032,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 649,
+      "withoutBonus": 649,
+      "converted": 689,
+      "request": "f0cfc9c8a9e088547186df6ca30079aaf7c09f2c09a6e31b095db9d254c01399"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 273032,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 649,
+      "withoutBonus": 649,
+      "converted": 689,
+      "request": "22328bd67e807fa02487412f6bc3722905567f3466afd05b1204dc07535b6cc2"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 274605,
+      "slot": "waist",
+      "amount": 30,
+      "baseArmor": 628,
+      "withoutBonus": 628,
+      "converted": 658,
+      "request": "78000249bb5f8a90c91f8ae75f68b60c4625723e669f03053f8bfb6e6f716c19"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 276737,
+      "slot": "back",
+      "amount": 60,
+      "baseArmor": 640,
+      "withoutBonus": 640,
+      "converted": 700,
+      "request": "27e4dc19b9e4d1d042e5bc5a7135fdfd5d6a743b003117589ce3b8b009fd136f"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 11669,
+      "slot": "finger1",
+      "amount": 60,
+      "baseArmor": 1053,
+      "withoutBonus": 1053,
+      "converted": 1113,
+      "request": "3f64b83d1bee956f0673dc042e3bd6a050f83d2a512e6307292b6765a5507ffc"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 11669,
+      "slot": "finger2",
+      "amount": 60,
+      "baseArmor": 1053,
+      "withoutBonus": 1053,
+      "converted": 1113,
+      "request": "6eb427f56ff3d1c547178e8cc6f367f532f737b6992b86f13e013ecbfb7f3248"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 11677,
+      "slot": "back",
+      "amount": 40,
+      "baseArmor": 1046,
+      "withoutBonus": 1046,
+      "converted": 1086,
+      "request": "db8547fa8159ffc8643126021a7a3a247eb40f8f9a15a0cb7b5be8d273e942ff"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 13373,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 1059,
+      "withoutBonus": 1059,
+      "converted": 1099,
+      "request": "0da7a915c66da3fd91f1b37dbe8cbe7bc13eec1b4d3946207cfd97b0a6afec20"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 13373,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 1059,
+      "withoutBonus": 1059,
+      "converted": 1099,
+      "request": "fcd4807cb3ceed02f4cf1d2e402fe3d951369192f4f22190f87dad76c980d5b3"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18689,
+      "slot": "back",
+      "amount": 70,
+      "baseArmor": 1051,
+      "withoutBonus": 1051,
+      "converted": 1121,
+      "request": "bd2080754bb2d8970619f327b079896ddebda2280c7b91837d45bbcf227c7bb1"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 22302,
+      "slot": "head",
+      "amount": 130,
+      "baseArmor": 1053,
+      "withoutBonus": 1053,
+      "converted": 1183,
+      "request": "617613db465619ac3ad6ebd2f9d3a0dc1f66b959dbcecdbd7ff6d0e432e17e5f"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 22303,
+      "slot": "legs",
+      "amount": 70,
+      "baseArmor": 1058,
+      "withoutBonus": 1058,
+      "converted": 1128,
+      "request": "435587deb365510115f3a9c978f075fae8abb636f2b2ecb101a040a8f3949759"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 22311,
+      "slot": "feet",
+      "amount": 90,
+      "baseArmor": 1057,
+      "withoutBonus": 1057,
+      "converted": 1147,
+      "request": "7fa6ca3345240cd4029365a964f1db5ba4e0ead07eb3b19342a1403e5c6ad951"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 22313,
+      "slot": "wrist",
+      "amount": 70,
+      "baseArmor": 1056,
+      "withoutBonus": 1056,
+      "converted": 1126,
+      "request": "7db7bc1224dcfec6cca5d77b5b8b3a0f405f2040af6b9847adfb99f3696f95ba"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 271096,
+      "slot": "wrist",
+      "amount": 30,
+      "baseArmor": 1033,
+      "withoutBonus": 1033,
+      "converted": 1063,
+      "request": "a77aa9f88e4271c08e9e22328f8dc93daf31014204908ee3c5f531ee457e0283"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 273032,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 1053,
+      "withoutBonus": 1053,
+      "converted": 1093,
+      "request": "25fdffa22d65dec3ac01f0b28b85bbad81e7b831e8ee4f751484f7dd703c1007"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 273032,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 1053,
+      "withoutBonus": 1053,
+      "converted": 1093,
+      "request": "bffafa25fc4fc45a9f1e9dcef0471b90f0bf41c998ce775c7d2fc72aed8c2234"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 274605,
+      "slot": "waist",
+      "amount": 30,
+      "baseArmor": 1032,
+      "withoutBonus": 1032,
+      "converted": 1062,
+      "request": "ee535fdece05beddc2814b6437900ef377dd5ba7567a00186a10ca03045358ad"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276737,
+      "slot": "back",
+      "amount": 60,
+      "baseArmor": 1044,
+      "withoutBonus": 1044,
+      "converted": 1104,
+      "request": "b9dcdc5be866b1629405fac70b159cb584703ef9ab07b86a510803094b90320e"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 3230,
+      "slot": "wrist",
+      "amount": 20,
+      "baseArmor": 1672,
+      "withoutBonus": 1672,
+      "converted": 1692,
+      "request": "35fc7d946c7178a1fd607121fb9946ada20fcdee3768509a03f8759d5b97c741"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 5254,
+      "slot": "shoulders",
+      "amount": 20,
+      "baseArmor": 1641,
+      "withoutBonus": 1641,
+      "converted": 1661,
+      "request": "a423d80fd8a52b372cf8db11e7f821eeb816c93e1aceb7d7c151b6bf8020b61e"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11669,
+      "slot": "finger1",
+      "amount": 60,
+      "baseArmor": 1756,
+      "withoutBonus": 1756,
+      "converted": 1816,
+      "request": "1cacc295024879685778033301e79a4cebbf32bce09df1fff42a4eb01cd2385c"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11669,
+      "slot": "finger2",
+      "amount": 60,
+      "baseArmor": 1728,
+      "withoutBonus": 1728,
+      "converted": 1788,
+      "request": "12781421b055540ff2d2ebbc54cab12c103550322a7f1822cc20f79bdfcbceb5"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11677,
+      "slot": "back",
+      "amount": 40,
+      "baseArmor": 1739,
+      "withoutBonus": 1739,
+      "converted": 1779,
+      "request": "cbfdc9acc9241eb9b53291b373f2feba8b775c8196557a3d9458201cf0b5fb0f"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13252,
+      "slot": "waist",
+      "amount": 120,
+      "baseArmor": 1733,
+      "withoutBonus": 1733,
+      "converted": 1853,
+      "request": "e723db583aabe29e74e5b7f9289553609a51850bc41dc8ce0aa8d16f13bc7c7f"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13373,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 1762,
+      "withoutBonus": 1762,
+      "converted": 1802,
+      "request": "d01f7ec72ac4cdbc793282f1fcf7b7b0dadb219d848163168b8248df63e4ae4d"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13373,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 1734,
+      "withoutBonus": 1734,
+      "converted": 1774,
+      "request": "7c8f7d8715acf91b22d439eafadcf26ca85b3c0af8a528e41b6d94233a00ecbb"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 14640,
+      "slot": "hands",
+      "amount": 30,
+      "baseArmor": 1740,
+      "withoutBonus": 1740,
+      "converted": 1770,
+      "request": "fecfa3f0734992d4962b7755c78c8f16a2fcbc7ec043e5c05919c2be7cb72e28"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 14641,
+      "slot": "feet",
+      "amount": 40,
+      "baseArmor": 1699,
+      "withoutBonus": 1699,
+      "converted": 1739,
+      "request": "1e489ea8a9fef1447e0b7fddb78a8ee50391f2bd7a64e0b0fea899fa223b1d6e"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18451,
+      "slot": "waist",
+      "amount": 70,
+      "baseArmor": 1697,
+      "withoutBonus": 1697,
+      "converted": 1767,
+      "request": "dc130476237c6a5272efaf40753721651b353fca0633fdf42afc0cf080ef24c7",
+      "fights": [
+        "751fd45adda0b764e08d0e0d8e440455d8336faa6c47f6f78d9ef0a1e7cf11c4",
+        "751fd45adda0b764e08d0e0d8e440455d8336faa6c47f6f78d9ef0a1e7cf11c4",
+        "751fd45adda0b764e08d0e0d8e440455d8336faa6c47f6f78d9ef0a1e7cf11c4"
+      ],
+      "iterations": 750
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18689,
+      "slot": "back",
+      "amount": 70,
+      "baseArmor": 1744,
+      "withoutBonus": 1744,
+      "converted": 1814,
+      "request": "b75f9e16102722399ace861a4d37d5bde013e5e8bbbe790486fa3bd34c1b9e49"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 271096,
+      "slot": "wrist",
+      "amount": 30,
+      "baseArmor": 1644,
+      "withoutBonus": 1644,
+      "converted": 1674,
+      "request": "6c3e6ec51b876f17b003ceec3d1eb02237fc775c14866c4d829510cd29b1828b"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273032,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 1756,
+      "withoutBonus": 1756,
+      "converted": 1796,
+      "request": "df313043682e5ae8d5e0b66e627c6f6eea7c6a426f8e9629b1a277cd61ed151c"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273032,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 1728,
+      "withoutBonus": 1728,
+      "converted": 1768,
+      "request": "3abc9c5c1b7e6434d397e5e9778c5aff663ae2688904852a4aa601c20f5eb2fe"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 274605,
+      "slot": "waist",
+      "amount": 30,
+      "baseArmor": 1643,
+      "withoutBonus": 1643,
+      "converted": 1673,
+      "request": "6fea9f95a171e0d04b034901fdd9362fb8589954279ddf9e09482d25d59a1d59"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276737,
+      "slot": "back",
+      "amount": 60,
+      "baseArmor": 1737,
+      "withoutBonus": 1737,
+      "converted": 1797,
+      "request": "02ce25dc86d3e71549752ce301db13db3cd5b3f90a2a7134116066d09662ebbb"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 11669,
+      "slot": "finger1",
+      "amount": 60,
+      "baseArmor": 1293,
+      "withoutBonus": 1293,
+      "converted": 1353,
+      "request": "784c26dc01602e1e07d232918c55f875b0a60c94694be57ad69cf13ba04b5ac8"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 11669,
+      "slot": "finger2",
+      "amount": 60,
+      "baseArmor": 1293,
+      "withoutBonus": 1293,
+      "converted": 1353,
+      "request": "b9937d2c958f4b0b2b022924e6f9823c0617d4be16218eacc44ff0aac31df8df"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 11677,
+      "slot": "back",
+      "amount": 40,
+      "baseArmor": 1286,
+      "withoutBonus": 1286,
+      "converted": 1326,
+      "request": "4588488da7b8fe72de65988ab410e6d44d4a8332819336f3974cccff93e5d08d"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 13373,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 1301,
+      "withoutBonus": 1301,
+      "converted": 1341,
+      "request": "927d1d617e3db10e9397469b3d66c6cd50092ca4993b73dff04054a8b4732bea"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 13373,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 1301,
+      "withoutBonus": 1301,
+      "converted": 1341,
+      "request": "63e8198b4a35744904a9d87af236ee98f9c5fdf773dbc0087992903e079ff1b8"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18689,
+      "slot": "back",
+      "amount": 70,
+      "baseArmor": 1291,
+      "withoutBonus": 1291,
+      "converted": 1361,
+      "request": "c62ea454b4e1cbea8e55e210f4bbb44606f28c75a00ffeb908c7c8926e7f70e6"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 22302,
+      "slot": "head",
+      "amount": 130,
+      "baseArmor": 1293,
+      "withoutBonus": 1293,
+      "converted": 1423,
+      "request": "d9c77992c2f7ab32d3ba5cf0607eefeba48d71c9fbdd50d8f70827e63c5a0aa3"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 22303,
+      "slot": "legs",
+      "amount": 70,
+      "baseArmor": 1295,
+      "withoutBonus": 1295,
+      "converted": 1365,
+      "request": "53a51a30151bc3486536a5474889271baa78ac039a48a86950fbe418142186b9"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 22311,
+      "slot": "feet",
+      "amount": 90,
+      "baseArmor": 1295,
+      "withoutBonus": 1295,
+      "converted": 1385,
+      "request": "8b5546c7593a8eadbe73e99b949401ac7ee9fa7c044719f22ccdd4f2ef205968"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 22313,
+      "slot": "wrist",
+      "amount": 70,
+      "baseArmor": 1294,
+      "withoutBonus": 1294,
+      "converted": 1364,
+      "request": "a27ea35afcab367335f02674c1c8bc1d381dcfef51b5d43c42b0cab0f6df4e32"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 271096,
+      "slot": "wrist",
+      "amount": 30,
+      "baseArmor": 1271,
+      "withoutBonus": 1271,
+      "converted": 1301,
+      "request": "e8a5e32c9384a2f8fbc99f626bdc33754c5b1726475901d86db44b9c783eff91"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 273032,
+      "slot": "finger1",
+      "amount": 40,
+      "baseArmor": 1293,
+      "withoutBonus": 1293,
+      "converted": 1333,
+      "request": "cab831102beb00996a910b12ff456fbe0d5a244394d9f94c0aa92beaed82e828"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 273032,
+      "slot": "finger2",
+      "amount": 40,
+      "baseArmor": 1293,
+      "withoutBonus": 1293,
+      "converted": 1333,
+      "request": "9eb7c7f7da2e7e62ad47605a970d2540263946982e3c5d63ac409699bc8e038f"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 274605,
+      "slot": "waist",
+      "amount": 30,
+      "baseArmor": 1272,
+      "withoutBonus": 1272,
+      "converted": 1302,
+      "request": "9f8410e2959aba315fee25bf31183500397ca189284ee54c686b5b84dbbf8e76"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 276737,
+      "slot": "back",
+      "amount": 60,
+      "baseArmor": 1284,
+      "withoutBonus": 1284,
+      "converted": 1344,
+      "request": "43e728afe6524d5ca3161c7e787a79db494141a8cf23316cc1d525905b7c86bb"
+    }
+  ]
+}

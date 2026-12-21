@@ -1,0 +1,37 @@
+{
+  "actualBeltFights": 290,
+  "distinctOtherEquipment": 68,
+  "relations": [
+    {
+      "low": 159,
+      "high": 253,
+      "lowCost": 3309900,
+      "highCost": 3309900,
+      "paired": 61,
+      "minDelta": 1554.1952475806174,
+      "maxDelta": 6042.2868534887675,
+      "inversions": 0
+    },
+    {
+      "low": 133,
+      "high": 253,
+      "lowCost": 55559900,
+      "highCost": 3309900,
+      "paired": 61,
+      "minDelta": 2634.482110068493,
+      "maxDelta": 5788.210879215883,
+      "inversions": 0
+    },
+    {
+      "low": 133,
+      "high": 159,
+      "lowCost": 55559900,
+      "highCost": 3309900,
+      "paired": 61,
+      "minDelta": -1278.9527300692862,
+      "maxDelta": 2113.5017410588625,
+      "inversions": 15
+    }
+  ],
+  "scope": "Matched 100-iteration observed results only. Changing crit/haste can alter the sequence of events; no universal dominance or full market timing follows."
+}

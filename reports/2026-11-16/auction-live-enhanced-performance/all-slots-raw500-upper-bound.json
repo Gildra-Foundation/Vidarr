@@ -1,0 +1,91 @@
+{
+  "profileLevel": 90,
+  "budgetCopper": 5000000,
+  "realmLots": 21221,
+  "affordablePhysicalLots": 6658,
+  "unclassifiedPhysicalLots": 25,
+  "unclassifiedItemIds": [
+    8383,
+    16046,
+    36877,
+    104209,
+    123865,
+    208055,
+    208485,
+    232694,
+    236366
+  ],
+  "perSlotKnownInventoryUpperBounds": {
+    "BACK": {
+      "lots": 37,
+      "itemIds": 27
+    },
+    "CHEST": {
+      "lots": 372,
+      "itemIds": 141
+    },
+    "FEET": {
+      "lots": 349,
+      "itemIds": 126
+    },
+    "FINGER_1": {
+      "lots": 239,
+      "itemIds": 74
+    },
+    "FINGER_2": {
+      "lots": 239,
+      "itemIds": 74
+    },
+    "HANDS": {
+      "lots": 338,
+      "itemIds": 122
+    },
+    "HEAD": {
+      "lots": 305,
+      "itemIds": 94
+    },
+    "LEGS": {
+      "lots": 316,
+      "itemIds": 123
+    },
+    "MAIN_HAND": {
+      "lots": 872,
+      "itemIds": 310
+    },
+    "NECK": {
+      "lots": 106,
+      "itemIds": 49
+    },
+    "OFF_HAND": {
+      "lots": 774,
+      "itemIds": 275
+    },
+    "SHOULDER": {
+      "lots": 164,
+      "itemIds": 66
+    },
+    "TRINKET_1": {
+      "lots": 7,
+      "itemIds": 5
+    },
+    "TRINKET_2": {
+      "lots": 7,
+      "itemIds": 5
+    },
+    "WAIST": {
+      "lots": 241,
+      "itemIds": 111
+    },
+    "WRIST": {
+      "lots": 361,
+      "itemIds": 115
+    }
+  },
+  "rawAssignmentsIncludingKeepKnownInventoryOnly": "629290132218473367599494225920000000",
+  "conservativeUpperAssignmentsIncludingUnclassifiedEverySlot": "55162772083849510670677982294400000000",
+  "limitations": [
+    "Upper bounds only: no class/subclass/race/requirement/native compatibility/reference verification",
+    "No pruning for total budget shared across slots, mutually exclusive lots, unique items or weapon constraints",
+    "Zero option means keep equipped; ring/trinket/weapon lot aliases count in each matching inventory slot; numeric InventoryType aliases normalized"
+  ]
+}

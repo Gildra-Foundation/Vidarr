@@ -1,0 +1,180 @@
+{
+  "rogue-combat-13213-trinket1": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 326.52165894287776,
+    "gain": -2.682056711068652,
+    "standardError": 0.8028976083165317,
+    "changes": {
+      "trinket1": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-13213-trinket2": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 324.9760552220253,
+    "gain": -4.227660431921115,
+    "standardError": 0.6688965762225141,
+    "changes": {
+      "trinket2": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-13213-trinket2-empty": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 324.9760552220253,
+    "gain": 1.6575379178635317,
+    "standardError": 0.6266236643986082,
+    "changes": {
+      "trinket2": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "warrior-fury-13213-trinket1": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 294.9569829808732,
+    "gain": -3.3744625666646306,
+    "standardError": 1.094056406172247,
+    "changes": {
+      "trinket1": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-13213-trinket2": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 289.7240289807264,
+    "gain": -8.607416566811398,
+    "standardError": 0.9029240782672411,
+    "changes": {
+      "trinket2": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "warrior-fury-13213-trinket2-empty": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.90916812740886,
+    "dps": 289.7240289807264,
+    "gain": 2.814860853317565,
+    "standardError": 0.8502074001858262,
+    "changes": {
+      "trinket2": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  }
+}

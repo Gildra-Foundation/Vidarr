@@ -1,0 +1,300 @@
+{
+  "engine": "1210-01",
+  "revision": "18428cd",
+  "source": "Public character Бредник equipment neck only; other default native probe gear",
+  "itemId": 268265,
+  "bonusIds": [
+    6652,
+    13668,
+    13334,
+    13987,
+    12856
+  ],
+  "cases": [
+    {
+      "name": "gildra_variant_0",
+      "requestedGems": [],
+      "gear": {
+        "name": "gildra_candidate",
+        "encoded_item": "gildra_candidate,id=268265,bonus_id=6652/12856/13334/13668/13987,source=local",
+        "ilevel": 340,
+        "gildra_metadata_version": 2,
+        "socket_colors": [
+          7,
+          7,
+          0
+        ],
+        "socket_bonus_id": 0,
+        "required_profession_id": 0,
+        "required_profession_rank": 0,
+        "id": 268265,
+        "required_level": 90,
+        "item_class": 4,
+        "item_subclass": 0,
+        "inventory_type": 2,
+        "quality": 4,
+        "unique_equipped": false,
+        "set_id": 0,
+        "unknown_bonus_count": 0,
+        "redirected_stats_known": true,
+        "content_tuning_known": true,
+        "stamina": 2355,
+        "crit_rating": 105,
+        "haste_rating": 105,
+        "versatility_rating": 105,
+        "mastery_rating": 105
+      },
+      "stats": {
+        "attribute": {
+          "strength": 1878.0,
+          "agility": 425.0,
+          "stamina": 24819.0,
+          "intellect": 421.0
+        },
+        "stats": {
+          "spell_power": 421.0,
+          "attack_power": 1878.0,
+          "spell_crit": 0.2526086956521739,
+          "attack_crit": 0.2526086956521739,
+          "spell_haste": 0.8731891248263544,
+          "attack_haste": 0.8731891248263544,
+          "spell_cast_speed": 0.8731891248263544,
+          "auto_attack_speed": 0.8731891248263544,
+          "mastery_value": 0.4175652173913043,
+          "damage_versatility": 0.019444444444444445,
+          "heal_versatility": 0.019444444444444445,
+          "mitigation_versatility": 0.009722222222222222,
+          "crit_rating": 932.0,
+          "crit_pct": 0.2526086956521739,
+          "haste_rating": 639.0,
+          "haste_pct": 0.14522727272727276,
+          "mastery_rating": 1004.0,
+          "mastery_pct": 0.4175652173913043,
+          "versatility_rating": 105.0,
+          "versatility_pct": 0.019444444444444445,
+          "speed_pct": 7.0,
+          "armor": 1627.0,
+          "dodge": 0.03,
+          "parry": 0.1206533700978539,
+          "block": 0.1
+        }
+      }
+    },
+    {
+      "name": "gildra_variant_1",
+      "requestedGems": [
+        240869,
+        0
+      ],
+      "gear": {
+        "name": "gildra_candidate",
+        "encoded_item": "gildra_candidate,id=268265,bonus_id=6652/12856/13334/13668/13987,gem_id=240869/0,source=local",
+        "ilevel": 340,
+        "gildra_metadata_version": 2,
+        "socket_colors": [
+          7,
+          7,
+          0
+        ],
+        "socket_bonus_id": 0,
+        "required_profession_id": 0,
+        "required_profession_rank": 0,
+        "id": 268265,
+        "required_level": 90,
+        "item_class": 4,
+        "item_subclass": 0,
+        "inventory_type": 2,
+        "quality": 4,
+        "unique_equipped": false,
+        "set_id": 0,
+        "unknown_bonus_count": 0,
+        "redirected_stats_known": true,
+        "content_tuning_known": true,
+        "stamina": 2355,
+        "crit_rating": 105,
+        "haste_rating": 105,
+        "versatility_rating": 105,
+        "mastery_rating": 105
+      },
+      "stats": {
+        "attribute": {
+          "strength": 1878.0,
+          "agility": 425.0,
+          "stamina": 24819.0,
+          "intellect": 421.0
+        },
+        "stats": {
+          "spell_power": 421.0,
+          "attack_power": 1878.0,
+          "spell_crit": 0.2526086956521739,
+          "attack_crit": 0.2526086956521739,
+          "spell_haste": 0.8731891248263544,
+          "attack_haste": 0.8731891248263544,
+          "spell_cast_speed": 0.8731891248263544,
+          "auto_attack_speed": 0.8731891248263544,
+          "mastery_value": 0.4209130434782608,
+          "damage_versatility": 0.020185185185185184,
+          "heal_versatility": 0.020185185185185184,
+          "mitigation_versatility": 0.010092592592592592,
+          "crit_rating": 932.0,
+          "crit_pct": 0.2526086956521739,
+          "haste_rating": 639.0,
+          "haste_pct": 0.14522727272727276,
+          "mastery_rating": 1015.0,
+          "mastery_pct": 0.4209130434782608,
+          "versatility_rating": 109.0,
+          "versatility_pct": 0.020185185185185184,
+          "speed_pct": 7.0,
+          "armor": 1627.0,
+          "dodge": 0.03,
+          "parry": 0.1206533700978539,
+          "block": 0.1
+        }
+      }
+    },
+    {
+      "name": "gildra_variant_2",
+      "requestedGems": [
+        0,
+        240867
+      ],
+      "gear": {
+        "name": "gildra_candidate",
+        "encoded_item": "gildra_candidate,id=268265,bonus_id=6652/12856/13334/13668/13987,gem_id=0/240867,source=local",
+        "ilevel": 340,
+        "gildra_metadata_version": 2,
+        "socket_colors": [
+          7,
+          7,
+          0
+        ],
+        "socket_bonus_id": 0,
+        "required_profession_id": 0,
+        "required_profession_rank": 0,
+        "id": 268265,
+        "required_level": 90,
+        "item_class": 4,
+        "item_subclass": 0,
+        "inventory_type": 2,
+        "quality": 4,
+        "unique_equipped": false,
+        "set_id": 0,
+        "unknown_bonus_count": 0,
+        "redirected_stats_known": true,
+        "content_tuning_known": true,
+        "stamina": 2355,
+        "crit_rating": 105,
+        "haste_rating": 105,
+        "versatility_rating": 105,
+        "mastery_rating": 105
+      },
+      "stats": {
+        "attribute": {
+          "strength": 1878.0,
+          "agility": 425.0,
+          "stamina": 24819.0,
+          "intellect": 421.0
+        },
+        "stats": {
+          "spell_power": 421.0,
+          "attack_power": 1878.0,
+          "spell_crit": 0.2526086956521739,
+          "attack_crit": 0.2526086956521739,
+          "spell_haste": 0.8724965298433471,
+          "attack_haste": 0.8724965298433471,
+          "spell_cast_speed": 0.8724965298433471,
+          "auto_attack_speed": 0.8724965298433471,
+          "mastery_value": 0.4209130434782608,
+          "damage_versatility": 0.019444444444444445,
+          "heal_versatility": 0.019444444444444445,
+          "mitigation_versatility": 0.009722222222222222,
+          "crit_rating": 932.0,
+          "crit_pct": 0.2526086956521739,
+          "haste_rating": 643.0,
+          "haste_pct": 0.14613636363636373,
+          "mastery_rating": 1015.0,
+          "mastery_pct": 0.4209130434782608,
+          "versatility_rating": 105.0,
+          "versatility_pct": 0.019444444444444445,
+          "speed_pct": 7.0,
+          "armor": 1627.0,
+          "dodge": 0.03,
+          "parry": 0.1206533700978539,
+          "block": 0.1
+        }
+      }
+    },
+    {
+      "name": "gildra_variant_3",
+      "requestedGems": [
+        240869,
+        240867
+      ],
+      "gear": {
+        "name": "gildra_candidate",
+        "encoded_item": "gildra_candidate,id=268265,bonus_id=6652/12856/13334/13668/13987,gem_id=240869/240867,source=local",
+        "ilevel": 340,
+        "gildra_metadata_version": 2,
+        "socket_colors": [
+          7,
+          7,
+          0
+        ],
+        "socket_bonus_id": 0,
+        "required_profession_id": 0,
+        "required_profession_rank": 0,
+        "id": 268265,
+        "required_level": 90,
+        "item_class": 4,
+        "item_subclass": 0,
+        "inventory_type": 2,
+        "quality": 4,
+        "unique_equipped": false,
+        "set_id": 0,
+        "unknown_bonus_count": 0,
+        "redirected_stats_known": true,
+        "content_tuning_known": true,
+        "stamina": 2355,
+        "crit_rating": 105,
+        "haste_rating": 105,
+        "versatility_rating": 105,
+        "mastery_rating": 105
+      },
+      "stats": {
+        "attribute": {
+          "strength": 1878.0,
+          "agility": 425.0,
+          "stamina": 24819.0,
+          "intellect": 421.0
+        },
+        "stats": {
+          "spell_power": 421.0,
+          "attack_power": 1878.0,
+          "spell_crit": 0.2526086956521739,
+          "attack_crit": 0.2526086956521739,
+          "spell_haste": 0.8724965298433471,
+          "attack_haste": 0.8724965298433471,
+          "spell_cast_speed": 0.8724965298433471,
+          "auto_attack_speed": 0.8724965298433471,
+          "mastery_value": 0.42426086956521736,
+          "damage_versatility": 0.020185185185185184,
+          "heal_versatility": 0.020185185185185184,
+          "mitigation_versatility": 0.010092592592592592,
+          "crit_rating": 932.0,
+          "crit_pct": 0.2526086956521739,
+          "haste_rating": 643.0,
+          "haste_pct": 0.14613636363636373,
+          "mastery_rating": 1026.0,
+          "mastery_pct": 0.42426086956521736,
+          "versatility_rating": 109.0,
+          "versatility_pct": 0.020185185185185184,
+          "speed_pct": 7.0,
+          "armor": 1627.0,
+          "dodge": 0.03,
+          "parry": 0.1206533700978539,
+          "block": 0.1
+        }
+      }
+    }
+  ]
+}

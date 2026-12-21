@@ -1,0 +1,900 @@
+{
+  "repeats": 3,
+  "samples": 4054,
+  "scoreDigest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa",
+  "exclusiveSymbols": [
+    [
+      "[outside resolved SimC symbols]",
+      378
+    ],
+    [
+      "dbc_t::effect_affects_spells(unsigned int, spelleffect_data_t const*) const",
+      204
+    ],
+    [
+      "event_t::schedule(simc::timespan_t)",
+      83
+    ],
+    [
+      "stats_t::datacollection_end()",
+      78
+    ],
+    [
+      "spell_data_t::id() const",
+      70
+    ],
+    [
+      "player_t::select_action(action_priority_list_t const&, execute_type, action_t const*)",
+      64
+    ],
+    [
+      "event_manager_t::execute()",
+      63
+    ],
+    [
+      "action_t::execute()",
+      62
+    ],
+    [
+      "action_callback_t::trigger(std::vector<action_callback_t*, std::allocator<action_callback_t*> > const&, proc_data_t const&, player_t*, player_t*, action_state_t*, proc_trigger_type_e)",
+      57
+    ],
+    [
+      "cooldown_t::reset_init()",
+      52
+    ],
+    [
+      "(anonymous namespace)::special_execute_event_t<(anonymous namespace)::player_gcd_event_t>::execute()",
+      49
+    ],
+    [
+      "action_t::reset()",
+      48
+    ],
+    [
+      "rng::basic_rng_t<rng::xoshiro256plus_t>::gauss(double, double) [clone .part.0] [clone .constprop.0]",
+      48
+    ],
+    [
+      "action_t::snapshot_internal(action_state_t*, unsigned int, result_amount_type)",
+      44
+    ],
+    [
+      "custom_dbc_data_t::find_spell(unsigned int) const",
+      43
+    ],
+    [
+      "attack_t::calculate_result(action_state_t*) const",
+      39
+    ],
+    [
+      "attack_t::report_amount_type(action_state_t const*) const",
+      38
+    ],
+    [
+      "action_t::calculate_direct_amount(action_state_t*) const",
+      36
+    ],
+    [
+      "action_t::assess_damage(result_amount_type, action_state_t*)",
+      30
+    ],
+    [
+      "parse_effects_t::get_effect_value(player_effect_t const&, bool) const",
+      30
+    ],
+    [
+      "cooldown_t::down() const",
+      28
+    ],
+    [
+      "player_t::do_damage(action_state_t*)",
+      28
+    ],
+    [
+      "action_t::action_ready()",
+      26
+    ],
+    [
+      "(anonymous namespace)::action_execute_event_t::execute()",
+      25
+    ],
+    [
+      "std::vector<event_t*, std::allocator<event_t*> >::_M_fill_assign(unsigned long, event_t* const&)",
+      24
+    ],
+    [
+      "rng::stdnormal_inv(double)",
+      24
+    ],
+    [
+      "buff_t::stack()",
+      23
+    ],
+    [
+      "real_ppm_t::trigger(action_state_t*)",
+      23
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<melee_attack_t>::action_ready()",
+      22
+    ],
+    [
+      "stats_t::add_result(double, double, result_amount_type, result_e, block_result_e, player_t*)",
+      22
+    ],
+    [
+      "action_t::get_state(action_state_t const*)",
+      22
+    ],
+    [
+      "rng::xoshiro256plus_t::next()",
+      21
+    ],
+    [
+      "buff_t::bump(int, double)",
+      21
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::impact(action_state_t*)",
+      21
+    ],
+    [
+      "std::_Function_handler<void (player_t* const&), action_t::activate()::{lambda(player_t*)#1}>::_M_invoke(std::_Any_data const&, player_t* const&)",
+      21
+    ],
+    [
+      "player_t::collect_resource_timeline_information()",
+      21
+    ],
+    [
+      "player_t::resource_gain(resource_e, double, gain_t*, action_t*)",
+      20
+    ],
+    [
+      "action_t::update_ready(simc::timespan_t)",
+      20
+    ],
+    [
+      "cooldown_t::is_ready() const",
+      20
+    ],
+    [
+      "buff_t::update_stack_uptime_array(simc::timespan_t, int)",
+      19
+    ],
+    [
+      "player_t::schedule_ready(simc::timespan_t, bool)",
+      18
+    ],
+    [
+      "player_t::invalidate_cache(cache_e)",
+      18
+    ],
+    [
+      "action_t::select_target()",
+      18
+    ],
+    [
+      "event_t::cancel(event_t*&)",
+      18
+    ],
+    [
+      "stats_t::datacollection_begin()",
+      18
+    ],
+    [
+      "spelleffect_data_t::link(bool)",
+      17
+    ],
+    [
+      "rng::stdnormal_cdf(double) [clone .part.0]",
+      17
+    ],
+    [
+      "player_t::demise()",
+      17
+    ],
+    [
+      "melee_attack_t::proc_type() const",
+      17
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::execute()",
+      16
+    ],
+    [
+      "player_t::assess_damage(school_e, result_amount_type, action_state_t*)",
+      16
+    ],
+    [
+      "(anonymous namespace)::warrior_t::get_target_data(player_t*) const",
+      16
+    ],
+    [
+      "player_t::resource_loss(resource_e, double, gain_t*, action_t*)",
+      16
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::rampage_parent_t::execute()",
+      15
+    ],
+    [
+      "expr_t::optimize_expression(std::unique_ptr<expr_t, std::default_delete<expr_t> >&, sim_t&)",
+      15
+    ],
+    [
+      "action_t::schedule_travel(action_state_t*)",
+      15
+    ],
+    [
+      "action_t::ready()",
+      15
+    ],
+    [
+      "real_ppm_t::proc_chance()",
+      15
+    ],
+    [
+      "trait_data_t const* std::__find_if<trait_data_t const*, __gnu_cxx::__ops::_Iter_pred<range::find<util::span<trait_data_t const, 18446744073709551615ul>, unsigned int, unsigned int trait_data_t::*, bool>(util::span<trait_data_t const, 18446744073709551615ul>&, unsigned int const&, unsigned int trait_data_t::*)::{lambda(auto:1&&)#1}> >(trait_data_t const*, trait_data_t const*, __gnu_cxx::__ops::_Iter_pred<range::find<util::span<trait_data_t const, 18446744073709551615ul>, unsigned int, unsigned int trait_data_t::*, bool>(util::span<trait_data_t const, 18446744073709551615ul>&, unsigned int const&, unsigned int trait_data_t::*)::{lambda(auto:1&&)#1}>, std::random_access_iterator_tag) [clone .isra.0]",
+      14
+    ],
+    [
+      "player_t::composite_player_target_multiplier(player_t*, school_e) const",
+      14
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::composite_target_multiplier(player_t*) const",
+      14
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<melee_attack_t>::consume_resource()",
+      14
+    ],
+    [
+      "action_t::create_expression(std::basic_string_view<char, std::char_traits<char> >)::target_proxy_expr_t::evaluate()",
+      14
+    ],
+    [
+      "player_t::trigger_callbacks(proc_types, proc_types2, action_t*, action_state_t*, proc_trigger_type_e)",
+      14
+    ],
+    [
+      "buff_t::datacollection_end()",
+      14
+    ],
+    [
+      "action_state_t::copy_state(action_state_t const*)",
+      14
+    ],
+    [
+      "player_t::execute_action()",
+      13
+    ],
+    [
+      "set_bonus_t::has_set_bonus(specialization_e, set_bonus_type_e, set_bonus_e) const",
+      13
+    ],
+    [
+      "action_t::cancel()",
+      13
+    ],
+    [
+      "action_t::composite_target_mitigation(action_state_t const*, bool) const",
+      13
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<melee_attack_t>::delayed_execute_event_t::execute()",
+      12
+    ],
+    [
+      "event_manager_t::allocate_event(unsigned long)",
+      12
+    ],
+    [
+      "std::_Function_handler<int (actor_target_data_t*), (anonymous namespace)::d_fn<buff_t* (anonymous namespace)::warrior_td_t::*>(buff_t* (anonymous namespace)::warrior_td_t::*, bool)::{lambda(actor_target_data_t*)#1}>::_M_invoke(std::_Any_data const&, actor_target_data_t*&&)",
+      12
+    ],
+    [
+      "action_state_t::proc_type() const",
+      12
+    ],
+    [
+      "player_t::composite_attack_power_multiplier() const",
+      12
+    ],
+    [
+      "std::_Function_handler<assessor::command (result_amount_type, action_state_t*), player_t::init_assessors()::{lambda(result_amount_type, action_state_t*)#1}>::_M_invoke(std::_Any_data const&, result_amount_type&&, action_state_t*&&)",
+      11
+    ],
+    [
+      "player_t::get_cooldown(std::basic_string_view<char, std::char_traits<char> >, action_t*)",
+      11
+    ],
+    [
+      "parse_player_effects_t::composite_player_target_multiplier(player_t*, school_e) const",
+      11
+    ],
+    [
+      "player_t::reset()",
+      11
+    ],
+    [
+      "variable_t::execute()",
+      11
+    ],
+    [
+      "(anonymous namespace)::enemy_t::health_percentage() const",
+      11
+    ],
+    [
+      "player_t::composite_player_target_crit_chance(player_t*) const",
+      11
+    ],
+    [
+      "action_t::cost() const",
+      11
+    ],
+    [
+      "event_t::remains() const",
+      11
+    ],
+    [
+      "buff_t::expire(simc::timespan_t) [clone .part.0]",
+      11
+    ],
+    [
+      "curve_point_t::find(unsigned int, bool)",
+      11
+    ],
+    [
+      "event_t::event_t(actor_t&)",
+      10
+    ],
+    [
+      "uptime_base_t::update(bool, simc::timespan_t)",
+      10
+    ],
+    [
+      "action_t::travel_time() const",
+      10
+    ],
+    [
+      "(anonymous namespace)::player_ready_event_t::execute()",
+      10
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::rampage_attack_base_t::composite_da_multiplier(action_state_t const*) const",
+      10
+    ],
+    [
+      "dbc_proc_callback_t::trigger(proc_data_t const&, player_t*, action_state_t*, proc_trigger_type_e)",
+      10
+    ],
+    [
+      "stats_t::add_execute(simc::timespan_t, player_t*)",
+      10
+    ],
+    [
+      "attack_t::attack_table_t::build_table(double, double, double, double, double, sim_t*)",
+      10
+    ],
+    [
+      "player_t::target_mitigation(school_e, result_amount_type, action_state_t*)",
+      10
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<melee_attack_t>::composite_da_multiplier(action_state_t const*) const",
+      9
+    ],
+    [
+      "fmt::v12::detail::format_handler<char>::on_format_specs(int, char const*, char const*)",
+      9
+    ],
+    [
+      "parse_action_base_t::trigger_callbacks(parse_callback_e, action_state_t*)",
+      9
+    ],
+    [
+      "player_t::composite_player_vulnerability(school_e) const",
+      9
+    ],
+    [
+      "cooldown_t::cooldown_duration(cooldown_t const*) [clone .part.0]",
+      9
+    ],
+    [
+      "wowv_t::wowv_t(unsigned char, unsigned char, unsigned char, unsigned int)",
+      9
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::rampage_attack_t::execute()",
+      9
+    ],
+    [
+      "generate_indices(bool)",
+      8
+    ],
+    [
+      "player_t::get_passive_value(spell_data_t const&, std::basic_string_view<char, std::char_traits<char> >, double) const",
+      8
+    ],
+    [
+      "action_t::composite_dot_duration(action_state_t const*) const",
+      8
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<melee_attack_t>::update_ready(simc::timespan_t)",
+      8
+    ],
+    [
+      "action_t::schedule_execute(action_state_t*)",
+      8
+    ],
+    [
+      "spell_data_t::affected_by_all(spelleffect_data_t const&) const",
+      8
+    ],
+    [
+      "std::_Function_handler<double (actor_target_data_t*), std::function<int (actor_target_data_t*)> >::_M_invoke(std::_Any_data const&, actor_target_data_t*&&)",
+      8
+    ],
+    [
+      "(anonymous namespace)::warrior_t::invalidate_cache(cache_e)",
+      8
+    ],
+    [
+      "dot_t::dot_tick_event_t::execute()",
+      8
+    ],
+    [
+      "buff_t::start(int, double, simc::timespan_t)",
+      8
+    ],
+    [
+      "action_t::impact(action_state_t*)",
+      8
+    ],
+    [
+      "buff_t::trigger(int, double, double, simc::timespan_t)",
+      8
+    ],
+    [
+      "std::_Function_handler<assessor::command (result_amount_type, action_state_t*), player_t::init_assessors()::{lambda(result_amount_type, action_state_t*)#5}>::_M_invoke(std::_Any_data const&, result_amount_type&&, action_state_t*&&)",
+      8
+    ],
+    [
+      "parse_effects_t::get_effect_value_full(player_effect_t const&, bool) const",
+      8
+    ],
+    [
+      "buff_t::datacollection_begin()",
+      8
+    ],
+    [
+      "parse_action_effects_t<melee_attack_t>::composite_ta_multiplier(action_state_t const*) const",
+      8
+    ],
+    [
+      "parse_action_base_t::get_effect_vector(spelleffect_data_t const&, player_effect_t&, double&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, bool&, bool, pack_t<player_effect_t, void> const&)",
+      8
+    ],
+    [
+      "attack_t::composite_crit_chance() const",
+      7
+    ]
+  ],
+  "inclusiveSymbols": [
+    [
+      "[outside resolved SimC symbols]",
+      4054
+    ],
+    [
+      "_start",
+      3646
+    ],
+    [
+      "main",
+      3644
+    ],
+    [
+      "sim_t::main(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)",
+      3643
+    ],
+    [
+      "sim_t::execute()",
+      3555
+    ],
+    [
+      "sim_t::iterate()",
+      3554
+    ],
+    [
+      "profileset::profilesets_t::iterate(sim_t*)",
+      3439
+    ],
+    [
+      "profileset::profilesets_t::generate_work(sim_t*, std::unique_ptr<profileset::profile_set_t, std::default_delete<profileset::profile_set_t> >&)",
+      3415
+    ],
+    [
+      "(anonymous namespace)::simulate_profileset(sim_t*, profileset::profile_set_t&, sim_t*&)",
+      3396
+    ],
+    [
+      "event_manager_t::execute()",
+      2722
+    ],
+    [
+      "action_t::execute()",
+      1252
+    ],
+    [
+      "(anonymous namespace)::action_execute_event_t::execute()",
+      1230
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::execute()",
+      1138
+    ],
+    [
+      "sim_t::init()",
+      710
+    ],
+    [
+      "sim_t::init_actor(player_t*)",
+      671
+    ],
+    [
+      "sim_t::init_actors()",
+      671
+    ],
+    [
+      "action_t::schedule_travel(action_state_t*)",
+      433
+    ],
+    [
+      "action_t::snapshot_internal(action_state_t*, unsigned int, result_amount_type)",
+      412
+    ],
+    [
+      "profileset::profilesets_t::parse(sim_t*)",
+      408
+    ],
+    [
+      "std::thread::_State_impl<std::thread::_Invoker<std::tuple<profileset::profilesets_t::initialize(sim_t*)::{lambda()#2}> > >::_M_run()",
+      408
+    ],
+    [
+      "parse_action_effects_t<melee_attack_t>::snapshot_internal(action_state_t*, unsigned int, result_amount_type)",
+      408
+    ],
+    [
+      "action_t::do_schedule_travel(action_state_t*, simc::timespan_t)",
+      395
+    ],
+    [
+      "(anonymous namespace)::player_ready_event_t::execute()",
+      388
+    ],
+    [
+      "player_t::execute_action()",
+      374
+    ],
+    [
+      "(anonymous namespace)::warrior_t::init_spells()",
+      345
+    ],
+    [
+      "player_t::select_action(action_priority_list_t const&, execute_type, action_t const*)",
+      335
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::impact(action_state_t*)",
+      307
+    ],
+    [
+      "player_t::register_passive_effect(spelleffect_data_t const&, bool)",
+      305
+    ],
+    [
+      "player_t::parse_passive_effects(spell_data_t const*, bool, player_t::parse_source_e) [clone .constprop.0]",
+      305
+    ],
+    [
+      "action_t::impact(action_state_t*)",
+      301
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::rampage_attack_t::execute()",
+      297
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::melee_t::execute()",
+      294
+    ],
+    [
+      "action_t::assess_damage(result_amount_type, action_state_t*)",
+      248
+    ],
+    [
+      "sim_t::combat_begin()",
+      240
+    ],
+    [
+      "(anonymous namespace)::special_execute_event_t<(anonymous namespace)::player_gcd_event_t>::execute()",
+      214
+    ],
+    [
+      "player_t::spells_affected_by_passive(spelleffect_data_t const&, bool&) const",
+      207
+    ],
+    [
+      "dbc_t::effect_affects_spells(unsigned int, spelleffect_data_t const*) const",
+      205
+    ],
+    [
+      "sim_t::combat_end()",
+      199
+    ],
+    [
+      "player_t::parse_all_passive_talents()",
+      190
+    ],
+    [
+      "player_t::create_actions()",
+      190
+    ],
+    [
+      "action_t::action_ready()",
+      189
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::bloodbath_t::execute()",
+      175
+    ],
+    [
+      "dot_t::dot_tick_event_t::execute()",
+      169
+    ],
+    [
+      "(anonymous namespace)::warrior_t::create_action(std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> >)",
+      168
+    ],
+    [
+      "sim_t::reset()",
+      160
+    ],
+    [
+      "player_t::reset()",
+      157
+    ],
+    [
+      "buff_t::execute(int, double, simc::timespan_t)",
+      156
+    ],
+    [
+      "action_t::tick(dot_t*)",
+      156
+    ],
+    [
+      "(anonymous namespace)::warrior_t::reset()",
+      150
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::warrior_attack_t(std::basic_string_view<char, std::char_traits<char> >, (anonymous namespace)::warrior_t*, spell_data_t const*)",
+      148
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::raging_blow_t::execute()",
+      143
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::bloodthirst_t::execute()",
+      132
+    ],
+    [
+      "player_t::parse_all_class_passives()",
+      124
+    ],
+    [
+      "buff_t::start(int, double, simc::timespan_t)",
+      122
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::rampage_parent_t::execute()",
+      119
+    ],
+    [
+      "buff_t::trigger(int, double, double, simc::timespan_t)",
+      117
+    ],
+    [
+      "action_callback_t::trigger(std::vector<action_callback_t*, std::allocator<action_callback_t*> > const&, proc_data_t const&, player_t*, player_t*, action_state_t*, proc_trigger_type_e)",
+      117
+    ],
+    [
+      "rng::basic_rng_t<rng::xoshiro256plus_t>::gauss(double, double) [clone .part.0] [clone .constprop.0]",
+      115
+    ],
+    [
+      "spell_base_t::execute()",
+      113
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::crushing_blow_t::execute()",
+      111
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_attack_t::composite_target_multiplier(player_t*) const",
+      111
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::execute_fury_t::execute()",
+      108
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<heal_t>::execute()",
+      105
+    ],
+    [
+      "sim_t::datacollection_end()",
+      102
+    ],
+    [
+      "custom_dbc_data_t::find_spell(unsigned int) const",
+      100
+    ],
+    [
+      "player_t::datacollection_end()",
+      100
+    ],
+    [
+      "action_t::action_t(action_e, std::basic_string_view<char, std::char_traits<char> >, player_t*, spell_data_t const*)",
+      98
+    ],
+    [
+      "std::_Function_handler<assessor::command (result_amount_type, action_state_t*), player_t::init_assessors()::{lambda(result_amount_type, action_state_t*)#2}>::_M_invoke(std::_Any_data const&, result_amount_type&&, action_state_t*&&)",
+      98
+    ],
+    [
+      "action_t::reset()",
+      97
+    ],
+    [
+      "player_t::do_damage(action_state_t*)",
+      95
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::deep_wounds_t::tick(dot_t*)",
+      91
+    ],
+    [
+      "action_t::ready()",
+      84
+    ],
+    [
+      "melee_attack_t::melee_attack_t(std::basic_string_view<char, std::char_traits<char> >, player_t*, spell_data_t const*)",
+      83
+    ],
+    [
+      "attack_t::calculate_result(action_state_t*) const",
+      83
+    ],
+    [
+      "event_t::schedule(simc::timespan_t)",
+      83
+    ],
+    [
+      "attack_t::composite_target_multiplier(player_t*) const",
+      82
+    ],
+    [
+      "action_t::update_ready(simc::timespan_t)",
+      81
+    ],
+    [
+      "dbc_override_t::find_spell(unsigned int, bool) const",
+      81
+    ],
+    [
+      "player_t::schedule_ready(simc::timespan_t, bool)",
+      81
+    ],
+    [
+      "stats_t::datacollection_end()",
+      78
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::melee_t::impact(action_state_t*)",
+      71
+    ],
+    [
+      "spell_data_t::id() const",
+      70
+    ],
+    [
+      "rng::stdnormal_inv(double)",
+      67
+    ],
+    [
+      "buff_t::bump(int, double)",
+      66
+    ],
+    [
+      "(anonymous namespace)::(anonymous namespace)::warrior_action_t<melee_attack_t>::tick(dot_t*)",
+      66
+    ],
+    [
+      "player_event_t::player_event_t(player_t&, simc::timespan_t)",
+      65
+    ],
+    [
+      "(anonymous namespace)::buff_delay_t::execute()",
+      63
+    ],
+    [
+      "player_t::combat_end()",
+      63
+    ],
+    [
+      "player_t::demise()",
+      63
+    ],
+    [
+      "spell_data_t const* dbc::find_spell<player_t, unsigned int, void>(player_t const*, unsigned int)",
+      60
+    ],
+    [
+      "buff_t::expire(simc::timespan_t) [clone .part.0]",
+      58
+    ],
+    [
+      "dbc_proc_callback_t::trigger(proc_data_t const&, player_t*, action_state_t*, proc_trigger_type_e)",
+      57
+    ],
+    [
+      "action_t::schedule_execute(action_state_t*)",
+      56
+    ],
+    [
+      "player_t::init_actions()",
+      55
+    ],
+    [
+      "sim_t::~sim_t()",
+      55
+    ],
+    [
+      "(anonymous namespace)::tick_t::execute()",
+      55
+    ],
+    [
+      "player_t::~player_t()",
+      54
+    ],
+    [
+      "player_t::find_spell(unsigned int) const",
+      54
+    ],
+    [
+      "parse_player_effects_t::composite_player_target_multiplier(player_t*, school_e) const",
+      54
+    ],
+    [
+      "spell_data_t const* dbc::find_spell<player_t, spell_data_t const*, void>(player_t const*, spell_data_t const*)",
+      53
+    ]
+  ],
+  "phaseSamples": {
+    "sim_t::init": 714,
+    "dbc_t::effect_affects_spells": 205,
+    "sim_t::combat_end": 199,
+    "sim_t::combat_begin": 240,
+    "event_manager_t::execute": 2722,
+    "player_t::do_damage": 95,
+    "select_action": 335,
+    "stats_t::datacollection_end": 78,
+    "action_t::calculate_direct_amount": 49
+  }
+}

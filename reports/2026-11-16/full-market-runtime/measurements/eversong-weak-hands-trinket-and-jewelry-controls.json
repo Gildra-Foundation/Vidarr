@@ -1,0 +1,879 @@
+{
+  "scope": "Frozen real Fury, Eversong 10,000 gold. Exhaustive 0/1/2 trinket purchases in each of six fixed gear contexts at 100 iterations seed 31459. Different trinkets and both physical positions are priced with actual stock. The two alternative hand purchases are the real axe/mace, compared with either worn hands or only the worn main hand. With jewelry edits, the equipped first ring gets a direct scroll and equipped neck gets one gem; these choices are fixed within each cohort. This finite cut does not cover other weapon alternatives, free changes of the other equipment or all possible enchants and gems. No general downgrade rule was released.",
+  "allNativeProfilesAt100": 3470,
+  "actualGear": {
+    "gear": [
+      {
+        "slot": "main_hand",
+        "itemId": 2029,
+        "bonusIds": [],
+        "contextId": 14,
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 864
+          }
+        ]
+      },
+      {
+        "slot": "off_hand",
+        "itemId": 2848,
+        "bonusIds": [],
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 1418
+          }
+        ]
+      }
+    ],
+    "hosts": [
+      {
+        "lot": 1204373781,
+        "id": 2029,
+        "price": 2500000,
+        "slot": "MAIN_HAND",
+        "qty": 1,
+        "level": 10,
+        "scrolls": [
+          [
+            3846,
+            35454
+          ],
+          [
+            2669,
+            35456
+          ],
+          [
+            2504,
+            38877
+          ],
+          [
+            2505,
+            38878
+          ],
+          [
+            2669,
+            38921
+          ],
+          [
+            3846,
+            38946
+          ],
+          [
+            3830,
+            38991
+          ],
+          [
+            3834,
+            44467
+          ]
+        ]
+      },
+      {
+        "lot": 1208132711,
+        "id": 2848,
+        "price": 2000000,
+        "slot": "OFF_HAND",
+        "qty": 1,
+        "level": 11,
+        "scrolls": [
+          [
+            3846,
+            35454
+          ],
+          [
+            2669,
+            35456
+          ],
+          [
+            2504,
+            38877
+          ],
+          [
+            2505,
+            38878
+          ],
+          [
+            2669,
+            38921
+          ],
+          [
+            3846,
+            38946
+          ],
+          [
+            3830,
+            38991
+          ],
+          [
+            3834,
+            44467
+          ]
+        ]
+      }
+    ]
+  },
+  "characterBeforeChanges": "worn 334 main hand and 321 off hand",
+  "budgetCopper": 100000000,
+  "trinketDomain": 585,
+  "trinketPurchaseIds": 19,
+  "realJewelryInputs": {
+    "items": [
+      243954,
+      240895
+    ],
+    "edits": [
+      {
+        "slotType": "FINGER_1",
+        "itemId": 272150,
+        "enchantId": 7964
+      },
+      {
+        "slotType": "NECK",
+        "itemId": 273781,
+        "gems": [
+          {
+            "index": 0,
+            "itemId": 240895
+          }
+        ]
+      }
+    ]
+  },
+  "realCommodityCopper": {
+    "243954": 500,
+    "240895": 799900
+  },
+  "cohorts": {
+    "worn": {
+      "count": 585,
+      "zeroOneTwo": {
+        "0": 1,
+        "1": 52,
+        "2": 532
+      },
+      "best100": {
+        "name": "worn",
+        "index": 0,
+        "cost": 0,
+        "dps": 180478.89036971674,
+        "error": 656.5183830515474,
+        "n": 100,
+        "seed": 31459
+      },
+      "worst100": {
+        "name": "worn",
+        "index": 416,
+        "cost": 13000800,
+        "dps": 152042.89392414058,
+        "error": 579.1485910555473,
+        "n": 100,
+        "seed": 31459
+      },
+      "noTrinketBoughtIndependentNative": {
+        "name": "worn",
+        "index": 0,
+        "cost": 0,
+        "trinkets": [],
+        "scores": {
+          "100": [
+            180478.89036971674,
+            656.5183830515474
+          ],
+          "750": [
+            180373.08095612383,
+            237.10109708865798
+          ]
+        }
+      },
+      "independentStrongestAndWeakestCheckedAt750": [
+        {
+          "name": "worn",
+          "index": 0,
+          "cost": 0,
+          "trinkets": [],
+          "scores": {
+            "100": [
+              180478.89036971674,
+              656.5183830515474
+            ],
+            "750": [
+              180373.08095612383,
+              237.10109708865798
+            ]
+          }
+        },
+        {
+          "name": "worn",
+          "index": 416,
+          "cost": 13000800,
+          "trinkets": [
+            {
+              "id": 59520,
+              "name": "Unheeded Warning",
+              "lot": 1207323712,
+              "slot": "TRINKET_1",
+              "level": 23,
+              "price": 10000800,
+              "proc": []
+            },
+            {
+              "id": 55854,
+              "name": "Rainsong",
+              "lot": 1207320888,
+              "slot": "TRINKET_2",
+              "level": 15,
+              "price": 3000000,
+              "proc": []
+            }
+          ],
+          "scores": {
+            "100": [
+              152042.89392414058,
+              579.1485910555473
+            ],
+            "750": [
+              152751.1650912044,
+              180.98711249606546
+            ]
+          }
+        }
+      ]
+    },
+    "wornEnhanced": {
+      "count": 581,
+      "zeroOneTwo": {
+        "0": 1,
+        "1": 50,
+        "2": 530
+      },
+      "best100": {
+        "name": "wornEnhanced",
+        "index": 0,
+        "cost": 800400,
+        "dps": 181750.5156545012,
+        "error": 660.4020207762455,
+        "n": 100,
+        "seed": 31459
+      },
+      "worst100": {
+        "name": "wornEnhanced",
+        "index": 416,
+        "cost": 13801200,
+        "dps": 153160.59663736488,
+        "error": 583.171266340075,
+        "n": 100,
+        "seed": 31459
+      },
+      "noTrinketBoughtIndependentNative": {
+        "name": "wornEnhanced",
+        "index": 0,
+        "cost": 800400,
+        "trinkets": [],
+        "scores": {
+          "100": [
+            181750.5156545012,
+            660.4020207762455
+          ],
+          "750": [
+            181644.02266801216,
+            238.64701862508306
+          ]
+        }
+      },
+      "independentStrongestAndWeakestCheckedAt750": [
+        {
+          "name": "wornEnhanced",
+          "index": 0,
+          "cost": 800400,
+          "trinkets": [],
+          "scores": {
+            "100": [
+              181750.5156545012,
+              660.4020207762455
+            ],
+            "750": [
+              181644.02266801216,
+              238.64701862508306
+            ]
+          }
+        },
+        {
+          "name": "wornEnhanced",
+          "index": 416,
+          "cost": 13801200,
+          "trinkets": [
+            {
+              "id": 59520,
+              "name": "Unheeded Warning",
+              "lot": 1207323712,
+              "slot": "TRINKET_1",
+              "level": 23,
+              "price": 10000800,
+              "proc": []
+            },
+            {
+              "id": 55854,
+              "name": "Rainsong",
+              "lot": 1207320888,
+              "slot": "TRINKET_2",
+              "level": 15,
+              "price": 3000000,
+              "proc": []
+            }
+          ],
+          "scores": {
+            "100": [
+              153160.59663736488,
+              583.171266340075
+            ],
+            "750": [
+              153875.0045050804,
+              182.34213958193988
+            ]
+          }
+        }
+      ]
+    },
+    "both": {
+      "count": 573,
+      "zeroOneTwo": {
+        "0": 1,
+        "1": 48,
+        "2": 524
+      },
+      "best100": {
+        "name": "both",
+        "index": 0,
+        "cost": 4500000,
+        "dps": 118178.66271697074,
+        "error": 460.714457554025,
+        "n": 100,
+        "seed": 31459
+      },
+      "worst100": {
+        "name": "both",
+        "index": 470,
+        "cost": 15738300,
+        "dps": 93961.79394434227,
+        "error": 316.03557712124564,
+        "n": 100,
+        "seed": 31459
+      },
+      "noTrinketBoughtIndependentNative": {
+        "name": "both",
+        "index": 0,
+        "cost": 4500000,
+        "trinkets": [],
+        "scores": {
+          "100": [
+            118178.66271697074,
+            460.714457554025
+          ],
+          "750": [
+            117794.85376139608,
+            158.64825328620384
+          ]
+        }
+      },
+      "independentStrongestAndWeakestCheckedAt750": [
+        {
+          "name": "both",
+          "index": 0,
+          "cost": 4500000,
+          "trinkets": [],
+          "scores": {
+            "100": [
+              118178.66271697074,
+              460.714457554025
+            ],
+            "750": [
+              117794.85376139608,
+              158.64825328620384
+            ]
+          }
+        },
+        {
+          "name": "both",
+          "index": 470,
+          "cost": 15738300,
+          "trinkets": [
+            {
+              "id": 45631,
+              "name": "High-Powered Flashlight",
+              "lot": 1208288683,
+              "slot": "TRINKET_1",
+              "level": 13,
+              "price": 4496400,
+              "proc": []
+            },
+            {
+              "id": 118603,
+              "name": "Savage Tarot",
+              "lot": 1204270766,
+              "slot": "TRINKET_2",
+              "level": 16,
+              "price": 6741900,
+              "proc": [],
+              "pure": true
+            }
+          ],
+          "scores": {
+            "100": [
+              93961.79394434227,
+              316.03557712124564
+            ],
+            "750": [
+              94628.31986072513,
+              121.53472639040703
+            ]
+          }
+        }
+      ]
+    },
+    "bothEnhanced": {
+      "count": 573,
+      "zeroOneTwo": {
+        "0": 1,
+        "1": 48,
+        "2": 524
+      },
+      "best100": {
+        "name": "bothEnhanced",
+        "index": 0,
+        "cost": 5300400,
+        "dps": 119035.211706036,
+        "error": 463.5340209665529,
+        "n": 100,
+        "seed": 31459
+      },
+      "worst100": {
+        "name": "bothEnhanced",
+        "index": 470,
+        "cost": 16538700,
+        "dps": 94683.62053056972,
+        "error": 318.4845098684198,
+        "n": 100,
+        "seed": 31459
+      },
+      "noTrinketBoughtIndependentNative": {
+        "name": "bothEnhanced",
+        "index": 0,
+        "cost": 5300400,
+        "trinkets": [],
+        "scores": {
+          "100": [
+            119035.211706036,
+            463.5340209665529
+          ],
+          "750": [
+            118650.73333229136,
+            159.67318479612575
+          ]
+        }
+      },
+      "independentStrongestAndWeakestCheckedAt750": [
+        {
+          "name": "bothEnhanced",
+          "index": 0,
+          "cost": 5300400,
+          "trinkets": [],
+          "scores": {
+            "100": [
+              119035.211706036,
+              463.5340209665529
+            ],
+            "750": [
+              118650.73333229136,
+              159.67318479612575
+            ]
+          }
+        },
+        {
+          "name": "bothEnhanced",
+          "index": 470,
+          "cost": 16538700,
+          "trinkets": [
+            {
+              "id": 45631,
+              "name": "High-Powered Flashlight",
+              "lot": 1208288683,
+              "slot": "TRINKET_1",
+              "level": 13,
+              "price": 4496400,
+              "proc": []
+            },
+            {
+              "id": 118603,
+              "name": "Savage Tarot",
+              "lot": 1204270766,
+              "slot": "TRINKET_2",
+              "level": 16,
+              "price": 6741900,
+              "proc": [],
+              "pure": true
+            }
+          ],
+          "scores": {
+            "100": [
+              94683.62053056972,
+              318.4845098684198
+            ],
+            "750": [
+              95355.20601690016,
+              122.46997360180502
+            ]
+          }
+        }
+      ]
+    },
+    "weakOff": {
+      "count": 579,
+      "zeroOneTwo": {
+        "0": 1,
+        "1": 50,
+        "2": 528
+      },
+      "best100": {
+        "name": "weakOff",
+        "index": 0,
+        "cost": 2000000,
+        "dps": 156659.39508046547,
+        "error": 465.11182742973,
+        "n": 100,
+        "seed": 31459
+      },
+      "worst100": {
+        "name": "weakOff",
+        "index": 354,
+        "cost": 94042700,
+        "dps": 128797.40842350885,
+        "error": 390.06691803066417,
+        "n": 100,
+        "seed": 31459
+      },
+      "noTrinketBoughtIndependentNative": {
+        "name": "weakOff",
+        "index": 0,
+        "cost": 2000000,
+        "trinkets": [],
+        "scores": {
+          "100": [
+            156659.39508046547,
+            465.11182742973
+          ],
+          "750": [
+            156555.51136322904,
+            212.27403945564097
+          ]
+        }
+      },
+      "independentStrongestAndWeakestCheckedAt750": [
+        {
+          "name": "weakOff",
+          "index": 0,
+          "cost": 2000000,
+          "trinkets": [],
+          "scores": {
+            "100": [
+              156659.39508046547,
+              465.11182742973
+            ],
+            "750": [
+              156555.51136322904,
+              212.27403945564097
+            ]
+          }
+        },
+        {
+          "name": "weakOff",
+          "index": 354,
+          "cost": 94042700,
+          "trinkets": [
+            {
+              "id": 118602,
+              "name": "Laughing Tarot",
+              "lot": 1207071431,
+              "slot": "TRINKET_1",
+              "level": 23,
+              "price": 6500000,
+              "proc": [],
+              "pure": true
+            },
+            {
+              "id": 102483,
+              "name": "Crafted Malevolent Gladiator's Medallion of Tenacity",
+              "lot": 1204274295,
+              "slot": "TRINKET_2",
+              "level": 15,
+              "price": 85542700,
+              "proc": [
+                "Use: Removes all movement impairing effects and all effects which cause loss of control of your character. (2 Min Cooldown)"
+              ]
+            }
+          ],
+          "scores": {
+            "100": [
+              128797.40842350885,
+              390.06691803066417
+            ],
+            "750": [
+              130152.60993104799,
+              172.28620995682948
+            ]
+          }
+        }
+      ]
+    },
+    "weakOffEnhanced": {
+      "count": 579,
+      "zeroOneTwo": {
+        "0": 1,
+        "1": 50,
+        "2": 528
+      },
+      "best100": {
+        "name": "weakOffEnhanced",
+        "index": 0,
+        "cost": 2800400,
+        "dps": 157779.32957381423,
+        "error": 468.17807147555055,
+        "n": 100,
+        "seed": 31459
+      },
+      "worst100": {
+        "name": "weakOffEnhanced",
+        "index": 354,
+        "cost": 94843100,
+        "dps": 129761.14667918654,
+        "error": 393.08841917972353,
+        "n": 100,
+        "seed": 31459
+      },
+      "noTrinketBoughtIndependentNative": {
+        "name": "weakOffEnhanced",
+        "index": 0,
+        "cost": 2800400,
+        "trinkets": [],
+        "scores": {
+          "100": [
+            157779.32957381423,
+            468.17807147555055
+          ],
+          "750": [
+            157673.66398449955,
+            213.7083116662995
+          ]
+        }
+      },
+      "independentStrongestAndWeakestCheckedAt750": [
+        {
+          "name": "weakOffEnhanced",
+          "index": 0,
+          "cost": 2800400,
+          "trinkets": [],
+          "scores": {
+            "100": [
+              157779.32957381423,
+              468.17807147555055
+            ],
+            "750": [
+              157673.66398449955,
+              213.7083116662995
+            ]
+          }
+        },
+        {
+          "name": "weakOffEnhanced",
+          "index": 354,
+          "cost": 94843100,
+          "trinkets": [
+            {
+              "id": 118602,
+              "name": "Laughing Tarot",
+              "lot": 1207071431,
+              "slot": "TRINKET_1",
+              "level": 23,
+              "price": 6500000,
+              "proc": [],
+              "pure": true
+            },
+            {
+              "id": 102483,
+              "name": "Crafted Malevolent Gladiator's Medallion of Tenacity",
+              "lot": 1204274295,
+              "slot": "TRINKET_2",
+              "level": 15,
+              "price": 85542700,
+              "proc": [
+                "Use: Removes all movement impairing effects and all effects which cause loss of control of your character. (2 Min Cooldown)"
+              ]
+            }
+          ],
+          "scores": {
+            "100": [
+              129761.14667918654,
+              393.08841917972353
+            ],
+            "750": [
+              131126.51889153602,
+              173.59111482691233
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "pairedComparisons": {
+    "both": {
+      "pairedCount": 573,
+      "minimumDpsGainWithWornInstead": 56760.45938576432,
+      "maximumDpsGainWithWornInstead": 62451.66332983205,
+      "minimumGapWitness": {
+        "trinkets": [
+          {
+            "id": 118602,
+            "name": "Laughing Tarot",
+            "lot": 1204275441,
+            "slot": "TRINKET_1",
+            "level": 16,
+            "price": 6810800,
+            "proc": [],
+            "pure": true
+          },
+          {
+            "id": 245829,
+            "name": "Darkmoon Deck: Hunt",
+            "lot": 1208057985,
+            "slot": "TRINKET_2",
+            "level": 24,
+            "price": 5001500,
+            "proc": []
+          }
+        ],
+        "alternativeCost": 11812300,
+        "weakCost": 16312300,
+        "alternativeDps": 152068.91254408442,
+        "weakDps": 95308.4531583201,
+        "alternativeSE": 524.5502934845449,
+        "weakSE": 341.41288638890217
+      },
+      "lowerCostInEveryPair": true,
+      "wornWonAt100": 573
+    },
+    "weakOff": {
+      "pairedCount": 579,
+      "minimumDpsGainWithWornInstead": 20974.952590409986,
+      "maximumDpsGainWithWornInstead": 24816.016101018147,
+      "minimumGapWitness": {
+        "trinkets": [
+          {
+            "id": 245846,
+            "name": "Darkmoon Deck: Rot",
+            "lot": 1209026901,
+            "slot": "TRINKET_1",
+            "level": 220,
+            "price": 8763200,
+            "proc": [
+              "Equip: Afflict your target with Rotting Roots dealing 199 Nature Damage every 2 seconds for 6 sec. This effect stacks up to 10 times. New stacks do not refresh applied stacks.\r\n\r\nThis effect is augmented by Darkmoon Sigil: Rot.\r\n"
+            ]
+          },
+          {
+            "id": 55854,
+            "name": "Rainsong",
+            "lot": 1207320888,
+            "slot": "TRINKET_2",
+            "level": 15,
+            "price": 3000000,
+            "proc": []
+          }
+        ],
+        "alternativeCost": 11763200,
+        "weakCost": 13763200,
+        "alternativeDps": 154883.45468029747,
+        "weakDps": 133908.50208988748,
+        "alternativeSE": 549.6457635891371,
+        "weakSE": 545.4350325299889
+      },
+      "lowerCostInEveryPair": true,
+      "wornWonAt100": 579
+    },
+    "bothEnhanced": {
+      "pairedCount": 573,
+      "minimumDpsGainWithWornInstead": 57142.520697580825,
+      "maximumDpsGainWithWornInstead": 62869.09140596182,
+      "minimumGapWitness": {
+        "trinkets": [
+          {
+            "id": 118602,
+            "name": "Laughing Tarot",
+            "lot": 1204275441,
+            "slot": "TRINKET_1",
+            "level": 16,
+            "price": 6810800,
+            "proc": [],
+            "pure": true
+          },
+          {
+            "id": 245829,
+            "name": "Darkmoon Deck: Hunt",
+            "lot": 1208057985,
+            "slot": "TRINKET_2",
+            "level": 24,
+            "price": 5001500,
+            "proc": []
+          }
+        ],
+        "alternativeCost": 12612700,
+        "weakCost": 17112700,
+        "alternativeDps": 153182.76497840803,
+        "weakDps": 96040.2442808272,
+        "alternativeSE": 528.4257396983706,
+        "weakSE": 344.0677508082402
+      },
+      "lowerCostInEveryPair": true,
+      "wornWonAt100": 573
+    },
+    "weakOffEnhanced": {
+      "pairedCount": 579,
+      "minimumDpsGainWithWornInstead": 21112.090086156648,
+      "maximumDpsGainWithWornInstead": 24976.072030352603,
+      "minimumGapWitness": {
+        "trinkets": [
+          {
+            "id": 245846,
+            "name": "Darkmoon Deck: Rot",
+            "lot": 1209026901,
+            "slot": "TRINKET_1",
+            "level": 220,
+            "price": 8763200,
+            "proc": [
+              "Equip: Afflict your target with Rotting Roots dealing 199 Nature Damage every 2 seconds for 6 sec. This effect stacks up to 10 times. New stacks do not refresh applied stacks.\r\n\r\nThis effect is augmented by Darkmoon Sigil: Rot.\r\n"
+            ]
+          },
+          {
+            "id": 55854,
+            "name": "Rainsong",
+            "lot": 1207320888,
+            "slot": "TRINKET_2",
+            "level": 15,
+            "price": 3000000,
+            "proc": []
+          }
+        ],
+        "alternativeCost": 12563600,
+        "weakCost": 14563600,
+        "alternativeDps": 156019.7865929187,
+        "weakDps": 134907.69650676206,
+        "alternativeSE": 553.9098397401897,
+        "weakSE": 549.6051932873289
+      },
+      "lowerCostInEveryPair": true,
+      "wornWonAt100": 579
+    }
+  },
+  "at750": "The best, worst and untouched trinket control in each context were independently remeasured at 100/31459 and 750/4862137. Standalone 100 means and SE equal their corresponding batch entries exactly; only the selected controls were independently remeasured at 750.",
+  "rawSha256": "dcbe9b4ee793a165c0a1dede89c15edffc6298cfae8ddf4283030fb83b83ed27",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-scroll-transfer.hpuFCi1b"
+}

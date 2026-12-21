@@ -1,0 +1,118 @@
+{
+  "revision": "cab12008997ab1a91426f8c4909d4543a9e80073",
+  "priorWebRevision": "db9949bcf",
+  "deployedComparison": "3183dbd325",
+  "benchmark": "Frozen Eversong 2026-11-18, full finite 2-lot/4-priced-scroll case from the original snapshot with the two rings initially unequipped. Actual application route invoked in-process with real Go worker over HTTP. Each run has fresh state and two pinned logical CPUs. Concurrent verification on a shared host makes absolute wall time noisy. The two-ring fixture is not the whole auction.",
+  "certificate": "Only 52 pinned level-90 player-scaled legacy permanent enchants on matched purchased non-proc rings with verified item level 10..120. Native enchant type is a single integer STAT without a custom effect; verified player scaling is independent of the host. Combine additive enchant coordinates only in 750-iteration physical measurement cache keys. The real ordered gear, gems, prices/stock, checkpoint ranking IDs and other slot edits are retained. No reuse from screening and no changes to the worker request.",
+  "finite": {
+    "31459": {
+      "rankKeys": {
+        "dps": "4fb00111b143125b401f7aca2acd9526b99cf8b3db4159bb5a0de93f8cdd00b8",
+        "value": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728"
+      },
+      "iterations": [
+        100,
+        750
+      ],
+      "parent": {
+        "wallSeconds": 297.733644837,
+        "nativeProfiles": {
+          "auction-candidate": 6,
+          "auction-finalist": 31
+        },
+        "workerRequests": 20,
+        "finishedWorkerChildCPUSeconds": 149.353272
+      },
+      "candidate": {
+        "wallSeconds": 304.36780541699994,
+        "nativeProfiles": {
+          "auction-candidate": 6,
+          "auction-finalist": 25
+        },
+        "workerRequests": 20,
+        "finishedWorkerChildCPUSeconds": 123.562933
+      },
+      "deployed": {
+        "wallSeconds": 226.54934847200002,
+        "nativeProfiles": {
+          "auction-candidate": 6,
+          "auction-finalist": 71
+        },
+        "workerRequests": 30,
+        "finishedWorkerChildCPUSeconds": 343.52493999999996
+      },
+      "passedComparisons": [
+        "exact full purchase and comparison structures for bestConfirmed/bestDpsConfirmed/bestValueConfirmed",
+        "every enhanced recommendation including ties",
+        "verified winner keys"
+      ]
+    },
+    "4862137": {
+      "rankKeys": {
+        "dps": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728",
+        "value": "102064f9461974d6f56a2f6f0722e8a84ab77848608d1d52d353ded7f9a45728"
+      },
+      "iterations": [
+        100,
+        750
+      ],
+      "parent": {
+        "wallSeconds": 112.11477642,
+        "nativeProfiles": {
+          "auction-candidate": 6,
+          "auction-finalist": 31
+        },
+        "workerRequests": 20,
+        "finishedWorkerChildCPUSeconds": 136.231253
+      },
+      "candidate": {
+        "wallSeconds": 91.13953897299999,
+        "nativeProfiles": {
+          "auction-candidate": 6,
+          "auction-finalist": 25
+        },
+        "workerRequests": 20,
+        "finishedWorkerChildCPUSeconds": 110.86432199999999
+      },
+      "deployed": {
+        "wallSeconds": 262.46232330500004,
+        "nativeProfiles": {
+          "auction-candidate": 6,
+          "auction-finalist": 71
+        },
+        "workerRequests": 30,
+        "finishedWorkerChildCPUSeconds": 345.08495000000005
+      },
+      "passedComparisons": [
+        "exact full purchase and comparison structures for bestConfirmed/bestDpsConfirmed/bestValueConfirmed",
+        "every enhanced recommendation including ties",
+        "verified winner keys"
+      ]
+    }
+  },
+  "independentNativeFire": [
+    {
+      "iterations": 100,
+      "seed": 19791119,
+      "physical": 25,
+      "exactScoreClasses": 6,
+      "perClassBitExactMeanStandardErrorAndEventCount": true
+    },
+    {
+      "iterations": 750,
+      "seed": 31459,
+      "physical": 25,
+      "exactScoreClasses": 6,
+      "perClassBitExactMeanStandardErrorAndEventCount": true
+    }
+  ],
+  "modeledSubset": {
+    "physicalWithAllBareOtherSlots": 69630604738,
+    "physicalRingPairsOnly": 1425986,
+    "scoreClassesWithAllBareOtherSlots": 32364392744,
+    "scoreClassesRingPairsOnly": 662837,
+    "scope": "For each admitted two-ring purchase with two paid legacy enchants, apply previous direct and paired strictly-cheaper scroll pruning, group remaining equal-price receipts by exact rating total. All other slots bare aside from equipment purchases. Counts use an ideal cache, omit all-gear timing and do not predict actual native-call counts with a bounded cache."
+  },
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/legacy-scroll-fights.gjMuje",
+  "nativeFireSource": "outputs/full-market-runtime/private-replay/requested-slot-product/ring-scroll-prices.pF9iVM/fire-all-combinations.json"
+}

@@ -1,0 +1,28 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 317.9544312737055,
+  "bestDps": {
+    "changes": [],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 317.9544312737055,
+    "gain": 0,
+    "gainPerGold": null,
+    "gainStandardError": 0
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true
+}

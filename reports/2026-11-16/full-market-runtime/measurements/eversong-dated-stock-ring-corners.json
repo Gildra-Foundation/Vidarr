@@ -1,0 +1,675 @@
+[
+  {
+    "group": "((0, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 788,
+    "anchor": [
+      1206253357,
+      1206252479
+    ],
+    "delta": [
+      7,
+      0,
+      9,
+      19
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159937.6408563851,
+    "cornerSe": 558.6482506496066,
+    "conditionalReplayCorner": 159937.64085638497,
+    "difference": 1.1641532182693481e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((2, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 474,
+    "anchor": [
+      1206253357,
+      1205689141
+    ],
+    "delta": [
+      7,
+      0,
+      19,
+      12
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159511.00890448925,
+    "cornerSe": 556.4753786197842,
+    "conditionalReplayCorner": 159511.0089044894,
+    "difference": -1.4551915228366852e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((0, 2), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 318,
+    "anchor": [
+      1206253357,
+      1205679869
+    ],
+    "delta": [
+      6,
+      0,
+      19,
+      12
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 160211.3290216412,
+    "cornerSe": 593.2845252785231,
+    "conditionalReplayCorner": 160211.32902164126,
+    "difference": -5.820766091346741e-11,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((0, 0), ((2,), (0,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 172,
+    "anchor": [
+      1206425365,
+      1204439591
+    ],
+    "delta": [
+      4,
+      0,
+      33,
+      45
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 167858.9072974724,
+    "cornerSe": 573.3488403308055,
+    "conditionalReplayCorner": 167858.9072974726,
+    "difference": -1.7462298274040222e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((2, 2), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 152,
+    "anchor": [
+      1206253357,
+      1205697959
+    ],
+    "delta": [
+      5,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159963.26041346308,
+    "cornerSe": 620.7698061368484,
+    "conditionalReplayCorner": 159963.2604134628,
+    "difference": 2.9103830456733704e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((6, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 123,
+    "anchor": [
+      1205651720,
+      1206252479
+    ],
+    "delta": [
+      4,
+      0,
+      13,
+      14
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159935.58670557773,
+    "cornerSe": 594.7331581284913,
+    "conditionalReplayCorner": 159935.58670557785,
+    "difference": -1.1641532182693481e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((3, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 122,
+    "anchor": [
+      1206253357,
+      1205652733
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159582.4265605517,
+    "cornerSe": 543.1769098397223,
+    "conditionalReplayCorner": 159582.42656055148,
+    "difference": 2.3283064365386963e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((4, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 108,
+    "anchor": [
+      1206253357,
+      1205726467
+    ],
+    "delta": [
+      5,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159757.17303976192,
+    "cornerSe": 544.5647570240774,
+    "conditionalReplayCorner": 159757.17303976158,
+    "difference": 3.4924596548080444e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((3, 2), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 105,
+    "anchor": [
+      1206253357,
+      1207329392
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159898.44330701517,
+    "cornerSe": 592.2369404430907,
+    "conditionalReplayCorner": 159898.44330701462,
+    "difference": 5.529727786779404e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((75, 75), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 86,
+    "anchor": [
+      1206425365,
+      1205881480
+    ],
+    "delta": [
+      4,
+      0,
+      57,
+      69
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 167961.03603020313,
+    "cornerSe": 579.1548133135527,
+    "conditionalReplayCorner": 167961.03603020313,
+    "difference": 0.0,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((0, 125), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 82,
+    "anchor": [
+      1204211828,
+      1206253357
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      31,
+      39
+    ],
+    "stockCorner": 166993.61375195035,
+    "cornerSe": 600.1621232547726,
+    "conditionalReplayCorner": 166993.61375195062,
+    "difference": -2.6193447411060333e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((5, 2), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 77,
+    "anchor": [
+      1206253357,
+      1206719699
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159997.66851259628,
+    "cornerSe": 544.5256711042733,
+    "conditionalReplayCorner": 159997.668512596,
+    "difference": 2.9103830456733704e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((5, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 77,
+    "anchor": [
+      1206253357,
+      1207454887
+    ],
+    "delta": [
+      6,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159260.05531490577,
+    "cornerSe": 541.3924283843099,
+    "conditionalReplayCorner": 159260.05531490568,
+    "difference": 8.731149137020111e-11,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((0, 26), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 77,
+    "anchor": [
+      1206253357,
+      1205687734
+    ],
+    "delta": [
+      4,
+      0,
+      26,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 160085.35571423464,
+    "cornerSe": 528.5545375746827,
+    "conditionalReplayCorner": 160085.3557142346,
+    "difference": 2.9103830456733704e-11,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((0, 25), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 77,
+    "anchor": [
+      1206253357,
+      1205722921
+    ],
+    "delta": [
+      4,
+      0,
+      25,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 160934.86190184817,
+    "cornerSe": 548.8645386678953,
+    "conditionalReplayCorner": 160934.86190184788,
+    "difference": 2.9103830456733704e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((2, 3), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 58,
+    "anchor": [
+      1206253357,
+      1205790793
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 158904.3156730102,
+    "cornerSe": 591.1122361303843,
+    "conditionalReplayCorner": 158904.31567301016,
+    "difference": 2.9103830456733704e-11,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((3, 4), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 58,
+    "anchor": [
+      1206253357,
+      1208713842
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159388.08913174586,
+    "cornerSe": 578.822521844266,
+    "conditionalReplayCorner": 159388.0891317457,
+    "difference": 1.4551915228366852e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "((7, 0), ((0,), (2,)))",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 56,
+    "anchor": [
+      1206253357,
+      1205681764
+    ],
+    "delta": [
+      4,
+      0,
+      19,
+      9
+    ],
+    "varyingNativeFields": [
+      0,
+      1,
+      2,
+      3,
+      29,
+      30,
+      39
+    ],
+    "stockCorner": 159477.2593268878,
+    "cornerSe": 530.8578974812373,
+    "conditionalReplayCorner": 159477.25932688802,
+    "difference": -2.0372681319713593e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "control-plus-33",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 1,
+    "anchor": [
+      1205779143,
+      1209034327
+    ],
+    "delta": [
+      0,
+      0,
+      33,
+      0
+    ],
+    "varyingNativeFields": [],
+    "stockCorner": 158757.54664053308,
+    "cornerSe": 554.5710668921965,
+    "conditionalReplayCorner": 158757.54664053328,
+    "difference": -2.0372681319713593e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "control-plus-34",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 1,
+    "anchor": [
+      1205779143,
+      1209034327
+    ],
+    "delta": [
+      0,
+      0,
+      34,
+      0
+    ],
+    "varyingNativeFields": [],
+    "stockCorner": 158790.5751500245,
+    "cornerSe": 554.6812430786564,
+    "conditionalReplayCorner": 158790.5751500244,
+    "difference": 8.731149137020111e-11,
+    "identicalEventStream": true
+  },
+  {
+    "group": "control-plus-35",
+    "seed": 31459,
+    "iterations": 100,
+    "members": 1,
+    "anchor": [
+      1205779143,
+      1209034327
+    ],
+    "delta": [
+      0,
+      0,
+      35,
+      0
+    ],
+    "varyingNativeFields": [],
+    "stockCorner": 158363.48869793297,
+    "cornerSe": 541.0797649584629,
+    "conditionalReplayCorner": 158823.60365951582,
+    "difference": -460.1149615828472,
+    "identicalEventStream": false
+  },
+  {
+    "group": "control-plus-33",
+    "seed": 4862137,
+    "iterations": 750,
+    "members": 1,
+    "anchor": [
+      1205779143,
+      1209034327
+    ],
+    "delta": [
+      0,
+      0,
+      33,
+      0
+    ],
+    "varyingNativeFields": [],
+    "stockCorner": 158634.98810042493,
+    "cornerSe": 204.92173689786537,
+    "conditionalReplayCorner": 158634.9881004252,
+    "difference": -2.6193447411060333e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "control-plus-34",
+    "seed": 4862137,
+    "iterations": 750,
+    "members": 1,
+    "anchor": [
+      1205779143,
+      1209034327
+    ],
+    "delta": [
+      0,
+      0,
+      34,
+      0
+    ],
+    "varyingNativeFields": [],
+    "stockCorner": 158668.0053218307,
+    "cornerSe": 204.96081597669922,
+    "conditionalReplayCorner": 158668.0053218308,
+    "difference": -1.1641532182693481e-10,
+    "identicalEventStream": true
+  },
+  {
+    "group": "control-plus-35",
+    "seed": 4862137,
+    "iterations": 750,
+    "members": 1,
+    "anchor": [
+      1205779143,
+      1209034327
+    ],
+    "delta": [
+      0,
+      0,
+      35,
+      0
+    ],
+    "varyingNativeFields": [],
+    "stockCorner": 158519.85180535063,
+    "cornerSe": 206.97875746912206,
+    "conditionalReplayCorner": 158701.02254323667,
+    "difference": -181.17073788604466,
+    "identicalEventStream": false
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "spec": "shaman-elemental",
+  "foreignGuestHTTP": 404,
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 747.3084222495082,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 274432
+        },
+        "name": "Stone Keeper Spire",
+        "oldItem": {
+          "id": 14151
+        },
+        "oldName": "Chanting Blade",
+        "acquisition": "owned"
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 769.0322316688672,
+    "gain": 21.723809419358986,
+    "gainPerGold": null,
+    "gainStandardError": 0.04014191872794919
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 219.92309118087732,
+    "dps": 201.3206974418968,
+    "gain": -18.6023937389805,
+    "standardError": 0.22853805802735308,
+    "changes": {
+      "main_hand": 274432
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "excavation-site"
+  ],
+  "domainExhausted": true,
+  "inventoryCount": 1,
+  "inventorySkipped": 0,
+  "manualBags": true
+}

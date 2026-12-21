@@ -1,0 +1,15 @@
+{
+  "spec": "rogue-combat",
+  "id": 273041,
+  "slot": "waist",
+  "item": "50607c12019a6dba967d1fd65c4b2d47d2b436fccd5fe63cb79621339fcc1c45",
+  "row": "36b7fe05c7a62dfd5b8743c3c2318792c5b53ca90877c71bf37bbe08c5820cca",
+  "trial": "c223ee31f1c452bd697b44632ecd8428d37ce86107c3e5153aaa9eb3a8bb2233",
+  "after": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+  "restored": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+  "observed": "b11ba1d8cb7590a0b562e2431776013359f23fd94933c58f7a5ec2ec6da5cf3f",
+  "weak": null,
+  "starts": 750,
+  "attempts": 159567,
+  "dps": 322.25292829517605
+}

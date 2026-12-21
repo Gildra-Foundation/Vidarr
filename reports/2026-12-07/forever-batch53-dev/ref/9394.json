@@ -1,0 +1,27 @@
+{
+  "id": 9394,
+  "spec": "warrior-fury-orc-control",
+  "index": 0,
+  "slot": "head",
+  "item": "b40d16b5ce216404d17799197691da4f979d90b8c60edec6fc6c7044bc210068",
+  "request": "bbf5e411a81371b77421828c47429325014ba3a7bc404a73df68e78de7083681",
+  "sources": [
+    [
+      "uldaman",
+      6907
+    ]
+  ],
+  "effects": [
+    22641
+  ],
+  "samples": 750,
+  "primary": "e52237c87b9be126648735f2b7dba8c4d690fed540793738748e9053e4472a45",
+  "stripped": "e52237c87b9be126648735f2b7dba8c4d690fed540793738748e9053e4472a45",
+  "primaryDps": 396.1047934213275,
+  "hits": 202947,
+  "main": 84398,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

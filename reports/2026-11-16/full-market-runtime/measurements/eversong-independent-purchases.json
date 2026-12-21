@@ -1,0 +1,78 @@
+{
+  "guaranteedPurchasableAssignments": "147028525056000",
+  "maxCopper": 99300800,
+  "budgetCopper": 100000000,
+  "slots": [
+    {
+      "slot": "HEAD",
+      "choices": 9,
+      "maxCopper": 5128400
+    },
+    {
+      "slot": "NECK",
+      "choices": 15,
+      "maxCopper": 5000100
+    },
+    {
+      "slot": "SHOULDER",
+      "choices": 6,
+      "maxCopper": 6579800
+    },
+    {
+      "slot": "BACK",
+      "choices": 17,
+      "maxCopper": 10354800
+    },
+    {
+      "slot": "CHEST",
+      "choices": 15,
+      "maxCopper": 9387700
+    },
+    {
+      "slot": "WRIST",
+      "choices": 16,
+      "maxCopper": 5550800
+    },
+    {
+      "slot": "HANDS",
+      "choices": 13,
+      "maxCopper": 10535800
+    },
+    {
+      "slot": "WAIST",
+      "choices": 18,
+      "maxCopper": 15003900
+    },
+    {
+      "slot": "LEGS",
+      "choices": 9,
+      "maxCopper": 5086100
+    },
+    {
+      "slot": "FEET",
+      "choices": 8,
+      "maxCopper": 6121900
+    },
+    {
+      "slot": "FINGER_1",
+      "choices": 13,
+      "maxCopper": 4548000
+    },
+    {
+      "slot": "FINGER_2",
+      "choices": 7,
+      "maxCopper": 3003500
+    },
+    {
+      "slot": "TRINKET_1",
+      "choices": 4,
+      "maxCopper": 6500000
+    },
+    {
+      "slot": "TRINKET_2",
+      "choices": 1,
+      "maxCopper": 6500000
+    }
+  ],
+  "description": "Distinct item-ID loadouts, starting from equipped gear, both weapons retained. Each slot can keep its original piece. Across choices, item and auction IDs are disjoint, new categories and crafted pieces excluded. This counts physical purchases, not distinct DPS outcomes."
+}

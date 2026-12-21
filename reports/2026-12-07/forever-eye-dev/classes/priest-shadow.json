@@ -1,0 +1,31 @@
+{
+  "spec": "priest-shadow",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "e36a47c88373657857fea290f0ceaea8ca7bbdb36c6fd0baf7c3c4d0c2b373ea",
+  "before": "a6734538a3afbdf93ed7a422e04e73b01565c83c36b31dbdba708957d2df5da3",
+  "after": "dec24c45133e9254497289eb0d02cd616dfdb7a662c1184c80ed596e4ae43ab2",
+  "baseline": 819.6461288294854,
+  "dps": 821.0883161507961,
+  "observed": {
+    "casts": 1836,
+    "damage": 5135.232256000003,
+    "crits": 279,
+    "misses": 231
+  },
+  "humanoid": {
+    "casts": 1836,
+    "damage": 5135.232256000003,
+    "crits": 279,
+    "misses": 231
+  },
+  "murloc": {
+    "casts": 1836,
+    "damage": 20540.929024000012,
+    "crits": 279,
+    "misses": 231
+  },
+  "dpsPerUnit": 1.4421873213107794,
+  "standardError": 2.6623355449353925,
+  "identicalFights": 0
+}

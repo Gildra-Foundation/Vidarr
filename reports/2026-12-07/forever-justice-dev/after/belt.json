@@ -1,0 +1,79 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+  "mode": "full",
+  "slots": [
+    7
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 325.40361805405814,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Waist",
+        "item": {
+          "id": 274042
+        },
+        "name": "Skullduggery Belt",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "gnomeregan",
+            "kind": "dungeon",
+            "zone": "Gnomeregan",
+            "zoneId": 721,
+            "boss": "Grubbis",
+            "npcId": 7361,
+            "evidence": "https://azeroth.wiki/forever/dungeons/gnomeregan"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 328.1453074126673,
+    "gain": 2.7416893586091646,
+    "gainPerGold": null,
+    "gainStandardError": 0.00460483077892603
+  },
+  "native": {
+    "unmodeledUtilitySpell": 1293068,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 319.83469076894653,
+    "dps": 322.40987434062646,
+    "gain": 2.5751835716799145,
+    "standardError": 0.004768320602237313,
+    "changes": {
+      "waist": 274042
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "waist"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "gnomeregan"
+  ],
+  "domainExhausted": true
+}

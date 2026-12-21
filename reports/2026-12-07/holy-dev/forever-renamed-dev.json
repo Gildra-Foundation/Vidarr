@@ -1,0 +1,121 @@
+[
+  {
+    "spec": "mage-fire",
+    "restored": 22403,
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "baselineDps": 572.915511132548,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 12103
+          },
+          "name": "Star of Mystaria",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "stratholme",
+              "kind": "dungeon",
+              "zone": "Stratholme",
+              "zoneId": 2017,
+              "boss": "Balnazzar",
+              "npcId": 10812,
+              "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 590.3129215523055,
+      "gain": 17.397410419757534,
+      "gainPerGold": null,
+      "gainStandardError": 1.1711921093652884
+    },
+    "slots": [
+      1
+    ],
+    "locations": [
+      "stratholme"
+    ],
+    "mode": "full",
+    "domainExhausted": true,
+    "visited": 5,
+    "domainSize": "5",
+    "scored": 5,
+    "simulationFights": 3750,
+    "observedRates": {}
+  },
+  {
+    "spec": "rogue-combat",
+    "restored": 12709,
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "baselineDps": 236.03150609639653,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 12940
+          },
+          "name": "Dal'Rend's Sacred Charge",
+          "oldItem": {
+            "id": 14151
+          },
+          "oldName": "Chanting Blade",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Warchief Rend Blackhand",
+              "npcId": 10429,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 307.60846967021394,
+      "gain": 71.57696357381741,
+      "gainPerGold": null,
+      "gainStandardError": 0.4542519493128802
+    },
+    "slots": [
+      14
+    ],
+    "locations": [
+      "blackrock-spire"
+    ],
+    "mode": "full",
+    "domainExhausted": true,
+    "visited": 7,
+    "domainSize": "7",
+    "scored": 6,
+    "simulationFights": 4500,
+    "observedRates": {
+      "blackrock-spire": {
+        "source": "blackrock-spire",
+        "samples": {
+          "10429/12940": [
+            15.4,
+            4840,
+            11
+          ]
+        }
+      }
+    }
+  }
+]

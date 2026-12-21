@@ -1,0 +1,135 @@
+Ran 189 tests in 10.132s
+OK
+Ran 12 tests in 0.010s
+OK
+TEST scripts/test-farm-archive.mjs
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+TEST scripts/test-farm-dps-format.mjs
+TEST scripts/test-farm-drops.mjs
+TEST scripts/test-farm-editions.mjs
+TEST scripts/test-farm-effects.mjs
+TEST scripts/test-farm-frequency.mjs
+TEST scripts/test-farm-healing.mjs
+TEST scripts/test-farm-import.mjs
+TEST scripts/test-farm-library.mjs
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-mastery.mjs
+TEST scripts/test-farm-measurements.mjs
+TEST scripts/test-farm-next.mjs
+TEST scripts/test-farm-npc.mjs
+TEST scripts/test-farm-owned-ranking.mjs
+TEST scripts/test-farm-picker-media.mjs
+TEST scripts/test-farm-progress.mjs
+TEST scripts/test-farm-queue.mjs
+TEST scripts/test-farm-routes.mjs
+TEST scripts/test-farm-season.mjs
+TEST scripts/test-farm-storage.mjs
+TEST scripts/test-farm-tank-queue.mjs
+PASS FIFO, capacity, cancelled head and permit reuse
+PASS retry only explicit busy, exact payload, bounded wait, abort and transport failure
+TEST scripts/test-farm-tank.mjs
+PASS a rejected worker admission cannot promote the runner-up
+TEST scripts/test-farm-tier.mjs
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+TEST scripts/test-gear-farm-settings.mjs
+TEST scripts/test-gear-farm-upgrades.mjs
+TEST scripts/test-gear-farm.mjs
+# pass 130
+# fail 0
+PASS FIFO, capacity, cancelled head and permit reuse
+PASS retry only explicit busy, exact payload, bounded wait, abort and transport failure
+PASS reject incompatible duration, sample count, profile, engine and tank measurements
+PASS isolated farm variant batches, missing build header, wrong revision and ordinary market path
+PASS conservative damage comparison, deaths and old saved measurements
+PASS route excludes incomplete tank comparisons, deaths and adverse results in any encounter
+PASS tank alternatives, three baselines, slot order, fallback, cancellation and no stale trials
+PASS bounded tank concurrency, serial parity, out-of-order streams, degraded health and cancellation
+PASS a rejected worker admission cannot promote the runner-up
+TAP version 13
+# Subtest: reference slots refill before an earlier slow request finishes, retaining every exact reference
+ok 1 - reference slots refill before an earlier slow request finishes, retaining every exact reference
+  ---
+  duration_ms: 83.504046
+  type: 'test'
+  ...
+# Subtest: failure cancels and drains siblings before rejecting; queued IDs and failed facts are not cached
+ok 2 - failure cancels and drains siblings before rejecting; queued IDs and failed facts are not cached
+  ---
+  duration_ms: 16.303095
+  type: 'test'
+  ...
+# Subtest: caller cancellation drains its pool and does not cancel another caller
+ok 3 - caller cancellation drains its pool and does not cancel another caller
+  ---
+  duration_ms: 6.622687
+  type: 'test'
+  ...
+# Subtest: public cache keeps its exact TTL, locale/region scope, and current request authorization
+ok 4 - public cache keeps its exact TTL, locale/region scope, and current request authorization
+  ---
+  duration_ms: 6.015424
+  type: 'test'
+  ...
+# Subtest: 429 pauses same-region lookups across callers, with isolated cancellation and credentials
+ok 5 - 429 pauses same-region lookups across callers, with isolated cancellation and credentials
+  ---
+  duration_ms: 13.20446
+  type: 'test'
+  ...
+# Subtest: 429 uses bounded backoff, discards rejected bodies and never caches failures
+ok 6 - 429 uses bounded backoff, discards rejected bodies and never caches failures
+  ---
+  duration_ms: 6.300932
+  type: 'test'
+  ...
+# Subtest: Retry-After beyond deadline fails promptly without retrying early or cancelling other regions
+ok 7 - Retry-After beyond deadline fails promptly without retrying early or cancelling other regions
+  ---
+  duration_ms: 3.674585
+  type: 'test'
+  ...
+# Subtest: exhausted 429 retries abort and drain the other three workers before rejecting
+ok 8 - exhausted 429 retries abort and drain the other three workers before rejecting
+  ---
+  duration_ms: 6.106148
+  type: 'test'
+  ...
+# Subtest: market: locale uses known EU English fallback and separates verified RU descriptions
+ok 9 - market: locale uses known EU English fallback and separates verified RU descriptions
+  ---
+  duration_ms: 58.083809
+  type: 'test'
+  ...
+# Subtest: market: locale uses the established US English fallback for a Russian UI
+ok 10 - market: locale uses the established US English fallback for a Russian UI
+  ---
+  duration_ms: 1.729708
+  type: 'test'
+  ...
+# Subtest: classifies a missing summary only for a matching non-equippable Blizzard item, also on cache hits
+ok 11 - classifies a missing summary only for a matching non-equippable Blizzard item, also on cache hits
+  ---
+  duration_ms: 3.839009
+  type: 'test'
+  ...
+# Subtest: a missing reference uses verified DB2 classification, while unknown IDs and API failures stay unknown
+ok 12 - a missing reference uses verified DB2 classification, while unknown IDs and API failures stay unknown
+  ---
+  duration_ms: 4.257892
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 562.583992
+
+16 passed

@@ -1,0 +1,6 @@
+386b1a80a Player Run independent tank trials within advertised worker capacity and preserve seed order
+ef6fa34c6 Player Cross-check four additional Retail tanks with full standalone enumeration and DEV priority replay
+3deb9e7d0 Player Skip mixed streams only for fallback tank swaps already ruled out by a single encounter
+57c7937dc Player Audit all-slot Retail runs and require exact parity after skipping ruled-out alternatives
+71badba26 Player Reject fifty corrupted tank simulation, timing and route records
+d9b8d3ec5 Player Reconcile six Forever releases and current Retail tank checks separately from historical gates

@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "text": "Проверка на примере ForeverSims\n\nВоин, неистовство · 120 с · 750 боёв\n\n291,44 → 296,29 DPS · Δ 4,85 ± 0,55\n\nУ примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "text": "Проверка на примере ForeverSims\n\nВоин, неистовство · 120 с · 750 боёв\n\n291,44 → 296,29 DPS · Δ 4,85 ± 0,55\n\nУ примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "text": "ForeverSims preset check\n\nFury warrior · 120 s · 750 fights\n\n291.44 → 296.29 DPS · Δ 4.85 ± 0.55\n\nThis preset uses its own gear and rotation. Some effects may be missing.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "text": "ForeverSims preset check\n\nFury warrior · 120 s · 750 fights\n\n291.44 → 296.29 DPS · Δ 4.85 ± 0.55\n\nThis preset uses its own gear and rotation. Some effects may be missing.",
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "winner": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 22255
+        },
+        "name": "Magma Forged Band",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Watchman Doomgrip",
+            "npcId": 9476,
+            "evidence": "https://azeroth.wiki/forever/items/magma-forged-band"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 427.4117416159123,
+    "gain": 6.904396193757066,
+    "gainPerGold": null,
+    "gainStandardError": 0.7799312597333125
+  },
+  "baseline": 420.50734542215525,
+  "revision": "0a206cf1597e211b25ceb94dc75ff3b18b5a0fb4",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 291.44150907168296,
+    "dps": 296.29220662630615,
+    "gain": 4.850697554623194,
+    "standardError": 0.5512908040590832,
+    "changes": {
+      "finger1": 22255
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger1"
+    ]
+  }
+}

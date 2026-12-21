@@ -1,0 +1,89 @@
+{
+  "scope": "Research only, single edited prismatic socket and 40 explicit replacements. Three Eversong owned jewelry pieces on the captured mixed enhancement profile. Fire Mage retained its non-direct ring enchant 7967. Prices tested on the saved Eversong owned layout. Native identity and exact substitution must be checked before using the rule.",
+  "native": [
+    {
+      "profileOrSlot": "FINGER_1",
+      "precision": 100,
+      "seed": 31459,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "FINGER_1",
+      "precision": 750,
+      "seed": 4862137,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "FINGER_2",
+      "precision": 100,
+      "seed": 31459,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "FINGER_2",
+      "precision": 750,
+      "seed": 4862137,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "NECK",
+      "precision": 100,
+      "seed": 31459,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "NECK",
+      "precision": 750,
+      "seed": 4862137,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "Mage_Fire",
+      "precision": 100,
+      "seed": 4862137,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    },
+    {
+      "profileOrSlot": "Mage_Fire",
+      "precision": 750,
+      "seed": 19791119,
+      "gemInputs": 40,
+      "exactRatingVectors": 17,
+      "mismatchingGroups": 0
+    }
+  ],
+  "priceSubstitutionsByAxis": [
+    {
+      "slot": "FINGER_1",
+      "socketChoices": 143,
+      "testedGems": 40,
+      "strictlyCostlierCandidates": 23
+    },
+    {
+      "slot": "FINGER_2",
+      "socketChoices": 144,
+      "testedGems": 40,
+      "strictlyCostlierCandidates": 23
+    },
+    {
+      "slot": "NECK",
+      "socketChoices": 144,
+      "testedGems": 40,
+      "strictlyCostlierCandidates": 23
+    }
+  ]
+}

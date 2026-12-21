@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "commit": "0eceaf06746107b249fc076b36c721e6ecf077ca",
+  "checks": 152,
+  "quickFullAndOwnership": 116,
+  "resultAndShopping": 36,
+  "projects": [
+    "en-390",
+    "en-1440",
+    "ru-390",
+    "ru-1440"
+  ],
+  "frozenSourceHashesMatchCommit": true,
+  "productUnchangedDuringAllRuns": true,
+  "initialLocatorFailures": 3,
+  "quotaRecheckPassed": 8,
+  "syntheticDataOnly": true,
+  "productionJobs": 0,
+  "screenshots": [
+    "quick-en-390.png",
+    "full-en-390.png",
+    "quick-en-1440.png",
+    "full-en-1440.png",
+    "quick-ru-390.png",
+    "full-ru-390.png",
+    "quick-ru-1440.png",
+    "full-ru-1440.png"
+  ],
+  "scope": "Actual React UI, synthetic HTTP/market/DPS fixtures; no live authenticated calculation, native performance, or global-optimum proof."
+}

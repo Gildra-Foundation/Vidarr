@@ -1,0 +1,27 @@
+{
+  "id": 272999,
+  "spec": "rogue-combat",
+  "index": 16,
+  "slot": "ranged",
+  "item": "c8e0c885def97a965acd8f9e6dd7d056f37db9692cc640056e71a83ca188b7a0",
+  "request": "48e2686cd7f8da08c629316746a89495ac7a724e75d68761a536ec5d0913f866",
+  "sources": [
+    [
+      "ragefire-chasm",
+      11517
+    ]
+  ],
+  "effects": [
+    1291551
+  ],
+  "samples": 750,
+  "primary": "27a13d47d7f815a430f693e89bb4e08c9cb97b2c900573f2d13ecb2b9a0dee9f",
+  "stripped": "27a13d47d7f815a430f693e89bb4e08c9cb97b2c900573f2d13ecb2b9a0dee9f",
+  "primaryDps": 332.621339952549,
+  "hits": 189983,
+  "main": 89829,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

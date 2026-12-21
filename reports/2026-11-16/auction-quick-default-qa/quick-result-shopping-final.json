@@ -1,0 +1,532 @@
+{
+  "status": "verified",
+  "phase": "green",
+  "sourceRevision": "0eceaf06746107b249fc076b36c721e6ecf077ca",
+  "startedAt": "2026-11-16T18:26:42.249Z",
+  "harnessReactStrictMode": true,
+  "actualFontBundle": {
+    "fonts": [
+      {
+        "file": "inter-400.ttf",
+        "css": "@font-face{font-family:\"Inter\";font-style:normal;font-weight:400;src:url(\"/audit-fonts/inter-400.ttf\") format(\"truetype\");font-display:swap;}",
+        "sha256": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba"
+      },
+      {
+        "file": "alegreya-500.ttf",
+        "css": "@font-face{font-family:\"Alegreya\";font-style:normal;font-weight:500;src:url(\"/audit-fonts/alegreya-500.ttf\") format(\"truetype\");font-display:swap;}",
+        "sha256": "3ae790f5b3f70bf2a9d990c07bbbfc22af476fb5835f309128f5978baf7a9bd6"
+      }
+    ]
+  },
+  "scope": "Versioned Playwright tests of actual current UI in a generated private loopback harness. All market/item/DPS/job facts are synthetic. No auth, upstream/native, or production jobs.",
+  "sourceFilesSHA256AtStart": {
+    "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+    "apps/web/components/wow/audit/AuctionGearResult.tsx": "a1480c58c24bb66912722a40a33171eb9b032746640e34333d3ab2993f53d6ba",
+    "apps/web/components/wow/audit/AuctionShoppingList.tsx": "eda16ea1ec852eb30fd20af3931d98dddc9cc967f6189466d886b1ea0eba656c",
+    "apps/web/lib/wow/auctionGearResult.ts": "631736273203ee8d6376b1234111fabfea748368ee9b2adf9d49536c86146aa6",
+    "apps/web/lib/wow/auctionShoppingProgress.ts": "1b39109be055618f12f230fca544467e3be30f2a77d7c684c0a3c5324e96fa6a",
+    "apps/web/components/wow/audit/AuctionGearSuggestions.tsx": "a6127d0c8fbb3ff1cce7dcb318d1c595cc87b9661b332bdb28f99d12de03ca77",
+    "apps/web/components/wow/audit/GearPlannerItem.tsx": "5feb65304939750e30ac127d33dd51903f178014dd3a24d1e5cbeca3514d7ee5",
+    "apps/web/components/wow/audit/auctionGearOptimizer.module.css": "a099fb80abf4a36d7a5bd9160c885d88984905061db91ae643e0d401bb499e1a",
+    "apps/web/lib/wow/auctionGearRecommendations.ts": "a25556df06b6dafd37bd2a77208de9e1a7d7f5e0f70d23b96624595ba4a31719",
+    "apps/web/lib/wow/auctionGearCoverage.ts": "70f8b15f1be61251b0753e48c4e77041c124ae6544d126ee3628d5b135a4ce43",
+    "apps/web/lib/wow/auctionGearCoverageCopy.ts": "b5209389b23a4e2149ea4b5e0547cdd718a1a46ba95f47b1f8c519a6805ea874",
+    "apps/web/lib/wow/auctionGearClient.ts": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760",
+    "apps/web/lib/wow/auctionGearFreshness.ts": "648d4876e81bc0bb4f68dacffebaaae58a1972f0f7f42a3350d302d882ef4bc3",
+    "apps/web/lib/wow/auctionGearBudget.ts": "d27e0cdefaa5c91b306d32d946889cb570a6be1cea92f5bf407709c15e1bd82d",
+    "apps/web/lib/wow/auctionGearCopy.ts": "346173b7246fb16eb3f01770bee68780b643ed2a7f2b73b5fd07e5f39a15637f",
+    "apps/web/lib/wow/auctionGearSelectionTransport.ts": "d6d4a804fef25f643205df0acc0ac261326ef32297febae93bc2b453f7245877",
+    "apps/web/app/globals.css": "feddcc0eea390ffda97e482a2b0a46cba4293e04daea4a672f90a24dc848ee3d",
+    "apps/web/app/styles/site-theme.css": "807ba1e2f2c843bc2facc62dfe5c746ba689a45eb7a5943f7e662df5cbaf8b0e",
+    "apps/web/components/wow/audit/WarcraftTooltip.tsx": "7074cd37693d4797dc39e354b0d20df9a089fdeacd94797e1baa8f9a0e539d33",
+    "apps/web/components/wow/audit/gearPlannerItem.module.css": "d1908ec17c7c04435bbc68a1ea720bcacf8c392adf24b9c6ffd9a27d0711d47d"
+  },
+  "cases": [
+    {
+      "title": "coherent selected result, alternatives, visible objective and responsive focus",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 10
+      }
+    },
+    {
+      "title": "shopping copy, purchase reload, exact scope and current quote check",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 32
+      }
+    },
+    {
+      "title": "late shopping response cannot overwrite purchased state",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 58
+      }
+    },
+    {
+      "title": "repriced purchases exceeding budget keep calculation and checked prices explicit",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 73
+      }
+    },
+    {
+      "title": "objective persists as scoped draft, travels in request and clears old result",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 87
+      }
+    },
+    {
+      "title": "objective nonce recovery skips old checkpoint and polls new owned search",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "unknown result remains honest",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "insignificant result remains honest",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "stale result remains honest",
+      "project": "en-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "coherent selected result, alternatives, visible objective and responsive focus",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 10
+      }
+    },
+    {
+      "title": "shopping copy, purchase reload, exact scope and current quote check",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 32
+      }
+    },
+    {
+      "title": "late shopping response cannot overwrite purchased state",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 58
+      }
+    },
+    {
+      "title": "repriced purchases exceeding budget keep calculation and checked prices explicit",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 73
+      }
+    },
+    {
+      "title": "objective persists as scoped draft, travels in request and clears old result",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 87
+      }
+    },
+    {
+      "title": "objective nonce recovery skips old checkpoint and polls new owned search",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "unknown result remains honest",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "insignificant result remains honest",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "stale result remains honest",
+      "project": "en-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "coherent selected result, alternatives, visible objective and responsive focus",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 10
+      }
+    },
+    {
+      "title": "shopping copy, purchase reload, exact scope and current quote check",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 32
+      }
+    },
+    {
+      "title": "late shopping response cannot overwrite purchased state",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 58
+      }
+    },
+    {
+      "title": "repriced purchases exceeding budget keep calculation and checked prices explicit",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 73
+      }
+    },
+    {
+      "title": "objective persists as scoped draft, travels in request and clears old result",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 87
+      }
+    },
+    {
+      "title": "objective nonce recovery skips old checkpoint and polls new owned search",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "unknown result remains honest",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "insignificant result remains honest",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "stale result remains honest",
+      "project": "ru-390",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "coherent selected result, alternatives, visible objective and responsive focus",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 10
+      }
+    },
+    {
+      "title": "shopping copy, purchase reload, exact scope and current quote check",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 32
+      }
+    },
+    {
+      "title": "late shopping response cannot overwrite purchased state",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 58
+      }
+    },
+    {
+      "title": "repriced purchases exceeding budget keep calculation and checked prices explicit",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 73
+      }
+    },
+    {
+      "title": "objective persists as scoped draft, travels in request and clears old result",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 87
+      }
+    },
+    {
+      "title": "objective nonce recovery skips old checkpoint and polls new owned search",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 114
+      }
+    },
+    {
+      "title": "unknown result remains honest",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "insignificant result remains honest",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    },
+    {
+      "title": "stale result remains honest",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [],
+      "source": {
+        "file": "ui.spec.ts",
+        "line": 136
+      }
+    }
+  ],
+  "browserErrors": [],
+  "unresolvedFailures": [],
+  "listener": "LISTEN 0      511    127.0.0.1:58092 0.0.0.0:* users:((\"next-server (v1\",pid=407106,fd=22))",
+  "server": {
+    "pid": 407056,
+    "cwd": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/gear-planner-result-shopping/quick-result-shopping-final-run-1794853602196/harness",
+    "argv": [
+      "~/.local/bin/node",
+      "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/node_modules/next/dist/bin/next",
+      "dev",
+      "--webpack",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "58092"
+    ],
+    "baseURL": "http://127.0.0.1:58092"
+  },
+  "testExecution": {
+    "code": 0,
+    "signal": null
+  },
+  "runnerErrors": [],
+  "allRegressionsRed": false,
+  "allRegressionsGreen": true,
+  "cleanup": {
+    "status": "verified",
+    "ownProcessGroup": 407056,
+    "privatePortClosed": true
+  },
+  "sourceFilesSHA256AtEnd": {
+    "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+    "apps/web/components/wow/audit/AuctionGearResult.tsx": "a1480c58c24bb66912722a40a33171eb9b032746640e34333d3ab2993f53d6ba",
+    "apps/web/components/wow/audit/AuctionShoppingList.tsx": "eda16ea1ec852eb30fd20af3931d98dddc9cc967f6189466d886b1ea0eba656c",
+    "apps/web/lib/wow/auctionGearResult.ts": "631736273203ee8d6376b1234111fabfea748368ee9b2adf9d49536c86146aa6",
+    "apps/web/lib/wow/auctionShoppingProgress.ts": "1b39109be055618f12f230fca544467e3be30f2a77d7c684c0a3c5324e96fa6a",
+    "apps/web/components/wow/audit/AuctionGearSuggestions.tsx": "a6127d0c8fbb3ff1cce7dcb318d1c595cc87b9661b332bdb28f99d12de03ca77",
+    "apps/web/components/wow/audit/GearPlannerItem.tsx": "5feb65304939750e30ac127d33dd51903f178014dd3a24d1e5cbeca3514d7ee5",
+    "apps/web/components/wow/audit/auctionGearOptimizer.module.css": "a099fb80abf4a36d7a5bd9160c885d88984905061db91ae643e0d401bb499e1a",
+    "apps/web/lib/wow/auctionGearRecommendations.ts": "a25556df06b6dafd37bd2a77208de9e1a7d7f5e0f70d23b96624595ba4a31719",
+    "apps/web/lib/wow/auctionGearCoverage.ts": "70f8b15f1be61251b0753e48c4e77041c124ae6544d126ee3628d5b135a4ce43",
+    "apps/web/lib/wow/auctionGearCoverageCopy.ts": "b5209389b23a4e2149ea4b5e0547cdd718a1a46ba95f47b1f8c519a6805ea874",
+    "apps/web/lib/wow/auctionGearClient.ts": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760",
+    "apps/web/lib/wow/auctionGearFreshness.ts": "648d4876e81bc0bb4f68dacffebaaae58a1972f0f7f42a3350d302d882ef4bc3",
+    "apps/web/lib/wow/auctionGearBudget.ts": "d27e0cdefaa5c91b306d32d946889cb570a6be1cea92f5bf407709c15e1bd82d",
+    "apps/web/lib/wow/auctionGearCopy.ts": "346173b7246fb16eb3f01770bee68780b643ed2a7f2b73b5fd07e5f39a15637f",
+    "apps/web/lib/wow/auctionGearSelectionTransport.ts": "d6d4a804fef25f643205df0acc0ac261326ef32297febae93bc2b453f7245877",
+    "apps/web/app/globals.css": "feddcc0eea390ffda97e482a2b0a46cba4293e04daea4a672f90a24dc848ee3d",
+    "apps/web/app/styles/site-theme.css": "807ba1e2f2c843bc2facc62dfe5c746ba689a45eb7a5943f7e662df5cbaf8b0e",
+    "apps/web/components/wow/audit/WarcraftTooltip.tsx": "7074cd37693d4797dc39e354b0d20df9a089fdeacd94797e1baa8f9a0e539d33",
+    "apps/web/components/wow/audit/gearPlannerItem.module.css": "d1908ec17c7c04435bbc68a1ea720bcacf8c392adf24b9c6ffd9a27d0711d47d"
+  },
+  "productUnchangedDuringRun": true,
+  "finishedAt": "2026-11-16T18:29:39.804Z"
+}

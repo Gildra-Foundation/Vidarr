@@ -1,0 +1,27 @@
+{
+  "spec": "rogue-combat",
+  "base": "92bf822c17f782297e8c23fcb722551adc62b706474bd33a1acc26d1528fd400",
+  "baseline": 317.9544312737055,
+  "rows": [
+    {
+      "id": 18370,
+      "dps": 319.7060708500393,
+      "sha": "efcbc0ca04d6ec1e8990a2761b5e23c0e40694cfef5cd11302ba037558284254",
+      "dpsPerUnit": 1.7516395763337917,
+      "standardError": 0.002789410513149064,
+      "identicalFights": 0
+    },
+    {
+      "id": 18371,
+      "dps": 317.9544312737055,
+      "sha": "92bf822c17f782297e8c23fcb722551adc62b706474bd33a1acc26d1528fd400",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    }
+  ],
+  "rejected": [
+    11815
+  ],
+  "winner": 18370
+}

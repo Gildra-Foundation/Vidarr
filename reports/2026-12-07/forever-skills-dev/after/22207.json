@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+  "mode": "full",
+  "slots": [
+    7
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1062.1305349089016,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Waist",
+        "item": {
+          "id": 22207
+        },
+        "name": "Sash of the Grand Hunt",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Emperor Dagran Thaurissan",
+            "npcId": 9019,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1079.5632918502993,
+    "gain": 17.432756941397656,
+    "gainPerGold": null,
+    "gainStandardError": 0.3231709306222849
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 272.8326504818083,
+    "dps": 275.71188380868347,
+    "gain": 2.8792333268751586,
+    "standardError": 0.32945031392541896,
+    "changes": {
+      "waist": 22207
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "waist"
+    ]
+  },
+  "scored": 7,
+  "simulationFights": 5250,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true,
+  "visited": 7,
+  "domainSize": "7"
+}

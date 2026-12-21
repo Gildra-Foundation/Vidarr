@@ -1,0 +1,138 @@
+{
+  "fixture": "~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/maxlevel-native-input.json",
+  "baseArmory": "~/Documents/Codex/2026-11-16/new-chat/outputs/simc-batch-comparison",
+  "transplantedSlots": [
+    "NECK",
+    "FINGER_1"
+  ],
+  "results": [
+    {
+      "precision": "auction-candidate",
+      "owned_and_purchased": false,
+      "batchSeconds": 1.5087167951278389,
+      "singlesSeconds": 1.7287898799404502,
+      "equalMeasurements": [
+        {
+          "dps": 190040,
+          "dpsMean": 190039.50466870045,
+          "dpsError": 689.2744092758611,
+          "iterations": 100,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 189015,
+          "dpsMean": 189014.71589492593,
+          "dpsError": 658.171335455696,
+          "iterations": 100,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 190446,
+          "dpsMean": 190446.1849155801,
+          "dpsError": 718.0806616445387,
+          "iterations": 100,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      ]
+    },
+    {
+      "precision": "auction-candidate",
+      "owned_and_purchased": true,
+      "batchSeconds": 1.5895116219762713,
+      "singlesSeconds": 2.5750320199877024,
+      "equalMeasurements": [
+        {
+          "dps": 190040,
+          "dpsMean": 190039.50466870045,
+          "dpsError": 689.2744092758611,
+          "iterations": 100,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 189015,
+          "dpsMean": 189014.71589492593,
+          "dpsError": 658.171335455696,
+          "iterations": 100,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 190446,
+          "dpsMean": 190446.1849155801,
+          "dpsError": 718.0806616445387,
+          "iterations": 100,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      ]
+    },
+    {
+      "precision": "auction-finalist",
+      "owned_and_purchased": false,
+      "batchSeconds": 9.081275064032525,
+      "singlesSeconds": 9.517379709053785,
+      "equalMeasurements": [
+        {
+          "dps": 190185,
+          "dpsMean": 190185.11910651036,
+          "dpsError": 250.09804295690222,
+          "iterations": 750,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 189994,
+          "dpsMean": 189994.32791152876,
+          "dpsError": 254.15824121256423,
+          "iterations": 750,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 190042,
+          "dpsMean": 190041.74475334663,
+          "dpsError": 252.34668709453183,
+          "iterations": 750,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      ]
+    },
+    {
+      "precision": "auction-finalist",
+      "owned_and_purchased": true,
+      "batchSeconds": 8.284265662077814,
+      "singlesSeconds": 9.090769507922232,
+      "equalMeasurements": [
+        {
+          "dps": 190185,
+          "dpsMean": 190185.11910651036,
+          "dpsError": 250.09804295690222,
+          "iterations": 750,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 189994,
+          "dpsMean": 189994.32791152876,
+          "dpsError": 254.15824121256423,
+          "iterations": 750,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        {
+          "dps": 190042,
+          "dpsMean": 190041.74475334663,
+          "dpsError": 252.34668709453183,
+          "iterations": 750,
+          "confidence": 95,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      ]
+    }
+  ]
+}

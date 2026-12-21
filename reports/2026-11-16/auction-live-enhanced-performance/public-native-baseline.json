@@ -1,0 +1,1857 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "status": "completed",
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "modelNotice": "SimulationCraft used the selected talent loadout with the specialization's character gear imported from the Battle.net Profile API and maintained default action priority list.",
+  "resourceLabel": "Rage",
+  "scenario": "single-target",
+  "fightLengthSeconds": 120,
+  "targets": 1,
+  "iterations": 750,
+  "confidence": 95,
+  "dps": 20222,
+  "dpsMean": 20222.08300902952,
+  "dpsError": 29.439172671237706,
+  "baselineIncluded": true,
+  "combatStats": {
+    "primary": 600,
+    "crit": 34.428,
+    "haste": 18.471,
+    "mastery": 55.328,
+    "versatility": 4.944
+  },
+  "dpsSeries": [
+    71655,
+    71718,
+    9690,
+    35266,
+    43841,
+    22173,
+    11802,
+    13620,
+    8206,
+    8908,
+    11050,
+    20085,
+    16115,
+    13981,
+    12147,
+    13274,
+    12568,
+    14864,
+    12262,
+    10973,
+    14796,
+    19425,
+    17216,
+    13133
+  ],
+  "enrageUptime": 98,
+  "rageEfficiency": 98.4,
+  "castsPerMinute": 27,
+  "baselineDelta": 0,
+  "casts": [
+    {
+      "id": "simc-cast-1",
+      "abilityId": "charge",
+      "time": 0,
+      "lane": "global",
+      "resources": {
+        "rage": 7.6000000000000005
+      },
+      "buffs": [
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-2",
+      "abilityId": "recklessness",
+      "time": 0,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 35.2
+      },
+      "buffs": [
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-4",
+      "abilityId": "rampage",
+      "time": 0,
+      "lane": "global",
+      "resources": {
+        "rage": 85.2
+      },
+      "buffs": [
+        "Recklessness",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-6",
+      "abilityId": "rampage",
+      "time": 1.95,
+      "lane": "global",
+      "resources": {
+        "rage": 52.9
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-9",
+      "abilityId": "rampage",
+      "time": 4.89,
+      "lane": "global",
+      "resources": {
+        "rage": 77.8
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-12",
+      "abilityId": "rampage",
+      "time": 7.82,
+      "lane": "global",
+      "resources": {
+        "rage": 74.9
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-15",
+      "abilityId": "rampage",
+      "time": 10.75,
+      "lane": "global",
+      "resources": {
+        "rage": 72
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-16",
+      "abilityId": "odyns-fury",
+      "time": 11.73,
+      "lane": "major",
+      "duration": 44,
+      "resources": {
+        "rage": 33.4
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Scent Of Blood",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-18",
+      "abilityId": "rampage",
+      "time": 13.68,
+      "lane": "global",
+      "resources": {
+        "rage": 81.10000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-21",
+      "abilityId": "rampage",
+      "time": 16.61,
+      "lane": "global",
+      "resources": {
+        "rage": 95.3
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-26",
+      "abilityId": "rampage",
+      "time": 21.45,
+      "lane": "global",
+      "resources": {
+        "rage": 100
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Bloodlust",
+        "Looming Darkness",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-31",
+      "abilityId": "rampage",
+      "time": 26.34,
+      "lane": "global",
+      "resources": {
+        "rage": 82.8
+      },
+      "buffs": [
+        "Enrage",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust",
+        "Looming Darkness",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-36",
+      "abilityId": "rampage",
+      "time": 31.22,
+      "lane": "global",
+      "resources": {
+        "rage": 84
+      },
+      "buffs": [
+        "Enrage",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-42",
+      "abilityId": "rampage",
+      "time": 37.08,
+      "lane": "global",
+      "resources": {
+        "rage": 82.8
+      },
+      "buffs": [
+        "Enrage",
+        "Ragedrinker",
+        "Berserk",
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-46",
+      "abilityId": "raging-blow",
+      "time": 40.58,
+      "lane": "major",
+      "duration": 5.5,
+      "resources": {
+        "rage": 53.2
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-47",
+      "abilityId": "bloodthirst",
+      "time": 42.1,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 65.2
+      },
+      "buffs": [
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-48",
+      "abilityId": "rampage",
+      "time": 43.37,
+      "lane": "global",
+      "resources": {
+        "rage": 84.60000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-50",
+      "abilityId": "bloodthirst",
+      "time": 45.66,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 12.6
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-54",
+      "abilityId": "bloodthirst",
+      "time": 50.12,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 73.4
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-55",
+      "abilityId": "rampage",
+      "time": 51.39,
+      "lane": "global",
+      "resources": {
+        "rage": 81.4
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-56",
+      "abilityId": "recklessness",
+      "time": 52.66,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 16.6
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-57",
+      "abilityId": "rampage",
+      "time": 52.66,
+      "lane": "global",
+      "resources": {
+        "rage": 66.6
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-60",
+      "abilityId": "rampage",
+      "time": 56.47,
+      "lane": "global",
+      "resources": {
+        "rage": 63.7
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-63",
+      "abilityId": "rampage",
+      "time": 60.29,
+      "lane": "global",
+      "resources": {
+        "rage": 66.5
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Sudden Death",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-66",
+      "abilityId": "rampage",
+      "time": 64.1,
+      "lane": "global",
+      "resources": {
+        "rage": 80.7
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Sudden Death",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-68",
+      "abilityId": "execute",
+      "time": 66.64,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 42.7
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Sudden Death",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-69",
+      "abilityId": "rampage",
+      "time": 67.91,
+      "lane": "global",
+      "resources": {
+        "rage": 95.5
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-71",
+      "abilityId": "rampage",
+      "time": 70.46,
+      "lane": "global",
+      "resources": {
+        "rage": 79.60000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-72",
+      "abilityId": "raging-blow",
+      "time": 71.73,
+      "lane": "major",
+      "duration": 5.5,
+      "resources": {
+        "rage": 29.6
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-75",
+      "abilityId": "bloodthirst",
+      "time": 75.54,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 76
+      },
+      "buffs": [
+        "Avatar",
+        "Enrage",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-76",
+      "abilityId": "rampage",
+      "time": 76.81,
+      "lane": "global",
+      "resources": {
+        "rage": 95.4
+      },
+      "buffs": [
+        "Enrage",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-77",
+      "abilityId": "execute",
+      "time": 78.08,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 15.4
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-78",
+      "abilityId": "bloodthirst",
+      "time": 79.35,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 50.6
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-80",
+      "abilityId": "execute",
+      "time": 81.89,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 70.60000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-81",
+      "abilityId": "rampage",
+      "time": 83.16,
+      "lane": "global",
+      "resources": {
+        "rage": 100
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-82",
+      "abilityId": "bloodthirst",
+      "time": 84.43,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 28
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-83",
+      "abilityId": "execute",
+      "time": 85.7,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 55
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-85",
+      "abilityId": "rampage",
+      "time": 88.24,
+      "lane": "global",
+      "resources": {
+        "rage": 90
+      },
+      "buffs": [
+        "Avatar",
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-86",
+      "abilityId": "bloodthirst",
+      "time": 89.51,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 29.400000000000002
+      },
+      "buffs": [
+        "Avatar",
+        "Enrage",
+        "Scent Of Blood",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-87",
+      "abilityId": "execute",
+      "time": 90.78,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 37.4
+      },
+      "buffs": [
+        "Avatar",
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-89",
+      "abilityId": "rampage",
+      "time": 93.32,
+      "lane": "global",
+      "resources": {
+        "rage": 83.8
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-90",
+      "abilityId": "bloodthirst",
+      "time": 94.59,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 15.200000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-91",
+      "abilityId": "execute",
+      "time": 95.86,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 23.2
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-93",
+      "abilityId": "bloodthirst",
+      "time": 98.4,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 73.4
+      },
+      "buffs": [
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-94",
+      "abilityId": "rampage",
+      "time": 99.67,
+      "lane": "global",
+      "resources": {
+        "rage": 81.4
+      },
+      "buffs": [
+        "Enrage",
+        "Ragedrinker",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-96",
+      "abilityId": "bloodthirst",
+      "time": 102.21,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 32.8
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Ragedrinker",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-97",
+      "abilityId": "execute",
+      "time": 103.48,
+      "lane": "major",
+      "duration": 2.5,
+      "resources": {
+        "rage": 56
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-98",
+      "abilityId": "rampage",
+      "time": 104.75,
+      "lane": "global",
+      "resources": {
+        "rage": 82.8
+      },
+      "buffs": [
+        "Enrage",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-99",
+      "abilityId": "recklessness",
+      "time": 106.02,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 2.8000000000000003
+      },
+      "buffs": [
+        "Enrage",
+        "Scent Of Blood",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-101",
+      "abilityId": "rampage",
+      "time": 107.29,
+      "lane": "global",
+      "resources": {
+        "rage": 81.9
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk",
+        "Looming Darkness"
+      ]
+    },
+    {
+      "id": "simc-cast-104",
+      "abilityId": "rampage",
+      "time": 111.1,
+      "lane": "global",
+      "resources": {
+        "rage": 79
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-107",
+      "abilityId": "rampage",
+      "time": 114.91,
+      "lane": "global",
+      "resources": {
+        "rage": 81.10000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Ragedrinker",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-110",
+      "abilityId": "rampage",
+      "time": 118.73,
+      "lane": "global",
+      "resources": {
+        "rage": 100
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-111",
+      "abilityId": "rampage",
+      "time": 120,
+      "lane": "global",
+      "resources": {
+        "rage": 55
+      },
+      "buffs": [
+        "Enrage",
+        "Recklessness",
+        "Scent Of Blood",
+        "Berserk"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "charge",
+      "name": "Charge",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 100
+    },
+    {
+      "id": "recklessness",
+      "name": "Recklessness",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 1719
+    },
+    {
+      "id": "rampage",
+      "name": "Rampage",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 184367
+    },
+    {
+      "id": "odyns-fury",
+      "name": "Odyns Fury",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 385059
+    },
+    {
+      "id": "raging-blow",
+      "name": "Raging Blow",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 85288
+    },
+    {
+      "id": "bloodthirst",
+      "name": "Bloodthirst",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 23881
+    },
+    {
+      "id": "execute",
+      "name": "Execute",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 5308
+    }
+  ],
+  "recommendedSequence": [
+    "charge",
+    "recklessness",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "odyns-fury",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "raging-blow",
+    "bloodthirst"
+  ],
+  "rage": [
+    {
+      "time": 0,
+      "value": 0
+    },
+    {
+      "time": 2,
+      "value": 40.9
+    },
+    {
+      "time": 4,
+      "value": 48.7
+    },
+    {
+      "time": 6.1,
+      "value": 40.5
+    },
+    {
+      "time": 8.1,
+      "value": 25.6
+    },
+    {
+      "time": 10.1,
+      "value": 71.2
+    },
+    {
+      "time": 12.1,
+      "value": 50.3
+    },
+    {
+      "time": 14.1,
+      "value": 29.3
+    },
+    {
+      "time": 16.1,
+      "value": 47.4
+    },
+    {
+      "time": 18.2,
+      "value": 36
+    },
+    {
+      "time": 20.2,
+      "value": 47.7
+    },
+    {
+      "time": 22.2,
+      "value": 45.6
+    },
+    {
+      "time": 24.2,
+      "value": 49.3
+    },
+    {
+      "time": 26.2,
+      "value": 54.1
+    },
+    {
+      "time": 28.2,
+      "value": 46.6
+    },
+    {
+      "time": 30.3,
+      "value": 45.4
+    },
+    {
+      "time": 32.3,
+      "value": 45.7
+    },
+    {
+      "time": 34.3,
+      "value": 46.4
+    },
+    {
+      "time": 36.3,
+      "value": 45.2
+    },
+    {
+      "time": 38.3,
+      "value": 53.6
+    },
+    {
+      "time": 40.3,
+      "value": 55.3
+    },
+    {
+      "time": 42.4,
+      "value": 43.7
+    },
+    {
+      "time": 44.4,
+      "value": 44.2
+    },
+    {
+      "time": 46.4,
+      "value": 53.2
+    },
+    {
+      "time": 48.4,
+      "value": 45.4
+    },
+    {
+      "time": 50.4,
+      "value": 46.1
+    },
+    {
+      "time": 52.4,
+      "value": 59.9
+    },
+    {
+      "time": 54.5,
+      "value": 44.6
+    },
+    {
+      "time": 56.5,
+      "value": 46.3
+    },
+    {
+      "time": 58.5,
+      "value": 58.5
+    },
+    {
+      "time": 60.5,
+      "value": 41.3
+    },
+    {
+      "time": 62.5,
+      "value": 43.5
+    },
+    {
+      "time": 64.5,
+      "value": 52.6
+    },
+    {
+      "time": 66.6,
+      "value": 36.3
+    },
+    {
+      "time": 68.6,
+      "value": 47
+    },
+    {
+      "time": 70.6,
+      "value": 45.9
+    },
+    {
+      "time": 72.6,
+      "value": 46.5
+    },
+    {
+      "time": 74.6,
+      "value": 49.1
+    },
+    {
+      "time": 76.6,
+      "value": 47.1
+    },
+    {
+      "time": 78.7,
+      "value": 47
+    },
+    {
+      "time": 80.7,
+      "value": 50
+    },
+    {
+      "time": 82.7,
+      "value": 47.4
+    },
+    {
+      "time": 84.7,
+      "value": 48.6
+    },
+    {
+      "time": 86.7,
+      "value": 49.7
+    },
+    {
+      "time": 88.7,
+      "value": 47
+    },
+    {
+      "time": 90.8,
+      "value": 47.6
+    },
+    {
+      "time": 92.8,
+      "value": 55.4
+    },
+    {
+      "time": 94.8,
+      "value": 46.3
+    },
+    {
+      "time": 96.8,
+      "value": 48
+    },
+    {
+      "time": 98.8,
+      "value": 58
+    },
+    {
+      "time": 100.8,
+      "value": 45.3
+    },
+    {
+      "time": 102.9,
+      "value": 47.5
+    },
+    {
+      "time": 104.9,
+      "value": 57.3
+    },
+    {
+      "time": 106.9,
+      "value": 52.8
+    },
+    {
+      "time": 108.9,
+      "value": 49.8
+    },
+    {
+      "time": 110.9,
+      "value": 55.3
+    },
+    {
+      "time": 112.9,
+      "value": 41.9
+    },
+    {
+      "time": 115,
+      "value": 43.8
+    },
+    {
+      "time": 117,
+      "value": 56.1
+    },
+    {
+      "time": 119,
+      "value": 38.8
+    }
+  ],
+  "resources": [
+    {
+      "key": "rage",
+      "label": "Rage",
+      "maximum": 100,
+      "average": 47.1,
+      "minimum": 0,
+      "peak": 71.2,
+      "efficiency": 98.4,
+      "points": [
+        {
+          "time": 0,
+          "value": 0
+        },
+        {
+          "time": 2,
+          "value": 40.9
+        },
+        {
+          "time": 4,
+          "value": 48.7
+        },
+        {
+          "time": 6.1,
+          "value": 40.5
+        },
+        {
+          "time": 8.1,
+          "value": 25.6
+        },
+        {
+          "time": 10.1,
+          "value": 71.2
+        },
+        {
+          "time": 12.1,
+          "value": 50.3
+        },
+        {
+          "time": 14.1,
+          "value": 29.3
+        },
+        {
+          "time": 16.1,
+          "value": 47.4
+        },
+        {
+          "time": 18.2,
+          "value": 36
+        },
+        {
+          "time": 20.2,
+          "value": 47.7
+        },
+        {
+          "time": 22.2,
+          "value": 45.6
+        },
+        {
+          "time": 24.2,
+          "value": 49.3
+        },
+        {
+          "time": 26.2,
+          "value": 54.1
+        },
+        {
+          "time": 28.2,
+          "value": 46.6
+        },
+        {
+          "time": 30.3,
+          "value": 45.4
+        },
+        {
+          "time": 32.3,
+          "value": 45.7
+        },
+        {
+          "time": 34.3,
+          "value": 46.4
+        },
+        {
+          "time": 36.3,
+          "value": 45.2
+        },
+        {
+          "time": 38.3,
+          "value": 53.6
+        },
+        {
+          "time": 40.3,
+          "value": 55.3
+        },
+        {
+          "time": 42.4,
+          "value": 43.7
+        },
+        {
+          "time": 44.4,
+          "value": 44.2
+        },
+        {
+          "time": 46.4,
+          "value": 53.2
+        },
+        {
+          "time": 48.4,
+          "value": 45.4
+        },
+        {
+          "time": 50.4,
+          "value": 46.1
+        },
+        {
+          "time": 52.4,
+          "value": 59.9
+        },
+        {
+          "time": 54.5,
+          "value": 44.6
+        },
+        {
+          "time": 56.5,
+          "value": 46.3
+        },
+        {
+          "time": 58.5,
+          "value": 58.5
+        },
+        {
+          "time": 60.5,
+          "value": 41.3
+        },
+        {
+          "time": 62.5,
+          "value": 43.5
+        },
+        {
+          "time": 64.5,
+          "value": 52.6
+        },
+        {
+          "time": 66.6,
+          "value": 36.3
+        },
+        {
+          "time": 68.6,
+          "value": 47
+        },
+        {
+          "time": 70.6,
+          "value": 45.9
+        },
+        {
+          "time": 72.6,
+          "value": 46.5
+        },
+        {
+          "time": 74.6,
+          "value": 49.1
+        },
+        {
+          "time": 76.6,
+          "value": 47.1
+        },
+        {
+          "time": 78.7,
+          "value": 47
+        },
+        {
+          "time": 80.7,
+          "value": 50
+        },
+        {
+          "time": 82.7,
+          "value": 47.4
+        },
+        {
+          "time": 84.7,
+          "value": 48.6
+        },
+        {
+          "time": 86.7,
+          "value": 49.7
+        },
+        {
+          "time": 88.7,
+          "value": 47
+        },
+        {
+          "time": 90.8,
+          "value": 47.6
+        },
+        {
+          "time": 92.8,
+          "value": 55.4
+        },
+        {
+          "time": 94.8,
+          "value": 46.3
+        },
+        {
+          "time": 96.8,
+          "value": 48
+        },
+        {
+          "time": 98.8,
+          "value": 58
+        },
+        {
+          "time": 100.8,
+          "value": 45.3
+        },
+        {
+          "time": 102.9,
+          "value": 47.5
+        },
+        {
+          "time": 104.9,
+          "value": 57.3
+        },
+        {
+          "time": 106.9,
+          "value": 52.8
+        },
+        {
+          "time": 108.9,
+          "value": 49.8
+        },
+        {
+          "time": 110.9,
+          "value": 55.3
+        },
+        {
+          "time": 112.9,
+          "value": 41.9
+        },
+        {
+          "time": 115,
+          "value": 43.8
+        },
+        {
+          "time": 117,
+          "value": 56.1
+        },
+        {
+          "time": 119,
+          "value": 38.8
+        }
+      ]
+    }
+  ],
+  "procs": [
+    {
+      "id": "proc-bloodlust-18",
+      "name": "Bloodlust",
+      "time": 0,
+      "duration": 40
+    },
+    {
+      "id": "proc-recklessness-7",
+      "name": "Recklessness",
+      "time": 0,
+      "duration": 18.3
+    },
+    {
+      "id": "proc-lights-potential-12",
+      "name": "Lights Potential",
+      "time": 0,
+      "duration": 30.2
+    },
+    {
+      "id": "proc-enrage-20",
+      "name": "Enrage",
+      "time": 1,
+      "duration": 41.1
+    },
+    {
+      "id": "proc-scent-of-blood-0",
+      "name": "Scent Of Blood",
+      "time": 1,
+      "duration": 1
+    },
+    {
+      "id": "proc-scent-of-blood-1",
+      "name": "Scent Of Blood",
+      "time": 2.9,
+      "duration": 2
+    },
+    {
+      "id": "proc-ragedrinker-3",
+      "name": "Ragedrinker",
+      "time": 4.9,
+      "duration": 3.9
+    },
+    {
+      "id": "proc-scent-of-blood-2",
+      "name": "Scent Of Blood",
+      "time": 5.9,
+      "duration": 2
+    },
+    {
+      "id": "proc-scent-of-blood-4",
+      "name": "Scent Of Blood",
+      "time": 8.8,
+      "duration": 2
+    },
+    {
+      "id": "proc-scent-of-blood-5",
+      "name": "Scent Of Blood",
+      "time": 11.7,
+      "duration": 2
+    },
+    {
+      "id": "proc-ragedrinker-8",
+      "name": "Ragedrinker",
+      "time": 13.7,
+      "duration": 6.8
+    },
+    {
+      "id": "proc-scent-of-blood-6",
+      "name": "Scent Of Blood",
+      "time": 14.7,
+      "duration": 2
+    },
+    {
+      "id": "proc-scent-of-blood-9",
+      "name": "Scent Of Blood",
+      "time": 17.6,
+      "duration": 2.9
+    },
+    {
+      "id": "proc-looming-darkness-13",
+      "name": "Looming Darkness",
+      "time": 21.4,
+      "duration": 9.8
+    },
+    {
+      "id": "proc-scent-of-blood-10",
+      "name": "Scent Of Blood",
+      "time": 22.4,
+      "duration": 1
+    },
+    {
+      "id": "proc-ragedrinker-15",
+      "name": "Ragedrinker",
+      "time": 26.3,
+      "duration": 6.8
+    },
+    {
+      "id": "proc-scent-of-blood-11",
+      "name": "Scent Of Blood",
+      "time": 27.3,
+      "duration": 2
+    },
+    {
+      "id": "proc-scent-of-blood-14",
+      "name": "Scent Of Blood",
+      "time": 32.2,
+      "duration": 1
+    },
+    {
+      "id": "proc-sudden-death-16",
+      "name": "Sudden Death",
+      "time": 36.1,
+      "duration": 1
+    },
+    {
+      "id": "proc-ragedrinker-19",
+      "name": "Ragedrinker",
+      "time": 36.1,
+      "duration": 3.9
+    },
+    {
+      "id": "proc-scent-of-blood-17",
+      "name": "Scent Of Blood",
+      "time": 38.1,
+      "duration": 1
+    },
+    {
+      "id": "proc-ragedrinker-22",
+      "name": "Ragedrinker",
+      "time": 43.4,
+      "duration": 6.8
+    },
+    {
+      "id": "proc-enrage-35",
+      "name": "Enrage",
+      "time": 43.4,
+      "duration": 55
+    },
+    {
+      "id": "proc-scent-of-blood-21",
+      "name": "Scent Of Blood",
+      "time": 44.6,
+      "duration": 2.5
+    },
+    {
+      "id": "proc-recklessness-25",
+      "name": "Recklessness",
+      "time": 52.7,
+      "duration": 19.1
+    },
+    {
+      "id": "proc-scent-of-blood-27",
+      "name": "Scent Of Blood",
+      "time": 52.7,
+      "duration": 22.9
+    },
+    {
+      "id": "proc-ragedrinker-23",
+      "name": "Ragedrinker",
+      "time": 55.2,
+      "duration": 11.4
+    },
+    {
+      "id": "proc-sudden-death-24",
+      "name": "Sudden Death",
+      "time": 60.3,
+      "duration": 7.6
+    },
+    {
+      "id": "proc-avatar-28",
+      "name": "Avatar",
+      "time": 73,
+      "duration": 3.8
+    },
+    {
+      "id": "proc-burst-of-power-26",
+      "name": "Burst Of Power",
+      "time": 73,
+      "duration": 2.5
+    },
+    {
+      "id": "proc-ragedrinker-29",
+      "name": "Ragedrinker",
+      "time": 74.3,
+      "duration": 6.4
+    },
+    {
+      "id": "proc-scent-of-blood-30",
+      "name": "Scent Of Blood",
+      "time": 78.1,
+      "duration": 2.5
+    },
+    {
+      "id": "proc-looming-darkness-39",
+      "name": "Looming Darkness",
+      "time": 83.2,
+      "duration": 25.4
+    },
+    {
+      "id": "proc-scent-of-blood-31",
+      "name": "Scent Of Blood",
+      "time": 84.4,
+      "duration": 1.3
+    },
+    {
+      "id": "proc-avatar-33",
+      "name": "Avatar",
+      "time": 88.2,
+      "duration": 3.8
+    },
+    {
+      "id": "proc-scent-of-blood-32",
+      "name": "Scent Of Blood",
+      "time": 89.5,
+      "duration": 1.3
+    },
+    {
+      "id": "proc-scent-of-blood-34",
+      "name": "Scent Of Blood",
+      "time": 94.6,
+      "duration": 1.3
+    },
+    {
+      "id": "proc-ragedrinker-36",
+      "name": "Ragedrinker",
+      "time": 99.7,
+      "duration": 3.8
+    },
+    {
+      "id": "proc-enrage-44",
+      "name": "Enrage",
+      "time": 99.7,
+      "duration": 20.3
+    },
+    {
+      "id": "proc-scent-of-blood-37",
+      "name": "Scent Of Blood",
+      "time": 100.9,
+      "duration": 2.5
+    },
+    {
+      "id": "proc-scent-of-blood-38",
+      "name": "Scent Of Blood",
+      "time": 106,
+      "duration": 1.3
+    },
+    {
+      "id": "proc-recklessness-45",
+      "name": "Recklessness",
+      "time": 106,
+      "duration": 14
+    },
+    {
+      "id": "proc-ragedrinker-43",
+      "name": "Ragedrinker",
+      "time": 107.3,
+      "duration": 11.4
+    },
+    {
+      "id": "proc-scent-of-blood-40",
+      "name": "Scent Of Blood",
+      "time": 108.6,
+      "duration": 2.5
+    },
+    {
+      "id": "proc-scent-of-blood-41",
+      "name": "Scent Of Blood",
+      "time": 112.4,
+      "duration": 2.5
+    },
+    {
+      "id": "proc-scent-of-blood-42",
+      "name": "Scent Of Blood",
+      "time": 116.2,
+      "duration": 2.5
+    }
+  ],
+  "cooldowns": [
+    {
+      "abilityId": "berserker-stance",
+      "name": "Berserker Stance",
+      "uses": [
+        0
+      ],
+      "duration": 3
+    },
+    {
+      "abilityId": "recklessness",
+      "name": "Recklessness",
+      "uses": [
+        0,
+        52.7,
+        106
+      ],
+      "duration": 90,
+      "averageInterval": 53
+    },
+    {
+      "abilityId": "raging-blow",
+      "name": "Raging Blow",
+      "uses": [
+        9.8,
+        15.6,
+        40.6,
+        64.1,
+        71.7
+      ],
+      "duration": 5.5,
+      "averageInterval": 15.5
+    },
+    {
+      "abilityId": "odyns-fury",
+      "name": "Odyns Fury",
+      "uses": [
+        11.7
+      ],
+      "duration": 44
+    },
+    {
+      "abilityId": "bloodthirst",
+      "name": "Bloodthirst",
+      "uses": [
+        42.1,
+        45.7,
+        50.1,
+        55.2,
+        59,
+        62.8,
+        66.6,
+        70.5,
+        75.5,
+        79.3,
+        84.4,
+        89.5,
+        94.6,
+        98.4,
+        102.2,
+        107.3,
+        111.1,
+        114.9,
+        118.7
+      ],
+      "duration": 2.5,
+      "averageInterval": 4.3
+    },
+    {
+      "abilityId": "execute",
+      "name": "Execute",
+      "uses": [
+        66.6,
+        78.1,
+        81.9,
+        85.7,
+        90.8,
+        95.9,
+        103.5
+      ],
+      "duration": 2.5,
+      "averageInterval": 6.2
+    }
+  ],
+  "accuracy": {
+    "mode": "simulationcraft-armory",
+    "rotationSource": "simulationcraft-default-apl",
+    "considers": [
+      "global cooldown",
+      "ability cooldowns",
+      "resources",
+      "active buffs and procs",
+      "talents",
+      "target count",
+      "execute conditions"
+    ],
+    "limitations": [
+      "The pinned SimulationCraft build supplies its maintained specialization APL, including equipment activation and native conditions.",
+      "Results are a simulation of the latest Battle.net snapshot, not a guarantee of in-game damage."
+    ]
+  },
+  "findings": [
+    {
+      "id": "simc-overcap-rage",
+      "kind": "overcap",
+      "time": 0,
+      "title": "Rage Overflow",
+      "detail": "Observed resource efficiency was 98.4% in the reference simulation.",
+      "severity": "medium"
+    },
+    {
+      "id": "simc-drift-berserker-stance",
+      "kind": "drift",
+      "time": 3,
+      "title": "Berserker Stance Window",
+      "detail": "The action became available again before the reference encounter ended.",
+      "severity": "medium"
+    }
+  ],
+  "bossEvents": [],
+  "metrics": [
+    {
+      "label": "Key Buff Uptime",
+      "value": "98.0%"
+    },
+    {
+      "label": "Rage Efficiency",
+      "value": "98.4%"
+    },
+    {
+      "label": "Actions Per Min",
+      "value": "27.0"
+    }
+  ]
+}

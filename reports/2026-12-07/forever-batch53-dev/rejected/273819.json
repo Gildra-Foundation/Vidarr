@@ -1,0 +1,27 @@
+{
+  "id": 273819,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "d73d21d83d09d26e190902eb1c5fad03f677b9ba64dd183e53ffb23647c2a554",
+  "request": "1ed7a72a879b1b6f04658d3d11dc086d8d9d6f845b067f4e11f710cbd216fd14",
+  "sources": [
+    [
+      "the-stockade",
+      1663
+    ]
+  ],
+  "effects": [
+    1292573
+  ],
+  "samples": 750,
+  "primary": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "stripped": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "primaryDps": 770.5116809008446,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

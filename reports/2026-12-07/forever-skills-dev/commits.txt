@@ -1,0 +1,10 @@
+47ebbacbd Player Add offline skill injection and per-hand observations to the ForeverSims control build
+3599343dd Player Validate 37 Forever skill placements against independent Rust injections and WoWSims controls
+3a05ceaa3 Player Enable exact single-slot ForeverSims skill comparisons with guarded encounter and output checks
+bbc4df9a4 Player Independently enumerate seven dungeon searches and reconcile guest results and rejected inventory
+1baa0298a Player Exercise seven skill searches and multiple boss sources in both DEV locales and widths
+2402998e8 Player Check pinned public Midnight fixtures and compressed logs for Retail combat version evidence
+efb1f8137 Player Check 86 separate bonus armor placements and reproduce the Dire Maul belt across three combat controls
+b08395899 Player Reproduce an occupied off-hand loot winner and keep preset and player comparisons distinct
+6a07bec38 Player Audit 37 native placements, occupied swaps, browser evidence and 26 report mutations
+e37d4bbe2 Player Track seven more checked items in the cross-edition DEV coverage history

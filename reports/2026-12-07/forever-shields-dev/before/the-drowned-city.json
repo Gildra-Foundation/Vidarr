@@ -1,0 +1,81 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "fbfd10aa19830995e025ab85d5ded55088104812",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 294.9611830010065,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 274598
+        },
+        "name": "Bloodslash Axe",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "the-drowned-city",
+            "kind": "dungeon",
+            "zone": "The Drowned City",
+            "zoneId": 16550,
+            "boss": "Zul'Alai",
+            "npcId": 258905,
+            "evidence": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 397.4254284592739,
+    "gain": 102.46424545826744,
+    "gainPerGold": null,
+    "gainStandardError": 1.3195827076874038
+  },
+  "native": {
+    "unmodeledHealthPer5": 6,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 206.36652910220906,
+    "dps": 273.58923218259923,
+    "gain": 67.22270308039016,
+    "standardError": 0.982003052514285,
+    "changes": {
+      "off_hand": 274598
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "the-drowned-city"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4"
+}

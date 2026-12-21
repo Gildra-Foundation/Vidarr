@@ -1,0 +1,61 @@
+{
+  "controlNativeCalls": 281,
+  "candidateNativeCalls": 281,
+  "controlDistinct": 2849,
+  "candidateDistinct": 2849,
+  "controlOnly": 0,
+  "candidateOnly": 0,
+  "failedControl": 0,
+  "failedCandidate": 0,
+  "unmatchedFailures": false,
+  "metadataFieldsChanged": {},
+  "examples": [],
+  "controlSeconds": 106.32100523599999,
+  "candidateSeconds": 110.230561762,
+  "controlSummary": {
+    "options": 1783,
+    "hash": "0f0e7ffcaa65bc8aa45fccf0dc033ec518cd9dee94d17b6fc922ba6803f23059",
+    "coverage": {
+      "affordableLots": 15864,
+      "matchedLots": 1247,
+      "itemsTotal": 4578,
+      "itemsScanned": 4578,
+      "itemsDetailed": 1137,
+      "supportedModifierLots": 15864,
+      "unsupportedModifierLots": 0,
+      "variantsPending": 0,
+      "variantsResolved": 833,
+      "variantsRejected": 674,
+      "referenceItemsVerified": 664,
+      "referenceItemsRejected": 469,
+      "catalogItemsMissing": 0,
+      "catalogUnmatchedItemIds": 2150,
+      "eligibilityUnverifiedItems": 0,
+      "discoveryComplete": true,
+      "dataComplete": false
+    }
+  },
+  "candidateSummary": {
+    "options": 1783,
+    "hash": "0f0e7ffcaa65bc8aa45fccf0dc033ec518cd9dee94d17b6fc922ba6803f23059",
+    "coverage": {
+      "affordableLots": 15864,
+      "matchedLots": 1247,
+      "itemsTotal": 4578,
+      "itemsScanned": 4578,
+      "itemsDetailed": 1137,
+      "supportedModifierLots": 15864,
+      "unsupportedModifierLots": 0,
+      "variantsPending": 0,
+      "variantsResolved": 833,
+      "variantsRejected": 674,
+      "referenceItemsVerified": 664,
+      "referenceItemsRejected": 469,
+      "catalogItemsMissing": 0,
+      "catalogUnmatchedItemIds": 2150,
+      "eligibilityUnverifiedItems": 0,
+      "discoveryComplete": true,
+      "dataComplete": false
+    }
+  }
+}

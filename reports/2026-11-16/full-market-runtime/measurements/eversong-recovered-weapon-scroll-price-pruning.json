@@ -1,0 +1,299 @@
+{
+  "revision": "69cf208948f6178710c55986537cdaceb44d321c",
+  "priorRevision": "cf683790d141029ed00bef9d0878052925845516",
+  "market": "Recovered Eversong 2026-11-18T21:23:38Z; 2,237 admitted physical lots from native metadata; 17 other eligibility facts unknown. All counts restricted to the admitted domain.",
+  "rule": "Only on a purchased class-2 weapon, confirmed native metadata v3, no pre-existing customization, item level 10..120, player level 90 and pinned native revision. Only scrolls legal on that physical item compete. The worst-case marginal price of the substitute across all slots must be strictly less than the first marginal unit of the alternative. Preserve exact ties, insufficient shared quantities, retained gear and historical search cursor semantics.",
+  "certifiedGroups": [
+    {
+      "enchantIds": [
+        2563,
+        2668
+      ],
+      "statAndAmount": [
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "enchantIds": [
+        2568,
+        2666
+      ],
+      "statAndAmount": [
+        [
+          5,
+          10
+        ]
+      ]
+    },
+    {
+      "enchantIds": [
+        2667,
+        3828
+      ],
+      "statAndAmount": [
+        [
+          38,
+          12
+        ]
+      ]
+    },
+    {
+      "enchantIds": [
+        3830,
+        3846
+      ],
+      "statAndAmount": [
+        [
+          45,
+          7
+        ]
+      ]
+    },
+    {
+      "enchantIds": [
+        2504,
+        2505,
+        2669
+      ],
+      "statAndAmount": [
+        [
+          45,
+          14
+        ]
+      ]
+    }
+  ],
+  "nativeProof": "All 11 data records have one STAT operation and no proc; associated enchant spell contributes zero, player fallback yields exactly the stated integer. No profession/rank restriction or special DK/weapon-ID reader distinguishes an ID in a certified group. The native DBC verifier checks all 11 and scans player/class source readers.",
+  "correctedCensus": {
+    "scope": "actual complete two-purchase enhanced iterator + 0/1/2 purchasable scrolls from the five certifiable groups, all other equipment fixed unchanged",
+    "hostLots": 294,
+    "source": {
+      "source": "2026-11-18T21:23:38Z",
+      "market": "public-eu-1925-20261118",
+      "opts": 3463,
+      "physicalLots": 2237,
+      "hostPlacements": 1760,
+      "physicalWeaponLots": 894,
+      "budget": 100000000,
+      "total": "180170",
+      "single": 847,
+      "empty": 1,
+      "legalTwoPurchaseWeaponRows": 165065,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 2237,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 1355,
+        "variantsRejected": 841,
+        "referenceItemsVerified": 772,
+        "referenceItemsRejected": 583,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      }
+    },
+    "ratedConfigurationsBefore": 4304003,
+    "bothPaidBefore": 2766393,
+    "ratedConfigurationsAfter": 1384282,
+    "bothPaidAfter": 590543,
+    "removed": 2919721,
+    "bothPaidRemoved": 2175850,
+    "equipmentPairsWithAtLeastOneCut": 112351
+  },
+  "model": "Actual two-weapon enhanced equipment iterator including money, supply and compatibility. Only 0/1/2 purchased scrolls from the five proven groups enabled, all other slots held fixed. A full search also has other enchantments, gems and equipment. These are exactly priced configurations removed, not a measured count of distinct production calls or wall time for the full market.",
+  "matchedColdStage": {
+    "realStaff": {
+      "itemId": 2030,
+      "auctionId": 1204377995,
+      "itemLevel": 10,
+      "slot": "main_hand",
+      "bonusIds": [],
+      "contextId": 14,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 864
+        }
+      ]
+    },
+    "stockedScrollSkus": 11,
+    "iterations": 750,
+    "seed": 31459,
+    "baseline": {
+      "nativeFights": 12,
+      "wallSeconds": 117.224788195,
+      "enchantWinner": 3828,
+      "totalCopper": 2551000,
+      "reportedDps": 139569,
+      "returnedRecommendations": 1
+    },
+    "candidate": {
+      "nativeFights": 6,
+      "wallSeconds": 60.921570315,
+      "enchantWinner": 3828,
+      "totalCopper": 2551000,
+      "reportedDps": 139569,
+      "returnedRecommendations": 1
+    },
+    "assertions": "Fresh production enhancement stage and actual SimC calls on the two pinned logical CPUs 4,5, with captured gear and real stock ladder. Entire returned recommendation lists compare equal in old commit replay, disabled control and enabled candidate including compare, purchase, cost, and native DPS. Shared machine makes wall clock descriptive only."
+  },
+  "independent750Fights": [
+    {
+      "spec": "Fury",
+      "slot": "main_hand",
+      "seed": 31459,
+      "ids": [
+        2563,
+        2668
+      ],
+      "mean": 139441.70860026014,
+      "standardError": 185.39665524316214,
+      "nativeEvents": 3040324
+    },
+    {
+      "spec": "Fury",
+      "slot": "main_hand",
+      "seed": 31459,
+      "ids": [
+        2568,
+        2666
+      ],
+      "mean": 139113.03000657208,
+      "standardError": 184.98257724039092,
+      "nativeEvents": 3040324
+    },
+    {
+      "spec": "Fury",
+      "slot": "main_hand",
+      "seed": 31459,
+      "ids": [
+        2667,
+        3828
+      ],
+      "mean": 139568.69118785352,
+      "standardError": 185.51798117549362,
+      "nativeEvents": 3040324
+    },
+    {
+      "spec": "Fury",
+      "slot": "main_hand",
+      "seed": 31459,
+      "ids": [
+        3830,
+        3846
+      ],
+      "mean": 139113.03000657208,
+      "standardError": 184.98257724039092,
+      "nativeEvents": 3040324
+    },
+    {
+      "spec": "Fury",
+      "slot": "main_hand",
+      "seed": 31459,
+      "ids": [
+        2504,
+        2505,
+        2669
+      ],
+      "mean": 139113.03000657208,
+      "standardError": 184.98257724039092,
+      "nativeEvents": 3040324
+    },
+    {
+      "spec": "Fire",
+      "slot": "main_hand",
+      "seed": 4862137,
+      "ids": [
+        2563,
+        2668
+      ],
+      "mean": 182353.3624793937,
+      "standardError": 322.58073082981474,
+      "nativeEvents": 4082951
+    },
+    {
+      "spec": "Fire",
+      "slot": "main_hand",
+      "seed": 4862137,
+      "ids": [
+        2568,
+        2666
+      ],
+      "mean": 182986.34437341723,
+      "standardError": 323.6000594912779,
+      "nativeEvents": 4082951
+    },
+    {
+      "spec": "Fire",
+      "slot": "main_hand",
+      "seed": 4862137,
+      "ids": [
+        2667,
+        3828
+      ],
+      "mean": 182353.3624793937,
+      "standardError": 322.58073082981474,
+      "nativeEvents": 4082951
+    },
+    {
+      "spec": "Fire",
+      "slot": "main_hand",
+      "seed": 4862137,
+      "ids": [
+        3830,
+        3846
+      ],
+      "mean": 182743.15501992006,
+      "standardError": 323.212238624707,
+      "nativeEvents": 4082951
+    },
+    {
+      "spec": "Fire",
+      "slot": "main_hand",
+      "seed": 4862137,
+      "ids": [
+        2504,
+        2505,
+        2669
+      ],
+      "mean": 183132.9552143359,
+      "standardError": 323.8436864471025,
+      "nativeEvents": 4082951
+    },
+    {
+      "spec": "Fury",
+      "slot": "off_hand",
+      "seed": 31459,
+      "ids": [
+        2563,
+        2668
+      ],
+      "mean": 156645.0335767078,
+      "standardError": 204.90259297551714,
+      "nativeEvents": 2806237
+    },
+    {
+      "spec": "Fury",
+      "slot": "off_hand",
+      "seed": 31459,
+      "ids": [
+        2667,
+        3828
+      ],
+      "mean": 156784.39184251658,
+      "standardError": 205.046740726765,
+      "nativeEvents": 2806237
+    }
+  ],
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/restored-weapon-scrolls.OFwBkG"
+}

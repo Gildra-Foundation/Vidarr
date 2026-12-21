@@ -1,0 +1,22 @@
+[
+  {
+    "slots": [
+      "BACK",
+      "CHEST",
+      "WRIST"
+    ],
+    "receipts": 189603,
+    "fullyMatching": 189603,
+    "mixedTotals": 0
+  },
+  {
+    "slots": [
+      "NECK",
+      "SHOULDER",
+      "LEGS"
+    ],
+    "receipts": 7344,
+    "fullyMatching": 7344,
+    "mixedTotals": 0
+  }
+]

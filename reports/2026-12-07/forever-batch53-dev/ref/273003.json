@@ -1,0 +1,27 @@
+{
+  "id": 273003,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "b0615307d45d31ac1b2998e4adef350bb242d02b4b67f0b4571394e9d5168c0d",
+  "request": "7dc352dc60180a7003a713fce90b2340a2ee81843d72be0a0bfc5351f55e4628",
+  "sources": [
+    [
+      "ragefire-chasm",
+      11519
+    ]
+  ],
+  "effects": [
+    1291570
+  ],
+  "samples": 750,
+  "primary": "2c971989008bbc7c75bbee1ff2ebab76bb603e0ae5519d39c69b7c9d5cb8d901",
+  "stripped": "2c971989008bbc7c75bbee1ff2ebab76bb603e0ae5519d39c69b7c9d5cb8d901",
+  "primaryDps": 489.39325167288615,
+  "hits": 56827,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

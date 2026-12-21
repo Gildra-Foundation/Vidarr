@@ -1,0 +1,97 @@
+{
+  "method": "All 7^3 closed nonempty per-slot menus for each measured 3×3×3 cube and every distinct actual affordable-price breakpoint within each menu, baseline included. Fixed ordered native reports and actual production ranking. No generated scores or synthetic prices. Per protected full-score class preserve any receipt with fewer than three different strictly cheaper old identities. Compare the original and reduced result including peak, two recommended receipt hashes, preferred representative, runner-up and reported statistical comparisons.",
+  "counts": {
+    "checked": 11266,
+    "distinctRecommendations": 168,
+    "strictlyPrunableMenus": 0,
+    "removedReceiptOccurrences": 0,
+    "staleMarginWithOnlyOne": 1147,
+    "largestReduction": 0
+  },
+  "examples": {
+    "Fury750": {
+      "domain": "mini",
+      "budget": 6334800,
+      "axes": [
+        [
+          240882
+        ],
+        [
+          240882
+        ],
+        [
+          240904,
+          240871
+        ]
+      ],
+      "winners": {
+        "dps": "a5ec276511e36928878a07716bb09a83ef291493f7626ddfb3ae2cae8496d0c8",
+        "value": "e996a8c569ccc1c4906140b3e5c2291271fa9f9b5fc68a01e63cd10925f9ce06"
+      },
+      "selection": [
+        {
+          "gems": [
+            240882,
+            240882,
+            240904
+          ],
+          "price": 6334800,
+          "dps": 184877.45110048016,
+          "se": 248.17529880815934
+        },
+        {
+          "gems": [
+            240882,
+            240882,
+            240871
+          ],
+          "price": 2910300,
+          "dps": 184041.55993600647,
+          "se": 243.76576676260436
+        }
+      ]
+    },
+    "Fire100": {
+      "domain": "mini",
+      "budget": 5742400,
+      "axes": [
+        [
+          240879
+        ],
+        [
+          240879,
+          240904
+        ],
+        [
+          240871
+        ]
+      ],
+      "winners": {
+        "dps": "02d212a2b70de845a6811673e707b9883e2cc8d4183876a35dcaa018212298f2",
+        "value": "4659bbd69823b8638823e692dc3a9d5de4ce19ffe4b66929bf1f2c410c33728b"
+      },
+      "selection": [
+        {
+          "gems": [
+            240879,
+            240879,
+            240871
+          ],
+          "price": 2285500,
+          "dps": 228581.34118399787,
+          "se": 1103.676168029655
+        },
+        {
+          "gems": [
+            240879,
+            240904,
+            240871
+          ],
+          "price": 5742400,
+          "dps": 231678.82642897137,
+          "se": 1119.8271486781603
+        }
+      ]
+    }
+  }
+}

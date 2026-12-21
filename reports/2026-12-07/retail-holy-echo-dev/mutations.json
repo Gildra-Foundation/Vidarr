@@ -1,0 +1,28 @@
+{
+  "rejected": [
+    "profile",
+    "rating",
+    "delta",
+    "item",
+    "spell",
+    "direct",
+    "blank",
+    "partial",
+    "cadence",
+    "base",
+    "talents",
+    "crit",
+    "casts",
+    "hps",
+    "coefficient",
+    "overlap",
+    "route",
+    "unsafe",
+    "missing controls",
+    "wrong band",
+    "wrong scale",
+    "changed group",
+    "extra key"
+  ],
+  "count": 23
+}

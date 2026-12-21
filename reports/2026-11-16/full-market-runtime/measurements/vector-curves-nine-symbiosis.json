@@ -1,0 +1,1899 @@
+[
+  {
+    "seed": 31459,
+    "elapsedSeconds": 16.07552588894032,
+    "groups": [
+      {
+        "seed": 31459,
+        "group": 1,
+        "anchor": 0,
+        "receipts": 2,
+        "deltas": 2,
+        "snapshotPatterns": 3,
+        "vectorSeconds": 0.44908177992329,
+        "calibrationSeconds": 0.44082403904758394,
+        "reconstructionSeconds": 0.016504566185176373,
+        "answers": [
+          {
+            "index": 0,
+            "dps": 89834.23653979093,
+            "se": 354.9737247193361,
+            "panelError": null,
+            "meanError": -7.275957614183426e-11,
+            "seError": -5.684341886080802e-14
+          },
+          {
+            "index": 1,
+            "dps": 90084.83821562506,
+            "se": 355.90430024120377,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 1.0800249583553523e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 2,
+        "anchor": 3,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 25,
+        "vectorSeconds": 0.4790295048151165,
+        "calibrationSeconds": 0.5216804859228432,
+        "reconstructionSeconds": 0.037107578944414854,
+        "answers": [
+          {
+            "index": 3,
+            "dps": 90030.8947198817,
+            "se": 351.1912916437591,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -1.1368683772161603e-12
+          },
+          {
+            "index": 4,
+            "dps": 91643.18954885713,
+            "se": 357.39889613239285,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": -1.1368683772161603e-12
+          },
+          {
+            "index": 5,
+            "dps": 91593.77157377901,
+            "se": 357.26154169891555,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": 1.1937117960769683e-12
+          },
+          {
+            "index": 6,
+            "dps": 90120.25417073649,
+            "se": 351.5955473047349,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 1.5347723092418164e-12
+          },
+          {
+            "index": 7,
+            "dps": 90360.2591862322,
+            "se": 352.4854432387605,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -5.684341886080801e-13
+          },
+          {
+            "index": 8,
+            "dps": 89899.62067642101,
+            "se": 350.6631026202021,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 6.821210263296962e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 3,
+        "anchor": 10,
+        "receipts": 8,
+        "deltas": 8,
+        "snapshotPatterns": 37,
+        "vectorSeconds": 0.45549724297598004,
+        "calibrationSeconds": 0.4587949439883232,
+        "reconstructionSeconds": 0.054023005068302155,
+        "answers": [
+          {
+            "index": 10,
+            "dps": 93838.03699721432,
+            "se": 343.5798213879965,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -6.252776074688882e-13
+          },
+          {
+            "index": 11,
+            "dps": 93867.8876942418,
+            "se": 343.67986415629724,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -7.958078640513122e-13
+          },
+          {
+            "index": 12,
+            "dps": 91907.8324266992,
+            "se": 336.7075869365877,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 13,
+            "dps": 90315.77588628083,
+            "se": 330.9721156597335,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 1.4779288903810084e-12
+          },
+          {
+            "index": 14,
+            "dps": 89099.44830026041,
+            "se": 326.6366866416703,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 2.3305801732931286e-12
+          },
+          {
+            "index": 15,
+            "dps": 89291.73823951685,
+            "se": 327.3760799911807,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 9.663381206337363e-13
+          },
+          {
+            "index": 16,
+            "dps": 90297.28845595798,
+            "se": 330.8459269061827,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 1.1368683772161603e-13
+          },
+          {
+            "index": 17,
+            "dps": 89052.03853310895,
+            "se": 326.4746495943633,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -5.684341886080802e-14
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 4,
+        "anchor": 19,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 38,
+        "vectorSeconds": 0.43495052796788514,
+        "calibrationSeconds": 0.3811129529494792,
+        "reconstructionSeconds": 0.04925230680964887,
+        "answers": [
+          {
+            "index": 19,
+            "dps": 88307.59827283779,
+            "se": 327.5525587606511,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 5.684341886080802e-14
+          },
+          {
+            "index": 20,
+            "dps": 86993.2492243844,
+            "se": 322.8147623778629,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": -5.115907697472721e-13
+          },
+          {
+            "index": 21,
+            "dps": 87312.48787718646,
+            "se": 323.85870024943773,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -1.4210854715202004e-12
+          },
+          {
+            "index": 22,
+            "dps": 88622.41507091619,
+            "se": 328.6075279721129,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 3.410605131648481e-13
+          },
+          {
+            "index": 23,
+            "dps": 92186.58986256081,
+            "se": 341.65123228484845,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": -6.252776074688882e-13
+          },
+          {
+            "index": 24,
+            "dps": 95644.07031953281,
+            "se": 354.19630770443104,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 2.3874235921539366e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 5,
+        "anchor": 26,
+        "receipts": 5,
+        "deltas": 5,
+        "snapshotPatterns": 20,
+        "vectorSeconds": 0.4347370038740337,
+        "calibrationSeconds": 0.5059096640907228,
+        "reconstructionSeconds": 0.03500847006216645,
+        "answers": [
+          {
+            "index": 26,
+            "dps": 92245.91748032546,
+            "se": 400.6447457798515,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -1.7621459846850485e-12
+          },
+          {
+            "index": 27,
+            "dps": 87653.61384778921,
+            "se": 381.2804922106623,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -1.4210854715202004e-12
+          },
+          {
+            "index": 28,
+            "dps": 89625.7863445704,
+            "se": 389.6629637461246,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 1.2505552149377763e-12
+          },
+          {
+            "index": 29,
+            "dps": 92493.8624435463,
+            "se": 401.70569110056755,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -4.547473508864641e-13
+          },
+          {
+            "index": 30,
+            "dps": 94796.22621276951,
+            "se": 411.4584505920658,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": -1.3642420526593924e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 6,
+        "anchor": 32,
+        "receipts": 8,
+        "deltas": 8,
+        "snapshotPatterns": 33,
+        "vectorSeconds": 0.4430075369309634,
+        "calibrationSeconds": 0.5003127411473542,
+        "reconstructionSeconds": 0.07751676603220403,
+        "answers": [
+          {
+            "index": 32,
+            "dps": 85573.52311743275,
+            "se": 298.81176406988175,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -1.9895196601282805e-12
+          },
+          {
+            "index": 33,
+            "dps": 91408.93821530892,
+            "se": 318.63759439591826,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 1.1368683772161603e-13
+          },
+          {
+            "index": 34,
+            "dps": 89512.00986295831,
+            "se": 312.07193543624084,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -6.252776074688882e-13
+          },
+          {
+            "index": 35,
+            "dps": 85925.18598563591,
+            "se": 299.9378388818212,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 1.1368683772161603e-13
+          },
+          {
+            "index": 36,
+            "dps": 89783.04571363043,
+            "se": 313.097703167032,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": 5.115907697472721e-13
+          },
+          {
+            "index": 37,
+            "dps": 92115.18095181679,
+            "se": 320.9567214347364,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 1.7053025658242404e-12
+          },
+          {
+            "index": 38,
+            "dps": 92111.46100869667,
+            "se": 320.94295189720725,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 2.0463630789890885e-12
+          },
+          {
+            "index": 39,
+            "dps": 92075.20797613903,
+            "se": 320.8359285912902,
+            "panelError": null,
+            "meanError": -1.3096723705530167e-10,
+            "seError": -1.1368683772161603e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 7,
+        "anchor": 41,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 32,
+        "vectorSeconds": 0.5464001500513405,
+        "calibrationSeconds": 0.4676527769770473,
+        "reconstructionSeconds": 0.03609360195696354,
+        "answers": [
+          {
+            "index": 41,
+            "dps": 86813.68409133202,
+            "se": 337.55414683030875,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 3.979039320256561e-13
+          },
+          {
+            "index": 42,
+            "dps": 86719.76514654986,
+            "se": 337.20717590798307,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 1.1368683772161603e-13
+          },
+          {
+            "index": 43,
+            "dps": 90299.86226530955,
+            "se": 350.8944559319075,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 44,
+            "dps": 95716.88577159797,
+            "se": 371.47883298352264,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 8.526512829121202e-13
+          },
+          {
+            "index": 45,
+            "dps": 96034.62939708117,
+            "se": 372.5312109526035,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": 9.094947017729282e-13
+          },
+          {
+            "index": 46,
+            "dps": 96033.32011763271,
+            "se": 372.5125791747385,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 5.684341886080801e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 8,
+        "anchor": 48,
+        "receipts": 8,
+        "deltas": 8,
+        "snapshotPatterns": 36,
+        "vectorSeconds": 0.45333353988826275,
+        "calibrationSeconds": 0.5289187461603433,
+        "reconstructionSeconds": 0.0658764960244298,
+        "answers": [
+          {
+            "index": 48,
+            "dps": 88040.10177869095,
+            "se": 335.2099635333586,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -6.821210263296962e-13
+          },
+          {
+            "index": 49,
+            "dps": 84744.14066409279,
+            "se": 322.9308394446467,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -5.115907697472721e-13
+          },
+          {
+            "index": 50,
+            "dps": 90238.32264653358,
+            "se": 343.39474046970065,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": -7.958078640513122e-13
+          },
+          {
+            "index": 51,
+            "dps": 87074.17732082112,
+            "se": 331.5245309270277,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 1.7053025658242404e-13
+          },
+          {
+            "index": 52,
+            "dps": 94265.15059278783,
+            "se": 358.6014655748467,
+            "panelError": null,
+            "meanError": 1.3096723705530167e-10,
+            "seError": 3.524291969370097e-12
+          },
+          {
+            "index": 53,
+            "dps": 93155.52041949537,
+            "se": 354.56386720822894,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": -8.526512829121202e-13
+          },
+          {
+            "index": 54,
+            "dps": 94214.74872074487,
+            "se": 358.32259109443294,
+            "panelError": null,
+            "meanError": 1.3096723705530167e-10,
+            "seError": 1.5916157281026244e-12
+          },
+          {
+            "index": 55,
+            "dps": 94266.62763241642,
+            "se": 358.50399366690004,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 1.1368683772161603e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 9,
+        "anchor": 57,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 33,
+        "vectorSeconds": 0.44080840004608035,
+        "calibrationSeconds": 0.43136805994436145,
+        "reconstructionSeconds": 0.0472497739829123,
+        "answers": [
+          {
+            "index": 57,
+            "dps": 85711.91618802256,
+            "se": 319.9094263190383,
+            "panelError": null,
+            "meanError": -7.275957614183426e-11,
+            "seError": -9.094947017729282e-13
+          },
+          {
+            "index": 58,
+            "dps": 85922.97434266881,
+            "se": 320.57206299340237,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 5.684341886080802e-14
+          },
+          {
+            "index": 59,
+            "dps": 86894.8648409483,
+            "se": 324.20451930523967,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": -3.410605131648481e-13
+          },
+          {
+            "index": 60,
+            "dps": 89523.56953133027,
+            "se": 333.6315701669799,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -9.663381206337363e-13
+          },
+          {
+            "index": 61,
+            "dps": 83414.32361276478,
+            "se": 311.66385126818113,
+            "panelError": null,
+            "meanError": -8.731149137020111e-11,
+            "seError": -3.410605131648481e-13
+          },
+          {
+            "index": 62,
+            "dps": 93707.1367199758,
+            "se": 348.7410859158157,
+            "panelError": null,
+            "meanError": 1.3096723705530167e-10,
+            "seError": 1.1368683772161603e-12
+          },
+          {
+            "index": 63,
+            "dps": 96989.09467889875,
+            "se": 360.4421850398656,
+            "panelError": null,
+            "meanError": 1.0186340659856796e-10,
+            "seError": 1.8189894035458565e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 10,
+        "anchor": 65,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 37,
+        "vectorSeconds": 0.5221256869845092,
+        "calibrationSeconds": 0.46479233796708286,
+        "reconstructionSeconds": 0.05154918413609266,
+        "answers": [
+          {
+            "index": 65,
+            "dps": 83385.76314907549,
+            "se": 341.7123518954853,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": 1.1937117960769683e-12
+          },
+          {
+            "index": 66,
+            "dps": 84150.34038918871,
+            "se": 344.7686499352489,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": 1.7621459846850485e-12
+          },
+          {
+            "index": 67,
+            "dps": 82515.10550195059,
+            "se": 338.2737448930097,
+            "panelError": null,
+            "meanError": 1.1641532182693481e-10,
+            "seError": 7.389644451905042e-13
+          },
+          {
+            "index": 68,
+            "dps": 85807.63295246441,
+            "se": 351.34830856848066,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 69,
+            "dps": 97595.09579931581,
+            "se": 398.1543233414304,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": -1.0231815394945443e-12
+          },
+          {
+            "index": 70,
+            "dps": 94470.94407384991,
+            "se": 385.8413679356798,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -1.8189894035458565e-12
+          },
+          {
+            "index": 71,
+            "dps": 97707.66358014195,
+            "se": 398.5817751378284,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": -1.7053025658242404e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 11,
+        "anchor": 73,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 38,
+        "vectorSeconds": 0.46640923200175166,
+        "calibrationSeconds": 0.4465239478740841,
+        "reconstructionSeconds": 0.05466332891955972,
+        "answers": [
+          {
+            "index": 73,
+            "dps": 86488.52336153426,
+            "se": 323.00285967702735,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": -2.2737367544323206e-13
+          },
+          {
+            "index": 74,
+            "dps": 88913.95935526851,
+            "se": 331.7437816278737,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 9.663381206337363e-13
+          },
+          {
+            "index": 75,
+            "dps": 90397.86740995373,
+            "se": 337.05134785302926,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 1.5347723092418164e-12
+          },
+          {
+            "index": 76,
+            "dps": 87431.87897054729,
+            "se": 326.46766177098294,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 1.0231815394945443e-12
+          },
+          {
+            "index": 77,
+            "dps": 96091.30065400765,
+            "se": 357.61145667441775,
+            "panelError": null,
+            "meanError": -1.0186340659856796e-10,
+            "seError": 1.1368683772161603e-13
+          },
+          {
+            "index": 78,
+            "dps": 94630.61147599839,
+            "se": 352.44684784337926,
+            "panelError": null,
+            "meanError": -7.275957614183426e-11,
+            "seError": -9.663381206337363e-13
+          },
+          {
+            "index": 79,
+            "dps": 86079.62970648374,
+            "se": 321.62406787599303,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -3.979039320256561e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 12,
+        "anchor": 81,
+        "receipts": 8,
+        "deltas": 8,
+        "snapshotPatterns": 41,
+        "vectorSeconds": 0.5084780261386186,
+        "calibrationSeconds": 0.4312786548398435,
+        "reconstructionSeconds": 0.051361634861677885,
+        "answers": [
+          {
+            "index": 81,
+            "dps": 83235.21923308937,
+            "se": 311.82950724243517,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 2.8421709430404007e-13
+          },
+          {
+            "index": 82,
+            "dps": 82209.05898370272,
+            "se": 307.94227096461134,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -7.958078640513122e-13
+          },
+          {
+            "index": 83,
+            "dps": 82201.4763447351,
+            "se": 307.9570065744163,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": -5.684341886080802e-14
+          },
+          {
+            "index": 84,
+            "dps": 81635.64957383701,
+            "se": 305.9376824512907,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 1.0800249583553523e-12
+          },
+          {
+            "index": 85,
+            "dps": 90444.94618147248,
+            "se": 338.34137343877563,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 1.2505552149377763e-12
+          },
+          {
+            "index": 86,
+            "dps": 85630.49794259058,
+            "se": 320.61642694037243,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": -3.410605131648481e-13
+          },
+          {
+            "index": 87,
+            "dps": 91222.53357069915,
+            "se": 341.12414059047336,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -2.8421709430404007e-13
+          },
+          {
+            "index": 88,
+            "dps": 91473.45791265595,
+            "se": 342.04175815235106,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": 5.115907697472721e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 13,
+        "anchor": 90,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 31,
+        "vectorSeconds": 0.492760713910684,
+        "calibrationSeconds": 0.4334359469357878,
+        "reconstructionSeconds": 0.04422386013902724,
+        "answers": [
+          {
+            "index": 90,
+            "dps": 83603.4697594201,
+            "se": 320.8753735336771,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 4.547473508864641e-13
+          },
+          {
+            "index": 91,
+            "dps": 85307.14602329602,
+            "se": 327.2342517681419,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -7.958078640513122e-13
+          },
+          {
+            "index": 92,
+            "dps": 84094.32299710735,
+            "se": 322.7150574382815,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -5.684341886080801e-13
+          },
+          {
+            "index": 93,
+            "dps": 85785.35795421804,
+            "se": 329.0011142745777,
+            "panelError": null,
+            "meanError": -8.731149137020111e-11,
+            "seError": -4.547473508864641e-13
+          },
+          {
+            "index": 94,
+            "dps": 87152.27731883139,
+            "se": 334.0458590943963,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -7.389644451905042e-13
+          },
+          {
+            "index": 95,
+            "dps": 94257.55476042954,
+            "se": 360.4729293091316,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 2.4442670110147446e-12
+          },
+          {
+            "index": 96,
+            "dps": 92347.57163185965,
+            "se": 353.47464982623484,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": -5.115907697472721e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 14,
+        "anchor": 98,
+        "receipts": 9,
+        "deltas": 9,
+        "snapshotPatterns": 42,
+        "vectorSeconds": 0.41041268804110587,
+        "calibrationSeconds": 0.43649588990956545,
+        "reconstructionSeconds": 0.06816016999073327,
+        "answers": [
+          {
+            "index": 98,
+            "dps": 81389.80222339678,
+            "se": 352.9089993257348,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 6.821210263296962e-13
+          },
+          {
+            "index": 99,
+            "dps": 82386.03860346809,
+            "se": 357.20827278875004,
+            "panelError": null,
+            "meanError": 8.731149137020111e-11,
+            "seError": 7.389644451905042e-13
+          },
+          {
+            "index": 100,
+            "dps": 88391.30088768047,
+            "se": 382.58761987598143,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -2.0463630789890885e-12
+          },
+          {
+            "index": 101,
+            "dps": 85786.05347398516,
+            "se": 371.6367146466517,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.0231815394945443e-12
+          },
+          {
+            "index": 102,
+            "dps": 91827.74061735901,
+            "se": 397.1292157175464,
+            "panelError": null,
+            "meanError": -1.0186340659856796e-10,
+            "seError": -1.5347723092418164e-12
+          },
+          {
+            "index": 103,
+            "dps": 91591.31196642027,
+            "se": 396.1043482800484,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 1.1368683772161603e-12
+          },
+          {
+            "index": 104,
+            "dps": 91434.73822968345,
+            "se": 395.4532318287506,
+            "panelError": null,
+            "meanError": -7.275957614183426e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 105,
+            "dps": 90547.66574406101,
+            "se": 391.98090906995543,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.7053025658242404e-13
+          },
+          {
+            "index": 106,
+            "dps": 87024.3046171671,
+            "se": 376.95581346180523,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -8.526512829121202e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 15,
+        "anchor": 108,
+        "receipts": 5,
+        "deltas": 5,
+        "snapshotPatterns": 32,
+        "vectorSeconds": 0.467158205807209,
+        "calibrationSeconds": 0.4383607420604676,
+        "reconstructionSeconds": 0.032711433013901114,
+        "answers": [
+          {
+            "index": 108,
+            "dps": 80243.50107324516,
+            "se": 329.2612480641443,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 9.663381206337363e-13
+          },
+          {
+            "index": 109,
+            "dps": 91992.75363344184,
+            "se": 376.0056524187745,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -1.4210854715202004e-12
+          },
+          {
+            "index": 110,
+            "dps": 91909.32044154397,
+            "se": 375.67391526279613,
+            "panelError": null,
+            "meanError": -7.275957614183426e-11,
+            "seError": -1.8758328224066645e-12
+          },
+          {
+            "index": 111,
+            "dps": 90351.0150979643,
+            "se": 369.73498224032545,
+            "panelError": null,
+            "meanError": -8.731149137020111e-11,
+            "seError": 0.0
+          },
+          {
+            "index": 112,
+            "dps": 86087.88717219136,
+            "se": 352.64083486769664,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 6.252776074688882e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 16,
+        "anchor": 114,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 36,
+        "vectorSeconds": 0.4096772079356015,
+        "calibrationSeconds": 0.49076388007961214,
+        "reconstructionSeconds": 0.04388871183618903,
+        "answers": [
+          {
+            "index": 114,
+            "dps": 87732.1268390492,
+            "se": 358.21014591089994,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -5.684341886080802e-14
+          },
+          {
+            "index": 115,
+            "dps": 87150.15025518172,
+            "se": 356.02616780093757,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -2.8990143619012088e-12
+          },
+          {
+            "index": 116,
+            "dps": 88857.93961183444,
+            "se": 362.87721394914723,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 5.684341886080802e-14
+          },
+          {
+            "index": 117,
+            "dps": 91137.65048193862,
+            "se": 371.74818790831745,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.4779288903810084e-12
+          },
+          {
+            "index": 118,
+            "dps": 96125.30348879308,
+            "se": 391.6294205971041,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 3.979039320256561e-13
+          },
+          {
+            "index": 119,
+            "dps": 99337.03167299366,
+            "se": 404.27442945293484,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -1.4210854715202004e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 17,
+        "anchor": 121,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 41,
+        "vectorSeconds": 0.4788167041260749,
+        "calibrationSeconds": 0.4560154150240123,
+        "reconstructionSeconds": 0.044578247936442494,
+        "answers": [
+          {
+            "index": 121,
+            "dps": 90451.59697124093,
+            "se": 359.1552491546599,
+            "panelError": null,
+            "meanError": -7.275957614183426e-11,
+            "seError": 1.5916157281026244e-12
+          },
+          {
+            "index": 122,
+            "dps": 86681.36919548683,
+            "se": 344.44283445944063,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": -1.0800249583553523e-12
+          },
+          {
+            "index": 123,
+            "dps": 90059.10048453596,
+            "se": 357.5390000152633,
+            "panelError": null,
+            "meanError": 1.0186340659856796e-10,
+            "seError": 4.547473508864641e-13
+          },
+          {
+            "index": 124,
+            "dps": 88230.24152850956,
+            "se": 350.5137447129078,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 7.389644451905042e-13
+          },
+          {
+            "index": 125,
+            "dps": 86462.71907587763,
+            "se": 343.61719741325516,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.7053025658242404e-13
+          },
+          {
+            "index": 126,
+            "dps": 98310.69445370139,
+            "se": 389.79190667454753,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 1.2505552149377763e-12
+          },
+          {
+            "index": 127,
+            "dps": 97158.67380551167,
+            "se": 385.26629982188905,
+            "panelError": null,
+            "meanError": -1.0186340659856796e-10,
+            "seError": -1.8758328224066645e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 18,
+        "anchor": 129,
+        "receipts": 9,
+        "deltas": 9,
+        "snapshotPatterns": 34,
+        "vectorSeconds": 0.5033535968977958,
+        "calibrationSeconds": 0.4557318740990013,
+        "reconstructionSeconds": 0.0683584560174495,
+        "answers": [
+          {
+            "index": 129,
+            "dps": 82895.45466389072,
+            "se": 333.26275270253194,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 130,
+            "dps": 81991.00655637389,
+            "se": 329.578185097793,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.1937117960769683e-12
+          },
+          {
+            "index": 131,
+            "dps": 80042.49336053921,
+            "se": 322.19692808719566,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": 7.958078640513122e-13
+          },
+          {
+            "index": 132,
+            "dps": 91554.71552230147,
+            "se": 366.8197464217996,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": -1.5347723092418164e-12
+          },
+          {
+            "index": 133,
+            "dps": 91302.99220582258,
+            "se": 365.8450118984407,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 1.5347723092418164e-12
+          },
+          {
+            "index": 134,
+            "dps": 90946.78560652319,
+            "se": 364.36996267097726,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": -7.958078640513122e-13
+          },
+          {
+            "index": 135,
+            "dps": 88883.89286641001,
+            "se": 356.63318517526653,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 1.0800249583553523e-12
+          },
+          {
+            "index": 136,
+            "dps": 81842.9015807179,
+            "se": 329.2389159776902,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 2.8421709430404007e-13
+          },
+          {
+            "index": 137,
+            "dps": 85557.82063714233,
+            "se": 343.64796890699523,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -7.389644451905042e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 19,
+        "anchor": 139,
+        "receipts": 8,
+        "deltas": 8,
+        "snapshotPatterns": 36,
+        "vectorSeconds": 0.4252320199739188,
+        "calibrationSeconds": 0.44514908106066287,
+        "reconstructionSeconds": 0.05495714209973812,
+        "answers": [
+          {
+            "index": 139,
+            "dps": 81548.68364543507,
+            "se": 316.57702237162624,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.1368683772161603e-13
+          },
+          {
+            "index": 140,
+            "dps": 84329.29790600653,
+            "se": 326.9312437757675,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 1.5347723092418164e-12
+          },
+          {
+            "index": 141,
+            "dps": 80889.31144661224,
+            "se": 314.0762903644256,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -3.410605131648481e-13
+          },
+          {
+            "index": 142,
+            "dps": 83552.2302484174,
+            "se": 324.1391808755376,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -3.410605131648481e-13
+          },
+          {
+            "index": 143,
+            "dps": 91490.97648689715,
+            "se": 353.8523521100597,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -4.547473508864641e-13
+          },
+          {
+            "index": 144,
+            "dps": 92834.94507230422,
+            "se": 358.9828368843092,
+            "panelError": null,
+            "meanError": 8.731149137020111e-11,
+            "seError": 7.389644451905042e-13
+          },
+          {
+            "index": 145,
+            "dps": 92799.12600163773,
+            "se": 358.8585140767617,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 7.958078640513122e-13
+          },
+          {
+            "index": 146,
+            "dps": 86394.74906072898,
+            "se": 334.8143640822412,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 7.958078640513122e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 20,
+        "anchor": 148,
+        "receipts": 2,
+        "deltas": 2,
+        "snapshotPatterns": 3,
+        "vectorSeconds": 0.5064462681766599,
+        "calibrationSeconds": 0.5134139179717749,
+        "reconstructionSeconds": 0.016994347097352147,
+        "answers": [
+          {
+            "index": 148,
+            "dps": 89009.77149125181,
+            "se": 370.70475374019,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 3.979039320256561e-13
+          },
+          {
+            "index": 149,
+            "dps": 88920.44668271394,
+            "se": 370.3785964524457,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": 1.0231815394945443e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 22,
+        "anchor": 151,
+        "receipts": 4,
+        "deltas": 4,
+        "snapshotPatterns": 27,
+        "vectorSeconds": 0.4675831610802561,
+        "calibrationSeconds": 0.43926990195177495,
+        "reconstructionSeconds": 0.025697298115119338,
+        "answers": [
+          {
+            "index": 151,
+            "dps": 88469.87744920561,
+            "se": 328.8422594715792,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -1.2505552149377763e-12
+          },
+          {
+            "index": 152,
+            "dps": 88514.09884519932,
+            "se": 329.0109623162459,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 153,
+            "dps": 92604.88600937268,
+            "se": 343.78897074469006,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -1.3073986337985843e-12
+          },
+          {
+            "index": 154,
+            "dps": 92653.47744793376,
+            "se": 343.93798199133346,
+            "panelError": null,
+            "meanError": 1.0186340659856796e-10,
+            "seError": 2.2737367544323206e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 23,
+        "anchor": 156,
+        "receipts": 5,
+        "deltas": 5,
+        "snapshotPatterns": 31,
+        "vectorSeconds": 0.4430996759328991,
+        "calibrationSeconds": 0.47547133592888713,
+        "reconstructionSeconds": 0.035690885968506336,
+        "answers": [
+          {
+            "index": 156,
+            "dps": 93148.996984032,
+            "se": 391.3927137182622,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -3.410605131648481e-13
+          },
+          {
+            "index": 157,
+            "dps": 91232.6946360097,
+            "se": 383.56125057779957,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -1.5916157281026244e-12
+          },
+          {
+            "index": 158,
+            "dps": 90106.03066494006,
+            "se": 378.81144101853437,
+            "panelError": null,
+            "meanError": -8.731149137020111e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 159,
+            "dps": 90857.00218336625,
+            "se": 381.9584220492271,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -2.2168933355715126e-12
+          },
+          {
+            "index": 160,
+            "dps": 86275.84795524467,
+            "se": 363.2019823391006,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -5.684341886080802e-14
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 24,
+        "anchor": 162,
+        "receipts": 3,
+        "deltas": 3,
+        "snapshotPatterns": 3,
+        "vectorSeconds": 0.44162411894649267,
+        "calibrationSeconds": 0.5326159880496562,
+        "reconstructionSeconds": 0.02484013605862856,
+        "answers": [
+          {
+            "index": 162,
+            "dps": 91649.09032651517,
+            "se": 345.61029724942557,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": -5.684341886080801e-13
+          },
+          {
+            "index": 163,
+            "dps": 91452.77351948692,
+            "se": 344.88665633347284,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -2.8421709430404007e-13
+          },
+          {
+            "index": 164,
+            "dps": 91552.7733448745,
+            "se": 345.2557085011231,
+            "panelError": null,
+            "meanError": -8.731149137020111e-11,
+            "seError": -1.7053025658242404e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 25,
+        "anchor": 166,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 21,
+        "vectorSeconds": 0.4188176628667861,
+        "calibrationSeconds": 0.41962488112039864,
+        "reconstructionSeconds": 0.04398881900124252,
+        "answers": [
+          {
+            "index": 166,
+            "dps": 89554.96464596785,
+            "se": 324.55297373012,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 3.410605131648481e-13
+          },
+          {
+            "index": 167,
+            "dps": 89547.28933087853,
+            "se": 324.529932071357,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 168,
+            "dps": 89503.05012140541,
+            "se": 324.39489598143285,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 1.7053025658242404e-12
+          },
+          {
+            "index": 169,
+            "dps": 88044.90801356133,
+            "se": 319.16300122256484,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -1.4210854715202004e-12
+          },
+          {
+            "index": 170,
+            "dps": 87637.82930396685,
+            "se": 317.7319782286304,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -6.252776074688882e-13
+          },
+          {
+            "index": 171,
+            "dps": 87650.43041995609,
+            "se": 317.79291080995785,
+            "panelError": null,
+            "meanError": 8.731149137020111e-11,
+            "seError": 1.7053025658242404e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 26,
+        "anchor": 173,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 34,
+        "vectorSeconds": 0.41875054594129324,
+        "calibrationSeconds": 0.5772122140042484,
+        "reconstructionSeconds": 0.05281673395074904,
+        "answers": [
+          {
+            "index": 173,
+            "dps": 83991.58225948288,
+            "se": 321.471938970442,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 9.663381206337363e-13
+          },
+          {
+            "index": 174,
+            "dps": 86673.4748975009,
+            "se": 331.4309318739546,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 3.410605131648481e-13
+          },
+          {
+            "index": 175,
+            "dps": 87052.07951078488,
+            "se": 332.8672830830465,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": -5.115907697472721e-13
+          },
+          {
+            "index": 176,
+            "dps": 83337.55099701408,
+            "se": 319.16570010845544,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": -6.821210263296962e-13
+          },
+          {
+            "index": 177,
+            "dps": 94376.70824400733,
+            "se": 359.9830894756218,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": 1.7053025658242404e-13
+          },
+          {
+            "index": 178,
+            "dps": 85996.95843827422,
+            "se": 329.03890592211906,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -5.684341886080801e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 27,
+        "anchor": 180,
+        "receipts": 6,
+        "deltas": 6,
+        "snapshotPatterns": 26,
+        "vectorSeconds": 0.5252519058994949,
+        "calibrationSeconds": 0.5899361087940633,
+        "reconstructionSeconds": 0.04627588717266917,
+        "answers": [
+          {
+            "index": 180,
+            "dps": 87848.9061343145,
+            "se": 390.42619988051047,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 1.2505552149377763e-12
+          },
+          {
+            "index": 181,
+            "dps": 91557.29496458077,
+            "se": 406.78549666656386,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -5.684341886080801e-13
+          },
+          {
+            "index": 182,
+            "dps": 88069.99050610344,
+            "se": 391.5310445650934,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 7.389644451905042e-13
+          },
+          {
+            "index": 183,
+            "dps": 91274.0431729036,
+            "se": 405.56156888010554,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 184,
+            "dps": 87795.09123827082,
+            "se": 390.18144664571696,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.7053025658242404e-13
+          },
+          {
+            "index": 185,
+            "dps": 88048.0253987112,
+            "se": 391.36340083967514,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 1.7053025658242404e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 28,
+        "anchor": 187,
+        "receipts": 3,
+        "deltas": 3,
+        "snapshotPatterns": 8,
+        "vectorSeconds": 0.5248849540948868,
+        "calibrationSeconds": 0.5237400732003152,
+        "reconstructionSeconds": 0.021931328810751438,
+        "answers": [
+          {
+            "index": 187,
+            "dps": 95239.71654695306,
+            "se": 363.9094803704303,
+            "panelError": null,
+            "meanError": 8.731149137020111e-11,
+            "seError": 9.094947017729282e-13
+          },
+          {
+            "index": 188,
+            "dps": 93232.5694531558,
+            "se": 356.4010975592422,
+            "panelError": null,
+            "meanError": 4.3655745685100555e-11,
+            "seError": 7.958078640513122e-13
+          },
+          {
+            "index": 189,
+            "dps": 95239.68621882958,
+            "se": 363.9098656813991,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 9.663381206337363e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 29,
+        "anchor": 191,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 32,
+        "vectorSeconds": 0.5602126540616155,
+        "calibrationSeconds": 0.47765300795435905,
+        "reconstructionSeconds": 0.05671257805079222,
+        "answers": [
+          {
+            "index": 191,
+            "dps": 88276.15125823862,
+            "se": 311.14471408957723,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": 0.0
+          },
+          {
+            "index": 192,
+            "dps": 83517.96516783409,
+            "se": 294.81770456436095,
+            "panelError": null,
+            "meanError": -5.820766091346741e-11,
+            "seError": 1.1937117960769683e-12
+          },
+          {
+            "index": 193,
+            "dps": 85415.1960546763,
+            "se": 301.44993366420863,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -1.1368683772161603e-13
+          },
+          {
+            "index": 194,
+            "dps": 87863.33287351309,
+            "se": 309.60486824100934,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": 4.547473508864641e-13
+          },
+          {
+            "index": 195,
+            "dps": 95645.0214082156,
+            "se": 336.2964865026161,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.1368683772161603e-13
+          },
+          {
+            "index": 196,
+            "dps": 95763.9016487069,
+            "se": 336.7128252456931,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 0.0
+          },
+          {
+            "index": 197,
+            "dps": 94690.57654598504,
+            "se": 333.20120483673173,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 6.252776074688882e-13
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 30,
+        "anchor": 199,
+        "receipts": 5,
+        "deltas": 5,
+        "snapshotPatterns": 33,
+        "vectorSeconds": 0.5094105950556695,
+        "calibrationSeconds": 0.5550339440815151,
+        "reconstructionSeconds": 0.04010753217153251,
+        "answers": [
+          {
+            "index": 199,
+            "dps": 93707.86928977499,
+            "se": 375.4826202779734,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -1.7053025658242404e-12
+          },
+          {
+            "index": 200,
+            "dps": 88004.00853743374,
+            "se": 353.21002225844785,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 8.526512829121202e-13
+          },
+          {
+            "index": 201,
+            "dps": 88522.2312315813,
+            "se": 355.1493034683817,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": 2.2737367544323206e-13
+          },
+          {
+            "index": 202,
+            "dps": 88470.43062354419,
+            "se": 355.04463641088824,
+            "panelError": null,
+            "meanError": -1.4551915228366852e-11,
+            "seError": -3.979039320256561e-13
+          },
+          {
+            "index": 203,
+            "dps": 90571.58099317919,
+            "se": 363.2375853728259,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": 1.4779288903810084e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 31,
+        "anchor": 205,
+        "receipts": 7,
+        "deltas": 7,
+        "snapshotPatterns": 35,
+        "vectorSeconds": 0.5066144128795713,
+        "calibrationSeconds": 0.5407320358790457,
+        "reconstructionSeconds": 0.06851700297556818,
+        "answers": [
+          {
+            "index": 205,
+            "dps": 81853.58021375016,
+            "se": 317.42612232813923,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": -2.2737367544323206e-13
+          },
+          {
+            "index": 206,
+            "dps": 82569.70037623846,
+            "se": 320.1171340625401,
+            "panelError": null,
+            "meanError": 0.0,
+            "seError": -9.663381206337363e-13
+          },
+          {
+            "index": 207,
+            "dps": 84965.0935506184,
+            "se": 329.2095222846201,
+            "panelError": null,
+            "meanError": 7.275957614183426e-11,
+            "seError": 3.979039320256561e-13
+          },
+          {
+            "index": 208,
+            "dps": 92212.75070562694,
+            "se": 356.25803260783135,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": -1.1368683772161603e-12
+          },
+          {
+            "index": 209,
+            "dps": 89599.68059595588,
+            "se": 346.64485080894127,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": -8.526512829121202e-13
+          },
+          {
+            "index": 210,
+            "dps": 83299.48095471202,
+            "se": 322.9003283127132,
+            "panelError": null,
+            "meanError": 1.4551915228366852e-11,
+            "seError": -7.958078640513122e-13
+          },
+          {
+            "index": 211,
+            "dps": 86332.15158610731,
+            "se": 334.276669059842,
+            "panelError": null,
+            "meanError": 5.820766091346741e-11,
+            "seError": 1.1937117960769683e-12
+          }
+        ]
+      },
+      {
+        "seed": 31459,
+        "group": 32,
+        "anchor": 213,
+        "receipts": 3,
+        "deltas": 3,
+        "snapshotPatterns": 21,
+        "vectorSeconds": 0.49206925206817687,
+        "calibrationSeconds": 0.5741477150004357,
+        "reconstructionSeconds": 0.02816069801338017,
+        "answers": [
+          {
+            "index": 213,
+            "dps": 83680.19228128983,
+            "se": 342.09725604292953,
+            "panelError": null,
+            "meanError": -4.3655745685100555e-11,
+            "seError": -6.252776074688882e-13
+          },
+          {
+            "index": 214,
+            "dps": 82120.69233109888,
+            "se": 335.9574829268343,
+            "panelError": null,
+            "meanError": 2.9103830456733704e-11,
+            "seError": 1.8189894035458565e-12
+          },
+          {
+            "index": 215,
+            "dps": 90725.86403979498,
+            "se": 370.1653703921471,
+            "panelError": null,
+            "meanError": -2.9103830456733704e-11,
+            "seError": 7.958078640513122e-13
+          }
+        ]
+      }
+    ]
+  }
+]

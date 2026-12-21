@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "label": "Wowhead · 18,96%",
+      "observed": {
+        "npc": 10506,
+        "item": 13960,
+        "provider": "Wowhead",
+        "percent": 18.96,
+        "href": "https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+        "minutesForTen": 52.7,
+        "minutesForTwenty": 105.5
+      },
+      "estimate": "в среднем 52,7 мин",
+      "image": "wowhead-ru-390.png"
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "label": "Wowhead · 18,96%",
+      "observed": {
+        "npc": 10506,
+        "item": 13960,
+        "provider": "Wowhead",
+        "percent": 18.96,
+        "href": "https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+        "minutesForTen": 52.7,
+        "minutesForTwenty": 105.5
+      },
+      "estimate": "в среднем 52,7 мин",
+      "image": "wowhead-ru-1440.png"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "label": "Wowhead · 18.96%",
+      "observed": {
+        "npc": 10506,
+        "item": 13960,
+        "provider": "Wowhead",
+        "percent": 18.96,
+        "href": "https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+        "minutesForTen": 52.7,
+        "minutesForTwenty": 105.5
+      },
+      "estimate": "about 52.7 min",
+      "image": "wowhead-en-390.png"
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "label": "Wowhead · 18.96%",
+      "observed": {
+        "npc": 10506,
+        "item": 13960,
+        "provider": "Wowhead",
+        "percent": 18.96,
+        "href": "https://www.wowhead.com/forever/item=13960/heart-of-the-fiend",
+        "minutesForTen": 52.7,
+        "minutesForTwenty": 105.5
+      },
+      "estimate": "about 52.7 min",
+      "image": "wowhead-en-1440.png"
+    }
+  ],
+  "item": 13960,
+  "npc": 10506,
+  "withoutCookieHTTP": 403,
+  "foreignGuestHTTP": 404
+}

@@ -1,0 +1,30 @@
+{
+  "targetType": 3,
+  "bonusActive": false,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "hunter-marksmanship",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 265.5853742134145,
+  "dps": 265.51566040803806,
+  "gain": -0.06971380537648406,
+  "standardError": 0.48087940798200784,
+  "changes": {
+    "head": 274609
+  },
+  "controlLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "head"
+  ]
+}

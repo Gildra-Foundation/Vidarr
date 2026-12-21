@@ -1,0 +1,356 @@
+{
+  "engine": "23531295509a45365c45538c209a764583879d9b",
+  "binary": "969645547806ef7b24d28b339eeaa2d17e3aa2c03972f3da5d28d53676b9304f",
+  "rows": [
+    {
+      "spec": 268,
+      "itemId": 0,
+      "slot": null,
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19755.245667584044,
+          "dtpsStandardError": 58.283320192325604,
+          "deaths": 0,
+          "healing": 19515.144193703833,
+          "absorption": 6550.750475299595
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8168.287643427274,
+          "dtpsStandardError": 41.282619129759475,
+          "deaths": 0,
+          "healing": 8791.112166923787,
+          "absorption": 2780.8104442498125
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 159327,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 20075.70597816716,
+          "dtpsStandardError": 60.021602606096344,
+          "deaths": 0,
+          "healing": 19844.029890903632,
+          "absorption": 6445.959089758177
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8176.27933768557,
+          "dtpsStandardError": 42.35612959707893,
+          "deaths": 0,
+          "healing": 8793.137619826608,
+          "absorption": 2799.967625639439
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 251135,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19767.760892359907,
+          "dtpsStandardError": 60.90118854913544,
+          "deaths": 0,
+          "healing": 19707.10616562894,
+          "absorption": 6587.905782739723
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8170.513025862913,
+          "dtpsStandardError": 40.945336980279954,
+          "deaths": 0,
+          "healing": 8821.69218141115,
+          "absorption": 2821.7911715034943
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 251153,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19495.056518956524,
+          "dtpsStandardError": 56.93043212339765,
+          "deaths": 0,
+          "healing": 19452.451270772144,
+          "absorption": 6808.156579063362
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8093.148007090329,
+          "dtpsStandardError": 40.3892513292881,
+          "deaths": 0,
+          "healing": 8737.283867304199,
+          "absorption": 2913.359289073606
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 251183,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19958.155738794507,
+          "dtpsStandardError": 57.1451564905499,
+          "deaths": 0,
+          "healing": 19681.12462759804,
+          "absorption": 6513.888034554292
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8195.587368862256,
+          "dtpsStandardError": 41.38398005535405,
+          "deaths": 0,
+          "healing": 8844.114643852154,
+          "absorption": 2817.8158356569347
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 268240,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19950.50605926224,
+          "dtpsStandardError": 56.60684026531083,
+          "deaths": 0,
+          "healing": 19963.453198579813,
+          "absorption": 6420.300021793425
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8314.259006260494,
+          "dtpsStandardError": 41.33044381577228,
+          "deaths": 0,
+          "healing": 8973.92912273373,
+          "absorption": 2805.9274344592654
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 268261,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19848.86289577285,
+          "dtpsStandardError": 54.919921990499454,
+          "deaths": 0,
+          "healing": 19843.948827056094,
+          "absorption": 6608.577753066092
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 8237.237798396378,
+          "dtpsStandardError": 41.59658494626282,
+          "deaths": 0,
+          "healing": 8892.860660762493,
+          "absorption": 2884.6350943888756
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 0,
+      "slot": null,
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25925.50355514021,
+          "dtpsStandardError": 21.89429051444528,
+          "deaths": 0,
+          "healing": 25618.8190698351,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16818.596024527684,
+          "dtpsStandardError": 44.58904940812505,
+          "deaths": 0,
+          "healing": 16741.437192809335,
+          "absorption": 0.0
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 159327,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26057.403550016636,
+          "dtpsStandardError": 20.907573737353033,
+          "deaths": 0,
+          "healing": 25832.113590613735,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16408.383347525225,
+          "dtpsStandardError": 43.329291961416594,
+          "deaths": 0,
+          "healing": 16349.089230271871,
+          "absorption": 0.0
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 251135,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25945.275671518975,
+          "dtpsStandardError": 21.278820872497672,
+          "deaths": 0,
+          "healing": 25679.017272306915,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16594.43026774238,
+          "dtpsStandardError": 43.39464620044011,
+          "deaths": 0,
+          "healing": 16547.59770740672,
+          "absorption": 0.0
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 251153,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25934.79313737449,
+          "dtpsStandardError": 19.46612293477374,
+          "deaths": 0,
+          "healing": 25644.20231719677,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16723.62409501191,
+          "dtpsStandardError": 43.9128765153058,
+          "deaths": 0,
+          "healing": 16679.8667906055,
+          "absorption": 0.0
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 251183,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26051.179269885586,
+          "dtpsStandardError": 22.00042463845152,
+          "deaths": 0,
+          "healing": 25745.88114686726,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16513.021734479706,
+          "dtpsStandardError": 41.09747357931696,
+          "deaths": 0,
+          "healing": 16451.962241193272,
+          "absorption": 0.0
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 268240,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25994.40198452362,
+          "dtpsStandardError": 21.59189738028994,
+          "deaths": 0,
+          "healing": 25704.901192101406,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16601.58525687919,
+          "dtpsStandardError": 44.32171623546816,
+          "deaths": 0,
+          "healing": 16487.29809781908,
+          "absorption": 0.0
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 268261,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26166.13460225544,
+          "dtpsStandardError": 22.426079990049463,
+          "deaths": 0,
+          "healing": 25907.986586686602,
+          "absorption": 0.0
+        },
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 16502.138242185312,
+          "dtpsStandardError": 45.79676109793202,
+          "deaths": 0,
+          "healing": 16428.158948193166,
+          "absorption": 0.0
+        }
+      ]
+    }
+  ]
+}

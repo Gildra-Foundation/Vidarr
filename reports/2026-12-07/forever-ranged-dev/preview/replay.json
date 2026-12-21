@@ -1,0 +1,225 @@
+[
+  {
+    "case": "mage",
+    "spec": "mage-fire",
+    "gain": 8.924219376233863,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 254.11711155819657,
+      "dps": 259.0539136196171,
+      "gain": 4.936802061420551,
+      "standardError": 0.11181925911129097,
+      "changes": {
+        "ranged": 13938
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "case": "priest",
+    "spec": "priest-shadow",
+    "gain": 4.5725978273896395,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 412.04316155083444,
+      "dps": 415.2367308348331,
+      "gain": 3.1935692839986616,
+      "standardError": 0.003618431629186116,
+      "changes": {
+        "ranged": 18301
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "case": "rogue",
+    "spec": "rogue-combat",
+    "gain": 1.0429067298538672,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 334.3658121892528,
+      "gain": 0.9951203365383526,
+      "standardError": 0.0018385784659846322,
+      "changes": {
+        "ranged": 285292
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "case": "warrior",
+    "spec": "warrior-fury",
+    "gain": 1.5377623486967007,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 301.73311678113805,
+      "dps": 302.8967914552334,
+      "gain": 1.1636746740953339,
+      "standardError": 0.0031160525472716635,
+      "changes": {
+        "ranged": 274160
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "case": "warlock",
+    "spec": "warlock-destruction",
+    "gain": 5.221385025030493,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warlock-destruction",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 294.6647723832931,
+      "dps": 295.9335620976023,
+      "gain": 1.268789714309239,
+      "standardError": 0.24321102058703836,
+      "changes": {
+        "ranged": 276735
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "case": "resist",
+    "spec": "mage-fire",
+    "gain": 0.0,
+    "native": {}
+  },
+  {
+    "case": "hunter",
+    "spec": "hunter-marksmanship",
+    "gain": 0.0,
+    "native": {}
+  },
+  {
+    "case": "armor",
+    "spec": "rogue-combat",
+    "gain": 0.6952711532359139,
+    "native": {
+      "unsupported": true
+    }
+  }
+]

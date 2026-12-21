@@ -1,0 +1,27 @@
+{
+  "id": 14024,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "4bade2effeabc68851db19321a56cecb9e24e36d9889b553c1d7702e5117e2d4",
+  "request": "1482003fe9a43433373dd5379af915d4d2e51edd76fa64d671e4baf577f9a5c8",
+  "sources": [
+    [
+      "scholomance",
+      10506
+    ]
+  ],
+  "effects": [
+    19755
+  ],
+  "samples": 750,
+  "primary": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "stripped": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "primaryDps": 486.60633012901343,
+  "hits": 56523,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

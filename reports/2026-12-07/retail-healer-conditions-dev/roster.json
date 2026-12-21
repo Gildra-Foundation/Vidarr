@@ -1,0 +1,595 @@
+{
+  "build": "12.1.7.71319",
+  "engine": "2353129",
+  "calibration": false,
+  "profiles": [
+    {
+      "spec": 65,
+      "spell": 183997,
+      "coefficient": 1.5,
+      "rating": 1278,
+      "measured": 41.673912,
+      "calculated": 41.67391304347826,
+      "total": 67.17391,
+      "nonRatingComponent": 25.499998,
+      "swaps": [
+        {
+          "item": 273777,
+          "old": 244766,
+          "slot": "FEET",
+          "ratingDelta": -121,
+          "contributionDelta": -3.9456521739130435
+        },
+        {
+          "item": 273781,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -4.793478260869565
+        },
+        {
+          "item": 251173,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -4.793478260869565
+        },
+        {
+          "item": 251133,
+          "old": 244742,
+          "slot": "WRIST",
+          "ratingDelta": -91,
+          "contributionDelta": -2.967391304347826
+        },
+        {
+          "item": 251142,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": 95,
+          "contributionDelta": 3.097826086956522
+        },
+        {
+          "item": 193728,
+          "old": 244766,
+          "slot": "FEET",
+          "ratingDelta": -73,
+          "contributionDelta": -2.380434782608696
+        },
+        {
+          "item": 159425,
+          "old": 244742,
+          "slot": "WRIST",
+          "ratingDelta": -91,
+          "contributionDelta": -2.967391304347826
+        },
+        {
+          "item": 268239,
+          "old": 244742,
+          "slot": "WRIST",
+          "ratingDelta": -21,
+          "contributionDelta": -0.6847826086956522
+        },
+        {
+          "item": 268245,
+          "old": 244766,
+          "slot": "FEET",
+          "ratingDelta": -121,
+          "contributionDelta": -3.9456521739130435
+        },
+        {
+          "item": 268260,
+          "old": 244766,
+          "slot": "FEET",
+          "ratingDelta": -27,
+          "contributionDelta": -0.8804347826086957
+        },
+        {
+          "item": 251234,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -21,
+          "contributionDelta": -0.6847826086956522
+        }
+      ]
+    },
+    {
+      "spec": 105,
+      "spell": 77495,
+      "coefficient": 1.311,
+      "rating": 1054,
+      "measured": 30.039,
+      "calculated": 30.039,
+      "total": 40.527,
+      "nonRatingComponent": 10.488,
+      "swaps": [
+        {
+          "item": 273781,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -4.1895
+        },
+        {
+          "item": 251173,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -4.1895
+        },
+        {
+          "item": 251153,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -1.7385
+        },
+        {
+          "item": 251135,
+          "old": 244560,
+          "slot": "WRIST",
+          "ratingDelta": -46,
+          "contributionDelta": -1.311
+        },
+        {
+          "item": 159327,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -4,
+          "contributionDelta": -0.114
+        },
+        {
+          "item": 251183,
+          "old": 244560,
+          "slot": "WRIST",
+          "ratingDelta": -10,
+          "contributionDelta": -0.285
+        },
+        {
+          "item": 268247,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -1.7385
+        },
+        {
+          "item": 268240,
+          "old": 244560,
+          "slot": "WRIST",
+          "ratingDelta": -46,
+          "contributionDelta": -1.311
+        },
+        {
+          "item": 268261,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -1.7385
+        },
+        {
+          "item": 251234,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -21,
+          "contributionDelta": -0.5985
+        }
+      ]
+    },
+    {
+      "spec": 256,
+      "spell": 271534,
+      "coefficient": 1.35,
+      "rating": 1133,
+      "measured": 33.251087,
+      "calculated": 33.25108695652174,
+      "total": 44.051083,
+      "nonRatingComponent": 10.799996,
+      "swaps": [
+        {
+          "item": 273781,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -155,
+          "contributionDelta": -4.548913043478261
+        },
+        {
+          "item": 251154,
+          "old": 239677,
+          "slot": "WRIST",
+          "ratingDelta": -9,
+          "contributionDelta": -0.26413043478260867
+        },
+        {
+          "item": 251173,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -155,
+          "contributionDelta": -4.548913043478261
+        },
+        {
+          "item": 251137,
+          "old": 239684,
+          "slot": "FEET",
+          "ratingDelta": 25,
+          "contributionDelta": 0.7336956521739131
+        },
+        {
+          "item": 251127,
+          "old": 239677,
+          "slot": "WRIST",
+          "ratingDelta": -47,
+          "contributionDelta": -1.3793478260869565
+        },
+        {
+          "item": 159259,
+          "old": 239684,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -1.7902173913043478
+        },
+        {
+          "item": 159263,
+          "old": 239677,
+          "slot": "WRIST",
+          "ratingDelta": -47,
+          "contributionDelta": -1.3793478260869565
+        },
+        {
+          "item": 268218,
+          "old": 239684,
+          "slot": "FEET",
+          "ratingDelta": -20,
+          "contributionDelta": -0.5869565217391305
+        },
+        {
+          "item": 268255,
+          "old": 239684,
+          "slot": "FEET",
+          "ratingDelta": -15,
+          "contributionDelta": -0.44021739130434784
+        },
+        {
+          "item": 268228,
+          "old": 239677,
+          "slot": "WRIST",
+          "ratingDelta": 19,
+          "contributionDelta": 0.5576086956521739
+        },
+        {
+          "item": 251219,
+          "old": 239684,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -1.7902173913043478
+        },
+        {
+          "item": 251234,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -29,
+          "contributionDelta": -0.8510869565217392
+        }
+      ]
+    },
+    {
+      "spec": 257,
+      "spell": 77485,
+      "coefficient": 0.908437,
+      "rating": 918,
+      "measured": 18.129244,
+      "calculated": 18.129242739130436,
+      "total": 25.39674,
+      "nonRatingComponent": 7.267496,
+      "swaps": [
+        {
+          "item": 273781,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -2.9030486739130437
+        },
+        {
+          "item": 251173,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -2.9030486739130437
+        },
+        {
+          "item": 251154,
+          "old": 270644,
+          "slot": "WRIST",
+          "ratingDelta": 38,
+          "contributionDelta": 0.7504479565217391
+        },
+        {
+          "item": 251127,
+          "old": 270644,
+          "slot": "WRIST",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 251137,
+          "old": 270632,
+          "slot": "FEET",
+          "ratingDelta": 50,
+          "contributionDelta": 0.9874315217391304
+        },
+        {
+          "item": 159259,
+          "old": 270632,
+          "slot": "FEET",
+          "ratingDelta": -36,
+          "contributionDelta": -0.710950695652174
+        },
+        {
+          "item": 159263,
+          "old": 270644,
+          "slot": "WRIST",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 268218,
+          "old": 270632,
+          "slot": "FEET",
+          "ratingDelta": 5,
+          "contributionDelta": 0.09874315217391304
+        },
+        {
+          "item": 268255,
+          "old": 270632,
+          "slot": "FEET",
+          "ratingDelta": 10,
+          "contributionDelta": 0.19748630434782607
+        },
+        {
+          "item": 251234,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -21,
+          "contributionDelta": -0.4147212391304348
+        },
+        {
+          "item": 251219,
+          "old": 270632,
+          "slot": "FEET",
+          "ratingDelta": -36,
+          "contributionDelta": -0.710950695652174
+        }
+      ]
+    },
+    {
+      "spec": 264,
+      "spell": 77226,
+      "coefficient": 3.0,
+      "rating": 914,
+      "measured": 59.608696,
+      "calculated": 59.608695652173914,
+      "total": 92.608696,
+      "nonRatingComponent": 33.0,
+      "swaps": [
+        {
+          "item": 273781,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -9.58695652173913
+        },
+        {
+          "item": 273775,
+          "old": 244568,
+          "slot": "WRIST",
+          "ratingDelta": 10,
+          "contributionDelta": 0.6521739130434783
+        },
+        {
+          "item": 251173,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -9.58695652173913
+        },
+        {
+          "item": 251145,
+          "old": 270760,
+          "slot": "FEET",
+          "ratingDelta": -46,
+          "contributionDelta": -3.0
+        },
+        {
+          "item": 251125,
+          "old": 270760,
+          "slot": "FEET",
+          "ratingDelta": -46,
+          "contributionDelta": -3.0
+        },
+        {
+          "item": 159380,
+          "old": 244568,
+          "slot": "WRIST",
+          "ratingDelta": -46,
+          "contributionDelta": -3.0
+        },
+        {
+          "item": 159388,
+          "old": 270760,
+          "slot": "FEET",
+          "ratingDelta": 31,
+          "contributionDelta": 2.0217391304347827
+        },
+        {
+          "item": 251200,
+          "old": 244568,
+          "slot": "WRIST",
+          "ratingDelta": -46,
+          "contributionDelta": -3.0
+        },
+        {
+          "item": 268233,
+          "old": 270760,
+          "slot": "FEET",
+          "ratingDelta": 48,
+          "contributionDelta": 3.130434782608696
+        },
+        {
+          "item": 268258,
+          "old": 270760,
+          "slot": "FEET",
+          "ratingDelta": -1,
+          "contributionDelta": -0.06521739130434782
+        },
+        {
+          "item": 251234,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -21,
+          "contributionDelta": -1.3695652173913044
+        }
+      ]
+    },
+    {
+      "spec": 270,
+      "spell": 117907,
+      "coefficient": 31.185,
+      "rating": 922,
+      "measured": 625.05585,
+      "calculated": 625.0558695652173,
+      "total": 874.5358,
+      "nonRatingComponent": 249.47995,
+      "swaps": [
+        {
+          "item": 273781,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -99.65641304347827
+        },
+        {
+          "item": 251173,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -147,
+          "contributionDelta": -99.65641304347827
+        },
+        {
+          "item": 251153,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -41.35402173913044
+        },
+        {
+          "item": 251135,
+          "old": 244560,
+          "slot": "WRIST",
+          "ratingDelta": -46,
+          "contributionDelta": -31.185
+        },
+        {
+          "item": 159327,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -4,
+          "contributionDelta": -2.7117391304347827
+        },
+        {
+          "item": 251183,
+          "old": 244560,
+          "slot": "WRIST",
+          "ratingDelta": -10,
+          "contributionDelta": -6.779347826086957
+        },
+        {
+          "item": 268247,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -41.35402173913044
+        },
+        {
+          "item": 268240,
+          "old": 244560,
+          "slot": "WRIST",
+          "ratingDelta": -46,
+          "contributionDelta": -31.185
+        },
+        {
+          "item": 268261,
+          "old": 244553,
+          "slot": "FEET",
+          "ratingDelta": -61,
+          "contributionDelta": -41.35402173913044
+        },
+        {
+          "item": 251234,
+          "old": 240952,
+          "slot": "NECK",
+          "ratingDelta": -21,
+          "contributionDelta": -14.236630434782608
+        }
+      ]
+    },
+    {
+      "spec": 1468,
+      "spell": 363510,
+      "coefficient": 1.8,
+      "rating": 221,
+      "measured": 8.647826,
+      "calculated": 8.647826086956522,
+      "total": 24.847826,
+      "nonRatingComponent": 16.2,
+      "swaps": [
+        {
+          "item": 273781,
+          "old": 270587,
+          "slot": "NECK",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 251145,
+          "old": 270727,
+          "slot": "FEET",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 251173,
+          "old": 270587,
+          "slot": "NECK",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 251125,
+          "old": 270727,
+          "slot": "FEET",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 159380,
+          "old": 270740,
+          "slot": "WRIST",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 251200,
+          "old": 270740,
+          "slot": "WRIST",
+          "ratingDelta": 0,
+          "contributionDelta": 0.0
+        },
+        {
+          "item": 268258,
+          "old": 270727,
+          "slot": "FEET",
+          "ratingDelta": 45,
+          "contributionDelta": 1.7608695652173914
+        }
+      ]
+    }
+  ]
+}

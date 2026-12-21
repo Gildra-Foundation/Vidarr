@@ -1,0 +1,1202 @@
+{
+  "scope": "Local pinned real SimC, two native processes where specified. Four Eversong physical listings, three stocked gem SKUs, two ring slots and 10,000 gold. Counts of candidate/precise profiles are independent measurements; results are not a whole-auction speedup.",
+  "commits": [
+    "daaffee69e",
+    "d000b59007"
+  ],
+  "coldExhaustiveFinalistFightAB": [
+    {
+      "version": "before",
+      "seed": 31459,
+      "nativeCalls": 27,
+      "wallSeconds": 41.8539825072512
+    },
+    {
+      "version": "after",
+      "seed": 31459,
+      "nativeCalls": 15,
+      "wallSeconds": 26.15004035597667
+    },
+    {
+      "version": "after",
+      "seed": 4862137,
+      "nativeCalls": 15,
+      "wallSeconds": 26.160601941868663
+    },
+    {
+      "version": "before",
+      "seed": 4862137,
+      "nativeCalls": 27,
+      "wallSeconds": 48.037421393208206
+    }
+  ],
+  "oracleChecks": "All 53 physical purchases scored independently at 100 and 750 for both seeds; equality verified for every 750 group member (mean and standard error). Every compact group kept the lowest price, then smallest original receipt key. Both published objectives, slots and receipts verified through shopping selectors on exhaustive prototypes.",
+  "exactPrototypes": [
+    {
+      "label": "compact-first",
+      "seed": 31459,
+      "rawReceipts": 53,
+      "actualProfiles": 30,
+      "elapsedSeconds": 36.10014023200001,
+      "preciseConfigurations": 15,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 172336.26731993665,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          1207977460,
+          null
+        ],
+        "gems": [
+          130215,
+          0
+        ],
+        "price": 30051800,
+        "mean": 165147.99998512628,
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    },
+    {
+      "label": "compact-second",
+      "seed": 4862137,
+      "rawReceipts": 53,
+      "actualProfiles": 30,
+      "elapsedSeconds": 45.159619934000006,
+      "preciseConfigurations": 15,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 171917.3695101903,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          null,
+          1207977460
+        ],
+        "gems": [
+          0,
+          22459
+        ],
+        "price": 30030000,
+        "mean": 165055.3898606672,
+        "key": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    },
+    {
+      "label": "fixed-batch-second",
+      "seed": 4862137,
+      "rawReceipts": 53,
+      "actualProfiles": 30,
+      "elapsedSeconds": 31.879147936,
+      "preciseConfigurations": 15,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 171917.3695101903,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          null,
+          1207977460
+        ],
+        "gems": [
+          0,
+          22459
+        ],
+        "price": 30030000,
+        "mean": 165055.3898606672,
+        "key": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    },
+    {
+      "label": "fixed-batch-first",
+      "seed": 31459,
+      "rawReceipts": 53,
+      "actualProfiles": 30,
+      "elapsedSeconds": 34.536006453999995,
+      "preciseConfigurations": 15,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 172336.26731993665,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          1207977460,
+          null
+        ],
+        "gems": [
+          130215,
+          0
+        ],
+        "price": 30051800,
+        "mean": 165147.99998512628,
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    }
+  ],
+  "representatives": [
+    {
+      "label": "compact-first",
+      "classes": 15,
+      "raw": 53,
+      "cheapestReceiptAndTieChecks": 15
+    },
+    {
+      "label": "branched-first",
+      "classes": 15,
+      "raw": 53,
+      "cheapestReceiptAndTieChecks": 15
+    },
+    {
+      "label": "batch-first",
+      "classes": 15,
+      "raw": 53,
+      "cheapestReceiptAndTieChecks": 15
+    },
+    {
+      "label": "compact-second",
+      "classes": 15,
+      "raw": 53,
+      "cheapestReceiptAndTieChecks": 15
+    },
+    {
+      "label": "branched-second",
+      "classes": 15,
+      "raw": 53,
+      "cheapestReceiptAndTieChecks": 15
+    },
+    {
+      "label": "batch-second",
+      "classes": 15,
+      "raw": 53,
+      "cheapestReceiptAndTieChecks": 15
+    }
+  ],
+  "finalistBatchComparison": [
+    {
+      "label": "batch-second",
+      "status": "completed",
+      "wallSeconds": 31.470380495999997,
+      "nativeProfiles": 30,
+      "profilesByPrecision": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 12,
+        "auction-finalist": 5
+      },
+      "finalistBatchSizes": [
+        1,
+        4,
+        4,
+        1,
+        5
+      ],
+      "value": {
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e",
+        "mean": 165147.99998512628,
+        "iterations": 750,
+        "costCopper": 30051800,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              130215
+            ]
+          }
+        ]
+      },
+      "dps": {
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158",
+        "mean": 171917.3695101903,
+        "iterations": 750,
+        "costCopper": 60000000,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              0
+            ]
+          },
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              0
+            ]
+          }
+        ]
+      },
+      "stages": {
+        "variants": 226,
+        "checkpoint": 309,
+        "assembly": 558,
+        "enhancements": 28443
+      }
+    },
+    {
+      "label": "fixed-batch-first",
+      "status": "completed",
+      "wallSeconds": 34.536006453999995,
+      "nativeProfiles": 30,
+      "profilesByPrecision": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 12,
+        "auction-finalist": 5
+      },
+      "finalistBatchSizes": [
+        1,
+        4,
+        4,
+        1,
+        5
+      ],
+      "value": {
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e",
+        "mean": 165147.99998512628,
+        "iterations": 750,
+        "costCopper": 30051800,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              130215
+            ]
+          }
+        ]
+      },
+      "dps": {
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158",
+        "mean": 172336.26731993665,
+        "iterations": 750,
+        "costCopper": 60000000,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              0
+            ]
+          },
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              0
+            ]
+          }
+        ]
+      },
+      "stages": {
+        "variants": 224,
+        "checkpoint": 243,
+        "assembly": 678,
+        "enhancements": 31240
+      }
+    },
+    {
+      "label": "fixed-batch-second",
+      "status": "completed",
+      "wallSeconds": 31.879147936,
+      "nativeProfiles": 30,
+      "profilesByPrecision": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 12,
+        "auction-finalist": 5
+      },
+      "finalistBatchSizes": [
+        1,
+        4,
+        4,
+        1,
+        5
+      ],
+      "value": {
+        "key": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060",
+        "mean": 165055.3898606672,
+        "iterations": 750,
+        "costCopper": 30030000,
+        "slots": [
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              22459
+            ]
+          }
+        ]
+      },
+      "dps": {
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158",
+        "mean": 171917.3695101903,
+        "iterations": 750,
+        "costCopper": 60000000,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              0
+            ]
+          },
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              0
+            ]
+          }
+        ]
+      },
+      "stages": {
+        "variants": 216,
+        "checkpoint": 189,
+        "assembly": 557,
+        "enhancements": 28966
+      }
+    }
+  ],
+  "earlierSeedFailure": "Unmodified native profilesets reset the seed after parsing the worker input. On seed 4862137, ten of fifteen precise configurations in the widened batch used the default stream and disagreed with standalone. Preserving the explicit global option for worker deterministic profilesets repairs this. Control relink byte-identical to benchmark executable; upstream patch checked against pinned pristine source. Standalone native regression independently passed at 100 and 750 for both seeds.",
+  "normalEndpoint": [
+    {
+      "label": "product-batch-first",
+      "status": "completed",
+      "wallSeconds": 31.673242545999997,
+      "nativeProfiles": 18,
+      "profilesByPrecision": {
+        "auction-candidate": 15,
+        "auction-finalist": 3
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 12,
+        "auction-finalist": 3
+      },
+      "finalistBatchSizes": [
+        1,
+        1,
+        1
+      ],
+      "value": {
+        "key": "3846e7bd2b15422ffc08a67d8c843816d4fcd7eac3c14c9d494c61d1155a485a",
+        "mean": 172535.16348965067,
+        "iterations": 750,
+        "costCopper": 60081800,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              22459
+            ]
+          },
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              130215
+            ]
+          }
+        ]
+      },
+      "dps": {
+        "key": "3846e7bd2b15422ffc08a67d8c843816d4fcd7eac3c14c9d494c61d1155a485a",
+        "mean": 172535.16348965067,
+        "iterations": 750,
+        "costCopper": 60081800,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              22459
+            ]
+          },
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              130215
+            ]
+          }
+        ]
+      },
+      "stages": {
+        "variants": 380,
+        "checkpoint": 605,
+        "assembly": 1201,
+        "enhancements": 25006
+      }
+    },
+    {
+      "label": "product-batch-second",
+      "status": "completed",
+      "wallSeconds": 31.519493955999998,
+      "nativeProfiles": 18,
+      "profilesByPrecision": {
+        "auction-candidate": 15,
+        "auction-finalist": 3
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 12,
+        "auction-finalist": 3
+      },
+      "finalistBatchSizes": [
+        1,
+        1,
+        1
+      ],
+      "value": {
+        "key": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060",
+        "mean": 165055.3898606672,
+        "iterations": 750,
+        "costCopper": 30030000,
+        "slots": [
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              22459
+            ]
+          }
+        ]
+      },
+      "dps": {
+        "key": "3846e7bd2b15422ffc08a67d8c843816d4fcd7eac3c14c9d494c61d1155a485a",
+        "mean": 172138.7237682736,
+        "iterations": 750,
+        "costCopper": 60081800,
+        "slots": [
+          {
+            "slot": "FINGER_1",
+            "gems": [
+              22459
+            ]
+          },
+          {
+            "slot": "FINGER_2",
+            "gems": [
+              130215
+            ]
+          }
+        ]
+      },
+      "stages": {
+        "variants": 721,
+        "checkpoint": 573,
+        "assembly": 1131,
+        "enhancements": 24552
+      }
+    }
+  ],
+  "independentMarkets": [
+    {
+      "realm": "silvermoon",
+      "spec": "Mage_Fire",
+      "seed": 31459,
+      "inputs": 25,
+      "classes": 13,
+      "budgets": [
+        {
+          "budget": 100000000,
+          "raw": 17,
+          "classes": 7,
+          "winners": [
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 74894600,
+              "mean": 221898.96876014635
+            },
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 74894600,
+              "mean": 221898.96876014635
+            }
+          ]
+        },
+        {
+          "budget": 200000000,
+          "raw": 49,
+          "classes": 13,
+          "winners": [
+            {
+              "lots": [
+                1210463336,
+                1210463353
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 149789200,
+              "mean": 230398.3597755196
+            },
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                22459
+              ],
+              "cost": 74924600,
+              "mean": 221932.99016200064
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        },
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        }
+      ]
+    },
+    {
+      "realm": "draenor",
+      "spec": "Death_Knight_Blood",
+      "seed": 4862137,
+      "inputs": 25,
+      "classes": 13,
+      "budgets": [
+        {
+          "budget": 100000000,
+          "raw": 17,
+          "classes": 7,
+          "winners": [
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 88009800,
+              "mean": 123118.28532776312
+            },
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 88009800,
+              "mean": 123118.28532776312
+            }
+          ]
+        },
+        {
+          "budget": 200000000,
+          "raw": 49,
+          "classes": 13,
+          "winners": [
+            {
+              "lots": [
+                1210248447,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 177319600,
+              "mean": 129350.34785069579
+            },
+            {
+              "lots": [
+                1210248447,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 177319600,
+              "mean": 129350.34785069579
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        },
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        }
+      ]
+    }
+  ],
+  "independentMarketMethod": "Two cheapest physical single-unit copies of the stated socketed ring program in each realm archive; the same recorded regional commodity ladders. Scores independent for all 25 different literal native inputs per character/seed. Realm test uses physical slot/lot/gem order as local tie key, Eversong uses original shopping configuration hash.",
+  "full": [
+    {
+      "label": "final-full-equipment",
+      "status": "cancelled",
+      "wallSeconds": 120.24429710400001,
+      "nativeProfiles": 256,
+      "profilesByPrecision": {
+        "auction-candidate": 256,
+        "auction-finalist": 0
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 25,
+        "auction-finalist": 0
+      },
+      "finalistBatchSizes": [],
+      "value": null,
+      "dps": null,
+      "stages": {
+        "checkpoint": 6475,
+        "variants": 20915,
+        "assembly": 82652
+      }
+    },
+    {
+      "label": "final-full-enhanced",
+      "status": "cancelled",
+      "wallSeconds": 120.157646169,
+      "nativeProfiles": 256,
+      "profilesByPrecision": {
+        "auction-candidate": 256,
+        "auction-finalist": 0
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 25,
+        "auction-finalist": 0
+      },
+      "finalistBatchSizes": [],
+      "value": null,
+      "dps": null,
+      "stages": {
+        "checkpoint": 8090,
+        "variants": 21464,
+        "assembly": 79407,
+        "enhancements": 928
+      }
+    }
+  ],
+  "phaseExperiments": [
+    {
+      "label": "compact-full",
+      "status": "cancelled",
+      "wallSeconds": 120.190026673,
+      "nativeProfiles": 304,
+      "profilesByPrecision": {
+        "auction-candidate": 304,
+        "auction-finalist": 0
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 27,
+        "auction-finalist": 0
+      },
+      "finalistBatchSizes": [],
+      "value": null,
+      "dps": null,
+      "stages": {
+        "checkpoint": 7234,
+        "variants": 18033,
+        "assembly": 84613,
+        "enhancements": 681
+      }
+    },
+    {
+      "label": "interleaved-full",
+      "status": "cancelled",
+      "wallSeconds": 120.161642237,
+      "nativeProfiles": 358,
+      "profilesByPrecision": {
+        "auction-candidate": 358,
+        "auction-finalist": 0
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 33,
+        "auction-finalist": 0
+      },
+      "finalistBatchSizes": [],
+      "value": null,
+      "dps": null,
+      "stages": {
+        "checkpoint": 7432,
+        "variants": 16356,
+        "assembly": 86267,
+        "enhancements": 955
+      }
+    },
+    {
+      "label": "priority-full",
+      "status": "cancelled",
+      "wallSeconds": 120.23217898700001,
+      "nativeProfiles": 309,
+      "profilesByPrecision": {
+        "auction-candidate": 309,
+        "auction-finalist": 0
+      },
+      "requestsByPrecision": {
+        "auction-candidate": 37,
+        "auction-finalist": 0
+      },
+      "finalistBatchSizes": [],
+      "value": null,
+      "dps": null,
+      "stages": {
+        "checkpoint": 6425,
+        "variants": 12066,
+        "assembly": 333,
+        "enhancements": 97086
+      }
+    }
+  ],
+  "phaseCheckpoints": {
+    "exact-first": {
+      "bytes": 98529,
+      "selectedSlots": 2,
+      "storedFinalistClasses": 53,
+      "retainedScreeningForActiveEquipment": 0,
+      "equipmentCompleted": 11,
+      "measured750": 53,
+      "enhancementCursor": "25",
+      "source": "2026-11-18T21:23:38Z"
+    },
+    "compact-first": {
+      "bytes": 88032,
+      "selectedSlots": 2,
+      "storedFinalistClasses": 15,
+      "retainedScreeningForActiveEquipment": 0,
+      "equipmentCompleted": 11,
+      "measured750": 15,
+      "enhancementCursor": "25",
+      "source": "2026-11-18T21:23:38Z"
+    },
+    "branched-first": {
+      "bytes": 86602,
+      "selectedSlots": 2,
+      "storedFinalistClasses": 15,
+      "retainedScreeningForActiveEquipment": 0,
+      "equipmentCompleted": 11,
+      "measured750": 15,
+      "enhancementCursor": "25",
+      "source": "2026-11-18T21:23:38Z"
+    },
+    "compact-full": {
+      "bytes": 1626443,
+      "selectedSlots": 16,
+      "storedFinalistClasses": 0,
+      "retainedScreeningForActiveEquipment": 0,
+      "measured750": 0,
+      "source": "2026-11-18T21:23:38Z"
+    },
+    "interleaved-full": {
+      "bytes": 1633033,
+      "selectedSlots": 16,
+      "storedFinalistClasses": 0,
+      "retainedScreeningForActiveEquipment": 0,
+      "equipmentCompleted": 0,
+      "measured750": 0,
+      "enhancementCursor": "0",
+      "source": "2026-11-18T21:23:38Z"
+    },
+    "priority-full": {
+      "bytes": 1758537,
+      "selectedSlots": 16,
+      "storedFinalistClasses": 251,
+      "retainedScreeningForActiveEquipment": 300,
+      "equipmentCompleted": 0,
+      "measured750": 0,
+      "enhancementCursor": "1",
+      "ordinal": "0",
+      "simulatedActiveEquipment": 305,
+      "activeEnhancementOrdinal": "300",
+      "source": "2026-11-18T21:23:38Z"
+    }
+  },
+  "ownedSpace": {
+    "rawDomain": "12005280182245109760",
+    "budgetCopper": 100000000,
+    "all": {
+      "lowerBound": "3291772796601995160",
+      "upperBasketCost": 99554600,
+      "perSlot": [
+        {
+          "slot": "BACK",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "CHEST",
+          "socket": null,
+          "choices": 9,
+          "priceCeiling": 19290000
+        },
+        {
+          "slot": "FEET",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 7188100
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": 0,
+          "choices": 107,
+          "priceCeiling": 3686400
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": 0,
+          "choices": 107,
+          "priceCeiling": 3686400
+        },
+        {
+          "slot": "HANDS",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2499700
+        },
+        {
+          "slot": "HEAD",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 4189700
+        },
+        {
+          "slot": "LEGS",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 12000000
+        },
+        {
+          "slot": "MAIN_HAND",
+          "socket": null,
+          "choices": 21,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "NECK",
+          "socket": 0,
+          "choices": 109,
+          "priceCeiling": 9990000
+        },
+        {
+          "slot": "OFF_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "SHOULDER",
+          "socket": null,
+          "choices": 43,
+          "priceCeiling": 18000000
+        },
+        {
+          "slot": "WAIST",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "WRIST",
+          "socket": null,
+          "choices": 2,
+          "priceCeiling": 7500
+        }
+      ]
+    },
+    "socketsOnly": {
+      "lowerBound": "1468548",
+      "upperBasketCost": 99499800,
+      "perSlot": [
+        {
+          "slot": "FINGER_1",
+          "socket": 0,
+          "choices": 113,
+          "priceCeiling": 29499800
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": 0,
+          "choices": 114,
+          "priceCeiling": 35000000
+        },
+        {
+          "slot": "NECK",
+          "socket": 0,
+          "choices": 114,
+          "priceCeiling": 35000000
+        }
+      ]
+    },
+    "enchantsOnly": {
+      "lowerBound": "2658210937200",
+      "upperBasketCost": 99467100,
+      "perSlot": [
+        {
+          "slot": "BACK",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "CHEST",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 5391500
+        },
+        {
+          "slot": "FEET",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 7188100
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "HANDS",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2499700
+        },
+        {
+          "slot": "HEAD",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 4189700
+        },
+        {
+          "slot": "LEGS",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 12000000
+        },
+        {
+          "slot": "MAIN_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 5979900
+        },
+        {
+          "slot": "OFF_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "SHOULDER",
+          "socket": null,
+          "choices": 39,
+          "priceCeiling": 10000000
+        },
+        {
+          "slot": "WAIST",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "WRIST",
+          "socket": null,
+          "choices": 3,
+          "priceCeiling": 39999900
+        }
+      ]
+    },
+    "interpretation": "Counts distinct ordered installed item/enchant IDs in prismatic sockets and enchant slots of the unchanged equipped character. No requirement of distinct DPS. Upper marginal uses the maximum number of axes able to consume that SKU, globally sufficient stock, and the sum of per-axis ceilings stays within the actual budget. All new choices have no profession, uniqueness or category requirements."
+  },
+  "ownedFirstPrefix": {
+    "visited": 300,
+    "classes": 251,
+    "initialEquipment": [],
+    "variations": {
+      "CHEST": {
+        "count": 8,
+        "examples": [
+          "[7956,[]]",
+          "[7984,[]]",
+          "[7957,[]]",
+          "[8012,[]]"
+        ]
+      },
+      "FEET": {
+        "count": 6,
+        "examples": [
+          "[7962,[]]",
+          "[7963,[]]",
+          "[8018,[]]",
+          "[8019,[]]"
+        ]
+      },
+      "FINGER_1": {
+        "count": 5,
+        "examples": [
+          "[7964,[{\"index\":0,\"itemId\":115804}]]",
+          "[8022,[{\"index\":0,\"itemId\":115804}]]",
+          "[7994,[{\"index\":0,\"itemId\":115804}]]",
+          "[8020,[{\"index\":0,\"itemId\":115804}]]"
+        ]
+      },
+      "FINGER_2": {
+        "count": 1,
+        "examples": [
+          "[7964,[{\"index\":0,\"itemId\":115804}]]"
+        ]
+      },
+      "HANDS": {
+        "count": 1,
+        "examples": [
+          "[3238,[]]"
+        ]
+      },
+      "HEAD": {
+        "count": 1,
+        "examples": [
+          "[8014,[]]"
+        ]
+      },
+      "LEGS": {
+        "count": 1,
+        "examples": [
+          "[7938,[]]"
+        ]
+      },
+      "MAIN_HAND": {
+        "count": 1,
+        "examples": [
+          "[8008,[]]"
+        ]
+      },
+      "NECK": {
+        "count": 1,
+        "examples": [
+          "[null,[{\"index\":0,\"itemId\":115804}]]"
+        ]
+      },
+      "SHOULDER": {
+        "count": 1,
+        "examples": [
+          "[6685,[]]"
+        ]
+      },
+      "WRIST": {
+        "count": 1,
+        "examples": [
+          "[6222,[]]"
+        ]
+      }
+    }
+  },
+  "continuation": "Compact exhaustive admission was checked at constant prices. The prototype stores an unbounded representative map, does not implement complete reprice/restart invalidation and remains outside the shipped branch. Normal selection still misses a true 750 winner. Interleaving experiments do not mark full-market completion."
+}

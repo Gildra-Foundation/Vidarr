@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+  "mode": "full",
+  "slots": [
+    6
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 802.7421217338751,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Hands",
+        "item": {
+          "id": 13253
+        },
+        "name": "Hands of Power",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Quartermaster Zigris",
+            "npcId": 9736,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 818.3229014949436,
+    "gain": 15.58077976106847,
+    "gainPerGold": null,
+    "gainStandardError": 0.2040488254954548
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 207.58965157673566,
+    "dps": 218.4708178436588,
+    "gain": 10.881166266923161,
+    "standardError": 0.18517066820509398,
+    "changes": {
+      "hands": 13253
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "hands"
+    ]
+  },
+  "scored": 8,
+  "simulationFights": 6000,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 8,
+  "domainSize": "8"
+}

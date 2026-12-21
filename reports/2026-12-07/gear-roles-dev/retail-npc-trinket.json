@@ -1,0 +1,60 @@
+{
+  "basis": "Controlled equipped item quotes on public EU profiles, real DEV variant resolution. Only explicit tank trials are simulations. No personal receipt.",
+  "week": {
+    "killed": [],
+    "startAt": 1796788800000,
+    "resetAt": "2026-12-16T04:00:00.000Z"
+  },
+  "rows": [
+    {
+      "base": 328,
+      "slots": [
+        "TRINKET_2",
+        "TRINKET_1"
+      ],
+      "quote": "# upgrade_levels=5:3:c#3446#10#1:/6:6:c#3446#20#0:",
+      "targets": [
+        {
+          "itemId": 270175,
+          "slot": "TRINKET_2",
+          "level": 331,
+          "bonusIds": [
+            6652,
+            13334,
+            12853
+          ],
+          "upgrade": {
+            "crest": "myth",
+            "cost": 10,
+            "npc": true,
+            "baseCost": 20,
+            "from": 328,
+            "rank": 5
+          },
+          "verification": "variant_verified"
+        },
+        {
+          "itemId": 270175,
+          "slot": "TRINKET_2",
+          "level": 334,
+          "bonusIds": [
+            6652,
+            13334,
+            12854
+          ],
+          "upgrade": {
+            "crest": "myth",
+            "cost": 30,
+            "npc": true,
+            "baseCost": 40,
+            "from": 328,
+            "rank": 6
+          },
+          "verification": "variant_verified"
+        }
+      ]
+    }
+  ],
+  "build": "12.1.7.71319",
+  "hash": "1ce5ffa6eabe07d391c72191f332e3fbd70c9a1d8185e9b62ff60e725b28f6d4"
+}

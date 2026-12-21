@@ -1,0 +1,160 @@
+[
+  {
+    "slot": "SHOULDER",
+    "exactOptionsMatch": true,
+    "referenceSetsMatch": true,
+    "preparedMatch": true,
+    "options": 6,
+    "beforeMs": 2850.41205,
+    "afterMs": 1588.2848329999997,
+    "beforeDetails": 1850,
+    "afterDetails": 511,
+    "beforeNativeRequests": 12,
+    "afterNativeRequests": 8,
+    "previousUnverifiedOtherSlots": [
+      {
+        "itemId": 245337,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 245338,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 245339,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 245340,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 239644,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 198328,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 198329,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 198331,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244751,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244752,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244753,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244754,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 109171,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 10503,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 10502,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 4368,
+        "inventoryType": "HEAD"
+      }
+    ]
+  },
+  {
+    "slot": "FINGER_1",
+    "exactOptionsMatch": true,
+    "referenceSetsMatch": true,
+    "preparedMatch": true,
+    "options": 158,
+    "beforeMs": 8642.334512000001,
+    "afterMs": 4426.410027,
+    "beforeDetails": 1850,
+    "afterDetails": 519,
+    "beforeNativeRequests": 48,
+    "afterNativeRequests": 21,
+    "previousUnverifiedOtherSlots": [
+      {
+        "itemId": 245337,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 245338,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 245339,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 245340,
+        "inventoryType": "FEET"
+      },
+      {
+        "itemId": 239644,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 198328,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 198329,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 198331,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244751,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244752,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244753,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 244754,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 109171,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 10503,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 10502,
+        "inventoryType": "HEAD"
+      },
+      {
+        "itemId": 4368,
+        "inventoryType": "HEAD"
+      }
+    ]
+  }
+]

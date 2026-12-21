@@ -1,0 +1,96 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3093776f26362b3c4070acb68b0adb6a781af419",
+  "mode": "full",
+  "slots": [
+    4
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 536.4966971727805,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Chest",
+        "item": {
+          "id": 10806
+        },
+        "name": "Vestments of the Atal'ai Prophet",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "sunken-temple",
+            "kind": "dungeon",
+            "zone": "The Temple of Atal'Hakkar",
+            "zoneId": 1477,
+            "boss": "Jammal'an the Prophet",
+            "npcId": 5710,
+            "evidence": "https://azeroth.wiki/forever/dungeons/sunken-temple"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 566.5772560800651,
+    "gain": 30.080558907284626,
+    "gainPerGold": null,
+    "gainStandardError": 0.8263981002231512
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 224.98254650972083,
+    "dps": 232.81348525942244,
+    "gain": 7.830938749701585,
+    "standardError": 0.10321590296947775,
+    "changes": {
+      "chest": 10806
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "chest"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "sunken-temple"
+  ],
+  "domainExhausted": true
+}

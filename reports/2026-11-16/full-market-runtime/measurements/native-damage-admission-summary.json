@@ -1,0 +1,98 @@
+[
+  {
+    "file": "radiance-admission-baseline-31459.json",
+    "seconds": 33.67228888999671,
+    "outfits": 186,
+    "skipped": 0,
+    "maxMeanError": 0.0,
+    "maxStandardErrorDifference": null
+  },
+  {
+    "file": "radiance-admission-baseline-batch-31459.json",
+    "seconds": 25.63649415411055,
+    "outfits": 186,
+    "skipped": 0,
+    "maxMeanError": 0.0,
+    "maxStandardErrorDifference": 0.0
+  },
+  {
+    "file": "radiance-admission-direct-31459.json",
+    "seconds": 36.905709869926795,
+    "outfits": 186,
+    "skipped": 18,
+    "maxMeanError": 1.3096723705530167e-10,
+    "maxStandardErrorDifference": 1.9326762412674725e-12
+  },
+  {
+    "file": "radiance-admission-near-31459.json",
+    "seconds": 35.617806184105575,
+    "outfits": 186,
+    "skipped": 29,
+    "maxMeanError": 8.731149137020111e-11,
+    "maxStandardErrorDifference": 2.1600499167107046e-12
+  },
+  {
+    "file": "radiance-admission-near-batch-31459.json",
+    "seconds": 31.176446198951453,
+    "outfits": 186,
+    "skipped": 29,
+    "maxMeanError": 8.731149137020111e-11,
+    "maxStandardErrorDifference": 2.1600499167107046e-12
+  },
+  {
+    "file": "radiance-admission-screen-31459.json",
+    "seconds": 40.84303808095865,
+    "outfits": 186,
+    "skipped": 18,
+    "maxMeanError": 1.0186340659856796e-10,
+    "maxStandardErrorDifference": null
+  },
+  {
+    "file": "radiance-admission-baseline-4862137.json",
+    "seconds": 33.77175842318684,
+    "outfits": 186,
+    "skipped": 0,
+    "maxMeanError": 0.0,
+    "maxStandardErrorDifference": 0.0
+  },
+  {
+    "file": "radiance-admission-direct-4862137.json",
+    "seconds": 39.69554252107628,
+    "outfits": 186,
+    "skipped": 15,
+    "maxMeanError": 7.275957614183426e-11,
+    "maxStandardErrorDifference": 1.3642420526593924e-12
+  },
+  {
+    "file": "radiance-admission-near-4862137.json",
+    "seconds": 37.065453556133434,
+    "outfits": 186,
+    "skipped": 23,
+    "maxMeanError": 1.4551915228366852e-10,
+    "maxStandardErrorDifference": 1.7053025658242404e-12
+  },
+  {
+    "file": "radiance-admission-screen-4862137.json",
+    "seconds": 42.706377419875935,
+    "outfits": 186,
+    "skipped": 15,
+    "maxMeanError": 1.1641532182693481e-10,
+    "maxStandardErrorDifference": 1.4779288903810084e-12
+  },
+  {
+    "file": "exhaustive-envelope-weapon-admission-direct-31459.json",
+    "seconds": 7.9397691211197525,
+    "outfits": 392,
+    "skipped": 390,
+    "maxMeanError": 1.8917489796876907e-10,
+    "maxStandardErrorDifference": 4.149569576838985e-12
+  },
+  {
+    "file": "exhaustive-envelope-weapon-admission-direct-4862137.json",
+    "seconds": 7.134080599062145,
+    "outfits": 392,
+    "skipped": 390,
+    "maxMeanError": 1.8917489796876907e-10,
+    "maxStandardErrorDifference": 3.069544618483633e-12
+  }
+]

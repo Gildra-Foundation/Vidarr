@@ -1,0 +1,49 @@
+{
+  "revision": "363681816",
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "fullText": "Очередь заполнена. Повторите подбор чуть позже.",
+      "activeText": "У вас уже идёт подбор. \nОткрыть текущий подбор",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "fullText": "Очередь заполнена. Повторите подбор чуть позже.",
+      "activeText": "У вас уже идёт подбор. \nОткрыть текущий подбор",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "fullText": "The queue is full. Try your search again shortly.",
+      "activeText": "You already have a search in progress. \nOpen current search",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "fullText": "The queue is full. Try your search again shortly.",
+      "activeText": "You already have a search in progress. \nOpen current search",
+      "fullStatus": 429,
+      "duplicateStatus": 429,
+      "overflow": 0,
+      "errors": [],
+      "reopenedAndRetried": true
+    }
+  ]
+}

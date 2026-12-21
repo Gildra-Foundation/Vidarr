@@ -1,0 +1,2016 @@
+{
+  "scope": "Frozen Eversong. Three specified equipped jewelry pieces on the archived Fury level 90. Every gem socket of these three is explicitly replaced by one of the certified direct prismatic gems, and either ring enchant can remain bare. The other slots are held fixed for the census. Real 10k-gold budget, all corresponding stocked SKUs and quantity ladders. Full runs use all 16 equipment slots and no commodity whitelist.",
+  "before": {
+    "domain": [
+      17,
+      40,
+      17,
+      40,
+      17
+    ],
+    "affordable": 7860800,
+    "cut": 7289167,
+    "remain": 571633,
+    "ties": 494547,
+    "over": 77086,
+    "bareSurvive": 148835,
+    "bareCut": 748765,
+    "vectors": 52934
+  },
+  "after": {
+    "testedPhysicalScoreKeys": 505091,
+    "oldScoreClasses": 89614,
+    "newScoreClasses": 52934,
+    "domain": [
+      17,
+      40,
+      17,
+      40,
+      17
+    ],
+    "affordable": 7860800,
+    "cut": 7355709,
+    "remain": 505091,
+    "ties": 494547,
+    "over": 10544,
+    "bareSurvive": 82293,
+    "bareCut": 815307,
+    "vectors": 52934
+  },
+  "example": {
+    "row": {
+      "ids": [
+        8027,
+        154128,
+        0,
+        115807
+      ],
+      "skus": [
+        244017,
+        154128,
+        0,
+        115807
+      ],
+      "p": 2456500,
+      "r": 35,
+      "skipped": true
+    },
+    "w": {
+      "ids": [
+        8026,
+        154128,
+        0,
+        154128
+      ],
+      "skus": [
+        244016,
+        154128,
+        0,
+        154128
+      ],
+      "p": 539400,
+      "r": 35,
+      "skipped": false
+    },
+    "skus": [
+      244017,
+      154128,
+      115807,
+      244016
+    ]
+  },
+  "native": [
+    {
+      "who": "Fury",
+      "n": 100,
+      "seed": 31459,
+      "which": "source",
+      "mean": 181554.81630447053,
+      "se": 660.4322211382108,
+      "events": 427000,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 100,
+      "seed": 31459,
+      "which": "replacement",
+      "mean": 181554.81630447053,
+      "se": 660.4322211382108,
+      "events": 427000,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 100,
+      "seed": 31459,
+      "which": "negative",
+      "mean": 181493.33482248464,
+      "se": 660.2085732475454,
+      "events": 427000,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        135.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 750,
+      "seed": 4862137,
+      "which": "source",
+      "mean": 181448.37610745477,
+      "se": 238.51457663185363,
+      "events": 3204764,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 750,
+      "seed": 4862137,
+      "which": "replacement",
+      "mean": 181448.37610745477,
+      "se": 238.51457663185363,
+      "events": 3204764,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 750,
+      "seed": 4862137,
+      "which": "negative",
+      "mean": 181386.9306702359,
+      "se": 238.43380637224254,
+      "events": 3204764,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        135.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 750,
+      "seed": 8351039,
+      "which": "source",
+      "mean": 181623.87029200268,
+      "se": 235.34492652597595,
+      "events": 3208083,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 750,
+      "seed": 8351039,
+      "which": "replacement",
+      "mean": 181623.87029200268,
+      "se": 235.34492652597595,
+      "events": 3208083,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fury",
+      "n": 750,
+      "seed": 8351039,
+      "which": "negative",
+      "mean": 181562.36542566607,
+      "se": 235.2652296324689,
+      "events": 3208083,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        135.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 100,
+      "seed": 31459,
+      "which": "source",
+      "mean": 234714.45755292065,
+      "se": 1014.9672338807317,
+      "events": 539191,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 100,
+      "seed": 31459,
+      "which": "replacement",
+      "mean": 234714.45755292065,
+      "se": 1014.9672338807317,
+      "events": 539191,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 100,
+      "seed": 31459,
+      "which": "negative",
+      "mean": 234642.20900391144,
+      "se": 1014.6610507065483,
+      "events": 539191,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        135.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 750,
+      "seed": 4862137,
+      "which": "source",
+      "mean": 237200.78688420146,
+      "se": 424.1752634381696,
+      "events": 4032932,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 750,
+      "seed": 4862137,
+      "which": "replacement",
+      "mean": 237200.78688420146,
+      "se": 424.1752634381696,
+      "events": 4032932,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 750,
+      "seed": 4862137,
+      "which": "negative",
+      "mean": 237128.3981726756,
+      "se": 424.05426072436086,
+      "events": 4032932,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        135.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 750,
+      "seed": 8351039,
+      "which": "source",
+      "mean": 236454.7671381364,
+      "se": 438.46835538140783,
+      "events": 4011511,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 750,
+      "seed": 8351039,
+      "which": "replacement",
+      "mean": 236454.7671381364,
+      "se": 438.46835538140783,
+      "events": 4011511,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        137.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "who": "Fire",
+      "n": 750,
+      "seed": 8351039,
+      "which": "negative",
+      "mean": 236382.68770607017,
+      "se": 438.34440342804095,
+      "events": 4011511,
+      "stats": [
+        0.0,
+        0.0,
+        3248.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        444.0,
+        135.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "small": {
+    "arms": {
+      "deployed": {
+        "seconds": 426.301188829,
+        "affinity": "0-1",
+        "nativeProcesses": 37,
+        "nativeProfiles": 131,
+        "nativeCPUSeconds": 590.2737929999998
+      },
+      "parent": {
+        "seconds": 266.822275855,
+        "affinity": "6-7",
+        "nativeProcesses": 39,
+        "nativeProfiles": 123,
+        "nativeCPUSeconds": 434.729013
+      },
+      "candidate": {
+        "seconds": 354.44186868900005,
+        "affinity": "6-7",
+        "nativeProcesses": 39,
+        "nativeProfiles": 119,
+        "nativeCPUSeconds": 459.9319310000001
+      },
+      "merged": {
+        "seconds": 380.94027944899995,
+        "affinity": "4-5",
+        "nativeProcesses": 39,
+        "nativeProfiles": 105,
+        "nativeCPUSeconds": 490.30550300000016
+      }
+    },
+    "winners": {
+      "dps": {
+        "dps": 181925.28359938622,
+        "dpsError": 238.38175999730984,
+        "iterations": 750,
+        "key": "43a3e7e432f8613b06863c16ea78848011000284dc7a98f74f287431f82a3b3e",
+        "copper": 899600,
+        "purchases": [],
+        "consumables": [
+          {
+            "itemId": 244016,
+            "kind": "enchant",
+            "quantity": 2,
+            "quotedCopper": 899600,
+            "levels": [
+              {
+                "unitCopper": 449800,
+                "quantity": 2
+              }
+            ],
+            "missingQuantity": 0
+          }
+        ],
+        "slotEdits": [
+          {
+            "slotType": "BACK",
+            "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "CHEST",
+            "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FEET",
+            "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FINGER_1",
+            "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+            "enchantId": 8026,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "FINGER_2",
+            "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+            "enchantId": 8026,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "HANDS",
+            "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "HEAD",
+            "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "LEGS",
+            "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "MAIN_HAND",
+            "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "NECK",
+            "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "OFF_HAND",
+            "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+            "enchantId": 7983,
+            "gemIds": []
+          },
+          {
+            "slotType": "SHOULDER",
+            "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TABARD",
+            "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_1",
+            "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_2",
+            "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WAIST",
+            "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WRIST",
+            "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+            "enchantId": 0,
+            "gemIds": []
+          }
+        ]
+      },
+      "value": {
+        "dps": 181341.89450429974,
+        "dpsError": 237.6173290369809,
+        "iterations": 750,
+        "key": "4e08f2d1882528fb5c674c89aaeb91f41d93fd8780ce953becb2cb2f3af101eb",
+        "copper": 539400,
+        "purchases": [],
+        "consumables": [
+          {
+            "itemId": 154128,
+            "kind": "gem",
+            "quantity": 2,
+            "quotedCopper": 89600,
+            "levels": [
+              {
+                "unitCopper": 44800,
+                "quantity": 2
+              }
+            ],
+            "missingQuantity": 0
+          },
+          {
+            "itemId": 244016,
+            "kind": "enchant",
+            "quantity": 1,
+            "quotedCopper": 449800,
+            "levels": [
+              {
+                "unitCopper": 449800,
+                "quantity": 1
+              }
+            ],
+            "missingQuantity": 0
+          }
+        ],
+        "slotEdits": [
+          {
+            "slotType": "BACK",
+            "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "CHEST",
+            "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FEET",
+            "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FINGER_1",
+            "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+            "enchantId": 8026,
+            "gemIds": [
+              154128
+            ]
+          },
+          {
+            "slotType": "FINGER_2",
+            "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+            "enchantId": 0,
+            "gemIds": [
+              154128
+            ]
+          },
+          {
+            "slotType": "HANDS",
+            "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "HEAD",
+            "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "LEGS",
+            "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "MAIN_HAND",
+            "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "NECK",
+            "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "OFF_HAND",
+            "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+            "enchantId": 7983,
+            "gemIds": []
+          },
+          {
+            "slotType": "SHOULDER",
+            "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TABARD",
+            "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_1",
+            "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_2",
+            "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WAIST",
+            "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WRIST",
+            "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+            "enchantId": 0,
+            "gemIds": []
+          }
+        ]
+      }
+    }
+  },
+  "matched": {
+    "arms": {
+      "parent": {
+        "seconds": 169.257234398,
+        "affinity": "6-7",
+        "nativeProcesses": 29,
+        "nativeProfiles": 85,
+        "nativeCPUSeconds": 280.8199869999999
+      },
+      "merged": {
+        "seconds": 111.96981563700001,
+        "affinity": "6-7",
+        "nativeProcesses": 29,
+        "nativeProfiles": 70,
+        "nativeCPUSeconds": 197.524953
+      }
+    },
+    "winners": {
+      "dps": {
+        "dps": 181925.28359938622,
+        "dpsError": 238.38175999730984,
+        "iterations": 750,
+        "key": "43a3e7e432f8613b06863c16ea78848011000284dc7a98f74f287431f82a3b3e",
+        "copper": 899600,
+        "purchases": [],
+        "consumables": [
+          {
+            "itemId": 244016,
+            "kind": "enchant",
+            "quantity": 2,
+            "quotedCopper": 899600,
+            "levels": [
+              {
+                "unitCopper": 449800,
+                "quantity": 2
+              }
+            ],
+            "missingQuantity": 0
+          }
+        ],
+        "slotEdits": [
+          {
+            "slotType": "BACK",
+            "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "CHEST",
+            "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FEET",
+            "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FINGER_1",
+            "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+            "enchantId": 8026,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "FINGER_2",
+            "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+            "enchantId": 8026,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "HANDS",
+            "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "HEAD",
+            "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "LEGS",
+            "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "MAIN_HAND",
+            "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "NECK",
+            "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "OFF_HAND",
+            "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+            "enchantId": 7983,
+            "gemIds": []
+          },
+          {
+            "slotType": "SHOULDER",
+            "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TABARD",
+            "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_1",
+            "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_2",
+            "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WAIST",
+            "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WRIST",
+            "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+            "enchantId": 0,
+            "gemIds": []
+          }
+        ]
+      },
+      "value": {
+        "dps": 181341.89450429974,
+        "dpsError": 237.6173290369809,
+        "iterations": 750,
+        "key": "4e08f2d1882528fb5c674c89aaeb91f41d93fd8780ce953becb2cb2f3af101eb",
+        "copper": 539400,
+        "purchases": [],
+        "consumables": [
+          {
+            "itemId": 154128,
+            "kind": "gem",
+            "quantity": 2,
+            "quotedCopper": 89600,
+            "levels": [
+              {
+                "unitCopper": 44800,
+                "quantity": 2
+              }
+            ],
+            "missingQuantity": 0
+          },
+          {
+            "itemId": 244016,
+            "kind": "enchant",
+            "quantity": 1,
+            "quotedCopper": 449800,
+            "levels": [
+              {
+                "unitCopper": 449800,
+                "quantity": 1
+              }
+            ],
+            "missingQuantity": 0
+          }
+        ],
+        "slotEdits": [
+          {
+            "slotType": "BACK",
+            "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "CHEST",
+            "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FEET",
+            "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FINGER_1",
+            "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+            "enchantId": 8026,
+            "gemIds": [
+              154128
+            ]
+          },
+          {
+            "slotType": "FINGER_2",
+            "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+            "enchantId": 0,
+            "gemIds": [
+              154128
+            ]
+          },
+          {
+            "slotType": "HANDS",
+            "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "HEAD",
+            "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "LEGS",
+            "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "MAIN_HAND",
+            "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "NECK",
+            "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "OFF_HAND",
+            "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+            "enchantId": 7983,
+            "gemIds": []
+          },
+          {
+            "slotType": "SHOULDER",
+            "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TABARD",
+            "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_1",
+            "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_2",
+            "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WAIST",
+            "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WRIST",
+            "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+            "enchantId": 0,
+            "gemIds": []
+          }
+        ]
+      }
+    }
+  },
+  "full": {
+    "partial-equipment": {
+      "statusAtDeadline": "running",
+      "work": {
+        "phase": "simulating",
+        "completed": 50,
+        "total": 393
+      },
+      "seconds": 180.13091648800003,
+      "completedProfiles": 55,
+      "latestFullLayoutTotal": "6025749912"
+    },
+    "partial-enhanced": {
+      "statusAtDeadline": "running",
+      "work": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "seconds": 180.012446586,
+      "completedProfiles": 36,
+      "latestFullLayoutTotal": "6025749912"
+    },
+    "merged-full-enhanced": {
+      "statusAtDeadline": "running",
+      "work": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "seconds": 180.03381688500002,
+      "completedProfiles": 12,
+      "latestFullLayoutTotal": "6025749912"
+    }
+  },
+  "locality": {
+    "description": "Isolated ordered subsequence only, holding other slots fixed. Ideal LRU without expiration. Misses are not actual full-market simulation counts.",
+    "rawAxes": [
+      [
+        "BACK",
+        null,
+        1
+      ],
+      [
+        "CHEST",
+        null,
+        9
+      ],
+      [
+        "FEET",
+        null,
+        7
+      ],
+      [
+        "FINGER_1",
+        null,
+        19
+      ],
+      [
+        "FINGER_1",
+        0,
+        143
+      ],
+      [
+        "FINGER_2",
+        null,
+        19
+      ],
+      [
+        "FINGER_2",
+        0,
+        144
+      ],
+      [
+        "HANDS",
+        null,
+        1
+      ],
+      [
+        "HEAD",
+        null,
+        11
+      ],
+      [
+        "LEGS",
+        null,
+        13
+      ],
+      [
+        "MAIN_HAND",
+        null,
+        19
+      ],
+      [
+        "NECK",
+        0,
+        121
+      ],
+      [
+        "OFF_HAND",
+        null,
+        19
+      ],
+      [
+        "SHOULDER",
+        null,
+        9
+      ],
+      [
+        "WAIST",
+        null,
+        1
+      ],
+      [
+        "WRIST",
+        null,
+        1
+      ]
+    ],
+    "candidateOrderings": {
+      "normal": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ms": 266.11944799999947,
+        "cache": {
+          "capacity": 4096,
+          "misses": 208192,
+          "hits": 296899
+        }
+      },
+      "enchantsOutside": {
+        "order": [
+          1,
+          3,
+          4,
+          0,
+          2
+        ],
+        "ms": 769.8027430000002,
+        "cache": {
+          "capacity": 4096,
+          "misses": 97428,
+          "hits": 407663
+        }
+      },
+      "gemsOutside": {
+        "order": [
+          0,
+          2,
+          1,
+          3,
+          4
+        ],
+        "ms": 737.1395140000004,
+        "cache": {
+          "capacity": 4096,
+          "misses": 207813,
+          "hits": 297278
+        }
+      },
+      "neckFirst": {
+        "order": [
+          4,
+          1,
+          3,
+          0,
+          2
+        ],
+        "ms": 825.3850789999997,
+        "cache": {
+          "capacity": 4096,
+          "misses": 97428,
+          "hits": 407663
+        }
+      },
+      "secondRingFirst": {
+        "order": [
+          2,
+          3,
+          0,
+          1,
+          4
+        ],
+        "ms": 698.861961999999,
+        "cache": {
+          "capacity": 4096,
+          "misses": 208192,
+          "hits": 296899
+        }
+      },
+      "neckBetweenRings": {
+        "order": [
+          0,
+          1,
+          4,
+          2,
+          3
+        ],
+        "ms": 507.55900699999984,
+        "cache": {
+          "capacity": 4096,
+          "misses": 199851,
+          "hits": 305240
+        }
+      },
+      "provenEqualRatings": {
+        "ms": 719.6815419999984,
+        "cache": {
+          "capacity": 4096,
+          "misses": 52934,
+          "hits": 452157
+        }
+      }
+    },
+    "lru": [
+      {
+        "capacity": 64,
+        "misses": 504183,
+        "hits": 908
+      },
+      {
+        "capacity": 256,
+        "misses": 452273,
+        "hits": 52818
+      },
+      {
+        "capacity": 1024,
+        "misses": 294525,
+        "hits": 210566
+      },
+      {
+        "capacity": 4096,
+        "misses": 208192,
+        "hits": 296899
+      },
+      {
+        "capacity": 8192,
+        "misses": 150587,
+        "hits": 354504
+      },
+      {
+        "capacity": 16384,
+        "misses": 117320,
+        "hits": 387771
+      },
+      {
+        "capacity": 65536,
+        "misses": 52934,
+        "hits": 452157
+      }
+    ],
+    "distances": [
+      [
+        0.25,
+        550
+      ],
+      [
+        0.5,
+        1647
+      ],
+      [
+        0.75,
+        16052
+      ],
+      [
+        0.9,
+        95702
+      ],
+      [
+        0.95,
+        163998
+      ],
+      [
+        0.99,
+        305491
+      ],
+      [
+        1,
+        453537
+      ]
+    ]
+  },
+  "comparison": "Small native jobs use one auction shoulder and four actual stocked enhancement SKUs on the two owned rings. 100 and independent 750 iterations, seed 31459. The 10k-gold arms ran on a shared host and at different times/affinities. Matched limited-budget (250g) jobs ran sequentially on the same two logical CPUs. Timings apply to those controls only.",
+  "priceCommit": "ab27b51a6",
+  "original": "dec3e50c2",
+  "deployed": "3183dbd325",
+  "scoreCommit": "485e6d2ef2041535ce15b76e983845c7641211a9",
+  "accepted": false,
+  "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/bare-enchant-gem.Y5PD3X"
+}

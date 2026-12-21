@@ -1,0 +1,8 @@
+{
+  "capturedProfiles": 461,
+  "distinctGemIDs": 117,
+  "distinctCapturedChangeLists": 457,
+  "afterMatchingEnchantColorDescription": 456,
+  "afterMatchingEnchantOnly": 456,
+  "scope": "Purchased and owned gems from captured requests. Ignores gem name and ID observations by equipped effects. Prepatched single-request armory is not captured. Potential reuse only."
+}

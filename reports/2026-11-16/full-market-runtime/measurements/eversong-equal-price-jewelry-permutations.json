@@ -1,0 +1,453 @@
+{
+  "change": "Skip a fully priced receipt only if swapping two paid ordinary jewelry gems or two ring enchants gives a valid receipt at identical price with smaller full receipt key and identical production finalist score key.",
+  "snapshot": "Eversong public-eu-1925-20261118",
+  "baselineCommit": "3183dbd325",
+  "parentCommit": "485e6d2ef",
+  "candidateCommit": "db9949bcfdc8ab6bd75e44f64f118455270c61c9",
+  "rawEvidence": "jewelry-order.2lxsMj",
+  "pricedJewelrySubset": {
+    "scope": "Owned equipment, priced direct gem and enchant purchases on both rings and the neck. All other upgrade choices fixed. Existing strict price proofs applied first. Counts are submitted choices before cache, not native executions.",
+    "before": 422798,
+    "after": 90991,
+    "removed": 331807,
+    "allCheapestPhysicalReceiptsMatch": true,
+    "ratingClasses": 44535,
+    "winnerDigest": "f991b302e6d05f5372238867adc637e356e4296ab49d5f616cd18755abe8ab9c",
+    "shardWallSeconds": [
+      73.45484546899999,
+      80.47751280300001,
+      83.497806621,
+      72.557566923
+    ],
+    "singleSwapOracleAgreement": true
+  },
+  "nativeControls": [
+    {
+      "character": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "permutations": 12,
+      "dps": 228789.94335335944,
+      "se": 1163.4679700255076,
+      "events": 532270,
+      "changedGemControlDps": 229768.05991322454
+    },
+    {
+      "character": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "permutations": 12,
+      "dps": 228135.24854482381,
+      "se": 399.80793036651,
+      "events": 4001315,
+      "changedGemControlDps": 227420.46264454752
+    },
+    {
+      "character": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "permutations": 12,
+      "dps": 181253.83902215594,
+      "se": 593.3928353183991,
+      "events": 427066,
+      "changedGemControlDps": 181468.57161093655
+    },
+    {
+      "character": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "permutations": 12,
+      "dps": 182027.38898763363,
+      "se": 245.98717804148777,
+      "events": 3205535,
+      "changedGemControlDps": 182140.69170911424
+    }
+  ],
+  "completeColdSmallMarket250GoldSeed31459": {
+    "deployed": {
+      "affinity": "2-3",
+      "elapsedSeconds": 240.808807901,
+      "workerCpuSeconds": 395.884803,
+      "equipmentChecked": 2,
+      "winners": {
+        "dps": {
+          "key": "43a3e7e432f8613b06863c16ea78848011000284dc7a98f74f287431f82a3b3e",
+          "copper": 899600,
+          "dps": 181925.28359938622,
+          "dpsError": 238.38175999730984,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "value": {
+          "key": "4e08f2d1882528fb5c674c89aaeb91f41d93fd8780ce953becb2cb2f3af101eb",
+          "copper": 539400,
+          "dps": 181341.89450429974,
+          "dpsError": 237.6173290369809,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      },
+      "receiptAndScoreDigest": "27e180c903edfa1f40ef9eff4fd119a66375915de7e9f4f228f5243b291d330f",
+      "tieDigest": "e52ee374cb6208c54239f7a499faaedbf75f0dd2c29e542ea11eb9175bfcdc40",
+      "combatCoverage": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "processes": 29,
+      "nativeProfilesIncludingBaseline": 87
+    },
+    "parent": {
+      "affinity": "6-7",
+      "elapsedSeconds": 180.559459385,
+      "workerCpuSeconds": 286.07585500000005,
+      "equipmentChecked": 2,
+      "winners": {
+        "dps": {
+          "key": "43a3e7e432f8613b06863c16ea78848011000284dc7a98f74f287431f82a3b3e",
+          "copper": 899600,
+          "dps": 181925.28359938622,
+          "dpsError": 238.38175999730984,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "value": {
+          "key": "4e08f2d1882528fb5c674c89aaeb91f41d93fd8780ce953becb2cb2f3af101eb",
+          "copper": 539400,
+          "dps": 181341.89450429974,
+          "dpsError": 237.6173290369809,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      },
+      "receiptAndScoreDigest": "27e180c903edfa1f40ef9eff4fd119a66375915de7e9f4f228f5243b291d330f",
+      "tieDigest": "e52ee374cb6208c54239f7a499faaedbf75f0dd2c29e542ea11eb9175bfcdc40",
+      "combatCoverage": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "processes": 29,
+      "nativeProfilesIncludingBaseline": 70
+    },
+    "candidate": {
+      "affinity": "6-7",
+      "elapsedSeconds": 202.351868072,
+      "workerCpuSeconds": 322.655077,
+      "equipmentChecked": 2,
+      "winners": {
+        "dps": {
+          "key": "43a3e7e432f8613b06863c16ea78848011000284dc7a98f74f287431f82a3b3e",
+          "copper": 899600,
+          "dps": 181925.28359938622,
+          "dpsError": 238.38175999730984,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "value": {
+          "key": "4e08f2d1882528fb5c674c89aaeb91f41d93fd8780ce953becb2cb2f3af101eb",
+          "copper": 539400,
+          "dps": 181341.89450429974,
+          "dpsError": 237.6173290369809,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      },
+      "receiptAndScoreDigest": "27e180c903edfa1f40ef9eff4fd119a66375915de7e9f4f228f5243b291d330f",
+      "tieDigest": "e52ee374cb6208c54239f7a499faaedbf75f0dd2c29e542ea11eb9175bfcdc40",
+      "combatCoverage": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "processes": 28,
+      "nativeProfilesIncludingBaseline": 70
+    },
+    "experiment": {
+      "affinity": "6-7",
+      "elapsedSeconds": 113.36215878700001,
+      "workerCpuSeconds": 204.93254299999995,
+      "equipmentChecked": 2,
+      "winners": {
+        "dps": {
+          "key": "43a3e7e432f8613b06863c16ea78848011000284dc7a98f74f287431f82a3b3e",
+          "copper": 899600,
+          "dps": 181925.28359938622,
+          "dpsError": 238.38175999730984,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "value": {
+          "key": "4e08f2d1882528fb5c674c89aaeb91f41d93fd8780ce953becb2cb2f3af101eb",
+          "copper": 539400,
+          "dps": 181341.89450429974,
+          "dpsError": 237.6173290369809,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      },
+      "receiptAndScoreDigest": "27e180c903edfa1f40ef9eff4fd119a66375915de7e9f4f228f5243b291d330f",
+      "tieDigest": "e52ee374cb6208c54239f7a499faaedbf75f0dd2c29e542ea11eb9175bfcdc40",
+      "combatCoverage": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "processes": 27,
+      "nativeProfilesIncludingBaseline": 70
+    }
+  },
+  "completeColdSmallMarket6GoldSeed4862137": {
+    "parent": {
+      "affinity": "2-3",
+      "elapsedSeconds": 319.128432263,
+      "workerCpuSeconds": 391.205437,
+      "equipmentChecked": 3,
+      "winners": {
+        "dps": {
+          "key": "8861303d6309144f87b0299b46e57dd93d4abedd62083c10f943f27ebed0358f",
+          "copper": 1000,
+          "dps": 181884.47109999118,
+          "dpsError": 238.9397508874018,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "value": {
+          "key": "8861303d6309144f87b0299b46e57dd93d4abedd62083c10f943f27ebed0358f",
+          "copper": 1000,
+          "dps": 181884.47109999118,
+          "dpsError": 238.9397508874018,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      },
+      "receiptAndScoreDigest": "5f6813ae3e7be1aaf5bb5a4292466c6d405230723efffb8fba0e634ac6c46d61",
+      "tieDigest": "479ef46388c84f673e83654eb33c6d7632e92e124fcc2c26fcac0005ff4f68f5",
+      "combatCoverage": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved"
+      ],
+      "processes": 38,
+      "nativeProfilesIncludingBaseline": 94
+    },
+    "candidate": {
+      "affinity": "6-7",
+      "elapsedSeconds": 254.534875405,
+      "workerCpuSeconds": 415.36852099999993,
+      "equipmentChecked": 3,
+      "winners": {
+        "dps": {
+          "key": "8861303d6309144f87b0299b46e57dd93d4abedd62083c10f943f27ebed0358f",
+          "copper": 1000,
+          "dps": 181884.47109999118,
+          "dpsError": 238.9397508874018,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "value": {
+          "key": "8861303d6309144f87b0299b46e57dd93d4abedd62083c10f943f27ebed0358f",
+          "copper": 1000,
+          "dps": 181884.47109999118,
+          "dpsError": 238.9397508874018,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        }
+      },
+      "receiptAndScoreDigest": "5f6813ae3e7be1aaf5bb5a4292466c6d405230723efffb8fba0e634ac6c46d61",
+      "tieDigest": "479ef46388c84f673e83654eb33c6d7632e92e124fcc2c26fcac0005ff4f68f5",
+      "combatCoverage": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved"
+      ],
+      "processes": 37,
+      "nativeProfilesIncludingBaseline": 94
+    }
+  },
+  "experimentalOrder": "Different radix order only in the experiment arm. Not shipped.",
+  "finiteMarketCounters": {
+    "root.exhaustiveEnhancementState.pruneTiedJewelry": true,
+    "root.exhaustiveEnhancementState.equipmentChecked": 2,
+    "root.exhaustiveEnhancementState.precisionPass.checkedEquipment": 2,
+    "root.exhaustiveEnhancementState.ringPricePruning": {
+      "peak": {
+        "branches": "13",
+        "configurations": "21"
+      },
+      "rank": {
+        "branches": "13",
+        "configurations": "21"
+      }
+    },
+    "root.exhaustiveEnhancementState.jewelryTiePruning": {
+      "peak": {
+        "branches": "2",
+        "configurations": "2"
+      },
+      "rank": {
+        "branches": "1",
+        "configurations": "1"
+      }
+    },
+    "root.latestAssemblyResult.enhancementOptimization.equipmentChecked": 2
+  },
+  "sampledWindows": [
+    [
+      0,
+      64,
+      63
+    ],
+    [
+      256,
+      64,
+      34
+    ],
+    [
+      512,
+      0,
+      0
+    ],
+    [
+      768,
+      51,
+      51
+    ],
+    [
+      1024,
+      17,
+      17
+    ],
+    [
+      1280,
+      64,
+      19
+    ],
+    [
+      1536,
+      0,
+      0
+    ],
+    [
+      1792,
+      0,
+      0
+    ],
+    [
+      2048,
+      0,
+      0
+    ],
+    [
+      2304,
+      64,
+      64
+    ],
+    [
+      2560,
+      64,
+      64
+    ],
+    [
+      2816,
+      64,
+      64
+    ],
+    [
+      3072,
+      64,
+      64
+    ],
+    [
+      3328,
+      64,
+      64
+    ],
+    [
+      3584,
+      64,
+      31
+    ],
+    [
+      3840,
+      64,
+      24
+    ]
+  ],
+  "coldNativeWindow": {
+    "scope": "One 64-ordinal window [256,319] on the full 16-slot owned layout, chosen from the 16 inspected windows. Exact worker scorer, finalists at 750 iterations, seed 31459, two CPUs. No coverage claim for other ordinals.",
+    "retainedPhysicalScoreAndStandardErrorMatch": true,
+    "arms": {
+      "parent": {
+        "receipts": 64,
+        "seconds": 306.837029201,
+        "processes": 65,
+        "nativeProfilesIncludingBaseline": 65,
+        "nativeCpuSeconds": 269.59662399999996
+      },
+      "candidate": {
+        "receipts": 34,
+        "seconds": 141.79192485600004,
+        "processes": 35,
+        "nativeProfilesIncludingBaseline": 35,
+        "nativeCpuSeconds": 128.564328
+      }
+    }
+  },
+  "fullMarketCold180s": {
+    "equipment": {
+      "statusAtDeadline": "running",
+      "affinity": "0-1",
+      "observedSeconds": 180.12865918399999,
+      "battles": 55,
+      "lastKnownRawAssignments": "6025749912",
+      "lastKnownChecked": 1,
+      "lastTimeline": {
+        "seconds": 180.124414164,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 55,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      }
+    },
+    "enhanced": {
+      "statusAtDeadline": "running",
+      "affinity": "2-3",
+      "observedSeconds": 180.049186963,
+      "battles": 32,
+      "lastKnownRawAssignments": "6025749912",
+      "lastKnownChecked": 1,
+      "lastTimeline": {
+        "seconds": 180.049058361,
+        "status": "running",
+        "kind": "search",
+        "phase": "enhancements",
+        "battles": 32,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      }
+    }
+  }
+}

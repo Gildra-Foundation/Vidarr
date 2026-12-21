@@ -1,0 +1,50 @@
+{
+  "budgetCopper": 100000000,
+  "weaponMarket": {
+    "total": 78650,
+    "quantity": 188,
+    "budget": 7007,
+    "invalid": 0,
+    "legal": 71455,
+    "cachedPairOnly": 4
+  },
+  "real500": {
+    "profiles": 500,
+    "withBothHands": 0,
+    "withOneHand": 0,
+    "bothRings": 0,
+    "oneRing": 0,
+    "ringSwapDuplicates": 0,
+    "handPairs": 0
+  },
+  "reconstructedValid": 23088,
+  "sameFrontier": true,
+  "past": {
+    "profiles": 23088,
+    "withBothHands": 2,
+    "withOneHand": 67,
+    "bothRings": 0,
+    "oneRing": 72,
+    "ringSwapDuplicates": 0,
+    "handPairs": 2
+  },
+  "cacheKeys": 24674,
+  "additional": {
+    "profiles": 1079,
+    "withBothHands": 2,
+    "withOneHand": 563,
+    "bothRings": 0,
+    "oneRing": 81,
+    "ringSwapDuplicates": 0,
+    "handPairs": 2
+  },
+  "unidentified": 507,
+  "replay": {
+    "checked": 646,
+    "calls": 500,
+    "reasons": {
+      "budget": 146,
+      "quantity": 0
+    }
+  }
+}

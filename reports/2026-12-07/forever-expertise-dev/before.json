@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1031.034347715852,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 280056
+        },
+        "name": "Flameslash Crescent",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackmaw-hold",
+            "kind": "dungeon",
+            "zone": "Blackmaw Hold",
+            "zoneId": 16554,
+            "boss": "Impaan the Imprisoner",
+            "npcId": 247206,
+            "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1057.2470736874056,
+    "gain": 26.21272597155371,
+    "gainPerGold": null,
+    "gainStandardError": 0.7807390432297917
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 283.14903823614037,
+    "gain": -1.6570254545952954,
+    "standardError": 0.36484596543342107,
+    "changes": {
+      "main_hand": 280056
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "blackmaw-hold"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4"
+}

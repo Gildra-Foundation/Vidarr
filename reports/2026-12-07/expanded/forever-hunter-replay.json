@@ -1,0 +1,82 @@
+{
+  "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "members": [
+        10410
+      ],
+      "changes": {
+        "8": {
+          "id": 10410
+        }
+      },
+      "baseline": 1040.8016124944293,
+      "dps": 1047.8910694082902,
+      "gain": 7.089456913860849,
+      "standardError": 0.15519397846635288,
+      "presetCheck": {
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "hunter-marksmanship",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 270.9174603944114,
+        "dps": 272.87961534955645,
+        "gain": 1.9621549551450184,
+        "standardError": 0.033893003599010624,
+        "changes": {
+          "legs": 10410
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Gnomish Turban of Psychic Might",
+              "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Gnomish Turban of Psychic Might",
+              "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "legs"
+        ]
+      }
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "members": [
+        6473,
+        10410
+      ],
+      "changes": {
+        "8": {
+          "id": 10410
+        }
+      },
+      "baseline": 985.8867184645617,
+      "dps": 1000.33633329714,
+      "gain": 14.449614832578295,
+      "standardError": 0.2929903703493378,
+      "presetCheck": {
+        "unsupported": true
+      }
+    }
+  ]
+}

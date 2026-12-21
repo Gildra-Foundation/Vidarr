@@ -1,0 +1,4807 @@
+{
+  "budgetsGold": [
+    100,
+    1000,
+    10000
+  ],
+  "scope": "Grouped bare equipment. Other slots retain equipped items. Counts are affordable assignments, prior to joint combat equivalence.",
+  "rows": [
+    {
+      "components": [
+        "HEAD"
+      ],
+      "slots": 1,
+      "counts": [
+        3,
+        14,
+        39
+      ]
+    },
+    {
+      "components": [
+        "NECK"
+      ],
+      "slots": 1,
+      "counts": [
+        10,
+        28,
+        35
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER"
+      ],
+      "slots": 1,
+      "counts": [
+        1,
+        9,
+        33
+      ]
+    },
+    {
+      "components": [
+        "BACK"
+      ],
+      "slots": 1,
+      "counts": [
+        2,
+        17,
+        66
+      ]
+    },
+    {
+      "components": [
+        "CHEST"
+      ],
+      "slots": 1,
+      "counts": [
+        32,
+        57,
+        76
+      ]
+    },
+    {
+      "components": [
+        "WRIST"
+      ],
+      "slots": 1,
+      "counts": [
+        3,
+        31,
+        62
+      ]
+    },
+    {
+      "components": [
+        "HANDS"
+      ],
+      "slots": 1,
+      "counts": [
+        2,
+        13,
+        43
+      ]
+    },
+    {
+      "components": [
+        "WAIST"
+      ],
+      "slots": 1,
+      "counts": [
+        1,
+        12,
+        40
+      ]
+    },
+    {
+      "components": [
+        "LEGS"
+      ],
+      "slots": 1,
+      "counts": [
+        1,
+        14,
+        37
+      ]
+    },
+    {
+      "components": [
+        "FEET"
+      ],
+      "slots": 1,
+      "counts": [
+        4,
+        17,
+        50
+      ]
+    },
+    {
+      "components": [
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 2,
+      "counts": [
+        89,
+        757,
+        1230
+      ]
+    },
+    {
+      "components": [
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 2,
+      "counts": [
+        1,
+        13,
+        249
+      ]
+    },
+    {
+      "components": [
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 2,
+      "counts": [
+        49,
+        7340,
+        45663
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK"
+      ],
+      "slots": 2,
+      "counts": [
+        21,
+        304,
+        1341
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER"
+      ],
+      "slots": 2,
+      "counts": [
+        3,
+        77,
+        1106
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK"
+      ],
+      "slots": 2,
+      "counts": [
+        5,
+        133,
+        2294
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST"
+      ],
+      "slots": 2,
+      "counts": [
+        62,
+        544,
+        2822
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST"
+      ],
+      "slots": 2,
+      "counts": [
+        7,
+        243,
+        2315
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS"
+      ],
+      "slots": 2,
+      "counts": [
+        5,
+        105,
+        1590
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        3,
+        91,
+        1474
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        3,
+        134,
+        1394
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        9,
+        179,
+        1853
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        175,
+        6772,
+        47228
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        94,
+        6791
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        95,
+        44448,
+        1588485
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "slots": 2,
+      "counts": [
+        10,
+        200,
+        1038
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK"
+      ],
+      "slots": 2,
+      "counts": [
+        20,
+        362,
+        2139
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST"
+      ],
+      "slots": 2,
+      "counts": [
+        288,
+        1317,
+        2560
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST"
+      ],
+      "slots": 2,
+      "counts": [
+        30,
+        704,
+        2118
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS"
+      ],
+      "slots": 2,
+      "counts": [
+        20,
+        273,
+        1456
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        10,
+        269,
+        1337
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        10,
+        349,
+        1275
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        35,
+        434,
+        1702
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        606,
+        17830,
+        42474
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        10,
+        276,
+        6453
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        322,
+        144566,
+        1505028
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK"
+      ],
+      "slots": 2,
+      "counts": [
+        2,
+        90,
+        1677
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST"
+      ],
+      "slots": 2,
+      "counts": [
+        32,
+        355,
+        2202
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST"
+      ],
+      "slots": 2,
+      "counts": [
+        3,
+        172,
+        1766
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS"
+      ],
+      "slots": 2,
+      "counts": [
+        2,
+        71,
+        1169
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        1,
+        65,
+        1103
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        1,
+        91,
+        1056
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        4,
+        121,
+        1385
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        89,
+        4649,
+        36287
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        1,
+        65,
+        4771
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        49,
+        31196,
+        1144335
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST"
+      ],
+      "slots": 2,
+      "counts": [
+        61,
+        679,
+        4521
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST"
+      ],
+      "slots": 2,
+      "counts": [
+        6,
+        283,
+        3606
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS"
+      ],
+      "slots": 2,
+      "counts": [
+        4,
+        116,
+        2436
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        2,
+        98,
+        2285
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        2,
+        138,
+        2187
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        8,
+        200,
+        2856
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        176,
+        7499,
+        74876
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        103,
+        9972
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        94,
+        47716,
+        2369915
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST"
+      ],
+      "slots": 2,
+      "counts": [
+        90,
+        1225,
+        4487
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS"
+      ],
+      "slots": 2,
+      "counts": [
+        61,
+        498,
+        3065
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        32,
+        477,
+        2824
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        32,
+        608,
+        2673
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        118,
+        788,
+        3593
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        2308,
+        32521,
+        89653
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        32,
+        493,
+        13924
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        1084,
+        257394,
+        3178548
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS"
+      ],
+      "slots": 2,
+      "counts": [
+        6,
+        220,
+        2475
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        3,
+        197,
+        2307
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        3,
+        312,
+        2199
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        12,
+        406,
+        2912
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        261,
+        15345,
+        74263
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        179,
+        10874
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        139,
+        90233,
+        2512551
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 2,
+      "counts": [
+        2,
+        82,
+        1580
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        2,
+        120,
+        1498
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        8,
+        161,
+        1960
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        176,
+        5921,
+        50918
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        79,
+        7389
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        94,
+        40911,
+        1681235
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 2,
+      "counts": [
+        1,
+        101,
+        1387
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        4,
+        148,
+        1831
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        89,
+        5256,
+        47161
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        1,
+        64,
+        6996
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        49,
+        28443,
+        1579420
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 2,
+      "counts": [
+        4,
+        212,
+        1751
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        89,
+        7760,
+        44663
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        1,
+        92,
+        6657
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        49,
+        46310,
+        1517363
+      ]
+    },
+    {
+      "components": [
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 3,
+      "counts": [
+        314,
+        10455,
+        59579
+      ]
+    },
+    {
+      "components": [
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        141,
+        8346
+      ]
+    },
+    {
+      "components": [
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 3,
+      "counts": [
+        164,
+        74993,
+        1965681
+      ]
+    },
+    {
+      "components": [
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        89,
+        5057,
+        225526
+      ]
+    },
+    {
+      "components": [
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        2565,
+        2514520,
+        52470115
+      ]
+    },
+    {
+      "components": [
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        49,
+        27156,
+        6448621
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "SHOULDER"
+      ],
+      "slots": 3,
+      "counts": [
+        21,
+        1481,
+        35577
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "BACK"
+      ],
+      "slots": 3,
+      "counts": [
+        41,
+        2538,
+        73873
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "CHEST"
+      ],
+      "slots": 3,
+      "counts": [
+        570,
+        11775,
+        95074
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        4587,
+        76558
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        41,
+        1842,
+        51803
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        21,
+        1656,
+        48370
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        21,
+        2442,
+        46185
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        71,
+        3448,
+        60491
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1049,
+        129524,
+        1578359
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        21,
+        1560,
+        206681
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "NECK",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        601,
+        741973,
+        50287048
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "slots": 3,
+      "counts": [
+        5,
+        555,
+        52659
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "slots": 3,
+      "counts": [
+        62,
+        2787,
+        75197
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        7,
+        988,
+        57857
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        5,
+        431,
+        37921
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        343,
+        35968
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        515,
+        34949
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        9,
+        785,
+        44678
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        175,
+        27799,
+        1230164
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        3,
+        303,
+        135984
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "SHOULDER",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        95,
+        146449,
+        34969737
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "CHEST"
+      ],
+      "slots": 3,
+      "counts": [
+        120,
+        4821,
+        156025
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        13,
+        1602,
+        120263
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        9,
+        703,
+        79617
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        5,
+        544,
+        75199
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        5,
+        810,
+        73091
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        17,
+        1305,
+        93143
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        343,
+        44419,
+        2560022
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        5,
+        511,
+        275000
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "BACK",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        177,
+        227232,
+        72349761
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        178,
+        8530,
+        161286
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        120,
+        3545,
+        109418
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        62,
+        3165,
+        102168
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        62,
+        4658,
+        97475
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        234,
+        6378,
+        127844
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4224,
+        244562,
+        3332555
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        62,
+        3170,
+        443300
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "CHEST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        1892,
+        1439109,
+        106572090
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        13,
+        1239,
+        85605
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        7,
+        968,
+        80247
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        7,
+        1512,
+        77333
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        25,
+        2339,
+        99949
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        507,
+        80715,
+        2672718
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        7,
+        827,
+        327603
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WRIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        257,
+        385376,
+        80958245
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        5,
+        439,
+        54023
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        5,
+        667,
+        52277
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        17,
+        1001,
+        66928
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        343,
+        34577,
+        1808015
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        5,
+        401,
+        206892
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        177,
+        186364,
+        52971848
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        504,
+        48864
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        9,
+        837,
+        62842
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        175,
+        27155,
+        1690016
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        3,
+        293,
+        198840
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        95,
+        124952,
+        50202710
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        9,
+        1258,
+        60579
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        175,
+        41404,
+        1617130
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        3,
+        426,
+        196684
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        95,
+        192846,
+        49051037
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        613,
+        65941,
+        2103718
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        9,
+        765,
+        246307
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        325,
+        355995,
+        62222875
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        175,
+        24100,
+        7072206
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        4747,
+        11023810,
+        1732159267
+      ]
+    },
+    {
+      "components": [
+        "HEAD",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        95,
+        104282,
+        175274099
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "BACK"
+      ],
+      "slots": 3,
+      "counts": [
+        20,
+        1705,
+        52722
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "slots": 3,
+      "counts": [
+        288,
+        7864,
+        72191
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        30,
+        3215,
+        56873
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        20,
+        1293,
+        37387
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        10,
+        1110,
+        35330
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        10,
+        1682,
+        34140
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        35,
+        2377,
+        44249
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        606,
+        88944,
+        1185024
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        10,
+        1056,
+        142974
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "SHOULDER",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        322,
+        508363,
+        35672802
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "CHEST"
+      ],
+      "slots": 3,
+      "counts": [
+        573,
+        14029,
+        148333
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        60,
+        5312,
+        116522
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        40,
+        2169,
+        77661
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        20,
+        1787,
+        73330
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        20,
+        2631,
+        70573
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        70,
+        3962,
+        91227
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1052,
+        141028,
+        2449689
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        20,
+        1696,
+        296703
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "BACK",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        632,
+        803370,
+        73649113
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        858,
+        26108,
+        150296
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        573,
+        10250,
+        102219
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        288,
+        9740,
+        94802
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        288,
+        13095,
+        90259
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        998,
+        17455,
+        119761
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        10544,
+        688463,
+        3045655
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        288,
+        9651,
+        434054
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "CHEST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        7572,
+        4890963,
+        103013751
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        60,
+        3951,
+        81249
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        30,
+        3280,
+        76229
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        30,
+        5102,
+        72857
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        105,
+        7469,
+        95425
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1494,
+        270572,
+        2485194
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        30,
+        2774,
+        333740
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WRIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        910,
+        1358057,
+        79989171
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        20,
+        1410,
+        51536
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        20,
+        2106,
+        49339
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        70,
+        3001,
+        63816
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1076,
+        109683,
+        1692944
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        20,
+        1309,
+        222140
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        632,
+        631560,
+        52902884
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        10,
+        1744,
+        45905
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        35,
+        2681,
+        59922
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        606,
+        91567,
+        1578094
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        10,
+        949,
+        209773
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        322,
+        451450,
+        49923840
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        35,
+        3983,
+        57553
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        606,
+        140051,
+        1497864
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        10,
+        1437,
+        202341
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        322,
+        707378,
+        48249447
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1853,
+        203814,
+        1974163
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        35,
+        2458,
+        253386
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        1067,
+        1242083,
+        62019894
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        606,
+        80550,
+        6991678
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        12806,
+        40181168,
+        1686573366
+      ]
+    },
+    {
+      "components": [
+        "NECK",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        322,
+        357544,
+        191202836
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "CHEST"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        3262,
+        111454
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        6,
+        1092,
+        84321
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        476,
+        54816
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        372,
+        52035
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        558,
+        50947
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        8,
+        884,
+        64724
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        30220,
+        1808565
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2,
+        336,
+        185255
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "BACK",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        94,
+        154614,
+        49309735
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        90,
+        6017,
+        120010
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        2525,
+        78782
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        32,
+        2100,
+        74536
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        32,
+        3185,
+        71959
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        118,
+        4405,
+        93478
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2308,
+        166693,
+        2509812
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        32,
+        2115,
+        307050
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "CHEST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        1084,
+        1021421,
+        75431101
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        6,
+        840,
+        60263
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        638,
+        57233
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        971,
+        55613
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        12,
+        1585,
+        71521
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        261,
+        54038,
+        1961822
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        3,
+        538,
+        223558
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WRIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        139,
+        247642,
+        56271511
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        296,
+        37569
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        437,
+        36652
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        8,
+        678,
+        46707
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        23479,
+        1287310
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2,
+        265,
+        138733
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        94,
+        123564,
+        36156783
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        1,
+        329,
+        34589
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        559,
+        44266
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        89,
+        18083,
+        1219556
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1,
+        189,
+        135007
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        49,
+        80151,
+        34498026
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        836,
+        43100
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        89,
+        28055,
+        1179314
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1,
+        269,
+        134094
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        49,
+        121178,
+        33923928
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        314,
+        44785,
+        1522978
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4,
+        507,
+        167663
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        164,
+        236999,
+        42975755
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        89,
+        15793,
+        4866809
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        2565,
+        7214052,
+        1215776772
+      ]
+    },
+    {
+      "components": [
+        "SHOULDER",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        49,
+        65512,
+        118047731
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "WRIST"
+      ],
+      "slots": 3,
+      "counts": [
+        177,
+        9913,
+        246349
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        119,
+        4197,
+        164963
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        3394,
+        155133
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        4928,
+        149201
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        233,
+        7411,
+        193171
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4231,
+        266883,
+        5176067
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        61,
+        3493,
+        632527
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "CHEST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        2101,
+        1531433,
+        156098844
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        12,
+        1375,
+        126508
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        6,
+        1018,
+        119454
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        6,
+        1566,
+        115577
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        24,
+        2619,
+        148173
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        510,
+        87093,
+        4050615
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        6,
+        885,
+        455482
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WRIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        258,
+        392976,
+        116408302
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        463,
+        79220
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        697,
+        77087
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        16,
+        1115,
+        97765
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        344,
+        37620,
+        2698209
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4,
+        424,
+        278848
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        194373,
+        75184211
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        515,
+        72460
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        8,
+        879,
+        92354
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        28928,
+        2542907
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2,
+        298,
+        270317
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        94,
+        127795,
+        71562795
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        8,
+        1319,
+        89828
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        44458,
+        2450132
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2,
+        426,
+        270195
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        94,
+        195771,
+        70399572
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        614,
+        71624,
+        3153008
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        8,
+        798,
+        338132
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        324,
+        378557,
+        88839316
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        176,
+        25473,
+        9965654
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        4792,
+        11520732,
+        2514488633
+      ]
+    },
+    {
+      "components": [
+        "BACK",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        94,
+        104828,
+        234020027
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "HANDS"
+      ],
+      "slots": 3,
+      "counts": [
+        177,
+        7615,
+        171469
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        90,
+        6453,
+        160619
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        90,
+        10320,
+        153072
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        348,
+        14089,
+        201402
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        6150,
+        523967,
+        5249339
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        90,
+        5775,
+        718947
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WRIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        2908,
+        2733260,
+        169134713
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        2751,
+        108875
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        61,
+        4158,
+        104095
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        233,
+        5766,
+        135043
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4231,
+        209494,
+        3571062
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        61,
+        2634,
+        473497
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        2101,
+        1286663,
+        112106317
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        32,
+        3453,
+        96714
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        118,
+        5133,
+        126584
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2308,
+        176869,
+        3324682
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        32,
+        1987,
+        449600
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        1084,
+        910542,
+        105715946
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        118,
+        7439,
+        121218
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2308,
+        266610,
+        3151885
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        32,
+        3092,
+        434375
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        1084,
+        1487217,
+        102215781
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        7542,
+        381320,
+        4175308
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        118,
+        4908,
+        546561
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        3834,
+        2392253,
+        131366571
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        2308,
+        166665,
+        15137159
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        52096,
+        80239862,
+        3571277302
+      ]
+    },
+    {
+      "components": [
+        "CHEST",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        1084,
+        824470,
+        408433336
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS",
+        "WAIST"
+      ],
+      "slots": 3,
+      "counts": [
+        6,
+        824,
+        85289
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        6,
+        1276,
+        82088
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        24,
+        2026,
+        105304
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        510,
+        67506,
+        2839381
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        6,
+        704,
+        341305
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "HANDS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        258,
+        324867,
+        84729174
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        3,
+        871,
+        76603
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        12,
+        1595,
+        99085
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        261,
+        48929,
+        2663419
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        3,
+        499,
+        327457
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        139,
+        201660,
+        80180306
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        12,
+        2450,
+        95508
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        261,
+        74466,
+        2535088
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        3,
+        730,
+        321895
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        139,
+        299125,
+        78065814
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        912,
+        130698,
+        3318399
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        12,
+        1352,
+        403448
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        484,
+        626181,
+        99571722
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        261,
+        40965,
+        11517057
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        6973,
+        17883203,
+        2756670369
+      ]
+    },
+    {
+      "components": [
+        "WRIST",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        139,
+        169605,
+        290871317
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "WAIST",
+        "LEGS"
+      ],
+      "slots": 3,
+      "counts": [
+        2,
+        421,
+        52114
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "WAIST",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        8,
+        718,
+        66426
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "WAIST",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        22686,
+        1803085
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "WAIST",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2,
+        248,
+        204700
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "WAIST",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        94,
+        105602,
+        52570228
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        8,
+        1079,
+        64361
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        176,
+        34458,
+        1727061
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        2,
+        362,
+        203542
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        94,
+        159761,
+        51517625
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        616,
+        55723,
+        2228117
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        8,
+        641,
+        252340
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        324,
+        303226,
+        65117422
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        176,
+        20207,
+        7502570
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        4792,
+        9024865,
+        1820909398
+      ]
+    },
+    {
+      "components": [
+        "HANDS",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        94,
+        90207,
+        176609565
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "LEGS",
+        "FEET"
+      ],
+      "slots": 3,
+      "counts": [
+        4,
+        808,
+        60146
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "LEGS",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        89,
+        24611,
+        1607315
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "LEGS",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        1,
+        235,
+        195929
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "LEGS",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        49,
+        94281,
+        48641526
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        314,
+        43894,
+        2091607
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4,
+        462,
+        243793
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        164,
+        206018,
+        61670303
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        89,
+        13536,
+        7101971
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        2565,
+        5789647,
+        1718636921
+      ]
+    },
+    {
+      "components": [
+        "WAIST",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        49,
+        54513,
+        172514406
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FEET",
+        "FINGER_1+FINGER_2"
+      ],
+      "slots": 4,
+      "counts": [
+        314,
+        66810,
+        2003539
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FEET",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 4,
+      "counts": [
+        4,
+        682,
+        241481
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FEET",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 4,
+      "counts": [
+        164,
+        311714,
+        60264410
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        89,
+        20050,
+        6933857
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        2565,
+        8788378,
+        1666000474
+      ]
+    },
+    {
+      "components": [
+        "LEGS",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        49,
+        77256,
+        173233231
+      ]
+    },
+    {
+      "components": [
+        "FEET",
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2"
+      ],
+      "slots": 5,
+      "counts": [
+        314,
+        37919,
+        8711235
+      ]
+    },
+    {
+      "components": [
+        "FEET",
+        "FINGER_1+FINGER_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        8520,
+        18022239,
+        2132134945
+      ]
+    },
+    {
+      "components": [
+        "FEET",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 5,
+      "counts": [
+        164,
+        169719,
+        216424499
+      ]
+    },
+    {
+      "components": [
+        "FINGER_1+FINGER_2",
+        "TRINKET_1+TRINKET_2",
+        "MAIN_HAND+OFF_HAND"
+      ],
+      "slots": 6,
+      "counts": [
+        2565,
+        4716720,
+        6402674401
+      ]
+    }
+  ]
+}

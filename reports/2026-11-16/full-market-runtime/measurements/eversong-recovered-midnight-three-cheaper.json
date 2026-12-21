@@ -1,0 +1,152 @@
+{
+  "commit": "cf5651cc4",
+  "author": "Player",
+  "market": {
+    "lots": 2237,
+    "budgetGold": 10000,
+    "level": 90,
+    "character": "[redacted]",
+    "engine": "18428cd",
+    "totalRawOwnedLayout": 26327971553515632
+  },
+  "scope": "Three explicitly purchased plain Midnight gems on the three verified worn jewelry hosts. All remaining gear, gem slots and enchant effects are fixed. The guard activates after the 64-key price receipt index overflows.",
+  "fullThreeGemMarket": {
+    "full": 262144,
+    "skipped": 55522,
+    "modern": [
+      64,
+      64,
+      64
+    ],
+    "stride": 4,
+    "setupMs": 2.4350749999999834,
+    "firstEligibleMs": 4.779154999999946,
+    "thousandIneligibleMs": 0.4386899999999514,
+    "wholeCubeMs": 947.1542519999999,
+    "scoreClasses": 36268,
+    "affectedClasses": 8100,
+    "fractionSkipped": 0.21179962158203125,
+    "independentExhaustiveOracleMatches": true
+  },
+  "genuineMarketBranch": {
+    "axes": [
+      1,
+      9,
+      7,
+      19,
+      143,
+      19,
+      144,
+      1,
+      11,
+      13,
+      19,
+      121,
+      19,
+      9,
+      1,
+      1
+    ],
+    "g": [
+      4,
+      6,
+      11
+    ],
+    "e": [
+      3,
+      5
+    ],
+    "stride": 1197,
+    "src": [
+      240864,
+      240864,
+      240896
+    ],
+    "w": [
+      [
+        240864,
+        240895,
+        240895
+      ],
+      [
+        240895,
+        240864,
+        240895
+      ],
+      [
+        240895,
+        240895,
+        240864
+      ]
+    ],
+    "witnessRows": 54,
+    "firstReceipt": {
+      "price": 7127000,
+      "witnessPrices": [
+        4390400,
+        4390400,
+        4390400
+      ]
+    },
+    "runs": [
+      {
+        "on": false,
+        "steps": 991,
+        "valid": 972,
+        "ms": 303.63473399999975
+      },
+      {
+        "on": true,
+        "steps": 1,
+        "valid": 0,
+        "ms": 2.0325009999996837
+      },
+      {
+        "on": false,
+        "steps": 991,
+        "valid": 972,
+        "ms": 215.05745800000022
+      },
+      {
+        "on": true,
+        "steps": 1,
+        "valid": 0,
+        "ms": 0.06772399999999834
+      },
+      {
+        "on": false,
+        "steps": 991,
+        "valid": 972,
+        "ms": 182.7825130000001
+      },
+      {
+        "on": true,
+        "steps": 1,
+        "valid": 0,
+        "ms": 0.05243999999993321
+      }
+    ]
+  },
+  "completedCheckpointRegression": {
+    "oldCalls": 255,
+    "newCalls": 243,
+    "oldCut": 0,
+    "newCut": 36,
+    "type": "closed deterministic fixture with true commodity eligibility and price ladders, joint traversal, over 64 distinct logical candidates, full public result deep equality",
+    "baselineAndCurrentPublicResultsIdentical": true
+  },
+  "separateNativeSmallMarket": {
+    "source": "Independent Fury and Fire pinned SimC 750 measured by parent agent",
+    "closedSubmarkets": 462,
+    "submarketsWithAtLeastThreeCheaper": 6,
+    "allPhysicalPublicOutputsMatch": true
+  },
+  "checks": {
+    "typed": true,
+    "eslint": true,
+    "completionSuitesPassed": 53,
+    "focusedTestsPassedAfterAddingPaidNeckNegativeControl": 2
+  },
+  "runtimeLimit": "Benchmarks cover the three-gem domain and one real lower subtree. The stochastic combat time for the entire auction is not projected from them. Counts of logical price cuts may exceed the number of physical simulation calls saved where the physical score cache already hits.",
+  "rawEvidence": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/owned-eagle-gems.do57WPoE/midnight"
+}

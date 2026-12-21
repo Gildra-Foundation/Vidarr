@@ -1,0 +1,17 @@
+{
+  "individuallySimulated": 435,
+  "distinctDefaultMeasurements": 233,
+  "equalPairs": 457,
+  "seeds": {
+    "19791119": {
+      "changedScores": 435,
+      "divergedPairs": 0
+    },
+    "4862137": {
+      "changedScores": 435,
+      "divergedPairs": 0
+    }
+  },
+  "iterations": 100,
+  "confidence": 95
+}

@@ -1,0 +1,338 @@
+{
+  "engine": "18428cd, fixed time and constant combat length, two threads of independent native runs, each SimC single-threaded",
+  "receipts": "Two actual available sets of jewelry enchantments and gems from the saved Eversong snapshot. Same +4 critical strike and zero extra haste; (mastery, versatility) = (53,3) and (2,48).",
+  "externalHealth": {
+    "low": 10000000000,
+    "high": 1000000000000,
+    "checks": [
+      {
+        "low": {
+          "mean": 182258.30625848108,
+          "se": 655.0339561863684,
+          "events": 427149,
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "ordinary",
+          "health": "low"
+        },
+        "high": {
+          "mean": 182258.30625848108,
+          "se": 655.0339561863684,
+          "events": 427149,
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "ordinary",
+          "health": "high"
+        },
+        "comparedIterations": 100,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "low": {
+          "mean": 182228.69734565562,
+          "se": 231.9504960674734,
+          "events": 3204796,
+          "who": "Fury",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "ordinary",
+          "health": "low"
+        },
+        "high": {
+          "mean": 182228.69734565562,
+          "se": 231.9504960674734,
+          "events": 3204796,
+          "who": "Fury",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "ordinary",
+          "health": "high"
+        },
+        "comparedIterations": 750,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "low": {
+          "mean": 230042.97144779091,
+          "se": 1243.3105946036958,
+          "events": 540570,
+          "who": "Fire",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "ordinary",
+          "health": "low"
+        },
+        "high": {
+          "mean": 230042.97144779091,
+          "se": 1243.3105946036958,
+          "events": 540570,
+          "who": "Fire",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "ordinary",
+          "health": "high"
+        },
+        "comparedIterations": 100,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "low": {
+          "mean": 228300.59053003998,
+          "se": 421.1929709213094,
+          "events": 4003159,
+          "who": "Fire",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "ordinary",
+          "health": "low"
+        },
+        "high": {
+          "mean": 228300.59053003998,
+          "se": 421.1929709213094,
+          "events": 4003159,
+          "who": "Fire",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "ordinary",
+          "health": "high"
+        },
+        "comparedIterations": 750,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "low": {
+          "mean": 21026.266043646276,
+          "se": 199.05239446455258,
+          "events": 187074,
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "pct",
+          "health": "low"
+        },
+        "high": {
+          "mean": 21026.266043646276,
+          "se": 199.05239446455258,
+          "events": 187074,
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "pct",
+          "health": "high"
+        },
+        "comparedIterations": 100,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "low": {
+          "mean": 21045.323889810345,
+          "se": 73.46542022757203,
+          "events": 1400277,
+          "who": "Fury",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "pct",
+          "health": "low"
+        },
+        "high": {
+          "mean": 21045.323889810345,
+          "se": 73.46542022757203,
+          "events": 1400277,
+          "who": "Fury",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "pct",
+          "health": "high"
+        },
+        "comparedIterations": 750,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "low": {
+          "mean": 11164.624556531959,
+          "se": 187.736903691858,
+          "events": 192586,
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "absolute",
+          "health": "low"
+        },
+        "high": {
+          "mean": 29068.06939288295,
+          "se": 242.94863933411094,
+          "events": 177539,
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "rotation": "absolute",
+          "health": "high"
+        },
+        "comparedIterations": 100,
+        "different": 100,
+        "firstDifferent": 0
+      },
+      {
+        "low": {
+          "mean": 11154.89571773674,
+          "se": 61.88399072105938,
+          "events": 1444555,
+          "who": "Fury",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "absolute",
+          "health": "low"
+        },
+        "high": {
+          "mean": 28951.664429300126,
+          "se": 84.65672365908671,
+          "events": 1332777,
+          "who": "Fury",
+          "n": 750,
+          "seed": 19791119,
+          "rotation": "absolute",
+          "health": "high"
+        },
+        "comparedIterations": 750,
+        "different": 750,
+        "firstDifferent": 0
+      }
+    ]
+  },
+  "combatDependentInitialHealth": {
+    "method": "No health override. Find a threshold using 12 diagnostic iterations on the first seed, keep it fixed at both production precisions/seeds. Compare auto-attack versus auto-attack + Bloodthirst when target.health.max exceeds the threshold.",
+    "discovery": {
+      "bounds": [
+        [
+          1186470,
+          1186471
+        ],
+        [
+          1195560,
+          1195561
+        ]
+      ],
+      "pivot": 1191015
+    },
+    "results": [
+      {
+        "n": 100,
+        "seed": 31459,
+        "pivot": null,
+        "tag": "auto",
+        "receipts": [
+          {
+            "mean": 11164.624556531959,
+            "se": 187.736903691858,
+            "events": 192586,
+            "stockCost": 865000,
+            "physical": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+            "r": 8395395
+          },
+          {
+            "mean": 11250.155388170353,
+            "se": 189.1751332911318,
+            "events": 192586,
+            "stockCost": 187600,
+            "physical": "01bd9b1d0cb780d9eabbf4ed985694a9cd98221c3ac0f6ed61c51ccfc766896f",
+            "r": 8388912
+          }
+        ],
+        "comparedIterations": 100,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "n": 100,
+        "seed": 31459,
+        "pivot": 1191015,
+        "tag": "endogenous",
+        "receipts": [
+          {
+            "mean": 11164.624556531959,
+            "se": 187.736903691858,
+            "events": 192586,
+            "stockCost": 865000,
+            "physical": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+            "r": 8395395
+          },
+          {
+            "mean": 29220.751144719266,
+            "se": 277.3451829312923,
+            "events": 178914,
+            "stockCost": 187600,
+            "physical": "01bd9b1d0cb780d9eabbf4ed985694a9cd98221c3ac0f6ed61c51ccfc766896f",
+            "r": 8388912
+          }
+        ],
+        "comparedIterations": 100,
+        "different": 99,
+        "firstDifferent": 1
+      },
+      {
+        "n": 750,
+        "seed": 19791119,
+        "pivot": null,
+        "tag": "auto",
+        "receipts": [
+          {
+            "mean": 11154.89571773674,
+            "se": 61.88399072105938,
+            "events": 1444555,
+            "stockCost": 865000,
+            "physical": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+            "r": 8395395
+          },
+          {
+            "mean": 11240.352017923697,
+            "se": 62.35807645181317,
+            "events": 1444555,
+            "stockCost": 187600,
+            "physical": "01bd9b1d0cb780d9eabbf4ed985694a9cd98221c3ac0f6ed61c51ccfc766896f",
+            "r": 8388912
+          }
+        ],
+        "comparedIterations": 750,
+        "different": 0,
+        "firstDifferent": null
+      },
+      {
+        "n": 750,
+        "seed": 19791119,
+        "pivot": 1191015,
+        "tag": "endogenous",
+        "receipts": [
+          {
+            "mean": 29007.268102156373,
+            "se": 89.19448870780181,
+            "events": 1334632,
+            "stockCost": 865000,
+            "physical": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+            "r": 8395395
+          },
+          {
+            "mean": 29094.159394456594,
+            "se": 89.29570185191749,
+            "events": 1334632,
+            "stockCost": 187600,
+            "physical": "01bd9b1d0cb780d9eabbf4ed985694a9cd98221c3ac0f6ed61c51ccfc766896f",
+            "r": 8388912
+          }
+        ],
+        "comparedIterations": 750,
+        "different": 0,
+        "firstDifferent": null
+      }
+    ]
+  },
+  "implication": "Fixed_time enemy health_percentage and time_to_percent reduce to the common clock when encounter schedule is the same. Numeric absolute target health is observable separately. Even at fixed time the engine sizes the target from damage in its initial iteration. Sharing a damage path requires excluding those dependence paths or proving the predicates for all members. Native sign guards, on-hit and proc callbacks, raw resources and standard-error enclosures remain separate obligations. No production pruning rule or full-market timing inferred from this experiment.",
+  "scratch": "outputs/full-market-runtime/private-replay/requested-slot-product/fixed-target-domains.q4JVPJ"
+}

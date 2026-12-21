@@ -1,0 +1,82 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "ff5a7081bccb5d22a786390defeb00357e97a907",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 332.621339952549,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 274292
+        },
+        "name": "Houndmaster Boomerang",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scarlet-monastery",
+            "kind": "dungeon",
+            "zone": "Scarlet Monastery",
+            "zoneId": 796,
+            "boss": "Houndmaster Loksey",
+            "npcId": 3974,
+            "evidence": "https://azeroth.wiki/forever/dungeons/scarlet-monastery"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 334.8809712005657,
+    "gain": 2.2596312480166603,
+    "gainPerGold": null,
+    "gainStandardError": 0.003700780047245609
+  },
+  "native": {
+    "targetType": 1,
+    "bonusActive": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 331.3386035929113,
+    "gain": 2.1348879389648427,
+    "standardError": 0.0038139701321386124,
+    "changes": {
+      "ranged": 274292
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "scarlet-monastery"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

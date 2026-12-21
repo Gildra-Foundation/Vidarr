@@ -1,0 +1,170 @@
+[
+  {
+    "spec": 66,
+    "profile": "[redacted]",
+    "dtps": 20451.399400152404,
+    "healing": 16969.519344799108,
+    "absorption": 7213.411337764012,
+    "hits": 17.0,
+    "specName": "protection-paladin",
+    "difference": {
+      "dtps": 3.637978807091713e-12,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 66,
+    "profile": "[redacted]",
+    "dtps": 13943.46079025052,
+    "healing": 11640.283431489164,
+    "absorption": 7840.665773577605,
+    "hits": 58.0,
+    "specName": "protection-paladin",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 104,
+    "profile": "[redacted]",
+    "dtps": 1770.253102750597,
+    "healing": 5573.2483870271835,
+    "absorption": 25513.402094224417,
+    "hits": 17.0,
+    "specName": "guardian-druid",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 104,
+    "profile": "[redacted]",
+    "dtps": 6199.608183720646,
+    "healing": 6189.1758886926,
+    "absorption": 32622.140968645934,
+    "hits": 58.0,
+    "specName": "guardian-druid",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 581,
+    "profile": "[redacted]",
+    "dtps": 26698.16532083052,
+    "healing": 26351.404956689956,
+    "absorption": 0.0,
+    "hits": 17.0,
+    "specName": "vengeance-demon-hunter",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 581,
+    "profile": "[redacted]",
+    "dtps": 22447.99902364631,
+    "healing": 22309.72125529941,
+    "absorption": 0.0,
+    "hits": 58.0,
+    "specName": "vengeance-demon-hunter",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 268,
+    "profile": "[redacted]",
+    "dtps": 22534.89865207818,
+    "healing": 21959.34364399491,
+    "absorption": 6546.255395582465,
+    "hits": 17.0,
+    "specName": "brewmaster-monk",
+    "difference": {
+      "dtps": 4.001776687800884e-11,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 268,
+    "profile": "[redacted]",
+    "dtps": 11746.70595135119,
+    "healing": 12122.981224492023,
+    "absorption": 3920.380742941301,
+    "hits": 58.0,
+    "specName": "brewmaster-monk",
+    "difference": {
+      "dtps": 5.4569682106375694e-12,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 250,
+    "profile": "[redacted]",
+    "dtps": 42799.26842048465,
+    "healing": 43032.420984873665,
+    "absorption": 3556.84259672452,
+    "hits": 17.0,
+    "specName": "blood-death-knight",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 250,
+    "profile": "[redacted]",
+    "dtps": 180.67931955076972,
+    "healing": 181.97870842787742,
+    "absorption": 33876.3475670095,
+    "hits": 58.0,
+    "specName": "blood-death-knight",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 73,
+    "profile": "[redacted]",
+    "dtps": 19443.064888324294,
+    "healing": 7236.924050120042,
+    "absorption": 13284.437073275069,
+    "hits": 17.0,
+    "specName": "protection-warrior",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 73,
+    "profile": "[redacted]",
+    "dtps": 10451.722757908865,
+    "healing": 6500.853989157674,
+    "absorption": 8635.017678366925,
+    "hits": 58.0,
+    "specName": "protection-warrior",
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  }
+]

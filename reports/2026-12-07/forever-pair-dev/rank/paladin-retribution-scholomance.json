@@ -1,0 +1,184 @@
+{
+  "spec": "paladin-retribution",
+  "zone": "scholomance",
+  "base": "d08bd5a078b8643c6b90b663aa90a4b536dc0d552776065d1b50246644afd88c",
+  "baseline": 705.9584509847606,
+  "rows": [
+    {
+      "id": 13953,
+      "release": {
+        "scores": "b08a1944f7574ba1ac2320a627deebfb5387e236df2259c493d782e0eb33291f",
+        "dps": 722.9488803957076,
+        "dpsPerUnit": 16.990429410947048,
+        "standardError": 1.0744725286132715,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "b08a1944f7574ba1ac2320a627deebfb5387e236df2259c493d782e0eb33291f",
+        "dps": 722.9488803957076,
+        "dpsPerUnit": 16.990429410947048,
+        "standardError": 1.0744725286132715,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    },
+    {
+      "id": 13983,
+      "release": {
+        "scores": "f54e9b2e1dc76272029d95eea910aae518e8e0e4af6f63fea321eae16ad712a0",
+        "dps": 886.1271802376293,
+        "dpsPerUnit": 180.1687292528687,
+        "standardError": 1.473809385625802,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "f54e9b2e1dc76272029d95eea910aae518e8e0e4af6f63fea321eae16ad712a0",
+        "dps": 886.1271802376293,
+        "dpsPerUnit": 180.1687292528687,
+        "standardError": 1.473809385625802,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    },
+    {
+      "id": 14531,
+      "release": {
+        "scores": "5223b6aee6bc04468aa6c9d9b8594b36766d8757477298c3d683e240df91c67a",
+        "dps": 875.2880742589147,
+        "dpsPerUnit": 169.329623274154,
+        "standardError": 1.456951723184118,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "5223b6aee6bc04468aa6c9d9b8594b36766d8757477298c3d683e240df91c67a",
+        "dps": 875.2880742589147,
+        "dpsPerUnit": 169.329623274154,
+        "standardError": 1.456951723184118,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    },
+    {
+      "id": 14541,
+      "release": {
+        "scores": "f4afedbff074415a5c94d2bea9e46ba2c5a2d3200a6d464557381aa8cd901c58",
+        "dps": 855.9092765671877,
+        "dpsPerUnit": 149.95082558242714,
+        "standardError": 1.0053153460405446,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "f4afedbff074415a5c94d2bea9e46ba2c5a2d3200a6d464557381aa8cd901c58",
+        "dps": 855.9092765671877,
+        "dpsPerUnit": 149.95082558242714,
+        "standardError": 1.0053153460405446,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    },
+    {
+      "id": 14576,
+      "release": {
+        "scores": "49958ed814044c77238d01ac3844ea80b63917f8b675306fa75af21ae3d515b4",
+        "dps": 754.3090806807895,
+        "dpsPerUnit": 48.3506296960289,
+        "standardError": 0.939125139302001,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "f205c3d32b49f967cf99177c36205046fb6248cfbcc9a3f24508ceedb024f30b",
+        "dps": 759.211283017664,
+        "dpsPerUnit": 53.25283203290333,
+        "standardError": 0.9418070276647138,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 4.902202336874425,
+        "standardError": 0.2620015243070424,
+        "identicalFights": 0
+      }
+    },
+    {
+      "id": 22332,
+      "release": {
+        "scores": "90840db303a8327d2712ae8884f091b4990323e6a7a94586aa2097857b33d7bc",
+        "dps": 728.2884227314628,
+        "dpsPerUnit": 22.329971746702178,
+        "standardError": 1.1488980771495299,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "90840db303a8327d2712ae8884f091b4990323e6a7a94586aa2097857b33d7bc",
+        "dps": 728.2884227314628,
+        "dpsPerUnit": 22.329971746702178,
+        "standardError": 1.1488980771495299,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    },
+    {
+      "id": 22333,
+      "release": {
+        "scores": "ec44a8cd60af4eed9f23b5a1d65a95742ebecc4523986191fa19d7489c25f288",
+        "dps": 834.3746776693285,
+        "dpsPerUnit": 128.41622668456787,
+        "standardError": 0.9722147899533451,
+        "identicalFights": 0
+      },
+      "isolated": {
+        "scores": "ec44a8cd60af4eed9f23b5a1d65a95742ebecc4523986191fa19d7489c25f288",
+        "dps": 834.3746776693285,
+        "dpsPerUnit": 128.41622668456787,
+        "standardError": 0.9722147899533451,
+        "identicalFights": 0
+      },
+      "effect": {
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    }
+  ],
+  "rejected": [],
+  "ranks": {
+    "release": [
+      13983,
+      14531,
+      14541,
+      22333,
+      14576,
+      22332,
+      13953
+    ],
+    "isolated": [
+      13983,
+      14531,
+      14541,
+      22333,
+      14576,
+      22332,
+      13953
+    ]
+  },
+  "held": 0
+}

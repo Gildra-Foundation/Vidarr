@@ -1,0 +1,26 @@
+[
+  {
+    "id": 6220,
+    "stock": "3ff031fdc7d1aed7e55fe3cc4e5f3445d1e48e310545a8da2ec15f1ec2a28dba",
+    "patched": "3ff031fdc7d1aed7e55fe3cc4e5f3445d1e48e310545a8da2ec15f1ec2a28dba",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "id": 14576,
+    "stock": "8cceda07b487b3adac182a8f32492513283b96d45d8cba082247b9873267bb87",
+    "patched": "c5fd2b433a99cea606a5ac187f9566d6efce74eb450fb5c6fda969722a31848c",
+    "dpsPerUnit": 4.1641411622930296,
+    "standardError": 0.055735710621109,
+    "identicalFights": 0
+  },
+  {
+    "id": 13408,
+    "stock": "a2f86a9a8c765b259736287a4cc525e59b368d5c353e9963447f224ec1ec59cf",
+    "patched": "210abd2e1bd716323c2ed14f849f500542ece53a69333f906d96d487bb96441f",
+    "dpsPerUnit": 4.136318337229377,
+    "standardError": 0.062340559960809415,
+    "identicalFights": 0
+  }
+]

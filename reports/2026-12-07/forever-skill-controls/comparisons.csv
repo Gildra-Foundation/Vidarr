@@ -1,0 +1,38 @@
+﻿Специализация;Предмет;ID;Слот;Совпавшие бои из 750;Вклад в DPS;Стандартная ошибка;Подземелье;NPC
+druid-balance;Oilskin Leggings;9414;legs;750;0.0;0.0;uldaman;4854
+druid-balance;Spiderchitin Wrap;280016;chest;750;0.0;0.0;shapers-terrace;261813
+druid-balance;Mugger's Belt;18505;waist;750;0.0;0.0;dire-maul;14325
+druid-balance;Bloody Claws of Attack;280068;main_hand;750;0.0;0.0;blackmaw-hold;247209
+hunter-marksmanship;Oilskin Leggings;9414;legs;750;0.0;0.0;uldaman;4854
+hunter-marksmanship;Spiderchitin Wrap;280016;chest;750;0.0;0.0;shapers-terrace;261813
+hunter-marksmanship;Infernal Trickster Leggings;17754;legs;282;10.17922908388381;0.6716930120421066;maraudon;12236
+hunter-marksmanship;Sash of the Grand Hunt;22207;waist;750;0.0;0.0;blackrock-depths;9019
+hunter-marksmanship;Mugger's Belt;18505;waist;750;0.0;0.0;dire-maul;14325
+hunter-marksmanship;Albinofur Grips;280026;hands;750;0.0;0.0;shapers-terrace;262297
+hunter-marksmanship;Bloody Claws of Attack;280068;main_hand;750;0.0;0.0;blackmaw-hold;247209
+paladin-retribution;Oilskin Leggings;9414;legs;750;0.0;0.0;uldaman;4854
+paladin-retribution;Spiderchitin Wrap;280016;chest;750;0.0;0.0;shapers-terrace;261813
+paladin-retribution;Infernal Trickster Leggings;17754;legs;750;0.0;0.0;maraudon;12236
+paladin-retribution;Sash of the Grand Hunt;22207;waist;750;0.0;0.0;blackrock-depths;9019
+paladin-retribution;Mugger's Belt;18505;waist;750;0.0;0.0;dire-maul;14325
+paladin-retribution;Albinofur Grips;280026;hands;750;0.0;0.0;shapers-terrace;262297
+rogue-combat;Oilskin Leggings;9414;legs;750;0.0;0.0;uldaman;4854
+rogue-combat;Spiderchitin Wrap;280016;chest;750;0.0;0.0;shapers-terrace;261813
+rogue-combat;Mugger's Belt;18505;waist;750;0.0;0.0;dire-maul;14325
+rogue-combat;Bloody Claws of Attack;280068;main_hand;0;1.930972475593165;0.10683757658686074;blackmaw-hold;247209
+rogue-combat;Bloody Claws of Attack;280068;off_hand;0;1.0785319916302354;0.05674873743940475;blackmaw-hold;247209
+shaman-elemental;Oilskin Leggings;9414;legs;750;0.0;0.0;uldaman;4854
+shaman-elemental;Spiderchitin Wrap;280016;chest;750;0.0;0.0;shapers-terrace;261813
+shaman-elemental;Infernal Trickster Leggings;17754;legs;750;0.0;0.0;maraudon;12236
+shaman-elemental;Sash of the Grand Hunt;22207;waist;750;0.0;0.0;blackrock-depths;9019
+shaman-elemental;Mugger's Belt;18505;waist;750;0.0;0.0;dire-maul;14325
+shaman-elemental;Albinofur Grips;280026;hands;750;0.0;0.0;shapers-terrace;262297
+shaman-elemental;Bloody Claws of Attack;280068;main_hand;750;0.0;0.0;blackmaw-hold;247209
+warrior-fury;Oilskin Leggings;9414;legs;750;0.0;0.0;uldaman;4854
+warrior-fury;Spiderchitin Wrap;280016;chest;750;0.0;0.0;shapers-terrace;261813
+warrior-fury;Infernal Trickster Leggings;17754;legs;750;0.0;0.0;maraudon;12236
+warrior-fury;Sash of the Grand Hunt;22207;waist;750;0.0;0.0;blackrock-depths;9019
+warrior-fury;Mugger's Belt;18505;waist;750;0.0;0.0;dire-maul;14325
+warrior-fury;Albinofur Grips;280026;hands;750;0.0;0.0;shapers-terrace;262297
+warrior-fury;Bloody Claws of Attack;280068;main_hand;0;1.8760222841785221;0.49189360527333764;blackmaw-hold;247209
+warrior-fury;Bloody Claws of Attack;280068;off_hand;0;1.4158737801003545;0.6012689396363577;blackmaw-hold;247209

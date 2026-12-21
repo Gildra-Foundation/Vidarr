@@ -1,0 +1,18 @@
+[
+  {
+    "id": 270256,
+    "dpsPerUnit": 19.66609650748566,
+    "standardError": 0.3853283195394798,
+    "identicalFights": 0,
+    "sha": "0cc6db6b9fe1aefb2f06de87149d40b3b89b94ad490c2c6325f42fe290696d48",
+    "dps": 251.6731876865435
+  },
+  {
+    "id": 271095,
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750,
+    "sha": "cd3284c5989448efd09802f47df0488e0a1224273f224db0476e994208111a35",
+    "dps": 232.00709117905785
+  }
+]

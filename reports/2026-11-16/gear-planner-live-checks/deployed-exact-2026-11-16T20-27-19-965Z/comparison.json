@@ -1,0 +1,16 @@
+{
+  "previousCheck": "2026-11-16T18:45:00.113Z",
+  "currentCheck": "2026-11-16T20:27:19.970Z",
+  "uiStatusAndRedirectsUnchanged": true,
+  "apiStatusesUnchanged": true,
+  "pageErrors": [],
+  "failedSameOriginResources": [],
+  "blockedNonReadRequests": [],
+  "brokenImages": 0,
+  "reportedDeployment": {
+    "revision": "e6edaa47985e8a689ca29bf706f626fa313a52e1",
+    "workflowRun": "43946742210",
+    "source": "root deployment report; not inferred from public UI"
+  },
+  "passed": true
+}

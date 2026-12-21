@@ -1,0 +1,57 @@
+{
+  "unreported": 34,
+  "rawMissing": 0,
+  "minZero": 34,
+  "positiveControls": 3,
+  "referenceDamageDisagrees": 34,
+  "examples": [
+    {
+      "id": 276300,
+      "reference": {
+        "minDamage": 1,
+        "maxDamage": 1,
+        "dps": 0.38461536,
+        "speedSeconds": 2.6
+      },
+      "native": [
+        0.0,
+        1.0,
+        0.4036400020122528,
+        2.6
+      ],
+      "reported": false
+    },
+    {
+      "id": 190935,
+      "reference": {
+        "minDamage": 1,
+        "maxDamage": 1,
+        "dps": 0.38461536,
+        "speedSeconds": 2.6
+      },
+      "native": [
+        0.0,
+        1.0,
+        0.4036400020122528,
+        2.6
+      ],
+      "reported": false
+    },
+    {
+      "id": 190944,
+      "reference": {
+        "minDamage": 1,
+        "maxDamage": 1,
+        "dps": 0.38461536,
+        "speedSeconds": 2.6
+      },
+      "native": [
+        0.0,
+        1.0,
+        0.4036400020122528,
+        2.6
+      ],
+      "reported": false
+    }
+  ]
+}

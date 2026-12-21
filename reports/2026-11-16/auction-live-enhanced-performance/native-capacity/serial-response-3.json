@@ -1,0 +1,3019 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "status": "completed",
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "modelNotice": "SimulationCraft used the selected talent loadout with the specialization's character gear imported from the Battle.net Profile API and maintained default action priority list.",
+  "resourceLabel": "Rage",
+  "scenario": "single-target",
+  "fightLengthSeconds": 120,
+  "targets": 1,
+  "iterations": 750,
+  "confidence": 95,
+  "dps": 175182,
+  "dpsMean": 175182.21676462074,
+  "dpsError": 234.63650862136205,
+  "baselineIncluded": true,
+  "combatStats": {
+    "primary": 2790,
+    "crit": 22.478,
+    "haste": 19.201,
+    "mastery": 47.722,
+    "versatility": 8.722
+  },
+  "dpsSeries": [
+    158560,
+    226872,
+    281534,
+    272746,
+    218597,
+    168485,
+    183307,
+    169148,
+    178692,
+    184450,
+    164757,
+    156392,
+    124397,
+    107871,
+    120959,
+    217507,
+    194337,
+    180728,
+    169803,
+    158821,
+    128192,
+    114619,
+    122970,
+    192115
+  ],
+  "enrageUptime": 99.8,
+  "rageEfficiency": 93.9,
+  "castsPerMinute": 39.5,
+  "baselineDelta": 0,
+  "casts": [
+    {
+      "id": "simc-cast-1",
+      "abilityId": "charge",
+      "time": 0,
+      "lane": "global",
+      "resources": {
+        "rage": 7.6000000000000005
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-2",
+      "abilityId": "ancestral-call",
+      "time": 0,
+      "lane": "major",
+      "duration": 120,
+      "resources": {
+        "rage": 27.6
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-3",
+      "abilityId": "recklessness",
+      "time": 0,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 27.6
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Bloodlust",
+        "Zeal Of The Burning Blade"
+      ]
+    },
+    {
+      "id": "simc-cast-5",
+      "abilityId": "rampage",
+      "time": 0,
+      "lane": "global",
+      "resources": {
+        "rage": 77.60000000000001
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Recklessness",
+        "Bloodlust",
+        "Zeal Of The Burning Blade",
+        "Lights Potential"
+      ]
+    },
+    {
+      "id": "simc-cast-6",
+      "abilityId": "bladestorm",
+      "time": 0.93,
+      "lane": "major",
+      "duration": 89.2,
+      "resources": {
+        "rage": 33.3
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Berserk",
+        "Bloodlust",
+        "Zeal Of The Burning Blade"
+      ]
+    },
+    {
+      "id": "simc-cast-7",
+      "abilityId": "storm-bolt",
+      "time": 1.73,
+      "lane": "major",
+      "duration": 26.2,
+      "resources": {
+        "rage": 88.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Bladestorm",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Bloodborne",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-9",
+      "abilityId": "rampage",
+      "time": 3.04,
+      "lane": "global",
+      "resources": {
+        "rage": 129.3
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Bloodborne",
+        "Berserk",
+        "Violent Euphoria"
+      ]
+    },
+    {
+      "id": "simc-cast-10",
+      "abilityId": "rampage",
+      "time": 3.8,
+      "lane": "global",
+      "resources": {
+        "rage": 107.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Bloodborne",
+        "Berserk",
+        "Violent Euphoria"
+      ]
+    },
+    {
+      "id": "simc-cast-12",
+      "abilityId": "rampage",
+      "time": 5.31,
+      "lane": "global",
+      "resources": {
+        "rage": 92.9
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Opportunist"
+      ]
+    },
+    {
+      "id": "simc-cast-14",
+      "abilityId": "rampage",
+      "time": 6.81,
+      "lane": "global",
+      "resources": {
+        "rage": 112.2
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-15",
+      "abilityId": "rampage",
+      "time": 7.57,
+      "lane": "global",
+      "resources": {
+        "rage": 90.7
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-17",
+      "abilityId": "rampage",
+      "time": 9.07,
+      "lane": "global",
+      "resources": {
+        "rage": 87.2
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-19",
+      "abilityId": "rampage",
+      "time": 10.58,
+      "lane": "global",
+      "resources": {
+        "rage": 100.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Sudden Death",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-21",
+      "abilityId": "rampage",
+      "time": 12.09,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-23",
+      "abilityId": "rampage",
+      "time": 13.6,
+      "lane": "global",
+      "resources": {
+        "rage": 115.10000000000001
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-25",
+      "abilityId": "rampage",
+      "time": 15.11,
+      "lane": "global",
+      "resources": {
+        "rage": 128.7
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-27",
+      "abilityId": "rampage",
+      "time": 16.62,
+      "lane": "global",
+      "resources": {
+        "rage": 113.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-29",
+      "abilityId": "rampage",
+      "time": 18.13,
+      "lane": "global",
+      "resources": {
+        "rage": 127.4
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-31",
+      "abilityId": "rampage",
+      "time": 19.63,
+      "lane": "global",
+      "resources": {
+        "rage": 112.5
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-32",
+      "abilityId": "rampage",
+      "time": 20.39,
+      "lane": "global",
+      "resources": {
+        "rage": 85.3
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-33",
+      "abilityId": "rampage",
+      "time": 21.14,
+      "lane": "global",
+      "resources": {
+        "rage": 52.4
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-37",
+      "abilityId": "rampage",
+      "time": 24.16,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-38",
+      "abilityId": "odyns-fury",
+      "time": 24.92,
+      "lane": "major",
+      "duration": 44.2,
+      "resources": {
+        "rage": 57.6
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Executioners Wrath",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-40",
+      "abilityId": "rampage",
+      "time": 26.43,
+      "lane": "global",
+      "resources": {
+        "rage": 104.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-44",
+      "abilityId": "rampage",
+      "time": 29.44,
+      "lane": "global",
+      "resources": {
+        "rage": 108
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-48",
+      "abilityId": "rampage",
+      "time": 32.46,
+      "lane": "global",
+      "resources": {
+        "rage": 98.2
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-50",
+      "abilityId": "recklessness",
+      "time": 33.97,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 53
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Bloodlust"
+      ]
+    },
+    {
+      "id": "simc-cast-51",
+      "abilityId": "rampage",
+      "time": 34,
+      "lane": "global",
+      "resources": {
+        "rage": 103
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-53",
+      "abilityId": "rampage",
+      "time": 35.52,
+      "lane": "global",
+      "resources": {
+        "rage": 99.5
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-54",
+      "abilityId": "rampage",
+      "time": 36.27,
+      "lane": "global",
+      "resources": {
+        "rage": 66.6
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-55",
+      "abilityId": "bladestorm",
+      "time": 37.05,
+      "lane": "major",
+      "duration": 89.2,
+      "resources": {
+        "rage": 33.7
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-56",
+      "abilityId": "storm-bolt",
+      "time": 37.8,
+      "lane": "major",
+      "duration": 26.2,
+      "resources": {
+        "rage": 68.2
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Bladestorm",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Surge Of Adrenaline"
+      ]
+    },
+    {
+      "id": "simc-cast-58",
+      "abilityId": "rampage",
+      "time": 39.05,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Surge Of Adrenaline",
+        "Bloodborne"
+      ]
+    },
+    {
+      "id": "simc-cast-60",
+      "abilityId": "rampage",
+      "time": 40.56,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Bloodborne"
+      ]
+    },
+    {
+      "id": "simc-cast-62",
+      "abilityId": "rampage",
+      "time": 42.23,
+      "lane": "global",
+      "resources": {
+        "rage": 115.10000000000001
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-64",
+      "abilityId": "rampage",
+      "time": 43.88,
+      "lane": "global",
+      "resources": {
+        "rage": 111.60000000000001
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-66",
+      "abilityId": "rampage",
+      "time": 45.52,
+      "lane": "global",
+      "resources": {
+        "rage": 96.7
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-68",
+      "abilityId": "rampage",
+      "time": 47.16,
+      "lane": "global",
+      "resources": {
+        "rage": 98.9
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-70",
+      "abilityId": "rampage",
+      "time": 49,
+      "lane": "global",
+      "resources": {
+        "rage": 89.7
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-72",
+      "abilityId": "rampage",
+      "time": 50.86,
+      "lane": "global",
+      "resources": {
+        "rage": 74.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-74",
+      "abilityId": "rampage",
+      "time": 52.7,
+      "lane": "global",
+      "resources": {
+        "rage": 77
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-77",
+      "abilityId": "rampage",
+      "time": 55.53,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Executioners Wrath",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-79",
+      "abilityId": "rampage",
+      "time": 57.38,
+      "lane": "global",
+      "resources": {
+        "rage": 115.10000000000001
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-82",
+      "abilityId": "rampage",
+      "time": 60.18,
+      "lane": "global",
+      "resources": {
+        "rage": 100.5
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Focus Of Ulatek",
+        "Frenzied Focus"
+      ]
+    },
+    {
+      "id": "simc-cast-84",
+      "abilityId": "raging-blow",
+      "time": 62.07,
+      "lane": "major",
+      "duration": 3.4,
+      "resources": {
+        "rage": 59.1
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Focus Of Ulatek"
+      ]
+    },
+    {
+      "id": "simc-cast-86",
+      "abilityId": "rampage",
+      "time": 64,
+      "lane": "global",
+      "resources": {
+        "rage": 90.5
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-88",
+      "abilityId": "raging-blow",
+      "time": 65.97,
+      "lane": "major",
+      "duration": 3.4,
+      "resources": {
+        "rage": 41.5
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Focus Of Ulatek"
+      ]
+    },
+    {
+      "id": "simc-cast-89",
+      "abilityId": "bloodthirst",
+      "time": 66.96,
+      "lane": "major",
+      "duration": 2,
+      "resources": {
+        "rage": 68.7
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-90",
+      "abilityId": "rampage",
+      "time": 67.98,
+      "lane": "global",
+      "resources": {
+        "rage": 80.5
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-92",
+      "abilityId": "execute",
+      "time": 70.02,
+      "lane": "major",
+      "duration": 2.1,
+      "resources": {
+        "rage": 31.900000000000002
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Sudden Death",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-93",
+      "abilityId": "odyns-fury",
+      "time": 71.03,
+      "lane": "major",
+      "duration": 44.2,
+      "resources": {
+        "rage": 68.3
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-95",
+      "abilityId": "rampage",
+      "time": 73.11,
+      "lane": "global",
+      "resources": {
+        "rage": 119.3
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-96",
+      "abilityId": "recklessness",
+      "time": 74.12,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 62.5
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-97",
+      "abilityId": "rampage",
+      "time": 74.12,
+      "lane": "global",
+      "resources": {
+        "rage": 112.5
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-98",
+      "abilityId": "rampage",
+      "time": 75.1,
+      "lane": "global",
+      "resources": {
+        "rage": 62.5
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-99",
+      "abilityId": "bladestorm",
+      "time": 76.06,
+      "lane": "major",
+      "duration": 89.2,
+      "resources": {
+        "rage": 23.900000000000002
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-100",
+      "abilityId": "storm-bolt",
+      "time": 77.01,
+      "lane": "major",
+      "duration": 26.2,
+      "resources": {
+        "rage": 70.10000000000001
+      },
+      "buffs": [
+        "Bladestorm",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Bloodborne",
+        "Berserk"
+      ]
+    },
+    {
+      "id": "simc-cast-102",
+      "abilityId": "rampage",
+      "time": 78.59,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-104",
+      "abilityId": "rampage",
+      "time": 80.24,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Executioners Wrath",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-106",
+      "abilityId": "rampage",
+      "time": 81.82,
+      "lane": "global",
+      "resources": {
+        "rage": 98
+      },
+      "buffs": [
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-108",
+      "abilityId": "rampage",
+      "time": 83.39,
+      "lane": "global",
+      "resources": {
+        "rage": 88.10000000000001
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Bloodborne",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-110",
+      "abilityId": "rampage",
+      "time": 84.95,
+      "lane": "global",
+      "resources": {
+        "rage": 73.2
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-112",
+      "abilityId": "rampage",
+      "time": 86.53,
+      "lane": "global",
+      "resources": {
+        "rage": 58.300000000000004
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Bloodborne",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-115",
+      "abilityId": "rampage",
+      "time": 89.2,
+      "lane": "global",
+      "resources": {
+        "rage": 98
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-116",
+      "abilityId": "rampage",
+      "time": 90.13,
+      "lane": "global",
+      "resources": {
+        "rage": 76.5
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-118",
+      "abilityId": "rampage",
+      "time": 91.98,
+      "lane": "global",
+      "resources": {
+        "rage": 66.6
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-120",
+      "abilityId": "rampage",
+      "time": 93.84,
+      "lane": "global",
+      "resources": {
+        "rage": 85.9
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Fury Mid2 4pc Crit"
+      ]
+    },
+    {
+      "id": "simc-cast-122",
+      "abilityId": "rampage",
+      "time": 95.73,
+      "lane": "global",
+      "resources": {
+        "rage": 71
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Fury Mid2 4pc Crit"
+      ]
+    },
+    {
+      "id": "simc-cast-124",
+      "abilityId": "rampage",
+      "time": 97.65,
+      "lane": "global",
+      "resources": {
+        "rage": 61.800000000000004
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-128",
+      "abilityId": "rampage",
+      "time": 101.54,
+      "lane": "global",
+      "resources": {
+        "rage": 104.2
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-132",
+      "abilityId": "rampage",
+      "time": 105.32,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-135",
+      "abilityId": "rampage",
+      "time": 108.12,
+      "lane": "global",
+      "resources": {
+        "rage": 117.4
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Sudden Death",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-138",
+      "abilityId": "rampage",
+      "time": 110.95,
+      "lane": "global",
+      "resources": {
+        "rage": 104.8
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise",
+        "Focus Of Ulatek"
+      ]
+    },
+    {
+      "id": "simc-cast-141",
+      "abilityId": "recklessness",
+      "time": 113.82,
+      "lane": "major",
+      "duration": 90,
+      "resources": {
+        "rage": 88.4
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner",
+        "Imminent Demise"
+      ]
+    },
+    {
+      "id": "simc-cast-142",
+      "abilityId": "rampage",
+      "time": 113.82,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Recklessness",
+        "Executioners Wrath",
+        "Surge Of Adrenaline",
+        "Berserk",
+        "Executioner"
+      ]
+    },
+    {
+      "id": "simc-cast-144",
+      "abilityId": "rampage",
+      "time": 115.76,
+      "lane": "global",
+      "resources": {
+        "rage": 130
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Executioners Wrath",
+        "Surge Of Adrenaline"
+      ]
+    },
+    {
+      "id": "simc-cast-145",
+      "abilityId": "rampage",
+      "time": 116.73,
+      "lane": "global",
+      "resources": {
+        "rage": 97.10000000000001
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Executioners Wrath",
+        "Surge Of Adrenaline"
+      ]
+    },
+    {
+      "id": "simc-cast-146",
+      "abilityId": "rampage",
+      "time": 117.71,
+      "lane": "global",
+      "resources": {
+        "rage": 52.1
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Executioners Wrath",
+        "Surge Of Adrenaline"
+      ]
+    },
+    {
+      "id": "simc-cast-147",
+      "abilityId": "bladestorm",
+      "time": 118.67,
+      "lane": "major",
+      "duration": 89.2,
+      "resources": {
+        "rage": 24.900000000000002
+      },
+      "buffs": [
+        "Wild Strikes",
+        "Enrage",
+        "Frenzy",
+        "Hack And Slash",
+        "Recklessness",
+        "Sudden Death",
+        "Executioners Wrath",
+        "Surge Of Adrenaline"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "charge",
+      "name": "Charge",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 100
+    },
+    {
+      "id": "ancestral-call",
+      "name": "Ancestral Call",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 274738
+    },
+    {
+      "id": "recklessness",
+      "name": "Recklessness",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 1719
+    },
+    {
+      "id": "rampage",
+      "name": "Rampage",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 184367
+    },
+    {
+      "id": "bladestorm",
+      "name": "Bladestorm",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 446035
+    },
+    {
+      "id": "storm-bolt",
+      "name": "Storm Bolt",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 107570
+    },
+    {
+      "id": "odyns-fury",
+      "name": "Odyns Fury",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 385059
+    },
+    {
+      "id": "raging-blow",
+      "name": "Raging Blow",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 85288
+    },
+    {
+      "id": "bloodthirst",
+      "name": "Bloodthirst",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 23881
+    },
+    {
+      "id": "execute",
+      "name": "Execute",
+      "hint": "SimulationCraft action",
+      "iconUrl": "",
+      "spellId": 5308
+    }
+  ],
+  "recommendedSequence": [
+    "charge",
+    "ancestral-call",
+    "recklessness",
+    "rampage",
+    "bladestorm",
+    "storm-bolt",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage",
+    "rampage"
+  ],
+  "rage": [
+    {
+      "time": 0,
+      "value": 0
+    },
+    {
+      "time": 2,
+      "value": 67.9
+    },
+    {
+      "time": 4,
+      "value": 73.8
+    },
+    {
+      "time": 6.1,
+      "value": 68.7
+    },
+    {
+      "time": 8.1,
+      "value": 51.3
+    },
+    {
+      "time": 10.1,
+      "value": 52.2
+    },
+    {
+      "time": 12.1,
+      "value": 55.2
+    },
+    {
+      "time": 14.1,
+      "value": 54.2
+    },
+    {
+      "time": 16.1,
+      "value": 57.2
+    },
+    {
+      "time": 18.2,
+      "value": 58.8
+    },
+    {
+      "time": 20.2,
+      "value": 52.8
+    },
+    {
+      "time": 22.2,
+      "value": 54
+    },
+    {
+      "time": 24.2,
+      "value": 55.5
+    },
+    {
+      "time": 26.2,
+      "value": 53.6
+    },
+    {
+      "time": 28.2,
+      "value": 51.7
+    },
+    {
+      "time": 30.3,
+      "value": 50.6
+    },
+    {
+      "time": 32.3,
+      "value": 47.6
+    },
+    {
+      "time": 34.3,
+      "value": 50.1
+    },
+    {
+      "time": 36.3,
+      "value": 46.7
+    },
+    {
+      "time": 38.3,
+      "value": 58.1
+    },
+    {
+      "time": 40.3,
+      "value": 69.8
+    },
+    {
+      "time": 42.4,
+      "value": 63.9
+    },
+    {
+      "time": 44.4,
+      "value": 62
+    },
+    {
+      "time": 46.4,
+      "value": 58.8
+    },
+    {
+      "time": 48.4,
+      "value": 56.8
+    },
+    {
+      "time": 50.4,
+      "value": 54
+    },
+    {
+      "time": 52.4,
+      "value": 53.4
+    },
+    {
+      "time": 54.5,
+      "value": 51.3
+    },
+    {
+      "time": 56.5,
+      "value": 51.8
+    },
+    {
+      "time": 58.5,
+      "value": 51.4
+    },
+    {
+      "time": 60.5,
+      "value": 51.4
+    },
+    {
+      "time": 62.5,
+      "value": 50.4
+    },
+    {
+      "time": 64.5,
+      "value": 46.4
+    },
+    {
+      "time": 66.6,
+      "value": 45.4
+    },
+    {
+      "time": 68.6,
+      "value": 45
+    },
+    {
+      "time": 70.6,
+      "value": 48.5
+    },
+    {
+      "time": 72.6,
+      "value": 51.3
+    },
+    {
+      "time": 74.6,
+      "value": 48.1
+    },
+    {
+      "time": 76.6,
+      "value": 46.5
+    },
+    {
+      "time": 78.7,
+      "value": 55.9
+    },
+    {
+      "time": 80.7,
+      "value": 66.8
+    },
+    {
+      "time": 82.7,
+      "value": 63.3
+    },
+    {
+      "time": 84.7,
+      "value": 61.9
+    },
+    {
+      "time": 86.7,
+      "value": 60.3
+    },
+    {
+      "time": 88.7,
+      "value": 57
+    },
+    {
+      "time": 90.8,
+      "value": 56
+    },
+    {
+      "time": 92.8,
+      "value": 54.5
+    },
+    {
+      "time": 94.8,
+      "value": 54.1
+    },
+    {
+      "time": 96.8,
+      "value": 53
+    },
+    {
+      "time": 98.8,
+      "value": 52.3
+    },
+    {
+      "time": 100.8,
+      "value": 54.6
+    },
+    {
+      "time": 102.9,
+      "value": 56.1
+    },
+    {
+      "time": 104.9,
+      "value": 53.3
+    },
+    {
+      "time": 106.9,
+      "value": 52.4
+    },
+    {
+      "time": 108.9,
+      "value": 53.8
+    },
+    {
+      "time": 110.9,
+      "value": 52.4
+    },
+    {
+      "time": 112.9,
+      "value": 54.1
+    },
+    {
+      "time": 115,
+      "value": 51.1
+    },
+    {
+      "time": 117,
+      "value": 55.4
+    },
+    {
+      "time": 119,
+      "value": 64.8
+    }
+  ],
+  "resources": [
+    {
+      "key": "rage",
+      "label": "Rage",
+      "maximum": 130,
+      "average": 70.8,
+      "minimum": 0,
+      "peak": 114.6,
+      "efficiency": 93.9,
+      "points": [
+        {
+          "time": 0,
+          "value": 0
+        },
+        {
+          "time": 2,
+          "value": 67.9
+        },
+        {
+          "time": 4,
+          "value": 73.8
+        },
+        {
+          "time": 6.1,
+          "value": 68.7
+        },
+        {
+          "time": 8.1,
+          "value": 51.3
+        },
+        {
+          "time": 10.1,
+          "value": 52.2
+        },
+        {
+          "time": 12.1,
+          "value": 55.2
+        },
+        {
+          "time": 14.1,
+          "value": 54.2
+        },
+        {
+          "time": 16.1,
+          "value": 57.2
+        },
+        {
+          "time": 18.2,
+          "value": 58.8
+        },
+        {
+          "time": 20.2,
+          "value": 52.8
+        },
+        {
+          "time": 22.2,
+          "value": 54
+        },
+        {
+          "time": 24.2,
+          "value": 55.5
+        },
+        {
+          "time": 26.2,
+          "value": 53.6
+        },
+        {
+          "time": 28.2,
+          "value": 51.7
+        },
+        {
+          "time": 30.3,
+          "value": 50.6
+        },
+        {
+          "time": 32.3,
+          "value": 47.6
+        },
+        {
+          "time": 34.3,
+          "value": 50.1
+        },
+        {
+          "time": 36.3,
+          "value": 46.7
+        },
+        {
+          "time": 38.3,
+          "value": 58.1
+        },
+        {
+          "time": 40.3,
+          "value": 69.8
+        },
+        {
+          "time": 42.4,
+          "value": 63.9
+        },
+        {
+          "time": 44.4,
+          "value": 62
+        },
+        {
+          "time": 46.4,
+          "value": 58.8
+        },
+        {
+          "time": 48.4,
+          "value": 56.8
+        },
+        {
+          "time": 50.4,
+          "value": 54
+        },
+        {
+          "time": 52.4,
+          "value": 53.4
+        },
+        {
+          "time": 54.5,
+          "value": 51.3
+        },
+        {
+          "time": 56.5,
+          "value": 51.8
+        },
+        {
+          "time": 58.5,
+          "value": 51.4
+        },
+        {
+          "time": 60.5,
+          "value": 51.4
+        },
+        {
+          "time": 62.5,
+          "value": 50.4
+        },
+        {
+          "time": 64.5,
+          "value": 46.4
+        },
+        {
+          "time": 66.6,
+          "value": 45.4
+        },
+        {
+          "time": 68.6,
+          "value": 45
+        },
+        {
+          "time": 70.6,
+          "value": 48.5
+        },
+        {
+          "time": 72.6,
+          "value": 51.3
+        },
+        {
+          "time": 74.6,
+          "value": 48.1
+        },
+        {
+          "time": 76.6,
+          "value": 46.5
+        },
+        {
+          "time": 78.7,
+          "value": 55.9
+        },
+        {
+          "time": 80.7,
+          "value": 66.8
+        },
+        {
+          "time": 82.7,
+          "value": 63.3
+        },
+        {
+          "time": 84.7,
+          "value": 61.9
+        },
+        {
+          "time": 86.7,
+          "value": 60.3
+        },
+        {
+          "time": 88.7,
+          "value": 57
+        },
+        {
+          "time": 90.8,
+          "value": 56
+        },
+        {
+          "time": 92.8,
+          "value": 54.5
+        },
+        {
+          "time": 94.8,
+          "value": 54.1
+        },
+        {
+          "time": 96.8,
+          "value": 53
+        },
+        {
+          "time": 98.8,
+          "value": 52.3
+        },
+        {
+          "time": 100.8,
+          "value": 54.6
+        },
+        {
+          "time": 102.9,
+          "value": 56.1
+        },
+        {
+          "time": 104.9,
+          "value": 53.3
+        },
+        {
+          "time": 106.9,
+          "value": 52.4
+        },
+        {
+          "time": 108.9,
+          "value": 53.8
+        },
+        {
+          "time": 110.9,
+          "value": 52.4
+        },
+        {
+          "time": 112.9,
+          "value": 54.1
+        },
+        {
+          "time": 115,
+          "value": 51.1
+        },
+        {
+          "time": 117,
+          "value": 55.4
+        },
+        {
+          "time": 119,
+          "value": 64.8
+        }
+      ]
+    }
+  ],
+  "procs": [
+    {
+      "id": "proc-zeal-of-the-burning-blade-11",
+      "name": "Zeal Of The Burning Blade",
+      "time": 0,
+      "duration": 15.1
+    },
+    {
+      "id": "proc-lights-potential-30",
+      "name": "Lights Potential",
+      "time": 0,
+      "duration": 30.2
+    },
+    {
+      "id": "proc-bloodlust-40",
+      "name": "Bloodlust",
+      "time": 0,
+      "duration": 40.6
+    },
+    {
+      "id": "proc-wild-strikes-58",
+      "name": "Wild Strikes",
+      "time": 0,
+      "duration": 56.5
+    },
+    {
+      "id": "proc-recklessness-20",
+      "name": "Recklessness",
+      "time": 0,
+      "duration": 24.2
+    },
+    {
+      "id": "proc-hack-and-slash-1",
+      "name": "Hack And Slash",
+      "time": 0.9,
+      "duration": 4.4
+    },
+    {
+      "id": "proc-fury-mid2-4pc-crit-21",
+      "name": "Fury Mid2 4pc Crit",
+      "time": 1.7,
+      "duration": 22.4
+    },
+    {
+      "id": "proc-bloodborne-7",
+      "name": "Bloodborne",
+      "time": 1.7,
+      "duration": 8.9
+    },
+    {
+      "id": "proc-bladestorm-0",
+      "name": "Bladestorm",
+      "time": 1.7,
+      "duration": 1.3
+    },
+    {
+      "id": "proc-violent-euphoria-8",
+      "name": "Violent Euphoria",
+      "time": 3,
+      "duration": 8.3
+    },
+    {
+      "id": "proc-surge-of-adrenaline-14",
+      "name": "Surge Of Adrenaline",
+      "time": 5.3,
+      "duration": 10.6
+    },
+    {
+      "id": "proc-opportunist-2",
+      "name": "Opportunist",
+      "time": 5.3,
+      "duration": 1.5
+    },
+    {
+      "id": "proc-hack-and-slash-3",
+      "name": "Hack And Slash",
+      "time": 6.1,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-focus-of-ulatek-29",
+      "name": "Focus Of Ulatek",
+      "time": 7.6,
+      "duration": 22.6
+    },
+    {
+      "id": "proc-hack-and-slash-4",
+      "name": "Hack And Slash",
+      "time": 8.3,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-opportunist-5",
+      "name": "Opportunist",
+      "time": 9.1,
+      "duration": 1.5
+    },
+    {
+      "id": "proc-hack-and-slash-6",
+      "name": "Hack And Slash",
+      "time": 9.8,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-sudden-death-9",
+      "name": "Sudden Death",
+      "time": 10.6,
+      "duration": 1.5
+    },
+    {
+      "id": "proc-hack-and-slash-10",
+      "name": "Hack And Slash",
+      "time": 11.3,
+      "duration": 2.3
+    },
+    {
+      "id": "proc-executioners-wrath-13",
+      "name": "Executioners Wrath",
+      "time": 12.1,
+      "duration": 3.8
+    },
+    {
+      "id": "proc-imminent-demise-37",
+      "name": "Imminent Demise",
+      "time": 12.1,
+      "duration": 27
+    },
+    {
+      "id": "proc-hack-and-slash-12",
+      "name": "Hack And Slash",
+      "time": 14.4,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-frenzied-focus-36",
+      "name": "Frenzied Focus",
+      "time": 15.9,
+      "duration": 20.4
+    },
+    {
+      "id": "proc-hack-and-slash-15",
+      "name": "Hack And Slash",
+      "time": 15.9,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-surge-of-adrenaline-23",
+      "name": "Surge Of Adrenaline",
+      "time": 16.6,
+      "duration": 8.3
+    },
+    {
+      "id": "proc-opportunist-16",
+      "name": "Opportunist",
+      "time": 16.6,
+      "duration": 1.5
+    },
+    {
+      "id": "proc-hack-and-slash-17",
+      "name": "Hack And Slash",
+      "time": 17.4,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-hack-and-slash-18",
+      "name": "Hack And Slash",
+      "time": 18.9,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-opportunist-19",
+      "name": "Opportunist",
+      "time": 19.6,
+      "duration": 3
+    },
+    {
+      "id": "proc-sudden-death-22",
+      "name": "Sudden Death",
+      "time": 23.4,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-executioners-wrath-26",
+      "name": "Executioners Wrath",
+      "time": 24.2,
+      "duration": 3.8
+    },
+    {
+      "id": "proc-hack-and-slash-24",
+      "name": "Hack And Slash",
+      "time": 24.9,
+      "duration": 1.5
+    },
+    {
+      "id": "proc-surge-of-adrenaline-41",
+      "name": "Surge Of Adrenaline",
+      "time": 26.4,
+      "duration": 15
+    },
+    {
+      "id": "proc-opportunist-25",
+      "name": "Opportunist",
+      "time": 26.4,
+      "duration": 1.5
+    },
+    {
+      "id": "proc-hack-and-slash-27",
+      "name": "Hack And Slash",
+      "time": 27.2,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-sudden-death-28",
+      "name": "Sudden Death",
+      "time": 27.9,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-executioners-wrath-33",
+      "name": "Executioners Wrath",
+      "time": 28.7,
+      "duration": 3.8
+    },
+    {
+      "id": "proc-hack-and-slash-31",
+      "name": "Hack And Slash",
+      "time": 30.2,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-opportunist-32",
+      "name": "Opportunist",
+      "time": 31.7,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-hack-and-slash-34",
+      "name": "Hack And Slash",
+      "time": 33.2,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-recklessness-60",
+      "name": "Recklessness",
+      "time": 34,
+      "duration": 24.3
+    },
+    {
+      "id": "proc-hack-and-slash-35",
+      "name": "Hack And Slash",
+      "time": 34.8,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-opportunist-42",
+      "name": "Opportunist",
+      "time": 35.5,
+      "duration": 6.7
+    },
+    {
+      "id": "proc-hack-and-slash-43",
+      "name": "Hack And Slash",
+      "time": 36.3,
+      "duration": 6
+    },
+    {
+      "id": "proc-fury-mid2-4pc-crit-61",
+      "name": "Fury Mid2 4pc Crit",
+      "time": 37.8,
+      "duration": 20.5
+    },
+    {
+      "id": "proc-bladestorm-38",
+      "name": "Bladestorm",
+      "time": 37.8,
+      "duration": 1.2
+    },
+    {
+      "id": "proc-bloodborne-49",
+      "name": "Bloodborne",
+      "time": 37.8,
+      "duration": 9.4
+    },
+    {
+      "id": "proc-sudden-death-39",
+      "name": "Sudden Death",
+      "time": 37.8,
+      "duration": 2.8
+    },
+    {
+      "id": "proc-violent-euphoria-50",
+      "name": "Violent Euphoria",
+      "time": 39,
+      "duration": 8.1
+    },
+    {
+      "id": "proc-focus-of-ulatek-55",
+      "name": "Focus Of Ulatek",
+      "time": 39.8,
+      "duration": 12.9
+    },
+    {
+      "id": "proc-executioners-wrath-45",
+      "name": "Executioners Wrath",
+      "time": 40.6,
+      "duration": 3.3
+    },
+    {
+      "id": "proc-imminent-demise-78",
+      "name": "Imminent Demise",
+      "time": 40.6,
+      "duration": 38
+    },
+    {
+      "id": "proc-hack-and-slash-44",
+      "name": "Hack And Slash",
+      "time": 43.1,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-surge-of-adrenaline-56",
+      "name": "Surge Of Adrenaline",
+      "time": 43.9,
+      "duration": 10.7
+    },
+    {
+      "id": "proc-opportunist-46",
+      "name": "Opportunist",
+      "time": 43.9,
+      "duration": 1.6
+    },
+    {
+      "id": "proc-hack-and-slash-47",
+      "name": "Hack And Slash",
+      "time": 44.7,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-hack-and-slash-48",
+      "name": "Hack And Slash",
+      "time": 46.3,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-opportunist-51",
+      "name": "Opportunist",
+      "time": 47.2,
+      "duration": 1.8
+    },
+    {
+      "id": "proc-hack-and-slash-52",
+      "name": "Hack And Slash",
+      "time": 48.1,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-frenzied-focus-66",
+      "name": "Frenzied Focus",
+      "time": 48.1,
+      "duration": 14.9
+    },
+    {
+      "id": "proc-hack-and-slash-53",
+      "name": "Hack And Slash",
+      "time": 49.9,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-hack-and-slash-54",
+      "name": "Hack And Slash",
+      "time": 51.8,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-sudden-death-57",
+      "name": "Sudden Death",
+      "time": 53.6,
+      "duration": 1.9
+    },
+    {
+      "id": "proc-hack-and-slash-59",
+      "name": "Hack And Slash",
+      "time": 53.6,
+      "duration": 3.7
+    },
+    {
+      "id": "proc-executioners-wrath-64",
+      "name": "Executioners Wrath",
+      "time": 54.6,
+      "duration": 4.7
+    },
+    {
+      "id": "proc-focus-of-ulatek-69",
+      "name": "Focus Of Ulatek",
+      "time": 55.5,
+      "duration": 11.4
+    },
+    {
+      "id": "proc-opportunist-62",
+      "name": "Opportunist",
+      "time": 57.4,
+      "duration": 1.9
+    },
+    {
+      "id": "proc-surge-of-adrenaline-67",
+      "name": "Surge Of Adrenaline",
+      "time": 57.4,
+      "duration": 7.6
+    },
+    {
+      "id": "proc-hack-and-slash-63",
+      "name": "Hack And Slash",
+      "time": 58.3,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-wild-strikes-72",
+      "name": "Wild Strikes",
+      "time": 61.1,
+      "duration": 9.9
+    },
+    {
+      "id": "proc-hack-and-slash-65",
+      "name": "Hack And Slash",
+      "time": 61.1,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-bloodborne-76",
+      "name": "Bloodborne",
+      "time": 64,
+      "duration": 11.1
+    },
+    {
+      "id": "proc-hack-and-slash-68",
+      "name": "Hack And Slash",
+      "time": 65,
+      "duration": 1
+    },
+    {
+      "id": "proc-hack-and-slash-70",
+      "name": "Hack And Slash",
+      "time": 69,
+      "duration": 1
+    },
+    {
+      "id": "proc-sudden-death-71",
+      "name": "Sudden Death",
+      "time": 70,
+      "duration": 1
+    },
+    {
+      "id": "proc-opportunist-73",
+      "name": "Opportunist",
+      "time": 70,
+      "duration": 3.1
+    },
+    {
+      "id": "proc-surge-of-adrenaline-75",
+      "name": "Surge Of Adrenaline",
+      "time": 70,
+      "duration": 5.1
+    },
+    {
+      "id": "proc-executioners-wrath-74",
+      "name": "Executioners Wrath",
+      "time": 71,
+      "duration": 3.1
+    },
+    {
+      "id": "proc-focus-of-ulatek-91",
+      "name": "Focus Of Ulatek",
+      "time": 73.1,
+      "duration": 18.9
+    },
+    {
+      "id": "proc-hack-and-slash-80",
+      "name": "Hack And Slash",
+      "time": 74.1,
+      "duration": 7.7
+    },
+    {
+      "id": "proc-recklessness-98",
+      "name": "Recklessness",
+      "time": 74.1,
+      "duration": 24.5
+    },
+    {
+      "id": "proc-sudden-death-79",
+      "name": "Sudden Death",
+      "time": 75.1,
+      "duration": 5.1
+    },
+    {
+      "id": "proc-bladestorm-77",
+      "name": "Bladestorm",
+      "time": 77,
+      "duration": 1.6
+    },
+    {
+      "id": "proc-bloodborne-85",
+      "name": "Bloodborne",
+      "time": 77,
+      "duration": 10.3
+    },
+    {
+      "id": "proc-fury-mid2-4pc-crit-99",
+      "name": "Fury Mid2 4pc Crit",
+      "time": 77,
+      "duration": 21.6
+    },
+    {
+      "id": "proc-violent-euphoria-86",
+      "name": "Violent Euphoria",
+      "time": 78.6,
+      "duration": 8.7
+    },
+    {
+      "id": "proc-frenzied-focus-95",
+      "name": "Frenzied Focus",
+      "time": 78.6,
+      "duration": 17.1
+    },
+    {
+      "id": "proc-executioners-wrath-82",
+      "name": "Executioners Wrath",
+      "time": 80.2,
+      "duration": 3.9
+    },
+    {
+      "id": "proc-imminent-demise-116",
+      "name": "Imminent Demise",
+      "time": 80.2,
+      "duration": 39.8
+    },
+    {
+      "id": "proc-hack-and-slash-81",
+      "name": "Hack And Slash",
+      "time": 82.6,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-wild-strikes-103",
+      "name": "Wild Strikes",
+      "time": 82.6,
+      "duration": 19.9
+    },
+    {
+      "id": "proc-hack-and-slash-83",
+      "name": "Hack And Slash",
+      "time": 84.2,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-hack-and-slash-84",
+      "name": "Hack And Slash",
+      "time": 85.7,
+      "duration": 0.8
+    },
+    {
+      "id": "proc-hack-and-slash-87",
+      "name": "Hack And Slash",
+      "time": 87.3,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-surge-of-adrenaline-94",
+      "name": "Surge Of Adrenaline",
+      "time": 88.3,
+      "duration": 5.6
+    },
+    {
+      "id": "proc-opportunist-89",
+      "name": "Opportunist",
+      "time": 88.3,
+      "duration": 3.7
+    },
+    {
+      "id": "proc-sudden-death-88",
+      "name": "Sudden Death",
+      "time": 88.3,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-executioners-wrath-92",
+      "name": "Executioners Wrath",
+      "time": 89.2,
+      "duration": 3.7
+    },
+    {
+      "id": "proc-hack-and-slash-90",
+      "name": "Hack And Slash",
+      "time": 91.1,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-hack-and-slash-93",
+      "name": "Hack And Slash",
+      "time": 92.9,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-hack-and-slash-96",
+      "name": "Hack And Slash",
+      "time": 94.8,
+      "duration": 0.9
+    },
+    {
+      "id": "proc-hack-and-slash-97",
+      "name": "Hack And Slash",
+      "time": 96.7,
+      "duration": 1
+    },
+    {
+      "id": "proc-surge-of-adrenaline-107",
+      "name": "Surge Of Adrenaline",
+      "time": 97.7,
+      "duration": 13.3
+    },
+    {
+      "id": "proc-opportunist-100",
+      "name": "Opportunist",
+      "time": 97.7,
+      "duration": 2.9
+    },
+    {
+      "id": "proc-hack-and-slash-101",
+      "name": "Hack And Slash",
+      "time": 98.6,
+      "duration": 1.9
+    },
+    {
+      "id": "proc-executioners-wrath-109",
+      "name": "Executioners Wrath",
+      "time": 99.6,
+      "duration": 20
+    },
+    {
+      "id": "proc-sudden-death-102",
+      "name": "Sudden Death",
+      "time": 100.6,
+      "duration": 1
+    },
+    {
+      "id": "proc-focus-of-ulatek-108",
+      "name": "Focus Of Ulatek",
+      "time": 101.5,
+      "duration": 15.2
+    },
+    {
+      "id": "proc-frenzied-focus-114",
+      "name": "Frenzied Focus",
+      "time": 102.5,
+      "duration": 17.5
+    },
+    {
+      "id": "proc-opportunist-104",
+      "name": "Opportunist",
+      "time": 103.4,
+      "duration": 1.9
+    },
+    {
+      "id": "proc-wild-strikes-120",
+      "name": "Wild Strikes",
+      "time": 103.4,
+      "duration": 16.6
+    },
+    {
+      "id": "proc-hack-and-slash-105",
+      "name": "Hack And Slash",
+      "time": 106.3,
+      "duration": 1.9
+    },
+    {
+      "id": "proc-sudden-death-106",
+      "name": "Sudden Death",
+      "time": 108.1,
+      "duration": 1.9
+    },
+    {
+      "id": "proc-recklessness-112",
+      "name": "Recklessness",
+      "time": 113.8,
+      "duration": 6.2
+    },
+    {
+      "id": "proc-opportunist-111",
+      "name": "Opportunist",
+      "time": 113.8,
+      "duration": 6.2
+    },
+    {
+      "id": "proc-surge-of-adrenaline-110",
+      "name": "Surge Of Adrenaline",
+      "time": 113.8,
+      "duration": 5.8
+    },
+    {
+      "id": "proc-hack-and-slash-115",
+      "name": "Hack And Slash",
+      "time": 114.8,
+      "duration": 5.2
+    },
+    {
+      "id": "proc-sudden-death-117",
+      "name": "Sudden Death",
+      "time": 114.8,
+      "duration": 5.2
+    },
+    {
+      "id": "proc-fury-mid2-4pc-crit-113",
+      "name": "Fury Mid2 4pc Crit",
+      "time": 119.6,
+      "duration": 0.4
+    },
+    {
+      "id": "proc-bloodborne-118",
+      "name": "Bloodborne",
+      "time": 119.6,
+      "duration": 0.4
+    },
+    {
+      "id": "proc-bladestorm-119",
+      "name": "Bladestorm",
+      "time": 119.6,
+      "duration": 0.4
+    }
+  ],
+  "cooldowns": [
+    {
+      "abilityId": "ancestral-call",
+      "name": "Ancestral Call",
+      "uses": [
+        0
+      ],
+      "duration": 120
+    },
+    {
+      "abilityId": "berserker-stance",
+      "name": "Berserker Stance",
+      "uses": [
+        0
+      ],
+      "duration": 3
+    },
+    {
+      "abilityId": "recklessness",
+      "name": "Recklessness",
+      "uses": [
+        0,
+        34,
+        74.1,
+        113.8
+      ],
+      "duration": 90,
+      "averageInterval": 37.9
+    },
+    {
+      "abilityId": "bladestorm",
+      "name": "Bladestorm",
+      "uses": [
+        0.9,
+        37,
+        76.1,
+        118.7
+      ],
+      "duration": 89.2,
+      "averageInterval": 39.3
+    },
+    {
+      "abilityId": "bloodbath-bladestorm-unhinged",
+      "name": "Bloodbath Bladestorm Unhinged",
+      "uses": [
+        1.7,
+        2.5,
+        38.6,
+        77,
+        78,
+        119.6
+      ],
+      "duration": 2.8,
+      "averageInterval": 23.6
+    },
+    {
+      "abilityId": "storm-bolt",
+      "name": "Storm Bolt",
+      "uses": [
+        1.7,
+        37.8,
+        77
+      ],
+      "duration": 26.2,
+      "averageInterval": 37.7
+    },
+    {
+      "abilityId": "raging-blow",
+      "name": "Raging Blow",
+      "uses": [
+        23.4,
+        62.1,
+        66
+      ],
+      "duration": 3.4,
+      "averageInterval": 21.3
+    },
+    {
+      "abilityId": "odyns-fury",
+      "name": "Odyns Fury",
+      "uses": [
+        24.9,
+        71
+      ],
+      "duration": 44.2,
+      "averageInterval": 46.1
+    },
+    {
+      "abilityId": "bloodthirst",
+      "name": "Bloodthirst",
+      "uses": [
+        67
+      ],
+      "duration": 2
+    },
+    {
+      "abilityId": "execute",
+      "name": "Execute",
+      "uses": [
+        70
+      ],
+      "duration": 2.1
+    }
+  ],
+  "accuracy": {
+    "mode": "simulationcraft-armory",
+    "rotationSource": "simulationcraft-default-apl",
+    "considers": [
+      "global cooldown",
+      "ability cooldowns",
+      "resources",
+      "active buffs and procs",
+      "talents",
+      "target count",
+      "execute conditions"
+    ],
+    "limitations": [
+      "The pinned SimulationCraft build supplies its maintained specialization APL, including equipment activation and native conditions.",
+      "Results are a simulation of the latest Battle.net snapshot, not a guarantee of in-game damage."
+    ]
+  },
+  "findings": [
+    {
+      "id": "simc-overcap-rage",
+      "kind": "overcap",
+      "time": 0,
+      "title": "Rage Overflow",
+      "detail": "Observed resource efficiency was 93.9% in the reference simulation.",
+      "severity": "medium"
+    },
+    {
+      "id": "simc-drift-berserker-stance",
+      "kind": "drift",
+      "time": 3,
+      "title": "Berserker Stance Window",
+      "detail": "The action became available again before the reference encounter ended.",
+      "severity": "medium"
+    }
+  ],
+  "bossEvents": [],
+  "metrics": [
+    {
+      "label": "Key Buff Uptime",
+      "value": "99.8%"
+    },
+    {
+      "label": "Rage Efficiency",
+      "value": "93.9%"
+    },
+    {
+      "label": "Actions Per Min",
+      "value": "39.5"
+    }
+  ]
+}

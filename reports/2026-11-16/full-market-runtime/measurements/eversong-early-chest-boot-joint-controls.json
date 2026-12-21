@@ -1,0 +1,494 @@
+{
+  "engine": "SimulationCraft 1210-01 18428cd",
+  "releaseCandidateBeforeStudy": "db9949bcf",
+  "raw": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/chest-boot-control.61aYSu",
+  "input": "First 27 fully returned enhanced 750-iteration receipts from the earlier saved Eversong full cold market trace, budget 10000g; all are worn-item edits. Each comparison holds other slots, encounter and options fixed, and replays both physical candidates independently.",
+  "stockTiming": {
+    "cpus": "4,5; 2 native processes at a time with 1 thread each, shared host, local standalone executables. Each mode starts fresh physical processes. Not actual endpoint timing, batch latency, or a trial of a released skip.",
+    "wall": 57.26217473996803,
+    "wallSubset": 23.709709849208593,
+    "representatives": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      9,
+      26
+    ],
+    "physical": 27,
+    "conditionalTimeRatio": 2.415136039375842
+  },
+  "groups": [
+    {
+      "size": 1,
+      "ordinals": [
+        0
+      ],
+      "changes": [
+        [
+          0,
+          0
+        ]
+      ],
+      "replayedFightHash": "23e471e0155d99fcf2f7ef8ee27fe759b5ef1087f399ac3cfb5d73cf95f93f8e",
+      "replayedEventTraceSeedHash": "1225d3625d8ceef45a1ab9a5a773e7c9fab30a1f01595b8068ab6061f2dbf61a"
+    },
+    {
+      "size": 3,
+      "ordinals": [
+        1,
+        7,
+        19
+      ],
+      "changes": [
+        [
+          7956,
+          7962
+        ],
+        [
+          7956,
+          0
+        ],
+        [
+          7956,
+          7963
+        ]
+      ],
+      "replayedFightHash": "387d302a8aa8031aef13e14b8ace1e7039676dbea07bf5f0bf36bef97f9c644b",
+      "replayedEventTraceSeedHash": "25db56a9ef206c986279c133fbd8aed23666e8f6af3d3b8c2ae0d5ce199234d8"
+    },
+    {
+      "size": 15,
+      "ordinals": [
+        2,
+        3,
+        4,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        20,
+        22,
+        23,
+        24,
+        25
+      ],
+      "changes": [
+        [
+          0,
+          7962
+        ],
+        [
+          0,
+          7963
+        ],
+        [
+          7985,
+          7963
+        ],
+        [
+          7984,
+          0
+        ],
+        [
+          8012,
+          0
+        ],
+        [
+          8013,
+          0
+        ],
+        [
+          7984,
+          7962
+        ],
+        [
+          8012,
+          7962
+        ],
+        [
+          8013,
+          7962
+        ],
+        [
+          7985,
+          7962
+        ],
+        [
+          7984,
+          7963
+        ],
+        [
+          8012,
+          7963
+        ],
+        [
+          8013,
+          7963
+        ],
+        [
+          7985,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "replayedFightHash": "70cff6310fbccb3a9ae281ed6f73032a8adc9c2b4648f2346615013893c2e58c",
+      "replayedEventTraceSeedHash": "25db56a9ef206c986279c133fbd8aed23666e8f6af3d3b8c2ae0d5ce199234d8"
+    },
+    {
+      "size": 2,
+      "ordinals": [
+        5,
+        17
+      ],
+      "changes": [
+        [
+          7986,
+          7963
+        ],
+        [
+          7986,
+          7962
+        ]
+      ],
+      "replayedFightHash": "f77827617bb2ce35fb566c4c7699f2502ba0f14da6bd107369c6cdc6414d2630",
+      "replayedEventTraceSeedHash": "25db56a9ef206c986279c133fbd8aed23666e8f6af3d3b8c2ae0d5ce199234d8"
+    },
+    {
+      "size": 2,
+      "ordinals": [
+        6,
+        18
+      ],
+      "changes": [
+        [
+          7987,
+          7963
+        ],
+        [
+          7987,
+          7962
+        ]
+      ],
+      "replayedFightHash": "361bcb94cefcc898e63a77f00d44dc145baf372a613e6f80ac0c16649b13fdcf",
+      "replayedEventTraceSeedHash": "25db56a9ef206c986279c133fbd8aed23666e8f6af3d3b8c2ae0d5ce199234d8"
+    },
+    {
+      "size": 3,
+      "ordinals": [
+        9,
+        13,
+        21
+      ],
+      "changes": [
+        [
+          7957,
+          0
+        ],
+        [
+          7957,
+          7962
+        ],
+        [
+          7957,
+          7963
+        ]
+      ],
+      "replayedFightHash": "8267be81dec70acd3ebdb92721429eaa91816248a23784d2227d1c331c75e8eb",
+      "replayedEventTraceSeedHash": "25db56a9ef206c986279c133fbd8aed23666e8f6af3d3b8c2ae0d5ce199234d8"
+    },
+    {
+      "size": 1,
+      "ordinals": [
+        26
+      ],
+      "changes": [
+        [
+          0,
+          0
+        ]
+      ],
+      "replayedFightHash": "0fabdd38677ada4fb4cf1f22227beb699df1cacfdd2d13f8437b84589786fc52",
+      "replayedEventTraceSeedHash": "25db56a9ef206c986279c133fbd8aed23666e8f6af3d3b8c2ae0d5ce199234d8"
+    }
+  ],
+  "originalScoresMatchWithinAllSevenGroups": true,
+  "independent750": {
+    "seed": 19791119,
+    "allPhysical": 27,
+    "eventTracesComparedPerProfile": 750,
+    "collectedDpsSamplesPerProfile": 749,
+    "physicalStockControlMeanSeEventsMatchAll27": true,
+    "allFightDpsHashesMatchWithinEachGroup": true,
+    "allEventSeedHashesMatchWithinEachGroup": true,
+    "allDiagnosticSeconds": 106.5351682510227,
+    "sevenDiagnosticSeconds": 29.057770333252847
+  },
+  "conditionalFury": {
+    "mode": "Explicit test-only joint APL: Bloodthirst requires both agility > 445 and stamina > 44333, otherwise default autoattack + wait. 100 fixed 120s fights, seed 31459, same four market receipts. Both single changes give exactly the baseline event hash and fight-score hash. The joint change diverges. This disproves combining two baseline single-change measurements as a certificate.",
+    "data": [
+      {
+        "i": 3,
+        "chest": 0,
+        "boot": 7963,
+        "n": 100,
+        "seed": 31459,
+        "mode": "both-445.0-44333.0",
+        "elapsed": 0.48557526897639036,
+        "fights": "b36669eb689275a7a160d0bc632cb9aa30d9fac7de09fcb622e430289c13a486",
+        "timeline": "eaeda40fca36b37b7de14c573172ac7daa31b88b6ebbcd7d8f00cc1fd474f02f",
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462,
+        "stats": {
+          "strength": 2862.0,
+          "agility": 425.0,
+          "stamina": 44467.0,
+          "intellect": 450.0
+        }
+      },
+      {
+        "i": 4,
+        "chest": 7985,
+        "boot": 7963,
+        "n": 100,
+        "seed": 31459,
+        "mode": "both-445.0-44333.0",
+        "elapsed": 0.5221956069581211,
+        "fights": "eade3b15425842df6796ca227e9576b929c17646bad4ecb1d3d12aca1417fecb",
+        "timeline": "1ad633778be79948a8001f48fd061dbab36a1a0a27f7e3d47a262af5496d2927",
+        "mean": 29037.99665368552,
+        "se": 258.899065585565,
+        "events": 248574,
+        "stats": {
+          "strength": 2862.0,
+          "agility": 465.0,
+          "stamina": 44467.0,
+          "intellect": 450.0
+        }
+      },
+      {
+        "i": 24,
+        "chest": 7985,
+        "boot": 0,
+        "n": 100,
+        "seed": 31459,
+        "mode": "both-445.0-44333.0",
+        "elapsed": 0.6851098262704909,
+        "fights": "b36669eb689275a7a160d0bc632cb9aa30d9fac7de09fcb622e430289c13a486",
+        "timeline": "eaeda40fca36b37b7de14c573172ac7daa31b88b6ebbcd7d8f00cc1fd474f02f",
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462,
+        "stats": {
+          "strength": 2862.0,
+          "agility": 465.0,
+          "stamina": 44199.0,
+          "intellect": 450.0
+        }
+      },
+      {
+        "i": 25,
+        "chest": 0,
+        "boot": 0,
+        "n": 100,
+        "seed": 31459,
+        "mode": "both-445.0-44333.0",
+        "elapsed": 0.7142995861358941,
+        "fights": "b36669eb689275a7a160d0bc632cb9aa30d9fac7de09fcb622e430289c13a486",
+        "timeline": "eaeda40fca36b37b7de14c573172ac7daa31b88b6ebbcd7d8f00cc1fd474f02f",
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462,
+        "stats": {
+          "strength": 2862.0,
+          "agility": 425.0,
+          "stamina": 44199.0,
+          "intellect": 450.0
+        }
+      }
+    ],
+    "nativeStaminaAccessCounts": {
+      "boot-access-24": [
+        [
+          "5",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "4",
+          "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()",
+          120000
+        ],
+        [
+          "5",
+          "player_stat_cache_t::get_attribute(attribute_e) const",
+          100
+        ],
+        [
+          "5",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ]
+      ],
+      "boot-access-25": [
+        [
+          "5",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "4",
+          "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()",
+          1200
+        ],
+        [
+          "5",
+          "player_stat_cache_t::get_attribute(attribute_e) const",
+          1
+        ],
+        [
+          "5",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ]
+      ],
+      "boot-access-3": [
+        [
+          "5",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "4",
+          "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()",
+          1200
+        ],
+        [
+          "5",
+          "player_stat_cache_t::get_attribute(attribute_e) const",
+          1
+        ],
+        [
+          "5",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ]
+      ],
+      "boot-access-4": [
+        [
+          "5",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "4",
+          "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()",
+          3992
+        ],
+        [
+          "5",
+          "player_stat_cache_t::get_attribute(attribute_e) const",
+          100
+        ],
+        [
+          "5",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ]
+      ]
+    }
+  },
+  "fire": {
+    "mode": "Stock MID2 Fire character with 0 versus 8012 versus 8013 on its existing chest. All other slots unchanged. Three ordinary native action lists, plus three control profiles with a mana.max condition. 100 iterations, seed 31459. The collected DPS and standard errors differ even with identical full per-iteration event traces on the native action list. The health of a target or an unchanged event sequence does not prove emitted damage amounts.",
+    "data": [
+      {
+        "eventDigest": "1728d6fa3d7774d795f3a183b5a3562905accf04adaf82b54e7547090655f393",
+        "chest": 0,
+        "intellect": 3545.0,
+        "resources": {
+          "mana": 250000.0
+        },
+        "mean": 249660.59167401827,
+        "se": 1273.6921441347217,
+        "threshold": null
+      },
+      {
+        "eventDigest": "1728d6fa3d7774d795f3a183b5a3562905accf04adaf82b54e7547090655f393",
+        "chest": 8012,
+        "intellect": 3580.0,
+        "resources": {
+          "mana": 256249.0
+        },
+        "mean": 251812.0151152404,
+        "se": 1283.7376498805652,
+        "threshold": null
+      },
+      {
+        "eventDigest": "1728d6fa3d7774d795f3a183b5a3562905accf04adaf82b54e7547090655f393",
+        "chest": 8013,
+        "intellect": 3589.0,
+        "resources": {
+          "mana": 262500.0
+        },
+        "mean": 252349.99169105705,
+        "se": 1286.259514230873,
+        "threshold": null
+      },
+      {
+        "eventDigest": "60a7de866da1511a139b05936191be47ac18caeab7863029b1f553be5fa53615",
+        "chest": 0,
+        "intellect": 3545.0,
+        "resources": {
+          "mana": 250000.0
+        },
+        "mean": 31494.8329237641,
+        "se": 83.76624159420244,
+        "threshold": 259374.5
+      },
+      {
+        "eventDigest": "60a7de866da1511a139b05936191be47ac18caeab7863029b1f553be5fa53615",
+        "chest": 8012,
+        "intellect": 3580.0,
+        "resources": {
+          "mana": 256249.0
+        },
+        "mean": 31772.998881610474,
+        "se": 84.19427422480696,
+        "threshold": 259374.5
+      },
+      {
+        "eventDigest": "9bf31377bff99d3f360d26c3b3e31eac9295e52654bd914a00b95662cc292337",
+        "chest": 8013,
+        "intellect": 3589.0,
+        "resources": {
+          "mana": 262500.0
+        },
+        "mean": 63993.7870824713,
+        "se": 116.41283854349031,
+        "threshold": 259374.5
+      }
+    ],
+    "source": "engine/item/enchants.cpp A_MOD_MAX_MANA_PCT multiplies initial mana; pinned spell/enchant data bind equip spells 1236707/1236708 to chest IDs 8012/8013 (intellect, 2.5% / 5% max mana)."
+  },
+  "admission": false,
+  "remainingProof": "A joint certificate must exclude changes in every relevant branch across the joint attribute domain and prove that damage, pets and all score values are invariant. It must account for captured references, interactions, generic gear callbacks, max health from stamina, agility, speed/avoidance, intellect and resource multipliers. Existing masks and pairwise checks do not cover all of these. The 20 duplicates are an exact observation on these finite receipts and seeds, not a cold pre-simulation certificate.",
+  "diagnosticLimits": [
+    "The binary-trace hash is corroboration about an event path, not a formal proof for unknown receipts. For the scoped observed comparison every physical receipt also ran in the normal binary and every recorded fight value was compared.",
+    "A separate synthetic item-bonus attempt to exercise timewalking Fervor/Slay ended with a native process failure on an artificial fixture and contributes no evidence about the market."
+  ],
+  "scripts": [
+    "verify.py",
+    "stock.py",
+    "shadow-branch.py",
+    "magister-events.py",
+    "report.py"
+  ]
+}

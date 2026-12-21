@@ -1,0 +1,2726 @@
+{
+  "seeds": [
+    {
+      "seed": 19791119,
+      "inputs": 140,
+      "control": {
+        "dpsMean": 18769.960946656465,
+        "dpsError": 84.10942418786647,
+        "iterations": 100,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "exact": 69,
+      "comparisons": [
+        {
+          "reference": 3,
+          "candidate": 4,
+          "ref": {
+            "dpsMean": 18769.960946656465,
+            "dpsError": 84.10942418786647,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18769.960946656465,
+            "dpsError": 84.10942418786647,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 23,
+          "candidate": 24,
+          "ref": {
+            "dpsMean": 18272.503128402994,
+            "dpsError": 73.2097509735477,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18272.503128402994,
+            "dpsError": 73.2097509735477,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 34,
+          "candidate": 35,
+          "ref": {
+            "dpsMean": 18259.309180650824,
+            "dpsError": 67.33508936222253,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18259.309180650824,
+            "dpsError": 67.33508936222253,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 47,
+          "candidate": 49,
+          "ref": {
+            "dpsMean": 18252.481325819354,
+            "dpsError": 73.84488739541041,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18252.481325819354,
+            "dpsError": 73.84488739541041,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 34,
+          "candidate": 53,
+          "ref": {
+            "dpsMean": 18259.309180650824,
+            "dpsError": 67.33508936222253,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18259.309180650824,
+            "dpsError": 67.33508936222253,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 41,
+          "candidate": 54,
+          "ref": {
+            "dpsMean": 18261.494635693613,
+            "dpsError": 66.93120071151502,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18261.494635693613,
+            "dpsError": 66.93120071151502,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 23,
+          "candidate": 55,
+          "ref": {
+            "dpsMean": 18272.503128402994,
+            "dpsError": 73.2097509735477,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18261.90962029248,
+            "dpsError": 73.16264147907357,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -10.59350811051263
+        },
+        {
+          "reference": 34,
+          "candidate": 56,
+          "ref": {
+            "dpsMean": 18259.309180650824,
+            "dpsError": 67.33508936222253,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18259.309180650824,
+            "dpsError": 67.33508936222253,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 58,
+          "candidate": 59,
+          "ref": {
+            "dpsMean": 18786.400776773167,
+            "dpsError": 74.3137574717926,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18786.400776773167,
+            "dpsError": 74.3137574717926,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 38,
+          "candidate": 65,
+          "ref": {
+            "dpsMean": 18360.42972270074,
+            "dpsError": 73.19716321745373,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18360.42972270074,
+            "dpsError": 73.19716321745373,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 46,
+          "candidate": 66,
+          "ref": {
+            "dpsMean": 18318.955563227242,
+            "dpsError": 73.37737970618726,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18318.955563227242,
+            "dpsError": 73.37737970618726,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 78,
+          "candidate": 79,
+          "ref": {
+            "dpsMean": 18275.431121154874,
+            "dpsError": 70.11708683086368,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18275.431121154874,
+            "dpsError": 70.11708683086368,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 89,
+          "candidate": 90,
+          "ref": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 102,
+          "candidate": 104,
+          "ref": {
+            "dpsMean": 18436.19481209784,
+            "dpsError": 73.66710296025872,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18436.19481209784,
+            "dpsError": 73.66710296025872,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 89,
+          "candidate": 108,
+          "ref": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 96,
+          "candidate": 109,
+          "ref": {
+            "dpsMean": 18511.14899609928,
+            "dpsError": 74.69497698654608,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18511.14899609928,
+            "dpsError": 74.69497698654608,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 78,
+          "candidate": 110,
+          "ref": {
+            "dpsMean": 18275.431121154874,
+            "dpsError": 70.11708683086368,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18263.776224870835,
+            "dpsError": 70.07807054271117,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -11.654896284038841
+        },
+        {
+          "reference": 89,
+          "candidate": 111,
+          "ref": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 113,
+          "candidate": 114,
+          "ref": {
+            "dpsMean": 18853.91575044916,
+            "dpsError": 83.66694326013013,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18853.91575044916,
+            "dpsError": 83.66694326013013,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 93,
+          "candidate": 120,
+          "ref": {
+            "dpsMean": 18360.930461315333,
+            "dpsError": 70.30968551989186,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18360.930461315333,
+            "dpsError": 70.30968551989186,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 101,
+          "candidate": 121,
+          "ref": {
+            "dpsMean": 18321.95322778733,
+            "dpsError": 70.28510111403851,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18321.95322778733,
+            "dpsError": 70.28510111403851,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 133,
+          "candidate": 134,
+          "ref": {
+            "dpsMean": 18416.09176277098,
+            "dpsError": 73.82245064485598,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18416.09176277098,
+            "dpsError": 73.82245064485598,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 144,
+          "candidate": 145,
+          "ref": {
+            "dpsMean": 18360.198990621655,
+            "dpsError": 72.78043568861086,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18360.198990621655,
+            "dpsError": 72.78043568861086,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 89,
+          "candidate": 152,
+          "ref": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18515.082443284417,
+            "dpsError": 74.3434761239695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 157,
+          "candidate": 159,
+          "ref": {
+            "dpsMean": 18282.649323171805,
+            "dpsError": 66.96175179380512,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18282.649323171805,
+            "dpsError": 66.96175179380512,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 144,
+          "candidate": 163,
+          "ref": {
+            "dpsMean": 18360.198990621655,
+            "dpsError": 72.78043568861086,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18360.198990621655,
+            "dpsError": 72.78043568861086,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 151,
+          "candidate": 164,
+          "ref": {
+            "dpsMean": 18353.161778112564,
+            "dpsError": 73.64609449754167,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18353.161778112564,
+            "dpsError": 73.64609449754167,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 133,
+          "candidate": 165,
+          "ref": {
+            "dpsMean": 18416.09176277098,
+            "dpsError": 73.82245064485598,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18406.102794665454,
+            "dpsError": 73.76611380796444,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -9.988968105524691
+        },
+        {
+          "reference": 144,
+          "candidate": 166,
+          "ref": {
+            "dpsMean": 18360.198990621655,
+            "dpsError": 72.78043568861086,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18360.198990621655,
+            "dpsError": 72.78043568861086,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 168,
+          "candidate": 169,
+          "ref": {
+            "dpsMean": 18610.72982055921,
+            "dpsError": 74.42284051487572,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18610.72982055921,
+            "dpsError": 74.42284051487572,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 148,
+          "candidate": 175,
+          "ref": {
+            "dpsMean": 18460.551349479003,
+            "dpsError": 73.76993750999445,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18460.551349479003,
+            "dpsError": 73.76993750999445,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 156,
+          "candidate": 176,
+          "ref": {
+            "dpsMean": 18461.908933683455,
+            "dpsError": 73.98630767391478,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18461.908933683455,
+            "dpsError": 73.98630767391478,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 187,
+          "candidate": 211,
+          "ref": {
+            "dpsMean": 18259.227307853995,
+            "dpsError": 70.30601690951983,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18253.488728594424,
+            "dpsError": 70.26299922917646,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -5.7385792595705425
+        },
+        {
+          "reference": 196,
+          "candidate": 212,
+          "ref": {
+            "dpsMean": 18500.16178616963,
+            "dpsError": 74.19544592891329,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18500.16178616963,
+            "dpsError": 74.19544592891329,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 213,
+          "candidate": 214,
+          "ref": {
+            "dpsMean": 18847.22587748978,
+            "dpsError": 83.62601212998023,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18847.22587748978,
+            "dpsError": 83.62601212998023,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 199,
+          "candidate": 219,
+          "ref": {
+            "dpsMean": 18346.993823280467,
+            "dpsError": 70.18172631109304,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18346.993823280467,
+            "dpsError": 70.18172631109304,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 205,
+          "candidate": 220,
+          "ref": {
+            "dpsMean": 18305.65141717879,
+            "dpsError": 70.43678935060302,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18305.65141717879,
+            "dpsError": 70.43678935060302,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 228,
+          "candidate": 250,
+          "ref": {
+            "dpsMean": 18075.296165824315,
+            "dpsError": 69.1583181887811,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18066.506939629893,
+            "dpsError": 69.12310652990172,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -8.789226194421644
+        },
+        {
+          "reference": 237,
+          "candidate": 251,
+          "ref": {
+            "dpsMean": 18432.30181027624,
+            "dpsError": 73.87623377545799,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18432.30181027624,
+            "dpsError": 73.87623377545799,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 239,
+          "candidate": 257,
+          "ref": {
+            "dpsMean": 18166.87355120578,
+            "dpsError": 69.23910472292323,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18166.87355120578,
+            "dpsError": 69.23910472292323,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 244,
+          "candidate": 258,
+          "ref": {
+            "dpsMean": 18122.963176188223,
+            "dpsError": 69.32390169396577,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18122.963176188223,
+            "dpsError": 69.32390169396577,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 266,
+          "candidate": 267,
+          "ref": {
+            "dpsMean": 18117.062513116558,
+            "dpsError": 69.33000114456078,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18117.062513116558,
+            "dpsError": 69.33000114456078,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 277,
+          "candidate": 278,
+          "ref": {
+            "dpsMean": 18473.036773028227,
+            "dpsError": 74.01095535793633,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18473.036773028227,
+            "dpsError": 74.01095535793633,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 290,
+          "candidate": 292,
+          "ref": {
+            "dpsMean": 18346.83051212986,
+            "dpsError": 74.06856098123178,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18346.83051212986,
+            "dpsError": 74.06856098123178,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 277,
+          "candidate": 296,
+          "ref": {
+            "dpsMean": 18473.036773028227,
+            "dpsError": 74.01095535793633,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18473.036773028227,
+            "dpsError": 74.01095535793633,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 284,
+          "candidate": 297,
+          "ref": {
+            "dpsMean": 18427.518499848007,
+            "dpsError": 73.62530778861651,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18427.518499848007,
+            "dpsError": 73.62530778861651,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 266,
+          "candidate": 298,
+          "ref": {
+            "dpsMean": 18117.062513116558,
+            "dpsError": 69.33000114456078,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18111.38276801001,
+            "dpsError": 69.28607698759764,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -5.679745106546761
+        },
+        {
+          "reference": 277,
+          "candidate": 299,
+          "ref": {
+            "dpsMean": 18473.036773028227,
+            "dpsError": 74.01095535793633,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18473.036773028227,
+            "dpsError": 74.01095535793633,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 301,
+          "candidate": 302,
+          "ref": {
+            "dpsMean": 18772.106439640083,
+            "dpsError": 84.11996185509003,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18772.106439640083,
+            "dpsError": 84.11996185509003,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 281,
+          "candidate": 308,
+          "ref": {
+            "dpsMean": 18207.196436361413,
+            "dpsError": 69.36617883415276,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18207.196436361413,
+            "dpsError": 69.36617883415276,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 289,
+          "candidate": 309,
+          "ref": {
+            "dpsMean": 18163.185771161046,
+            "dpsError": 69.45137995783529,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18163.185771161046,
+            "dpsError": 69.45137995783529,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 320,
+          "candidate": 344,
+          "ref": {
+            "dpsMean": 18717.492573135354,
+            "dpsError": 70.24427119845853,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18713.018150689786,
+            "dpsError": 70.22298634899134,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -4.474422445568052
+        },
+        {
+          "reference": 329,
+          "candidate": 345,
+          "ref": {
+            "dpsMean": 18959.835434745346,
+            "dpsError": 76.34862537943276,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18959.835434745346,
+            "dpsError": 76.34862537943276,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 346,
+          "candidate": 347,
+          "ref": {
+            "dpsMean": 19313.22908690548,
+            "dpsError": 86.45703115817236,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 19313.22908690548,
+            "dpsError": 86.45703115817236,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 332,
+          "candidate": 352,
+          "ref": {
+            "dpsMean": 18816.64338299248,
+            "dpsError": 70.55634563989643,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18816.64338299248,
+            "dpsError": 70.55634563989643,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 338,
+          "candidate": 353,
+          "ref": {
+            "dpsMean": 18770.97319996465,
+            "dpsError": 70.43596412332012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18770.97319996465,
+            "dpsError": 70.43596412332012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 362,
+          "candidate": 363,
+          "ref": {
+            "dpsMean": 18289.226114956993,
+            "dpsError": 69.1238248716349,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18289.226114956993,
+            "dpsError": 69.1238248716349,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 373,
+          "candidate": 374,
+          "ref": {
+            "dpsMean": 18225.38811837152,
+            "dpsError": 72.27488247533421,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18225.38811837152,
+            "dpsError": 72.27488247533421,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 386,
+          "candidate": 388,
+          "ref": {
+            "dpsMean": 18388.632970066625,
+            "dpsError": 74.1879754678558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18388.632970066625,
+            "dpsError": 74.1879754678558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 373,
+          "candidate": 392,
+          "ref": {
+            "dpsMean": 18225.38811837152,
+            "dpsError": 72.27488247533421,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18225.38811837152,
+            "dpsError": 72.27488247533421,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 380,
+          "candidate": 393,
+          "ref": {
+            "dpsMean": 18222.92197302591,
+            "dpsError": 72.81133705880852,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18222.92197302591,
+            "dpsError": 72.81133705880852,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 362,
+          "candidate": 394,
+          "ref": {
+            "dpsMean": 18289.226114956993,
+            "dpsError": 69.1238248716349,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18279.346055047954,
+            "dpsError": 69.07579922206808,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -9.880059909039119
+        },
+        {
+          "reference": 373,
+          "candidate": 395,
+          "ref": {
+            "dpsMean": 18225.38811837152,
+            "dpsError": 72.27488247533421,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18225.38811837152,
+            "dpsError": 72.27488247533421,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 397,
+          "candidate": 398,
+          "ref": {
+            "dpsMean": 18747.550604664822,
+            "dpsError": 69.28192456946738,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18747.550604664822,
+            "dpsError": 69.28192456946738,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 377,
+          "candidate": 404,
+          "ref": {
+            "dpsMean": 18377.442644006856,
+            "dpsError": 69.82284400200047,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18377.442644006856,
+            "dpsError": 69.82284400200047,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 385,
+          "candidate": 405,
+          "ref": {
+            "dpsMean": 18334.809858489527,
+            "dpsError": 69.27913064257885,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18334.809858489527,
+            "dpsError": 69.27913064257885,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 416,
+          "candidate": 417,
+          "ref": {
+            "dpsMean": 18309.067314605047,
+            "dpsError": 72.58182412511603,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18309.067314605047,
+            "dpsError": 72.58182412511603,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 433,
+          "candidate": 444,
+          "ref": {
+            "dpsMean": 18466.647617428407,
+            "dpsError": 72.10426032276817,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18466.647617428407,
+            "dpsError": 72.10426032276817,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 416,
+          "candidate": 445,
+          "ref": {
+            "dpsMean": 18309.067314605047,
+            "dpsError": 72.58182412511603,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18298.436727486565,
+            "dpsError": 72.53779453810641,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -10.630587118481344
+        },
+        {
+          "reference": 427,
+          "candidate": 446,
+          "ref": {
+            "dpsMean": 18429.041745746526,
+            "dpsError": 70.15167301784663,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18429.041745746526,
+            "dpsError": 70.15167301784663,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 448,
+          "candidate": 449,
+          "ref": {
+            "dpsMean": 18919.107146466777,
+            "dpsError": 77.54347176606966,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18919.107146466777,
+            "dpsError": 77.54347176606966,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 430,
+          "candidate": 454,
+          "ref": {
+            "dpsMean": 18393.031624607116,
+            "dpsError": 73.80440083867876,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18393.031624607116,
+            "dpsError": 73.80440083867876,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 438,
+          "candidate": 455,
+          "ref": {
+            "dpsMean": 18356.037188165847,
+            "dpsError": 72.75924533504201,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18356.037188165847,
+            "dpsError": 72.75924533504201,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 466,
+          "candidate": 467,
+          "ref": {
+            "dpsMean": 18237.778000628867,
+            "dpsError": 70.21593155991611,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18237.778000628867,
+            "dpsError": 70.21593155991611,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 372,
+          "candidate": 482,
+          "ref": {
+            "dpsMean": 18388.28263535812,
+            "dpsError": 69.87001493735232,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18388.28263535812,
+            "dpsError": 69.87001493735232,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 483,
+          "candidate": 494,
+          "ref": {
+            "dpsMean": 18475.898793017594,
+            "dpsError": 74.64422388230706,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18475.898793017594,
+            "dpsError": 74.64422388230706,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 466,
+          "candidate": 495,
+          "ref": {
+            "dpsMean": 18237.778000628867,
+            "dpsError": 70.21593155991611,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18227.911814794792,
+            "dpsError": 70.16356495187556,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -9.866185834074713
+        },
+        {
+          "reference": 477,
+          "candidate": 496,
+          "ref": {
+            "dpsMean": 18477.502771747688,
+            "dpsError": 74.12601697198592,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18477.502771747688,
+            "dpsError": 74.12601697198592,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 498,
+          "candidate": 499,
+          "ref": {
+            "dpsMean": 18823.519475050824,
+            "dpsError": 83.51615297785328,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18823.519475050824,
+            "dpsError": 83.51615297785328,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 4862137,
+      "inputs": 140,
+      "control": {
+        "dpsMean": 18583.96459850601,
+        "dpsError": 82.53531176752723,
+        "iterations": 100,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "exact": 69,
+      "comparisons": [
+        {
+          "reference": 3,
+          "candidate": 4,
+          "ref": {
+            "dpsMean": 18583.96459850601,
+            "dpsError": 82.53531176752723,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18583.96459850601,
+            "dpsError": 82.53531176752723,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 23,
+          "candidate": 24,
+          "ref": {
+            "dpsMean": 18251.442823975336,
+            "dpsError": 72.50151700740902,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18251.442823975336,
+            "dpsError": 72.50151700740902,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 34,
+          "candidate": 35,
+          "ref": {
+            "dpsMean": 18315.812188799213,
+            "dpsError": 78.28827460917857,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18315.812188799213,
+            "dpsError": 78.28827460917857,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 47,
+          "candidate": 49,
+          "ref": {
+            "dpsMean": 18274.039011888635,
+            "dpsError": 84.82714653213093,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18274.039011888635,
+            "dpsError": 84.82714653213093,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 34,
+          "candidate": 53,
+          "ref": {
+            "dpsMean": 18315.812188799213,
+            "dpsError": 78.28827460917857,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18315.812188799213,
+            "dpsError": 78.28827460917857,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 41,
+          "candidate": 54,
+          "ref": {
+            "dpsMean": 18317.03504928143,
+            "dpsError": 78.21628965778265,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18317.03504928143,
+            "dpsError": 78.21628965778265,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 23,
+          "candidate": 55,
+          "ref": {
+            "dpsMean": 18251.442823975336,
+            "dpsError": 72.50151700740902,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18241.04447267345,
+            "dpsError": 72.46311803187244,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -10.398351301886578
+        },
+        {
+          "reference": 34,
+          "candidate": 56,
+          "ref": {
+            "dpsMean": 18315.812188799213,
+            "dpsError": 78.28827460917857,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18315.812188799213,
+            "dpsError": 78.28827460917857,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 58,
+          "candidate": 59,
+          "ref": {
+            "dpsMean": 18814.0422035422,
+            "dpsError": 76.00333396462172,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18814.0422035422,
+            "dpsError": 76.00333396462172,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 38,
+          "candidate": 65,
+          "ref": {
+            "dpsMean": 18344.804693221653,
+            "dpsError": 72.82005839279695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18344.804693221653,
+            "dpsError": 72.82005839279695,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 46,
+          "candidate": 66,
+          "ref": {
+            "dpsMean": 18297.87119370349,
+            "dpsError": 72.67949766776012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18297.87119370349,
+            "dpsError": 72.67949766776012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 78,
+          "candidate": 79,
+          "ref": {
+            "dpsMean": 18310.068061483595,
+            "dpsError": 78.43666572212356,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18310.068061483595,
+            "dpsError": 78.43666572212356,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 89,
+          "candidate": 90,
+          "ref": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 102,
+          "candidate": 104,
+          "ref": {
+            "dpsMean": 18418.869174507236,
+            "dpsError": 73.61763240963592,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18418.869174507236,
+            "dpsError": 73.61763240963592,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 89,
+          "candidate": 108,
+          "ref": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 96,
+          "candidate": 109,
+          "ref": {
+            "dpsMean": 18360.49954042975,
+            "dpsError": 77.82566224072768,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18360.49954042975,
+            "dpsError": 77.82566224072768,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 78,
+          "candidate": 110,
+          "ref": {
+            "dpsMean": 18310.068061483595,
+            "dpsError": 78.43666572212356,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18298.33153337238,
+            "dpsError": 78.37816555791738,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -11.736528111214284
+        },
+        {
+          "reference": 89,
+          "candidate": 111,
+          "ref": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 113,
+          "candidate": 114,
+          "ref": {
+            "dpsMean": 18680.010248917046,
+            "dpsError": 82.32762210503775,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18680.010248917046,
+            "dpsError": 82.32762210503775,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 93,
+          "candidate": 120,
+          "ref": {
+            "dpsMean": 18401.792533626343,
+            "dpsError": 78.99515158254977,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18401.792533626343,
+            "dpsError": 78.99515158254977,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 101,
+          "candidate": 121,
+          "ref": {
+            "dpsMean": 18356.641846469407,
+            "dpsError": 78.61470478503658,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18356.641846469407,
+            "dpsError": 78.61470478503658,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 133,
+          "candidate": 134,
+          "ref": {
+            "dpsMean": 18218.881838342,
+            "dpsError": 77.95356212704556,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18218.881838342,
+            "dpsError": 77.95356212704556,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 144,
+          "candidate": 145,
+          "ref": {
+            "dpsMean": 18239.968243280495,
+            "dpsError": 66.65245708908398,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18239.968243280495,
+            "dpsError": 66.65245708908398,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 89,
+          "candidate": 152,
+          "ref": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18365.897265883268,
+            "dpsError": 77.56178588769988,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 157,
+          "candidate": 159,
+          "ref": {
+            "dpsMean": 18331.940758776393,
+            "dpsError": 78.21879748651986,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18331.940758776393,
+            "dpsError": 78.21879748651986,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 144,
+          "candidate": 163,
+          "ref": {
+            "dpsMean": 18239.968243280495,
+            "dpsError": 66.65245708908398,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18239.968243280495,
+            "dpsError": 66.65245708908398,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 151,
+          "candidate": 164,
+          "ref": {
+            "dpsMean": 18236.09016384065,
+            "dpsError": 66.45754304143237,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18236.09016384065,
+            "dpsError": 66.45754304143237,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 133,
+          "candidate": 165,
+          "ref": {
+            "dpsMean": 18218.881838342,
+            "dpsError": 77.95356212704556,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18209.07529213879,
+            "dpsError": 77.89900948507508,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -9.806546203210019
+        },
+        {
+          "reference": 144,
+          "candidate": 166,
+          "ref": {
+            "dpsMean": 18239.968243280495,
+            "dpsError": 66.65245708908398,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18239.968243280495,
+            "dpsError": 66.65245708908398,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 168,
+          "candidate": 169,
+          "ref": {
+            "dpsMean": 18780.18225186964,
+            "dpsError": 73.9948446434173,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18780.18225186964,
+            "dpsError": 73.9948446434173,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 148,
+          "candidate": 175,
+          "ref": {
+            "dpsMean": 18309.25304046867,
+            "dpsError": 78.045734060982,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18309.25304046867,
+            "dpsError": 78.045734060982,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 156,
+          "candidate": 176,
+          "ref": {
+            "dpsMean": 18264.20518986201,
+            "dpsError": 78.10766054521758,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18264.20518986201,
+            "dpsError": 78.10766054521758,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 187,
+          "candidate": 211,
+          "ref": {
+            "dpsMean": 18294.42479982939,
+            "dpsError": 78.80929115554284,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18288.551590935727,
+            "dpsError": 78.74632848815028,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -5.873208893663104
+        },
+        {
+          "reference": 196,
+          "candidate": 212,
+          "ref": {
+            "dpsMean": 18350.73868974367,
+            "dpsError": 77.58018751248058,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18350.73868974367,
+            "dpsError": 77.58018751248058,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 213,
+          "candidate": 214,
+          "ref": {
+            "dpsMean": 18665.040824090705,
+            "dpsError": 82.03851119566959,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18665.040824090705,
+            "dpsError": 82.03851119566959,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 199,
+          "candidate": 219,
+          "ref": {
+            "dpsMean": 18386.245496720087,
+            "dpsError": 78.85186690097616,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18386.245496720087,
+            "dpsError": 78.85186690097616,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 205,
+          "candidate": 220,
+          "ref": {
+            "dpsMean": 18340.848053506445,
+            "dpsError": 78.95487383237669,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18340.848053506445,
+            "dpsError": 78.95487383237669,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 228,
+          "candidate": 250,
+          "ref": {
+            "dpsMean": 18183.64347637194,
+            "dpsError": 78.09825734218764,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18174.765071481284,
+            "dpsError": 78.06988523914468,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -8.878404890656384
+        },
+        {
+          "reference": 237,
+          "candidate": 251,
+          "ref": {
+            "dpsMean": 18234.94436318733,
+            "dpsError": 77.99680772737959,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18234.94436318733,
+            "dpsError": 77.99680772737959,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 239,
+          "candidate": 257,
+          "ref": {
+            "dpsMean": 18271.1876764432,
+            "dpsError": 78.64311635286239,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18271.1876764432,
+            "dpsError": 78.64311635286239,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 244,
+          "candidate": 258,
+          "ref": {
+            "dpsMean": 18231.641898515445,
+            "dpsError": 78.31056371514211,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18231.641898515445,
+            "dpsError": 78.31056371514211,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 266,
+          "candidate": 267,
+          "ref": {
+            "dpsMean": 18225.781041125338,
+            "dpsError": 78.31371926281265,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18225.781041125338,
+            "dpsError": 78.31371926281265,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 277,
+          "candidate": 278,
+          "ref": {
+            "dpsMean": 18275.34016183836,
+            "dpsError": 78.13796623285558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18275.34016183836,
+            "dpsError": 78.13796623285558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 290,
+          "candidate": 292,
+          "ref": {
+            "dpsMean": 18333.207898000896,
+            "dpsError": 72.99776125154176,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18333.207898000896,
+            "dpsError": 72.99776125154176,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 277,
+          "candidate": 296,
+          "ref": {
+            "dpsMean": 18275.34016183836,
+            "dpsError": 78.13796623285558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18275.34016183836,
+            "dpsError": 78.13796623285558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 284,
+          "candidate": 297,
+          "ref": {
+            "dpsMean": 18276.61346482905,
+            "dpsError": 77.88635556930682,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18276.61346482905,
+            "dpsError": 77.88635556930682,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 266,
+          "candidate": 298,
+          "ref": {
+            "dpsMean": 18225.781041125338,
+            "dpsError": 78.31371926281265,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18219.931398589513,
+            "dpsError": 78.25087126686444,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -5.849642535824387
+        },
+        {
+          "reference": 277,
+          "candidate": 299,
+          "ref": {
+            "dpsMean": 18275.34016183836,
+            "dpsError": 78.13796623285558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18275.34016183836,
+            "dpsError": 78.13796623285558,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 301,
+          "candidate": 302,
+          "ref": {
+            "dpsMean": 18586.085076753072,
+            "dpsError": 82.54106819202299,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18586.085076753072,
+            "dpsError": 82.54106819202299,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 281,
+          "candidate": 308,
+          "ref": {
+            "dpsMean": 18311.661869306707,
+            "dpsError": 78.79242583532923,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18311.661869306707,
+            "dpsError": 78.79242583532923,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 289,
+          "candidate": 309,
+          "ref": {
+            "dpsMean": 18272.027881074762,
+            "dpsError": 78.45955506296892,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18272.027881074762,
+            "dpsError": 78.45955506296892,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 320,
+          "candidate": 344,
+          "ref": {
+            "dpsMean": 18743.6270488434,
+            "dpsError": 80.7074982729474,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18739.108028683193,
+            "dpsError": 80.6859255574079,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -4.5190201602054
+        },
+        {
+          "reference": 329,
+          "candidate": 345,
+          "ref": {
+            "dpsMean": 18782.93153293636,
+            "dpsError": 70.74584573073965,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18782.93153293636,
+            "dpsError": 70.74584573073965,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 346,
+          "candidate": 347,
+          "ref": {
+            "dpsMean": 19144.427032389594,
+            "dpsError": 84.65869814603658,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 19144.427032389594,
+            "dpsError": 84.65869814603658,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 332,
+          "candidate": 352,
+          "ref": {
+            "dpsMean": 18840.291461144283,
+            "dpsError": 81.31730371032685,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18840.291461144283,
+            "dpsError": 81.31730371032685,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 338,
+          "candidate": 353,
+          "ref": {
+            "dpsMean": 18797.165731953526,
+            "dpsError": 80.94123777491146,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18797.165731953526,
+            "dpsError": 80.94123777491146,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 362,
+          "candidate": 363,
+          "ref": {
+            "dpsMean": 18236.95516353679,
+            "dpsError": 66.1965734456798,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18236.95516353679,
+            "dpsError": 66.1965734456798,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 373,
+          "candidate": 374,
+          "ref": {
+            "dpsMean": 18341.98795573529,
+            "dpsError": 66.8902313575012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18341.98795573529,
+            "dpsError": 66.8902313575012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 386,
+          "candidate": 388,
+          "ref": {
+            "dpsMean": 18274.853172501447,
+            "dpsError": 66.58225913181114,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18274.853172501447,
+            "dpsError": 66.58225913181114,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 373,
+          "candidate": 392,
+          "ref": {
+            "dpsMean": 18341.98795573529,
+            "dpsError": 66.8902313575012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18341.98795573529,
+            "dpsError": 66.8902313575012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 380,
+          "candidate": 393,
+          "ref": {
+            "dpsMean": 18342.295403592798,
+            "dpsError": 67.0143718205933,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18342.295403592798,
+            "dpsError": 67.0143718205933,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 362,
+          "candidate": 394,
+          "ref": {
+            "dpsMean": 18236.95516353679,
+            "dpsError": 66.1965734456798,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18226.956134387932,
+            "dpsError": 66.14917404388613,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -9.999029148857517
+        },
+        {
+          "reference": 373,
+          "candidate": 395,
+          "ref": {
+            "dpsMean": 18341.98795573529,
+            "dpsError": 66.8902313575012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18341.98795573529,
+            "dpsError": 66.8902313575012,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 397,
+          "candidate": 398,
+          "ref": {
+            "dpsMean": 18562.225924594983,
+            "dpsError": 81.01901321763859,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18562.225924594983,
+            "dpsError": 81.01901321763859,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 377,
+          "candidate": 404,
+          "ref": {
+            "dpsMean": 18327.52262385071,
+            "dpsError": 66.62271619162577,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18327.52262385071,
+            "dpsError": 66.62271619162577,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 385,
+          "candidate": 405,
+          "ref": {
+            "dpsMean": 18282.16200731086,
+            "dpsError": 66.3520725341602,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18282.16200731086,
+            "dpsError": 66.3520725341602,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 416,
+          "candidate": 417,
+          "ref": {
+            "dpsMean": 18189.180004077032,
+            "dpsError": 66.46982252026707,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18189.180004077032,
+            "dpsError": 66.46982252026707,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 433,
+          "candidate": 444,
+          "ref": {
+            "dpsMean": 18250.104887269612,
+            "dpsError": 75.21696516835807,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18250.104887269612,
+            "dpsError": 75.21696516835807,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 416,
+          "candidate": 445,
+          "ref": {
+            "dpsMean": 18189.180004077032,
+            "dpsError": 66.46982252026707,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18178.6555667014,
+            "dpsError": 66.43119523355601,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -10.52443737563226
+        },
+        {
+          "reference": 427,
+          "candidate": 446,
+          "ref": {
+            "dpsMean": 18257.5730412932,
+            "dpsError": 74.53255925089375,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18257.5730412932,
+            "dpsError": 74.53255925089375,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 448,
+          "candidate": 449,
+          "ref": {
+            "dpsMean": 18836.409594190824,
+            "dpsError": 82.51198222300656,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18836.409594190824,
+            "dpsError": 82.51198222300656,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 430,
+          "candidate": 454,
+          "ref": {
+            "dpsMean": 18275.731639043577,
+            "dpsError": 66.6036231629385,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18275.731639043577,
+            "dpsError": 66.6036231629385,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 438,
+          "candidate": 455,
+          "ref": {
+            "dpsMean": 18235.844743719692,
+            "dpsError": 66.63618387121377,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18235.844743719692,
+            "dpsError": 66.63618387121377,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 466,
+          "candidate": 467,
+          "ref": {
+            "dpsMean": 18272.85039909136,
+            "dpsError": 78.69670100603517,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18272.85039909136,
+            "dpsError": 78.69670100603517,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 372,
+          "candidate": 482,
+          "ref": {
+            "dpsMean": 18338.331266681074,
+            "dpsError": 66.66928063142065,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18338.331266681074,
+            "dpsError": 66.66928063142065,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 483,
+          "candidate": 494,
+          "ref": {
+            "dpsMean": 18322.51427078212,
+            "dpsError": 77.48683234451025,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18322.51427078212,
+            "dpsError": 77.48683234451025,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 466,
+          "candidate": 495,
+          "ref": {
+            "dpsMean": 18272.85039909136,
+            "dpsError": 78.69670100603517,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18262.95882791335,
+            "dpsError": 78.64185191410024,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": -9.891571178010054
+        },
+        {
+          "reference": 477,
+          "candidate": 496,
+          "ref": {
+            "dpsMean": 18328.09899275829,
+            "dpsError": 77.50884324149747,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18328.09899275829,
+            "dpsError": 77.50884324149747,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        },
+        {
+          "reference": 498,
+          "candidate": 499,
+          "ref": {
+            "dpsMean": 18641.532924579627,
+            "dpsError": 81.92437693004405,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "result": {
+            "dpsMean": 18641.532924579627,
+            "dpsError": 81.92437693004405,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "delta": 0.0
+        }
+      ]
+    }
+  ],
+  "marketSample": 500,
+  "fightSeconds": 120,
+  "targets": 1,
+  "threadsPerSim": 1,
+  "iterations": 100,
+  "matchedBoth": 69,
+  "additionalEqualSlotItemLevelFilter": {
+    "retainedPairs": 45,
+    "mismatches": 0
+  }
+}

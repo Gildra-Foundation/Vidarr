@@ -1,0 +1,49 @@
+{
+  "options": 1657,
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "rows": {
+    "NECK": {
+      "current": 38,
+      "optimisticDistinct": 33,
+      "maxFurtherMerges": 5,
+      "mergesWithExistingArmorPredicate": 0
+    },
+    "FINGER_1": {
+      "current": 36,
+      "optimisticDistinct": 35,
+      "maxFurtherMerges": 1,
+      "mergesWithExistingArmorPredicate": 0
+    },
+    "FINGER_2": {
+      "current": 36,
+      "optimisticDistinct": 35,
+      "maxFurtherMerges": 1,
+      "mergesWithExistingArmorPredicate": 0
+    },
+    "TRINKET_1": {
+      "current": 21,
+      "optimisticDistinct": 19,
+      "maxFurtherMerges": 2,
+      "mergesWithExistingArmorPredicate": 0
+    },
+    "TRINKET_2": {
+      "current": 21,
+      "optimisticDistinct": 19,
+      "maxFurtherMerges": 2,
+      "mergesWithExistingArmorPredicate": 0
+    },
+    "MAIN_HAND": {
+      "current": 246,
+      "optimisticDistinct": 225,
+      "maxFurtherMerges": 21,
+      "mergesWithExistingArmorPredicate": 0
+    },
+    "OFF_HAND": {
+      "current": 236,
+      "optimisticDistinct": 217,
+      "maxFurtherMerges": 19,
+      "mergesWithExistingArmorPredicate": 0
+    }
+  },
+  "optimisticOnly": true
+}

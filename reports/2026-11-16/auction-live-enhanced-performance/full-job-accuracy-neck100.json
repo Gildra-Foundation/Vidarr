@@ -1,0 +1,2543 @@
+{
+  "mode": "accuracy-neck100",
+  "sourceRef": "working-tree",
+  "workerURL": "http://127.0.0.1:58995",
+  "fixtureFile": "prepared-neck100-v3-lvl90.json",
+  "forcedEnhancementConcurrency": null,
+  "budgetCopper": 1000000,
+  "selectedSlots": [
+    "NECK"
+  ],
+  "scope": "Actual Runner start/search/full task/assembly/exact enhancement/Jobs/SearchStore with real recorded public profile, realm auction and commodity snapshots; local-record ownership/armory/catalog/reference/market transports. No production session or live market network. Native mode calls isolated worker; replay mode returns recorded actual worker responses.",
+  "preparationMs": 1897.6387179999997,
+  "fullWallMs": 246186.984566,
+  "endpoint": true,
+  "postStatus": 202,
+  "getStatus": 200,
+  "postMs": 44.02438400000028,
+  "counts": {
+    "searchWrites": 112,
+    "jobWrites": 130,
+    "assembly": 14,
+    "searchPlanning": 30,
+    "stage": 25,
+    "publications": 76,
+    "turns": 26,
+    "ownership": 26,
+    "armory": 26,
+    "market": 26,
+    "native": 62
+  },
+  "times": {
+    "searchWrites": 7397.398528999998,
+    "jobWrites": 698.6099539998695,
+    "assembly": 109.34803199997987,
+    "searchPlanning": 76220.2755259999,
+    "stage": 154734.30259399998
+  },
+  "serialization": {
+    "calls": 242,
+    "bytes": 124130370,
+    "ms": 2522.1726030001646
+  },
+  "sharedHashes": {
+    "auctionGearPlanner": "3fa28fd912d8dadec6f10d8885374ac48af86c0f8f9f550047da10efd08d8dff",
+    "auctionGearEnhancedLoadouts": "15bf3c494372eef3c8b86294fa2acff67c6a9f9c1e1a97b90a4e525d521bbef2",
+    "auctionGearEnhancementStage": "a131a52b83b57c3350f45dac72571f0f1229e09af6733a213c533923014cf235",
+    "auctionGearEnhancementOptimizer": "3790c07494afca6c119d8d92ea2916476e686ed6c32a9f952e4abf6a70f2e7ae",
+    "auctionGearPersistence": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d"
+  },
+  "elapsedMs": 244289.345848,
+  "status": "failed",
+  "error": "invalid_enchant_for_slot",
+  "taskError": "Error: invalid_enchant_for_slot\n    at prepareGearChange (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/gearSimulation.ts:102:100)\n    at <anonymous> (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/gearSimulation.ts:169:80)\n    at Array.map (<anonymous>)\n    at prepareGearLoadout (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/gearSimulation.ts:169:36)\n    at Object.simulate (evalmachine.<anonymous>:835:24)\n    at Object.simulate (evalmachine.<anonymous>:638:28)\n    at Object.simulate (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/auctionGearEnhancementStage.ts:184:82)\n    at <anonymous> (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/auctionGearEnhancementOptimizer.ts:360:42)\n    at Array.map (<anonymous>)\n    at optimizeAuctionGearEnhancements (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/auctionGearEnhancementOptimizer.ts:357:56)",
+  "equipmentChecked": 1,
+  "sourceHashes": {
+    "auctionGearRunner": "695038bff98567bfffed5ebc690a7bf03f57fcf46aa7324286f536ca70000cd9",
+    "auctionGearExhaustiveEnhancements": "c983db6e8fab82ce273fbcd5680d7d56fcd16cc46d5af9bb8e7af06edbd37f66",
+    "auctionGearSearchStore": "fd829e57877194aef48e9ae4dc1771a4d2e13c0d9c0695d57f79ee0cefe74a19",
+    "auctionGearJobs": "41c6aa921f049f792e9e70ba96b4053181871291fc3c748a0a870b8b45c48c33",
+    "auctionGearBackground": "278b3574b99117804c5a7c3d65b4afca0c62753eebd020326a2aba681f35d926"
+  },
+  "coverage": {
+    "affordableLots": 2706,
+    "matchedLots": 38,
+    "itemsTotal": 742,
+    "itemsScanned": 742,
+    "itemsDetailed": 226,
+    "supportedModifierLots": 2702,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 15,
+    "variantsRejected": 11,
+    "referenceItemsVerified": 11,
+    "referenceItemsRejected": 9,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 1,
+    "eligibilityUnverifiedItems": 0,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "options": 38,
+  "optionFacts": [
+    {
+      "id": "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+      "auctionId": 1206866517,
+      "itemId": 258911,
+      "slotType": "NECK",
+      "variantKey": "auction:915ab196f99b62a1f13af77a675b98a9",
+      "costCopper": 500000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 90,
+        "stats": {
+          "mastery_rating": 70,
+          "stamina": 231,
+          "versatility_rating": 66
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            14,
+            0,
+            0
+          ],
+          "socketCount": 1,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1208818615:NECK:auction:d4e9145ac60a87322a0d91df3cb7d91a",
+      "auctionId": 1208818615,
+      "itemId": 258911,
+      "slotType": "NECK",
+      "variantKey": "auction:d4e9145ac60a87322a0d91df3cb7d91a",
+      "costCopper": 1000000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 90,
+        "stats": {
+          "mastery_rating": 74,
+          "stamina": 258,
+          "versatility_rating": 70
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            14,
+            0,
+            0
+          ],
+          "socketCount": 1,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207421978:NECK:auction:1b3d15070ef25696129c8e13e686582c",
+      "auctionId": 1207421978,
+      "itemId": 115990,
+      "slotType": "NECK",
+      "variantKey": "auction:1b3d15070ef25696129c8e13e686582c",
+      "costCopper": 200000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 37,
+        "stats": {
+          "mastery_rating": 2,
+          "stamina": 4,
+          "strength": 3,
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207422149:NECK:auction:95c7c259a5d31411bf1eb39f4723c12c",
+      "auctionId": 1207422149,
+      "itemId": 115991,
+      "slotType": "NECK",
+      "variantKey": "auction:95c7c259a5d31411bf1eb39f4723c12c",
+      "costCopper": 200000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 37,
+        "stats": {
+          "agility": 3,
+          "haste_rating": 3,
+          "mastery_rating": 3,
+          "stamina": 4
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207422156:NECK:auction:db561568877a659bedfe87995ac5d25f",
+      "auctionId": 1207422156,
+      "itemId": 115991,
+      "slotType": "NECK",
+      "variantKey": "auction:db561568877a659bedfe87995ac5d25f",
+      "costCopper": 200000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 37,
+        "stats": {
+          "agility": 3,
+          "haste_rating": 2,
+          "mastery_rating": 3,
+          "stamina": 4
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207422159:NECK:auction:5759d88853b99df443c5b0ca26d094c2",
+      "auctionId": 1207422159,
+      "itemId": 115991,
+      "slotType": "NECK",
+      "variantKey": "auction:5759d88853b99df443c5b0ca26d094c2",
+      "costCopper": 200000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 37,
+        "stats": {
+          "agility": 3,
+          "haste_rating": 2,
+          "mastery_rating": 3,
+          "stamina": 4
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207743119:NECK:auction:4441582a792232354cd961155648de53",
+      "auctionId": 1207743119,
+      "itemId": 90905,
+      "slotType": "NECK",
+      "variantKey": "auction:4441582a792232354cd961155648de53",
+      "costCopper": 909800,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 32,
+        "stats": {
+          "crit_rating": 2,
+          "intellect": 2,
+          "mastery_rating": 3,
+          "stamina": 4
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205789998:NECK:auction:28de04596a7e913d086ccca771f29b22",
+      "auctionId": 1205789998,
+      "itemId": 20950,
+      "slotType": "NECK",
+      "variantKey": "auction:28de04596a7e913d086ccca771f29b22",
+      "costCopper": 558500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 12,
+        "stats": {
+          "stamina": 3,
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209028055:NECK:auction:28de04596a7e913d086ccca771f29b22",
+      "auctionId": 1209028055,
+      "itemId": 20950,
+      "slotType": "NECK",
+      "variantKey": "auction:28de04596a7e913d086ccca771f29b22",
+      "costCopper": 78500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 12,
+        "stats": {
+          "stamina": 3,
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209028068:NECK:auction:28de04596a7e913d086ccca771f29b22",
+      "auctionId": 1209028068,
+      "itemId": 20950,
+      "slotType": "NECK",
+      "variantKey": "auction:28de04596a7e913d086ccca771f29b22",
+      "costCopper": 78500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 12,
+        "stats": {
+          "stamina": 3,
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209028073:NECK:auction:28de04596a7e913d086ccca771f29b22",
+      "auctionId": 1209028073,
+      "itemId": 20950,
+      "slotType": "NECK",
+      "variantKey": "auction:28de04596a7e913d086ccca771f29b22",
+      "costCopper": 78500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 12,
+        "stats": {
+          "stamina": 3,
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209028085:NECK:auction:28de04596a7e913d086ccca771f29b22",
+      "auctionId": 1209028085,
+      "itemId": 20950,
+      "slotType": "NECK",
+      "variantKey": "auction:28de04596a7e913d086ccca771f29b22",
+      "costCopper": 78500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 12,
+        "stats": {
+          "stamina": 3,
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209028094:NECK:auction:28de04596a7e913d086ccca771f29b22",
+      "auctionId": 1209028094,
+      "itemId": 20950,
+      "slotType": "NECK",
+      "variantKey": "auction:28de04596a7e913d086ccca771f29b22",
+      "costCopper": 78500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 12,
+        "stats": {
+          "stamina": 3,
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205689241:NECK:auction:5c090552c32ff3d51651b2bac8aa273d",
+      "auctionId": 1205689241,
+      "itemId": 30419,
+      "slotType": "NECK",
+      "variantKey": "auction:5c090552c32ff3d51651b2bac8aa273d",
+      "costCopper": 724700,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 10,
+        "stats": {
+          "agility": 1,
+          "intellect": 1,
+          "stamina": 2,
+          "strength": 1,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205676514:NECK:auction:5c090552c32ff3d51651b2bac8aa273d",
+      "auctionId": 1205676514,
+      "itemId": 30419,
+      "slotType": "NECK",
+      "variantKey": "auction:5c090552c32ff3d51651b2bac8aa273d",
+      "costCopper": 724700,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 10,
+        "stats": {
+          "agility": 1,
+          "intellect": 1,
+          "stamina": 2,
+          "strength": 1,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205777286:NECK:auction:5c090552c32ff3d51651b2bac8aa273d",
+      "auctionId": 1205777286,
+      "itemId": 30419,
+      "slotType": "NECK",
+      "variantKey": "auction:5c090552c32ff3d51651b2bac8aa273d",
+      "costCopper": 724700,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 10,
+        "stats": {
+          "agility": 1,
+          "intellect": 1,
+          "stamina": 2,
+          "strength": 1,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207540039:NECK:auction:dbabe6003d3168b5f2aa7df337a33701",
+      "auctionId": 1207540039,
+      "itemId": 31154,
+      "slotType": "NECK",
+      "variantKey": "auction:dbabe6003d3168b5f2aa7df337a33701",
+      "costCopper": 551200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 10,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1207545066:NECK:auction:dbabe6003d3168b5f2aa7df337a33701",
+      "auctionId": 1207545066,
+      "itemId": 31154,
+      "slotType": "NECK",
+      "variantKey": "auction:dbabe6003d3168b5f2aa7df337a33701",
+      "costCopper": 551200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 10,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205688387:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1205688387,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 151200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027262:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027262,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027267:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027267,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027273:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027273,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027283:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027283,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027288:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027288,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027292:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027292,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209027297:NECK:auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "auctionId": 1209027297,
+      "itemId": 21933,
+      "slotType": "NECK",
+      "variantKey": "auction:9955d9f07006f7b63db8fb5bcfe9b932",
+      "costCopper": 71200,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205706148:NECK:auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "auctionId": 1205706148,
+      "itemId": 21934,
+      "slotType": "NECK",
+      "variantKey": "auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "costCopper": 317000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209014567:NECK:auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "auctionId": 1209014567,
+      "itemId": 21934,
+      "slotType": "NECK",
+      "variantKey": "auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "costCopper": 37000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209014579:NECK:auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "auctionId": 1209014579,
+      "itemId": 21934,
+      "slotType": "NECK",
+      "variantKey": "auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "costCopper": 37000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209014593:NECK:auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "auctionId": 1209014593,
+      "itemId": 21934,
+      "slotType": "NECK",
+      "variantKey": "auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "costCopper": 37000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209014603:NECK:auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "auctionId": 1209014603,
+      "itemId": 21934,
+      "slotType": "NECK",
+      "variantKey": "auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "costCopper": 37000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209014615:NECK:auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "auctionId": 1209014615,
+      "itemId": 21934,
+      "slotType": "NECK",
+      "variantKey": "auction:f16a9793f22cadb9b120b1603a92e8c4",
+      "costCopper": 37000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "versatility_rating": 3
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1205758274:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1205758274,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 142100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015606:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1209015606,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 12100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015614:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1209015614,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 12100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015625:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1209015625,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 12100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1208295754:NECK:auction:f0472232065045b1d17176043954fef0",
+      "auctionId": 1208295754,
+      "itemId": 240948,
+      "slotType": "NECK",
+      "variantKey": "auction:f0472232065045b1d17176043954fef0",
+      "costCopper": 770000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 81,
+        "stats": {
+          "crit_rating": 73,
+          "haste_rating": 73,
+          "stamina": 272
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            14,
+            0,
+            0
+          ],
+          "socketCount": 1,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1208692066:NECK:auction:9eafba89d52d96b7c2f44ce02cd1082b",
+      "auctionId": 1208692066,
+      "itemId": 240948,
+      "slotType": "NECK",
+      "variantKey": "auction:9eafba89d52d96b7c2f44ce02cd1082b",
+      "costCopper": 660000,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 81,
+        "stats": {
+          "haste_rating": 73,
+          "stamina": 272,
+          "versatility_rating": 73
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            14,
+            0,
+            0
+          ],
+          "socketCount": 1,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    }
+  ],
+  "defaultCompareScenarios": [],
+  "nativePrecision": [
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    }
+  ],
+  "transportTrace": [
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 541.5203270000002,
+      "recordedMs": 541.4877999999999,
+      "workerTiming": "queue;dur=0.002, native;dur=492.583"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 10265.294376,
+      "recordedMs": 10265.281588,
+      "workerTiming": "queue;dur=0.004, native;dur=10148.692"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 9565.330501,
+      "recordedMs": 9565.317518,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=9514.204"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7263.660661000002,
+      "recordedMs": 7263.649020999997,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            13668,
+            13900
+          ],
+          "contextId": 133,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 89
+            },
+            {
+              "type": 28,
+              "value": 3321
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=7225.274"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 415.758464999999,
+      "recordedMs": 415.74797599999874,
+      "workerTiming": "queue;dur=0.003, native;dur=406.677"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7081.369437000001,
+      "recordedMs": 7081.355192999996,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115990,
+          "bonusIds": [
+            300
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=7005.700"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7207.858323,
+      "recordedMs": 7207.8470769999985,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115991,
+          "bonusIds": [
+            184
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=7104.840"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6110.942476000004,
+      "recordedMs": 6110.928735000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115991,
+          "bonusIds": [
+            188
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=5969.721"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6932.092359999995,
+      "recordedMs": 6932.078348999996,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115991,
+          "bonusIds": [
+            108
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=6823.930"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 232.27990999999747,
+      "recordedMs": 232.2706229999967,
+      "workerTiming": "queue;dur=0.002, native;dur=223.416"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 297.8335270000025,
+      "recordedMs": 297.83014399999956,
+      "workerTiming": "queue;dur=0.003, native;dur=286.356"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 326.3597890000019,
+      "recordedMs": 326.35536599999614,
+      "workerTiming": "queue;dur=0.003, native;dur=292.413"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 192.06626499999402,
+      "recordedMs": 192.06360099999438,
+      "workerTiming": "queue;dur=0.003, native;dur=186.501"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6635.336478000005,
+      "recordedMs": 6635.33296,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 20950,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=6580.723"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7791.929347000005,
+      "recordedMs": 7791.924933000002,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 90905,
+          "bonusIds": [
+            1688
+          ],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 860
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=7645.716"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7010.994545999994,
+      "recordedMs": 7010.989452999995,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 30419,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=6908.349"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7241.894261000001,
+      "recordedMs": 7241.890606000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 31154,
+          "bonusIds": []
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=7179.421"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5818.677253999995,
+      "recordedMs": 5818.672263999993,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 21934,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=5684.196"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7496.172368,
+      "recordedMs": 7496.169884000003,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 21933,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=7324.852"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5576.772332000008,
+      "recordedMs": 5576.769285000002,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 25438,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=5532.701"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 212.51818800000183,
+      "recordedMs": 212.5139729999937,
+      "workerTiming": "queue;dur=0.002, native;dur=192.349"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6224.417762000012,
+      "recordedMs": 6224.414593000009,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=6154.146"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6291.255441999994,
+      "recordedMs": 6291.252659999998,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=6255.073"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4875.4236840000085,
+      "recordedMs": 4875.419922000001,
+      "workerTiming": "queue;dur=0.004, native;dur=4827.581"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4954.444057000001,
+      "recordedMs": 4954.439574000004,
+      "workerTiming": "queue;dur=0.004, native;dur=4893.225"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4682.474470999994,
+      "recordedMs": 4682.470474000002,
+      "workerTiming": "queue;dur=0.005, native;dur=4553.036"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4741.689009000009,
+      "recordedMs": 4741.685984000011,
+      "workerTiming": "queue;dur=0.005, native;dur=4653.103"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4399.760177999997,
+      "recordedMs": 4399.757653999986,
+      "workerTiming": "queue;dur=0.003, native;dur=4332.487"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4645.100552999997,
+      "recordedMs": 4645.0969449999975,
+      "workerTiming": "queue;dur=0.004, native;dur=4608.933"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4817.778517999992,
+      "recordedMs": 4817.774931999986,
+      "workerTiming": "queue;dur=0.005, native;dur=4754.058"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4889.493447999994,
+      "recordedMs": 4889.489927000002,
+      "workerTiming": "queue;dur=0.005, native;dur=4848.734"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5097.173079,
+      "recordedMs": 5097.168476999999,
+      "workerTiming": "queue;dur=0.003, native;dur=5035.622"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5681.1365020000085,
+      "recordedMs": 5681.133329000004,
+      "workerTiming": "queue;dur=0.005, native;dur=5615.934"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5248.575209999995,
+      "recordedMs": 5248.572511000006,
+      "workerTiming": "queue;dur=0.004, native;dur=5125.192"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5610.444287999999,
+      "recordedMs": 5610.441235999999,
+      "workerTiming": "queue;dur=0.005, native;dur=5521.189"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5510.136028999987,
+      "recordedMs": 5510.131237999987,
+      "workerTiming": "queue;dur=0.003, native;dur=5463.242"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5773.1157930000045,
+      "recordedMs": 5773.111863000013,
+      "workerTiming": "queue;dur=0.004, native;dur=5743.459"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4240.154429999995,
+      "recordedMs": 4240.149342999997,
+      "workerTiming": "queue;dur=0.003, native;dur=4179.680"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4407.075668999998,
+      "recordedMs": 4407.072665,
+      "workerTiming": "queue;dur=0.004, native;dur=4368.576"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6696.304682000002,
+      "recordedMs": 6696.301278999992,
+      "workerTiming": "queue;dur=0.004, native;dur=6655.222"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6927.051614999989,
+      "recordedMs": 6927.047550000003,
+      "workerTiming": "queue;dur=0.004, native;dur=6858.917"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3755.4232920000213,
+      "recordedMs": 3755.417126000015,
+      "workerTiming": "queue;dur=0.005, native;dur=3714.915"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3801.686603000009,
+      "recordedMs": 3801.683846,
+      "workerTiming": "queue;dur=0.004, native;dur=3745.441"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3867.2315339999914,
+      "recordedMs": 3867.2270549999957,
+      "workerTiming": "queue;dur=0.002, native;dur=3826.609"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4147.228276999987,
+      "recordedMs": 4147.224680999992,
+      "workerTiming": "queue;dur=0.003, native;dur=4098.726"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3888.2838029999984,
+      "recordedMs": 3888.2806789999886,
+      "workerTiming": "queue;dur=0.004, native;dur=3782.787"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3945.980887999991,
+      "recordedMs": 3945.9780779999855,
+      "workerTiming": "queue;dur=0.004, native;dur=3887.185"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4583.602515000006,
+      "recordedMs": 4583.596323000005,
+      "workerTiming": "queue;dur=0.004, native;dur=4554.337"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4830.735683999985,
+      "recordedMs": 4830.731447999977,
+      "workerTiming": "queue;dur=0.004, native;dur=4755.972"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4171.7148040000175,
+      "recordedMs": 4171.709605000011,
+      "workerTiming": "queue;dur=0.004, native;dur=4125.125"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4457.85081600002,
+      "recordedMs": 4457.8478319999995,
+      "workerTiming": "queue;dur=0.005, native;dur=4396.218"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4601.915063000022,
+      "recordedMs": 4601.910201999999,
+      "workerTiming": "queue;dur=0.004, native;dur=4492.034"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4714.5325720000255,
+      "recordedMs": 4714.528483000002,
+      "workerTiming": "queue;dur=0.004, native;dur=4590.714"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 6898.601025999989,
+      "recordedMs": 6898.595394000004,
+      "workerTiming": "queue;dur=0.005, native;dur=6844.525"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7786.387459999998,
+      "recordedMs": 7786.384248000017,
+      "workerTiming": "queue;dur=0.004, native;dur=7719.603"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5335.017368000001,
+      "recordedMs": 5334.943867000024,
+      "workerTiming": "queue;dur=0.015, native;dur=5191.145"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7633.328491000022,
+      "recordedMs": 7633.324836000014,
+      "workerTiming": "queue;dur=0.004, native;dur=7444.016"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 11682.74818200001,
+      "recordedMs": 11682.743815000023,
+      "workerTiming": "queue;dur=0.005, native;dur=11459.614"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 14692.939929999993,
+      "recordedMs": 14692.936814999994,
+      "workerTiming": "queue;dur=0.005, native;dur=14322.672"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5807.281288999977,
+      "recordedMs": 5807.277111999982,
+      "workerTiming": "queue;dur=0.005, native;dur=5694.408"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 10000.65370699999,
+      "recordedMs": 10000.650514000008,
+      "workerTiming": "queue;dur=0.004, native;dur=9843.758"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 10414.633441999991,
+      "recordedMs": 10414.629018999985,
+      "workerTiming": "queue;dur=0.004, native;dur=10351.486"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 11768.502409000008,
+      "recordedMs": 11768.499278000003,
+      "workerTiming": "queue;dur=0.004, native;dur=11673.495"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 7253.246625,
+      "recordedMs": 7253.242249000003,
+      "workerTiming": "queue;dur=0.004, native;dur=7131.718"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 10411.064676000009,
+      "recordedMs": 10411.060947999998,
+      "workerTiming": "queue;dur=0.002, native;dur=10206.857"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 8161.219650999992,
+      "recordedMs": 8161.214532999991,
+      "workerTiming": "queue;dur=0.004, native;dur=8085.893"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 8571.894574000005,
+      "recordedMs": 8571.891429999989,
+      "workerTiming": "queue;dur=0.004, native;dur=8479.689"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 8647.062184999988,
+      "recordedMs": 8647.057934000011,
+      "workerTiming": "queue;dur=0.005, native;dur=8567.744"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 8808.183026999992,
+      "recordedMs": 8808.180128000007,
+      "workerTiming": "queue;dur=0.004, native;dur=8743.681"
+    }
+  ],
+  "semantic": {
+    "exhaustiveComplete": true,
+    "stage": {
+      "traversal": "exhaustive",
+      "equipmentChecked": 1,
+      "complete": false,
+      "status": "pending",
+      "searchLimited": true,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "recommendations": [
+        {
+          "label": "exhaustive",
+          "configuration": {
+            "key": "9d50312b417670a551655d853ddecd4a9533e0cb24fbe1956ff597db35bd9a87",
+            "slots": [
+              {
+                "slotType": "BACK",
+                "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "CHEST",
+                "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FEET",
+                "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FINGER_1",
+                "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "FINGER_2",
+                "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "HANDS",
+                "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "HEAD",
+                "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "LEGS",
+                "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "MAIN_HAND",
+                "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "NECK",
+                "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+                "enchantId": 0,
+                "gemIds": [
+                  240875
+                ]
+              },
+              {
+                "slotType": "OFF_HAND",
+                "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+                "enchantId": 7983,
+                "gemIds": []
+              },
+              {
+                "slotType": "SHOULDER",
+                "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TABARD",
+                "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_1",
+                "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_2",
+                "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WAIST",
+                "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WRIST",
+                "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+                "enchantId": 0,
+                "gemIds": []
+              }
+            ],
+            "ownedChanges": [
+              {
+                "slotType": "NECK",
+                "itemId": 273781,
+                "gems": [
+                  {
+                    "index": 0,
+                    "itemId": 240875
+                  }
+                ]
+              }
+            ],
+            "consumables": [
+              {
+                "itemId": 240875,
+                "kind": "gem",
+                "quantity": 1,
+                "quotedCopper": 99600,
+                "levels": [
+                  {
+                    "unitCopper": 99600,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "itemsCopper": 0,
+            "totalCopper": 99600,
+            "fullyEnhanced": true,
+            "status": "priced",
+            "sourceUpdatedAt": "2026-11-18T21:23:38Z"
+          },
+          "simulation": {
+            "dps": 181322.15933287152,
+            "dpsError": 233.79545618927384,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 181322.15933287152,
+            "deltaDps": 1054.9289510999515,
+            "deltaPercent": 0.5852028396208303,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 652,
+              "marginPercent": 0.36135339860414,
+              "significant": true
+            }
+          },
+          "optionIds": [],
+          "removedSlots": [],
+          "purchases": [],
+          "enhancementNames": {
+            "gems": {
+              "240875": "Masterful Garnet"
+            },
+            "enchants": {
+              "7983": "Enchant Weapon - Berserker's Rage"
+            }
+          },
+          "consumableNames": {
+            "240875": "Masterful Garnet"
+          }
+        },
+        {
+          "label": "exhaustive",
+          "configuration": {
+            "key": "911d398d50a35e426e99fb8e96d36257678606657ce3ba3df99af23b41e62371",
+            "slots": [
+              {
+                "slotType": "BACK",
+                "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "CHEST",
+                "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FEET",
+                "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FINGER_1",
+                "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "FINGER_2",
+                "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "HANDS",
+                "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "HEAD",
+                "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "LEGS",
+                "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "MAIN_HAND",
+                "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "NECK",
+                "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+                "enchantId": 0,
+                "gemIds": [
+                  240877
+                ]
+              },
+              {
+                "slotType": "OFF_HAND",
+                "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+                "enchantId": 7983,
+                "gemIds": []
+              },
+              {
+                "slotType": "SHOULDER",
+                "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TABARD",
+                "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_1",
+                "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_2",
+                "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WAIST",
+                "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WRIST",
+                "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+                "enchantId": 0,
+                "gemIds": []
+              }
+            ],
+            "ownedChanges": [
+              {
+                "slotType": "NECK",
+                "itemId": 273781,
+                "gems": [
+                  {
+                    "index": 0,
+                    "itemId": 240877
+                  }
+                ]
+              }
+            ],
+            "consumables": [
+              {
+                "itemId": 240877,
+                "kind": "gem",
+                "quantity": 1,
+                "quotedCopper": 27600,
+                "levels": [
+                  {
+                    "unitCopper": 27600,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "itemsCopper": 0,
+            "totalCopper": 27600,
+            "fullyEnhanced": true,
+            "status": "priced",
+            "sourceUpdatedAt": "2026-11-18T21:23:38Z"
+          },
+          "simulation": {
+            "dps": 181307.72433456598,
+            "dpsError": 233.78887757739196,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 181307.72433456598,
+            "deltaDps": 1040.493952794408,
+            "deltaPercent": 0.5771952842404249,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 652,
+              "marginPercent": 0.36134836691651734,
+              "significant": true
+            }
+          },
+          "optionIds": [],
+          "removedSlots": [],
+          "purchases": [],
+          "enhancementNames": {
+            "gems": {
+              "240877": "Versatile Garnet"
+            },
+            "enchants": {
+              "7983": "Enchant Weapon - Berserker's Rage"
+            }
+          },
+          "consumableNames": {
+            "240877": "Versatile Garnet"
+          }
+        }
+      ],
+      "catalogRevision": "42a4e483d1443d3a2c831bbd04d8b2fa57a5d40833da2ccff8406b0463e51743"
+    },
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "diskFinal": false
+}

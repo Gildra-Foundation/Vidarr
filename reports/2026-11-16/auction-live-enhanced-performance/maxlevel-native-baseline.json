@@ -1,0 +1,4 @@
+{
+  "code": "simulation_unavailable",
+  "message": "SimulationCraft failed: exit status 82: Error: Initialization error: Player 'Бредник_/tmp/gildra-simc-1291666845/specializations.json': Item 'inactive' Slot 'finger2': Error retrieving item from BCP API: networking disabled (SC_NO_NETWORKING)"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "run": "enhanced.cold.json",
+    "cpu": 311.61585,
+    "ms": 184764.340665,
+    "profiles": 461,
+    "hash": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "run": "enhanced.warm.json",
+    "cpu": 0,
+    "ms": 2666.0494929999986,
+    "profiles": 0,
+    "hash": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "run": "equipment.cold.json",
+    "cpu": 13.37219,
+    "ms": 10147.99636,
+    "profiles": 16,
+    "hash": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1"
+  },
+  {
+    "run": "equipment.warm.json",
+    "cpu": 0,
+    "ms": 707.6429420000004,
+    "profiles": 0,
+    "hash": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1"
+  }
+]

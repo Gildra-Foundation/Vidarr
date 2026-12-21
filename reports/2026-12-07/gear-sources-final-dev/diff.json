@@ -1,0 +1,242 @@
+{
+  "added": [],
+  "removed": [],
+  "changedSources": [],
+  "raids": [
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Chillhowl",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259867,
+      "encounterId": 3491,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Elder Tangleclaw",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259904,
+      "encounterId": 3486,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Khalith the Dreadspinner",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259902,
+      "encounterId": 3489,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Well of Sorrow",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259866,
+      "encounterId": 3483,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Amethrax",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259907,
+      "encounterId": 3484,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Del’lynar Songwood",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259911,
+      "encounterId": 3487,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Ravus and Darlissa",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259905,
+      "encounterId": 3485,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "barrow-deeps",
+      "encounter": "Sonya Darkhallow",
+      "source": "https://foreverdb.net/raids/barrow-deeps",
+      "creatureId": 259912,
+      "encounterId": 3490,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Bandalar",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 249790,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Ancient of Decay",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250076,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Time-Lost Battalion",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "encounterId": 3339,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Sylvestris Dusksong",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 257638,
+      "encounterId": 3340,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Old Gloomlurker",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250070,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Gharalis the Abyssal",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250075,
+      "encounterId": 3345,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Kathris the Haunted",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250077,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Anara Chillwind",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 249787,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Elder Minderel",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 253861,
+      "encounterId": 3342,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Tracker Stillwind",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250074,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Council of Thorns",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250082,
+      "encounterId": 3347,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "Nythus the Dreambound",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250078,
+      "encounterId": 3348,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "hyjal-summit",
+      "encounter": "The Wild King",
+      "source": "https://foreverdb.net/raids/hyjal-summit",
+      "creatureId": 250079,
+      "zone": null,
+      "matched": false,
+      "rawNpcHits": [],
+      "items": []
+    },
+    {
+      "raid": "onyxias-lair",
+      "encounter": "Onyxia",
+      "source": "https://foreverdb.net/raids/onyxias-lair",
+      "creatureId": 10184,
+      "encounterId": 1084,
+      "zone": 2159,
+      "matched": true,
+      "rawNpcHits": [],
+      "items": []
+    }
+  ],
+  "zoneDrops": []
+}

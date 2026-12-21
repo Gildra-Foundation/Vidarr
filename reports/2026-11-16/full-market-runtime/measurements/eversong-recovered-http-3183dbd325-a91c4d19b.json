@@ -1,0 +1,499 @@
+{
+  "dataset": "Public EU Eversong, 2026-11-18 21:23:38 UTC, 21,221 auction rows, saved character and all 16 slots, budget 10,000 gold.",
+  "fixtureDigests": {
+    "snapshot": "public-eu-1925-20261118",
+    "sourceUpdatedAt": "2026-11-18T21:23:38Z",
+    "deployedImage": "sha256:50bc0b2c6b234ce0dae16313fb9453d07f7145efce2db9b15289305fdc635693",
+    "deployedRevision": "3183dbd325afbf1e3841eb48e9812e1580164951",
+    "sha256": {
+      "market": "16a54978b3f56784bb571b768bfe4bcdbf63b045c89cb47b37bb50a77ec1dc9d",
+      "character": "[redacted]",
+      "datedCatalog": "220685c5177b576f1e822b22e689878302ca68b266a113a273b0bf00c10b5a06",
+      "candidateSimC": "fb5fbbe3557eafddb93e93d665f45092bbf1a98095065cbe26943b96dd98954d",
+      "deployedSimC": "540ab76cc5ae7021bbee199179898909fd7d8b5f4864324d9ded910af5ac765a",
+      "workerRebuiltFromDeployment": "53695de6094915131408af2122573c4f723ff3f44ccf5a246d0f5874ba3b4283",
+      "workerRebuiltFromCurrent": "2bd78f9b28336f866de703f86865349d46b91a633a3e68584250cbd9d9795d21",
+      "workerSavedFromImage": "ad1b07bd6dd3fdaf8d8161e52adac9421fb5b518856d3ad7dca0df35032da156"
+    }
+  },
+  "additionalReferenceArchive": {
+    "blizzardNamespace": "static-12.1.5_70077-eu",
+    "rawSha256": "b951198cf65874954914461128fd1d62642bd0508a169cda0bc66bab828cdc48",
+    "verified": {
+      "verified200": 1138,
+      "historical404": 1
+    }
+  },
+  "priorDeployed": {
+    "revision": "3183dbd325afbf1e3841eb48e9812e1580164951",
+    "modes": {
+      "equipment": {
+        "client": "site-revision",
+        "affinity": "0-1",
+        "statusAtDeadline": "running",
+        "observedSeconds": 180.004702603,
+        "firstComparisonSeconds": 5.329858763,
+        "httpWorkerProfilesRequested": {
+          "auction-candidate": 5,
+          "auction-finalist": 48
+        },
+        "phaseWallSeconds": {
+          "ownership": 0.003,
+          "armory": 0.001,
+          "market": 0.295,
+          "equippedPresentation": 0.003,
+          "equippedCatalog": 0.003,
+          "catalog": 0.004,
+          "details": 0.381,
+          "references": 0.612,
+          "variants": 39.737,
+          "search": 3.593,
+          "checkpoint": 7.956,
+          "assembly": 121.475
+        },
+        "cpuTreeLowerBounds": {
+          "web": 38.71,
+          "worker": 221.9
+        },
+        "transport": {
+          "POST": 1,
+          "GET": 61,
+          "DELETE": 1,
+          "responseBytes": 171845176
+        },
+        "admissionCoverage": {
+          "affordableLots": 14970,
+          "matchedLots": 2237,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 1355,
+          "variantsRejected": 841,
+          "referenceItemsVerified": 772,
+          "referenceItemsRejected": 583,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 0,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": true,
+          "dataComplete": false
+        },
+        "evidenceSha256": "07749efa01298b5667615c50cd2c3e50fe5b16b4e9e3e390c1b8ffde8105a25b",
+        "coldDirectory": "recovered-deployed-1-equipment/equipment.cold.json",
+        "fullResultVerified": false,
+        "completedWorkerProfiles": {
+          "auction-candidate": 5,
+          "auction-finalist": 1
+        },
+        "referenceArchiveStats": {
+          "frozen": 238,
+          "recovered": 1138,
+          "observed404": 1,
+          "missingIds": []
+        },
+        "resultFieldsFromCancellationResponse": {
+          "searchComplete": false,
+          "discoveryComplete": true,
+          "dataComplete": false,
+          "pendingItems": 3460,
+          "optionsConsidered": 3463
+        }
+      },
+      "enhanced": {
+        "client": "site-revision",
+        "affinity": "2-3",
+        "statusAtDeadline": "running",
+        "observedSeconds": 180.00445115,
+        "firstComparisonSeconds": 5.345593564999999,
+        "httpWorkerProfilesRequested": {
+          "auction-candidate": 5,
+          "auction-finalist": 49
+        },
+        "phaseWallSeconds": {
+          "ownership": 0.003,
+          "armory": 0.001,
+          "market": 0.243,
+          "equippedPresentation": 0.003,
+          "equippedCatalog": 0.003,
+          "catalog": 0.002,
+          "details": 0.382,
+          "references": 0.662,
+          "variants": 38.96,
+          "search": 3.427,
+          "checkpoint": 8.431,
+          "assembly": 0.932,
+          "enhancements": 121.486
+        },
+        "cpuTreeLowerBounds": {
+          "web": 40.04,
+          "worker": 214.03
+        },
+        "transport": {
+          "POST": 1,
+          "GET": 62,
+          "DELETE": 1,
+          "responseBytes": 180093207
+        },
+        "admissionCoverage": {
+          "affordableLots": 14970,
+          "matchedLots": 2237,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 1355,
+          "variantsRejected": 841,
+          "referenceItemsVerified": 772,
+          "referenceItemsRejected": 583,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 0,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": true,
+          "dataComplete": false
+        },
+        "evidenceSha256": "5d7ddb10032f23e85ca8ddcf031d03195fba9206551b961d896342efa432be1e",
+        "coldDirectory": "recovered-deployed-1-enhanced/enhanced.cold.json",
+        "fullResultVerified": false,
+        "completedWorkerProfiles": {
+          "auction-candidate": 5,
+          "auction-finalist": 7
+        },
+        "referenceArchiveStats": {
+          "frozen": 238,
+          "recovered": 1138,
+          "observed404": 1,
+          "missingIds": []
+        },
+        "resultFieldsFromCancellationResponse": {
+          "searchComplete": null,
+          "discoveryComplete": true,
+          "dataComplete": false,
+          "pendingItems": null,
+          "optionsConsidered": 3463
+        }
+      }
+    },
+    "sourceBuild": "isolated production web route and site poll from git archive at revision",
+    "goWorker": "rebuilt from deployment sources",
+    "nativeSha256": "540ab76cc5ae7021bbee199179898909fd7d8b5f4864324d9ded910af5ac765a"
+  },
+  "candidate": "a91c4d19bde220ae1b276ff3ae792d60766bab68",
+  "protocol": "Two independently cold jobs on the full recovered Eversong auction. The cold jobs overlap on different pairs of CPUs, enhanced logical CPUs 2,3 and equipment logical CPUs 4,5. The server is shared. Other diagnostic jobs used separate CPU pairs on the same host. Counts and timings at the deadline are observations, not isolated throughput comparisons. Site revision client, real production route over loopback TCP, Go worker and SimC 100/750. Only the external upstream and authenticated account are replaced with the frozen snapshot. Stop at 180s; an incomplete observation contributes zero passing runs.",
+  "oldComparison": "Same full snapshot/budget/slots as the deployed 3183dbd325 report. Per-stage times on a shared host are descriptive. The smaller controlled native A/B comparisons are separate studies.",
+  "publicRouteFixtureSha256": "6f5d849c4b2f17884878cd698e6ba10f484558c6403ca2c3beea6857a50f46dc",
+  "workerSha256": "196e36b8a43eb3b989c7ec717a387c4a2daf7b1174722fd93ad84d24b3e6c670",
+  "simcSha256": "3d445de69c9abf2946ea4af7666d174f18a52f491d71ffe0ead6728f42eecc2f",
+  "modes": {
+    "equipment": {
+      "statusAtDeadline": "running",
+      "observedSeconds": 180.002295977,
+      "httpWorkerProfilesRequested": {
+        "auction-candidate": 4,
+        "auction-finalist": 47
+      },
+      "phaseWallSeconds": {
+        "ownership": 0.004,
+        "armory": 0.001,
+        "market": 0.452,
+        "equippedPresentation": 0.003,
+        "equippedCatalog": 0.002,
+        "catalog": 0.033,
+        "details": 0.599,
+        "references": 1.009,
+        "variants": 55.974,
+        "search": 7.775,
+        "checkpoint": 9.935,
+        "assembly": 97.232
+      },
+      "firstComparisonSeconds": 12.759397701,
+      "transport": {
+        "POST": 1,
+        "GET": 62,
+        "DELETE": 1,
+        "responseBytes": 161765062
+      },
+      "admissionCoverage": {
+        "affordableLots": 14970,
+        "matchedLots": 2237,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 1355,
+        "variantsRejected": 841,
+        "referenceItemsVerified": 772,
+        "referenceItemsRejected": 583,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "evidenceSha256": "7626f91f2a7ba409fbde519c6e746501d4922ddb287fc791ae31d548eb82fec3",
+      "timeline": [
+        {
+          "seconds": 2.047283757000001,
+          "status": "running",
+          "phase": "catalog",
+          "battles": 0
+        },
+        {
+          "seconds": 35.008809977999995,
+          "status": "running",
+          "kind": "search",
+          "phase": "variants",
+          "battles": 3,
+          "itemsScanned": 4729,
+          "itemsDetailed": 272,
+          "matchedLots": 841,
+          "discoveryComplete": false
+        },
+        {
+          "seconds": 61.612899942,
+          "status": "running",
+          "kind": "search",
+          "phase": "variants",
+          "battles": 3,
+          "itemsScanned": 4729,
+          "itemsDetailed": 1808,
+          "matchedLots": 1409,
+          "discoveryComplete": false
+        },
+        {
+          "seconds": 94.661817641,
+          "status": "running",
+          "kind": "search",
+          "phase": "simulating",
+          "battles": 5,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true
+        },
+        {
+          "seconds": 121.00104003,
+          "status": "running",
+          "kind": "search",
+          "phase": "simulating",
+          "battles": 5,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true
+        },
+        {
+          "seconds": 152.965437847,
+          "status": "running",
+          "kind": "search",
+          "phase": "simulating",
+          "battles": 5,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true
+        },
+        {
+          "seconds": 180.002179837,
+          "status": "running",
+          "kind": "search",
+          "phase": "simulating",
+          "battles": 5,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true
+        }
+      ],
+      "physicalProfilesWithReturnedWorkerResponse": {
+        "auction-candidate": 4,
+        "auction-finalist": 1
+      },
+      "affinity": "4-5",
+      "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/armor-missives.7MM7q7V6/combined-equipment",
+      "finalSiteProgress": {
+        "phase": "simulating",
+        "completed": 1,
+        "total": 1683
+      },
+      "referenceArchiveStats": {
+        "frozen": 238,
+        "recovered": 1138,
+        "observed404": 1,
+        "missingIds": []
+      },
+      "verifiedCompleteAt180s": false,
+      "deadlineAndPublicCoverageChecksPassed": false
+    },
+    "enhanced": {
+      "statusAtDeadline": "running",
+      "observedSeconds": 180.00252892900002,
+      "httpWorkerProfilesRequested": {
+        "auction-candidate": 4,
+        "auction-finalist": 49
+      },
+      "phaseWallSeconds": {
+        "ownership": 0.014,
+        "armory": 0.001,
+        "market": 0.448,
+        "equippedPresentation": 0.003,
+        "equippedCatalog": 0.003,
+        "catalog": 0.035,
+        "details": 0.635,
+        "references": 1.011,
+        "variants": 56.123,
+        "search": 7.126,
+        "checkpoint": 13.507,
+        "assembly": 2.465,
+        "enhancements": 89.967
+      },
+      "firstComparisonSeconds": 12.013597955,
+      "transport": {
+        "POST": 1,
+        "GET": 65,
+        "DELETE": 1,
+        "responseBytes": 175555142
+      },
+      "admissionCoverage": {
+        "affordableLots": 14970,
+        "matchedLots": 2237,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 1355,
+        "variantsRejected": 841,
+        "referenceItemsVerified": 772,
+        "referenceItemsRejected": 583,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "evidenceSha256": "daf971df4cc295f7d8da50cdf71bd6b56ab9e4923162caa2c6bef0e40335b86b",
+      "timeline": [
+        {
+          "seconds": 2.194477836,
+          "status": "running",
+          "phase": "catalog",
+          "battles": 0
+        },
+        {
+          "seconds": 30.093822264999996,
+          "status": "queued",
+          "kind": "search",
+          "phase": "variants",
+          "battles": 3,
+          "itemsScanned": 4729,
+          "itemsDetailed": 272,
+          "matchedLots": 841,
+          "discoveryComplete": false
+        },
+        {
+          "seconds": 61.82478397599999,
+          "status": "queued",
+          "kind": "search",
+          "phase": "variants",
+          "battles": 3,
+          "itemsScanned": 4729,
+          "itemsDetailed": 2064,
+          "matchedLots": 1514,
+          "discoveryComplete": false
+        },
+        {
+          "seconds": 85.741903627,
+          "status": "running",
+          "kind": "assembly",
+          "phase": "enhancements",
+          "battles": 4,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true,
+          "fullSetAssignments": "1628562952422590986509872472000",
+          "checked": 1
+        },
+        {
+          "seconds": 91.704262766,
+          "status": "running",
+          "kind": "assembly",
+          "phase": "enhancements",
+          "battles": 4,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true,
+          "fullSetAssignments": "1628562952422590986509872472000",
+          "checked": 1
+        },
+        {
+          "seconds": 122.506787419,
+          "status": "running",
+          "kind": "search",
+          "phase": "enhancements",
+          "battles": 8,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": false
+        },
+        {
+          "seconds": 154.439207559,
+          "status": "running",
+          "kind": "search",
+          "phase": "enhancements",
+          "battles": 16,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": false
+        },
+        {
+          "seconds": 180.002408927,
+          "status": "running",
+          "kind": "search",
+          "phase": "enhancements",
+          "battles": 31,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": false
+        }
+      ],
+      "physicalProfilesWithReturnedWorkerResponse": {
+        "auction-candidate": 4,
+        "auction-finalist": 27
+      },
+      "affinity": "2-3",
+      "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/armor-missives.7MM7q7V6/combined-enhanced",
+      "finalSiteProgress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "referenceArchiveStats": {
+        "frozen": 238,
+        "recovered": 1138,
+        "observed404": 1,
+        "missingIds": []
+      },
+      "verifiedCompleteAt180s": false,
+      "deadlineAndPublicCoverageChecksPassed": false
+    }
+  },
+  "relatedVerification": {
+    "closedProof": "eversong-armor-missive-branches.json",
+    "fullAuctionGearSuite": "passed",
+    "typescript": "passed",
+    "relatedTests": 36
+  },
+  "totalPassingJobs": 0
+}

@@ -1,0 +1,14 @@
+{
+  "full": {
+    "bytes": 35022220,
+    "requests": 86,
+    "variantRows": 2227,
+    "seconds": 15.443735672859475
+  },
+  "compact": {
+    "bytes": 2576054,
+    "requests": 86,
+    "variantRows": 2227,
+    "seconds": 14.655939060961828
+  }
+}

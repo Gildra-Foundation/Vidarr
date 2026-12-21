@@ -1,0 +1,104 @@
+{
+  "builds": 514,
+  "early": 3,
+  "deferred": 511,
+  "seconds": 8.788406546227634,
+  "iterations": 400,
+  "bothLeadersMatch": true,
+  "best": {
+    "gear": [
+      12640,
+      18404,
+      12927,
+      18541,
+      11726,
+      19146,
+      14551,
+      19137,
+      14554,
+      14616,
+      19325,
+      18821,
+      11815,
+      13965,
+      2244,
+      13036,
+      17069
+    ],
+    "dps": 286.2909664009469,
+    "cost": 157.88,
+    "gain": 18.981843771757497,
+    "ratio": 0.12022956531389345,
+    "changes": [
+      {
+        "slot": "Main Hand",
+        "item": "Krol Blade",
+        "baseId": 2244,
+        "suffix": 0
+      },
+      {
+        "slot": "Off Hand",
+        "item": "Assassination Blade",
+        "baseId": 13036,
+        "suffix": 0
+      }
+    ],
+    "lots": [
+      {
+        "lot": 318542316,
+        "cost": 1459800,
+        "base": 2244,
+        "suffix": 0
+      },
+      {
+        "lot": 318953087,
+        "cost": 119000,
+        "base": 13036,
+        "suffix": 0
+      }
+    ]
+  },
+  "value": {
+    "gear": [
+      12640,
+      18404,
+      12927,
+      18541,
+      11726,
+      19146,
+      14551,
+      19137,
+      14554,
+      14616,
+      19325,
+      18821,
+      11815,
+      13965,
+      13015,
+      2163,
+      17069
+    ],
+    "dps": 275.8314489865547,
+    "cost": 7.0,
+    "gain": 8.522326357365273,
+    "ratio": 1.2174751939093247,
+    "changes": [
+      {
+        "slot": "Main Hand",
+        "item": "Serathil",
+        "baseId": 13015,
+        "suffix": 0
+      }
+    ],
+    "lots": [
+      {
+        "lot": 318530749,
+        "cost": 70000,
+        "base": 13015,
+        "suffix": 0
+      }
+    ]
+  },
+  "normalPathBuilds": 40,
+  "normalPathFightParity": true
+}

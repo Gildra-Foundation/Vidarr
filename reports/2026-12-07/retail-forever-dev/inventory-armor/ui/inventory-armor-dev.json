@@ -1,0 +1,90 @@
+{
+  "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "mode": "full",
+  "domainSize": "2",
+  "visited": 2,
+  "source": "loot",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "slots": [
+    14
+  ],
+  "locations": [
+    "excavation-site"
+  ],
+  "randomProperties": false,
+  "baselineDps": 770.5116809008446,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 274432
+        },
+        "name": "Stone Keeper Spire",
+        "oldItem": {
+          "id": 14151
+        },
+        "oldName": "Chanting Blade",
+        "acquisition": "owned"
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 797.6989147443377,
+    "gain": 27.187233843493118,
+    "gainPerGold": null,
+    "gainStandardError": 0.052762447452153936
+  },
+  "domainExhausted": true,
+  "scored": 2,
+  "manualBags": true,
+  "inventoryCount": 1,
+  "inventorySkipped": 0,
+  "simulationFights": 1500,
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 310.40491939476277,
+    "dps": 279.5725286779795,
+    "gain": -30.83239071678324,
+    "standardError": 0.2313131726684551,
+    "changes": {
+      "main_hand": 274432
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "foreign": 404,
+  "rejected": {
+    "name": 400,
+    "confirmed": 400,
+    "edition": 400,
+    "export": 400
+  },
+  "resetOnEdit": true,
+  "resetOnUpload": true
+}

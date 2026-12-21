@@ -1,0 +1,15 @@
+{
+  "spec": "warlock-destruction",
+  "id": 18354,
+  "slot": "trinket2",
+  "item": "85433fb20b58e91a0e0ca2710f7109ff83531b8d73127c231878c8333f859a5b",
+  "row": "31278170c702e387d475e2ab5eac303487e1c40fb75d98510b457b7f09a6fa67",
+  "trial": "9eca78b0a418d70c02cd575138f13382811c4df8bbe4d2dad4311002104da5b7",
+  "after": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+  "restored": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+  "observed": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+  "weak": null,
+  "starts": 750,
+  "attempts": 0,
+  "dps": 290.54118776255405
+}

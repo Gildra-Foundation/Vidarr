@@ -1,0 +1,584 @@
+{
+  "revision": "424b2046cefee775b873182b659074ba10134116",
+  "previous": "cceccbb0e21ee37b10e77a2418ad4afff6801791",
+  "scope": "Full saved Eversong commodity ladders for two Midnight and one known legacy gem in the three replaceable owned jewelry sockets, with both direct ring scrolls 7964 and all other axes fixed. The index includes only three distinct original finalist identities with strictly cheaper real baskets, active after receipt overflow; an asserted break on equal prices, unknown effects, shared stock and a prior checkpoint is covered in integration tests.",
+  "independentPriceCensus": {
+    "counts": {
+      "source": 192512,
+      "if_source_may_be_previously_pruned": 24877,
+      "also_clean_source": 13863
+    },
+    "sourceWinnersExamples": [
+      {
+        "gems": [
+          115804,
+          240869,
+          240887
+        ],
+        "witness": [
+          [
+            75000,
+            [
+              240861,
+              240867,
+              115804
+            ]
+          ],
+          [
+            75000,
+            [
+              240867,
+              240861,
+              115804
+            ]
+          ],
+          [
+            684200,
+            [
+              240855,
+              240869,
+              151583
+            ]
+          ]
+        ],
+        "ordinal": "313",
+        "totalCopper": "3264200"
+      },
+      {
+        "gems": [
+          115804,
+          240869,
+          240888
+        ],
+        "witness": [
+          [
+            145500,
+            [
+              240861,
+              240867,
+              154127
+            ]
+          ],
+          [
+            145500,
+            [
+              240867,
+              240861,
+              154127
+            ]
+          ],
+          [
+            1154800,
+            [
+              154128,
+              240867,
+              240887
+            ]
+          ]
+        ],
+        "ordinal": "344",
+        "totalCopper": "5374200"
+      },
+      {
+        "gems": [
+          115804,
+          240867,
+          240887
+        ],
+        "witness": [
+          [
+            685600,
+            [
+              240855,
+              240867,
+              151583
+            ]
+          ],
+          [
+            685600,
+            [
+              240867,
+              240855,
+              151583
+            ]
+          ],
+          [
+            814800,
+            [
+              240856,
+              240867,
+              154127
+            ]
+          ]
+        ],
+        "ordinal": "797",
+        "totalCopper": "3265600"
+      },
+      {
+        "gems": [
+          115804,
+          240867,
+          240892
+        ],
+        "witness": [
+          [
+            2170500,
+            [
+              240859,
+              240899,
+              151583
+            ]
+          ],
+          [
+            2170500,
+            [
+              240899,
+              240859,
+              151583
+            ]
+          ],
+          [
+            2775600,
+            [
+              240868,
+              240891,
+              130216
+            ]
+          ]
+        ],
+        "ordinal": "819",
+        "totalCopper": "5025600"
+      },
+      {
+        "gems": [
+          115804,
+          240867,
+          240908
+        ],
+        "witness": [
+          [
+            1829600,
+            [
+              168639,
+              240875,
+              240899
+            ]
+          ],
+          [
+            1829600,
+            [
+              168639,
+              240899,
+              240875
+            ]
+          ],
+          [
+            1829600,
+            [
+              240875,
+              168639,
+              240899
+            ]
+          ]
+        ],
+        "ordinal": "824",
+        "totalCopper": "5035500"
+      },
+      {
+        "gems": [
+          115804,
+          240877,
+          240887
+        ],
+        "witness": [
+          [
+            85000,
+            [
+              240861,
+              240873,
+              115804
+            ]
+          ],
+          [
+            85000,
+            [
+              240873,
+              240861,
+              115804
+            ]
+          ],
+          [
+            693200,
+            [
+              240855,
+              240877,
+              151583
+            ]
+          ]
+        ],
+        "ordinal": "1281",
+        "totalCopper": "3273200"
+      }
+    ]
+  },
+  "exactOldAndNewReceiptPaths": {
+    "axes": [
+      1,
+      9,
+      7,
+      19,
+      143,
+      19,
+      144,
+      1,
+      11,
+      13,
+      19,
+      121,
+      19,
+      9,
+      1,
+      1
+    ],
+    "beforeCount": 192512,
+    "afterCount": 167635,
+    "cutAxes": {
+      "3": 24877
+    },
+    "examples": {
+      "115804,240869,240887": {
+        "before": true,
+        "after": false,
+        "cut": 3,
+        "cost": 3264200
+      },
+      "240867,240861,115804": {
+        "before": true,
+        "after": true,
+        "cost": 2215600
+      },
+      "240861,240867,115804": {
+        "before": true,
+        "after": true,
+        "cost": 2215600
+      },
+      "240855,240869,151583": {
+        "before": true,
+        "after": true,
+        "cost": 2824800
+      }
+    },
+    "seconds": 41.886372342
+  },
+  "examplePriceAndLogicalAndPhysicalKeys": {
+    "115804,240869,240887": {
+      "cost": 3264200,
+      "logical": "c12f735e9293c193c4112ca69df1a67276e8f0084790126e3815ab6b025d9501",
+      "score": "384fdfa8fb1776a4cbd78b31d44043f21f6877215011bf54c6eede9aba7602c4",
+      "cut": 3
+    },
+    "240861,240867,115804": {
+      "cost": 2215600,
+      "logical": "72a2861e845be371196c3abccb2a6a9be55b9795a7625997b61e44f4961bd082",
+      "score": "384fdfa8fb1776a4cbd78b31d44043f21f6877215011bf54c6eede9aba7602c4",
+      "cut": null
+    },
+    "240867,240861,115804": {
+      "cost": 2215600,
+      "logical": "19699da149b804400b70d0c0c68acb1ca9ced8c99c3471a04995ea80e9343e4c",
+      "score": "384fdfa8fb1776a4cbd78b31d44043f21f6877215011bf54c6eede9aba7602c4",
+      "cut": null
+    },
+    "240855,240869,151583": {
+      "cost": 2824800,
+      "logical": "d0ccdcf1eedb60c4f426e91db7c82a155c2b22e856416c716d6862fc46d32463",
+      "score": "384fdfa8fb1776a4cbd78b31d44043f21f6877215011bf54c6eede9aba7602c4",
+      "cut": null
+    }
+  },
+  "nativeFightControls": {
+    "both-rings-with-neck-legacy": {
+      "inputs": [
+        [
+          7964,
+          115804,
+          7964,
+          240869,
+          240887
+        ],
+        [
+          7964,
+          240861,
+          7964,
+          240867,
+          115804
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "interchanged-rings-with-neck-legacy": {
+      "inputs": [
+        [
+          7964,
+          115804,
+          7964,
+          240869,
+          240887
+        ],
+        [
+          7964,
+          240867,
+          7964,
+          240861,
+          115804
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "alternative-ring-and-legacy": {
+      "inputs": [
+        [
+          7964,
+          115804,
+          7964,
+          240869,
+          240887
+        ],
+        [
+          7964,
+          240855,
+          7964,
+          240869,
+          151583
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    }
+  },
+  "negativeTwoModernOnly": {
+    "orderedPairs": 4096,
+    "dominatedOrderedPairs": 0,
+    "marketRows": {
+      "('present', (1, 2))": 221184,
+      "('present', (0, 2))": 225280,
+      "('present', (0, 1))": 233472
+    },
+    "example": null
+  },
+  "rawEvidence": "outputs/full-market-runtime/private-replay/requested-slot-product/mixed-gem-scores.JfNTcBIb",
+  "scriptAndRegressionHashes": {
+    "trio-census.py": "63cbd78d28004d87f79277e75ee71fbdfc0c533389e8cc1183a7b8d1bf6bacfa",
+    "verify-cut.mjs": "bf40719ac5ec5939d3bdfb78eb1aa44f59bbfa6326d1db7b4d2abf22779bf8cf",
+    "integrated-run.mjs": "bed9de4278feb2a8f40b290a00e1bd4a23a753fb21a08fab937d65836b828561",
+    "controls-witness.py": "45ff00b9b4b6c1914eeb3096cfdfaf27cee516f8d60a97a02fa3c26233c7ae3a",
+    "integrated.tap": "960b5c5fd7fa2f47dfb506b08490e28d51ae59e21c555a2ec053a640ded6b868"
+  },
+  "notes": "Counts describe priced representatives at fixed other axes. The stride in this market covers 63 raw ordinals; overlap with other proofs and unaffordable assignments precludes multiplying that stride by cuts to infer simulations or runtime.",
+  "remainingOneModernTwoLegacyOpportunity": {
+    "scope": "One purchased Midnight gem and two legacy gems, other enhancements fixed to the first real choices: exact native measurement and public finalist hashes from application runner; includes only actual accepted receipts. Opportunity ceiling for this slice, not a production proof for arbitrary ring/neck enchants or budgets.",
+    "priced": 19584,
+    "physical": 5271,
+    "strictlyCostlierWithThreeDistinctCoveredFinalists": 3771,
+    "example": {
+      "source": {
+        "key": "afee5103acdb0b1061874e28753ff8e6efdadbfc41e65898b3942fc7d825e78e",
+        "price": 2270200,
+        "ids": [
+          115804,
+          115804,
+          240875
+        ],
+        "logical": "792263494f715e79ecb32049e57e02ebdc65d0bef1cb098b59dbd8bdc91e1159"
+      },
+      "witness": [
+        {
+          "logical": "a2330f88bfcbafe90053dae203d76506eff3899ab15fc7c237b6bc11ac1874ce",
+          "ids": [
+            240873,
+            154129,
+            154129
+          ],
+          "price": 2255000
+        },
+        {
+          "logical": "5d3600e40d573c2a17cc858d68f155fb35a59ea3ff27a0d5014ad1c0a5e863f5",
+          "ids": [
+            154129,
+            240873,
+            154129
+          ],
+          "price": 2255000
+        },
+        {
+          "logical": "ca39a356d83ffff0bca9ac73c2da5004635ee8fa1397da50e5c7db2b114cb76f",
+          "ids": [
+            154129,
+            154129,
+            240873
+          ],
+          "price": 2255000
+        }
+      ]
+    },
+    "seconds": 25.837098885
+  }
+}

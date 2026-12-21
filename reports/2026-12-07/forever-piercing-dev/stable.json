@@ -1,0 +1,72 @@
+{
+  "stable": {
+    "druid-balance": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+    "hunter-marksmanship": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+    "mage-fire": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+    "paladin-retribution": "9d317e534a945644e83830043cee5aa7b06057aae538358b5997998123f2a89d",
+    "priest-shadow": "a636b4b4525db1aad2c8942b58e79e6cb8edde0485fc9ff2dd865be02f3ebc48",
+    "rogue-combat": "06590ee9a4f3d4b0696ae0504815521ffccb6398d859b5da4d9f55742ce8926e",
+    "shaman-elemental": "38f94b6142bcd529d4cc45dbbb3b1eb92ab215faada7171ba79b9459030f1802",
+    "warlock-destruction": "3e0f67eaffec213b878ad563b70e74575d96ab6251ebf0d37de2cf19a9c0ea72",
+    "warrior-fury": "797ac5c0bab8d90c9c59eb0f9f82274b746f1cfb859e404a8b87a3461f300bfd"
+  },
+  "refused": [
+    [
+      "mage-fire",
+      [
+        0
+      ],
+      "Unsupported piercing loadout"
+    ],
+    [
+      "mage-fire",
+      [
+        -1
+      ],
+      "Invalid piercing total"
+    ],
+    [
+      "mage-fire",
+      [
+        true
+      ],
+      "Invalid piercing total"
+    ],
+    [
+      "mage-fire",
+      [
+        "6"
+      ],
+      "Invalid piercing total"
+    ],
+    [
+      "mage-fire",
+      [
+        6.5
+      ],
+      "Invalid piercing total"
+    ],
+    [
+      "mage-fire",
+      [
+        9
+      ],
+      "Unsupported piercing loadout"
+    ],
+    [
+      "mage-fire",
+      [
+        2,
+        3
+      ],
+      "Unsupported piercing loadout"
+    ],
+    [
+      "priest-shadow",
+      [
+        6
+      ],
+      "Unsupported piercing loadout"
+    ]
+  ]
+}

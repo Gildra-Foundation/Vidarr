@@ -1,0 +1,27 @@
+{
+  "3456": {
+    "zone": "scarlet-monastery",
+    "spell": 9515,
+    "pageSha256": "95d761af7e9860dc037c37fe9b67d1163d1ab8b72337d855122754d4fb16808b"
+  },
+  "9492": {
+    "zone": "gnomeregan",
+    "spell": 11826,
+    "pageSha256": "f6a013ba88219e43706c3c87be81039ef42ecd43bf85a44dffba97f02121fafa"
+  },
+  "11808": {
+    "zone": "blackrock-depths",
+    "spell": 17447,
+    "pageSha256": "984211fd3e6277a7382caee63addad373cba340e4ee736a1648e274fe3340724"
+  },
+  "13353": {
+    "zone": "stratholme",
+    "spell": 17490,
+    "pageSha256": "94ec5662f13aa7a5d01d427203cda370c1f7ef531decab26866de67cc6792a57"
+  },
+  "13382": {
+    "zone": "stratholme",
+    "spell": 6251,
+    "pageSha256": "94ec5662f13aa7a5d01d427203cda370c1f7ef531decab26866de67cc6792a57"
+  }
+}

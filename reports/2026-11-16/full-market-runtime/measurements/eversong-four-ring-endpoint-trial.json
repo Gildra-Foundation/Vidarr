@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "arm": "control",
+      "profiles": 22,
+      "ms": 4881.561308,
+      "workerCpuSeconds": 6.216646,
+      "affinity": "6-7"
+    },
+    {
+      "arm": "control",
+      "profiles": 22,
+      "ms": 4897.562067999999,
+      "workerCpuSeconds": 6.144125000000001,
+      "affinity": "6-7"
+    },
+    {
+      "arm": "trial",
+      "profiles": 16,
+      "ms": 4492.001125,
+      "workerCpuSeconds": 5.1942569999999995,
+      "affinity": "6-7"
+    },
+    {
+      "arm": "trial",
+      "profiles": 16,
+      "ms": 4608.168129,
+      "workerCpuSeconds": 5.451158,
+      "affinity": "6-7"
+    }
+  ],
+  "result": {
+    "exhaustiveComplete": true,
+    "validCombinations": 21,
+    "combinationsChecked": 25,
+    "combinationCount": "25",
+    "purchases": [],
+    "bestValueConfirmed": null,
+    "bestDpsConfirmed": null,
+    "comparison": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20222.08300902952,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 82,
+        "marginPercent": 0.403525311347554,
+        "significant": false
+      }
+    },
+    "spentCopper": 0
+  },
+  "matchingDistinctPairedMeasurements": 6,
+  "controlMeanMs": 4889.561688,
+  "trialMeanMs": 4550.084627,
+  "wallTimeSavedPercent": 6.94289350788122
+}

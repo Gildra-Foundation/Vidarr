@@ -1,0 +1,270 @@
+[
+  {
+    "group": "holyTalents",
+    "passedOriginal": true,
+    "rejected": [
+      "talent no longer selected",
+      "positive direct estimate inflated",
+      "single-target loss recommended",
+      "group loss masked",
+      "wrong healing spell",
+      "different loadouts",
+      "invented secondary healing",
+      "extra cooldown use",
+      "missing workload",
+      "changed timing",
+      "wrong game build",
+      "wrong prayer cost",
+      "Echo loss recommended",
+      "Echo party loss masked",
+      "wrong mastery change",
+      "incorrect Echo rating"
+    ]
+  },
+  {
+    "group": "tankAlternatives",
+    "passedOriginal": true,
+    "rejected": [
+      "changed direct DTPS",
+      "changed ranking",
+      "wrong slot",
+      "unsafe swap recommended",
+      "missing magic check",
+      "lost alternative",
+      "wrong engine",
+      "concealed deaths",
+      "altered margin",
+      "extra run"
+    ]
+  },
+  {
+    "group": "handArmor",
+    "passedOriginal": true,
+    "rejected": [
+      "missing bonus contribution",
+      "changed native armor delta",
+      "wrong placement slot",
+      "altered shield fingerprint"
+    ]
+  },
+  {
+    "group": "inventorySearches",
+    "passedOriginal": true,
+    "rejected": [
+      "inflated inventory count",
+      "wrong DEV release",
+      "changed native gain",
+      "charged for owned item",
+      "unmeasured rogue conversion",
+      "altered offline estimate",
+      "different live replay",
+      "other guest can read search",
+      "wrong search slot",
+      "keyboard inaccessible",
+      "clipped view",
+      "wrong displayed item"
+    ]
+  },
+  {
+    "group": "itemEffects",
+    "passedOriginal": true,
+    "rejected": [
+      "preexisting notice",
+      "wrong side",
+      "translation mismatch",
+      "missed both",
+      "outside dungeon",
+      "unexpected notice",
+      "missing saved text",
+      "saved text language",
+      "missing saved marker",
+      "altered replay",
+      "different registry",
+      "different worker"
+    ]
+  },
+  {
+    "group": "healerTiming",
+    "passedOriginal": true,
+    "rejected": [
+      "changed workload",
+      "changed HPS",
+      "replaced old item",
+      "edited haste",
+      "changed ability",
+      "changed boundary",
+      "missing casts",
+      "changed debt",
+      "edited reference",
+      "missing spells"
+    ]
+  },
+  {
+    "group": "creatureControls",
+    "passedOriginal": true,
+    "rejected": [
+      "different sample count",
+      "seed",
+      "unknown item digest",
+      "inactive bonus leaked",
+      "false restoration",
+      "edited probe",
+      "doubled attack power",
+      "different source",
+      "wrong activation flag"
+    ]
+  },
+  {
+    "group": "creatureSearches",
+    "passedOriginal": true,
+    "rejected": [
+      "changed baseline",
+      "changed result",
+      "old worker",
+      "wrong target",
+      "inverted flag",
+      "numeric historical refusal",
+      "numeric replay refusal",
+      "false hunter support",
+      "altered replay",
+      "wrong label",
+      "missing mobile",
+      "other guest sees job"
+    ]
+  },
+  {
+    "group": "raidRoster",
+    "passedOriginal": true,
+    "rejected": [
+      "wrong rejection",
+      "rejected valid control",
+      "phantom job",
+      "false raid drop",
+      "reordered case lost"
+    ]
+  },
+  {
+    "group": "conditionalControls",
+    "passedOriginal": true,
+    "rejected": [
+      "inflated domain",
+      "changed refusal",
+      "wrong active target",
+      "edited primary samples",
+      "edited native samples",
+      "unmeasured class",
+      "wrong item digest",
+      "lost mutation",
+      "wrong engine",
+      "wrong catalog"
+    ]
+  },
+  {
+    "group": "conditionalSearches",
+    "passedOriginal": true,
+    "rejected": [
+      "wrong baseline release",
+      "different opponent",
+      "wrong displayed bonus",
+      "inactive target",
+      "unexpected active estimate",
+      "wrong hand",
+      "missing simulation",
+      "substituted primary gain",
+      "unmeasured conversion",
+      "different preview"
+    ]
+  },
+  {
+    "group": "handControls",
+    "passedOriginal": true,
+    "rejected": [
+      "short audit",
+      "unverified placement",
+      "changed source",
+      "wrong control",
+      "silent exclusion",
+      "unexpected approval",
+      "edited observation"
+    ]
+  },
+  {
+    "group": "handBaselines",
+    "passedOriginal": true,
+    "rejected": [
+      "short replay",
+      "synthetic primary",
+      "edited equipment",
+      "missing states",
+      "mismatched observations"
+    ]
+  },
+  {
+    "group": "handSearches",
+    "passedOriginal": true,
+    "rejected": [
+      "foreign guest",
+      "wrong slot",
+      "wrong profile",
+      "missing language",
+      "foreign item",
+      "edited gain",
+      "fake confirmation",
+      "wrong revision"
+    ]
+  },
+  {
+    "group": "hordeControls",
+    "passedOriginal": true,
+    "rejected": [
+      "unreviewed item",
+      "wrong race",
+      "wrong source",
+      "different probe"
+    ]
+  },
+  {
+    "group": "hordeSearches",
+    "passedOriginal": true,
+    "rejected": [
+      "wrong race",
+      "wrong trial",
+      "missing trial",
+      "reused profile",
+      "forged upgrade",
+      "forged label",
+      "edited winner"
+    ]
+  },
+  {
+    "group": "creatureInteractions",
+    "passedOriginal": true,
+    "rejected": [
+      "changed race control",
+      "changed pet",
+      "phantom gap",
+      "restored score drift",
+      "changed mean"
+    ]
+  },
+  {
+    "group": "sharedRingArtwork",
+    "passedOriginal": true,
+    "rejected": [
+      "other ring name",
+      "wrong artwork",
+      "duplicate slot",
+      "clipped tooltip",
+      "lost modifier"
+    ]
+  },
+  {
+    "group": "livePaidChoices",
+    "passedOriginal": true,
+    "rejected": [
+      "hidden paid option",
+      "lower efficiency",
+      "over budget"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "slot": "NECK",
+  "levels": [
+    1,
+    13
+  ],
+  "itemIds": [
+    141322,
+    34249
+  ],
+  "gearCostsCopper": [
+    34980100,
+    77710000
+  ],
+  "exclusiveEnchant": 5292,
+  "measurements": [
+    {
+      "iterations": 100,
+      "seed": 31459,
+      "bareStatsMatch": true,
+      "bareDps": [
+        18969.962863346147,
+        18969.962863346147
+      ],
+      "enhancedDps": 18992.188290561106,
+      "delta": 22.225427214958472,
+      "changedStats": [
+        [
+          28,
+          1.0
+        ]
+      ]
+    },
+    {
+      "iterations": 750,
+      "seed": 4862137,
+      "bareStatsMatch": true,
+      "bareDps": [
+        18982.007607888354,
+        18982.007607888354
+      ],
+      "enhancedDps": 19036.373569175285,
+      "delta": 54.36596128693054,
+      "changedStats": [
+        [
+          28,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

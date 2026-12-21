@@ -1,0 +1,176 @@
+{
+  "committed": {
+    "completedNativeRows": {
+      "auction-candidate": 204
+    },
+    "purchasedSlotsPerNativeRequestRow": {
+      "0": 1,
+      "1": 20,
+      "2": 148,
+      "6": 1,
+      "3": 34
+    },
+    "seconds": 120.220643721,
+    "status": "running",
+    "firstPreciseRequestMsFromHarnessStart": null,
+    "notes": "Benchmark cutoff cancelled the unfinished job.",
+    "timeline": [
+      {
+        "seconds": 1.0219914850000005,
+        "status": "running",
+        "phase": "variants",
+        "battles": 0
+      },
+      {
+        "seconds": 30.267436142,
+        "status": "running",
+        "kind": "search",
+        "phase": "variants",
+        "battles": 4,
+        "itemsScanned": 4729,
+        "itemsDetailed": 2520,
+        "matchedLots": 288,
+        "discoveryComplete": false
+      },
+      {
+        "seconds": 55.071543436,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 54,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 58
+      },
+      {
+        "seconds": 60.042783787,
+        "status": "running",
+        "kind": "search",
+        "phase": "enhancements",
+        "battles": 56,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true
+      },
+      {
+        "seconds": 90.065143939,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 106,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      },
+      {
+        "seconds": 120.220441882,
+        "status": "running",
+        "kind": "search",
+        "phase": "enhancements",
+        "battles": 204,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      }
+    ]
+  },
+  "prototype": {
+    "completedNativeRows": {
+      "auction-candidate": 5,
+      "auction-finalist": 52
+    },
+    "purchasedSlotsPerNativeRequestRow": {
+      "0": 53,
+      "1": 3,
+      "6": 1
+    },
+    "seconds": 120.020942672,
+    "status": "running",
+    "firstPreciseRequestMsFromHarnessStart": 22776.946642,
+    "notes": "Benchmark cutoff cancelled the unfinished job.",
+    "timeline": [
+      {
+        "seconds": 0.47641180600000005,
+        "status": "running",
+        "phase": "variants",
+        "battles": 0
+      },
+      {
+        "seconds": 20.254191907999996,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 5,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1
+      },
+      {
+        "seconds": 30.072634321,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 7,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1,
+        "enhancementComplete": false
+      },
+      {
+        "seconds": 60.052169896,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 12,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1,
+        "enhancementComplete": false
+      },
+      {
+        "seconds": 90.048882719,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 12,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1,
+        "enhancementComplete": false
+      },
+      {
+        "seconds": 120.02075171300001,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 57,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1
+      }
+    ]
+  },
+  "scope": "Pinned real Eversong, 16 slots, 10,000 gold, two logical CPUs (6,7). Both runs use real SimC. Experimental scheduler advances exhaustive enhancements immediately after discovery, with only a preview of bare assembly. It does not certify or publish terminal bare winners. No prototype was included in the three commits.",
+  "revision": "ce2a91ff62"
+}

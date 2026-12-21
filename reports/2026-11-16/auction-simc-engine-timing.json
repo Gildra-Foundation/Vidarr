@@ -1,0 +1,115 @@
+{
+  "runs": {
+    "base1": {
+      "seconds": 66.250315018,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "jem1": {
+      "seconds": 65.944642879,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "jem2": {
+      "seconds": 62.237054492,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "base2": {
+      "seconds": 66.085034609,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "tuned1": {
+      "seconds": 65.60495818,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "stock1": {
+      "seconds": 65.63684118100001,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "stock2": {
+      "seconds": 65.786120206,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    },
+    "tuned2": {
+      "seconds": 66.137730543,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+      "candidates": 500
+    }
+  },
+  "single": [
+    {
+      "iterations": 100,
+      "wall": 0.3593851840123534,
+      "cpu": 0.235353749,
+      "init": 0.022983811,
+      "events": 261917,
+      "digest": "c63e0ad2e48533ae60c4823918bd97259743e0bc7b9cccb43c774bd9e30661fa"
+    },
+    {
+      "iterations": 750,
+      "wall": 1.3361039338633418,
+      "cpu": 1.220307534,
+      "init": 0.020128846,
+      "events": 1957356,
+      "digest": "2f3b5f9dd4f6a901b46da4682c14035d89b83dd6bffcc15ae745e9cc3979d839"
+    },
+    {
+      "iterations": 750,
+      "wall": 1.278441017959267,
+      "cpu": 1.163747907,
+      "init": 0.018149256,
+      "events": 1957356,
+      "digest": "2f3b5f9dd4f6a901b46da4682c14035d89b83dd6bffcc15ae745e9cc3979d839"
+    },
+    {
+      "iterations": 100,
+      "wall": 0.3019206940662116,
+      "cpu": 0.18133296,
+      "init": 0.018841328,
+      "events": 261917,
+      "digest": "c63e0ad2e48533ae60c4823918bd97259743e0bc7b9cccb43c774bd9e30661fa"
+    },
+    {
+      "iterations": 100,
+      "wall": 0.28100142092444,
+      "cpu": 0.167557804,
+      "init": 0.018802059,
+      "events": 261917,
+      "digest": "c63e0ad2e48533ae60c4823918bd97259743e0bc7b9cccb43c774bd9e30661fa"
+    },
+    {
+      "iterations": 750,
+      "wall": 1.3513325250241905,
+      "cpu": 1.234537672,
+      "init": 0.019433574,
+      "events": 1957356,
+      "digest": "2f3b5f9dd4f6a901b46da4682c14035d89b83dd6bffcc15ae745e9cc3979d839"
+    }
+  ],
+  "profile25": {
+    "elapsed_cpu_seconds": 5.246899828,
+    "elapsed_time_seconds": 4.774519541,
+    "init_time_seconds": 0.484684948,
+    "merge_time_seconds": 0.0,
+    "analyze_time_seconds": 0.003823929,
+    "total_events_processed": 6533817
+  },
+  "profileCPU": {
+    "dbc_t::effect_affects_spells": 5.3,
+    "player_t::select_action": 1.95,
+    "event_t::schedule": 1.82,
+    "spell_data_t::id": 1.81,
+    "event_manager_t::execute": 1.8
+  },
+  "testedSettings": {
+    "base/stock": "Production engine",
+    "jem": "jemalloc 5.3",
+    "tuned": "jemalloc 5.3, wheel_shift=6, optimize_expressions=1"
+  },
+  "scope": "Two CPU quota per full 500 candidate run. Native events and isolated single measurements on the same saved character. No fewer iterations. No production writes."
+}

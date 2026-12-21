@@ -1,0 +1,80 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 211.9464402637099,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 280068
+        },
+        "name": "Bloody Claws of Attack",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackmaw-hold",
+            "kind": "dungeon",
+            "zone": "Blackmaw Hold",
+            "zoneId": 16554,
+            "boss": "Elder Shaman Bloodmane",
+            "npcId": 247209,
+            "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 329.96918950239143,
+    "gain": 118.02274923868154,
+    "gainPerGold": null,
+    "gainStandardError": 0.5422278488565992
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 207.51928723400653,
+    "dps": 305.6147103893443,
+    "gain": 98.09542315533773,
+    "standardError": 0.686474005100852,
+    "changes": {
+      "off_hand": 280068
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "blackmaw-hold"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

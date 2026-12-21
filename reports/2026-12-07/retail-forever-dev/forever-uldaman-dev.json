@@ -1,0 +1,570 @@
+[
+  {
+    "spec": "warrior-fury",
+    "race": "RaceOrc",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "182,27 → 241,17 DPS · Δ 58,89 ± 0,89",
+        "profileLabel": "Воин-орк, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Бейлог"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "397,81",
+            "397,81"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "182,27 → 241,17 DPS · Δ 58,89 ± 0,89",
+        "profileLabel": "Воин-орк, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Бейлог"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "397,81",
+            "397,81"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "182.27 → 241.17 DPS · Δ 58.89 ± 0.89",
+        "profileLabel": "Orc fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Baelog"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "397.81",
+            "397.81"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "182.27 → 241.17 DPS · Δ 58.89 ± 0.89",
+        "profileLabel": "Orc fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Baelog"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "397.81",
+            "397.81"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 291.92328793448695,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 9401
+          },
+          "name": "Nordic Longshank",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "uldaman",
+              "kind": "dungeon",
+              "zone": "Uldaman",
+              "zoneId": 1337,
+              "boss": "Baelog",
+              "npcId": 6906,
+              "evidence": "https://azeroth.wiki/forever/items/nordic-longshank"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 397.8102706622138,
+      "gain": 105.88698272772683,
+      "gainPerGold": null,
+      "gainStandardError": 1.2973410895018425
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury-orc-control",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 182.27168533782125,
+      "dps": 241.16609907802564,
+      "gain": 58.894413740204385,
+      "standardError": 0.8892672779200277,
+      "changes": {
+        "off_hand": 9401
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "scored": 4,
+    "simulationFights": 3000,
+    "locations": [
+      "uldaman"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "RaceHuman",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "В проверенных сборках прирост DPS не подтверждён."
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "В проверенных сборках прирост DPS не подтверждён."
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "No confirmed DPS gain in the tested loadouts."
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "No confirmed DPS gain in the tested loadouts."
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 294.9611830010065,
+    "bestDps": {
+      "changes": [],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 294.9611830010065,
+      "gain": 0,
+      "gainPerGold": null,
+      "gainStandardError": 0
+    },
+    "scored": 1,
+    "simulationFights": 750,
+    "locations": [
+      "uldaman"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "RaceOrc",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "261,45 → 262,83 DPS · Δ 1,38 ± 0",
+        "profileLabel": "Воин-орк, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Бейлог"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "420,4",
+            "420,4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "261,45 → 262,83 DPS · Δ 1,38 ± 0",
+        "profileLabel": "Воин-орк, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Бейлог"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "420,4",
+            "420,4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "261.45 → 262.83 DPS · Δ 1.38 ± 0",
+        "profileLabel": "Orc fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Baelog"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "420.4",
+            "420.4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "261.45 → 262.83 DPS · Δ 1.38 ± 0",
+        "profileLabel": "Orc fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Baelog"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "420.4",
+            "420.4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      16
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 418.495118800421,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Ranged",
+          "item": {
+            "id": 9400
+          },
+          "name": "Baelog's Shortbow",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "uldaman",
+              "kind": "dungeon",
+              "zone": "Uldaman",
+              "zoneId": 1337,
+              "boss": "Baelog",
+              "npcId": 6906,
+              "evidence": "https://azeroth.wiki/forever/items/baelog-s-shortbow"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 420.4034741962641,
+      "gain": 1.9083553958431025,
+      "gainPerGold": null,
+      "gainStandardError": 0.004550599324681639
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury-orc-control",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 261.4518096119097,
+      "dps": 262.83144641809116,
+      "gain": 1.379636806181462,
+      "standardError": 0.0038009789994018534,
+      "changes": {
+        "ranged": 9400
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "uldaman"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "race": "RaceHuman",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "В проверенных сборках прирост DPS не подтверждён."
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "В проверенных сборках прирост DPS не подтверждён."
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "No confirmed DPS gain in the tested loadouts."
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "No confirmed DPS gain in the tested loadouts."
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      16
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 424.0752545851355,
+    "bestDps": {
+      "changes": [],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 424.0752545851355,
+      "gain": 0,
+      "gainPerGold": null,
+      "gainStandardError": 0
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "uldaman"
+    ],
+    "domainExhausted": true
+  }
+]

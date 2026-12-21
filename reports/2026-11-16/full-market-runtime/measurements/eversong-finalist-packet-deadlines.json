@@ -1,0 +1,136 @@
+{
+  "scope": "Cold full equipment HTTP endpoint, 14 real Eversong ring lots, 10,000 gold and two CPUs. Exactly one multi-row finalist HTTP deadline shortened to 70ms by the local harness to exercise native cancellation and retries. All scores verified against the 72-item unmodified native oracle. These timings do not represent a whole market.",
+  "seeds": {
+    "31459": {
+      "complete": true,
+      "elapsedSeconds": 34.211616461000006,
+      "exactlyMatchedPhysicalRows": 14,
+      "winners": {
+        "bestDpsConfirmed": {
+          "lots": [
+            1204211828
+          ],
+          "spentCopper": 30000000,
+          "dps": 164742.78750833427,
+          "delta": 7198.032676155504
+        },
+        "bestValueConfirmed": {
+          "lots": [
+            1206492474
+          ],
+          "spentCopper": 3240000,
+          "dps": 161840.06514437127,
+          "delta": 4295.310312192509
+        }
+      },
+      "completedRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 15
+      },
+      "retry": null,
+      "firstPacketDeadlineMs": 70
+    },
+    "4862137": {
+      "complete": true,
+      "elapsedSeconds": 36.172306976,
+      "exactlyMatchedPhysicalRows": 14,
+      "winners": {
+        "bestDpsConfirmed": {
+          "lots": [
+            1204211828
+          ],
+          "spentCopper": 30000000,
+          "dps": 165027.328760725,
+          "delta": 7640.084775052936
+        },
+        "bestValueConfirmed": {
+          "lots": [
+            1206492474
+          ],
+          "spentCopper": 3240000,
+          "dps": 162144.10801635726,
+          "delta": 4756.8640306851885
+        }
+      },
+      "completedRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 15
+      },
+      "retry": {
+        "packets": 1,
+        "rows": 8
+      },
+      "firstPacketDeadlineMs": 70
+    }
+  },
+  "commit": "ce2a91ff62",
+  "oneRingRealFullEndpoint": {
+    "status": "completed",
+    "seconds": 677.167068569,
+    "workerCPUSeconds": 1054.6509640000002,
+    "logicalCPUs": "0-1",
+    "error": null,
+    "retryDiagnostics": null,
+    "completedNativeRows": 274,
+    "oraclePhysicalReceipts": 697,
+    "independentScoreGroups": 271,
+    "physicallySubmittedRingResultsVerified": 271,
+    "observedNativeTierCounts": {
+      "auction-candidate": 2,
+      "auction-finalist": 272
+    },
+    "winners": {
+      "dps": [
+        "491a2fb4b9301eaeeab28d6aa7a118a354fd469e873a3c82ce50fcdd7ed71a20",
+        30015500,
+        165726.5718242979,
+        217.66842979772682,
+        [
+          1207977460
+        ]
+      ],
+      "value": [
+        "491a2fb4b9301eaeeab28d6aa7a118a354fd469e873a3c82ce50fcdd7ed71a20",
+        30015500,
+        165726.5718242979,
+        217.66842979772682,
+        [
+          1207977460
+        ]
+      ]
+    }
+  },
+  "fullWidth": {
+    "equipment": {
+      "seconds": 120.164163575,
+      "statusAtObservation": "running",
+      "completed": false,
+      "nativeRowsCaptured": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      },
+      "slotAssignments": null
+    },
+    "enhanced": {
+      "seconds": 120.220643721,
+      "statusAtObservation": "running",
+      "completed": false,
+      "nativeRowsCaptured": {
+        "auction-candidate": 204
+      },
+      "slotAssignments": "6578145756"
+    }
+  },
+  "accuracySettings": {
+    "candidateIterations": 100,
+    "independentIterations": 750
+  },
+  "verifiedAtRevision": "ce2a91ff62",
+  "localValidation": {
+    "auctionCompletionAndPerformanceTests": 584,
+    "passed": 582,
+    "failed": 0,
+    "optionalBenchmarkSkips": 2,
+    "TypeScript": "passed"
+  }
+}

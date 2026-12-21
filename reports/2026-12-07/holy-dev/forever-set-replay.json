@@ -1,0 +1,90 @@
+{
+  "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "mage-fire",
+      "goal": "bestDps",
+      "members": [
+        14629
+      ],
+      "changes": {
+        "5": {
+          "id": 14629
+        }
+      },
+      "baseline": 557.5163456906934,
+      "dps": 570.1833811767299,
+      "gain": 12.667035486036488,
+      "standardError": 0.8807380328584002,
+      "presetCheck": {
+        "engine": "ForeverSims",
+        "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+        "preset": "mage-fire",
+        "iterations": 750,
+        "seed": 3241701,
+        "duration": 120,
+        "baseline": 244.39429014132514,
+        "dps": 250.49560091940256,
+        "gain": 6.101310778077416,
+        "standardError": 0.14636943725452972,
+        "changes": {
+          "wrist": 14629
+        },
+        "controlLimitations": {
+          "effects": [
+            {
+              "item": "Field Marshal's Silk Spaulders",
+              "effect": "Equip: +3 Spell Penetration"
+            },
+            {
+              "item": "Weakness Analyzer",
+              "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "trialLimitations": {
+          "effects": [
+            {
+              "item": "Field Marshal's Silk Spaulders",
+              "effect": "Equip: +3 Spell Penetration"
+            },
+            {
+              "item": "Weakness Analyzer",
+              "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+            }
+          ],
+          "sets": [],
+          "stats": null
+        },
+        "emptySlots": [
+          "wrist"
+        ]
+      }
+    },
+    {
+      "spec": "mage-fire",
+      "goal": "bestDps",
+      "members": [
+        14626,
+        14629
+      ],
+      "changes": {
+        "5": {
+          "id": 14629
+        }
+      },
+      "baseline": 528.6078349215535,
+      "dps": 545.1350176708688,
+      "gain": 16.527182749315305,
+      "standardError": 0.999554827852064,
+      "presetCheck": {
+        "unsupported": true
+      }
+    }
+  ]
+}

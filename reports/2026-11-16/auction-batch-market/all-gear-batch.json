@@ -1,0 +1,5161 @@
+{
+  "exactReplayHits": 0,
+  "mode": "all-gear-batch",
+  "sourceRef": "working-tree",
+  "workerURL": "http://127.0.0.1:58995",
+  "fixtureFile": "prepared-neck100-v3-lvl90.json",
+  "forcedEnhancementConcurrency": null,
+  "budgetCopper": 20000,
+  "selectedSlots": [
+    "HEAD",
+    "NECK",
+    "SHOULDER",
+    "BACK",
+    "CHEST",
+    "WRIST",
+    "HANDS",
+    "WAIST",
+    "LEGS",
+    "FEET",
+    "FINGER_1",
+    "FINGER_2",
+    "TRINKET_1",
+    "TRINKET_2",
+    "MAIN_HAND",
+    "OFF_HAND"
+  ],
+  "scope": "Actual Runner start/search/full task/assembly/exact enhancement/Jobs/SearchStore with real recorded public profile, realm auction and commodity snapshots; local-record ownership/armory/catalog/reference/market transports. No production session or live market network. Native mode calls isolated worker; replay mode returns recorded actual worker responses.",
+  "preparationMs": 818.4128370000001,
+  "fullWallMs": 9642.434113,
+  "endpoint": true,
+  "postStatus": 202,
+  "getStatus": 200,
+  "postMs": 24.224801999999954,
+  "counts": {
+    "searchWrites": 12,
+    "jobWrites": 17,
+    "assembly": 1,
+    "searchPlanning": 4,
+    "stage": 0,
+    "publications": 7,
+    "turns": 4,
+    "ownership": 4,
+    "armory": 4,
+    "market": 4,
+    "native": 16
+  },
+  "times": {
+    "searchWrites": 143.71106600000167,
+    "jobWrites": 33.1236970000009,
+    "assembly": 3264.26879,
+    "searchPlanning": 4867.564904999999,
+    "stage": 0
+  },
+  "serialization": {
+    "calls": 29,
+    "bytes": 7967115,
+    "ms": 39.227169000000686
+  },
+  "sharedHashes": {
+    "auctionGearPlanner": "04b3964acd2f8235f536a046e3c85984b0be69672a5a00f139f38d1bc5c64967",
+    "auctionGearEnhancedLoadouts": "ce9137273a8011ff4dcc17df1b9ff451698ef76e73ae5aa83ca573064898cecf",
+    "auctionGearEnhancementStage": "5e1380e2183c0d8bcaa01b480b2fd7f261f763b2a607100148aa9d6abef89c35",
+    "auctionGearEnhancementOptimizer": "93717df3605fa9ffd7110ef94c78377627631ef0e25607ac962f81597a1b13c2",
+    "auctionGearPersistence": "846a7e3e60f336b577a315dabaac4e609ec668e1c93de1f9a83aacb6b37bb072"
+  },
+  "elapsedMs": 8824.021276,
+  "status": "completed",
+  "error": null,
+  "combinationsChecked": 126,
+  "sourceHashes": {
+    "auctionGearRunner": "053d627891cb50f9f52cb1948df62a0ccc704ccc61e68d87e76027bfb41a5d51",
+    "auctionGearExhaustiveEnhancements": "8279ffed5fa19d32e6576a730edd6b36c62c6d30dd1ea3311893cb205cf65861",
+    "auctionGearSearchStore": "74860bf82163d07012bc0c39dd84d6de7bb8b03176ce33eeaec5aceee2528eb2",
+    "auctionGearJobs": "c84c5ef5dddeed3485672740416a8d835a586ebf14a9538cd9884cd63abc932a",
+    "auctionGearBackground": "b2c84945aefedb6eed35cbe2b3a24d85ee180a7af649746b88ba23b276e6c326"
+  },
+  "coverage": {
+    "affordableLots": 287,
+    "matchedLots": 79,
+    "itemsTotal": 38,
+    "itemsScanned": 38,
+    "itemsDetailed": 38,
+    "supportedModifierLots": 287,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 8,
+    "variantsRejected": 1,
+    "referenceItemsVerified": 8,
+    "referenceItemsRejected": 1,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 0,
+    "eligibilityUnverifiedItems": 0,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "options": 155,
+  "optionFacts": [
+    {
+      "id": "1209025262:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025262,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025262:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025262,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025273:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025273,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025273:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025273,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025286:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025286,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025286:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025286,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025296:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025296,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025296:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025296,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025306:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025306,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025306:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025306,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025313:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025313,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025313:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025313,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025320:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025320,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025320:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025320,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025329:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025329,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025329:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025329,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025335:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025335,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025335:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025335,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025345:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025345,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025345:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025345,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025353:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025353,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025353:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025353,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025364:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025364,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025364:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025364,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025376:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025376,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025376:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025376,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025384:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025384,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025384:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025384,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025393:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025393,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025393:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025393,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025402:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025402,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025402:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025402,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025409:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025409,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025409:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025409,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025418:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025418,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025418:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025418,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025430:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025430,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025430:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025430,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025439:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025439,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025439:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025439,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025446:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025446,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025446:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025446,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025458:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025458,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025458:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025458,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025467:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025467,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025467:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025467,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025476:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025476,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025476:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025476,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025485:FINGER_1:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025485,
+      "itemId": 20828,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209025485:FINGER_2:auction:44b133e27c954a22795f2256ed42d4a1",
+      "auctionId": 1209025485,
+      "itemId": 20828,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:44b133e27c954a22795f2256ed42d4a1",
+      "costCopper": 11500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 11,
+        "stats": {
+          "intellect": 2,
+          "stamina": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013363:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013363,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013363:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013363,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013372:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013372,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013372:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013372,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013381:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013381,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013381:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013381,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013390:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013390,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013390:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013390,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013398:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013398,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013398:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013398,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013406:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013406,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013406:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013406,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013415:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013415,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013415:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013415,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013418:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013418,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013418:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013418,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013428:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013428,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013428:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013428,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013433:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013433,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013433:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013433,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013444:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013444,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013444:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013444,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013448:FINGER_1:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013448,
+      "itemId": 20818,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209013448:FINGER_2:auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "auctionId": 1209013448,
+      "itemId": 20818,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:6ecaaf4d1abb8d705239d0b04091d4b8",
+      "costCopper": 9900,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 8,
+        "stats": {
+          "intellect": 2,
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015198:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015198,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015198:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015198,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015207:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015207,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015207:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015207,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015218:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015218,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015218:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015218,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015225:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015225,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015225:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015225,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015233:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015233,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015233:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015233,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015242:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015242,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015242:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015242,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015249:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015249,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015249:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015249,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015261:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015261,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015261:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015261,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015278:FINGER_1:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015278,
+      "itemId": 20821,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015278:FINGER_2:auction:dc6bf6bed79dac09402cd0711f24661c",
+      "auctionId": 1209015278,
+      "itemId": 20821,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:dc6bf6bed79dac09402cd0711f24661c",
+      "costCopper": 19300,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 7,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209034327:FINGER_1:auction:d23c3b3b6bd59784773c9ba015797d44",
+      "auctionId": 1209034327,
+      "itemId": 25439,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:d23c3b3b6bd59784773c9ba015797d44",
+      "costCopper": 18500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209034327:FINGER_2:auction:d23c3b3b6bd59784773c9ba015797d44",
+      "auctionId": 1209034327,
+      "itemId": 25439,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:d23c3b3b6bd59784773c9ba015797d44",
+      "costCopper": 18500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "strength": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015606:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1209015606,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 12100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015614:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1209015614,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 12100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209015625:NECK:auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "auctionId": 1209015625,
+      "itemId": 25438,
+      "slotType": "NECK",
+      "variantKey": "auction:9fbf28a6a9082528efc53e5ed33792cd",
+      "costCopper": 12100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 6,
+        "stats": {
+          "agility": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1204611924:MAIN_HAND:auction:750999726ea85fead6c08e526e3304cc",
+      "auctionId": 1204611924,
+      "itemId": 5516,
+      "slotType": "MAIN_HAND",
+      "variantKey": "auction:750999726ea85fead6c08e526e3304cc",
+      "costCopper": 10100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {},
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1204611924:OFF_HAND:auction:750999726ea85fead6c08e526e3304cc",
+      "auctionId": 1204611924,
+      "itemId": 5516,
+      "slotType": "OFF_HAND",
+      "variantKey": "auction:750999726ea85fead6c08e526e3304cc",
+      "costCopper": 10100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {},
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1204611930:MAIN_HAND:auction:750999726ea85fead6c08e526e3304cc",
+      "auctionId": 1204611930,
+      "itemId": 5516,
+      "slotType": "MAIN_HAND",
+      "variantKey": "auction:750999726ea85fead6c08e526e3304cc",
+      "costCopper": 10100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {},
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1204611930:OFF_HAND:auction:750999726ea85fead6c08e526e3304cc",
+      "auctionId": 1204611930,
+      "itemId": 5516,
+      "slotType": "OFF_HAND",
+      "variantKey": "auction:750999726ea85fead6c08e526e3304cc",
+      "costCopper": 10100,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {},
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033406:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033406,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033406:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033406,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033414:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033414,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033414:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033414,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033418:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033418,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033418:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033418,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033429:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033429,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033429:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033429,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033434:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033434,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033434:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033434,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033436:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033436,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033436:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033436,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033443:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033443,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033443:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033443,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033452:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033452,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033452:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033452,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033464:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033464,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033464:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033464,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033473:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033473,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033473:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033473,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033478:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033478,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033478:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033478,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033484:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033484,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033484:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033484,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033491:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033491,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033491:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033491,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033499:FINGER_1:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033499,
+      "itemId": 21931,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209033499:FINGER_2:auction:37fba4230bbb23548658aa590db8a409",
+      "auctionId": 1209033499,
+      "itemId": 21931,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:37fba4230bbb23548658aa590db8a409",
+      "costCopper": 10400,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "intellect": 1
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012376:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012376,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012376:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012376,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012387:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012387,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012387:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012387,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012392:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012392,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012392:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012392,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012400:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012400,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012400:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012400,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012407:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012407,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012407:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012407,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012415:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012415,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012415:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012415,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012424:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012424,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012424:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012424,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012436:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012436,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012436:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012436,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012444:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012444,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012444:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012444,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012457:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012457,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012457:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012457,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012463:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012463,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012463:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012463,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012474:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012474,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012474:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012474,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012483:FINGER_1:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012483,
+      "itemId": 20906,
+      "slotType": "FINGER_1",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    },
+    {
+      "id": "1209012483:FINGER_2:auction:1302bc7239a6813407ae15a27403f24d",
+      "auctionId": 1209012483,
+      "itemId": 20906,
+      "slotType": "FINGER_2",
+      "variantKey": "auction:1302bc7239a6813407ae15a27403f24d",
+      "costCopper": 9500,
+      "metadata": {
+        "engine": "SimulationCraft 1210-01 · 18428cd",
+        "requiredLevel": 5,
+        "stats": {
+          "versatility_rating": 2
+        },
+        "metadataVersion": 3,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "effectsVerified": false,
+        "effects": []
+      }
+    }
+  ],
+  "defaultCompareScenarios": [],
+  "nativePrecision": [
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {},
+    {},
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {},
+    {},
+    {
+      "actionListMode": "native"
+    },
+    {},
+    {
+      "actionListMode": "native"
+    }
+  ],
+  "transportTrace": [
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 154.3220520000002,
+      "recordedMs": 154.288992,
+      "workerTiming": "queue;dur=0.002, native;dur=127.736"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 592.9816179999998,
+      "recordedMs": 563.9698939999998,
+      "workerTiming": "queue;dur=0.004, native;dur=528.396"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 568.9640709999999,
+      "recordedMs": 553.4630459999998,
+      "changes": [
+        {
+          "slot": "finger1",
+          "itemId": 20828,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=510.745"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 567.8235649999997,
+      "recordedMs": 558.8007989999996,
+      "changes": [
+        {
+          "slot": "finger2",
+          "itemId": 20828,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=520.314"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 214.48526399999992,
+      "recordedMs": 214.46328799999992,
+      "workerTiming": "queue;dur=0.002, native;dur=205.070"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 625.5509559999996,
+      "recordedMs": 607.2726829999997,
+      "changes": [
+        {
+          "slot": "finger1",
+          "itemId": 20818,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=571.252"
+    },
+    {
+      "batchCount": 5,
+      "path": "/v1/wow/rotation/simulations/batch",
+      "ms": 2571.875593,
+      "recordedMs": 2515.935513,
+      "workerTiming": "queue;dur=0.003, native;dur=2498.838"
+    },
+    {
+      "batchCount": 4,
+      "path": "/v1/wow/rotation/simulations/batch",
+      "ms": 2209.7296610000003,
+      "recordedMs": 2169.8446780000004,
+      "workerTiming": "queue;dur=0.003, native;dur=2154.421"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 509.6848680000003,
+      "recordedMs": 500.4511419999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 25438,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=479.344"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 504.997574,
+      "recordedMs": 495.85058800000024,
+      "changes": [
+        {
+          "slot": "main_hand",
+          "itemId": 5516,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1787
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=467.364"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 501.23029399999996,
+      "recordedMs": 491.53454899999997,
+      "changes": [
+        {
+          "slot": "off_hand",
+          "itemId": 5516,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1787
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=472.933"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 620.7768749999996,
+      "recordedMs": 611.907295,
+      "changes": [
+        {
+          "slot": "finger1",
+          "itemId": 20906,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        },
+        {
+          "slot": "off_hand",
+          "itemId": 5516,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1787
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=528.644"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 659.7843359999997,
+      "recordedMs": 647.6604820000002,
+      "changes": [
+        {
+          "slot": "finger2",
+          "itemId": 20906,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        },
+        {
+          "slot": "off_hand",
+          "itemId": 5516,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1787
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=567.745"
+    },
+    {
+      "batchCount": 2,
+      "path": "/v1/wow/rotation/simulations/batch",
+      "ms": 942.6556009999995,
+      "recordedMs": 919.5096789999998,
+      "workerTiming": "queue;dur=0.003, native;dur=903.924"
+    },
+    {
+      "batchCount": 2,
+      "path": "/v1/wow/rotation/simulations/batch",
+      "ms": 979.1805399999994,
+      "recordedMs": 959.2318589999995,
+      "workerTiming": "queue;dur=0.003, native;dur=945.954"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 561.9895650000017,
+      "recordedMs": 552.9259320000001,
+      "changes": [
+        {
+          "slot": "finger2",
+          "itemId": 20818,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        },
+        {
+          "slot": "off_hand",
+          "itemId": 5516,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1787
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=527.516"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 504.9899430000005,
+      "recordedMs": 495.8883399999995,
+      "changes": [
+        {
+          "slot": "finger1",
+          "itemId": 20818,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        },
+        {
+          "slot": "off_hand",
+          "itemId": 5516,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1787
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=476.506"
+    },
+    {
+      "batchCount": 4,
+      "path": "/v1/wow/rotation/simulations/batch",
+      "ms": 1570.8823909999992,
+      "recordedMs": 1534.1582579999995,
+      "workerTiming": "queue;dur=0.003, native;dur=1507.515"
+    }
+  ],
+  "semantic": {
+    "exhaustiveComplete": true,
+    "comparison": {
+      "baselineDps": 180478.89036971674,
+      "candidateDps": 180478.89036971674,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 1820,
+        "marginPercent": 1.0083041350372262,
+        "significant": false
+      }
+    }
+  },
+  "diskFinal": true
+}

@@ -1,0 +1,306 @@
+== regression ==
+Ran 173 tests in 9.559s
+OK
+Ran 3 tests in 0.001s
+OK
+PASS reproducible Forever addon download 10565 bytes
+PASS controlled Lua bank scan and 18 rejected snapshots
+PASS 40 decoded Forever random property icons
+TEST scripts/test-farm-archive.mjs
+PASS encrypted restart, ownership, expiry, scope and corruption
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+PASS balanced sources, slot coverage and stable rank
+PASS stale, sold, repriced and modified auctions and quantity tiers
+TEST scripts/test-farm-drops.mjs
+PASS dungeon, key bands, raid, rare, world, wrong season, source and access gates
+PASS off-spec primaries, explicit spec lists, hybrid stats and statless effects
+TEST scripts/test-farm-editions.mjs
+PASS retail and Forever slot identity and native ordering
+TEST scripts/test-farm-effects.mjs
+PASS 496 effects, old/new/both, empty slots, build isolation and localized copy
+PASS 70 health regeneration caveats
+TEST scripts/test-farm-frequency.mjs
+PASS 961 exact source frequencies, missing inputs, owned items, time and ordering
+PASS rare boss sample, per-kill duration and invalid flags
+PASS all 22 Forever raid encounters match the loot auditor
+PASS 188 localized Forever bosses and canonical English for all 237 NPCs
+PASS three item samples, exact times, Wilson limits, 101 gaps and no duplicate or borrowed observations
+TEST scripts/test-farm-healing.mjs
+PASS seven healing specs, two damage schedules, cast limits, periodic effects, shields, mana and damage conservation
+PASS healer routes reject weaker, incomplete, duplicate, inconsistent and unmeasured scenarios
+PASS exact healing event order and endpoint casts for all seven specializations
+PASS Holy priest talent isolation, cooldown reductions, group targets and saved trial consistency
+TEST scripts/test-farm-import.mjs
+PASS SimC inventory preserves copies and separates weekly choices, edition and character
+PASS Vault export time across five zones, weekly reset, DST gaps and repeated minutes, stale and future imports
+PASS empty resource sections, item namespaces, invalid currencies and conflicting SimC records
+PASS sparse and empty imports remove unaffordable ranks without changing slots or gold
+PASS inventory ranks preserve other bonuses, enforce character thresholds, single copies and joint cost
+TEST scripts/test-farm-library.mjs
+PASS encrypted library, account/profile isolation, scope, limit, delete, fresh search after stale restore
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-measurements.mjs
+PASS cache, repeat baseline, concurrent deduplication, scenario isolation, cancellation
+TEST scripts/test-farm-next.mjs
+PASS missing catalog record, instance proof and grouped restrictions
+PASS restored auction and consumable rechecks and weekly cutoff
+PASS seasonal rank proof and shared crest/charge limits
+PASS direct spell throughput, magic EHP, rating penalties and missing spec
+PASS distinct useful drops, alternate sources and tracked actions
+PASS exported paired thresholds, paid ranks above threshold and no account discount inference
+PASS 16 weapon set boundaries with per-rank crest costs, incomplete pairs, ambiguous slots and malformed marks
+TEST scripts/test-farm-npc.mjs
+PASS NPC totals against Blizzard Lua, 27 budget cases, 12 rejected schedules and exact worn identity
+TEST scripts/test-farm-owned-ranking.mjs
+PASS inventory adds zero visits, uncertain paid and dungeon gains, explicit max DPS and distinct Vault
+TEST scripts/test-farm-picker-media.mjs
+PASS Forever item media 928 verified drops with artwork, 928 local
+TEST scripts/test-farm-progress.mjs
+PASS specific Forever rolls have distinct progress across devices and cannot enter Retail
+PASS progress isolation, stale update, cross-device add/remove and replay rejection
+TEST scripts/test-farm-queue.mjs
+PASS live queue position, immediate cancellation during admission retry
+PASS distinguish capacity, active search and unrelated errors in RU/EN
+TEST scripts/test-farm-routes.mjs
+PASS observed time and eligible drops, missing data, joint drops, route reorder
+TEST scripts/test-farm-season.mjs
+PASS season validation, pinned fetch, atomic refresh, retry, cache and abort
+TEST scripts/test-farm-storage.mjs
+PASS Forever bank preview, exact edition, bags, realm, rejected consent and item limits
+TEST scripts/test-farm-tank.mjs
+PASS reject incompatible duration, sample count, profile, engine and tank measurements
+PASS isolated farm variant batches, missing build header, wrong revision and ordinary market path
+PASS conservative damage comparison, deaths and old saved measurements
+PASS route excludes incomplete tank comparisons, deaths and adverse results in either encounter
+PASS tank alternatives, two baselines, slot order, fallback, cancellation and no stale trials
+TEST scripts/test-farm-tier.mjs
+PASS tier acquisition, loss, same-set swaps and counterfactual contribution
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+PASS real level condition and picker at 80
+PASS real level condition and picker at 81
+PASS real level condition and picker at 89
+PASS real level condition and picker at 90
+PASS unknown condition cannot silently select default Normal
+PASS quest restriction is unknown
+PASS new condition flag is unknown
+PASS new nonzero condition field is unknown
+PASS absent gender restriction field is unknown
+PASS unknown level scaling and conditional tuning remain unknown
+PASS missing actual picker fails
+PASS real current leveling helmet has source-generated bonuses
+PASS inventory masks keep armor bonuses off weapons and trinkets
+PASS old season helmet is a different variant
+PASS official default control distinguishes the seasonal branch
+PASS unknown seasonal phase cannot become current loot
+PASS missing context group cannot select an inverse branch
+PASS cycles and unsupported source flags fail
+PASS endgame sequences cannot reuse leveling proof
+PASS actual leveling source curve gives 139 at 81
+PASS unknown bonus, unsupported socket mutation and out-of-range reward fail
+PASS fresh default control excludes the old season even when its item level matches
+TEST scripts/test-gear-farm-settings.mjs
+PASS farm settings: defaults, invalid keys, separate scopes, verified contexts, exact roster, unsupported rank safety
+PASS modes, budgets, sources and recovery isolation
+TEST scripts/test-gear-farm-upgrades.mjs
+PASS confirmed sets, route efficiency, locked slots, budget and duplicate lot rejection
+PASS empty slot without a fabricated equipped item
+PASS interacting weak singles, one vault pick, cheap/fast/max loadouts
+PASS quick 19 pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool
+PASS full 5 pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool
+TEST scripts/test-gear-farm.mjs
+# tests 130
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+== web/regression ==
+Ran 173 tests in 12.919s
+OK
+Ran 3 tests in 0.001s
+OK
+PASS reproducible Forever addon download 10565 bytes
+PASS controlled Lua bank scan and 18 rejected snapshots
+PASS 40 decoded Forever random property icons
+TEST scripts/test-farm-archive.mjs
+PASS encrypted restart, ownership, expiry, scope and corruption
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+PASS balanced sources, slot coverage and stable rank
+PASS stale, sold, repriced and modified auctions and quantity tiers
+TEST scripts/test-farm-dps-format.mjs
+PASS localized DPS values, native and primary standard errors, tiny gains, stat weights and exact zero
+TEST scripts/test-farm-drops.mjs
+PASS dungeon, key bands, raid, rare, world, wrong season, source and access gates
+PASS off-spec primaries, explicit spec lists, hybrid stats and statless effects
+TEST scripts/test-farm-editions.mjs
+PASS retail and Forever slot identity and native ordering
+TEST scripts/test-farm-effects.mjs
+PASS 496 effects, old/new/both, empty slots, build isolation and localized copy
+PASS 70 health regeneration caveats
+TEST scripts/test-farm-frequency.mjs
+PASS 961 exact source frequencies, missing inputs, owned items, time and ordering
+PASS rare boss sample, per-kill duration and invalid flags
+PASS all 22 Forever raid encounters match the loot auditor
+PASS 188 localized Forever bosses and canonical English for all 237 NPCs
+PASS three item samples, exact times, Wilson limits, 101 gaps and no duplicate or borrowed observations
+TEST scripts/test-farm-healing.mjs
+PASS seven healing specs, two damage schedules, cast limits, periodic effects, shields, mana and damage conservation
+PASS healer routes reject weaker, incomplete, duplicate, inconsistent and unmeasured scenarios
+PASS exact healing event order and endpoint casts for all seven specializations
+PASS Holy priest talent isolation, cooldown reductions, group targets and saved trial consistency
+TEST scripts/test-farm-import.mjs
+PASS SimC inventory preserves copies and separates weekly choices, edition and character
+PASS Vault export time across five zones, weekly reset, DST gaps and repeated minutes, stale and future imports
+PASS empty resource sections, item namespaces, invalid currencies and conflicting SimC records
+PASS sparse and empty imports remove unaffordable ranks without changing slots or gold
+PASS inventory ranks preserve other bonuses, enforce character thresholds, single copies and joint cost
+TEST scripts/test-farm-library.mjs
+PASS encrypted library, account/profile isolation, scope, limit, delete, fresh search after stale restore
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-measurements.mjs
+PASS cache, repeat baseline, concurrent deduplication, scenario isolation, cancellation
+TEST scripts/test-farm-next.mjs
+PASS missing catalog record, instance proof and grouped restrictions
+PASS restored auction and consumable rechecks and weekly cutoff
+PASS seasonal rank proof and shared crest/charge limits
+PASS direct spell throughput, magic EHP, rating penalties and missing spec
+PASS distinct useful drops, alternate sources and tracked actions
+PASS exported paired thresholds, paid ranks above threshold and no account discount inference
+PASS 16 weapon set boundaries with per-rank crest costs, incomplete pairs, ambiguous slots and malformed marks
+TEST scripts/test-farm-npc.mjs
+PASS NPC totals against Blizzard Lua, 27 budget cases, 12 rejected schedules and exact worn identity
+TEST scripts/test-farm-owned-ranking.mjs
+PASS inventory adds zero visits, uncertain paid and dungeon gains, explicit max DPS and distinct Vault
+TEST scripts/test-farm-picker-media.mjs
+PASS Forever item media 928 verified drops with artwork, 928 local
+TEST scripts/test-farm-progress.mjs
+PASS specific Forever rolls have distinct progress across devices and cannot enter Retail
+PASS progress isolation, stale update, cross-device add/remove and replay rejection
+TEST scripts/test-farm-queue.mjs
+PASS live queue position, immediate cancellation during admission retry
+PASS distinguish capacity, active search and unrelated errors in RU/EN
+TEST scripts/test-farm-routes.mjs
+PASS observed time and eligible drops, missing data, joint drops, route reorder
+TEST scripts/test-farm-season.mjs
+PASS season validation, pinned fetch, atomic refresh, retry, cache and abort
+TEST scripts/test-farm-storage.mjs
+PASS Forever bank preview, exact edition, bags, realm, rejected consent and item limits
+TEST scripts/test-farm-tank.mjs
+PASS reject incompatible duration, sample count, profile, engine and tank measurements
+PASS isolated farm variant batches, missing build header, wrong revision and ordinary market path
+PASS conservative damage comparison, deaths and old saved measurements
+PASS route excludes incomplete tank comparisons, deaths and adverse results in either encounter
+PASS tank alternatives, two baselines, slot order, fallback, cancellation and no stale trials
+TEST scripts/test-farm-tier.mjs
+PASS tier acquisition, loss, same-set swaps and counterfactual contribution
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+PASS real level condition and picker at 80
+PASS real level condition and picker at 81
+PASS real level condition and picker at 89
+PASS real level condition and picker at 90
+PASS unknown condition cannot silently select default Normal
+PASS quest restriction is unknown
+PASS new condition flag is unknown
+PASS new nonzero condition field is unknown
+PASS absent gender restriction field is unknown
+PASS unknown level scaling and conditional tuning remain unknown
+PASS missing actual picker fails
+PASS real current leveling helmet has source-generated bonuses
+PASS inventory masks keep armor bonuses off weapons and trinkets
+PASS old season helmet is a different variant
+PASS official default control distinguishes the seasonal branch
+PASS unknown seasonal phase cannot become current loot
+PASS missing context group cannot select an inverse branch
+PASS cycles and unsupported source flags fail
+PASS endgame sequences cannot reuse leveling proof
+PASS actual leveling source curve gives 139 at 81
+PASS unknown bonus, unsupported socket mutation and out-of-range reward fail
+PASS fresh default control excludes the old season even when its item level matches
+TEST scripts/test-gear-farm-settings.mjs
+PASS farm settings: defaults, invalid keys, separate scopes, verified contexts, exact roster, unsupported rank safety
+PASS modes, budgets, sources and recovery isolation
+TEST scripts/test-gear-farm-upgrades.mjs
+PASS confirmed sets, route efficiency, locked slots, budget and duplicate lot rejection
+PASS empty slot without a fabricated equipped item
+PASS interacting weak singles, one vault pick, cheap/fast/max loadouts
+PASS quick 19 pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool
+PASS full 5 pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool
+TEST scripts/test-gear-farm.mjs
+# tests 130
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+== worker ==
+Ran 173 tests in 10.535s
+OK
+== web/quality ==
+PASS
+== web/image ==
+PASS
+== web/queue ==
+PASS ru 390 true
+PASS ru 1440 true
+PASS en 390 true
+PASS en 1440 true
+PASS
+== preview ==
+mage 8.924219376233863 4.936802061420551
+priest 4.5725978273896395 3.1935692839986616
+rogue 1.0429067298538672 0.9951203365383526
+warrior 1.5377623486967007 1.1636746740953339
+warlock 5.221385025030493 1.268789714309239
+resist 0.0 declined
+hunter 0.0 declined
+armor 0.6952711532359139 declined
+PASS
+== capture ==
+mage mage-fire 2 8.92421937623385
+priest priest-shadow 2 4.5725978273897
+rogue rogue-combat 2 1.0429067298538826
+warrior warrior-fury 2 1.537762348696731
+warlock warlock-destruction 2 5.221385025030486
+resist mage-fire 2 0
+hunter hunter-marksmanship 1 0
+armor rogue-combat 2 0.6952711532359217
+== after ==
+mage 8.924219376233863 4.936802061420551
+priest 4.5725978273896395 3.1935692839986616
+rogue 1.0429067298538672 0.9951203365383526
+warrior 1.5377623486967007 1.1636746740953339
+warlock 5.221385025030493 1.268789714309239
+resist 0.0 declined
+hunter 0.0 declined
+armor 0.6952711532359139 declined
+PASS
+== ui ==
+PASS mage 8.92421937623385 4.936802061420551
+PASS rogue 1.0429067298538826 0.9951203365383526
+PASS warrior 1.537762348696731 1.1636746740953339
+PASS armor 0.6952711532359217 unsupported
+== web/ui ==
+PASS mage 8.92421937623385 4.936802061420551
+PASS rogue 1.0429067298538826 0.9951203365383526
+PASS warrior 1.537762348696731 1.1636746740953339
+PASS armor 0.6952711532359217 unsupported
+== pairs ==
+druid-balance 6 15
+hunter-marksmanship 0 34
+mage-fire 30 49
+paladin-retribution 0 66
+priest-shadow 7 81
+rogue-combat 0 96
+shaman-elemental 6 115
+warlock-destruction 0 130
+warrior-fury 0 149
+PASS
+== repeat ==
+PASS
+PASS 15 drops, 40 placements, 473 exclusions, 160 mutations, 156 piercing pairs, 8 searches, 32 screenshots

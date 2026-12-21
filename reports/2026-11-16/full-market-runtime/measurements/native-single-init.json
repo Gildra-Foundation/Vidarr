@@ -1,0 +1,83 @@
+[
+  {
+    "version": "control",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 5.575158078921959,
+    "cpu": 5.520927,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "single",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 4.7737930088769644,
+    "cpu": 4.718909999999999,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "single",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 4.7733132699504495,
+    "cpu": 4.747296,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "control",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 5.324784979922697,
+    "cpu": 5.294566,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "control",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 5.575026533100754,
+    "cpu": 5.538171000000003,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "single",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 4.923742062877864,
+    "cpu": 4.9129190000000005,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "single",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 4.873642503051087,
+    "cpu": 4.842527999999996,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "control",
+    "invalid": false,
+    "returnCode": 0,
+    "elapsed": 5.324377398937941,
+    "cpu": 5.286704000000001,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "version": "control",
+    "invalid": true,
+    "returnCode": 82,
+    "elapsed": 1.367310720961541,
+    "cpu": 1.328052,
+    "hasReport": false
+  },
+  {
+    "version": "single",
+    "invalid": true,
+    "returnCode": 0,
+    "elapsed": 8.63345142104663,
+    "cpu": 8.572766,
+    "hasReport": true,
+    "validSecondaryProfiles": 23
+  }
+]

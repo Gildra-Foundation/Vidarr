@@ -1,0 +1,15 @@
+{
+  "spec": "druid-balance",
+  "id": 13937,
+  "slot": "main_hand",
+  "item": "1c465f79b03dcea757b7b039c6c0b3d687b73fd83289d4a3e9ae4383579a40e4",
+  "row": "33305a0eb708f02498504952f7104a93f26b14fa17242a981adbdc912be1d5ea",
+  "trial": "732b9a68ab4ea4b33f1b11c2fb30136e6b9b8064774507f32cc6eb79469a5484",
+  "after": "064ea8d5b57f4560edaea7132bb079b6a72b3f9c05f4b5f1808afe41a205d237",
+  "restored": "064ea8d5b57f4560edaea7132bb079b6a72b3f9c05f4b5f1808afe41a205d237",
+  "observed": "064ea8d5b57f4560edaea7132bb079b6a72b3f9c05f4b5f1808afe41a205d237",
+  "weak": "064ea8d5b57f4560edaea7132bb079b6a72b3f9c05f4b5f1808afe41a205d237",
+  "starts": 750,
+  "attempts": 0,
+  "dps": 310.7118025539228
+}

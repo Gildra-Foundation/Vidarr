@@ -1,0 +1,197 @@
+[
+  {
+    "settings": {
+      "dungeonDifficulty": "normal",
+      "raidDifficulty": "raid-finder"
+    },
+    "level": 81,
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "coverage": {
+      "cacheHits": 1,
+      "executions": 24,
+      "weighted": 4,
+      "instancesChecked": 9,
+      "lootItemsChecked": 241,
+      "exactVariants": 9,
+      "simulations": 25,
+      "sets": 10,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "confirmed": 9,
+    "stops": 1,
+    "slots": 6,
+    "costCopper": 0,
+    "deltaDps": 2142.855123455942,
+    "fixture": "public",
+    "description": "Публичный профиль, обычные подземелья"
+  },
+  {
+    "settings": {
+      "objective": "dps",
+      "sources": "combined",
+      "enhancementMode": "enhanced",
+      "budgetGold": 250000,
+      "selectedSlots": [
+        "NECK",
+        "CHEST",
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "dungeonDifficulty": "mythic-plus",
+      "raidDifficulty": "raid-finder",
+      "mythicKeyLevel": 7
+    },
+    "level": 90,
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "coverage": {
+      "cacheHits": 15,
+      "executions": 44,
+      "weighted": 25,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 17,
+      "simulations": 59,
+      "sets": 14,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "confirmed": 16,
+    "market": {
+      "status": "available",
+      "updatedAt": "Mon, 7 Dec 2026 21:36:20 GMT",
+      "variants": 48,
+      "measured": 16
+    },
+    "enhancements": "applied",
+    "stops": 2,
+    "slots": 4,
+    "costCopper": 2465000,
+    "deltaDps": 7193.141059297017,
+    "fixture": "synthetic",
+    "description": "Ключ +7, поиск рейда и рынок"
+  },
+  {
+    "settings": {
+      "mode": "full",
+      "objective": "dps",
+      "enhancementMode": "enhanced",
+      "budgetGold": 100000,
+      "selectedSlots": [
+        "CHEST",
+        "HANDS",
+        "LEGS"
+      ],
+      "dungeonDifficulty": "normal",
+      "raidDifficulty": "normal"
+    },
+    "level": 90,
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "coverage": {
+      "cacheHits": 4,
+      "executions": 45,
+      "weighted": 0,
+      "instancesChecked": 11,
+      "lootItemsChecked": 372,
+      "exactVariants": 15,
+      "simulations": 49,
+      "sets": 21,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "confirmed": 15,
+    "enhancements": "applied",
+    "stops": 1,
+    "slots": 3,
+    "costCopper": 3450100,
+    "deltaDps": 8937.730204592353,
+    "fixture": "synthetic",
+    "description": "Обычный режим и рейд, полный подбор"
+  },
+  {
+    "settings": {
+      "scenario": "aoe",
+      "dungeonDifficulty": "heroic",
+      "raidDifficulty": "heroic"
+    },
+    "level": 90,
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "coverage": {
+      "cacheHits": 7,
+      "executions": 40,
+      "weighted": 45,
+      "instancesChecked": 11,
+      "lootItemsChecked": 372,
+      "exactVariants": 84,
+      "simulations": 47,
+      "sets": 14,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "confirmed": 31,
+    "stops": 1,
+    "slots": 9,
+    "costCopper": 0,
+    "deltaDps": 81465.58252566282,
+    "fixture": "synthetic",
+    "description": "Героические подземелья и рейд, 5 целей"
+  },
+  {
+    "settings": {
+      "scenario": "execute",
+      "objective": "dps",
+      "dungeonDifficulty": "mythic",
+      "raidDifficulty": "mythic"
+    },
+    "level": 90,
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "coverage": {
+      "cacheHits": 7,
+      "executions": 40,
+      "weighted": 45,
+      "instancesChecked": 11,
+      "lootItemsChecked": 372,
+      "exactVariants": 84,
+      "simulations": 47,
+      "sets": 14,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "confirmed": 32,
+    "stops": 6,
+    "slots": 16,
+    "costCopper": 0,
+    "deltaDps": 82626.88477016575,
+    "fixture": "synthetic",
+    "description": "M0 и эпохальный рейд, добивание"
+  },
+  {
+    "settings": {
+      "objective": "dps",
+      "dungeonDifficulty": "mythic-plus",
+      "raidDifficulty": "heroic",
+      "mythicKeyLevel": 10
+    },
+    "level": 90,
+    "engine": "SimulationCraft 1210-01 · 18428cd",
+    "coverage": {
+      "cacheHits": 3,
+      "executions": 44,
+      "weighted": 42,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 70,
+      "simulations": 47,
+      "sets": 14,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "confirmed": 32,
+    "stops": 7,
+    "slots": 16,
+    "costCopper": 0,
+    "deltaDps": 71174.33510483248,
+    "fixture": "synthetic",
+    "description": "Ключ +10 и героический рейд"
+  }
+]

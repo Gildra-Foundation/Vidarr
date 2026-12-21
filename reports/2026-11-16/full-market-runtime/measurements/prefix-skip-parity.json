@@ -1,0 +1,42 @@
+[
+  {
+    "version": "control",
+    "enhanced": {
+      "batches": 8000,
+      "rows": 1575,
+      "ordinalChecksum": "f5057a4f637346e2cf13f78852dd4bedc59840d4d3d83d1e8c2e85b2544ed717",
+      "seconds": 0.41749217
+    },
+    "equipment": {
+      "turns": 75,
+      "calls": 1574,
+      "callsHash": "5753a2287221e242294d340e7918869a0460cb191ab84418e67f6a2a3b327c49",
+      "checked": 7132,
+      "valid": 1575,
+      "seconds": 1.047961674,
+      "winnerDigest": "9aa25a0ac035de75b41b3c0cfed15fdc0b6f3e956e9e2396b04cbee13a9fc0db"
+    },
+    "total": "8000",
+    "offers": 26
+  },
+  {
+    "version": "after",
+    "enhanced": {
+      "batches": 1684,
+      "rows": 1575,
+      "ordinalChecksum": "f5057a4f637346e2cf13f78852dd4bedc59840d4d3d83d1e8c2e85b2544ed717",
+      "seconds": 0.25245571199999994
+    },
+    "equipment": {
+      "turns": 32,
+      "calls": 1574,
+      "callsHash": "5753a2287221e242294d340e7918869a0460cb191ab84418e67f6a2a3b327c49",
+      "checked": 1924,
+      "valid": 1575,
+      "seconds": 0.44580289399999995,
+      "winnerDigest": "9aa25a0ac035de75b41b3c0cfed15fdc0b6f3e956e9e2396b04cbee13a9fc0db"
+    },
+    "total": "8000",
+    "offers": 26
+  }
+]

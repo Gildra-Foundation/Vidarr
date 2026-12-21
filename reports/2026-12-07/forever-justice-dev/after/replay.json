@@ -1,0 +1,66 @@
+[
+  {
+    "case": "seal",
+    "spec": "warrior-fury",
+    "candidate": 6321,
+    "gain": 1.895549873140169,
+    "previous": 1.4469264197877747,
+    "current": 1.4318635221826217
+  },
+  {
+    "case": "seal-ret",
+    "spec": "paladin-retribution",
+    "candidate": 6321,
+    "gain": 2.3965658758829704,
+    "previous": 1.9096346834066045,
+    "current": 1.8906858362711738
+  },
+  {
+    "case": "spirit",
+    "spec": "priest-shadow",
+    "candidate": 6693,
+    "gain": 0.21072409777980283,
+    "previous": 0.38795736469575703,
+    "current": 0.38795736469575703
+  },
+  {
+    "case": "gloves",
+    "spec": "druid-balance",
+    "candidate": 273824,
+    "gain": 0,
+    "previous": null,
+    "current": null
+  },
+  {
+    "case": "treads",
+    "spec": "paladin-retribution",
+    "candidate": 273842,
+    "gain": 2.411115088257702,
+    "previous": 1.9011205125127448,
+    "current": 1.8855561359761448
+  },
+  {
+    "case": "treads-fury",
+    "spec": "warrior-fury",
+    "candidate": 273842,
+    "gain": 1.915184810738026,
+    "previous": 1.4275150788322937,
+    "current": 1.4112987851022056
+  },
+  {
+    "case": "duration",
+    "spec": "warrior-fury",
+    "candidate": 6321,
+    "gain": 1.8962884199620476,
+    "previous": null,
+    "current": null
+  },
+  {
+    "case": "belt",
+    "spec": "rogue-combat",
+    "candidate": 274042,
+    "gain": 2.7416893586091646,
+    "previous": 2.6035303557575773,
+    "current": 2.5751835716799145
+  }
+]

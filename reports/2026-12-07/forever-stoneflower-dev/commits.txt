@@ -1,0 +1,8 @@
+2153f2799 Player Enumerate Dire Maul pools for four equipped profiles and capture isolated DEV searches
+eb64860b0 Player Measure Stoneflower armor and health in WoWSims across all compatible controls
+c8a6c2d58 Player Verify Stoneflower on four fixed ForeverSims profiles with loss-free HP5 controls
+ba94aec55 Player Replay all staff placements and require rejection of an empty native baseline
+3eefaebe9 Player Check Stoneflower health caveats and opposite preset outcomes on mobile and desktop
+6c919d474 Player Audit Stoneflower armor, health, ranking and guest evidence with 21 negative controls
+99f8e4daf Player Validate all fifteen archived coverage steps through the Stoneflower deployment
+17248d402 Player Record four additional measured profiles and the remaining 159 items

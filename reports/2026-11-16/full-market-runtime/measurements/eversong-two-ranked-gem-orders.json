@@ -1,0 +1,225 @@
+{
+  "revision": "04780e39a77aaafd7450f35cd44eea158cb2b43d",
+  "scope": "Streaming finalist rankings after the previous 64-key index overflows. For a physically equivalent score, error, price and identical three-gem purchase multiset, both runner comparisons exclude only the peak rank. Two distinct better original ranks suffice. Prior checkpoints keep their original traversal. Full hash includes all unrelated lower digits.",
+  "fixedThreeSocketMarket": {
+    "raw": 262144,
+    "priced": 206622,
+    "kept": 72508,
+    "prunedByTies": 134114,
+    "pricedMultisets": 36284,
+    "independentIdentityChecks": 4268,
+    "market": "All closed orders of 64 real Midnight SKUs, three equipped single-socket hosts, all other purchases fixed. Parent before both equal-price rules 04fccb64e. Production optimizer materialization before and after. Every priced cohort independently checked against sorted complete receipt hashes, plus original/physical key checks on a deterministic subset. These are receipt counts, not simulated profile counts."
+  },
+  "incrementalVsThreeRank": {
+    "raw": 262144,
+    "twoStrictOrTwoSameOrder": 189636,
+    "twoAnyLowerPriceOrHash": 189652,
+    "currentExcluded": 153412,
+    "withTwoStrictlyCheaper": 153412
+  },
+  "fiveSlotPreparation": {
+    "kind": "modern",
+    "domain": 576,
+    "pricedBefore": 507,
+    "pricedAfter": 458,
+    "extraCuts": 49,
+    "nativeClassesBefore": 190,
+    "nativeClassesAfter": 190,
+    "originalTopTwoPerClassUnchanged": true,
+    "allCutReceiptsHaveTwoEquallyPricedPreferredRetainedLogicalKeys": true,
+    "strides": {
+      "0": 49
+    }
+  },
+  "syntheticScoreCompleteAndResumed": {
+    "modern": {
+      "before": {
+        "steps": 12,
+        "calls": 1812,
+        "overflow": true
+      },
+      "restored": {
+        "steps": 12,
+        "calls": 1812,
+        "overflow": true
+      },
+      "after": {
+        "steps": 12,
+        "calls": 1637,
+        "overflow": true
+      }
+    },
+    "shortStock": {
+      "before": {
+        "steps": 10,
+        "calls": 1495,
+        "overflow": true
+      },
+      "restored": {
+        "steps": 10,
+        "calls": 1495,
+        "overflow": true
+      },
+      "after": {
+        "steps": 10,
+        "calls": 1370,
+        "overflow": true
+      }
+    },
+    "tiedPrice": {
+      "before": {
+        "steps": 13,
+        "calls": 1812,
+        "overflow": true
+      },
+      "restored": {
+        "steps": 13,
+        "calls": 1812,
+        "overflow": true
+      },
+      "after": {
+        "steps": 12,
+        "calls": 1637,
+        "overflow": true
+      }
+    }
+  },
+  "rankedRecordedNativeFights": {
+    "100": {
+      "budgets": 113,
+      "checks": 226,
+      "fullyAffordable": [
+        [
+          507,
+          458
+        ],
+        [
+          507,
+          458
+        ]
+      ]
+    },
+    "750": {
+      "budgets": 113,
+      "checks": 226,
+      "fullyAffordable": [
+        [
+          507,
+          458
+        ],
+        [
+          507,
+          458
+        ]
+      ]
+    }
+  },
+  "measuredFightOrderStress": {
+    "100": {
+      "checked": 1200,
+      "oneFails": 1020,
+      "counts": [
+        {
+          "two": 240,
+          "one": 386,
+          "three": 156,
+          "raw": 576,
+          "budgets": 120
+        },
+        {
+          "two": 240,
+          "one": 386,
+          "three": 156,
+          "raw": 576,
+          "budgets": 120
+        }
+      ]
+    },
+    "750": {
+      "checked": 1200,
+      "oneFails": 1090,
+      "counts": [
+        {
+          "two": 240,
+          "one": 386,
+          "three": 156,
+          "raw": 576,
+          "budgets": 120
+        },
+        {
+          "two": 240,
+          "one": 386,
+          "three": 156,
+          "raw": 576,
+          "budgets": 120
+        }
+      ]
+    }
+  },
+  "exhaustiveSyntheticOrderControls": {
+    "checks": 103680,
+    "oneWrong": 21600
+  },
+  "priorIndependentFightProof": "eversong-complete-receipt-gem-orders.json",
+  "pairedGemProbe": "eversong-two-fixed-eagle-gem-scores.json",
+  "focusedTests": 23,
+  "additionalCompletionTests": 78,
+  "typescript": "passed",
+  "auctionSuite": "passed",
+  "fullMarketDeadline": "eversong-recovered-http-3183dbd325-04780e39a.json",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/two-ranked-orders.Tc5owyIu",
+  "nativeControlDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/modern-gem-tie-orders.JDa2Kq02",
+  "realClosedMarket": {
+    "before": {
+      "elapsedSeconds": 416.78019183199996,
+      "battles": 115,
+      "logicalRequests": 40,
+      "returnedProfiles": 115,
+      "nativeProcesses": 40,
+      "status": "completed",
+      "pruned": {
+        "peak": {
+          "branches": "5",
+          "configurations": "5"
+        },
+        "rank": {
+          "branches": "9",
+          "configurations": "9"
+        }
+      },
+      "overflow": true,
+      "mode": "enhanced"
+    },
+    "after": {
+      "elapsedSeconds": 297.21624346100003,
+      "battles": 115,
+      "logicalRequests": 41,
+      "returnedProfiles": 115,
+      "nativeProcesses": 41,
+      "status": "completed",
+      "pruned": {
+        "peak": {
+          "branches": "16",
+          "configurations": "16"
+        },
+        "rank": {
+          "branches": "30",
+          "configurations": "30"
+        }
+      },
+      "overflow": true,
+      "mode": "enhanced"
+    }
+  },
+  "realClosedMarketProtocol": "Same 3 SKU and 2 chest-scroll Eversong slice as previous stage. Real website HTTP, Go worker and native SimC. Compare three-rank and two-rank implementations. Exclude volatile search IDs and the work counter only; both optimal purchase keys, runner, prices, uncertainty and all other public fields must match. Wall times on a shared host and the count of worker profiles apply only to this slice.",
+  "rawDigests": {
+    "all-orders-0.json": "d2100eca1ae794cfdad7e1c0810bb7975430a2da088680c7a56a21cba6d3c010",
+    "all-orders-1.json": "15cd1fecce203c40d1ec4d9408d69ea7133372da131565a76a4eeb3c933be014",
+    "combined-prepare-modern.json": "786ac0914f863953f26794269c5e00c1af97bc961496fa8dc3b6bf1de3cd261d",
+    "combined-resume-modern.json": "af185b2678e68d8ccffac0fb881d15c8b33d2c16661c8f8b98d4d17fbeefc041",
+    "all-small-orders.json": "b29d746fc8c2ab5f0edd96a64322eb25e3d1069001419394ad37d502a1eefdc7",
+    "tie-native-rank-100.json": "1c19a3b1d1f36be9b9b16c0f731c3f0cd652b031d605cffabc2be238fc138b5e",
+    "tie-native-rank-750.json": "f795310227861db685222d55ed4fe4053950657019b0ef46139f483bb5c825b0",
+    "closed-arms.json": "da0c4647ebb61db77c7cb53d8b8715d42d7201c8324bea720b199cf19092c809"
+  }
+}

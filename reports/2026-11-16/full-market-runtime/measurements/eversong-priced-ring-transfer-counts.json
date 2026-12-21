@@ -1,0 +1,35 @@
+{
+  "orderedEquipmentReceipts": 908,
+  "positiveRankPairs": 217920,
+  "remainingFightsForRankPairs": 108960,
+  "pricedEnchantIds": [
+    7964,
+    8022,
+    7994,
+    8020,
+    7965,
+    8023,
+    8021,
+    7995,
+    8026,
+    7968,
+    8024,
+    7996,
+    7997,
+    8027,
+    8025,
+    7969
+  ],
+  "exampleLots": [
+    1206324938,
+    1208295473
+  ],
+  "exampleItemPrice": 4000000,
+  "sampleRankSku": [
+    243954,
+    244012,
+    243984,
+    244010
+  ],
+  "scope": "Both rings are purchased. Includes distinct direct ranks on 18 Nov affordable with both items, no extra purchases. Assignment counts do not measure a full optimizer run."
+}

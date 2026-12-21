@@ -1,0 +1,564 @@
+{
+  "spec": "581",
+  "executions": 35,
+  "progress": [
+    {
+      "phase": "simulating",
+      "completed": 0,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 1,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 2,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 3,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 4,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 5,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 6,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 7,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 8,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 9,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 10,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 11,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 12,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 13,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 14,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 15,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 16,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 17,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 18,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 19,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 20,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 21,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 22,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 23,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 24,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 25,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 26,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 27,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 28,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 29,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 30,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 31,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 32,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 33,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 34,
+      "total": 49
+    },
+    {
+      "phase": "simulating",
+      "completed": 35,
+      "total": 35
+    }
+  ],
+  "rows": [
+    {
+      "itemId": 251135,
+      "slot": "WRIST",
+      "percent": 1.1243807136174455,
+      "gain": 736,
+      "prior": true,
+      "eligible": true,
+      "tank": [
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 44.58904940812503,
+            "profile": "[redacted]",
+            "dtps": 16818.59602452769,
+            "healing": 16741.437192809335,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 43.39464620044011,
+            "profile": "[redacted]",
+            "dtps": 16594.43026774239,
+            "healing": 16547.59770740672,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 21.894290514445274,
+            "profile": "[redacted]",
+            "dtps": 25925.503555140192,
+            "healing": 25618.8190698351,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 21.278820872497683,
+            "profile": "[redacted]",
+            "dtps": 25945.275671518983,
+            "healing": 25679.017272306915,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "profile": "[redacted]",
+            "dtps": 42007.31158537968,
+            "healing": 40265.14240507571,
+            "absorption": 0,
+            "dtpsStandardError": 21.15171104657178,
+            "deaths": 0,
+            "samples": 3745
+          },
+          "after": {
+            "profile": "[redacted]",
+            "dtps": 41928.46154105975,
+            "healing": 40012.32828025747,
+            "absorption": 0,
+            "dtpsStandardError": 20.78511677759031,
+            "deaths": 0,
+            "samples": 3745
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "lower",
+          "delta": -224.1657567852999,
+          "margin": 172.44804339278767
+        },
+        {
+          "kind": "uncertain",
+          "delta": 19.772116378790088,
+          "margin": 84.6192983184082
+        },
+        {
+          "kind": "uncertain",
+          "delta": -78.85004431993002,
+          "margin": 82.1961825353577
+        }
+      ]
+    },
+    {
+      "itemId": 251183,
+      "slot": "WRIST",
+      "percent": 1.1243807136174455,
+      "gain": 736,
+      "prior": false,
+      "eligible": false
+    },
+    {
+      "itemId": 268240,
+      "slot": "WRIST",
+      "percent": 0.8702611547031225,
+      "gain": 619,
+      "prior": false,
+      "eligible": false
+    },
+    {
+      "itemId": 159327,
+      "slot": "FEET",
+      "percent": 0.053874126141573164,
+      "gain": 447,
+      "prior": true,
+      "eligible": false,
+      "tank": [
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 44.58904940812503,
+            "profile": "[redacted]",
+            "dtps": 16818.59602452769,
+            "healing": 16741.437192809335,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 43.32929196141663,
+            "profile": "[redacted]",
+            "dtps": 16408.383347525225,
+            "healing": 16349.089230271871,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 21.894290514445274,
+            "profile": "[redacted]",
+            "dtps": 25925.503555140192,
+            "healing": 25618.8190698351,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 20.907573737353044,
+            "profile": "[redacted]",
+            "dtps": 26057.403550016636,
+            "healing": 25832.113590613735,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "profile": "[redacted]",
+            "dtps": 42007.31158537968,
+            "healing": 40265.14240507571,
+            "absorption": 0,
+            "dtpsStandardError": 21.15171104657178,
+            "deaths": 0,
+            "samples": 3745
+          },
+          "after": {
+            "profile": "[redacted]",
+            "dtps": 42174.22548438782,
+            "healing": 40492.86421487154,
+            "absorption": 0,
+            "dtpsStandardError": 21.912028743273538,
+            "deaths": 0,
+            "samples": 3745
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "lower",
+          "delta": -410.2126770024661,
+          "margin": 172.31994908430164
+        },
+        {
+          "kind": "higher",
+          "delta": 131.8999948764431,
+          "margin": 83.89165393352471
+        },
+        {
+          "kind": "higher",
+          "delta": 166.91389900814102,
+          "margin": 84.40492998809681
+        }
+      ]
+    },
+    {
+      "itemId": 251153,
+      "slot": "FEET",
+      "percent": 0.053874126141573164,
+      "gain": 447,
+      "prior": false,
+      "eligible": false,
+      "tank": [
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 44.58904940812503,
+            "profile": "[redacted]",
+            "dtps": 16818.59602452769,
+            "healing": 16741.437192809335,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 43.912876515305854,
+            "profile": "[redacted]",
+            "dtps": 16723.624095011917,
+            "healing": 16679.8667906055,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 21.894290514445274,
+            "profile": "[redacted]",
+            "dtps": 25925.503555140192,
+            "healing": 25618.8190698351,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 19.46612293477378,
+            "profile": "[redacted]",
+            "dtps": 25934.793137374465,
+            "healing": 25644.20231719677,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "profile": "[redacted]",
+            "dtps": 42007.31158537968,
+            "healing": 40265.14240507571,
+            "absorption": 0,
+            "dtpsStandardError": 21.15171104657178,
+            "deaths": 0,
+            "samples": 3745
+          },
+          "after": {
+            "profile": "[redacted]",
+            "dtps": 42251.35245937734,
+            "healing": 40180.55284489092,
+            "absorption": 0,
+            "dtpsStandardError": 21.890587085405137,
+            "deaths": 0,
+            "samples": 3745
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "uncertain",
+          "delta": -94.97192951577381,
+          "margin": 173.46377480992453
+        },
+        {
+          "kind": "uncertain",
+          "delta": 9.28958223427253,
+          "margin": 81.06641036046935
+        },
+        {
+          "kind": "higher",
+          "delta": 244.04087399766286,
+          "margin": 84.36290433867477
+        }
+      ]
+    },
+    {
+      "itemId": 268261,
+      "slot": "FEET",
+      "percent": 0.053874126141573164,
+      "gain": 447,
+      "prior": false,
+      "eligible": false,
+      "tank": [
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 44.58904940812503,
+            "profile": "[redacted]",
+            "dtps": 16818.59602452769,
+            "healing": 16741.437192809335,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 45.79676109793202,
+            "profile": "[redacted]",
+            "dtps": 16502.138242185316,
+            "healing": 16428.158948193166,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 21.894290514445274,
+            "profile": "[redacted]",
+            "dtps": 25925.503555140192,
+            "healing": 25618.8190698351,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 22.42607999004945,
+            "profile": "[redacted]",
+            "dtps": 26166.134602255443,
+            "healing": 25907.986586686602,
+            "absorption": 0,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "profile": "[redacted]",
+            "dtps": 42007.31158537968,
+            "healing": 40265.14240507571,
+            "absorption": 0,
+            "dtpsStandardError": 21.15171104657178,
+            "deaths": 0,
+            "samples": 3745
+          },
+          "after": {
+            "profile": "[redacted]",
+            "dtps": 41914.7492762599,
+            "healing": 40181.195974027025,
+            "absorption": 0,
+            "dtpsStandardError": 22.2289644750877,
+            "deaths": 0,
+            "samples": 3745
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "kind": "lower",
+          "delta": -316.45778234237514,
+          "margin": 177.15618859187182
+        },
+        {
+          "kind": "higher",
+          "delta": 240.6310471152501,
+          "margin": 86.86792618880965
+        },
+        {
+          "kind": "lower",
+          "delta": -92.56230911977764,
+          "margin": 85.02612402245259
+        }
+      ]
+    }
+  ]
+}

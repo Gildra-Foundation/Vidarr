@@ -1,0 +1,152 @@
+{
+  "control": {
+    "scored": 19,
+    "seconds": 8.980740127999999,
+    "exhaustiveComplete": true,
+    "proofPruned": null,
+    "valid": 18,
+    "deadline": null,
+    "purchases": [],
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "a1": {
+    "scored": 19,
+    "seconds": 9.238050368,
+    "exhaustiveComplete": true,
+    "proofPruned": null,
+    "valid": 18,
+    "deadline": null,
+    "purchases": [],
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "b1": {
+    "scored": 14,
+    "seconds": 9.251704287,
+    "exhaustiveComplete": true,
+    "proofPruned": "6",
+    "valid": 12,
+    "deadline": null,
+    "purchases": [],
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "b2": {
+    "scored": 14,
+    "seconds": 9.047798229,
+    "exhaustiveComplete": true,
+    "proofPruned": "6",
+    "valid": 12,
+    "deadline": null,
+    "purchases": [],
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "a2": {
+    "scored": 19,
+    "seconds": 12.310142713,
+    "exhaustiveComplete": true,
+    "proofPruned": null,
+    "valid": 18,
+    "deadline": null,
+    "purchases": [],
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "explicit": {
+    "scored": 14,
+    "seconds": 12.889003777000001,
+    "exhaustiveComplete": true,
+    "proofPruned": "6",
+    "valid": 12,
+    "deadline": null,
+    "purchases": [],
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "market": {
+    "scored": 308,
+    "seconds": 120.118224896,
+    "exhaustiveComplete": null,
+    "proofPruned": null,
+    "valid": null,
+    "deadline": "running",
+    "purchases": null,
+    "bestDps": null,
+    "bestValue": null,
+    "comparison": null
+  }
+}

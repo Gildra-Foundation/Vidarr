@@ -1,0 +1,16 @@
+[
+  {
+    "enabled": 0,
+    "profiles": 25,
+    "iterations": 100,
+    "instructions": 16303171607,
+    "scoreDigest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 1,
+    "profiles": 25,
+    "iterations": 100,
+    "instructions": 14000444210,
+    "scoreDigest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  }
+]

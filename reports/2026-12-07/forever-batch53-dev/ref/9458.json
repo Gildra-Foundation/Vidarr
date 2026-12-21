@@ -1,0 +1,27 @@
+{
+  "id": 9458,
+  "spec": "warrior-fury",
+  "index": 15,
+  "slot": "off_hand",
+  "item": "aef7dcec4d81a6e0fbb6138568d78ee0c7a764e9d683022b87f445584a8f7503",
+  "request": "46e024e14d099b6b5bffc7b14dd546d51329f6841995c56e5e2150ac73c291cf",
+  "sources": [
+    [
+      "gnomeregan",
+      7800
+    ]
+  ],
+  "effects": [
+    1292879
+  ],
+  "samples": 750,
+  "primary": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "stripped": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "primaryDps": 294.9611830010065,
+  "hits": 98237,
+  "main": 76347,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

@@ -1,0 +1,33 @@
+{
+  "old": 1783,
+  "current": 1783,
+  "shared": 1783,
+  "sameMechanicalAndPrice": 637,
+  "firstPanelSeconds": 2.240688109,
+  "observedSeconds": 120.057253298,
+  "finishedAtDeadline": false,
+  "profiles": 331,
+  "discoverySeconds": 41.612365373,
+  "coverage": {
+    "affordableLots": 15864,
+    "matchedLots": 1247,
+    "itemsTotal": 4578,
+    "itemsScanned": 4578,
+    "itemsDetailed": 4550,
+    "supportedModifierLots": 15864,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 833,
+    "variantsRejected": 674,
+    "referenceItemsVerified": 664,
+    "referenceItemsRejected": 469,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 0,
+    "eligibilityUnverifiedItems": 59,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "scenario": "equipment",
+  "budgetCopper": 100000000,
+  "slots": 16
+}

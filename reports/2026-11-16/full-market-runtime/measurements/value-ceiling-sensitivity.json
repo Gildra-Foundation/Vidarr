@@ -1,0 +1,42 @@
+{
+  "baseline750": 20222.08300902952,
+  "weapon750": 101511.61594426334,
+  "referenceCostCopper": 636900,
+  "sensitivity": [
+    {
+      "hypotheticalDpsCeiling": 30000,
+      "inspectAtMostCopper": 76610,
+      "equipmentVariantCombinationsBeforeCompatibility": 14
+    },
+    {
+      "hypotheticalDpsCeiling": 40000,
+      "inspectAtMostCopper": 154960,
+      "equipmentVariantCombinationsBeforeCompatibility": 219
+    },
+    {
+      "hypotheticalDpsCeiling": 50000,
+      "inspectAtMostCopper": 233309,
+      "equipmentVariantCombinationsBeforeCompatibility": 1240
+    },
+    {
+      "hypotheticalDpsCeiling": 60000,
+      "inspectAtMostCopper": 311659,
+      "equipmentVariantCombinationsBeforeCompatibility": 6825
+    },
+    {
+      "hypotheticalDpsCeiling": 80000,
+      "inspectAtMostCopper": 468358,
+      "equipmentVariantCombinationsBeforeCompatibility": 96271
+    },
+    {
+      "hypotheticalDpsCeiling": 100000,
+      "inspectAtMostCopper": 625057,
+      "equipmentVariantCombinationsBeforeCompatibility": 899696
+    },
+    {
+      "hypotheticalDpsCeiling": 110202,
+      "inspectAtMostCopper": 704989,
+      "equipmentVariantCombinationsBeforeCompatibility": 2115348
+    }
+  ]
+}

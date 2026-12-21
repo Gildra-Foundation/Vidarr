@@ -1,0 +1,439 @@
+[
+  {
+    "spec": "warrior-fury",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      3
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 418.68425636166654,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Back",
+          "item": {
+            "id": 18689
+          },
+          "name": "Phantasmal Cloak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Jandice Barov",
+              "npcId": 10503,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 423.26518769572573,
+      "gain": 4.580931334059187,
+      "gainPerGold": null,
+      "gainStandardError": 0.011100967966290553
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 295.455192942725,
+      "dps": 298.9314551007778,
+      "gain": 3.4762621580527875,
+      "standardError": 0.00931966049704711,
+      "changes": {
+        "back": 18689
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "back"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      3
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 327.06608598522854,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Back",
+          "item": {
+            "id": 18689
+          },
+          "name": "Phantasmal Cloak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Jandice Barov",
+              "npcId": 10503,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 329.1481423744455,
+      "gain": 2.082056389216973,
+      "gainPerGold": null,
+      "gainStandardError": 0.0034198219759522764
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "paladin-retribution",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      3
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 951.5966899289438,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Back",
+          "item": {
+            "id": 18689
+          },
+          "name": "Phantasmal Cloak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Jandice Barov",
+              "npcId": 10503,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 957.2278727186828,
+      "gain": 5.631182789739,
+      "gainPerGold": null,
+      "gainStandardError": 0.01993893169907979
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 701.1734201172548,
+      "dps": 705.7420638449353,
+      "gain": 4.568643727680541,
+      "standardError": 0.01599919302042017,
+      "changes": {
+        "back": 18689
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40,
+          "rangedCrit": 6,
+          "rangedAttackPower": 100
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40,
+          "rangedCrit": 6,
+          "rangedAttackPower": 100
+        }
+      },
+      "emptySlots": [
+        "back"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "druid-balance",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      7
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 856.825399495522,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Waist",
+          "item": {
+            "id": 274605
+          },
+          "name": "Briny Sash",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "the-drowned-city",
+              "kind": "dungeon",
+              "zone": "The Drowned City",
+              "zoneId": 16550,
+              "boss": "Captain Dreadrise",
+              "npcId": 260042,
+              "evidence": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 865.5997787894519,
+      "gain": 8.774379293929883,
+      "gainPerGold": null,
+      "gainStandardError": 0.2703951639604096
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "druid-balance",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 295.8810986786545,
+      "dps": 299.90391850803803,
+      "gain": 4.022819829383557,
+      "standardError": 0.22784277923579271,
+      "changes": {
+        "waist": 274605
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "waist"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "the-drowned-city"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "shaman-elemental",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      7
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 816.9642977672376,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Waist",
+          "item": {
+            "id": 274605
+          },
+          "name": "Briny Sash",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "the-drowned-city",
+              "kind": "dungeon",
+              "zone": "The Drowned City",
+              "zoneId": 16550,
+              "boss": "Captain Dreadrise",
+              "npcId": 260042,
+              "evidence": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 823.9294207090587,
+      "gain": 6.965122941821164,
+      "gainPerGold": null,
+      "gainStandardError": 0.18377156748203205
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "shaman-elemental",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 206.60453314969845,
+      "dps": 212.98707154124855,
+      "gain": 6.382538391550114,
+      "standardError": 0.17904877621353163,
+      "changes": {
+        "waist": 274605
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "waist"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "the-drowned-city"
+    ],
+    "domainExhausted": true
+  }
+]

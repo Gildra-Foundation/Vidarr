@@ -1,0 +1,515 @@
+﻿ID;Предмет;Специализация;Слот;Снята вторая рука WoWSims;Различающихся боёв WoWSims;Различающихся боёв ForeverSims;Изменение только в одном движке
+9449;Manual Crowd Pummeler;druid-balance;main_hand;0;0;0;0
+9449;Manual Crowd Pummeler;paladin-retribution;main_hand;0;32;0;1
+9449;Manual Crowd Pummeler;shaman-elemental;main_hand;0;0;0;0
+9449;Manual Crowd Pummeler;warrior-fury;main_hand;1;0;0;0
+9477;The Chief's Enforcer;druid-balance;main_hand;0;0;0;0
+9477;The Chief's Enforcer;hunter-marksmanship;main_hand;0;0;0;0
+9477;The Chief's Enforcer;mage-fire;main_hand;0;0;0;0
+9477;The Chief's Enforcer;priest-shadow;main_hand;0;0;0;0
+9477;The Chief's Enforcer;shaman-elemental;main_hand;0;0;0;0
+9477;The Chief's Enforcer;warlock-destruction;main_hand;0;0;0;0
+9477;The Chief's Enforcer;warrior-fury;main_hand;1;31;0;1
+9478;Ripsaw;hunter-marksmanship;main_hand;0;0;0;0
+9478;Ripsaw;paladin-retribution;main_hand;0;32;0;1
+9478;Ripsaw;shaman-elemental;main_hand;0;0;0;0
+9478;Ripsaw;warrior-fury;main_hand;0;32;32;0
+10797;Firebreather;hunter-marksmanship;main_hand;0;0;0;0
+10797;Firebreather;mage-fire;main_hand;0;0;0;0
+10797;Firebreather;paladin-retribution;main_hand;0;32;0;1
+10797;Firebreather;rogue-combat;main_hand;0;32;32;0
+10797;Firebreather;rogue-combat;off_hand;0;32;32;0
+10797;Firebreather;warlock-destruction;main_hand;0;0;0;0
+10797;Firebreather;warrior-fury;main_hand;0;32;32;0
+10797;Firebreather;warrior-fury;off_hand;0;32;32;0
+10844;Spire of Hakkar;druid-balance;main_hand;0;0;32;1
+10844;Spire of Hakkar;hunter-marksmanship;main_hand;0;0;0;0
+10844;Spire of Hakkar;mage-fire;main_hand;0;0;32;1
+10844;Spire of Hakkar;priest-shadow;main_hand;0;0;32;1
+10844;Spire of Hakkar;shaman-elemental;main_hand;0;0;32;1
+10844;Spire of Hakkar;warlock-destruction;main_hand;0;0;32;1
+10844;Spire of Hakkar;warrior-fury;main_hand;1;0;0;0
+10847;Dragon's Call;hunter-marksmanship;main_hand;0;0;0;0
+10847;Dragon's Call;mage-fire;main_hand;0;0;0;0
+10847;Dragon's Call;paladin-retribution;main_hand;0;32;0;1
+10847;Dragon's Call;rogue-combat;main_hand;0;32;0;1
+10847;Dragon's Call;rogue-combat;off_hand;0;32;0;1
+10847;Dragon's Call;warlock-destruction;main_hand;0;0;0;0
+10847;Dragon's Call;warrior-fury;main_hand;0;32;0;1
+10847;Dragon's Call;warrior-fury;off_hand;0;32;0;1
+11086;Jang'thraze the Protector;hunter-marksmanship;main_hand;0;0;0;0
+11086;Jang'thraze the Protector;mage-fire;main_hand;0;0;0;0
+11086;Jang'thraze the Protector;paladin-retribution;main_hand;0;32;0;1
+11086;Jang'thraze the Protector;rogue-combat;main_hand;0;32;0;1
+11086;Jang'thraze the Protector;warlock-destruction;main_hand;0;0;0;0
+11086;Jang'thraze the Protector;warrior-fury;main_hand;0;32;0;1
+11625;Enthralled Sphere;rogue-combat;off_hand;0;0;0;0
+11625;Enthralled Sphere;warrior-fury;off_hand;0;0;0;0
+11635;Hookfang Shanker;druid-balance;main_hand;0;0;0;0
+11635;Hookfang Shanker;hunter-marksmanship;main_hand;0;0;0;0
+11635;Hookfang Shanker;mage-fire;main_hand;0;0;0;0
+11635;Hookfang Shanker;priest-shadow;main_hand;0;0;0;0
+11635;Hookfang Shanker;rogue-combat;main_hand;0;32;32;0
+11635;Hookfang Shanker;rogue-combat;off_hand;0;32;32;0
+11635;Hookfang Shanker;shaman-elemental;main_hand;0;0;0;0
+11635;Hookfang Shanker;warlock-destruction;main_hand;0;0;0;0
+11635;Hookfang Shanker;warrior-fury;main_hand;0;32;32;0
+11635;Hookfang Shanker;warrior-fury;off_hand;0;31;32;0
+11669;Naglering;druid-balance;finger1;0;0;0;0
+11669;Naglering;druid-balance;finger2;0;0;0;0
+11669;Naglering;hunter-marksmanship;finger1;0;0;0;0
+11669;Naglering;hunter-marksmanship;finger2;0;0;0;0
+11669;Naglering;mage-fire;finger1;0;0;0;0
+11669;Naglering;mage-fire;finger2;0;0;0;0
+11669;Naglering;paladin-retribution;finger1;0;0;0;0
+11669;Naglering;paladin-retribution;finger2;0;0;0;0
+11669;Naglering;priest-shadow;finger1;0;0;0;0
+11669;Naglering;priest-shadow;finger2;0;0;0;0
+11669;Naglering;rogue-combat;finger1;0;0;0;0
+11669;Naglering;rogue-combat;finger2;0;0;0;0
+11669;Naglering;shaman-elemental;finger1;0;0;0;0
+11669;Naglering;shaman-elemental;finger2;0;0;0;0
+11669;Naglering;warlock-destruction;finger1;0;0;0;0
+11669;Naglering;warlock-destruction;finger2;0;0;0;0
+11669;Naglering;warrior-fury;finger1;0;0;0;0
+11669;Naglering;warrior-fury;finger2;0;0;0;0
+11684;Ironfoe;druid-balance;main_hand;0;0;0;0
+11684;Ironfoe;paladin-retribution;main_hand;0;32;0;1
+11684;Ironfoe;priest-shadow;main_hand;0;0;0;0
+11684;Ironfoe;rogue-combat;main_hand;0;32;32;0
+11684;Ironfoe;shaman-elemental;main_hand;0;0;0;0
+11684;Ironfoe;warrior-fury;main_hand;0;31;32;0
+11702;Grizzle's Skinner;hunter-marksmanship;main_hand;0;0;0;0
+11702;Grizzle's Skinner;paladin-retribution;main_hand;0;0;0;0
+11702;Grizzle's Skinner;shaman-elemental;main_hand;0;0;0;0
+11702;Grizzle's Skinner;warrior-fury;main_hand;0;0;0;0
+11744;Bloodfist;druid-balance;main_hand;0;0;0;0
+11744;Bloodfist;hunter-marksmanship;main_hand;0;0;0;0
+11744;Bloodfist;rogue-combat;main_hand;0;32;32;0
+11744;Bloodfist;rogue-combat;off_hand;0;32;32;0
+11744;Bloodfist;shaman-elemental;main_hand;0;0;0;0
+11744;Bloodfist;warrior-fury;main_hand;0;32;32;0
+11744;Bloodfist;warrior-fury;off_hand;0;32;32;0
+11750;Kindling Stave;druid-balance;main_hand;0;31;32;0
+11750;Kindling Stave;hunter-marksmanship;main_hand;0;0;32;1
+11750;Kindling Stave;mage-fire;main_hand;0;31;32;0
+11750;Kindling Stave;priest-shadow;main_hand;0;31;32;0
+11750;Kindling Stave;shaman-elemental;main_hand;0;31;32;0
+11750;Kindling Stave;warlock-destruction;main_hand;0;31;32;0
+11750;Kindling Stave;warrior-fury;main_hand;1;0;0;0
+11803;Force of Magma;druid-balance;main_hand;0;0;0;0
+11803;Force of Magma;paladin-retribution;main_hand;0;32;0;1
+11803;Force of Magma;shaman-elemental;main_hand;0;0;0;0
+11803;Force of Magma;warrior-fury;main_hand;1;32;32;0
+11808;Circle of Flame;druid-balance;head;0;0;32;1
+11808;Circle of Flame;hunter-marksmanship;head;0;0;32;1
+11808;Circle of Flame;mage-fire;head;0;0;32;1
+11808;Circle of Flame;paladin-retribution;head;0;0;0;0
+11808;Circle of Flame;priest-shadow;head;0;0;32;1
+11808;Circle of Flame;rogue-combat;head;0;0;0;0
+11808;Circle of Flame;shaman-elemental;head;0;0;32;1
+11808;Circle of Flame;warlock-destruction;head;0;0;32;1
+11808;Circle of Flame;warrior-fury;head;0;0;0;0
+11809;Flame Wrath;hunter-marksmanship;main_hand;0;0;0;0
+11809;Flame Wrath;paladin-retribution;main_hand;0;32;0;1
+11809;Flame Wrath;warrior-fury;main_hand;1;32;32;0
+11810;Force of Will;druid-balance;trinket1;0;0;0;0
+11810;Force of Will;druid-balance;trinket2;0;0;0;0
+11810;Force of Will;hunter-marksmanship;trinket1;0;0;0;0
+11810;Force of Will;hunter-marksmanship;trinket2;0;0;0;0
+11810;Force of Will;mage-fire;trinket1;0;0;0;0
+11810;Force of Will;mage-fire;trinket2;0;0;0;0
+11810;Force of Will;paladin-retribution;trinket1;0;0;0;0
+11810;Force of Will;paladin-retribution;trinket2;0;0;0;0
+11810;Force of Will;priest-shadow;trinket1;0;0;0;0
+11810;Force of Will;priest-shadow;trinket2;0;0;0;0
+11810;Force of Will;rogue-combat;trinket1;0;0;0;0
+11810;Force of Will;rogue-combat;trinket2;0;0;0;0
+11810;Force of Will;shaman-elemental;trinket1;0;0;0;0
+11810;Force of Will;shaman-elemental;trinket2;0;0;0;0
+11810;Force of Will;warlock-destruction;trinket1;0;0;0;0
+11810;Force of Will;warlock-destruction;trinket2;0;0;0;0
+11810;Force of Will;warrior-fury;trinket1;0;0;0;0
+11810;Force of Will;warrior-fury;trinket2;0;0;0;0
+11816;Angerforge's Battle Axe;hunter-marksmanship;main_hand;0;0;0;0
+11816;Angerforge's Battle Axe;paladin-retribution;main_hand;0;32;0;1
+11816;Angerforge's Battle Axe;shaman-elemental;main_hand;0;0;0;0
+11816;Angerforge's Battle Axe;warrior-fury;main_hand;1;32;0;1
+11817;Lord General's Sword;hunter-marksmanship;main_hand;0;0;0;0
+11817;Lord General's Sword;mage-fire;main_hand;0;0;0;0
+11817;Lord General's Sword;paladin-retribution;main_hand;0;32;0;1
+11817;Lord General's Sword;rogue-combat;main_hand;0;32;32;0
+11817;Lord General's Sword;warlock-destruction;main_hand;0;0;0;0
+11817;Lord General's Sword;warrior-fury;main_hand;0;32;32;0
+11819;Second Wind;druid-balance;trinket1;0;32;32;0
+11819;Second Wind;druid-balance;trinket2;0;32;32;0
+11819;Second Wind;mage-fire;trinket1;0;32;31;0
+11819;Second Wind;mage-fire;trinket2;0;32;31;0
+11819;Second Wind;paladin-retribution;trinket1;0;28;0;1
+11819;Second Wind;paladin-retribution;trinket2;0;27;0;1
+11819;Second Wind;priest-shadow;trinket1;0;32;32;0
+11819;Second Wind;priest-shadow;trinket2;0;32;32;0
+11819;Second Wind;rogue-combat;trinket1;0;0;0;0
+11819;Second Wind;rogue-combat;trinket2;0;0;0;0
+11819;Second Wind;shaman-elemental;trinket1;0;32;30;0
+11819;Second Wind;shaman-elemental;trinket2;0;32;32;0
+11819;Second Wind;warlock-destruction;trinket1;0;32;32;0
+11819;Second Wind;warlock-destruction;trinket2;0;32;32;0
+11819;Second Wind;warrior-fury;trinket1;0;0;0;0
+11819;Second Wind;warrior-fury;trinket2;0;0;0;0
+11832;Burst of Knowledge;paladin-retribution;trinket1;0;0;0;0
+11832;Burst of Knowledge;paladin-retribution;trinket2;0;0;0;0
+11832;Burst of Knowledge;rogue-combat;trinket1;0;0;0;0
+11832;Burst of Knowledge;rogue-combat;trinket2;0;0;0;0
+11832;Burst of Knowledge;warrior-fury;trinket1;0;0;0;0
+11832;Burst of Knowledge;warrior-fury;trinket2;0;0;0;0
+12243;Smoldering Claw;hunter-marksmanship;main_hand;0;0;0;0
+12243;Smoldering Claw;paladin-retribution;main_hand;0;0;0;0
+12243;Smoldering Claw;warrior-fury;main_hand;1;0;32;1
+12463;Drakefang Butcher;hunter-marksmanship;main_hand;0;0;0;0
+12463;Drakefang Butcher;paladin-retribution;main_hand;0;32;0;1
+12463;Drakefang Butcher;warrior-fury;main_hand;1;32;32;0
+12582;Keris of Zul'Serak;druid-balance;main_hand;0;0;0;0
+12582;Keris of Zul'Serak;hunter-marksmanship;main_hand;0;0;0;0
+12582;Keris of Zul'Serak;mage-fire;main_hand;0;0;0;0
+12582;Keris of Zul'Serak;priest-shadow;main_hand;0;0;0;0
+12582;Keris of Zul'Serak;rogue-combat;main_hand;0;32;32;0
+12582;Keris of Zul'Serak;rogue-combat;off_hand;0;32;32;0
+12582;Keris of Zul'Serak;shaman-elemental;main_hand;0;0;0;0
+12582;Keris of Zul'Serak;warlock-destruction;main_hand;0;0;0;0
+12582;Keris of Zul'Serak;warrior-fury;main_hand;0;32;32;0
+12582;Keris of Zul'Serak;warrior-fury;off_hand;0;32;32;0
+12583;Blackhand Doomsaw;hunter-marksmanship;main_hand;0;0;0;0
+12583;Blackhand Doomsaw;paladin-retribution;main_hand;0;32;0;1
+12583;Blackhand Doomsaw;warrior-fury;main_hand;1;32;32;0
+12590;Felstriker;druid-balance;main_hand;0;0;0;0
+12590;Felstriker;hunter-marksmanship;main_hand;0;0;0;0
+12590;Felstriker;mage-fire;main_hand;0;0;0;0
+12590;Felstriker;priest-shadow;main_hand;0;0;0;0
+12590;Felstriker;rogue-combat;main_hand;0;26;32;0
+12590;Felstriker;rogue-combat;off_hand;0;22;32;0
+12590;Felstriker;shaman-elemental;main_hand;0;0;0;0
+12590;Felstriker;warlock-destruction;main_hand;0;0;0;0
+12590;Felstriker;warrior-fury;main_hand;0;25;32;0
+12590;Felstriker;warrior-fury;off_hand;0;20;32;0
+12592;Blackblade of Shahram;hunter-marksmanship;main_hand;0;0;0;0
+12592;Blackblade of Shahram;paladin-retribution;main_hand;0;32;0;1
+12592;Blackblade of Shahram;warrior-fury;main_hand;1;32;0;1
+12969;Seeping Willow;druid-balance;main_hand;0;0;0;0
+12969;Seeping Willow;paladin-retribution;main_hand;0;32;0;1
+12969;Seeping Willow;shaman-elemental;main_hand;0;0;0;0
+12969;Seeping Willow;warrior-fury;main_hand;1;32;32;0
+13143;Mark of the Dragon Lord;druid-balance;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;druid-balance;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;hunter-marksmanship;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;hunter-marksmanship;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;mage-fire;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;mage-fire;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;paladin-retribution;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;paladin-retribution;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;priest-shadow;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;priest-shadow;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;rogue-combat;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;rogue-combat;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;shaman-elemental;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;shaman-elemental;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;warlock-destruction;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;warlock-destruction;finger2;0;0;0;0
+13143;Mark of the Dragon Lord;warrior-fury;finger1;0;0;0;0
+13143;Mark of the Dragon Lord;warrior-fury;finger2;0;0;0;0
+13164;Heart of the Scale;druid-balance;trinket1;0;0;0;0
+13164;Heart of the Scale;druid-balance;trinket2;0;0;0;0
+13164;Heart of the Scale;hunter-marksmanship;trinket1;0;0;0;0
+13164;Heart of the Scale;hunter-marksmanship;trinket2;0;0;0;0
+13164;Heart of the Scale;mage-fire;trinket1;0;0;0;0
+13164;Heart of the Scale;mage-fire;trinket2;0;0;0;0
+13164;Heart of the Scale;paladin-retribution;trinket1;0;0;0;0
+13164;Heart of the Scale;paladin-retribution;trinket2;0;0;0;0
+13164;Heart of the Scale;priest-shadow;trinket1;0;0;0;0
+13164;Heart of the Scale;priest-shadow;trinket2;0;0;0;0
+13164;Heart of the Scale;rogue-combat;trinket1;0;0;0;0
+13164;Heart of the Scale;rogue-combat;trinket2;0;0;0;0
+13164;Heart of the Scale;shaman-elemental;trinket1;0;0;0;0
+13164;Heart of the Scale;shaman-elemental;trinket2;0;0;0;0
+13164;Heart of the Scale;warlock-destruction;trinket1;0;0;0;0
+13164;Heart of the Scale;warlock-destruction;trinket2;0;0;0;0
+13164;Heart of the Scale;warrior-fury;trinket1;0;0;0;0
+13164;Heart of the Scale;warrior-fury;trinket2;0;0;0;0
+13183;Venomspitter;druid-balance;main_hand;0;0;0;0
+13183;Venomspitter;paladin-retribution;main_hand;0;32;0;1
+13183;Venomspitter;priest-shadow;main_hand;0;0;0;0
+13183;Venomspitter;rogue-combat;main_hand;0;32;32;0
+13183;Venomspitter;rogue-combat;off_hand;0;31;32;0
+13183;Venomspitter;shaman-elemental;main_hand;0;0;0;0
+13183;Venomspitter;warrior-fury;main_hand;0;32;32;0
+13183;Venomspitter;warrior-fury;off_hand;0;31;32;0
+13213;Smolderweb's Eye;druid-balance;trinket1;0;0;32;1
+13213;Smolderweb's Eye;druid-balance;trinket2;0;0;32;1
+13213;Smolderweb's Eye;hunter-marksmanship;trinket1;0;0;32;1
+13213;Smolderweb's Eye;hunter-marksmanship;trinket2;0;0;32;1
+13213;Smolderweb's Eye;mage-fire;trinket1;0;0;32;1
+13213;Smolderweb's Eye;mage-fire;trinket2;0;0;32;1
+13213;Smolderweb's Eye;paladin-retribution;trinket1;0;0;0;0
+13213;Smolderweb's Eye;paladin-retribution;trinket2;0;0;0;0
+13213;Smolderweb's Eye;priest-shadow;trinket1;0;0;32;1
+13213;Smolderweb's Eye;priest-shadow;trinket2;0;0;32;1
+13213;Smolderweb's Eye;rogue-combat;trinket1;0;0;32;1
+13213;Smolderweb's Eye;rogue-combat;trinket2;0;0;32;1
+13213;Smolderweb's Eye;shaman-elemental;trinket1;0;0;32;1
+13213;Smolderweb's Eye;shaman-elemental;trinket2;0;0;32;1
+13213;Smolderweb's Eye;warlock-destruction;trinket1;0;0;32;1
+13213;Smolderweb's Eye;warlock-destruction;trinket2;0;0;32;1
+13213;Smolderweb's Eye;warrior-fury;trinket1;0;0;32;1
+13213;Smolderweb's Eye;warrior-fury;trinket2;0;0;32;1
+13348;Demonshear;hunter-marksmanship;main_hand;0;0;0;0
+13348;Demonshear;paladin-retribution;main_hand;0;32;0;1
+13348;Demonshear;warrior-fury;main_hand;1;32;32;0
+13353;Book of the Dead;rogue-combat;off_hand;0;32;0;1
+13353;Book of the Dead;warrior-fury;off_hand;0;0;0;0
+13361;Skullforge Reaver;hunter-marksmanship;main_hand;0;0;0;0
+13361;Skullforge Reaver;mage-fire;main_hand;0;0;0;0
+13361;Skullforge Reaver;paladin-retribution;main_hand;0;32;0;1
+13361;Skullforge Reaver;rogue-combat;main_hand;0;32;32;0
+13361;Skullforge Reaver;rogue-combat;off_hand;0;32;32;0
+13361;Skullforge Reaver;warlock-destruction;main_hand;0;0;0;0
+13361;Skullforge Reaver;warrior-fury;main_hand;0;32;32;0
+13361;Skullforge Reaver;warrior-fury;off_hand;0;32;32;0
+13375;Crest of Retribution;warrior-fury;off_hand;0;0;0;0
+13382;Cannonball Runner;druid-balance;trinket1;0;0;0;0
+13382;Cannonball Runner;druid-balance;trinket2;0;0;0;0
+13382;Cannonball Runner;hunter-marksmanship;trinket1;0;0;0;0
+13382;Cannonball Runner;hunter-marksmanship;trinket2;0;0;0;0
+13382;Cannonball Runner;mage-fire;trinket1;0;0;0;0
+13382;Cannonball Runner;mage-fire;trinket2;0;0;0;0
+13382;Cannonball Runner;paladin-retribution;trinket1;0;0;0;0
+13382;Cannonball Runner;paladin-retribution;trinket2;0;0;0;0
+13382;Cannonball Runner;priest-shadow;trinket1;0;0;0;0
+13382;Cannonball Runner;priest-shadow;trinket2;0;0;0;0
+13382;Cannonball Runner;rogue-combat;trinket1;0;0;0;0
+13382;Cannonball Runner;rogue-combat;trinket2;0;0;0;0
+13382;Cannonball Runner;shaman-elemental;trinket1;0;0;0;0
+13382;Cannonball Runner;shaman-elemental;trinket2;0;0;0;0
+13382;Cannonball Runner;warlock-destruction;trinket1;0;0;0;0
+13382;Cannonball Runner;warlock-destruction;trinket2;0;0;0;0
+13382;Cannonball Runner;warrior-fury;trinket1;0;0;0;0
+13382;Cannonball Runner;warrior-fury;trinket2;0;0;0;0
+13393;Malown's Slam;druid-balance;main_hand;0;0;0;0
+13393;Malown's Slam;paladin-retribution;main_hand;0;32;0;1
+13393;Malown's Slam;shaman-elemental;main_hand;0;0;0;0
+13393;Malown's Slam;warrior-fury;main_hand;1;32;32;0
+13408;Soul Breaker;hunter-marksmanship;main_hand;0;0;0;0
+13408;Soul Breaker;paladin-retribution;main_hand;0;0;0;0
+13408;Soul Breaker;shaman-elemental;main_hand;0;0;0;0
+13408;Soul Breaker;warrior-fury;main_hand;0;0;32;1
+13515;Ramstein's Lightning Bolts;druid-balance;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;druid-balance;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;hunter-marksmanship;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;hunter-marksmanship;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;mage-fire;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;mage-fire;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;paladin-retribution;trinket1;0;0;0;0
+13515;Ramstein's Lightning Bolts;paladin-retribution;trinket2;0;0;0;0
+13515;Ramstein's Lightning Bolts;priest-shadow;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;priest-shadow;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;rogue-combat;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;rogue-combat;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;shaman-elemental;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;shaman-elemental;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;warlock-destruction;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;warlock-destruction;trinket2;0;0;32;1
+13515;Ramstein's Lightning Bolts;warrior-fury;trinket1;0;0;32;1
+13515;Ramstein's Lightning Bolts;warrior-fury;trinket2;0;0;32;1
+13937;Headmaster's Charge;druid-balance;main_hand;0;32;0;1
+13937;Headmaster's Charge;hunter-marksmanship;main_hand;0;32;0;1
+13937;Headmaster's Charge;mage-fire;main_hand;0;32;0;1
+13937;Headmaster's Charge;priest-shadow;main_hand;0;32;0;1
+13937;Headmaster's Charge;shaman-elemental;main_hand;0;32;0;1
+13937;Headmaster's Charge;warlock-destruction;main_hand;0;32;0;1
+13937;Headmaster's Charge;warrior-fury;main_hand;1;0;0;0
+13953;Silent Fang;hunter-marksmanship;main_hand;0;0;0;0
+13953;Silent Fang;mage-fire;main_hand;0;0;0;0
+13953;Silent Fang;paladin-retribution;main_hand;0;0;0;0
+13953;Silent Fang;rogue-combat;main_hand;0;0;0;0
+13953;Silent Fang;warlock-destruction;main_hand;0;0;0;0
+13953;Silent Fang;warrior-fury;main_hand;0;0;0;0
+13955;Stoneform Shoulders;paladin-retribution;shoulders;0;0;0;0
+13955;Stoneform Shoulders;warrior-fury;shoulders;0;0;0;0
+13983;Gravestone War Axe;hunter-marksmanship;main_hand;0;0;0;0
+13983;Gravestone War Axe;paladin-retribution;main_hand;0;32;0;1
+13983;Gravestone War Axe;shaman-elemental;main_hand;0;0;0;0
+13983;Gravestone War Axe;warrior-fury;main_hand;1;32;32;0
+14024;Frightalon;druid-balance;main_hand;0;0;0;0
+14024;Frightalon;hunter-marksmanship;main_hand;0;0;0;0
+14024;Frightalon;mage-fire;main_hand;0;0;0;0
+14024;Frightalon;priest-shadow;main_hand;0;0;0;0
+14024;Frightalon;rogue-combat;main_hand;0;0;0;0
+14024;Frightalon;rogue-combat;off_hand;0;0;0;0
+14024;Frightalon;shaman-elemental;main_hand;0;0;0;0
+14024;Frightalon;warlock-destruction;main_hand;0;0;0;0
+14024;Frightalon;warrior-fury;main_hand;0;0;0;0
+14024;Frightalon;warrior-fury;off_hand;0;0;0;0
+14531;Frightskull Shaft;druid-balance;main_hand;0;0;0;0
+14531;Frightskull Shaft;paladin-retribution;main_hand;0;32;0;1
+14531;Frightskull Shaft;shaman-elemental;main_hand;0;0;0;0
+14531;Frightskull Shaft;warrior-fury;main_hand;1;32;32;0
+14541;Barovian Family Sword;hunter-marksmanship;main_hand;0;0;0;0
+14541;Barovian Family Sword;paladin-retribution;main_hand;0;32;0;1
+14541;Barovian Family Sword;warrior-fury;main_hand;1;32;32;0
+14576;Ebon Hilt of Marduk;hunter-marksmanship;main_hand;0;0;0;0
+14576;Ebon Hilt of Marduk;mage-fire;main_hand;0;0;0;0
+14576;Ebon Hilt of Marduk;paladin-retribution;main_hand;0;0;0;0
+14576;Ebon Hilt of Marduk;rogue-combat;main_hand;0;0;32;1
+14576;Ebon Hilt of Marduk;warlock-destruction;main_hand;0;0;0;0
+14576;Ebon Hilt of Marduk;warrior-fury;main_hand;0;0;32;1
+17730;Gatorbite Axe;hunter-marksmanship;main_hand;0;0;0;0
+17730;Gatorbite Axe;paladin-retribution;main_hand;0;32;0;1
+17730;Gatorbite Axe;shaman-elemental;main_hand;0;0;0;0
+17730;Gatorbite Axe;warrior-fury;main_hand;1;32;32;0
+17744;Heart of Noxxion;druid-balance;trinket1;0;0;0;0
+17744;Heart of Noxxion;druid-balance;trinket2;0;0;0;0
+17744;Heart of Noxxion;hunter-marksmanship;trinket1;0;0;0;0
+17744;Heart of Noxxion;hunter-marksmanship;trinket2;0;0;0;0
+17744;Heart of Noxxion;mage-fire;trinket1;0;0;0;0
+17744;Heart of Noxxion;mage-fire;trinket2;0;0;0;0
+17744;Heart of Noxxion;paladin-retribution;trinket1;0;0;0;0
+17744;Heart of Noxxion;paladin-retribution;trinket2;0;0;0;0
+17744;Heart of Noxxion;priest-shadow;trinket1;0;0;0;0
+17744;Heart of Noxxion;priest-shadow;trinket2;0;0;0;0
+17744;Heart of Noxxion;rogue-combat;trinket1;0;0;0;0
+17744;Heart of Noxxion;rogue-combat;trinket2;0;0;0;0
+17744;Heart of Noxxion;shaman-elemental;trinket1;0;0;0;0
+17744;Heart of Noxxion;shaman-elemental;trinket2;0;0;0;0
+17744;Heart of Noxxion;warlock-destruction;trinket1;0;0;0;0
+17744;Heart of Noxxion;warlock-destruction;trinket2;0;0;0;0
+17744;Heart of Noxxion;warrior-fury;trinket1;0;0;0;0
+17744;Heart of Noxxion;warrior-fury;trinket2;0;0;0;0
+17752;Satyr's Lash;druid-balance;main_hand;0;0;0;0
+17752;Satyr's Lash;hunter-marksmanship;main_hand;0;0;0;0
+17752;Satyr's Lash;mage-fire;main_hand;0;0;0;0
+17752;Satyr's Lash;priest-shadow;main_hand;0;0;0;0
+17752;Satyr's Lash;rogue-combat;main_hand;0;32;32;0
+17752;Satyr's Lash;rogue-combat;off_hand;0;32;32;0
+17752;Satyr's Lash;shaman-elemental;main_hand;0;0;0;0
+17752;Satyr's Lash;warlock-destruction;main_hand;0;0;0;0
+17752;Satyr's Lash;warrior-fury;main_hand;0;32;32;0
+17752;Satyr's Lash;warrior-fury;off_hand;0;32;32;0
+17766;Princess Theradras' Scepter;druid-balance;main_hand;0;0;0;0
+17766;Princess Theradras' Scepter;paladin-retribution;main_hand;0;32;0;1
+17766;Princess Theradras' Scepter;shaman-elemental;main_hand;0;0;0;0
+17766;Princess Theradras' Scepter;warrior-fury;main_hand;1;32;32;0
+17780;Blade of Eternal Darkness;druid-balance;main_hand;0;31;0;1
+17780;Blade of Eternal Darkness;hunter-marksmanship;main_hand;0;0;0;0
+17780;Blade of Eternal Darkness;mage-fire;main_hand;0;31;0;1
+17780;Blade of Eternal Darkness;priest-shadow;main_hand;0;31;0;1
+17780;Blade of Eternal Darkness;rogue-combat;main_hand;0;0;0;0
+17780;Blade of Eternal Darkness;shaman-elemental;main_hand;0;32;0;1
+17780;Blade of Eternal Darkness;warlock-destruction;main_hand;0;31;0;1
+17780;Blade of Eternal Darkness;warrior-fury;main_hand;0;0;0;0
+17943;Fist of Stone;druid-balance;main_hand;0;0;0;0
+17943;Fist of Stone;paladin-retribution;main_hand;0;30;0;1
+17943;Fist of Stone;priest-shadow;main_hand;0;0;0;0
+17943;Fist of Stone;rogue-combat;main_hand;0;0;0;0
+17943;Fist of Stone;shaman-elemental;main_hand;0;0;0;0
+17943;Fist of Stone;warrior-fury;main_hand;0;0;0;0
+18321;Energetic Rod;druid-balance;main_hand;0;0;0;0
+18321;Energetic Rod;paladin-retribution;main_hand;0;0;0;0
+18321;Energetic Rod;priest-shadow;main_hand;0;0;0;0
+18321;Energetic Rod;rogue-combat;main_hand;0;0;0;0
+18321;Energetic Rod;shaman-elemental;main_hand;0;0;0;0
+18321;Energetic Rod;warrior-fury;main_hand;0;0;0;0
+18324;Waveslicer;hunter-marksmanship;main_hand;0;0;0;0
+18324;Waveslicer;paladin-retribution;main_hand;0;32;0;1
+18324;Waveslicer;shaman-elemental;main_hand;0;0;0;0
+18324;Waveslicer;warrior-fury;main_hand;1;32;0;1
+18326;Razor Gauntlets;paladin-retribution;hands;0;0;0;0
+18326;Razor Gauntlets;warrior-fury;hands;0;0;0;0
+18354;Pimgib's Collar;warlock-destruction;trinket1;0;0;0;0
+18354;Pimgib's Collar;warlock-destruction;trinket2;0;0;0;0
+18370;Vigilance Charm;druid-balance;trinket1;0;0;0;0
+18370;Vigilance Charm;druid-balance;trinket2;0;0;0;0
+18370;Vigilance Charm;hunter-marksmanship;trinket1;0;0;0;0
+18370;Vigilance Charm;hunter-marksmanship;trinket2;0;0;0;0
+18370;Vigilance Charm;mage-fire;trinket1;0;0;0;0
+18370;Vigilance Charm;mage-fire;trinket2;0;0;0;0
+18370;Vigilance Charm;paladin-retribution;trinket1;0;0;0;0
+18370;Vigilance Charm;paladin-retribution;trinket2;0;0;0;0
+18370;Vigilance Charm;priest-shadow;trinket1;0;0;0;0
+18370;Vigilance Charm;priest-shadow;trinket2;0;0;0;0
+18370;Vigilance Charm;rogue-combat;trinket1;0;0;0;0
+18370;Vigilance Charm;rogue-combat;trinket2;0;0;0;0
+18370;Vigilance Charm;shaman-elemental;trinket1;0;0;0;0
+18370;Vigilance Charm;shaman-elemental;trinket2;0;0;0;0
+18370;Vigilance Charm;warlock-destruction;trinket1;0;0;0;0
+18370;Vigilance Charm;warlock-destruction;trinket2;0;0;0;0
+18370;Vigilance Charm;warrior-fury;trinket1;0;0;0;0
+18370;Vigilance Charm;warrior-fury;trinket2;0;0;0;0
+18371;Mindtap Talisman;druid-balance;trinket1;0;32;0;1
+18371;Mindtap Talisman;druid-balance;trinket2;0;32;0;1
+18371;Mindtap Talisman;hunter-marksmanship;trinket1;0;32;0;1
+18371;Mindtap Talisman;hunter-marksmanship;trinket2;0;32;0;1
+18371;Mindtap Talisman;mage-fire;trinket1;0;32;0;1
+18371;Mindtap Talisman;mage-fire;trinket2;0;32;0;1
+18371;Mindtap Talisman;paladin-retribution;trinket1;0;31;0;1
+18371;Mindtap Talisman;paladin-retribution;trinket2;0;30;0;1
+18371;Mindtap Talisman;priest-shadow;trinket1;0;32;0;1
+18371;Mindtap Talisman;priest-shadow;trinket2;0;32;0;1
+18371;Mindtap Talisman;rogue-combat;trinket1;0;0;0;0
+18371;Mindtap Talisman;rogue-combat;trinket2;0;0;0;0
+18371;Mindtap Talisman;shaman-elemental;trinket1;0;32;0;1
+18371;Mindtap Talisman;shaman-elemental;trinket2;0;32;0;1
+18371;Mindtap Talisman;warlock-destruction;trinket1;0;32;0;1
+18371;Mindtap Talisman;warlock-destruction;trinket2;0;32;0;1
+18371;Mindtap Talisman;warrior-fury;trinket1;0;0;0;0
+18371;Mindtap Talisman;warrior-fury;trinket2;0;0;0;0
+18383;Force Imbued Gauntlets;paladin-retribution;hands;0;32;0;1
+18383;Force Imbued Gauntlets;warrior-fury;hands;0;32;0;1
+18388;Stoneshatter;hunter-marksmanship;ranged;0;32;0;1
+18388;Stoneshatter;rogue-combat;ranged;0;0;0;0
+18388;Stoneshatter;warrior-fury;ranged;0;0;0;0
+18396;Mind Carver;hunter-marksmanship;main_hand;0;0;0;0
+18396;Mind Carver;mage-fire;main_hand;0;0;0;0
+18396;Mind Carver;paladin-retribution;main_hand;0;0;0;0
+18396;Mind Carver;rogue-combat;main_hand;0;0;0;0
+18396;Mind Carver;warlock-destruction;main_hand;0;0;0;0
+18396;Mind Carver;warrior-fury;main_hand;0;0;0;0
+18755;Xorothian Firestick;hunter-marksmanship;ranged;0;0;0;0
+18755;Xorothian Firestick;rogue-combat;ranged;0;0;0;0
+18755;Xorothian Firestick;warrior-fury;ranged;0;0;0;0
+22268;Draconic Infused Emblem;druid-balance;trinket1;0;32;32;0
+22268;Draconic Infused Emblem;druid-balance;trinket2;0;32;32;0
+22268;Draconic Infused Emblem;hunter-marksmanship;trinket1;0;0;0;0
+22268;Draconic Infused Emblem;hunter-marksmanship;trinket2;0;0;0;0
+22268;Draconic Infused Emblem;mage-fire;trinket1;0;32;32;0
+22268;Draconic Infused Emblem;mage-fire;trinket2;0;32;32;0
+22268;Draconic Infused Emblem;paladin-retribution;trinket1;0;20;0;1
+22268;Draconic Infused Emblem;paladin-retribution;trinket2;0;20;0;1
+22268;Draconic Infused Emblem;priest-shadow;trinket1;0;32;32;0
+22268;Draconic Infused Emblem;priest-shadow;trinket2;0;32;32;0
+22268;Draconic Infused Emblem;rogue-combat;trinket1;0;0;0;0
+22268;Draconic Infused Emblem;rogue-combat;trinket2;0;0;0;0
+22268;Draconic Infused Emblem;shaman-elemental;trinket1;0;32;32;0
+22268;Draconic Infused Emblem;shaman-elemental;trinket2;0;32;32;0
+22268;Draconic Infused Emblem;warlock-destruction;trinket1;0;32;32;0
+22268;Draconic Infused Emblem;warlock-destruction;trinket2;0;32;32;0
+22268;Draconic Infused Emblem;warrior-fury;trinket1;0;0;0;0
+22268;Draconic Infused Emblem;warrior-fury;trinket2;0;0;0;0
+22321;Heart of Wyrmthalak;druid-balance;trinket1;0;0;0;0
+22321;Heart of Wyrmthalak;druid-balance;trinket2;0;0;0;0
+22321;Heart of Wyrmthalak;hunter-marksmanship;trinket2;0;32;0;1
+22321;Heart of Wyrmthalak;mage-fire;trinket1;0;0;0;0
+22321;Heart of Wyrmthalak;mage-fire;trinket2;0;0;0;0
+22321;Heart of Wyrmthalak;paladin-retribution;trinket1;0;32;0;1
+22321;Heart of Wyrmthalak;priest-shadow;trinket1;0;0;0;0
+22321;Heart of Wyrmthalak;priest-shadow;trinket2;0;0;0;0
+22321;Heart of Wyrmthalak;rogue-combat;trinket2;0;32;0;1
+22321;Heart of Wyrmthalak;shaman-elemental;trinket1;0;0;0;0
+22321;Heart of Wyrmthalak;shaman-elemental;trinket2;0;0;0;0
+22321;Heart of Wyrmthalak;warlock-destruction;trinket1;0;0;0;0
+22321;Heart of Wyrmthalak;warlock-destruction;trinket2;0;0;0;0
+22321;Heart of Wyrmthalak;warrior-fury;trinket1;0;32;0;1
+22332;Blade of Necromancy;hunter-marksmanship;main_hand;0;0;0;0
+22332;Blade of Necromancy;mage-fire;main_hand;0;0;0;0
+22332;Blade of Necromancy;paladin-retribution;main_hand;0;0;0;0
+22332;Blade of Necromancy;rogue-combat;main_hand;0;0;0;0
+22332;Blade of Necromancy;warlock-destruction;main_hand;0;0;0;0
+22332;Blade of Necromancy;warrior-fury;main_hand;0;0;0;0

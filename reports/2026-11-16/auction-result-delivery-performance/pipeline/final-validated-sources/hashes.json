@@ -1,0 +1,8 @@
+{
+  "apps/web/lib/wow/auctionGearClient.ts": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9",
+  "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+  "apps/web/lib/wow/auctionGearJobs.ts": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+  "apps/web/app/api/wow/auction-gear-plans/route.ts": "c2855b8c674ca532271706cf1305f0ac5425ab042e54cec07b98158434a122e3",
+  "apps/web/tests/auction/completion/client-long-poll.test.mjs": "4400f49b10b43af28d17d85bda6653585b6b6e469edfe07f473c112671dfc411",
+  "apps/web/tests/auction/performance/pipeline-phase-benchmark.mjs": "7b9ef300ea5ebb185d8ee079e41acd08c1d0e264ef4b1beeaaee3a6f9fe4abe6"
+}

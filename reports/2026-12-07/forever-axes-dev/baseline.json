@@ -1,0 +1,47 @@
+{
+  "druid-balance": {
+    "before": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+    "after": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+    "trial": "8707efd630988ca55224f80a2ef027ea5ae70dbff03a63c2ba7aa85be520f0d4"
+  },
+  "hunter-marksmanship": {
+    "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+    "after": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+    "trial": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b"
+  },
+  "mage-fire": {
+    "before": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+    "after": "5d796264d91eb3639118b2196b429d86d7af7bd37106f692bffd75cb2642e8dc",
+    "trial": "e7c28831cd7520d8c93c41d104209ba9dc76c00704e3fdb600e2c6c0298e5113"
+  },
+  "paladin-retribution": {
+    "before": "ab9b99c3c26abc0d8272c794cd216a5ecb3b8381bf48860c3c2f81361af2c81f",
+    "after": "ab9b99c3c26abc0d8272c794cd216a5ecb3b8381bf48860c3c2f81361af2c81f",
+    "trial": "62dfad77cb42da13d72f69f043e9ed5bf2cb9a98f0eda4f18eaf9d753ac37b68"
+  },
+  "priest-shadow": {
+    "before": "a636b4b4525db1aad2c8942b58e79e6cb8edde0485fc9ff2dd865be02f3ebc48",
+    "after": "a636b4b4525db1aad2c8942b58e79e6cb8edde0485fc9ff2dd865be02f3ebc48",
+    "trial": "ba834514f0048bcb3906166f972e0db567db063351234b5941fc7508b28a0f5a"
+  },
+  "rogue-combat": {
+    "before": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+    "after": "8496bc9058f2e1066753359110c08fd3c8925c1ca9ca6dbf9e3adbbafd190ce4",
+    "trial": "758d98d287d2a2ccf040bbc06c47686f69a132c3a74f32629bf72d5abf2c04b6"
+  },
+  "shaman-elemental": {
+    "before": "38f94b6142bcd529d4cc45dbbb3b1eb92ab215faada7171ba79b9459030f1802",
+    "after": "38f94b6142bcd529d4cc45dbbb3b1eb92ab215faada7171ba79b9459030f1802",
+    "trial": "df78eb30c3589392d5a9efd25cf902723bc8e757eaf06d1f68c0e26199457e04"
+  },
+  "warlock-destruction": {
+    "before": "3e0f67eaffec213b878ad563b70e74575d96ab6251ebf0d37de2cf19a9c0ea72",
+    "after": "3e0f67eaffec213b878ad563b70e74575d96ab6251ebf0d37de2cf19a9c0ea72",
+    "trial": "83e48a2880e70a0ac297f61f3e0c02864861302c8283f554cc2fe94fe4bd62e1"
+  },
+  "warrior-fury": {
+    "before": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+    "after": "6abab6016a27d804ba3738cf451387d2cde7cab4053d30218e99c611e4e6c56d",
+    "trial": "7a7c124f9039d819270214d505e423c3d69cfc2b3196e7fb7caa0a6626f5e497"
+  }
+}

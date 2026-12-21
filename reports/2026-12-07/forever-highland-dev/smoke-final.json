@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-09T00:05:09.117232+00:00",
+  "origin": "https://dev.wowarcana.com",
+  "status": {
+    "/ru/wow/characters": 200,
+    "/wow/characters": 200,
+    "/ru/wow/forever/auction": 200,
+    "/wow/forever/auction": 200,
+    "/api/wow/gear-progress anonymous": 401,
+    "/api/wow/gear-progress cross origin": 403,
+    "/api/wow/gear-inventory?character=qa anonymous": 401,
+    "/api/wow/gear-inventory?character=qa cross origin": 403
+  },
+  "guestSaved": 0,
+  "locations": 31,
+  "unverifiedRaidRequest": 400,
+  "web": "healthy",
+  "webImage": "wowarcana-dev-web:f0df28ac9",
+  "simulation": "healthy",
+  "simulationImage": "wowarcana-dev-sim:4001e7e8d",
+  "forever-market": "healthy",
+  "api": "healthy",
+  "postgres": "healthy",
+  "edge": "healthy",
+  "foreverWorker": "1324f5f260022ca40185e0b29c2f1c8a6ed0e8ee"
+}

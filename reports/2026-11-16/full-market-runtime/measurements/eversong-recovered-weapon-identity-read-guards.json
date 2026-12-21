@@ -1,0 +1,443 @@
+{
+  "scope": "Complete physical weapon receipt count on the frozen 2237-lot 10000g Eversong market, after 4e9fe47a8. Native comparisons are fixed complete Fury contexts. The full-market optimizer was not run to completion for this investigation.",
+  "engine": "SimulationCraft 1210-01 18428cd3902412abc8ee274d19567d603e674e66",
+  "families": [
+    [
+      190934,
+      190939,
+      190947
+    ],
+    [
+      2361,
+      52557
+    ],
+    [
+      271001,
+      271002
+    ],
+    [
+      260898,
+      260907,
+      260908
+    ],
+    [
+      201384,
+      201386,
+      201387
+    ],
+    [
+      57243,
+      57244
+    ],
+    [
+      271031,
+      271037
+    ],
+    [
+      260901,
+      266384
+    ],
+    [
+      201388,
+      201389
+    ],
+    [
+      225753,
+      225757
+    ],
+    [
+      23346,
+      49778
+    ],
+    [
+      12282,
+      52532
+    ]
+  ],
+  "sideTables": {
+    "physicalIds": 27,
+    "effectRecords": 11039,
+    "twoWayLinkRecords": 44,
+    "setPrograms": 1183,
+    "itemsWithEffectRows": [],
+    "itemsObservedByParentChild": [],
+    "itemsListedInSetPrograms": []
+  },
+  "economics": {
+    "groupsByHand": [
+      380,
+      369
+    ],
+    "certifiableGroupsInEachHand": [
+      27,
+      27
+    ],
+    "legalMechanicalPairs": 129110,
+    "potentialRetainedGroups": 119960,
+    "strictlyHigherPrice": 5595,
+    "equalPrice": 3555,
+    "eligibleMultiGroups": 8146,
+    "inputsInMultiGroups": 17296,
+    "sizes": {
+      "1": 111814,
+      "3": 679,
+      "2": 7329,
+      "9": 1,
+      "6": 22,
+      "4": 115
+    },
+    "averageMultiplicity": 2.1232506751780016
+  },
+  "economicsMeaning": "These are attainable ordered two-purchase groups from the stock-aware cheapest real joint receipts. The equality count is hypothetical pending a full identity certificate. Equal-price physical representatives also require the exact branch tie-breaker.",
+  "frozenNativeChecks": [
+    {
+      "otherSlots": "worn",
+      "iterations": 100,
+      "families": 12,
+      "actualProfiles": 27,
+      "withinFamilyComparisons": 18,
+      "allRecordedNativeOutputsEqual": 18
+    },
+    {
+      "otherSlots": "worn",
+      "iterations": 750,
+      "families": 12,
+      "actualProfiles": 27,
+      "withinFamilyComparisons": 18,
+      "allRecordedNativeOutputsEqual": 18
+    },
+    {
+      "otherSlots": "trinket",
+      "iterations": 100,
+      "families": 12,
+      "actualProfiles": 25,
+      "withinFamilyComparisons": 14,
+      "allRecordedNativeOutputsEqual": 14
+    },
+    {
+      "otherSlots": "trinket",
+      "iterations": 750,
+      "families": 12,
+      "actualProfiles": 25,
+      "withinFamilyComparisons": 14,
+      "allRecordedNativeOutputsEqual": 14
+    }
+  ],
+  "nativeComparedFields": [
+    "46 applied-stat entries",
+    "equipped weapon min/max damage, native DPS, swing seconds",
+    "native DPS mean and standard error",
+    "total events"
+  ],
+  "lookup": {
+    "actualUnconditionalWornOrTrinketProfiles": 52,
+    "startupQuerySets": {
+      "byname algethar_puzzle_box": 52
+    }
+  },
+  "contexts": {
+    "worn": "Captured talents and remaining equipped slots with its original trinkets and default Fury class oil. Native 120 seconds, deterministic, one thread, Patchwerk, seeds 31459 at 100 and 4862137 at 750.",
+    "trinket": "Same profile with 1100g proc trinket 245750 replacing trinket1. Two of 27 weapons then exceed budget.",
+    "positiveControlAPL": "Custom numeric equipped.260901 gate: mean DPS [20282.374176976187, 8139.356686695431]"
+  },
+  "hardwareReadWatch": {
+    "fromEndOfPlayerInitItems": {
+      "numeric-100": {
+        "fields": {
+          "name_string": "gildra_candidate",
+          "option_name": "gildra_candidate",
+          "original": "gildra_candidate,id=260901,source=local"
+        },
+        "armed": 1,
+        "ended": [
+          "sim_analyze"
+        ],
+        "reads": [
+          {
+            "field": "id",
+            "innermost": "item_t::dbc_inventory_type() const",
+            "readers": [
+              "(anonymous namespace)::generic::skyfury(special_effect_t&)",
+              "unique_gear::initialize_special_effect_2(special_effect_t*)",
+              "unique_gear::init(player_t*)"
+            ],
+            "reads": 1
+          },
+          {
+            "field": "id",
+            "innermost": "player_t::create_expression",
+            "readers": [
+              "player_t::create_action_expression",
+              "action_t::create_expression(std::basic_string_view<char, std::char_traits<char> >)",
+              "expr_t::parse(action_t*, std::basic_string_view<char, std::char_traits<char> >, bool)"
+            ],
+            "reads": 1
+          }
+        ],
+        "cpuSeconds": 2.7488,
+        "wallSeconds": 4.2848
+      },
+      "oil-name-100": {
+        "fields": {
+          "name_string": "gildra_candidate",
+          "option_name": "gildra_candidate",
+          "original": "gildra_candidate,id=260901,source=local"
+        },
+        "armed": 1,
+        "ended": [
+          "sim_analyze"
+        ],
+        "reads": [
+          {
+            "field": "id",
+            "innermost": "item_t::dbc_inventory_type() const",
+            "readers": [
+              "(anonymous namespace)::generic::skyfury(special_effect_t&)",
+              "unique_gear::initialize_special_effect_2(special_effect_t*)",
+              "unique_gear::init(player_t*)"
+            ],
+            "reads": 1
+          }
+        ],
+        "cpuSeconds": 2.877,
+        "wallSeconds": 5.0442
+      },
+      "worn-100": {
+        "fields": {
+          "name_string": "gildra_candidate",
+          "option_name": "gildra_candidate",
+          "original": "gildra_candidate,id=260901,source=local"
+        },
+        "armed": 1,
+        "ended": [
+          "sim_analyze"
+        ],
+        "reads": [
+          {
+            "field": "id",
+            "innermost": "item_t::dbc_inventory_type() const",
+            "readers": [
+              "(anonymous namespace)::generic::skyfury(special_effect_t&)",
+              "unique_gear::initialize_special_effect_2(special_effect_t*)",
+              "unique_gear::init(player_t*)"
+            ],
+            "reads": 1
+          }
+        ],
+        "cpuSeconds": 3.4256,
+        "wallSeconds": 7.3372
+      },
+      "worn-750": {
+        "fields": {
+          "name_string": "gildra_candidate",
+          "option_name": "gildra_candidate",
+          "original": "gildra_candidate,id=260901,source=local"
+        },
+        "armed": 1,
+        "ended": [
+          "sim_analyze"
+        ],
+        "reads": [
+          {
+            "field": "id",
+            "innermost": "item_t::dbc_inventory_type() const",
+            "readers": [
+              "(anonymous namespace)::generic::skyfury(special_effect_t&)",
+              "unique_gear::initialize_special_effect_2(special_effect_t*)",
+              "unique_gear::init(player_t*)"
+            ],
+            "reads": 1
+          }
+        ],
+        "cpuSeconds": 7.0579,
+        "wallSeconds": 11.5583
+      }
+    },
+    "fromImmediatelyAfterInputItemDecode": {
+      "oil-id": {
+        "physicalNameBeforeItemInit": "lost_stave_of_burrowing_contortion",
+        "observedExpressionReaders": [
+          {
+            "field": "id",
+            "innermost": "player_t::create_expression",
+            "readers": [
+              "expression::build_player_expression_tree(player_t&, std::vector<expression::expr_token_t, std::allocator<expression::expr_token_t> >&, bool)",
+              "expr_t::parse(player_t*, std::basic_string_view<char, std::char_traits<char> >, bool)",
+              "player_t::parse_temporary_enchants"
+            ],
+            "reads": 1
+          }
+        ]
+      },
+      "oil-name": {
+        "physicalNameBeforeItemInit": "lost_stave_of_burrowing_contortion",
+        "observedExpressionReaders": [
+          {
+            "field": "parsed string pointer",
+            "innermost": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_data",
+            "readers": [
+              "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::data",
+              "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator std::basic_string_view<char, std::char_traits<char> >",
+              "player_t::create_expression"
+            ],
+            "reads": 1
+          },
+          {
+            "field": "parsed string length",
+            "innermost": "player_t::create_expression",
+            "readers": [
+              "expression::build_player_expression_tree(player_t&, std::vector<expression::expr_token_t, std::allocator<expression::expr_token_t> >&, bool)",
+              "expr_t::parse(player_t*, std::basic_string_view<char, std::char_traits<char> >, bool)",
+              "player_t::parse_temporary_enchants"
+            ],
+            "reads": 1
+          }
+        ]
+      },
+      "oil-off": {
+        "physicalNameBeforeItemInit": "lost_stave_of_burrowing_contortion",
+        "observedExpressionReaders": []
+      }
+    },
+    "trackedScope": "After item init, four x86 hardware watchpoints cover parsed physical numeric item ID, raw DBC name pointer and the blocks containing the six original ID digits through sim_t::analyze. Early diagnostic instead watches numeric ID, raw DBC name pointer and the current parsed std::string name pointer/length from item decode. These fields and tested item contexts do not imply general coverage."
+  },
+  "postInitDynamicDependence": {
+    "100": {
+      "physicalItem": 260901,
+      "other": 266384,
+      "marks": [
+        "IDENT-MARK-2-260901-266384 idnametext",
+        "IDENT-ITERATION-END-0/100",
+        "IDENT-ITERATION-END-99/100",
+        "IDENT-DPS-VBITS 1 1 0 0"
+      ],
+      "inputDependentSitesThroughFinalCombat": 0,
+      "afterFinalCombatReportOnly": 13,
+      "nativeDPS": 139318.26483126925,
+      "nativeSE": 483.485614318585,
+      "events": 405240,
+      "timings": {
+        "native": {
+          "cpuSeconds": 0.5572,
+          "wallSeconds": 1.1084
+        },
+        "fullMemcheck": {
+          "cpuSeconds": 52.0815,
+          "wallSeconds": 55.6364
+        },
+        "memcheckWithScalarSink": {
+          "cpuSeconds": 64.3412,
+          "wallSeconds": 181.0947
+        }
+      }
+    },
+    "750": {
+      "physicalItem": 260901,
+      "other": 266384,
+      "marks": [
+        "IDENT-MARK-2-260901-266384 idnametext",
+        "IDENT-ITERATION-END-0/750",
+        "IDENT-ITERATION-END-749/750",
+        "IDENT-DPS-VBITS 1 1 0 0"
+      ],
+      "inputDependentSitesThroughFinalCombat": 0,
+      "afterFinalCombatReportOnly": 13,
+      "nativeDPS": 139194.53407569762,
+      "nativeSE": 188.28124332083675,
+      "events": 3045541,
+      "timings": {
+        "native": {
+          "cpuSeconds": 2.8525,
+          "wallSeconds": 3.2101
+        },
+        "fullMemcheck": {
+          "cpuSeconds": 321.3433,
+          "wallSeconds": 443.9701
+        },
+        "memcheckWithScalarSink": {
+          "cpuSeconds": 327.0817,
+          "wallSeconds": 526.3209
+        }
+      }
+    }
+  },
+  "shadowScope": "Persistent Memcheck undefinedness on all changed numeric-ID and option digit bits, plus the whole parsed DBC name pointer, from end of item init until native reporting. The mean and SE are checked with VALGRIND_GET_VBITS. The 13 post-combat diagnostics serialize the physical name/ID. No assumptions about state that was derived before marking.",
+  "counterexample": {
+    "defaultActionList": true,
+    "defaultFuryTemporaryEnchant": "main_hand:thalassian_phoenix_oil_2/off_hand:thalassian_phoenix_oil_2 (no condition on the captured actor)",
+    "diagnosticOption": "temporary_enchant=main_hand:refulgent_whetstone_2,if=equipped.lost_stave_of_burrowing_contortion",
+    "eventDigestIncludes": [
+      "every dispatched event time in ms",
+      "event serial",
+      "canceled",
+      "is rescheduled",
+      "event name",
+      "per-iteration total",
+      "seed"
+    ],
+    "results": [
+      {
+        "iterations": 100,
+        "seed": 31459,
+        "physicalDPS": {
+          "off": {
+            "260901": 136859.75872189132,
+            "266384": 136859.75872189132
+          },
+          "always": {
+            "260901": 137421.6164902896,
+            "266384": 137421.6164902896
+          },
+          "name": {
+            "260901": 137421.6164902896,
+            "266384": 136859.75872189132
+          }
+        },
+        "samePerIterationEventDigestAcrossSixRuns": "5831106da205a97439d8053c38b2208e6d420fbc643a779075a04f69750191d3",
+        "sameEventIterations": 100,
+        "conditionalDelta": 561.857768398273
+      },
+      {
+        "iterations": 750,
+        "seed": 4862137,
+        "physicalDPS": {
+          "off": {
+            "260901": 137377.04586345513,
+            "266384": 137377.04586345513
+          },
+          "always": {
+            "260901": 137942.20873484304,
+            "266384": 137942.20873484304
+          },
+          "name": {
+            "260901": 137942.20873484304,
+            "266384": 137377.04586345513
+          }
+        },
+        "samePerIterationEventDigestAcrossSixRuns": "b69bd3661ced429a9b270197d242621166c7df0cc44a12b108fcda28e57a821a",
+        "sameEventIterations": 750,
+        "conditionalDelta": 565.1628713879036
+      }
+    ],
+    "reason": "player_t::parse_temporary_enchants resolves equipped.<name> while native name_string is still the real item name. item_t::init subsequently replaces it with gildra_candidate. Hardware ID and name monitoring that begins after item init will miss this cached difference."
+  },
+  "conclusion": "No cross-ID production prune. A release rule would need a closed set of actual native input options and all early/precombat/combat identity readers or equivalent native state proof for every admitted continuation. Matching scalar scores across finite contexts, identical event schedules, and identity watchpoints armed after item init do not establish that proof.",
+  "recipeDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-id-read.bWvWkK",
+  "recipeFiles": [
+    "run.py",
+    "trinkets.py",
+    "lookup.py",
+    "side-tables.py",
+    "current-market.py",
+    "build-persistent.py",
+    "build-sink.py",
+    "sink.py",
+    "full.py",
+    "watch.gdb",
+    "early-watch.gdb",
+    "watch.py",
+    "early-watch.py",
+    "oil-check.py",
+    "oil-traces.py"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slots": [
+    "HEAD",
+    "CHEST",
+    "WRIST",
+    "HANDS"
+  ],
+  "physicalOptions": 93,
+  "domain": "215460",
+  "allowedEquipmentSets": 5926,
+  "realm": "EU Eversong",
+  "budgetGold": 500,
+  "pinnedSource": "2026-11-18T21:23:38Z",
+  "distinctPhysicalLots": 93,
+  "otherSlots": "kept",
+  "inputSnapshotCheckedAt": 1795039977833.6135,
+  "scope": "Exact count for four selected armor slots using only already-verified observed options. Lower bound on full sixteen-slot equipment assignments. Excludes enhancement permutations."
+}

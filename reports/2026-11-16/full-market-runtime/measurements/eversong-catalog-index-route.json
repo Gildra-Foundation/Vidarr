@@ -1,0 +1,16 @@
+{
+  "stock": {
+    "elapsedMs": 50597.841621,
+    "nativeProfiles": 122,
+    "cpu": "2-3",
+    "workerCpuSeconds": 77.90435800000002,
+    "status": "completed"
+  },
+  "trial": {
+    "elapsedMs": 56034.858097,
+    "nativeProfiles": 122,
+    "cpu": "2-3",
+    "workerCpuSeconds": 86.023297,
+    "status": "completed"
+  }
+}

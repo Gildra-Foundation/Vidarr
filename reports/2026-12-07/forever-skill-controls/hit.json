@@ -1,0 +1,77 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "setId": 143,
+  "spell": 460230,
+  "rows": [
+    {
+      "item": 22207,
+      "slot": 7,
+      "keepsPair": true,
+      "deltas": {
+        "natural": {
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        "disabled": {
+          "dpsPerUnit": 10.713663947971703,
+          "standardError": 0.6836460498648926,
+          "identicalFights": 284
+        },
+        "restored": {
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        }
+      },
+      "scores": {
+        "0": {
+          "natural": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc",
+          "disabled": "fd7ce00fbc35298b55b9bc4acfef84b682313938b75eb06323a6611f3a7f1423",
+          "restored": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc"
+        },
+        "1": {
+          "natural": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc",
+          "disabled": "8922c3167a36ff134ad69e292c599d97030d7e44718f78540f7142ec3c511775",
+          "restored": "9ccfd664639b27d4434bca75bd6eed3e7ae8e8058ea7c4236253c0bad06d3fdc"
+        }
+      }
+    },
+    {
+      "item": 17754,
+      "slot": 8,
+      "keepsPair": false,
+      "deltas": {
+        "natural": {
+          "dpsPerUnit": 10.17922908388381,
+          "standardError": 0.6716930120421066,
+          "identicalFights": 282
+        },
+        "disabled": {
+          "dpsPerUnit": 10.17922908388381,
+          "standardError": 0.6716930120421066,
+          "identicalFights": 282
+        },
+        "restored": {
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        }
+      },
+      "scores": {
+        "0": {
+          "natural": "37dcbfed33d4f6e9e60bd61a94acafe5058dae1164b9910e45665bfe2dcd50a9",
+          "disabled": "37dcbfed33d4f6e9e60bd61a94acafe5058dae1164b9910e45665bfe2dcd50a9",
+          "restored": "e1d4975987bb59347f6a217b23f58e7583fd8e29f655b2d2d48ed1129e5f1adf"
+        },
+        "1": {
+          "natural": "dbabedd4de88f9c3864a60dd963c54b74cc915e7e865f726a930bfba1bc3e3c5",
+          "disabled": "dbabedd4de88f9c3864a60dd963c54b74cc915e7e865f726a930bfba1bc3e3c5",
+          "restored": "e1d4975987bb59347f6a217b23f58e7583fd8e29f655b2d2d48ed1129e5f1adf"
+        }
+      }
+    }
+  ]
+}

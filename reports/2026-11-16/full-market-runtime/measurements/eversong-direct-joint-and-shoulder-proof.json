@@ -1,0 +1,255 @@
+{
+  "scope": "Frozen Eversong, 10,000 gold, two CPUs per job on a shared host. Real SimC; seed 31459 / 4862137. Timings include discovery and both leaderboards. Small experiments use the explicitly restricted in-stock commodity baskets.",
+  "precision": {
+    "31459": {
+      "originalScreenThenPrecise": {
+        "seconds": 94.649841193,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "affinity": "6-7"
+      },
+      "directIndependent": {
+        "seconds": 115.171004769,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 6,
+          "auction-finalist": 45
+        },
+        "affinity": "4-5"
+      },
+      "receiptClassesRankedFromCheckpoint": 45,
+      "physicalOracleReceipts": 97,
+      "equipmentCards": 4
+    },
+    "4862137": {
+      "originalScreenThenPrecise": {
+        "seconds": 229.85485253200002,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "affinity": "0-1"
+      },
+      "directIndependent": {
+        "seconds": 133.252612014,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 6,
+          "auction-finalist": 45
+        },
+        "affinity": "6-7"
+      },
+      "receiptClassesRankedFromCheckpoint": 45,
+      "physicalOracleReceipts": 97,
+      "equipmentCards": 4
+    }
+  },
+  "cosmeticShoulders": {
+    "31459": {
+      "before": {
+        "seconds": 134.20702431399997,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 4,
+          "auction-finalist": 28
+        },
+        "affinity": "6-7"
+      },
+      "after": {
+        "seconds": 80.814003348,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 4,
+          "auction-finalist": 12
+        },
+        "affinity": "6-7"
+      },
+      "equipmentLayouts": 4,
+      "winningCostsCopper": {
+        "dps": 30000000,
+        "value": 30000000
+      },
+      "bothWinnersExactlyMatched": true
+    },
+    "4862137": {
+      "before": {
+        "seconds": 137.28921223,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 4,
+          "auction-finalist": 28
+        },
+        "affinity": "4-5"
+      },
+      "after": {
+        "seconds": 82.976704818,
+        "status": "completed",
+        "precisionRows": {
+          "auction-candidate": 4,
+          "auction-finalist": 12
+        },
+        "affinity": "4-5"
+      },
+      "equipmentLayouts": 4,
+      "winningCostsCopper": {
+        "dps": 30000000,
+        "value": 30000000
+      },
+      "bothWinnersExactlyMatched": true
+    }
+  },
+  "fullAt120s": {
+    "joint-precise16": {
+      "seconds": 120.22548049400001,
+      "status": "cancelled",
+      "precisionRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 7
+      },
+      "affinity": "2-3"
+    },
+    "joint-shoulder16": {
+      "seconds": 120.11353831,
+      "status": "cancelled",
+      "precisionRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 7
+      },
+      "affinity": "2-3"
+    }
+  },
+  "shoulder-oracle": [
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 43,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 43,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 43,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 43,
+      "distinctMeanErrorEventTuples": 1
+    }
+  ],
+  "boot-oracle": [
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 7,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 7,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 7,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 7,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 7,
+      "distinctMeanErrorEventTuples": 1
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 7,
+      "distinctMeanErrorEventTuples": 1
+    }
+  ],
+  "boot-counterexamples": [
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 5,
+      "distinctMeanErrorEventTuples": 3
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 5,
+      "distinctMeanErrorEventTuples": 3
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 5,
+      "distinctMeanErrorEventTuples": 4
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 5,
+      "distinctMeanErrorEventTuples": 4
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 100,
+      "seed": 31459,
+      "nativeRows": 5,
+      "distinctMeanErrorEventTuples": 5
+    },
+    {
+      "profile": "[redacted]",
+      "iterations": 750,
+      "seed": 4862137,
+      "nativeRows": 5,
+      "distinctMeanErrorEventTuples": 5
+    }
+  ],
+  "ownedEquipmentFirstLayout": {
+    "scope": "Mixed-radix enhancement configurations for the saved as-worn layout after the existing bare-glove proof. This covers the first layout only. Raw combinations include combinations outside the budget. The affordable subset uses the previously validated stock and per-slot price ceilings.",
+    "stockCosmetics": 31,
+    "shoulderWidthBefore": 44,
+    "shoulderWidthAfter": 13,
+    "branchesProved": 93,
+    "rawAssignmentsBefore": "631856851697111040",
+    "rawAssignmentsRemoved": "445171872786600960",
+    "rawAssignmentsAfter": "186684978910510080",
+    "distinctAffordableAssignmentsProvedInferiorAtLeast": "120872930107784400",
+    "basketPriceUpperBoundCopper": 99554600
+  }
+}

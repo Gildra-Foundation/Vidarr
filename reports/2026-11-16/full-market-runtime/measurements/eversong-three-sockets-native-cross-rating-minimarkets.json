@@ -1,0 +1,337 @@
+{
+  "engine": "18428cd",
+  "source": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/combined-armor-nov21.ftsNAxRU/source",
+  "scope": "Exhaustive closed three-by-three-by-three subset of the real frozen Eversong market, including quantity ladder prices, two actors and original purchased receipt hashes. Two independent 750-iteration native markets favor different rating distributions. Baseline has the original equipped items, all 27 changes at a given seed are measured separately. Each result compares raw physical enumeration, exhaustive enumeration with the proposed identity, and one cheapest/hash-min physical receipt per class using the exact production ranking functions extracted at runtime.",
+  "nativeRuns": 56,
+  "minimumLegalControls": 8,
+  "records": [
+    {
+      "who": "Fury",
+      "iterations": 750,
+      "seed": 4862137,
+      "budgetCopper": 2914599,
+      "priced": 0,
+      "distinctScoredClasses": 0,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "baseline",
+          "value": "baseline"
+        },
+        "peak": "baseline",
+        "prefer": "baseline",
+        "significant": null,
+        "margin": null,
+        "second": null
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "baseline",
+          "value": "baseline"
+        },
+        "peak": "baseline",
+        "prefer": "baseline",
+        "significant": null,
+        "margin": null,
+        "second": null
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "baseline",
+          "value": "baseline"
+        },
+        "peak": "baseline",
+        "prefer": "baseline",
+        "significant": null,
+        "margin": null,
+        "second": null
+      }
+    },
+    {
+      "who": "Fury",
+      "iterations": 750,
+      "seed": 4862137,
+      "budgetCopper": 6302900,
+      "priced": 6,
+      "distinctScoredClasses": 6,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "60f2847fa4dba8fa0bbeda53de399a65545f9e6a741d6a596c47ffc7ef9021ad",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 671,
+        "second": "dbd2049ece7b6498c61ad9a28969df8c12fa426916e5d6d9486590d782f8e67c"
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "60f2847fa4dba8fa0bbeda53de399a65545f9e6a741d6a596c47ffc7ef9021ad",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 671,
+        "second": "dbd2049ece7b6498c61ad9a28969df8c12fa426916e5d6d9486590d782f8e67c"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "60f2847fa4dba8fa0bbeda53de399a65545f9e6a741d6a596c47ffc7ef9021ad",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 671,
+        "second": "dbd2049ece7b6498c61ad9a28969df8c12fa426916e5d6d9486590d782f8e67c"
+      }
+    },
+    {
+      "who": "Fury",
+      "iterations": 750,
+      "seed": 4862137,
+      "budgetCopper": 9579400,
+      "priced": 18,
+      "distinctScoredClasses": 13,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+          "value": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663"
+        },
+        "peak": "551fc77681dce8ce20e157ad964863e518d05f7e1344e6443bdcfc18bcc0d700",
+        "prefer": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+        "significant": false,
+        "margin": 675,
+        "second": "a5965f8c02d57b4d45fa12cc04ba0bd67b224950e6c8f1c4c3235ef6e65b62cd"
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+          "value": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663"
+        },
+        "peak": "551fc77681dce8ce20e157ad964863e518d05f7e1344e6443bdcfc18bcc0d700",
+        "prefer": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+        "significant": false,
+        "margin": 675,
+        "second": "28958a129e3510cce450f56784618d9ad8a45755005c593a235a4c3a32148572"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+          "value": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663"
+        },
+        "peak": "551fc77681dce8ce20e157ad964863e518d05f7e1344e6443bdcfc18bcc0d700",
+        "prefer": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+        "significant": false,
+        "margin": 675,
+        "second": "28958a129e3510cce450f56784618d9ad8a45755005c593a235a4c3a32148572"
+      }
+    },
+    {
+      "who": "Fury",
+      "iterations": 750,
+      "seed": 4862137,
+      "budgetCopper": 100000000,
+      "priced": 27,
+      "distinctScoredClasses": 20,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+          "value": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663"
+        },
+        "peak": "02d677ffa096f7c346a7078d5101c35869cd2138a0d5f07a0e7b48de1e532880",
+        "prefer": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+        "significant": false,
+        "margin": 675,
+        "second": "40f67c28c6d4a1b372c7c4e1283d497f744d91cc61fb4542a3bcce1fb45acf4a"
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+          "value": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663"
+        },
+        "peak": "02d677ffa096f7c346a7078d5101c35869cd2138a0d5f07a0e7b48de1e532880",
+        "prefer": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+        "significant": false,
+        "margin": 675,
+        "second": "40f67c28c6d4a1b372c7c4e1283d497f744d91cc61fb4542a3bcce1fb45acf4a"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+          "value": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663"
+        },
+        "peak": "02d677ffa096f7c346a7078d5101c35869cd2138a0d5f07a0e7b48de1e532880",
+        "prefer": "2f85409083ff75e54235e7df90a6da67a245401942032fab81451098f90ed663",
+        "significant": false,
+        "margin": 675,
+        "second": "40f67c28c6d4a1b372c7c4e1283d497f744d91cc61fb4542a3bcce1fb45acf4a"
+      }
+    },
+    {
+      "who": "Fire",
+      "iterations": 750,
+      "seed": 91703,
+      "budgetCopper": 2914599,
+      "priced": 0,
+      "distinctScoredClasses": 0,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "baseline",
+          "value": "baseline"
+        },
+        "peak": "baseline",
+        "prefer": "baseline",
+        "significant": null,
+        "margin": null,
+        "second": null
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "baseline",
+          "value": "baseline"
+        },
+        "peak": "baseline",
+        "prefer": "baseline",
+        "significant": null,
+        "margin": null,
+        "second": null
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "baseline",
+          "value": "baseline"
+        },
+        "peak": "baseline",
+        "prefer": "baseline",
+        "significant": null,
+        "margin": null,
+        "second": null
+      }
+    },
+    {
+      "who": "Fire",
+      "iterations": 750,
+      "seed": 91703,
+      "budgetCopper": 6302900,
+      "priced": 6,
+      "distinctScoredClasses": 6,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "df469d49bde05d6e23196f460a3e06d2e6a7fd228c77f353025ddc8cb92e179d",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1145,
+        "second": "60f2847fa4dba8fa0bbeda53de399a65545f9e6a741d6a596c47ffc7ef9021ad"
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "df469d49bde05d6e23196f460a3e06d2e6a7fd228c77f353025ddc8cb92e179d",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1145,
+        "second": "60f2847fa4dba8fa0bbeda53de399a65545f9e6a741d6a596c47ffc7ef9021ad"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "df469d49bde05d6e23196f460a3e06d2e6a7fd228c77f353025ddc8cb92e179d",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1145,
+        "second": "60f2847fa4dba8fa0bbeda53de399a65545f9e6a741d6a596c47ffc7ef9021ad"
+      }
+    },
+    {
+      "who": "Fire",
+      "iterations": 750,
+      "seed": 91703,
+      "budgetCopper": 9579400,
+      "priced": 18,
+      "distinctScoredClasses": 13,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "d203eb9091eefc0d42cf339fe8ef1c9831e495288cd5cf7b7d41eda1070be2b7",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1129,
+        "second": "1c794d6df6cd5aa0b346c76139bcd25390286648f3a1e039781d3d5b06aedc20"
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "d203eb9091eefc0d42cf339fe8ef1c9831e495288cd5cf7b7d41eda1070be2b7",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1129,
+        "second": "1c794d6df6cd5aa0b346c76139bcd25390286648f3a1e039781d3d5b06aedc20"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "d203eb9091eefc0d42cf339fe8ef1c9831e495288cd5cf7b7d41eda1070be2b7",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1129,
+        "second": "1c794d6df6cd5aa0b346c76139bcd25390286648f3a1e039781d3d5b06aedc20"
+      }
+    },
+    {
+      "who": "Fire",
+      "iterations": 750,
+      "seed": 91703,
+      "budgetCopper": 100000000,
+      "priced": 27,
+      "distinctScoredClasses": 20,
+      "old": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "40f67c28c6d4a1b372c7c4e1283d497f744d91cc61fb4542a3bcce1fb45acf4a",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1123,
+        "second": "67a2e14cf4174edfbda29aab4907bd7b59a0ee9702c30c2eb91114dc116769a4"
+      },
+      "classified": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "40f67c28c6d4a1b372c7c4e1283d497f744d91cc61fb4542a3bcce1fb45acf4a",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1137,
+        "second": "d203eb9091eefc0d42cf339fe8ef1c9831e495288cd5cf7b7d41eda1070be2b7"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+          "value": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56"
+        },
+        "peak": "40f67c28c6d4a1b372c7c4e1283d497f744d91cc61fb4542a3bcce1fb45acf4a",
+        "prefer": "c98f0204527237b7c7b487e6d1b9baa14222a63d0ae1093e770b263f6626fc56",
+        "significant": false,
+        "margin": 1137,
+        "second": "d203eb9091eefc0d42cf339fe8ef1c9831e495288cd5cf7b7d41eda1070be2b7"
+      }
+    }
+  ]
+}

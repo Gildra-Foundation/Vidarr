@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "overflow": 0,
+      "errors": [],
+      "finished": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "overflow": 0,
+      "errors": [],
+      "finished": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "overflow": 0,
+      "errors": [],
+      "finished": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "overflow": 0,
+      "errors": [],
+      "finished": true
+    }
+  ],
+  "rejected": {
+    "name": 400,
+    "confirmed": 400,
+    "edition": 400,
+    "duplicate": 400,
+    "account": "[redacted]",
+    "missing": 400,
+    "enchant": 400
+  },
+  "foreign": 404,
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "baselineDps": 557.8302504000453,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 19147
+        },
+        "name": "Ring of Spell Power",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "owned"
+      },
+      {
+        "slot": "Finger2",
+        "item": {
+          "id": 19147
+        },
+        "name": "Ring of Spell Power",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "owned"
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 592.4227164626803,
+    "gain": 34.592466062635026,
+    "gainPerGold": null,
+    "gainStandardError": 0.1102056872181685
+  },
+  "slots": [
+    10,
+    11
+  ],
+  "locations": [
+    "uldaman"
+  ],
+  "mode": "full",
+  "domainExhausted": true,
+  "visited": 16,
+  "domainSize": "16",
+  "scored": 12,
+  "simulationFights": 5250,
+  "inventoryCount": 4,
+  "inventorySkipped": 0,
+  "manualBags": false,
+  "bankImport": true
+}

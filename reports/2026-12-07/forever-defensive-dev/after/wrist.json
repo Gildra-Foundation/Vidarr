@@ -1,0 +1,80 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0a206cf1597e211b25ceb94dc75ff3b18b5a0fb4",
+  "mode": "full",
+  "slots": [
+    5
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 415.14052353397443,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Wrist",
+        "item": {
+          "id": 18375
+        },
+        "name": "Bracers of the Eclipse",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "Prince Tortheldrin",
+            "npcId": 11486,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 423.26045335099155,
+    "gain": 8.119929817017123,
+    "gainPerGold": null,
+    "gainStandardError": 0.7060384898920787
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 290.39961221948107,
+    "dps": 297.05464594788583,
+    "gain": 6.655033728404786,
+    "standardError": 0.5545981772441267,
+    "changes": {
+      "wrist": 18375
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "wrist"
+    ]
+  },
+  "scored": 8,
+  "simulationFights": 6000,
+  "locations": [
+    "dire-maul"
+  ],
+  "domainExhausted": true,
+  "visited": 8,
+  "domainSize": "8"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "asset": "https://dev.wowarcana.com/_next/static/chunks/0bg4kghnm_tr7.js",
+    "status": 200,
+    "bytes": 63252,
+    "sha256": "32a1d04712a47fa101d896e664986a07bb859a2291cf9448ab3b48888ef7c0c9",
+    "matchesImage": true
+  },
+  {
+    "asset": "https://dev.wowarcana.com/_next/static/chunks/0by41ztjcim_k.js",
+    "status": 200,
+    "bytes": 13078,
+    "sha256": "1acc77457c0890ad1e84ada2660464787ffbb07bf6f9c0674f3af0a0797908b8",
+    "matchesImage": true
+  },
+  {
+    "asset": "https://dev.wowarcana.com/_next/static/chunks/2b-5e49vu8znb.js",
+    "status": 200,
+    "bytes": 13041,
+    "sha256": "a303d5d253e96db9870f5c68489d65fdafa63ede31de8bcfd24d28c7ef538979",
+    "matchesImage": true
+  }
+]

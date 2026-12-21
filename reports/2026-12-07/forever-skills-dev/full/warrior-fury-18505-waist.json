@@ -1,0 +1,29 @@
+{
+  "spec": "warrior-fury",
+  "id": 18505,
+  "slot": "waist",
+  "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+  "trial": "38861dc7b978c13604015db676ea0b447d58cb2ff0dbab74a1164ffb0e388909",
+  "row": "aaa61e1dbee5feda443cbdf968472a5fe102bbd0d232eec79e7ee978ef9bfc25",
+  "direct": "676efb72df308bb262d96eb37456a9f67255423ec628f30d66ba899aca59b2ff",
+  "restored": "676efb72df308bb262d96eb37456a9f67255423ec628f30d66ba899aca59b2ff",
+  "removed": "25b865742180082646a4069265f3da0b15a8312d97f73a6aa0ea68d42af60dbc",
+  "skill": {
+    "bonuses": {
+      "Dagger": 1
+    },
+    "main": 300.0,
+    "off": 301.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 2.6683173609698088,
+  "primaryDelta": 0.0
+}

@@ -1,0 +1,673 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 280.2178999832838,
+      "direct": "28fe28eb55a72cc84f18d1e475ba5e045f62bdc35cc0fca4f808bbb807f1c8c0",
+      "probe": "28fe28eb55a72cc84f18d1e475ba5e045f62bdc35cc0fca4f808bbb807f1c8c0",
+      "observed": "28fe28eb55a72cc84f18d1e475ba5e045f62bdc35cc0fca4f808bbb807f1c8c0"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 281.3644780604817,
+      "direct": "f11679f6e7ea27e8e675d38a496b19a5e9bf2ed45e8db133bf74fc6779f884c8",
+      "probe": "f11679f6e7ea27e8e675d38a496b19a5e9bf2ed45e8db133bf74fc6779f884c8",
+      "observed": "f11679f6e7ea27e8e675d38a496b19a5e9bf2ed45e8db133bf74fc6779f884c8"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11628,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "931f7072668214c92cf2be3bdb724acb4e975b08dfcf80a74230a5dba777d59d",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 12
+      },
+      "dps": 257.5509186164996,
+      "direct": "b48d8b9fb62749a3b7600c6cd535c3af1ff7272fcf683ae9f0fe92c4278dbf89",
+      "probe": "b48d8b9fb62749a3b7600c6cd535c3af1ff7272fcf683ae9f0fe92c4278dbf89",
+      "observed": "b48d8b9fb62749a3b7600c6cd535c3af1ff7272fcf683ae9f0fe92c4278dbf89"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11629,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "02e48eb0fe75c28b937ebb61992a92c9f56d2fc600d6328aff1f2b3ee624902c",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "agility": 3,
+        "attackPower": 12
+      },
+      "dps": 265.875047239917,
+      "direct": "b071d58db7765d10424cf821d3989518ea990910d52713af5382d6bb1508c436",
+      "probe": "b071d58db7765d10424cf821d3989518ea990910d52713af5382d6bb1508c436",
+      "observed": "b071d58db7765d10424cf821d3989518ea990910d52713af5382d6bb1508c436"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 282.12886344528,
+      "direct": "c7b014d39100a52922d404941cf12d5735863373337e739e90d76e3bd1f60cf8",
+      "probe": "c7b014d39100a52922d404941cf12d5735863373337e739e90d76e3bd1f60cf8",
+      "observed": "c7b014d39100a52922d404941cf12d5735863373337e739e90d76e3bd1f60cf8"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 283.0103598570883,
+      "direct": "e558b21e65877198fdca56d1f78bffd0bd3a61880fa2d0a471ecf06272abf753",
+      "probe": "e558b21e65877198fdca56d1f78bffd0bd3a61880fa2d0a471ecf06272abf753",
+      "observed": "e558b21e65877198fdca56d1f78bffd0bd3a61880fa2d0a471ecf06272abf753"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18323,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "a30af56fdf35b69d0b63a298a21fad8e28fa204a3d821586f7040f543328c50d",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "stats": {
+        "attackPower": 4,
+        "meleeHit": 1.0,
+        "spellHit": 1.0
+      },
+      "dps": 266.9573343815008,
+      "direct": "156acb535e5fbc4cb6edeaf57a822d1579cf196e8fdd065cb274425423ce39c0",
+      "probe": "156acb535e5fbc4cb6edeaf57a822d1579cf196e8fdd065cb274425423ce39c0",
+      "observed": "156acb535e5fbc4cb6edeaf57a822d1579cf196e8fdd065cb274425423ce39c0"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18502,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "72bc6ce8128c7d7a59a79bf6197a0cf0c5edd6a7e4bad17ffcce8fccb4bee95a",
+      "routes": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "stats": {
+        "stamina": 23,
+        "attackPower": 24,
+        "parry": 1.0
+      },
+      "dps": 282.5110561376791,
+      "direct": "7974105c3bfef034aea94152d1c2cda2eafd8e989727cb2213570ff4e2395d1c",
+      "probe": "7974105c3bfef034aea94152d1c2cda2eafd8e989727cb2213570ff4e2395d1c",
+      "observed": "7974105c3bfef034aea94152d1c2cda2eafd8e989727cb2213570ff4e2395d1c"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18520,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "34c5e329f8309373bf72d0c9901596e37b61f6fde8a913a1a4b05bb21190b8bd",
+      "routes": [
+        [
+          "dire-maul",
+          11501
+        ]
+      ],
+      "stats": {
+        "attackPower": 50,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0
+      },
+      "dps": 286.9254620408832,
+      "direct": "118b21a915b12d73133dedd6dabceebd8663e88d50a75daf5d5179cedf92547e",
+      "probe": "118b21a915b12d73133dedd6dabceebd8663e88d50a75daf5d5179cedf92547e",
+      "observed": "118b21a915b12d73133dedd6dabceebd8663e88d50a75daf5d5179cedf92547e"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "869f619b9a83588d88c2ce9adf2908735907381d35df9d94b59a7b48694fe218",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5
+      },
+      "dps": 283.0471394622829,
+      "direct": "abd6d4bc49c76407357e9abcd9e71cd480d16f5b1d947ac30757adf33111382a",
+      "probe": "abd6d4bc49c76407357e9abcd9e71cd480d16f5b1d947ac30757adf33111382a",
+      "observed": "abd6d4bc49c76407357e9abcd9e71cd480d16f5b1d947ac30757adf33111382a"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "6cb094302b708f36a0852e818adf3a51703d7cbc63c79f715d09a3e4eb959a5e",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 6
+      },
+      "dps": 280.7911890218826,
+      "direct": "4a41c60e2843008507d2e779302cb76d2d731975f60f443a8d0cd06a83dadcdc",
+      "probe": "4a41c60e2843008507d2e779302cb76d2d731975f60f443a8d0cd06a83dadcdc",
+      "observed": "4a41c60e2843008507d2e779302cb76d2d731975f60f443a8d0cd06a83dadcdc"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273033,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "d4d32be0b5d535e85e57141943b5097d6e796db719a21e342282e3ff5c929ed2",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "stats": {
+        "attackPower": 8
+      },
+      "dps": 252.80665470426268,
+      "direct": "62f2dd6f614014624a4ed224b33f89b254bcc61590c818fda821c6b25e02a430",
+      "probe": "62f2dd6f614014624a4ed224b33f89b254bcc61590c818fda821c6b25e02a430",
+      "observed": "62f2dd6f614014624a4ed224b33f89b254bcc61590c818fda821c6b25e02a430"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "27c2aa32e98af6b5c222853e2a27ec7b81d5d9cc596343cb47ca561d75a2c2e6",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 6
+      },
+      "dps": 281.2116971162381,
+      "direct": "591fb1ceec7717459dd8d3209a1b0e2de85dc6f98db9cda9265eba6d3d83e2fe",
+      "probe": "591fb1ceec7717459dd8d3209a1b0e2de85dc6f98db9cda9265eba6d3d83e2fe",
+      "observed": "591fb1ceec7717459dd8d3209a1b0e2de85dc6f98db9cda9265eba6d3d83e2fe"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "b1ecb16d2c394849eb473b5dfed03f7a84c77daed59380335f8930ed19b6c140",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 8
+      },
+      "dps": 280.9822853680821,
+      "direct": "c99e680e001e73b9abc27a14ed80075a47fd0b2b3511fb9f34dfe729f3e631d6",
+      "probe": "c99e680e001e73b9abc27a14ed80075a47fd0b2b3511fb9f34dfe729f3e631d6",
+      "observed": "c99e680e001e73b9abc27a14ed80075a47fd0b2b3511fb9f34dfe729f3e631d6"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 281.7100942585226,
+      "direct": "b0096b9abfc4fc09390bc6e29a090eb45cb1f3332e6dd2f9bdea17b6d13a22a9",
+      "probe": "b0096b9abfc4fc09390bc6e29a090eb45cb1f3332e6dd2f9bdea17b6d13a22a9",
+      "observed": "b0096b9abfc4fc09390bc6e29a090eb45cb1f3332e6dd2f9bdea17b6d13a22a9"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 280.2178999832838,
+      "direct": "c6510971e0439fdcfa233f982681687a61a81c8213979c75ffeec8650ddd7ca9",
+      "probe": "c6510971e0439fdcfa233f982681687a61a81c8213979c75ffeec8650ddd7ca9",
+      "observed": "c6510971e0439fdcfa233f982681687a61a81c8213979c75ffeec8650ddd7ca9"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 282.7977006569785,
+      "direct": "95535e88c583403dd8f09a3e94d181472e9f80daf9177d2416eea6a768b327f9",
+      "probe": "95535e88c583403dd8f09a3e94d181472e9f80daf9177d2416eea6a768b327f9",
+      "observed": "95535e88c583403dd8f09a3e94d181472e9f80daf9177d2416eea6a768b327f9"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11628,
+      "slot": "ranged",
+      "creature": 1,
+      "active": true,
+      "record": "60cc4e78247e0b98122e4dcabab9f6101db07da856099a155a9c1f86ef0bd0d2",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 24
+      },
+      "dps": 258.68226146584254,
+      "direct": "244610f46a5f1e453a9e9be4492e008a025e9cd1dfe77334d9b62038a35da233",
+      "probe": "244610f46a5f1e453a9e9be4492e008a025e9cd1dfe77334d9b62038a35da233",
+      "observed": "244610f46a5f1e453a9e9be4492e008a025e9cd1dfe77334d9b62038a35da233"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 11629,
+      "slot": "ranged",
+      "creature": 1,
+      "active": true,
+      "record": "5b081c8e2afca620d04bb7b837656a8d42e106ea7e565a419655b28c69975942",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "agility": 3,
+        "attackPower": 24
+      },
+      "dps": 267.0645869743064,
+      "direct": "0a6bc429b4d3d2f684c5ab10134930eafea8df4e88c2fb1f60209692dda9115e",
+      "probe": "0a6bc429b4d3d2f684c5ab10134930eafea8df4e88c2fb1f60209692dda9115e",
+      "observed": "0a6bc429b4d3d2f684c5ab10134930eafea8df4e88c2fb1f60209692dda9115e"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 284.9953086382741,
+      "direct": "ff8f2ec836e85bf280b583e24a303de3f77a6cea7af55de762b081b01bc8dcef",
+      "probe": "ff8f2ec836e85bf280b583e24a303de3f77a6cea7af55de762b081b01bc8dcef",
+      "observed": "ff8f2ec836e85bf280b583e24a303de3f77a6cea7af55de762b081b01bc8dcef"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 284.7312460347634,
+      "direct": "55afb2d29058944f6e4a8e73049d34ace736e93f402131ef2a484fe0686470f3",
+      "probe": "55afb2d29058944f6e4a8e73049d34ace736e93f402131ef2a484fe0686470f3",
+      "observed": "55afb2d29058944f6e4a8e73049d34ace736e93f402131ef2a484fe0686470f3"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18323,
+      "slot": "ranged",
+      "creature": 4,
+      "active": true,
+      "record": "ffd181f4861ec3854b0e641d2d50846ff5603656216e71b235ca0921c6a88066",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "stats": {
+        "attackPower": 10,
+        "meleeHit": 1.0,
+        "spellHit": 1.0
+      },
+      "dps": 267.5487480600711,
+      "direct": "73722ec8e2f7fe88e6926bf1ab3c20c5e0d30c41776ef34acf8fa2f48194b54b",
+      "probe": "73722ec8e2f7fe88e6926bf1ab3c20c5e0d30c41776ef34acf8fa2f48194b54b",
+      "observed": "73722ec8e2f7fe88e6926bf1ab3c20c5e0d30c41776ef34acf8fa2f48194b54b"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18502,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "0808437ac9bd13a96547ad6770b0843fa2730e461eb6ae6cb99aaf1b9a9b4472",
+      "routes": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "stats": {
+        "stamina": 23,
+        "attackPower": 60,
+        "parry": 1.0
+      },
+      "dps": 285.9507903692724,
+      "direct": "551752f48aadbda5909dc0295f1f08ffe1fe142a3bb718797e34ed55399def60",
+      "probe": "551752f48aadbda5909dc0295f1f08ffe1fe142a3bb718797e34ed55399def60",
+      "observed": "551752f48aadbda5909dc0295f1f08ffe1fe142a3bb718797e34ed55399def60"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18520,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "02c447011de6c008f37c0d81c59d4ed74f357c7a6b4312f3f6718d8a80c1438b",
+      "routes": [
+        [
+          "dire-maul",
+          11501
+        ]
+      ],
+      "stats": {
+        "attackPower": 83,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0
+      },
+      "dps": 290.10455956610514,
+      "direct": "56ffaa20398334a20df4e450e1a646ad045ff0f6c9bf3c80ff796ead23eebfa9",
+      "probe": "56ffaa20398334a20df4e450e1a646ad045ff0f6c9bf3c80ff796ead23eebfa9",
+      "observed": "56ffaa20398334a20df4e450e1a646ad045ff0f6c9bf3c80ff796ead23eebfa9"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "71ac58997d9fb1947403642078bd2eeead1bb14a5ce1723126a4ac4cd4dcb789",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5,
+        "attackPower": 9
+      },
+      "dps": 283.9085311552643,
+      "direct": "6c077f7d4ac59755d448fff8494ecfa02f71de899d6d35166eb6bc184a7899c0",
+      "probe": "6c077f7d4ac59755d448fff8494ecfa02f71de899d6d35166eb6bc184a7899c0",
+      "observed": "6c077f7d4ac59755d448fff8494ecfa02f71de899d6d35166eb6bc184a7899c0"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "071e08de268d53f9f80032b0ec440b09e4e1cf6b0cbf573beae53c9fe7bb7fb8",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 281.3644780604817,
+      "direct": "f11679f6e7ea27e8e675d38a496b19a5e9bf2ed45e8db133bf74fc6779f884c8",
+      "probe": "f11679f6e7ea27e8e675d38a496b19a5e9bf2ed45e8db133bf74fc6779f884c8",
+      "observed": "f11679f6e7ea27e8e675d38a496b19a5e9bf2ed45e8db133bf74fc6779f884c8"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273033,
+      "slot": "ranged",
+      "creature": 6,
+      "active": true,
+      "record": "ac1189fc47680c5d32520c25360ab9e3204ad7dbf9a6dec6a218d5014bec66f7",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "stats": {
+        "attackPower": 17
+      },
+      "dps": 253.69845390726456,
+      "direct": "942e1560c1abd67ae9dc2994a5374a4502da3b24973d935780d82de20d6d173f",
+      "probe": "942e1560c1abd67ae9dc2994a5374a4502da3b24973d935780d82de20d6d173f",
+      "observed": "942e1560c1abd67ae9dc2994a5374a4502da3b24973d935780d82de20d6d173f"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "62e0ae154f2f15cf1fb1f50de73313317ab1583ea3b30f78e8958511c6137b50",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 12
+      },
+      "dps": 281.78509090400814,
+      "direct": "869b990c237c7bfd3df292a4941e0f6286cd3b433d011e3b8ce54b4ac70c8b34",
+      "probe": "869b990c237c7bfd3df292a4941e0f6286cd3b433d011e3b8ce54b4ac70c8b34",
+      "observed": "869b990c237c7bfd3df292a4941e0f6286cd3b433d011e3b8ce54b4ac70c8b34"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "5c1a2cacafc9f0a31cb9bda68d6ff8da5829d341a7f4443539b2b093d9aecc45",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 17
+      },
+      "dps": 281.84221892598066,
+      "direct": "1fc6914001c0c4c5635d0eb3d843f2af5d6a48ea8172b47983f5f9b28187d01b",
+      "probe": "1fc6914001c0c4c5635d0eb3d843f2af5d6a48ea8172b47983f5f9b28187d01b",
+      "observed": "1fc6914001c0c4c5635d0eb3d843f2af5d6a48ea8172b47983f5f9b28187d01b"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 283.71816142124277,
+      "direct": "66738aa0fb1219a24db3f37ba66cf970ea0df5418c40232dd4e0e0bbb1656f7b",
+      "probe": "66738aa0fb1219a24db3f37ba66cf970ea0df5418c40232dd4e0e0bbb1656f7b",
+      "observed": "66738aa0fb1219a24db3f37ba66cf970ea0df5418c40232dd4e0e0bbb1656f7b"
+    }
+  ]
+}

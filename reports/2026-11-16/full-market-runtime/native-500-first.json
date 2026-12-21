@@ -1,0 +1,44 @@
+{
+  "runs": {
+    "base1": {
+      "seconds": 63.29645964,
+      "CPUSeconds": 115.85833700000002,
+      "battles": 500,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b"
+    },
+    "mask1": {
+      "seconds": 75.185006293,
+      "CPUSeconds": 132.27309699999998,
+      "battles": 500,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b"
+    },
+    "mask2": {
+      "seconds": 63.684560125,
+      "CPUSeconds": 115.54200099999996,
+      "battles": 500,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b"
+    },
+    "base2": {
+      "seconds": 91.01530637200001,
+      "CPUSeconds": 164.527161,
+      "battles": 500,
+      "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b"
+    }
+  },
+  "scope": "500 new candidate battles from the Eversong checkpoint. All four digests agree. Trials overlap host work including sibling SMT activity; these wall times cannot establish a mask speedup.",
+  "baselineWorkerAffinity": [
+    6,
+    7
+  ],
+  "siblingThreads": [
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "snapshot": "eversong-baseline.json"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "race": "RaceOrc",
+    "faction": 2,
+    "slot": 15,
+    "allowed": [
+      9401
+    ],
+    "iterations": 750,
+    "baseline": 212.09815288313627,
+    "dps": 322.19518575631645,
+    "gain": 110.0970328731802,
+    "error": 0.5108195563599447
+  },
+  {
+    "race": "RaceHuman",
+    "faction": 1,
+    "slot": 15,
+    "allowed": [],
+    "iterations": 750,
+    "baseline": 211.9464402637099,
+    "dps": 211.9464402637099,
+    "gain": 0.0,
+    "error": 0.0
+  }
+]

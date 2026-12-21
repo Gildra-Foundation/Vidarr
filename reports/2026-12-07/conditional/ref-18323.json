@@ -1,0 +1,93 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 18323,
+      "slot": "ranged",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 664,
+        "id": 19107
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "e8ea87983b6969a3f96488ba1cfa8f18c3cd6ad9c6c3af2dc9bda24920a289cf",
+      "disabled": "e8ea87983b6969a3f96488ba1cfa8f18c3cd6ad9c6c3af2dc9bda24920a289cf",
+      "active": "e42322fbcacc76c28101acc444679d1094faaa880858cca29d14ea9733e7a6f6",
+      "removed": "e8ea87983b6969a3f96488ba1cfa8f18c3cd6ad9c6c3af2dc9bda24920a289cf",
+      "restored": "7fb98b34a7d11994840916e479388e149941187d1af194c810ddf561db266286",
+      "gain": 1.7719699417945811,
+      "error": 0.0027695171176242745,
+      "different": 750
+    },
+    {
+      "id": 18323,
+      "slot": "ranged",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "id": 18323
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "7615befe928676c7eb4b0161a3c4fb4bd6b9d2f7a10d7c5181d61cdd329e8997",
+      "disabled": "7615befe928676c7eb4b0161a3c4fb4bd6b9d2f7a10d7c5181d61cdd329e8997",
+      "active": "4a1537c52f3593412dfc1202c4250a1adefc5459044c4ec75fd8855f1e8c8316",
+      "removed": "7615befe928676c7eb4b0161a3c4fb4bd6b9d2f7a10d7c5181d61cdd329e8997",
+      "restored": "4a1537c52f3593412dfc1202c4250a1adefc5459044c4ec75fd8855f1e8c8316",
+      "gain": 1.050983745800269,
+      "error": 0.0016736463078895905,
+      "different": 0
+    },
+    {
+      "id": 18323,
+      "slot": "ranged",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "id": 19107
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "2d84fc70e41f1197776393c08dd3aeaabc03e291bcf6b5004f4c5990ee1e3c34",
+      "disabled": "2d84fc70e41f1197776393c08dd3aeaabc03e291bcf6b5004f4c5990ee1e3c34",
+      "active": "d29f527c473a7f59cf2b06d61cb383f7aff1fdaa86987ba0cc0dc1860c2a9e1e",
+      "removed": "2d84fc70e41f1197776393c08dd3aeaabc03e291bcf6b5004f4c5990ee1e3c34",
+      "restored": "d29f527c473a7f59cf2b06d61cb383f7aff1fdaa86987ba0cc0dc1860c2a9e1e",
+      "gain": 1.162749150803714,
+      "error": 0.002696582015826545,
+      "different": 0
+    }
+  ]
+}

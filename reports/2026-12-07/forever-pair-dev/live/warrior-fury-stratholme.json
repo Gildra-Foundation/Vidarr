@@ -1,0 +1,59 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "fbd9347aac0a118bf143a9ecd675a4d6a44c11de",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 338.0530150226229,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 13361
+        },
+        "name": "Skullforge Reaver",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "stratholme",
+            "kind": "dungeon",
+            "zone": "Stratholme",
+            "zoneId": 2017,
+            "boss": "Baron Rivendare",
+            "npcId": 10440,
+            "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 402.29747734347563,
+    "gain": 64.24446232085273,
+    "gainPerGold": null,
+    "gainStandardError": 1.0171187395317824
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 10,
+  "simulationFights": 7500,
+  "locations": [
+    "stratholme"
+  ],
+  "domainExhausted": true,
+  "visited": 19,
+  "domainSize": "19",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

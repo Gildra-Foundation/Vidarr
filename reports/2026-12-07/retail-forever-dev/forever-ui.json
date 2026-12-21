@@ -1,0 +1,66 @@
+[
+  {
+    "lang": "ru",
+    "width": 390,
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "source": "loot",
+    "slots": [
+      1
+    ],
+    "state": "done",
+    "resumed": true,
+    "gain": 0,
+    "changes": 0,
+    "exhaustive": true,
+    "errors": [],
+    "overflow": 0
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "source": "loot",
+    "slots": [
+      1
+    ],
+    "state": "done",
+    "resumed": false,
+    "gain": 0,
+    "changes": 0,
+    "exhaustive": true,
+    "errors": [],
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "source": "loot",
+    "slots": [
+      1
+    ],
+    "state": "done",
+    "resumed": false,
+    "gain": 0,
+    "changes": 0,
+    "exhaustive": true,
+    "errors": [],
+    "overflow": 0
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "source": "loot",
+    "slots": [
+      1
+    ],
+    "state": "done",
+    "resumed": false,
+    "gain": 0,
+    "changes": 0,
+    "exhaustive": true,
+    "errors": [],
+    "overflow": 0
+  }
+]

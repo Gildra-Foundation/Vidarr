@@ -1,0 +1,16 @@
+{
+  "basis": "Synthetic export text using an EU profile, real period API, inventory store and DEV simulation",
+  "week": {
+    "killed": [],
+    "startAt": 1796788800000,
+    "resetAt": "2026-12-16T04:00:00.000Z"
+  },
+  "rows": [
+    {
+      "name": "prior",
+      "exportedAt": 1796736780000,
+      "importedAt": 1796833021695,
+      "rejected": "vault_week_unverified"
+    }
+  ]
+}

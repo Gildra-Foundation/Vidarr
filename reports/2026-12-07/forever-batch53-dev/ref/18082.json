@@ -1,0 +1,27 @@
+{
+  "id": 18082,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "cf18bc2dcaed7218fe37084a862cd5e85618b5333d99752410e20af04441c7de",
+  "request": "c5ae033cf5b255bc3b3528be42f91424d486a8be80a89c972c8fef071d3b0ccc",
+  "sources": [
+    [
+      "zul-farrak",
+      7271
+    ]
+  ],
+  "effects": [
+    1294258
+  ],
+  "samples": 750,
+  "primary": "74b2eb661bcb90a59cf6567ac390bdbf77d05e5ad76223bfe90df6f5fdfe17b3",
+  "stripped": "74b2eb661bcb90a59cf6567ac390bdbf77d05e5ad76223bfe90df6f5fdfe17b3",
+  "primaryDps": 813.6447051741558,
+  "hits": 52783,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

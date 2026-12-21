@@ -1,0 +1,104 @@
+{
+  "smelting": {
+    "empty": "ef330c421e93724068d36bbf7129883fd159d33f3b2733fe473fe193ffde2d87",
+    "blank": "ef330c421e93724068d36bbf7129883fd159d33f3b2733fe473fe193ffde2d87",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "stamina": 7,
+          "spirit": 5,
+          "armor": 76
+        },
+        "scores": "0d0b3d0d2f5873e84baee5557cf10605987f30ba5598b75df1af279ecd4e1d41",
+        "dpsPerUnit": -5.1308268324355275,
+        "standardError": 0.23136321150883185,
+        "identicalFights": 0
+      },
+      "stamina": {
+        "changes": {
+          "stamina": 7
+        },
+        "scores": "ef330c421e93724068d36bbf7129883fd159d33f3b2733fe473fe193ffde2d87",
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      },
+      "spirit": {
+        "changes": {
+          "spirit": 5
+        },
+        "scores": "0d0b3d0d2f5873e84baee5557cf10605987f30ba5598b75df1af279ecd4e1d41",
+        "dpsPerUnit": -5.1308268324355275,
+        "standardError": 0.23136321150883185,
+        "identicalFights": 0
+      },
+      "armor": {
+        "changes": {
+          "armor": 76
+        },
+        "scores": "ef330c421e93724068d36bbf7129883fd159d33f3b2733fe473fe193ffde2d87",
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    }
+  },
+  "revival": {
+    "empty": "44db490c92895e1749bc3a394428784d704928756a2f7e9f29c3211b820d4ad7",
+    "blank": "44db490c92895e1749bc3a394428784d704928756a2f7e9f29c3211b820d4ad7",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "stamina": 9,
+          "intellect": 10,
+          "healingPower": 20,
+          "spellPower": 7,
+          "spellDamageOnly": 7,
+          "spirit": 12,
+          "armor": 52
+        },
+        "scores": "dd9c19789da6b82a6b35f51e2ee320a61ae55884aebbbb6c6b031cc2755c342c",
+        "dpsPerUnit": 6.337527536505519,
+        "standardError": 0.14468511656903574,
+        "identicalFights": 0
+      }
+    }
+  },
+  "threat": {
+    "empty": "8aa4307b695ce0a019983c21e0021329568e85168d6820b1c160993d428ba65c",
+    "blank": "8aa4307b695ce0a019983c21e0021329568e85168d6820b1c160993d428ba65c",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "stamina": 6,
+          "intellect": 15,
+          "armor": 134,
+          "mp5": 2
+        },
+        "scores": "9e78263c1ba0582b7d6d0b32d18be03c8f903fc73bea7c1d2ecd659a4d3677ae",
+        "dpsPerUnit": 5.369742041880074,
+        "standardError": 0.17793549550540308,
+        "identicalFights": 0
+      }
+    }
+  },
+  "movement": {
+    "empty": "aa077d05a650084348b807e3e8afcd0eecdc04673063375f2cd3f3265de7deaa",
+    "blank": "aa077d05a650084348b807e3e8afcd0eecdc04673063375f2cd3f3265de7deaa",
+    "samples": 750,
+    "tests": {
+      "all": {
+        "changes": {
+          "armor": 20
+        },
+        "scores": "aa077d05a650084348b807e3e8afcd0eecdc04673063375f2cd3f3265de7deaa",
+        "dpsPerUnit": 0.0,
+        "standardError": 0.0,
+        "identicalFights": 750
+      }
+    }
+  }
+}

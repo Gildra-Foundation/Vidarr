@@ -1,0 +1,299 @@
+{
+  "scope": "18 Nov Eversong, 10,000 gold. Two cold HTTP runs per seed on two pinned CPUs of a shared host. The 72-lot subset has only finger1 selected, with both worn rings empty for this control. Exact independent comparisons cover all 72 buys plus keeping the slot empty. Four-slot control uses 4 real lots and 16 feasible sets.",
+  "seeds": {
+    "31459": {
+      "control": {
+        "seconds": 171.294910069,
+        "cpuSeconds": 298.026911,
+        "affinity": "2-3",
+        "nativeByTier": {
+          "auction-candidate": 73,
+          "auction-finalist": 73
+        },
+        "cardPrecision": 100,
+        "pendingCards": 0,
+        "winners": {
+          "bestDpsConfirmed": {
+            "lots": [
+              1207258652
+            ],
+            "spentCopper": 100000000,
+            "dps": 165081.70595393374,
+            "delta": 7536.951121754973
+          },
+          "bestValueConfirmed": {
+            "lots": [
+              1206324938
+            ],
+            "spentCopper": 2000000,
+            "dps": 164614.6729894561,
+            "delta": 7069.918157277338
+          }
+        }
+      },
+      "trial": {
+        "seconds": 143.701075354,
+        "cpuSeconds": 255.43964099999997,
+        "affinity": "4-5",
+        "nativeByTier": {
+          "auction-candidate": 5,
+          "auction-finalist": 73
+        },
+        "cardPrecision": 750,
+        "pendingCards": 0,
+        "winners": {
+          "bestDpsConfirmed": {
+            "lots": [
+              1207258652
+            ],
+            "spentCopper": 100000000,
+            "dps": 165081.70595393374,
+            "delta": 7536.951121754973
+          },
+          "bestValueConfirmed": {
+            "lots": [
+              1206324938
+            ],
+            "spentCopper": 2000000,
+            "dps": 164614.6729894561,
+            "delta": 7069.918157277338
+          }
+        }
+      },
+      "matchedIndependentSingleReceipts": 72,
+      "verifiedCardCount": 72
+    },
+    "4862137": {
+      "control": {
+        "seconds": 139.07526179799999,
+        "cpuSeconds": 251.445354,
+        "affinity": "4-5",
+        "nativeByTier": {
+          "auction-candidate": 73,
+          "auction-finalist": 73
+        },
+        "cardPrecision": 100,
+        "pendingCards": 0,
+        "winners": {
+          "bestDpsConfirmed": {
+            "lots": [
+              1207258652
+            ],
+            "spentCopper": 100000000,
+            "dps": 165070.79011151922,
+            "delta": 7683.546125847148
+          },
+          "bestValueConfirmed": {
+            "lots": [
+              1207441943
+            ],
+            "spentCopper": 120000,
+            "dps": 158306.55780605742,
+            "delta": 919.313820385345
+          }
+        }
+      },
+      "trial": {
+        "seconds": 275.00153489400003,
+        "cpuSeconds": 326.55084,
+        "affinity": "2-3",
+        "nativeByTier": {
+          "auction-candidate": 5,
+          "auction-finalist": 73
+        },
+        "cardPrecision": 750,
+        "pendingCards": 0,
+        "winners": {
+          "bestDpsConfirmed": {
+            "lots": [
+              1207258652
+            ],
+            "spentCopper": 100000000,
+            "dps": 165070.79011151922,
+            "delta": 7683.546125847148
+          },
+          "bestValueConfirmed": {
+            "lots": [
+              1207441943
+            ],
+            "spentCopper": 120000,
+            "dps": 158306.55780605742,
+            "delta": 919.313820385345
+          }
+        }
+      },
+      "matchedIndependentSingleReceipts": 72,
+      "verifiedCardCount": 72
+    }
+  },
+  "fourSlots": {
+    "control": {
+      "seconds": 27.654788811,
+      "cpuSeconds": 49.66512099999999,
+      "affinity": "2-3",
+      "nativeByTier": {
+        "auction-candidate": 6,
+        "auction-finalist": 16
+      },
+      "cardPrecision": 100,
+      "pendingCards": 0,
+      "winners": {
+        "bestDpsConfirmed": {
+          "lots": [
+            1205563257
+          ],
+          "spentCopper": 2000000,
+          "dps": 164614.6729894561,
+          "delta": 7069.918157277338
+        },
+        "bestValueConfirmed": {
+          "lots": [
+            1205563257
+          ],
+          "spentCopper": 2000000,
+          "dps": 164614.6729894561,
+          "delta": 7069.918157277338
+        }
+      }
+    },
+    "trial": {
+      "seconds": 51.404180027,
+      "cpuSeconds": 72.190093,
+      "affinity": "2-3",
+      "nativeByTier": {
+        "auction-candidate": 6,
+        "auction-finalist": 16
+      },
+      "cardPrecision": 750,
+      "pendingCards": 0,
+      "winners": {
+        "bestDpsConfirmed": {
+          "lots": [
+            1205563257
+          ],
+          "spentCopper": 2000000,
+          "dps": 164614.6729894561,
+          "delta": 7069.918157277338
+        },
+        "bestValueConfirmed": {
+          "lots": [
+            1205563257
+          ],
+          "spentCopper": 2000000,
+          "dps": 164614.6729894561,
+          "delta": 7069.918157277338
+        }
+      }
+    },
+    "matchedIndependentSingleReceipts": 4,
+    "verifiedCardCount": 4,
+    "verifiedAllPhysicalFinalists": 16
+  },
+  "full16Deadline": {
+    "previous": {
+      "status": "running",
+      "seconds": 120.180672803,
+      "progress": {
+        "phase": "catalog",
+        "completed": 4729,
+        "total": 4729
+      },
+      "completedNativeRowsCaptured": {
+        "auction-candidate": 280
+      }
+    },
+    "trial": {
+      "status": "running",
+      "seconds": 120.006157728,
+      "progress": {
+        "phase": "simulating",
+        "completed": 1,
+        "total": 404
+      },
+      "completedNativeRowsCaptured": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      }
+    }
+  },
+  "commit": "bb82d1def4",
+  "excludedFailedRun": {
+    "case": "first control attempt seed 4862137; successful retry uses identical inputs and seed",
+    "elapsedSeconds": 240.32208517900003,
+    "status": "failed",
+    "error": "plan_timeout",
+    "timedOutRows": 25
+  },
+  "timingNote": "Shared host. The second completed comparison ran the control after the failed attempt. CPU affinity and competing processes differed. No uniform wall speedup follows from these samples.",
+  "packetCapsSameCores": {
+    "scope": "72 ring lots, seed 4862137 on logical CPUs 6 and 7. 25 followed by 12 on a shared host; full 72-receipt native measurement and winner comparison. Includes load-dependent timing.",
+    "control": {
+      "seconds": 119.98935528399998,
+      "cpuSeconds": 225.973754,
+      "affinity": "6-7",
+      "nativeByTier": {
+        "auction-candidate": 5,
+        "auction-finalist": 73
+      },
+      "cardPrecision": 750,
+      "pendingCards": 0,
+      "winners": {
+        "bestDpsConfirmed": {
+          "lots": [
+            1207258652
+          ],
+          "spentCopper": 100000000,
+          "dps": 165070.79011151922,
+          "delta": 7683.546125847148
+        },
+        "bestValueConfirmed": {
+          "lots": [
+            1207441943
+          ],
+          "spentCopper": 120000,
+          "dps": 158306.55780605742,
+          "delta": 919.313820385345
+        }
+      }
+    },
+    "trial": {
+      "seconds": 210.983396667,
+      "cpuSeconds": 276.307461,
+      "affinity": "6-7",
+      "nativeByTier": {
+        "auction-candidate": 5,
+        "auction-finalist": 73
+      },
+      "cardPrecision": 750,
+      "pendingCards": 0,
+      "winners": {
+        "bestDpsConfirmed": {
+          "lots": [
+            1207258652
+          ],
+          "spentCopper": 100000000,
+          "dps": 165070.79011151922,
+          "delta": 7683.546125847148
+        },
+        "bestValueConfirmed": {
+          "lots": [
+            1207441943
+          ],
+          "spentCopper": 120000,
+          "dps": 158306.55780605742,
+          "delta": 919.313820385345
+        }
+      }
+    },
+    "matchedIndependentSingleReceipts": 72,
+    "verifiedCardCount": 72
+  },
+  "verifiedAtRevision": "ce2a91ff62",
+  "localValidation": {
+    "auctionCompletionAndPerformanceTests": 584,
+    "passed": 582,
+    "failed": 0,
+    "optionalBenchmarkSkips": 2,
+    "TypeScript": "passed"
+  }
+}

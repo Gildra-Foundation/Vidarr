@@ -1,0 +1,506 @@
+[
+  {
+    "spec": "druid-balance",
+    "removed": {
+      "enchant": 8218,
+      "id": 19426
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 871.5923065236069,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 872.6570679296955,
+      "gain": 1.0647614060885644,
+      "gainPerGold": null,
+      "gainStandardError": 0.22231840126992664
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "removed": {
+      "enchant": 904,
+      "id": 22340
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1068.6667217844438,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1074.2738632686473,
+      "gain": 5.6071414842035665,
+      "gainPerGold": null,
+      "gainStandardError": 0.22997041971836168
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "mage-fire",
+    "removed": {
+      "enchant": 8218,
+      "id": 22403
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 572.915511132548,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 578.5561817311677,
+      "gain": 5.640670598619749,
+      "gainPerGold": null,
+      "gainStandardError": 0.8011857020557482
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "paladin-retribution",
+    "removed": {
+      "enchant": 8218,
+      "id": 15411
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 948.0143273495867,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 951.2180183666679,
+      "gain": 3.203691017081269,
+      "gainPerGold": null,
+      "gainStandardError": 0.017405437892548975
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "priest-shadow",
+    "removed": {
+      "enchant": 8218,
+      "id": 22403
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 819.9241015951135,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 830.9190257829362,
+      "gain": 10.994924187822676,
+      "gainPerGold": null,
+      "gainStandardError": 0.092786387157193
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "removed": {
+      "enchant": 904,
+      "id": 15411
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 326.4545234106041,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 11933
+          },
+          "name": "Imperial Jewel",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 331.99139231947817,
+      "gain": 5.536868908874055,
+      "gainPerGold": null,
+      "gainStandardError": 0.008870663880476765
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "shaman-elemental",
+    "removed": {
+      "enchant": 8218,
+      "id": 22403
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 826.9429233496273,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 827.9223611053907,
+      "gain": 0.9794377557633425,
+      "gainPerGold": null,
+      "gainStandardError": 0.18447639053954706
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warlock-destruction",
+    "removed": {
+      "enchant": 8218,
+      "id": 22403
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 889.7870251038178,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 897.1771176250327,
+      "gain": 7.3900925212149104,
+      "gainPerGold": null,
+      "gainStandardError": 0.8280270683107186
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "removed": {
+      "enchant": 856,
+      "id": 15411
+    },
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "9b69a71d092532c730a2ad77449b81d32bf290f5",
+    "mode": "full",
+    "slots": [
+      1
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 415.38911911756713,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 11933
+          },
+          "name": "Imperial Jewel",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 421.4866717640124,
+      "gain": 6.097552646445251,
+      "gainPerGold": null,
+      "gainStandardError": 0.01412466571235991
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  }
+]

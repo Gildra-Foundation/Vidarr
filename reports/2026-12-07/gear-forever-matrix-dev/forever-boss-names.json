@@ -1,0 +1,1073 @@
+{
+  "source": "https://nether.wowhead.com/tooltip/npc/{id}?dataEnv=4&locale={0,7}",
+  "rows": [
+    {
+      "id": 639,
+      "en": "Edwin VanCleef",
+      "ru": "Эдвин ван Клиф",
+      "zone": 1581
+    },
+    {
+      "id": 642,
+      "en": "Sneed's Shredder",
+      "ru": "Крошшер Снида",
+      "zone": 1581
+    },
+    {
+      "id": 643,
+      "en": "Sneed",
+      "ru": "Снид",
+      "zone": 1581
+    },
+    {
+      "id": 644,
+      "en": "Rhahk'Zor",
+      "ru": "Рак'Зор",
+      "zone": 1581
+    },
+    {
+      "id": 645,
+      "en": "Cookie",
+      "ru": "Пирожок",
+      "zone": 1581
+    },
+    {
+      "id": 646,
+      "en": "Mr. Smite",
+      "ru": "Мистер Каюк",
+      "zone": 1581
+    },
+    {
+      "id": 647,
+      "en": "Captain Greenskin",
+      "ru": "Капитан Зеленямс",
+      "zone": 1581
+    },
+    {
+      "id": 1663,
+      "en": "Dextren Ward",
+      "ru": "Декстрен Вард",
+      "zone": 717
+    },
+    {
+      "id": 1666,
+      "en": "Kam Deepfury",
+      "ru": "Кам Гневливый",
+      "zone": 717
+    },
+    {
+      "id": 1696,
+      "en": "Targorr the Dread",
+      "ru": "Таргорр Ужасный",
+      "zone": 717
+    },
+    {
+      "id": 1716,
+      "en": "Bazil Thredd",
+      "ru": "Базиль Тредд",
+      "zone": 717
+    },
+    {
+      "id": 1717,
+      "en": "Hamhock",
+      "ru": "Хрупконог",
+      "zone": 717
+    },
+    {
+      "id": 1763,
+      "en": "Gilnid",
+      "ru": "Гилнид",
+      "zone": 1581
+    },
+    {
+      "id": 1853,
+      "en": "Darkmaster Gandling",
+      "ru": "Темный магистр Гандлинг",
+      "zone": 2057
+    },
+    {
+      "id": 2748,
+      "en": "Archaedas",
+      "ru": "Аркедас",
+      "zone": 1337
+    },
+    {
+      "id": 3653,
+      "en": "Kresh",
+      "ru": "Криг",
+      "zone": 718
+    },
+    {
+      "id": 3654,
+      "en": "Mutanus the Devourer",
+      "ru": "Мутанус Пожиратель",
+      "zone": 718
+    },
+    {
+      "id": 3669,
+      "en": "Lord Cobrahn",
+      "ru": "Лорд Кобран",
+      "zone": 718
+    },
+    {
+      "id": 3670,
+      "en": "Lord Pythas",
+      "ru": "Лорд Питонас",
+      "zone": 718
+    },
+    {
+      "id": 3671,
+      "en": "Lady Anacondra",
+      "ru": "Повелительница Анакондра",
+      "zone": 718
+    },
+    {
+      "id": 3673,
+      "en": "Lord Serpentis",
+      "ru": "Лорд Серпентис",
+      "zone": 718
+    },
+    {
+      "id": 3674,
+      "en": "Skum",
+      "ru": "Шкам",
+      "zone": 718
+    },
+    {
+      "id": 3886,
+      "en": "Razorclaw the Butcher",
+      "ru": "Остроклык Мясник",
+      "zone": 209
+    },
+    {
+      "id": 3887,
+      "en": "Baron Silverlaine",
+      "ru": "Барон Сребролен",
+      "zone": 209
+    },
+    {
+      "id": 3914,
+      "en": "Rethilgore",
+      "ru": "Ретилгор",
+      "zone": 209
+    },
+    {
+      "id": 3927,
+      "en": "Wolf Master Nandos",
+      "ru": "Командир воргенов Нандос",
+      "zone": 209
+    },
+    {
+      "id": 3974,
+      "en": "Houndmaster Loksey",
+      "ru": "Псарь Локси",
+      "zone": 796
+    },
+    {
+      "id": 3975,
+      "en": "Herod",
+      "ru": "Герод",
+      "zone": 796
+    },
+    {
+      "id": 3976,
+      "en": "Scarlet Commander Mograine",
+      "ru": "Командир Могрейн из Алого ордена",
+      "zone": 796
+    },
+    {
+      "id": 3977,
+      "en": "High Inquisitor Whitemane",
+      "ru": "Верховный инквизитор Вайтмейн",
+      "zone": 796
+    },
+    {
+      "id": 3983,
+      "en": "Interrogator Vishas",
+      "ru": "Дознаватель Вишас",
+      "zone": 796
+    },
+    {
+      "id": 4274,
+      "en": "Fenrus the Devourer",
+      "ru": "Фенрус Пожиратель",
+      "zone": 209
+    },
+    {
+      "id": 4275,
+      "en": "Archmage Arugal",
+      "ru": "Верховный маг Аругал",
+      "zone": 209
+    },
+    {
+      "id": 4278,
+      "en": "Commander Springvale",
+      "ru": "Командир Ручьедол",
+      "zone": 209
+    },
+    {
+      "id": 4279,
+      "en": "Odo the Blindwatcher",
+      "ru": "Одо Слепой Страж",
+      "zone": 209
+    },
+    {
+      "id": 4420,
+      "en": "Overlord Ramtusk",
+      "ru": "Властитель Таранный Клык",
+      "zone": 491
+    },
+    {
+      "id": 4421,
+      "en": "Charlga Razorflank",
+      "ru": "Чарлга Остробок",
+      "zone": 491
+    },
+    {
+      "id": 4422,
+      "en": "Agathelos the Raging",
+      "ru": "Агателос Свирепый",
+      "zone": 491
+    },
+    {
+      "id": 4424,
+      "en": "Aggem Thorncurse",
+      "ru": "Аггем Терновое Проклятие",
+      "zone": 491
+    },
+    {
+      "id": 4428,
+      "en": "Death Speaker Jargba",
+      "ru": "Вестник смерти Джаргба",
+      "zone": 491
+    },
+    {
+      "id": 4542,
+      "en": "High Inquisitor Fairbanks",
+      "ru": "Верховный инквизитор Фэйрбанкс",
+      "zone": 796
+    },
+    {
+      "id": 4543,
+      "en": "Bloodmage Thalnos",
+      "ru": "Волшебник Крови Талнос",
+      "zone": 796
+    },
+    {
+      "id": 4829,
+      "en": "Aku'mai",
+      "ru": "Аку'май",
+      "zone": 719
+    },
+    {
+      "id": 4830,
+      "en": "Old Serra'kis",
+      "ru": "Старина Серракис",
+      "zone": 719
+    },
+    {
+      "id": 4831,
+      "en": "Lady Sarevess",
+      "ru": "Леди Саревесс",
+      "zone": 719
+    },
+    {
+      "id": 4832,
+      "en": "Twilight Lord Kelris",
+      "ru": "Повелитель сумрака Келрис",
+      "zone": 719
+    },
+    {
+      "id": 4854,
+      "en": "Grimlok",
+      "ru": "Гримлок",
+      "zone": 1337
+    },
+    {
+      "id": 4887,
+      "en": "Ghamoo-ra",
+      "ru": "Гхаму-ра",
+      "zone": 719
+    },
+    {
+      "id": 5709,
+      "en": "Shade of Eranikus",
+      "ru": "Тень Эраникуса",
+      "zone": 1477
+    },
+    {
+      "id": 5710,
+      "en": "Jammal'an the Prophet",
+      "ru": "Джаммал'ан Пророк",
+      "zone": 1477
+    },
+    {
+      "id": 5711,
+      "en": "Ogom the Wretched",
+      "ru": "Огом Презренный",
+      "zone": 1477
+    },
+    {
+      "id": 5719,
+      "en": "Morphaz",
+      "ru": "Морфаз",
+      "zone": 1477
+    },
+    {
+      "id": 5720,
+      "en": "Weaver",
+      "ru": "Ткачик",
+      "zone": 1477
+    },
+    {
+      "id": 5721,
+      "en": "Dreamscythe",
+      "ru": "Жнец Снов",
+      "zone": 1477
+    },
+    {
+      "id": 5722,
+      "en": "Hazzas",
+      "ru": "Хаззас",
+      "zone": 1477
+    },
+    {
+      "id": 5775,
+      "en": "Verdan the Everliving",
+      "ru": "Вердан Бессмертный",
+      "zone": 718
+    },
+    {
+      "id": 6168,
+      "en": "Roogug",
+      "ru": "Ругуг",
+      "zone": 491
+    },
+    {
+      "id": 6229,
+      "en": "Crowd Pummeler 9-60",
+      "ru": "Толпогон 9-60",
+      "zone": 721
+    },
+    {
+      "id": 6235,
+      "en": "Electrocutioner 6000",
+      "ru": "Электрошокер 6000",
+      "zone": 721
+    },
+    {
+      "id": 6243,
+      "en": "Gelihast",
+      "ru": "Гелихаст",
+      "zone": 719
+    },
+    {
+      "id": 6487,
+      "en": "Arcanist Doan",
+      "ru": "Чародей Доан",
+      "zone": 796
+    },
+    {
+      "id": 6906,
+      "en": "Baelog",
+      "ru": "Бейлог",
+      "zone": 1337
+    },
+    {
+      "id": 6907,
+      "en": "Eric \"The Swift\"",
+      "ru": "Эрик \"Быстрый\"",
+      "zone": 1337
+    },
+    {
+      "id": 6908,
+      "en": "Olaf",
+      "ru": "Олаф",
+      "zone": 1337
+    },
+    {
+      "id": 7023,
+      "en": "Obsidian Sentinel",
+      "ru": "Обсидиановый часовой",
+      "zone": 1337
+    },
+    {
+      "id": 7079,
+      "en": "Viscous Fallout",
+      "ru": "Липкая муть",
+      "zone": 721
+    },
+    {
+      "id": 7206,
+      "en": "Ancient Stone Keeper",
+      "ru": "Древний Хранитель Камня",
+      "zone": 1337
+    },
+    {
+      "id": 7228,
+      "en": "Ironaya",
+      "ru": "Иронайа",
+      "zone": 1337
+    },
+    {
+      "id": 7267,
+      "en": "Chief Ukorz Sandscalp",
+      "ru": "Вождь Укорз Песчаная Плешь",
+      "zone": 1176
+    },
+    {
+      "id": 7271,
+      "en": "Witch Doctor Zum'rah",
+      "ru": "Знахарь Зум'рах",
+      "zone": 1176
+    },
+    {
+      "id": 7272,
+      "en": "Theka the Martyr",
+      "ru": "Тека Мученик",
+      "zone": 1176
+    },
+    {
+      "id": 7273,
+      "en": "Gahz'rilla",
+      "ru": "Газ'рилла",
+      "zone": 1176
+    },
+    {
+      "id": 7275,
+      "en": "Shadowpriest Sezz'ziz",
+      "ru": "Темный жрец Шезз'зиз",
+      "zone": 1176
+    },
+    {
+      "id": 7291,
+      "en": "Galgann Firehammer",
+      "ru": "Галганн Огнемолот",
+      "zone": 1337
+    },
+    {
+      "id": 7354,
+      "en": "Ragglesnout",
+      "ru": "Круглорыл",
+      "zone": 722
+    },
+    {
+      "id": 7355,
+      "en": "Tuten'kash",
+      "ru": "Тутен'каш",
+      "zone": 722
+    },
+    {
+      "id": 7356,
+      "en": "Plaguemaw the Rotting",
+      "ru": "Чумобрюх Гнилой",
+      "zone": 722
+    },
+    {
+      "id": 7357,
+      "en": "Mordresh Fire Eye",
+      "ru": "Мордреш Огненный Глаз",
+      "zone": 722
+    },
+    {
+      "id": 7358,
+      "en": "Amnennar the Coldbringer",
+      "ru": "Амненнар Хладовей",
+      "zone": 722
+    },
+    {
+      "id": 7361,
+      "en": "Grubbis",
+      "ru": "Грязнюк",
+      "zone": 721
+    },
+    {
+      "id": 7795,
+      "en": "Hydromancer Velratha",
+      "ru": "Гидромант Велрата",
+      "zone": 1176
+    },
+    {
+      "id": 7796,
+      "en": "Nekrum Gutchewer",
+      "ru": "Некрум Кишкожуй",
+      "zone": 1176
+    },
+    {
+      "id": 7800,
+      "en": "Mekgineer Thermaplugg",
+      "ru": "Мекжинер Термоштепсель",
+      "zone": 721
+    },
+    {
+      "id": 8127,
+      "en": "Antu'sul",
+      "ru": "Анту'сул",
+      "zone": 1176
+    },
+    {
+      "id": 8443,
+      "en": "Avatar of Hakkar",
+      "ru": "Аватара Хаккара",
+      "zone": 1477
+    },
+    {
+      "id": 8567,
+      "en": "Glutton",
+      "ru": "Обжора",
+      "zone": 722
+    },
+    {
+      "id": 8580,
+      "en": "Atal'alarion",
+      "ru": "Атал'аларион",
+      "zone": 1477
+    },
+    {
+      "id": 8929,
+      "en": "Princess Moira Bronzebeard",
+      "ru": "Принцесса Мойра Бронзобород",
+      "zone": 1584
+    },
+    {
+      "id": 8983,
+      "en": "Golem Lord Argelmach",
+      "ru": "Повелитель големов Аргелмах",
+      "zone": 1584
+    },
+    {
+      "id": 9016,
+      "en": "Bael'Gar",
+      "ru": "Бейл'Гор",
+      "zone": 1584
+    },
+    {
+      "id": 9018,
+      "en": "High Interrogator Gerstahn",
+      "ru": "Верховный дознаватель Герштан",
+      "zone": 1584
+    },
+    {
+      "id": 9019,
+      "en": "Emperor Dagran Thaurissan",
+      "ru": "Император Дагран Тауриссан",
+      "zone": 1584
+    },
+    {
+      "id": 9024,
+      "en": "Pyromancer Loregrain",
+      "ru": "Пироман Зерно Мудрости",
+      "zone": 1584
+    },
+    {
+      "id": 9025,
+      "en": "Lord Roccor",
+      "ru": "Лорд Роккор",
+      "zone": 1584
+    },
+    {
+      "id": 9027,
+      "en": "Gorosh the Dervish",
+      "ru": "Горош Дервиш",
+      "zone": 1584
+    },
+    {
+      "id": 9028,
+      "en": "Grizzle",
+      "ru": "Гриззл",
+      "zone": 1584
+    },
+    {
+      "id": 9029,
+      "en": "Eviscerator",
+      "ru": "Потрошитель",
+      "zone": 1584
+    },
+    {
+      "id": 9030,
+      "en": "Ok'thor the Breaker",
+      "ru": "Ок'тор Разрушитель",
+      "zone": 1584
+    },
+    {
+      "id": 9031,
+      "en": "Anub'shiah",
+      "ru": "Ануб'шиа",
+      "zone": 1584
+    },
+    {
+      "id": 9032,
+      "en": "Hedrum the Creeper",
+      "ru": "Хедрум Ползун",
+      "zone": 1584
+    },
+    {
+      "id": 9033,
+      "en": "General Angerforge",
+      "ru": "Генерал Кузня Гнева",
+      "zone": 1584
+    },
+    {
+      "id": 9041,
+      "en": "Warder Stilgiss",
+      "ru": "Тюремщик Стилгисс",
+      "zone": 1584
+    },
+    {
+      "id": 9042,
+      "en": "Verek",
+      "ru": "Верек",
+      "zone": 1584
+    },
+    {
+      "id": 9056,
+      "en": "Fineous Darkvire",
+      "ru": "Точень Темнострой",
+      "zone": 1584
+    },
+    {
+      "id": 9156,
+      "en": "Ambassador Flamelash",
+      "ru": "Посол Огнехлыст",
+      "zone": 1584
+    },
+    {
+      "id": 9196,
+      "en": "Highlord Omokk",
+      "ru": "Вождь Омокк",
+      "zone": 1583
+    },
+    {
+      "id": 9236,
+      "en": "Shadow Hunter Vosh'gajin",
+      "ru": "Темная охотница Вос'гаджин",
+      "zone": 1583
+    },
+    {
+      "id": 9237,
+      "en": "War Master Voone",
+      "ru": "Воевода Вун",
+      "zone": 1583
+    },
+    {
+      "id": 9319,
+      "en": "Houndmaster Grebmar",
+      "ru": "Псарь Гребмар",
+      "zone": 1584
+    },
+    {
+      "id": 9476,
+      "en": "Watchman Doomgrip",
+      "ru": "Сторож Хватка Смерти",
+      "zone": 1584
+    },
+    {
+      "id": 9502,
+      "en": "Phalanx",
+      "ru": "Фаланкс",
+      "zone": 1584
+    },
+    {
+      "id": 9568,
+      "en": "Overlord Wyrmthalak",
+      "ru": "Властитель Змейталак",
+      "zone": 1583
+    },
+    {
+      "id": 9736,
+      "en": "Quartermaster Zigris",
+      "ru": "Интендант Зигрис",
+      "zone": 1583
+    },
+    {
+      "id": 9816,
+      "en": "Pyroguard Emberseer",
+      "ru": "Пиростраж Созерцатель Углей",
+      "zone": 1583
+    },
+    {
+      "id": 9938,
+      "en": "Magmus",
+      "ru": "Магмус",
+      "zone": 1584
+    },
+    {
+      "id": 10220,
+      "en": "Halycon",
+      "ru": "Халикон",
+      "zone": 1583
+    },
+    {
+      "id": 10268,
+      "en": "Gizrul the Slavener",
+      "ru": "Гизрул Поработитель",
+      "zone": 1583
+    },
+    {
+      "id": 10363,
+      "en": "General Drakkisath",
+      "ru": "Генерал Драккисат",
+      "zone": 1583
+    },
+    {
+      "id": 10429,
+      "en": "Warchief Rend Blackhand",
+      "ru": "Вождь Ренд Чернорук",
+      "zone": 1583
+    },
+    {
+      "id": 10430,
+      "en": "The Beast",
+      "ru": "Зверь",
+      "zone": 1583
+    },
+    {
+      "id": 10432,
+      "en": "Vectus",
+      "ru": "Вектус",
+      "zone": 2057
+    },
+    {
+      "id": 10433,
+      "en": "Marduk Blackpool",
+      "ru": "Мардук Блэкпул",
+      "zone": 2057
+    },
+    {
+      "id": 10435,
+      "en": "Magistrate Barthilas",
+      "ru": "Мировой судья Бартилас",
+      "zone": 2017
+    },
+    {
+      "id": 10436,
+      "en": "Baroness Anastari",
+      "ru": "Баронесса Анастари",
+      "zone": 2017
+    },
+    {
+      "id": 10437,
+      "en": "Nerub'enkan",
+      "ru": "Неруб'энкан",
+      "zone": 2017
+    },
+    {
+      "id": 10438,
+      "en": "Maleki the Pallid",
+      "ru": "Малекай Бледный",
+      "zone": 2017
+    },
+    {
+      "id": 10439,
+      "en": "Ramstein the Gorger",
+      "ru": "Рамштайн Ненасытный",
+      "zone": 2017
+    },
+    {
+      "id": 10440,
+      "en": "Baron Rivendare",
+      "ru": "Барон Ривендер",
+      "zone": 2017
+    },
+    {
+      "id": 10502,
+      "en": "Lady Illucia Barov",
+      "ru": "Леди Иллюсия Баров",
+      "zone": 2057
+    },
+    {
+      "id": 10503,
+      "en": "Jandice Barov",
+      "ru": "Джандис Баров",
+      "zone": 2057
+    },
+    {
+      "id": 10504,
+      "en": "Lord Alexei Barov",
+      "ru": "Лорд Алексей Баров",
+      "zone": 2057
+    },
+    {
+      "id": 10505,
+      "en": "Instructor Malicia",
+      "ru": "Инструктор Коварница",
+      "zone": 2057
+    },
+    {
+      "id": 10506,
+      "en": "Kirtonos the Herald",
+      "ru": "Киртонос Глашатай",
+      "zone": 2057
+    },
+    {
+      "id": 10507,
+      "en": "The Ravenian",
+      "ru": "Равениан",
+      "zone": 2057
+    },
+    {
+      "id": 10508,
+      "en": "Ras Frostwhisper",
+      "ru": "Рас Снегошепот",
+      "zone": 2057
+    },
+    {
+      "id": 10516,
+      "en": "The Unforgiven",
+      "ru": "Непрощенный",
+      "zone": 2017
+    },
+    {
+      "id": 10584,
+      "en": "Urok Doomhowl",
+      "ru": "Аррок Смертный Вопль",
+      "zone": 1583
+    },
+    {
+      "id": 10596,
+      "en": "Mother Smolderweb",
+      "ru": "Мать Дымная Паутина",
+      "zone": 1583
+    },
+    {
+      "id": 10808,
+      "en": "Timmy the Cruel",
+      "ru": "Тайлер",
+      "zone": 2017
+    },
+    {
+      "id": 10811,
+      "en": "Archivist Galford",
+      "ru": "Архивариус Галфорд",
+      "zone": 2017
+    },
+    {
+      "id": 10901,
+      "en": "Lorekeeper Polkelt",
+      "ru": "Сказитель Полкелт",
+      "zone": 2057
+    },
+    {
+      "id": 10997,
+      "en": "Cannon Master Willey",
+      "ru": "Мастер-канонир Вилли",
+      "zone": 2017
+    },
+    {
+      "id": 11032,
+      "en": "Malor the Zealous",
+      "ru": "Малор Ревностный",
+      "zone": 2017
+    },
+    {
+      "id": 11058,
+      "en": "Ezra Grimm",
+      "ru": "Эзра Гримм",
+      "zone": 2017
+    },
+    {
+      "id": 11120,
+      "en": "Crimson Hammersmith",
+      "ru": "Молотобоец из Багрового Легиона",
+      "zone": 2017
+    },
+    {
+      "id": 11143,
+      "en": "Postmaster Malown",
+      "ru": "Почтальон Мэлоун",
+      "zone": 2017
+    },
+    {
+      "id": 11261,
+      "en": "Doctor Theolen Krastinov",
+      "ru": "Доктор Теолен Крастинов",
+      "zone": 2057
+    },
+    {
+      "id": 11486,
+      "en": "Prince Tortheldrin",
+      "ru": "Принц Тортелдрин",
+      "zone": 2557
+    },
+    {
+      "id": 11487,
+      "en": "Magister Kalendris",
+      "ru": "Магистр Календрис",
+      "zone": 2557
+    },
+    {
+      "id": 11488,
+      "en": "Illyanna Ravenoak",
+      "ru": "Иллиана Воронья Ольха",
+      "zone": 2557
+    },
+    {
+      "id": 11489,
+      "en": "Tendris Warpwood",
+      "ru": "Тендрис Криводрев",
+      "zone": 2557
+    },
+    {
+      "id": 11490,
+      "en": "Zevrim Thornhoof",
+      "ru": "Зеврим Терновое Копыто",
+      "zone": 2557
+    },
+    {
+      "id": 11492,
+      "en": "Alzzin the Wildshaper",
+      "ru": "Алззин Перевертень",
+      "zone": 2557
+    },
+    {
+      "id": 11496,
+      "en": "Immol'thar",
+      "ru": "Бессмер'тер",
+      "zone": 2557
+    },
+    {
+      "id": 11501,
+      "en": "King Gordok",
+      "ru": "Король Гордок",
+      "zone": 2557
+    },
+    {
+      "id": 11517,
+      "en": "Oggleflint",
+      "ru": "Огглфлинт",
+      "zone": 2437
+    },
+    {
+      "id": 11518,
+      "en": "Jergosh the Invoker",
+      "ru": "Жергош Призыватель Духов",
+      "zone": 2437
+    },
+    {
+      "id": 11519,
+      "en": "Bazzalan",
+      "ru": "Баззалан",
+      "zone": 2437
+    },
+    {
+      "id": 11520,
+      "en": "Taragaman the Hungerer",
+      "ru": "Тарагаман Ненасытный",
+      "zone": 2437
+    },
+    {
+      "id": 11622,
+      "en": "Rattlegore",
+      "ru": "Громоклин",
+      "zone": 2057
+    },
+    {
+      "id": 12201,
+      "en": "Princess Theradras",
+      "ru": "Принцесса Терадрас",
+      "zone": 2100
+    },
+    {
+      "id": 12203,
+      "en": "Landslide",
+      "ru": "Сель",
+      "zone": 2100
+    },
+    {
+      "id": 12225,
+      "en": "Celebras the Cursed",
+      "ru": "Селебрас Проклятый",
+      "zone": 2100
+    },
+    {
+      "id": 12236,
+      "en": "Lord Vyletongue",
+      "ru": "Лорд Злоязыкий",
+      "zone": 2100
+    },
+    {
+      "id": 12258,
+      "en": "Razorlash",
+      "ru": "Бритвохлест",
+      "zone": 2100
+    },
+    {
+      "id": 12902,
+      "en": "Lorgus Jett",
+      "ru": "Лоргус Джетт",
+      "zone": 719
+    },
+    {
+      "id": 13280,
+      "en": "Hydrospawn",
+      "ru": "Гидротварь",
+      "zone": 2557
+    },
+    {
+      "id": 13282,
+      "en": "Noxxion",
+      "ru": "Ноксион",
+      "zone": 2100
+    },
+    {
+      "id": 13596,
+      "en": "Rotgrip",
+      "ru": "Гнилопасть",
+      "zone": 2100
+    },
+    {
+      "id": 13601,
+      "en": "Tinkerer Gizlock",
+      "ru": "Ремонтник Гизлок",
+      "zone": 2100
+    },
+    {
+      "id": 14321,
+      "en": "Guard Fengus",
+      "ru": "Стражник Фенгус",
+      "zone": 2557
+    },
+    {
+      "id": 14322,
+      "en": "Stomper Kreeg",
+      "ru": "Топотун Криг",
+      "zone": 2557
+    },
+    {
+      "id": 14323,
+      "en": "Guard Slip'kik",
+      "ru": "Стражник Слип'кик",
+      "zone": 2557
+    },
+    {
+      "id": 14325,
+      "en": "Captain Kromcrush",
+      "ru": "Капитан Давигром",
+      "zone": 2557
+    },
+    {
+      "id": 14326,
+      "en": "Guard Mol'dar",
+      "ru": "Стражник Мол'дар",
+      "zone": 2557
+    },
+    {
+      "id": 14327,
+      "en": "Lethtendris",
+      "ru": "Лефтендрис",
+      "zone": 2557
+    },
+    {
+      "id": 14349,
+      "en": "Pimgib",
+      "ru": "Пимгиб",
+      "zone": 2557
+    },
+    {
+      "id": 16118,
+      "en": "Kormok",
+      "ru": "Кормок",
+      "zone": 2057
+    }
+  ]
+}

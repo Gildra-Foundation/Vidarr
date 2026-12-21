@@ -1,0 +1,122 @@
+[
+  {
+    "spec": "druid-balance",
+    "family": 0,
+    "request": "ef4bb1d7d62d275ae50063416e82d9d521f17b2b3c82d6e4a3f161f1eafe2978",
+    "full": "81d75c9b327c02c17b5e652e863c345be0fc3e526922e4685f851a2a47d3ff41",
+    "stripped": "81d75c9b327c02c17b5e652e863c345be0fc3e526922e4685f851a2a47d3ff41",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "druid-balance",
+    "family": 7,
+    "request": "3f9d99857f12b25488c4fe3149f8eb727c2c6c56bd7142cef1b12f261347440f",
+    "full": "bbece7b808dc6316f03dc756791ade68d43e1518e98538a5681671679c04c422",
+    "stripped": "81d75c9b327c02c17b5e652e863c345be0fc3e526922e4685f851a2a47d3ff41",
+    "dpsPerUnit": 1.9565978451981865,
+    "standardError": 1.8476933995234852,
+    "identicalFights": 0
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "family": 0,
+    "request": "1b9f751cdbe3a4268ea34707e157aaf30a937d29129e455ee9e84244a31e12fb",
+    "full": "2a47479eb55f7cf430978adcd46844ee1779ac2411814eaa4b5e31dc521c4823",
+    "stripped": "2a47479eb55f7cf430978adcd46844ee1779ac2411814eaa4b5e31dc521c4823",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "family": 7,
+    "request": "63f3beade5e2b5ca43b1d8979fc6e515a8a23989b0d205929df65687f53aeb6d",
+    "full": "700d98c4780fd083ca21e4eb3c00e79bf5f70fb223a5a673ee0ae1a74c20164a",
+    "stripped": "2a47479eb55f7cf430978adcd46844ee1779ac2411814eaa4b5e31dc521c4823",
+    "dpsPerUnit": 4.2726969873629805,
+    "standardError": 0.12108740801504489,
+    "identicalFights": 0
+  },
+  {
+    "spec": "paladin-retribution",
+    "family": 0,
+    "request": "314fcf8c076e630551a4164c80f6db5266f65a6ec0c0465dcfa8c6a071313450",
+    "full": "ff7326fa1fa40a3696cfc459bacca12d4486b7ddd375908bc9520248a93981b0",
+    "stripped": "ff7326fa1fa40a3696cfc459bacca12d4486b7ddd375908bc9520248a93981b0",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "paladin-retribution",
+    "family": 7,
+    "request": "e84b425f53b053a31dc58e20207dfa3ebc5ebb7513ac52c096fefbf841bb87b1",
+    "full": "58a39f3ed77728f725a34c4021867766bab106bd912bc1dc9ad14f98f93358b4",
+    "stripped": "ff7326fa1fa40a3696cfc459bacca12d4486b7ddd375908bc9520248a93981b0",
+    "dpsPerUnit": 6.7834839039231225,
+    "standardError": 0.3122949687320823,
+    "identicalFights": 0
+  },
+  {
+    "spec": "rogue-combat",
+    "family": 0,
+    "request": "23ca60f46d56bbc5180d42d4215e639095cd27bb768ff00f920ec23fa9d6a54a",
+    "full": "be166675413995f081c92f4db7716ed2e6716084e278e9e96b6b7bc1108662fe",
+    "stripped": "be166675413995f081c92f4db7716ed2e6716084e278e9e96b6b7bc1108662fe",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "rogue-combat",
+    "family": 7,
+    "request": "32a85a3860b5a5d8f94df33c1be0fb5da949ff8280bdc9a1d90bb2df88ef6804",
+    "full": "ce3c83b3a01410fff26d330850432b0830a7c57c53054fcb5a015406571ef20f",
+    "stripped": "be166675413995f081c92f4db7716ed2e6716084e278e9e96b6b7bc1108662fe",
+    "dpsPerUnit": 6.842295573414162,
+    "standardError": 0.0613966155149219,
+    "identicalFights": 0
+  },
+  {
+    "spec": "shaman-elemental",
+    "family": 0,
+    "request": "57813f6e875f19579069ec885a12ca3a7c9337260330dd8677c88c28bb1c7bf1",
+    "full": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+    "stripped": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "shaman-elemental",
+    "family": 7,
+    "request": "ed4031755f3642f0269804a6fa8f1aeaecfb70351cf1e1a38e73468bbfde4149",
+    "full": "4983060ecc989aa024c4e72c475b3202d414e2a8589ebc36032ce448144994cb",
+    "stripped": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+    "dpsPerUnit": 4.482859790755891,
+    "standardError": 1.552874541462027,
+    "identicalFights": 0
+  },
+  {
+    "spec": "warrior-fury",
+    "family": 0,
+    "request": "2e2f6837161db73431240627b58a5bffa6ed356a1aea06673002c06bd629810d",
+    "full": "aef37b25bc015816dd0a6969d56c16c3f818faecd2d16cead9510af0930947a2",
+    "stripped": "aef37b25bc015816dd0a6969d56c16c3f818faecd2d16cead9510af0930947a2",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "warrior-fury",
+    "family": 7,
+    "request": "c1b1f0bc4ce1a7e044597086df36bbe322827d3fbb3e294ee3723bae72a40653",
+    "full": "b181cc69934a9c29a6dca6be7379d5fc6ff840771a8ad6004291efb5dfa6b0ad",
+    "stripped": "aef37b25bc015816dd0a6969d56c16c3f818faecd2d16cead9510af0930947a2",
+    "dpsPerUnit": 5.329281688029244,
+    "standardError": 0.07078739883865877,
+    "identicalFights": 0
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "50b18ebb1abeb6088267780977bef2bb0f72dd84",
+  "mode": "full",
+  "slots": [
+    10
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 816.2728996291895,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 6693
+        },
+        "name": "Agamaggan's Clutch",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "razorfen-kraul",
+            "kind": "dungeon",
+            "zone": "Razorfen Kraul",
+            "zoneId": 491,
+            "boss": "Charlga Razorflank",
+            "npcId": 4421,
+            "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-kraul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 816.4836237269693,
+    "gain": 0.21072409777980283,
+    "gainPerGold": null,
+    "gainStandardError": 0.06341208140562161
+  },
+  "native": {
+    "unmodeledUtilitySpell": 1293199,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 403.93402246437444,
+    "dps": 404.3219798290702,
+    "gain": 0.38795736469575703,
+    "standardError": 0.03680169128555307,
+    "changes": {
+      "finger1": 6693
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger1"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "razorfen-kraul"
+  ],
+  "domainExhausted": true
+}

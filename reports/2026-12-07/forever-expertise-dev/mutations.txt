@@ -1,0 +1,20 @@
+REJECT rank ('zones', 'blackmaw-hold', 'winner') Changed evidence: rank.json
+REJECT results ('rows', 0, 'full') Changed evidence: results.json
+REJECT seeds/13163 ('rows', 0, 'seed') Changed evidence: 13163.json
+REJECT seeds/18392 ('samples',) Changed evidence: 18392.json
+REJECT seeds/280059 ('dpsPerUnit',) Changed evidence: 280059.json
+REJECT table ('rows', 0, 'attempts') Changed evidence: table.json
+REJECT table ('rows', 1, 'rating') Changed evidence: table.json
+REJECT before ('revision',) Changed evidence: before.json
+REJECT preview ('blackmaw-hold', 'gain') Changed evidence: preview.json
+REJECT replay ('blackrock-spire', 'iterations') Different direct replay
+REJECT before-after ('bestDps', 'changes', 0, 'oldItem', 'id') Unexpected ranking or search domain
+REJECT spire-after ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Unexpected ranking or search domain
+REJECT spire-after ('scored',) Unexpected ranking or search domain
+REJECT before-after ('slots', 0) Unexpected ranking or search domain
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-expertise-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-expertise-dev (0, 'rows', 1, 'overflow') Bad UI evidence
+REJECT ui/forever-expertise-dev (0, 'rows', 0, 'bosses', 0) Bad UI evidence
+REJECT ui/forever-expertise-dev (1, 'rows', 2, 'clipped') Bad UI evidence
+REJECT ui/forever-expertise-dev (1, 'rows', 1, 'profileCaveat') Bad UI evidence

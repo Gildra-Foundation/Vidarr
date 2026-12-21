@@ -1,0 +1,124 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 273809,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "666886eb14b07b663eff35809e3eea4c432e3cc60eb019e1b244cd7c521bd0f4",
+      "disabled": "666886eb14b07b663eff35809e3eea4c432e3cc60eb019e1b244cd7c521bd0f4",
+      "active": "bc9bbba137d76de6d7015c99010569b25ee446548bee1cf01dfdc92cf0296814",
+      "removed": "666886eb14b07b663eff35809e3eea4c432e3cc60eb019e1b244cd7c521bd0f4",
+      "restored": "48ab2f547d653c3670daa0b4148974869c261dacb43826ecaf6de0dcaeb0f16e",
+      "gain": 2.56051440103229,
+      "error": 0.0043459694347305075,
+      "different": 750
+    },
+    {
+      "id": 273809,
+      "slot": "main_hand",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 647
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "efadc3a36c77113cf8e03f1479e2361c1a3f76b437361b26b9c94a164c8f80b3",
+      "disabled": "efadc3a36c77113cf8e03f1479e2361c1a3f76b437361b26b9c94a164c8f80b3",
+      "active": "0cf12e2db375903defbdede76ad5c8d05eb7f2deff56dbebebcc76d4e13cd407",
+      "removed": "efadc3a36c77113cf8e03f1479e2361c1a3f76b437361b26b9c94a164c8f80b3",
+      "restored": "0cf12e2db375903defbdede76ad5c8d05eb7f2deff56dbebebcc76d4e13cd407",
+      "gain": 1.374280750115744,
+      "error": 0.00407430478882304,
+      "different": 0
+    },
+    {
+      "id": 273809,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 273809,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "6f17aa71fcffc145f15c5a418b901c967d9b28eddbca5391b82214593027d5a0",
+      "disabled": "6f17aa71fcffc145f15c5a418b901c967d9b28eddbca5391b82214593027d5a0",
+      "active": "dd82dced143b6ba24c53e0ed7d85570cc9f625354b461e87910d56e4a2f0158e",
+      "removed": "6f17aa71fcffc145f15c5a418b901c967d9b28eddbca5391b82214593027d5a0",
+      "restored": "dd82dced143b6ba24c53e0ed7d85570cc9f625354b461e87910d56e4a2f0158e",
+      "gain": 1.7018282707562347,
+      "error": 0.003970230749110811,
+      "different": 0
+    }
+  ]
+}

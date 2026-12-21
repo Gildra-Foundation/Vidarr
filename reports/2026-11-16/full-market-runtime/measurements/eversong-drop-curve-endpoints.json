@@ -1,0 +1,64 @@
+{
+  "scope": "Saved Eversong, two cores. The full-market count enumerates native groups with exact budget, constraints and joint lot allocation. Timed completed markets restrict discovery to eleven real ring lots and keep both ring slots optional.",
+  "allOffers": 812,
+  "certifiedOffers": 58,
+  "before": 968785151,
+  "after": 940345087,
+  "removedAssignments": 28440064,
+  "runs": [
+    {
+      "mode": "equipment",
+      "controlSeconds": 19.461115982,
+      "newSeconds": 23.287341495,
+      "controlProfiles": 41,
+      "newProfiles": 17,
+      "controlCartesian": "64",
+      "newCartesian": "16",
+      "sameResult": true
+    },
+    {
+      "mode": "equipment",
+      "controlSeconds": 14.59096714,
+      "newSeconds": 9.778208043000001,
+      "controlProfiles": 41,
+      "newProfiles": 17,
+      "controlCartesian": "64",
+      "newCartesian": "16",
+      "sameResult": true
+    },
+    {
+      "mode": "enhanced",
+      "controlSeconds": 68.770578612,
+      "newSeconds": 43.004913050999996,
+      "controlProfiles": 105,
+      "newProfiles": 41,
+      "controlCartesian": "64",
+      "newCartesian": "16",
+      "sameResult": true
+    },
+    {
+      "mode": "enhanced",
+      "controlSeconds": 48.271050454999994,
+      "newSeconds": 24.997253875000002,
+      "controlProfiles": 105,
+      "newProfiles": 41,
+      "controlCartesian": "64",
+      "newCartesian": "16",
+      "sameResult": true
+    }
+  ],
+  "deadlines": [
+    {
+      "mode": "equipment",
+      "seconds": 120.27895880700001,
+      "status": "cancelled",
+      "nativeProfiles": 255
+    },
+    {
+      "mode": "enhanced",
+      "seconds": 120.063784088,
+      "status": "cancelled",
+      "nativeProfiles": 408
+    }
+  ]
+}

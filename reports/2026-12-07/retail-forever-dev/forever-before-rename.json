@@ -1,0 +1,404 @@
+{
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "unmodified": 893.5912154294788,
+      "removedForControl": {
+        "enchant": 8218,
+        "id": 19426
+      },
+      "baseline": 871.5923065236069,
+      "replay": 883.944291572762,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 12929
+            },
+            "name": "Emberfury Talisman",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "blackrock-spire",
+                "kind": "dungeon",
+                "zone": "Blackrock Spire",
+                "zoneId": 1583,
+                "boss": "Pyroguard Emberseer",
+                "npcId": 9816,
+                "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 883.944291572762,
+        "gain": 12.351985049155132,
+        "gainPerGold": null,
+        "gainStandardError": 0.5274219697372047
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "unmodified": 1092.6271799093001,
+      "removedForControl": {
+        "enchant": 904,
+        "id": 22340
+      },
+      "baseline": 1068.6667217844438,
+      "replay": 1088.8576948275406,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 22340
+            },
+            "name": "Pendant of Celerity",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "blackrock-spire",
+                "kind": "dungeon",
+                "zone": "Blackrock Spire",
+                "zoneId": 1583,
+                "boss": "Lord Valthalak",
+                "npcId": 16042,
+                "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 1088.8576948275406,
+        "gain": 20.190973043096847,
+        "gainPerGold": null,
+        "gainStandardError": 0.728408902823735
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "mage-fire",
+      "unmodified": 592.3720056891444,
+      "removedForControl": {
+        "enchant": 8218,
+        "id": 22403
+      },
+      "baseline": 572.915511132548,
+      "replay": 590.3129215523055,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 12103
+            },
+            "name": "Star of Mystaria",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "stratholme",
+                "kind": "dungeon",
+                "zone": "Stratholme",
+                "zoneId": 2017,
+                "boss": "Balnazzar",
+                "npcId": 10812,
+                "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 590.3129215523055,
+        "gain": 17.397410419757534,
+        "gainPerGold": null,
+        "gainStandardError": 1.1711921093652884
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "paladin-retribution",
+      "unmodified": 963.4683416554459,
+      "removedForControl": {
+        "enchant": 8218,
+        "id": 15411
+      },
+      "baseline": 948.0143273495867,
+      "replay": 958.3883882852998,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 18317
+            },
+            "name": "Tempest Talisman",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "dire-maul",
+                "kind": "dungeon",
+                "zone": "Dire Maul",
+                "zoneId": 2557,
+                "boss": "Hydrospawn",
+                "npcId": 13280,
+                "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 958.3883882852998,
+        "gain": 10.374060935713146,
+        "gainPerGold": null,
+        "gainStandardError": 0.26432096870897515
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "priest-shadow",
+      "unmodified": 835.1431649379501,
+      "removedForControl": {
+        "enchant": 8218,
+        "id": 22403
+      },
+      "baseline": 819.9241015951135,
+      "replay": 830.9190257829362,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 18691
+            },
+            "name": "Dark Advisor's Pendant",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "scholomance",
+                "kind": "dungeon",
+                "zone": "Scholomance",
+                "zoneId": 2057,
+                "boss": "Vectus",
+                "npcId": 10432,
+                "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 830.9190257829362,
+        "gain": 10.994924187822676,
+        "gainPerGold": null,
+        "gainStandardError": 0.092786387157193
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "rogue-combat",
+      "unmodified": 335.4502823696835,
+      "removedForControl": {
+        "enchant": 904,
+        "id": 15411
+      },
+      "baseline": 326.4545234106041,
+      "replay": 331.99139231947817,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 11933
+            },
+            "name": "Imperial Jewel",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "blackrock-depths",
+                "kind": "dungeon",
+                "zone": "Blackrock Depths",
+                "zoneId": 1584,
+                "boss": "Emperor Dagran Thaurissan",
+                "npcId": 9019,
+                "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 331.99139231947817,
+        "gain": 5.536868908874055,
+        "gainPerGold": null,
+        "gainStandardError": 0.008870663880476765
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "shaman-elemental",
+      "unmodified": 846.3748475372158,
+      "removedForControl": {
+        "enchant": 8218,
+        "id": 22403
+      },
+      "baseline": 826.9429233496273,
+      "replay": 839.3676745409856,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 12103
+            },
+            "name": "Star of Mystaria",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "stratholme",
+                "kind": "dungeon",
+                "zone": "Stratholme",
+                "zoneId": 2017,
+                "boss": "Balnazzar",
+                "npcId": 10812,
+                "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 839.3676745409856,
+        "gain": 12.424751191358268,
+        "gainPerGold": null,
+        "gainStandardError": 1.0221743605582752
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "warlock-destruction",
+      "unmodified": 911.8223459408495,
+      "removedForControl": {
+        "enchant": 8218,
+        "id": 22403
+      },
+      "baseline": 889.7870251038178,
+      "replay": 903.5386962076562,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 12103
+            },
+            "name": "Star of Mystaria",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "stratholme",
+                "kind": "dungeon",
+                "zone": "Stratholme",
+                "zoneId": 2017,
+                "boss": "Balnazzar",
+                "npcId": 10812,
+                "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 903.5386962076562,
+        "gain": 13.751671103838476,
+        "gainPerGold": null,
+        "gainStandardError": 1.5118106149791894
+      },
+      "scored": 16,
+      "exhaustive": true
+    },
+    {
+      "spec": "warrior-fury",
+      "unmodified": 429.0353960803425,
+      "removedForControl": {
+        "enchant": 856,
+        "id": 15411
+      },
+      "baseline": 415.38911911756713,
+      "replay": 422.085757712766,
+      "winner": {
+        "changes": [
+          {
+            "slot": "Neck",
+            "item": {
+              "id": 12929
+            },
+            "name": "Emberfury Talisman",
+            "oldItem": {},
+            "oldName": null,
+            "acquisition": "loot",
+            "sources": [
+              {
+                "location": "blackrock-spire",
+                "kind": "dungeon",
+                "zone": "Blackrock Spire",
+                "zoneId": 1583,
+                "boss": "Pyroguard Emberseer",
+                "npcId": 9816,
+                "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+              }
+            ]
+          }
+        ],
+        "lots": [],
+        "purchases": [],
+        "copper": 0,
+        "dps": 422.085757712766,
+        "gain": 6.696638595198863,
+        "gainPerGold": null,
+        "gainStandardError": 0.8301822843733604
+      },
+      "scored": 16,
+      "exhaustive": true
+    }
+  ]
+}

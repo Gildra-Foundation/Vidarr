@@ -1,0 +1,58 @@
+[
+  {
+    "lang": "ru",
+    "width": 390,
+    "item": 274432,
+    "keyboard": true,
+    "native": -30.83239071678324,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "manual": true,
+    "noBank": true,
+    "noFarming": true
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "item": 274432,
+    "keyboard": true,
+    "native": -30.83239071678324,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "manual": true,
+    "noBank": true,
+    "noFarming": true
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "item": 274432,
+    "keyboard": true,
+    "native": -30.83239071678324,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "manual": true,
+    "noBank": true,
+    "noFarming": true
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "item": 274432,
+    "keyboard": true,
+    "native": -30.83239071678324,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "manual": true,
+    "noBank": true,
+    "noFarming": true
+  }
+]

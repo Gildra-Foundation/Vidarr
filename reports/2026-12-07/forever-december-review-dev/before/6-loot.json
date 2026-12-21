@@ -1,0 +1,100 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "90ea91abc9b63c5cf35775e60b0664860fa19923",
+  "mode": "full",
+  "slots": [
+    6
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1043.5738922278997,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Hands",
+        "item": {
+          "id": 280026
+        },
+        "name": "Albinofur Grips",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "shapers-terrace",
+            "kind": "dungeon",
+            "zone": "The Shaper's Terrace",
+            "zoneId": 16667,
+            "boss": "Snowtalon",
+            "npcId": 262297,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1054.6503329964262,
+    "gain": 11.076440768526481,
+    "gainPerGold": null,
+    "gainStandardError": 0.19979974766091735
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 279.62030953175275,
+    "dps": 282.1743871083303,
+    "gain": 2.5540775765775394,
+    "standardError": 0.038857174822734306,
+    "changes": {
+      "hands": 280026
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "hands"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "shapers-terrace"
+  ],
+  "domainExhausted": true,
+  "observedRates": {
+    "shapers-terrace": {
+      "source": "shapers-terrace",
+      "samples": {
+        "262297/280026": [
+          50.4,
+          1368,
+          7
+        ]
+      }
+    }
+  }
+}

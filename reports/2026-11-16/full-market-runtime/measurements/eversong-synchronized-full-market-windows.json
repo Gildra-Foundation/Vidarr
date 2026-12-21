@@ -1,0 +1,206 @@
+{
+  "all": {
+    "enhanced": {
+      "cpu": "6-7",
+      "statusAtDeadline": "running",
+      "seconds": 120.12744332000001,
+      "candidates": 306,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 382,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 1867,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 214,
+        "variantsPending": 0,
+        "variantsResolved": 187,
+        "variantsRejected": 940,
+        "referenceItemsVerified": 97,
+        "referenceItemsRejected": 449,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 2832,
+        "eligibilityUnverifiedItems": 3,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "commodity": {
+        "marketSource": "2026-11-18T21:23:38Z",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": true,
+        "requests": 2,
+        "pricedIds": 572,
+        "unlistedIds": 12
+      }
+    },
+    "equipment": {
+      "cpu": "6-7",
+      "statusAtDeadline": "running",
+      "seconds": 120.06049083900001,
+      "candidates": 406,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 382,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 1867,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 214,
+        "variantsPending": 0,
+        "variantsResolved": 187,
+        "variantsRejected": 940,
+        "referenceItemsVerified": 97,
+        "referenceItemsRejected": 449,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 2832,
+        "eligibilityUnverifiedItems": 3,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "commodity": {
+        "marketSource": "2026-11-18T21:23:38Z",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": true,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    }
+  },
+  "catalog": {
+    "enhanced": {
+      "cpu": "0-1",
+      "statusAtDeadline": "running",
+      "seconds": 120.104618659,
+      "candidates": 303,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 412,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4364,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 214,
+        "variantsPending": 0,
+        "variantsResolved": 213,
+        "variantsRejected": 1805,
+        "referenceItemsVerified": 114,
+        "referenceItemsRejected": 1093,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 335,
+        "eligibilityUnverifiedItems": 15,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "commodity": {
+        "marketSource": "2026-11-18T21:23:38Z",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": true,
+        "requests": 2,
+        "pricedIds": 572,
+        "unlistedIds": 12
+      }
+    },
+    "equipment": {
+      "cpu": "0-1",
+      "statusAtDeadline": "running",
+      "seconds": 120.06618755699999,
+      "candidates": 305,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 412,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4364,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 214,
+        "variantsPending": 0,
+        "variantsResolved": 213,
+        "variantsRejected": 1805,
+        "referenceItemsVerified": 114,
+        "referenceItemsRejected": 1093,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 335,
+        "eligibilityUnverifiedItems": 15,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "commodity": {
+        "marketSource": "2026-11-18T21:23:38Z",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": true,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    }
+  },
+  "recovered": {
+    "enhanced": {
+      "cpu": "6-7",
+      "statusAtDeadline": "running",
+      "seconds": 120.023607917,
+      "candidates": 309,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "commodity": {
+        "marketSource": "2026-11-18T21:23:38Z",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": true,
+        "requests": 2,
+        "pricedIds": 572,
+        "unlistedIds": 12
+      }
+    },
+    "equipment": {
+      "cpu": "6-7",
+      "statusAtDeadline": "running",
+      "seconds": 120.061166728,
+      "candidates": 405,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "commodity": {
+        "marketSource": "2026-11-18T21:23:38Z",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": true,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    }
+  }
+}

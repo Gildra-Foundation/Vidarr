@@ -1,0 +1,664 @@
+[
+  {
+    "profile": 0,
+    "lots": [
+      1206425365,
+      1204439591
+    ],
+    "extra": {},
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 165318.87742040207,
+    "se": 564.6926323158564,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2862.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 433.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 433.0,
+        "attack_power": 3095.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.16168266294801323,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": 0,
+    "lots": [
+      1206425365,
+      1204439591
+    ],
+    "extra": {
+      "strength": 2
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 165399.27019515686,
+    "se": 565.0172956618133,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 433.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 433.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": 0,
+    "lots": [
+      1206425365,
+      1204439591
+    ],
+    "extra": {
+      "intellect": 3
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 165318.87742040207,
+    "se": 564.6926323158564,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2862.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3095.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.16168266294801323,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": 0,
+    "lots": [
+      1206425365,
+      1204439591
+    ],
+    "extra": {
+      "strength": 2,
+      "intellect": 3
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 165399.27019515686,
+    "se": 565.0172956618133,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {},
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 157667.6058273169,
+    "se": 550.9374267956391,
+    "events": 419753,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 40448.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.3582173913043478,
+        "damage_versatility": 0.06888888888888889,
+        "heal_versatility": 0.06888888888888889,
+        "mitigation_versatility": 0.034444444444444444,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 717.0,
+        "mastery_pct": 0.3582173913043478,
+        "versatility_rating": 210.0,
+        "versatility_pct": 0.06888888888888889,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "stamina": 808
+    },
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 157667.6058273169,
+    "se": 550.9374267956391,
+    "events": 419753,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.3582173913043478,
+        "damage_versatility": 0.06888888888888889,
+        "heal_versatility": 0.06888888888888889,
+        "mitigation_versatility": 0.034444444444444444,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 717.0,
+        "mastery_pct": 0.3582173913043478,
+        "versatility_rating": 210.0,
+        "versatility_pct": 0.06888888888888889,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "mastery_rating": 141
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 161865.81681357155,
+    "se": 552.946732885721,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 40448.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.06888888888888889,
+        "heal_versatility": 0.06888888888888889,
+        "mitigation_versatility": 0.034444444444444444,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 210.0,
+        "versatility_pct": 0.06888888888888889,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "versatility_rating": 126
+    },
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 161109.4142705329,
+    "se": 562.9641273805751,
+    "events": 419753,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 40448.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.3582173913043478,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 717.0,
+        "mastery_pct": 0.3582173913043478,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "stamina": 808,
+      "mastery_rating": 141
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 161865.81681357155,
+    "se": 552.946732885721,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.06888888888888889,
+        "heal_versatility": 0.06888888888888889,
+        "mitigation_versatility": 0.034444444444444444,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 210.0,
+        "versatility_pct": 0.06888888888888889,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "stamina": 808,
+      "versatility_rating": 126
+    },
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 161109.4142705329,
+    "se": 562.9641273805751,
+    "events": 419753,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.3582173913043478,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 717.0,
+        "mastery_pct": 0.3582173913043478,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "mastery_rating": 141,
+      "versatility_rating": 126
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 165399.27019515686,
+    "se": 565.0172956618133,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 40448.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  },
+  {
+    "profile": "[redacted]",
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "extra": {
+      "stamina": 808,
+      "mastery_rating": 141,
+      "versatility_rating": 126
+    },
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 165399.27019515686,
+    "se": 565.0172956618133,
+    "events": 420297,
+    "buffedStats": {
+      "attribute": {
+        "strength": 2864.0,
+        "agility": 425.0,
+        "stamina": 41381.0,
+        "intellect": 436.0
+      },
+      "resources": {
+        "rage": 130.0
+      },
+      "stats": {
+        "spell_power": 436.0,
+        "attack_power": 3097.0,
+        "spell_crit": 0.23326086956521744,
+        "attack_crit": 0.23326086956521744,
+        "spell_haste": 0.868477046546422,
+        "attack_haste": 0.868477046546422,
+        "spell_cast_speed": 0.868477046546422,
+        "auto_attack_speed": 0.868477046546422,
+        "mastery_value": 0.4011304347826086,
+        "damage_versatility": 0.09222222222222222,
+        "heal_versatility": 0.09222222222222222,
+        "mitigation_versatility": 0.04611111111111111,
+        "crit_rating": 751.0,
+        "crit_pct": 0.23326086956521744,
+        "haste_rating": 567.0,
+        "haste_pct": 0.15144090909090924,
+        "mastery_rating": 858.0,
+        "mastery_pct": 0.4011304347826086,
+        "versatility_rating": 336.0,
+        "versatility_pct": 0.09222222222222222,
+        "leech_pct": 0.03,
+        "speed_pct": 7.630000000000001,
+        "armor": 2622.0700000000006,
+        "dodge": 0.03,
+        "parry": 0.1617624162066667,
+        "block": 0.1
+      }
+    },
+    "equipmentLevel": null,
+    "setBonuses": null
+  }
+]

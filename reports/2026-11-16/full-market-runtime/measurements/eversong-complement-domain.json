@@ -1,0 +1,16 @@
+{
+  "exact": {
+    "weapons": "45663",
+    "trinkets": "249",
+    "weaponsTrinkets": "6448621",
+    "weaponsTrinketsRings": "6402674401",
+    "remainingTenSlots": "1182260909671987"
+  },
+  "relaxedBaseItem": {
+    "weapons": "36422",
+    "trinkets": "193",
+    "weaponsTrinkets": "4310074",
+    "weaponsTrinketsRings": "2602807461",
+    "remainingTenSlots": "35293669421716"
+  }
+}

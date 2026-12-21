@@ -1,0 +1,25 @@
+{
+  "offers": 15864,
+  "options": 1657,
+  "beforeMs": 124.62401900000032,
+  "afterMs": 1.1730000000000018,
+  "smallBudget": {
+    "elapsedMs": 6213.925864,
+    "budgetGold": 5.0,
+    "options": 36,
+    "completed": true,
+    "dataComplete": false,
+    "validatedWinnerDps": 20943.064083369594,
+    "verifiedLot": [
+      1210360853
+    ]
+  },
+  "fullBudgetEnhanced": {
+    "budgetCopper": 100000000,
+    "slots": 16,
+    "affinity": "6-7",
+    "ms": 120121.03746,
+    "status": "running",
+    "battles": 407
+  }
+}

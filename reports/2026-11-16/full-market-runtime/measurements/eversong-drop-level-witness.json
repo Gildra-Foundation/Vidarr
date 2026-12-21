@@ -1,0 +1,273 @@
+{
+  "actualAndControls": {
+    "items": 301,
+    "uniqueInputs": 2226,
+    "buckets": {
+      "80": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 0,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "74",
+            270
+          ],
+          [
+            "77",
+            26
+          ],
+          [
+            "80",
+            5
+          ]
+        ]
+      },
+      "90": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 0,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "74",
+            270
+          ],
+          [
+            "77",
+            26
+          ],
+          [
+            "80",
+            5
+          ]
+        ]
+      },
+      "captured": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 80,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "1",
+            270
+          ],
+          [
+            "4",
+            26
+          ],
+          [
+            "7",
+            5
+          ]
+        ]
+      },
+      "withoutBonus": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 0,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "14",
+            80
+          ],
+          [
+            "13",
+            64
+          ],
+          [
+            "15",
+            60
+          ],
+          [
+            "16",
+            42
+          ],
+          [
+            "12",
+            16
+          ],
+          [
+            "19",
+            15
+          ]
+        ]
+      },
+      "required": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 0,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "35",
+            30
+          ],
+          [
+            "45",
+            30
+          ],
+          [
+            "22",
+            22
+          ],
+          [
+            "21",
+            21
+          ],
+          [
+            "20",
+            17
+          ],
+          [
+            "19",
+            16
+          ]
+        ]
+      },
+      "actualLot": {
+        "variants": 391,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 6,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "25",
+            174
+          ],
+          [
+            "30",
+            47
+          ],
+          [
+            "74",
+            34
+          ],
+          [
+            "35",
+            24
+          ],
+          [
+            "28",
+            19
+          ],
+          [
+            "55",
+            19
+          ]
+        ]
+      },
+      "previewWithLotModifiers": {
+        "variants": 391,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 7,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "25",
+            174
+          ],
+          [
+            "30",
+            47
+          ],
+          [
+            "74",
+            34
+          ],
+          [
+            "35",
+            24
+          ],
+          [
+            "1",
+            21
+          ],
+          [
+            "55",
+            20
+          ]
+        ]
+      }
+    }
+  },
+  "neighboringLevels": {
+    "items": 301,
+    "uniqueInputs": 903,
+    "buckets": {
+      "at66": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 0,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "58",
+            270
+          ],
+          [
+            "61",
+            26
+          ],
+          [
+            "64",
+            5
+          ]
+        ]
+      },
+      "at67": {
+        "variants": 301,
+        "level": 301,
+        "strictMatch": 263,
+        "missingWeapon": 0,
+        "matchedIds": 263,
+        "levels": [
+          [
+            "59",
+            270
+          ],
+          [
+            "62",
+            26
+          ],
+          [
+            "65",
+            5
+          ]
+        ]
+      },
+      "at68": {
+        "variants": 301,
+        "level": 0,
+        "strictMatch": 0,
+        "missingWeapon": 0,
+        "matchedIds": 0,
+        "levels": [
+          [
+            "60",
+            270
+          ],
+          [
+            "63",
+            26
+          ],
+          [
+            "66",
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "appliedToProduct": false
+}

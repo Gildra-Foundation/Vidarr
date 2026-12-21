@@ -1,0 +1,267 @@
+{
+  "spec": 104,
+  "executions": 21,
+  "limited": true,
+  "rows": [
+    {
+      "item": 251153,
+      "slot": "FEET",
+      "group": "dungeon",
+      "source": "den-of-nalorakk:mythic-plus:10",
+      "level": 311,
+      "gain": 981,
+      "before": 760568.3525048903,
+      "after": 780497.4226106954,
+      "percent": 2.6202865317981994,
+      "eligible": false
+    },
+    {
+      "item": 251135,
+      "slot": "WRIST",
+      "group": "dungeon",
+      "source": "murder-row:mythic-plus:10",
+      "level": 311,
+      "gain": 336,
+      "before": 760568.3525048903,
+      "after": 763848.7903634859,
+      "percent": 0.43131400981801793,
+      "tank": [
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 45.67750756409896,
+            "profile": "[redacted]",
+            "dtps": 2944.103866019482,
+            "healing": 5801.821573625299,
+            "absorption": 28808.539741402186,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 46.14283149626273,
+            "profile": "[redacted]",
+            "dtps": 2804.336574513006,
+            "healing": 5777.967262306672,
+            "absorption": 28734.98857185076,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 28.420572756828506,
+            "profile": "[redacted]",
+            "dtps": 1411.0776051256648,
+            "healing": 5460.475518211347,
+            "absorption": 24844.924582021733,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 29.814505001094876,
+            "profile": "[redacted]",
+            "dtps": 1366.7017701872094,
+            "healing": 5437.4762437224545,
+            "absorption": 25110.402146460983,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "profile": "[redacted]",
+            "dtps": 18251.29336618357,
+            "healing": 6770.47981339742,
+            "absorption": 40680.44532964293,
+            "dtpsStandardError": 30.90804047966544,
+            "deaths": 0,
+            "samples": 3745
+          },
+          "after": {
+            "profile": "[redacted]",
+            "dtps": 18159.92843651067,
+            "healing": 6757.2982572494175,
+            "absorption": 40900.18590465586,
+            "dtpsStandardError": 31.840516324057727,
+            "deaths": 0,
+            "samples": 3745
+          }
+        }
+      ],
+      "eligible": true,
+      "comparisons": [
+        {
+          "kind": "uncertain",
+          "delta": -139.76729150647634,
+          "margin": 179.96786455830892
+        },
+        {
+          "kind": "uncertain",
+          "delta": -44.375834938455455,
+          "margin": 114.14075240552982
+        },
+        {
+          "kind": "uncertain",
+          "delta": -91.36492967290178,
+          "margin": 122.9871713352974
+        }
+      ]
+    },
+    {
+      "item": 159327,
+      "slot": "FEET",
+      "group": "dungeon",
+      "source": "temple-of-sethraliss:mythic-plus:10",
+      "level": 311,
+      "gain": 981,
+      "before": 760568.3525048903,
+      "after": 780497.4226106954,
+      "percent": 2.6202865317981994,
+      "tank": [
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 45.67750756409896,
+            "profile": "[redacted]",
+            "dtps": 2944.103866019482,
+            "healing": 5801.821573625299,
+            "absorption": 28808.539741402186,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 44.88195894341658,
+            "profile": "[redacted]",
+            "dtps": 2284.20520689021,
+            "healing": 5794.981901975887,
+            "absorption": 28681.46302347583,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "dtpsStandardError": 28.420572756828506,
+            "profile": "[redacted]",
+            "dtps": 1411.0776051256648,
+            "healing": 5460.475518211347,
+            "absorption": 24844.924582021733,
+            "deaths": 0,
+            "samples": 749
+          },
+          "after": {
+            "dtpsStandardError": 27.10791659153039,
+            "profile": "[redacted]",
+            "dtps": 1172.899344620014,
+            "healing": 5453.170776501293,
+            "absorption": 25251.42118727773,
+            "deaths": 0,
+            "samples": 749
+          }
+        },
+        {
+          "engine": "SimulationCraft 1210-01 · 2353129",
+          "before": {
+            "profile": "[redacted]",
+            "dtps": 18251.29336618357,
+            "healing": 6770.47981339742,
+            "absorption": 40680.44532964293,
+            "dtpsStandardError": 30.90804047966544,
+            "deaths": 0,
+            "samples": 3745
+          },
+          "after": {
+            "profile": "[redacted]",
+            "dtps": 17587.655251563785,
+            "healing": 6942.487637414818,
+            "absorption": 40908.871433094275,
+            "dtpsStandardError": 31.905423959073477,
+            "deaths": 0,
+            "samples": 3745
+          }
+        }
+      ],
+      "eligible": true,
+      "comparisons": [
+        {
+          "kind": "lower",
+          "delta": -659.8986591292723,
+          "margin": 177.49655435473045
+        },
+        {
+          "kind": "lower",
+          "delta": -238.17826050565077,
+          "margin": 108.83583912278344
+        },
+        {
+          "kind": "lower",
+          "delta": -663.6381146197855,
+          "margin": 123.11439029992827
+        }
+      ]
+    },
+    {
+      "item": 251183,
+      "slot": "WRIST",
+      "group": "dungeon",
+      "source": "the-blinding-vale:mythic-plus:10",
+      "level": 311,
+      "gain": 336,
+      "before": 760568.3525048903,
+      "after": 763848.7903634859,
+      "percent": 0.43131400981801793,
+      "eligible": false
+    },
+    {
+      "item": 268247,
+      "slot": "FEET",
+      "group": "raid",
+      "source": "tidebound-grotto:world",
+      "level": 279,
+      "gain": 274,
+      "before": 760568.3525048903,
+      "after": 765898.5939060773,
+      "percent": 0.7008234544117142,
+      "eligible": false
+    },
+    {
+      "item": 268261,
+      "slot": "FEET",
+      "group": "raid",
+      "source": "venomous-abyss:heroic",
+      "level": 311,
+      "gain": 981,
+      "before": 760568.3525048903,
+      "after": 780497.4226106954,
+      "percent": 2.6202865317981994,
+      "eligible": false
+    },
+    {
+      "item": 268240,
+      "slot": "WRIST",
+      "group": "raid",
+      "source": "venomous-abyss:heroic",
+      "level": 305,
+      "gain": 219,
+      "before": 760568.3525048903,
+      "after": 760902.9696609832,
+      "percent": 0.04399567178818842,
+      "eligible": false
+    }
+  ],
+  "priority": [
+    {
+      "id": "temple-of-sethraliss:mythic-plus:10",
+      "count": 1,
+      "gain": 2.6202865317981994
+    },
+    {
+      "id": "murder-row:mythic-plus:10",
+      "count": 1,
+      "gain": 0.43131400981801793
+    }
+  ]
+}

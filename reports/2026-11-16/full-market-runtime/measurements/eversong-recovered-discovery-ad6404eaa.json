@@ -1,0 +1,318 @@
+{
+  "baseRevision": "cf683790d141029ed00bef9d0878052925845516",
+  "commit": "ad6404eaa3f09af6f7c5228addaef940a5ef9bc4",
+  "fixture": "All 21,221 historical Eversong listings, 16 slots, 10,000 gold; frozen historical reference recovery with 1,138 checked HTTP 200 responses and one known 404. Native Go/SimC as in the paired cab/cf control, with per-invocation measurement wrappers. Existing historical reference mismatches and missing profession proof retained.",
+  "evidence": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/discovery-profile.QBe2M2",
+  "coldSiteControl": {
+    "protocol": "True loopback TCP to production web job route, matching official Gildra client revision polling, fresh job state and worker. The job ran to a 125-second observation ceiling; all variant metadata finished. Wall time for this stage varies with machine load.",
+    "nativePhaseWallSeconds": 29.888,
+    "overlappingHttpRequestSeconds": 49.94,
+    "httpMetadataRequests": 100,
+    "requestedRows": 2679,
+    "uniqueRows": 2679,
+    "extraNativeInvocationsBeyondRequests": 0,
+    "failedNativeProcessCount": 0,
+    "sumNativeProcessSeconds": 35.451,
+    "nativeRows": 2679,
+    "nativeBatchHistogram": {
+      "1": 3,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 1,
+      "8": 3,
+      "9": 1,
+      "12": 2,
+      "13": 1,
+      "14": 1,
+      "15": 3,
+      "16": 2,
+      "17": 2,
+      "18": 8,
+      "19": 3,
+      "20": 4,
+      "21": 4,
+      "22": 4,
+      "23": 2,
+      "24": 3,
+      "25": 1,
+      "26": 1,
+      "28": 2,
+      "29": 1,
+      "30": 3,
+      "31": 2,
+      "32": 1,
+      "33": 1,
+      "36": 1,
+      "37": 1,
+      "39": 1,
+      "40": 2,
+      "41": 3,
+      "42": 5,
+      "43": 3,
+      "44": 2,
+      "45": 2,
+      "47": 2,
+      "48": 2,
+      "53": 2,
+      "64": 6
+    }
+  },
+  "directNative": {
+    "base": {
+      "wallSeconds": 59.946,
+      "nativeChildCpuSeconds": 40.774,
+      "requests": 98,
+      "rows": 2678,
+      "detailBatches": 26,
+      "placements": 3463,
+      "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+      "resolvedVariants": 1355,
+      "rejectedVariants": 841
+    },
+    "widerPageOnly": {
+      "wallSeconds": 29.595,
+      "nativeChildCpuSeconds": 35.443,
+      "requests": 79,
+      "rows": 2678,
+      "detailBatches": 20,
+      "placements": 3463,
+      "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+      "resolvedVariants": 1355,
+      "rejectedVariants": 841
+    },
+    "compatibleSlotsOnly": {
+      "wallSeconds": 39.495,
+      "nativeChildCpuSeconds": 45.013,
+      "requests": 98,
+      "rows": 2678,
+      "detailBatches": 26,
+      "placements": 3463,
+      "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+      "resolvedVariants": 1355,
+      "rejectedVariants": 841
+    },
+    "baseOnSameCpuAsSlots": {
+      "wallSeconds": 47.926,
+      "nativeChildCpuSeconds": 47.204,
+      "requests": 98,
+      "rows": 2678,
+      "detailBatches": 26,
+      "placements": 3463,
+      "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+      "resolvedVariants": 1355,
+      "rejectedVariants": 841
+    },
+    "combinedThenBaseThenCombinedSameCpus": [
+      {
+        "wallSeconds": 32.866,
+        "nativeChildCpuSeconds": 38.031,
+        "requests": 79,
+        "rows": 2678,
+        "detailBatches": 20,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      {
+        "wallSeconds": 42.407,
+        "nativeChildCpuSeconds": 42.085,
+        "requests": 98,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      {
+        "wallSeconds": 47.574,
+        "nativeChildCpuSeconds": 41.835,
+        "requests": 79,
+        "rows": 2678,
+        "detailBatches": 20,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      }
+    ],
+    "distinctFullNativeKeys": 2678,
+    "differentReturnedMetadataRows": 0,
+    "identicalRowsWithNativeResolutionErrors": 74
+  },
+  "directTypeScriptReplay": {
+    "method": "Each normal TypeScript metadata request looks up every echoed complete request key from recorded real native responses and returns the original metadata. Sources combined from the actual site control and independent full discovery. No simulated metadata or fallback answers. Consecutive baseline, slot optimization, slot optimization, baseline runs on CPUs 4 and 5.",
+    "baseThenSlotsThenSlotsThenBase": [
+      {
+        "wallSeconds": 5.646,
+        "nativeChildCpuSeconds": 0,
+        "requests": 98,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      {
+        "wallSeconds": 2.547,
+        "nativeChildCpuSeconds": 0,
+        "requests": 98,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      {
+        "wallSeconds": 2.5,
+        "nativeChildCpuSeconds": 0,
+        "requests": 98,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      {
+        "wallSeconds": 7.477,
+        "nativeChildCpuSeconds": 0,
+        "requests": 98,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      }
+    ],
+    "restoredMidMarket": {
+      "fresh": {
+        "httpRequests": 42,
+        "rows": 1338,
+        "duplicateFullKeys": 0
+      },
+      "midpoint-restored": {
+        "httpRequests": 56,
+        "rows": 1340,
+        "duplicateFullKeys": 0
+      }
+    },
+    "afterRestoringCompletedStateAndTenReadouts": {
+      "requests": 0,
+      "rows": 0
+    },
+    "controlHash": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290",
+    "restoredHash": "c5d09362b8df1a32e6759d7c6cd13125514094bb87fb72c6e4120c04ca86a290"
+  },
+  "orderedDomainChecks": {
+    "reverse": {
+      "baseline": {
+        "wallSeconds": 6.735,
+        "nativeChildCpuSeconds": 0.246,
+        "requests": 96,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "c2780e8f00ed845171a12bbc907aa5150673f5242e187a209bade9e3adef2a0c",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      "candidate": {
+        "wallSeconds": 4.487,
+        "nativeChildCpuSeconds": 0,
+        "requests": 78,
+        "rows": 2678,
+        "detailBatches": 20,
+        "placements": 3463,
+        "sha256OrderedModels": "c2780e8f00ed845171a12bbc907aa5150673f5242e187a209bade9e3adef2a0c",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      "equalCoverage": true,
+      "equalPreConstraintDomain": true
+    },
+    "shuffled": {
+      "baseline": {
+        "wallSeconds": 5.724,
+        "nativeChildCpuSeconds": 0,
+        "requests": 99,
+        "rows": 2678,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "b5f72989a27701bf96bbad72318d6bb229e67b1b4b238f8bf06d7056db3ceae6",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      "candidate": {
+        "wallSeconds": 4.111,
+        "nativeChildCpuSeconds": 0,
+        "requests": 79,
+        "rows": 2678,
+        "detailBatches": 20,
+        "placements": 3463,
+        "sha256OrderedModels": "b5f72989a27701bf96bbad72318d6bb229e67b1b4b238f8bf06d7056db3ceae6",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      "equalCoverage": true,
+      "equalPreConstraintDomain": true
+    },
+    "cached": {
+      "baseline": {
+        "wallSeconds": 4.266,
+        "nativeChildCpuSeconds": 0,
+        "requests": 96,
+        "rows": 2673,
+        "detailBatches": 26,
+        "placements": 3463,
+        "sha256OrderedModels": "0a9cc0adcbc898f9bace75c2ea9c60a382bc8a15d2de82191047b6b00a72c5d1",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      "candidate": {
+        "wallSeconds": 3.553,
+        "nativeChildCpuSeconds": 0,
+        "requests": 79,
+        "rows": 2673,
+        "detailBatches": 20,
+        "placements": 3463,
+        "sha256OrderedModels": "0a9cc0adcbc898f9bace75c2ea9c60a382bc8a15d2de82191047b6b00a72c5d1",
+        "resolvedVariants": 1355,
+        "rejectedVariants": 841
+      },
+      "equalCoverage": true,
+      "equalPreConstraintDomain": true
+    },
+    "method": "Reverse listing/summary order, deterministic shuffled listing/summary order, or a cache with one in five existing catalog rows and a first-useful-results call. All modes restore a v8 snapshot mid-search and after discovery. Site canonicalizes selected slot order. Order checks replay saved native data by complete key and, for previously unseen keys, call the pinned local worker and save its exact response."
+  },
+  "officialReferenceLimit": {
+    "before": {
+      "frozen": 0,
+      "recovered": 0,
+      "observed404": 0,
+      "missingIds": []
+    },
+    "at256": {
+      "frozen": 0,
+      "recovered": 255,
+      "observed404": 1,
+      "missingIds": []
+    },
+    "returnedTypedReferences": 234,
+    "at257": {
+      "frozen": 0,
+      "recovered": 255,
+      "observed404": 1,
+      "missingIds": []
+    },
+    "error257": "invalid_item_reference_request"
+  },
+  "scope": "Observed native-start counts and identical ordered options/coverage are repeatable. Timings from overlapping workloads on this shared host vary and only cover metadata discovery. They do not establish a wall-clock percentage for complete market optimization. The client 110s candidate observation was stopped during discovery (73 HTTP metadata requests) and is excluded from completed-domain speed comparisons. A crash before the most recent durable checkpoint can legitimately require replay."
+}

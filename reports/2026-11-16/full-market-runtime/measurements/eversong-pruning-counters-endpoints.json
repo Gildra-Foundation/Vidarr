@@ -1,0 +1,49 @@
+{
+  "scope": "Previously validated small six-lot Eversong auction, separate candidate/finalist worker traffic. Counts describe the equipment traversal in both modes.",
+  "results": [
+    {
+      "mode": "equipment",
+      "complete": true,
+      "realCombatProfiles": 19,
+      "referenceRealCombatProfiles": 19,
+      "matchingFields": [
+        "purchases",
+        "bestValueConfirmed",
+        "bestDpsConfirmed",
+        "spentCopper",
+        "comparison",
+        "enhancementOptimization",
+        "exhaustiveComplete"
+      ],
+      "pruningCounts": {
+        "substitutionBranches": "0",
+        "procurementBranches": "1",
+        "procurementAssignments": "1",
+        "equipConflictBranches": "0",
+        "equipConflictAssignments": "0"
+      }
+    },
+    {
+      "mode": "enhanced",
+      "complete": true,
+      "realCombatProfiles": 49,
+      "referenceRealCombatProfiles": 49,
+      "matchingFields": [
+        "purchases",
+        "bestValueConfirmed",
+        "bestDpsConfirmed",
+        "spentCopper",
+        "comparison",
+        "enhancementOptimization",
+        "exhaustiveComplete"
+      ],
+      "pruningCounts": {
+        "substitutionBranches": "0",
+        "procurementBranches": "1",
+        "procurementAssignments": "1",
+        "equipConflictBranches": "0",
+        "equipConflictAssignments": "0"
+      }
+    }
+  ]
+}

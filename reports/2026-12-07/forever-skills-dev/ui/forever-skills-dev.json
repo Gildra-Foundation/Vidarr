@@ -1,0 +1,1635 @@
+[
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "207,52 → 305,61 DPS · Δ 98,1 ± 0,69",
+        "primaryError": "± 0,54",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Elder Shaman Bloodmane"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "329,97",
+            "329,97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "207,52 → 305,61 DPS · Δ 98,1 ± 0,69",
+        "primaryError": "± 0,54",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Elder Shaman Bloodmane"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "329,97",
+            "329,97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "207.52 → 305.61 DPS · Δ 98.1 ± 0.69",
+        "primaryError": "± 0.54",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Elder Shaman Bloodmane"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "329.97",
+            "329.97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "207.52 → 305.61 DPS · Δ 98.1 ± 0.69",
+        "primaryError": "± 0.54",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Elder Shaman Bloodmane"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "329.97",
+            "329.97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 211.9464402637099,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 280068
+          },
+          "name": "Bloody Claws of Attack",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackmaw-hold",
+              "kind": "dungeon",
+              "zone": "Blackmaw Hold",
+              "zoneId": 16554,
+              "boss": "Elder Shaman Bloodmane",
+              "npcId": 247209,
+              "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 329.96918950239143,
+      "gain": 118.02274923868154,
+      "gainPerGold": null,
+      "gainStandardError": 0.5422278488565992
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 207.51928723400653,
+      "dps": 305.6147103893443,
+      "gain": 98.09542315533773,
+      "standardError": 0.686474005100852,
+      "changes": {
+        "off_hand": 280068
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "blackmaw-hold"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "279,62 → 282,17 DPS · Δ 2,55 ± 0,04",
+        "primaryError": "± 0,2",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Snowtalon"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 054,65",
+            "1 054,65"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "279,62 → 282,17 DPS · Δ 2,55 ± 0,04",
+        "primaryError": "± 0,2",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Snowtalon"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 054,65",
+            "1 054,65"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "279.62 → 282.17 DPS · Δ 2.55 ± 0.04",
+        "primaryError": "± 0.2",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Snowtalon"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,054.65",
+            "1,054.65"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "279.62 → 282.17 DPS · Δ 2.55 ± 0.04",
+        "primaryError": "± 0.2",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Snowtalon"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,054.65",
+            "1,054.65"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      6
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1043.5738922278997,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Hands",
+          "item": {
+            "id": 280026
+          },
+          "name": "Albinofur Grips",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "shapers-terrace",
+              "kind": "dungeon",
+              "zone": "The Shaper's Terrace",
+              "zoneId": 16667,
+              "boss": "Snowtalon",
+              "npcId": 262297,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1054.6503329964262,
+      "gain": 11.076440768526481,
+      "gainPerGold": null,
+      "gainStandardError": 0.19979974766091735
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 279.62030953175275,
+      "dps": 282.1743871083303,
+      "gain": 2.5540775765775394,
+      "standardError": 0.038857174822734306,
+      "changes": {
+        "hands": 280026
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "hands"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "shapers-terrace"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "314,41 → 317,28 DPS · Δ 2,87 ± 0,0049",
+        "primaryError": "± 0,005",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Venomridge"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "321,06",
+            "321,06"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "314,41 → 317,28 DPS · Δ 2,87 ± 0,0049",
+        "primaryError": "± 0,005",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Venomridge"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "321,06",
+            "321,06"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "314.41 → 317.28 DPS · Δ 2.87 ± 0.0049",
+        "primaryError": "± 0.005",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Venomridge"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "321.06",
+            "321.06"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "314.41 → 317.28 DPS · Δ 2.87 ± 0.0049",
+        "primaryError": "± 0.005",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Venomridge"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "321.06",
+            "321.06"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      4
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 318.0139185015085,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Chest",
+          "item": {
+            "id": 280016
+          },
+          "name": "Spiderchitin Wrap",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "shapers-terrace",
+              "kind": "dungeon",
+              "zone": "The Shaper's Terrace",
+              "zoneId": 16667,
+              "boss": "Venomridge",
+              "npcId": 261813,
+              "evidence": "https://www.zockify.com/forever/dungeons/shapers-terrace/"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 321.06186247584736,
+      "gain": 3.047943974338864,
+      "gainPerGold": null,
+      "gainStandardError": 0.004957952925358848
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 314.4102054014532,
+      "dps": 317.2788265138475,
+      "gain": 2.8686211123943015,
+      "standardError": 0.004901118935428118,
+      "changes": {
+        "chest": 280016
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "chest"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "shapers-terrace"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "270,92 → 278,32 DPS · Δ 7,41 ± 0,36",
+        "primaryError": "± 0,75",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Лорд Злоязыкий"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1 075,19",
+            "1 075,19"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "270,92 → 278,32 DPS · Δ 7,41 ± 0,36",
+        "primaryError": "± 0,75",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Лорд Злоязыкий"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1 075,19",
+            "1 075,19"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "270.92 → 278.32 DPS · Δ 7.41 ± 0.36",
+        "primaryError": "± 0.75",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Lord Vyletongue"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1,075.19",
+            "1,075.19"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "270.92 → 278.32 DPS · Δ 7.41 ± 0.36",
+        "primaryError": "± 0.75",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Lord Vyletongue"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "1,075.19",
+            "1,075.19"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1040.8016124944293,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 17754
+          },
+          "name": "Infernal Trickster Leggings",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "maraudon",
+              "kind": "dungeon",
+              "zone": "Maraudon",
+              "zoneId": 2100,
+              "boss": "Lord Vyletongue",
+              "npcId": 12236,
+              "evidence": "https://azeroth.wiki/forever/dungeons/maraudon"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1075.1902089062814,
+      "gain": 34.38859641185218,
+      "gainPerGold": null,
+      "gainStandardError": 0.7535782195043845
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 270.9174603944114,
+      "dps": 278.3234104427117,
+      "gain": 7.405950048300249,
+      "standardError": 0.3640909816701276,
+      "changes": {
+        "legs": 17754
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "legs"
+      ]
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "maraudon"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "315,15 → 319,96 DPS · Δ 4,8 ± 0,25",
+        "primaryError": "± 0,08",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Гримлок"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "322,96",
+            "322,96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "315,15 → 319,96 DPS · Δ 4,8 ± 0,25",
+        "primaryError": "± 0,08",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Гримлок"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "322,96",
+            "322,96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "315.15 → 319.96 DPS · Δ 4.8 ± 0.25",
+        "primaryError": "± 0.08",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Grimlok"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "322.96",
+            "322.96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "315.15 → 319.96 DPS · Δ 4.8 ± 0.25",
+        "primaryError": "± 0.08",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Grimlok"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "322.96",
+            "322.96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 318.056852697438,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 9414
+          },
+          "name": "Oilskin Leggings",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "uldaman",
+              "kind": "dungeon",
+              "zone": "Uldaman",
+              "zoneId": 1337,
+              "boss": "Grimlok",
+              "npcId": 4854,
+              "evidence": "https://azeroth.wiki/forever/dungeons/uldaman"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 322.956739816834,
+      "gain": 4.8998871193959985,
+      "gainPerGold": null,
+      "gainStandardError": 0.07526806149888202
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 315.15341951128477,
+      "dps": 319.9574476240595,
+      "gain": 4.804028112774713,
+      "standardError": 0.24641077316747362,
+      "changes": {
+        "legs": 9414
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "legs"
+      ]
+    },
+    "scored": 4,
+    "simulationFights": 3000,
+    "locations": [
+      "uldaman"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "primaryError": "± 0,0063",
+        "bosses": [
+          "Стражник Фенгус",
+          "Стражник Слип'кик",
+          "Стражник Мол'дар"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "329,17",
+            "329,17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "primaryError": "± 0,0063",
+        "bosses": [
+          "Стражник Фенгус",
+          "Стражник Слип'кик",
+          "Стражник Мол'дар"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "329,17",
+            "329,17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "primaryError": "± 0.0063",
+        "bosses": [
+          "Guard Fengus",
+          "Guard Slip'kik",
+          "Guard Mol'dar"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "329.17",
+            "329.17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "primaryError": "± 0.0063",
+        "bosses": [
+          "Guard Fengus",
+          "Guard Slip'kik",
+          "Guard Mol'dar"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "329.17",
+            "329.17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      7
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 325.40361805405814,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Waist",
+          "item": {
+            "id": 18451
+          },
+          "name": "Hyena Hide Belt",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Guard Fengus",
+              "npcId": 14321,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            },
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Guard Slip'kik",
+              "npcId": 14323,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+            },
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Guard Mol'dar",
+              "npcId": 14326,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 329.1734409221458,
+      "gain": 3.769822868087658,
+      "gainPerGold": null,
+      "gainStandardError": 0.006331642321023123
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "dire-maul"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "272,83 → 275,71 DPS · Δ 2,88 ± 0,33",
+        "primaryError": "± 0,32",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "1 079,56",
+            "1 079,56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "272,83 → 275,71 DPS · Δ 2,88 ± 0,33",
+        "primaryError": "± 0,32",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "1 079,56",
+            "1 079,56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "272.83 → 275.71 DPS · Δ 2.88 ± 0.33",
+        "primaryError": "± 0.32",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "1,079.56",
+            "1,079.56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "272.83 → 275.71 DPS · Δ 2.88 ± 0.33",
+        "primaryError": "± 0.32",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "1,079.56",
+            "1,079.56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "1baa0298ad91aa1d3be9b8e014c8be3cd978f1c4",
+    "mode": "full",
+    "slots": [
+      7
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1062.1305349089016,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Waist",
+          "item": {
+            "id": 22207
+          },
+          "name": "Sash of the Grand Hunt",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1079.5632918502993,
+      "gain": 17.432756941397656,
+      "gainPerGold": null,
+      "gainStandardError": 0.3231709306222849
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 272.8326504818083,
+      "dps": 275.71188380868347,
+      "gain": 2.8792333268751586,
+      "standardError": 0.32945031392541896,
+      "changes": {
+        "waist": 22207
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "waist"
+      ]
+    },
+    "scored": 7,
+    "simulationFights": 5250,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  }
+]

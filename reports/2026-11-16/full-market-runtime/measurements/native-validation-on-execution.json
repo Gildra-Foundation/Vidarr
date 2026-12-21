@@ -1,0 +1,88 @@
+[
+  {
+    "enabled": 0,
+    "invalid": null,
+    "status": 0,
+    "seconds": 10.259751808131114,
+    "cpu": 10.097154999999999,
+    "report": true,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 1,
+    "invalid": null,
+    "status": 0,
+    "seconds": 6.397456136066467,
+    "cpu": 6.326521,
+    "report": true,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 1,
+    "invalid": null,
+    "status": 0,
+    "seconds": 5.726611702004448,
+    "cpu": 5.7185510000000015,
+    "report": true,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 0,
+    "invalid": null,
+    "status": 0,
+    "seconds": 5.669380031060427,
+    "cpu": 5.658994999999996,
+    "report": true,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 1,
+    "invalid": null,
+    "status": 0,
+    "seconds": 5.707193117123097,
+    "cpu": 5.700367000000002,
+    "report": true,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 0,
+    "invalid": null,
+    "status": 0,
+    "seconds": 6.21579885808751,
+    "cpu": 6.181424999999996,
+    "report": true,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "enabled": 0,
+    "invalid": "item",
+    "status": 82,
+    "seconds": 1.211472128983587,
+    "cpu": 1.204807000000002,
+    "report": false
+  },
+  {
+    "enabled": 1,
+    "invalid": "item",
+    "status": 82,
+    "seconds": 5.393073461949825,
+    "cpu": 5.375966000000009,
+    "report": false
+  },
+  {
+    "enabled": 0,
+    "invalid": "option",
+    "status": 81,
+    "seconds": 1.2945523739326745,
+    "cpu": 1.1858430000000002,
+    "report": false
+  },
+  {
+    "enabled": 1,
+    "invalid": "option",
+    "status": 81,
+    "seconds": 5.957907150033861,
+    "cpu": 5.72004,
+    "report": false
+  }
+]

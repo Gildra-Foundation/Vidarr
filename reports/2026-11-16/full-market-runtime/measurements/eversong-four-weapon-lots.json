@@ -1,0 +1,56 @@
+{
+  "physical-worker": {
+    "status": "completed",
+    "elapsedMs": 7083.017466000001,
+    "profiles": 22,
+    "precisions": {
+      "100": 21,
+      "750": 1
+    },
+    "combinationCount": "25",
+    "valid": 21,
+    "winningLots": [],
+    "price": 0,
+    "comparison": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20222.08300902952,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 82,
+        "marginPercent": 0.403525311347554,
+        "significant": false
+      }
+    },
+    "bestValue": null,
+    "bestDps": null
+  },
+  "physical-worker-bare": {
+    "status": "completed",
+    "elapsedMs": 4825.3541079999995,
+    "profiles": 10,
+    "precisions": {
+      "100": 9,
+      "750": 1
+    },
+    "combinationCount": "9",
+    "valid": 9,
+    "winningLots": [],
+    "price": 0,
+    "comparison": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20222.08300902952,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 82,
+        "marginPercent": 0.403525311347554,
+        "significant": false
+      }
+    },
+    "bestValue": null,
+    "bestDps": null
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "ids": [
+      82932,
+      41354
+    ],
+    "levels": [
+      15,
+      15
+    ],
+    "appliedDifferences": [
+      {
+        "index": 2,
+        "left": 4.0,
+        "right": 3.0
+      }
+    ],
+    "buffedDifferences": {
+      "attribute": [
+        {
+          "strength": 2519.0,
+          "agility": 516.0,
+          "stamina": 80300.0,
+          "intellect": 347.0
+        },
+        {
+          "strength": 2519.0,
+          "agility": 516.0,
+          "stamina": 80298.0,
+          "intellect": 347.0
+        }
+      ],
+      "resources": [
+        {
+          "health": 1606000.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        },
+        {
+          "health": 1605960.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        }
+      ]
+    }
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "levels": [
+      81,
+      79
+    ],
+    "appliedDifferences": [
+      {
+        "index": 2,
+        "left": 16.0,
+        "right": 15.0
+      }
+    ],
+    "buffedDifferences": {
+      "attribute": [
+        {
+          "strength": 2527.0,
+          "agility": 516.0,
+          "stamina": 80322.0,
+          "intellect": 347.0
+        },
+        {
+          "strength": 2527.0,
+          "agility": 516.0,
+          "stamina": 80320.0,
+          "intellect": 347.0
+        }
+      ],
+      "resources": [
+        {
+          "health": 1606440.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        },
+        {
+          "health": 1606400.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        }
+      ]
+    }
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "levels": [
+      82,
+      80
+    ],
+    "appliedDifferences": [
+      {
+        "index": 2,
+        "left": 17.0,
+        "right": 16.0
+      }
+    ],
+    "buffedDifferences": {
+      "attribute": [
+        {
+          "strength": 2527.0,
+          "agility": 516.0,
+          "stamina": 80324.0,
+          "intellect": 347.0
+        },
+        {
+          "strength": 2527.0,
+          "agility": 516.0,
+          "stamina": 80322.0,
+          "intellect": 347.0
+        }
+      ],
+      "resources": [
+        {
+          "health": 1606480.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        },
+        {
+          "health": 1606440.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        }
+      ]
+    }
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "levels": [
+      79,
+      80
+    ],
+    "appliedDifferences": [
+      {
+        "index": 2,
+        "left": 15.0,
+        "right": 16.0
+      }
+    ],
+    "buffedDifferences": {
+      "attribute": [
+        {
+          "strength": 2527.0,
+          "agility": 516.0,
+          "stamina": 80320.0,
+          "intellect": 347.0
+        },
+        {
+          "strength": 2527.0,
+          "agility": 516.0,
+          "stamina": 80322.0,
+          "intellect": 347.0
+        }
+      ],
+      "resources": [
+        {
+          "health": 1606400.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        },
+        {
+          "health": 1606440.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        }
+      ]
+    }
+  },
+  {
+    "ids": [
+      41116,
+      41974
+    ],
+    "levels": [
+      15,
+      14
+    ],
+    "appliedDifferences": [
+      {
+        "index": 2,
+        "left": 2.0,
+        "right": 3.0
+      },
+      {
+        "index": 39,
+        "left": 5.0,
+        "right": 7.0
+      }
+    ],
+    "buffedDifferences": {
+      "attribute": [
+        {
+          "strength": 2519.0,
+          "agility": 516.0,
+          "stamina": 80296.0,
+          "intellect": 347.0
+        },
+        {
+          "strength": 2519.0,
+          "agility": 516.0,
+          "stamina": 80298.0,
+          "intellect": 347.0
+        }
+      ],
+      "resources": [
+        {
+          "health": 1605920.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        },
+        {
+          "health": 1605960.0,
+          "runic_power": 125.0,
+          "rune": 6.0
+        }
+      ],
+      "stats": [
+        {
+          "spell_power": 347.0,
+          "attack_power": 3174.0,
+          "spell_crit": 0.3119565217391304,
+          "attack_crit": 0.3119565217391304,
+          "spell_haste": 0.7592909602959854,
+          "attack_haste": 0.7592909602959854,
+          "spell_cast_speed": 0.7592909602959854,
+          "auto_attack_speed": 0.7592909602959854,
+          "mastery_value": 0.40043478260869564,
+          "damage_versatility": 0.10555555555555556,
+          "heal_versatility": 0.10555555555555556,
+          "mitigation_versatility": 0.05277777777777778,
+          "crit_rating": 1205.0,
+          "crit_pct": 0.3119565217391304,
+          "haste_rating": 1172.0,
+          "haste_pct": 0.31701818181818187,
+          "mastery_rating": 461.0,
+          "mastery_pct": 0.40043478260869564,
+          "versatility_rating": 408.0,
+          "versatility_pct": 0.10555555555555556,
+          "leech_pct": 0.03,
+          "speed_rating": 98.0,
+          "speed_pct": 7.057923102834253,
+          "armor": 3644.227,
+          "dodge": 0.030903029953695697,
+          "parry": 0.2996679673098747
+        },
+        {
+          "spell_power": 347.0,
+          "attack_power": 3174.0,
+          "spell_crit": 0.3119565217391304,
+          "attack_crit": 0.3119565217391304,
+          "spell_haste": 0.7592909602959854,
+          "attack_haste": 0.7592909602959854,
+          "spell_cast_speed": 0.7592909602959854,
+          "auto_attack_speed": 0.7592909602959854,
+          "mastery_value": 0.40043478260869564,
+          "damage_versatility": 0.10555555555555556,
+          "heal_versatility": 0.10555555555555556,
+          "mitigation_versatility": 0.05277777777777778,
+          "crit_rating": 1205.0,
+          "crit_pct": 0.3119565217391304,
+          "haste_rating": 1172.0,
+          "haste_pct": 0.31701818181818187,
+          "mastery_rating": 461.0,
+          "mastery_pct": 0.40043478260869564,
+          "versatility_rating": 408.0,
+          "versatility_pct": 0.10555555555555556,
+          "leech_pct": 0.03,
+          "speed_rating": 98.0,
+          "speed_pct": 7.057923102834253,
+          "armor": 3644.227,
+          "dodge": 0.03126378544073077,
+          "parry": 0.2996679673098747
+        }
+      ]
+    }
+  }
+]

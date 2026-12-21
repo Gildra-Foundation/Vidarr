@@ -1,0 +1,98 @@
+[
+  {
+    "label": "v2",
+    "budget": 10000,
+    "turns": 2,
+    "steps": 145,
+    "ordinals": "145",
+    "nativeCandidates": 1,
+    "measured": "ce6558960ff0913e86513e872bdd93bf836981d16dff0eee8d8d8d37c57d3972",
+    "recommendations": "fe5cf778671f7355ca9dc66216ed6d34342d8c8184e06f82e639605c01656c3c",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "over_budget",
+      "owned_equipment_preserved",
+      "price_unknown_or_insufficient_quantity"
+    ]
+  },
+  {
+    "label": "v2",
+    "budget": 100000,
+    "turns": 2,
+    "steps": 145,
+    "ordinals": "145",
+    "nativeCandidates": 34,
+    "measured": "852c4ef8b039f5a7b52fc52749521f39032254ee8ca5e2fec96292ae83f1291b",
+    "recommendations": "a3ff27b30af93dba26b46c267032900b3d439c3c1a9d072a646755931bb5231a",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "over_budget",
+      "owned_equipment_preserved",
+      "price_unknown_or_insufficient_quantity"
+    ]
+  },
+  {
+    "label": "v2",
+    "budget": 1000000,
+    "turns": 2,
+    "steps": 145,
+    "ordinals": "145",
+    "nativeCandidates": 83,
+    "measured": "f7d0cfa6114a2c78ee11e90de8cb631f0feeca4c6ed19dc0f0ad20de4c3a8188",
+    "recommendations": "2ff50e17b7866ce8556ce50bb844df5769293c881cdb32f2f3ee62b1b282e5d0",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "over_budget",
+      "owned_equipment_preserved",
+      "price_unknown_or_insufficient_quantity"
+    ]
+  },
+  {
+    "label": "v3",
+    "budget": 10000,
+    "turns": 1,
+    "steps": 1,
+    "ordinals": "1",
+    "nativeCandidates": 1,
+    "measured": "ce6558960ff0913e86513e872bdd93bf836981d16dff0eee8d8d8d37c57d3972",
+    "recommendations": "fe5cf778671f7355ca9dc66216ed6d34342d8c8184e06f82e639605c01656c3c",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "over_budget",
+      "owned_equipment_preserved",
+      "price_unknown_or_insufficient_quantity"
+    ]
+  },
+  {
+    "label": "v3",
+    "budget": 100000,
+    "turns": 1,
+    "steps": 34,
+    "ordinals": "34",
+    "nativeCandidates": 34,
+    "measured": "852c4ef8b039f5a7b52fc52749521f39032254ee8ca5e2fec96292ae83f1291b",
+    "recommendations": "a3ff27b30af93dba26b46c267032900b3d439c3c1a9d072a646755931bb5231a",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "over_budget",
+      "owned_equipment_preserved",
+      "price_unknown_or_insufficient_quantity"
+    ]
+  },
+  {
+    "label": "v3",
+    "budget": 1000000,
+    "turns": 2,
+    "steps": 83,
+    "ordinals": "83",
+    "nativeCandidates": 83,
+    "measured": "f7d0cfa6114a2c78ee11e90de8cb631f0feeca4c6ed19dc0f0ad20de4c3a8188",
+    "recommendations": "2ff50e17b7866ce8556ce50bb844df5769293c881cdb32f2f3ee62b1b282e5d0",
+    "reasons": [
+      "enhancement_catalog_subset",
+      "over_budget",
+      "owned_equipment_preserved",
+      "price_unknown_or_insufficient_quantity"
+    ]
+  }
+]

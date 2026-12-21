@@ -1,0 +1,74 @@
+{
+  "full-crafted-enhanced": {
+    "observed": "running",
+    "completed": false,
+    "seconds": 120.175488423,
+    "nativeProfiles": 305,
+    "cpuAffinity": "6-7",
+    "metadataRows": 2227,
+    "workerCpuSeconds": 100.6953500000001,
+    "metadataRequestTimeSumMs": 7120.743859999999,
+    "commodityArchive": {
+      "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": false,
+      "requests": 0,
+      "pricedIds": 0,
+      "unlistedIds": 0
+    }
+  },
+  "full-crafted-equipment": {
+    "observed": "running",
+    "completed": false,
+    "seconds": 120.303194663,
+    "nativeProfiles": 129,
+    "cpuAffinity": "6-7",
+    "metadataRows": 2227,
+    "workerCpuSeconds": 75.11855999999997,
+    "metadataRequestTimeSumMs": 93809.48397400015,
+    "commodityArchive": {
+      "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": false,
+      "requests": 0,
+      "pricedIds": 0,
+      "unlistedIds": 0
+    }
+  },
+  "final-bound-enhanced": {
+    "observed": "running",
+    "completed": false,
+    "seconds": 120.244936974,
+    "nativeProfiles": 605,
+    "cpuAffinity": "6-7",
+    "metadataRows": 2227,
+    "workerCpuSeconds": 147.9813010000001,
+    "metadataRequestTimeSumMs": 6603.209080000004,
+    "commodityArchive": {
+      "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": false,
+      "requests": 0,
+      "pricedIds": 0,
+      "unlistedIds": 0
+    }
+  },
+  "final-bound-equipment": {
+    "observed": "running",
+    "completed": false,
+    "seconds": 120.185544864,
+    "nativeProfiles": 129,
+    "cpuAffinity": "6-7",
+    "metadataRows": 2227,
+    "workerCpuSeconds": 78.97767999999996,
+    "metadataRequestTimeSumMs": 89875.60144200012,
+    "commodityArchive": {
+      "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": false,
+      "requests": 0,
+      "pricedIds": 0,
+      "unlistedIds": 0
+    }
+  }
+}

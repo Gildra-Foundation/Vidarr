@@ -1,0 +1,116 @@
+{
+  "verified": {
+    "totalProfiles": 13,
+    "profilesByIterations": {
+      "100": 11,
+      "750": 2
+    },
+    "combinations": "80",
+    "valid": 11,
+    "ms": 5976.297134,
+    "price": 50000,
+    "purchase": [
+      1210360853
+    ],
+    "dps": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    },
+    "value": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    }
+  },
+  "crafted-screen": {
+    "totalProfiles": 11,
+    "profilesByIterations": {
+      "100": 9,
+      "750": 2
+    },
+    "combinations": "48",
+    "valid": 9,
+    "ms": 13228.73072,
+    "price": 50000,
+    "purchase": [
+      1210360853
+    ],
+    "dps": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    },
+    "value": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    }
+  },
+  "bound": {
+    "totalProfiles": 11,
+    "profilesByIterations": {
+      "100": 9,
+      "750": 2
+    },
+    "combinations": "48",
+    "valid": 9,
+    "ms": 12708.939058,
+    "price": 50000,
+    "purchase": [
+      1210360853
+    ],
+    "dps": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    },
+    "value": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    }
+  }
+}

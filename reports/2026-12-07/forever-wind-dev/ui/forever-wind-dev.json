@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "text": "Проверка на примере ForeverSims\n\nМаг, огонь · 120 с · 750 боёв\n\n237,12 → 253,1 DPS · Δ 15,98 ± 0,21\n\nУ примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "text": "Проверка на примере ForeverSims\n\nМаг, огонь · 120 с · 750 боёв\n\n237,12 → 253,1 DPS · Δ 15,98 ± 0,21\n\nУ примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "text": "ForeverSims preset check\n\nFire mage · 120 s · 750 fights\n\n237.12 → 253.1 DPS · Δ 15.98 ± 0.21\n\nThis preset uses its own gear and rotation. Some effects may be missing.",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "text": "ForeverSims preset check\n\nFire mage · 120 s · 750 fights\n\n237.12 → 253.1 DPS · Δ 15.98 ± 0.21\n\nThis preset uses its own gear and rotation. Some effects may be missing.",
+      "overflow": 0,
+      "errors": []
+    }
+  ],
+  "winner": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 11819
+        },
+        "name": "Second Wind",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Golem Lord Argelmach",
+            "npcId": 8983,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 598.8077548800294,
+    "gain": 18.151239079312063,
+    "gainPerGold": null,
+    "gainStandardError": 1.0750700102314548
+  },
+  "baseline": 580.6565158007173,
+  "revision": "7ff03ac110b980aca1dcedcce8aaa80899cbaf7d",
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 237.12097389162403,
+    "dps": 253.09876417960533,
+    "gain": 15.97779028798128,
+    "standardError": 0.2069594486731824,
+    "changes": {
+      "trinket2": 11819
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  }
+}

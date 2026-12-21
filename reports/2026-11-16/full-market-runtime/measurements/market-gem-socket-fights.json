@@ -1,0 +1,20 @@
+{
+  "slots": [
+    "NECK",
+    "FINGER_1",
+    "FINGER_2",
+    "FEET",
+    "HANDS",
+    "LEGS",
+    "HEAD",
+    "WAIST",
+    "SHOULDER",
+    "CHEST",
+    "WRIST",
+    "BACK"
+  ],
+  "seconds": 41.87625716091134,
+  "independentFights": 240,
+  "pairs": 120,
+  "dpsOrSeConflicts": []
+}

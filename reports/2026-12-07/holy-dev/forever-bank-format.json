@@ -1,0 +1,143 @@
+{
+  "controlledClient": true,
+  "personalExport": false,
+  "files": {
+    "Inventory.lua": "f4f1639e5bbca98c12436c38ead86b03fa27149e9ad8ad0472ebc5109cccb865",
+    "Copy.lua": "407ee15eafa77afb8385bb2977805a8c2a200fc9a86f2d186debca66f2b32742",
+    "WowArcanaForever.toc": "c47eb58748333d1aa3d1f209c854ec83f445469c54ca5746842ea79e606b9494"
+  },
+  "rejected": [
+    "otherProject",
+    "wrongLevel",
+    "closed",
+    "unavailable",
+    "partial",
+    "duplicate",
+    "account",
+    "accountId",
+    "missingPrimary",
+    "unloaded",
+    "locked",
+    "wrongId",
+    "missingBagSlot",
+    "missingGearLink",
+    "unavailableRealm",
+    "unknownSuffix",
+    "stack",
+    "socket"
+  ],
+  "export": {
+    "format": "wowarcana-bank-v1",
+    "edition": "forever",
+    "level": 60,
+    "name": "[redacted]",
+    "realm": "ControlRealm",
+    "equipped": [
+      {
+        "id": 226935,
+        "enchant": 2544,
+        "randomSuffix": 0
+      },
+      {
+        "id": 22403,
+        "enchant": 8218,
+        "randomSuffix": 0
+      },
+      {
+        "id": 226936,
+        "enchant": 0,
+        "randomSuffix": 0
+      },
+      {
+        "id": 272411,
+        "enchant": 0,
+        "randomSuffix": 0
+      },
+      {
+        "id": 14152,
+        "enchant": 8492,
+        "randomSuffix": 0
+      },
+      {
+        "id": 226929,
+        "enchant": 7665,
+        "randomSuffix": 0
+      },
+      {
+        "id": 226930,
+        "enchant": 8492,
+        "randomSuffix": 0
+      },
+      {
+        "id": 18405,
+        "enchant": 0,
+        "randomSuffix": 0
+      },
+      {
+        "id": 226933,
+        "enchant": 2544,
+        "randomSuffix": 0
+      },
+      {
+        "id": 226931,
+        "enchant": 8492,
+        "randomSuffix": 0
+      },
+      {},
+      {},
+      {
+        "id": 272438,
+        "enchant": 0,
+        "randomSuffix": 0
+      },
+      {
+        "id": 13968,
+        "enchant": 0,
+        "randomSuffix": 0
+      },
+      {
+        "id": 944,
+        "enchant": 7662,
+        "randomSuffix": 0
+      },
+      {},
+      {
+        "id": 13938,
+        "enchant": 0,
+        "randomSuffix": 0
+      }
+    ],
+    "bags": [
+      {
+        "id": 19147,
+        "enchant": 0,
+        "randomSuffix": 0,
+        "bag": 0,
+        "slot": 1
+      },
+      {
+        "id": 11118,
+        "enchant": 0,
+        "randomSuffix": 13089,
+        "bag": 4,
+        "slot": 1
+      }
+    ],
+    "bank": [
+      {
+        "id": 19147,
+        "enchant": 0,
+        "randomSuffix": 0,
+        "bag": 6,
+        "slot": 1
+      },
+      {
+        "id": 11118,
+        "enchant": 0,
+        "randomSuffix": 13093,
+        "bag": 14,
+        "slot": 1
+      }
+    ]
+  }
+}

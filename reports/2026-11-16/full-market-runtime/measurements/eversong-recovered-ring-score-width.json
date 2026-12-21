@@ -1,0 +1,84 @@
+{
+  "revision": "cf683790d141029ed00bef9d0878052925845516",
+  "priorRevision": "cab12008997ab1a91426f8c4909d4543a9e80073",
+  "market": "public-eu-1925-20261118",
+  "sourceUpdatedAt": "2026-11-18T21:23:38Z",
+  "sourceCheckpoint": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/recovered-1-equipment/equipment-state.pDLI/search-00000000-0000-0000-0000-000000000000.bin",
+  "budgetCopper": 100000000,
+  "affordableMatch": {
+    "affordableLots": 14970,
+    "matchedLots": 2237,
+    "itemsTotal": 4729,
+    "itemsScanned": 4729,
+    "itemsDetailed": 4707,
+    "supportedModifierLots": 14596,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 1355,
+    "variantsRejected": 841,
+    "referenceItemsVerified": 772,
+    "referenceItemsRejected": 583,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 0,
+    "eligibilityUnverifiedItems": 17,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "auctionLots": 2237,
+  "lotSlotPlacements": 3463,
+  "ringLots": 290,
+  "physicalLotsSelectedOnARingPair": 149,
+  "legalOrderedRingPurchasePairs": 19076,
+  "furyEnhancedIteratorAssignments": 20736,
+  "singleRingReceipts": 286,
+  "ownedRingReceipts": 1,
+  "twwCertifiedHosts": {
+    "discovered": 24,
+    "inLegalPairs": 18
+  },
+  "midnightSocketlessHosts": {
+    "discovered": 0,
+    "inLegalPairs": 0
+  },
+  "midnightOnePrismaticHosts": {
+    "discovered": 46,
+    "inLegalPairs": 26
+  },
+  "twoPaidScrolls": {
+    "before": 4592720,
+    "after": 4485825,
+    "reused": 106895,
+    "orderedPurchasePairsAffected": 269,
+    "validation": {
+      "allCohorts": 36,
+      "physicalLayouts": 15233,
+      "actualMeasuredKeyCalls": 30466,
+      "bidirectionalKeyClassAgreement": true
+    }
+  },
+  "projectionForFutureTwoPaidScrolls": {
+    "separatelyPoolingMidnightWithTwwAndLegacy": 5619,
+    "orderedPairs": 17,
+    "socketShape": {
+      "prism,prism": 5619
+    },
+    "status": "Projected only; no algorithm change."
+  },
+  "accuracy": "Stock real 2026-11-18 commodity tiers, two-ring purchase affordability, stock and proc/level eligibility. Earlier strictly cheaper single and paired scroll guards precede exact score pooling. Count within each purchased equipment receipt; all other equipment and improvements held fixed, all ring sockets empty. Native collision equivalence for purchased enchants was independently verified before cf683790d; this replay ran the genuine TypeScript scorer and no new SimC fights. These totals are mathematical score classes, not actual calls from a complete job.",
+  "otherMeasuredDomain": {
+    "weaponBothPaidEquipmentReceiptClasses": 131684,
+    "source": "outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/recovered-weapon-domain.json"
+  },
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/recovered-ring-width.9pEBTe",
+  "zeroOneOrTwoPaidDirectScrolls": {
+    "before": 4909640,
+    "after": 4801845,
+    "reused": 107795,
+    "validation": {
+      "allCohorts": 63,
+      "physicalLayouts": 31870,
+      "actualMeasuredKeyCalls": 63740,
+      "bidirectionalKeyClassAgreement": true
+    }
+  }
+}

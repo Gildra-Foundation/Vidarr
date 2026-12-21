@@ -1,0 +1,80 @@
+[
+  {
+    "scope": "shoulder500",
+    "identicalSemanticResult": true,
+    "identicalNativeSequenceAndMeasurements": true,
+    "before": {
+      "baselineMs": 3938.3109480000003,
+      "enhancementMs": 29749.986491000003,
+      "totalMs": 33688.603457000005,
+      "nativeMs": 33571.817387,
+      "nativeWorkerMs": 33111.322,
+      "quoteMs": 0.14559899999949266,
+      "persistenceMs": 2.457486000006611,
+      "optimizerAndOrchestrationMs": 116.48005199999898,
+      "cpuMs": 637.417,
+      "maxTurnMs": 12160.253229999998
+    },
+    "after": {
+      "baselineMs": 3256.078798,
+      "enhancementMs": 29081.131475000002,
+      "totalMs": 32337.657357,
+      "nativeMs": 32235.901022,
+      "nativeWorkerMs": 31866.583000000002,
+      "quoteMs": 0.09604299999955401,
+      "persistenceMs": 2.4190960000014456,
+      "optimizerAndOrchestrationMs": 101.3092510000024,
+      "cpuMs": 550.415,
+      "maxTurnMs": 11546.191298999998
+    },
+    "counts": {
+      "native": 11,
+      "measuredRequests": 12,
+      "cacheHits": 1,
+      "quoteCalls": 1,
+      "turns": 3,
+      "purchasedEnhancementNative": 9
+    },
+    "identicalEconomicAndSimulationResult": true,
+    "sourceTimestampDifferenceOnly": false
+  },
+  {
+    "scope": "finger500",
+    "identicalSemanticResult": false,
+    "identicalNativeSequenceAndMeasurements": true,
+    "before": {
+      "baselineMs": 2857.7287520000004,
+      "enhancementMs": 5702.618682999999,
+      "totalMs": 8560.730948,
+      "nativeMs": 8330.141467,
+      "nativeWorkerMs": 8204.858,
+      "quoteMs": 0,
+      "persistenceMs": 7.231418000002122,
+      "optimizerAndOrchestrationMs": 230.2059680000002,
+      "cpuMs": 440.442,
+      "maxTurnMs": 2863.116602
+    },
+    "after": {
+      "baselineMs": 3110.6975589999997,
+      "enhancementMs": 5654.7055199999995,
+      "totalMs": 8765.785366999999,
+      "nativeMs": 8431.721341,
+      "nativeWorkerMs": 8295.132,
+      "quoteMs": 0,
+      "persistenceMs": 9.9449910000003,
+      "optimizerAndOrchestrationMs": 333.6817379999993,
+      "cpuMs": 508.057,
+      "maxTurnMs": 2803.471225000001
+    },
+    "counts": {
+      "native": 3,
+      "measuredRequests": 30,
+      "cacheHits": 27,
+      "quoteCalls": 0,
+      "turns": 20,
+      "purchasedEnhancementNative": 0
+    },
+    "identicalEconomicAndSimulationResult": true,
+    "sourceTimestampDifferenceOnly": true
+  }
+]

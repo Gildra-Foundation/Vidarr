@@ -1,0 +1,133 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "90ea91abc9b63c5cf35775e60b0664860fa19923",
+  "mode": "full",
+  "slots": [
+    4
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 922.2856643790102,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Chest",
+        "item": {
+          "id": 280027
+        },
+        "name": "Crownroar Chestplate",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "shapers-terrace",
+            "kind": "dungeon",
+            "zone": "The Shaper's Terrace",
+            "zoneId": 16667,
+            "boss": "Vitrix",
+            "npcId": 272561,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/shapers-terrace"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 934.963669067908,
+    "gain": 12.678004688897772,
+    "gainPerGold": null,
+    "gainStandardError": 0.24784237400007406
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 683.5518110707328,
+    "dps": 692.0078135501974,
+    "gain": 8.456002479464571,
+    "standardError": 0.30085196847860907,
+    "changes": {
+      "chest": 280027
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "healingPower": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "emptySlots": [
+      "chest"
+    ]
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "shapers-terrace"
+  ],
+  "domainExhausted": true,
+  "observedRates": {
+    "shapers-terrace": {
+      "source": "shapers-terrace",
+      "samples": {
+        "272561/280027": [
+          17,
+          1390,
+          8
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,470 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "companion": null,
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "270,92 → 272,88 DPS · Δ 1,96 ± 0,03",
+        "bosses": [
+          "Лорд Кобран"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 047,89",
+            "1 047,89"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "270,92 → 272,88 DPS · Δ 1,96 ± 0,03",
+        "bosses": [
+          "Лорд Кобран"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 047,89",
+            "1 047,89"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "270.92 → 272.88 DPS · Δ 1.96 ± 0.03",
+        "bosses": [
+          "Lord Cobrahn"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,047.89",
+            "1,047.89"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "270.92 → 272.88 DPS · Δ 1.96 ± 0.03",
+        "bosses": [
+          "Lord Cobrahn"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,047.89",
+            "1,047.89"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1040.8016124944293,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 10410
+          },
+          "name": "Leggings of the Fang",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "wailing-caverns",
+              "kind": "dungeon",
+              "zone": "Wailing Caverns",
+              "zoneId": 718,
+              "boss": "Lord Cobrahn",
+              "npcId": 3669,
+              "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1047.8910694082902,
+      "gain": 7.089456913860886,
+      "gainPerGold": null,
+      "gainStandardError": 0.15519397846635288
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 270.9174603944114,
+      "dps": 272.87961534955645,
+      "gain": 1.9621549551450184,
+      "standardError": 0.033893003599010624,
+      "changes": {
+        "legs": 10410
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "legs"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "wailing-caverns"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "setEffects": {
+      "bestDps": {
+        "gained": [
+          {
+            "id": 162,
+            "name": "Embrace of the Viper",
+            "count": 2
+          }
+        ],
+        "lost": [],
+        "gain": 6.761935314211085,
+        "standardError": 0.23099200546220927,
+        "withoutGain": 7.687679518367211,
+        "iterations": 750,
+        "controlFights": 750
+      }
+    },
+    "spec": "hunter-marksmanship",
+    "companion": 6473,
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Лорд Кобран"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 000,34",
+            "1 000,34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +6,76 DPS",
+          "Получено · Embrace of the Viper ×2",
+          "Без изменения бонусов · +7,69 DPS",
+          "Вклад бонусов уже в итоге · +6,76 ± 0,23 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Лорд Кобран"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 000,34",
+            "1 000,34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +6,76 DPS",
+          "Получено · Embrace of the Viper ×2",
+          "Без изменения бонусов · +7,69 DPS",
+          "Вклад бонусов уже в итоге · +6,76 ± 0,23 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Lord Cobrahn"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,000.34",
+            "1,000.34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +6.76 DPS",
+          "Gained · Embrace of the Viper ×2",
+          "Item change alone · +7.69 DPS",
+          "Bonus effect included in total · +6.76 ± 0.23 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Lord Cobrahn"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,000.34",
+            "1,000.34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +6.76 DPS",
+          "Gained · Embrace of the Viper ×2",
+          "Item change alone · +7.69 DPS",
+          "Bonus effect included in total · +6.76 ± 0.23 DPS",
+          "WoWSims · 750 fights"
+        ]
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 985.8867184645617,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 10410
+          },
+          "name": "Leggings of the Fang",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "wailing-caverns",
+              "kind": "dungeon",
+              "zone": "Wailing Caverns",
+              "zoneId": 718,
+              "boss": "Lord Cobrahn",
+              "npcId": 3669,
+              "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1000.33633329714,
+      "gain": 14.449614832578277,
+      "gainPerGold": null,
+      "gainStandardError": 0.2929903703493378
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "wailing-caverns"
+    ],
+    "domainExhausted": true
+  }
+]

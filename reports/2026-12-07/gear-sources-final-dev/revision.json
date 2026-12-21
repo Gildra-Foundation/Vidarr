@@ -1,0 +1,11 @@
+{
+  "previous": "2ba0dc8425750c340668be5286dc71c37ed0b212",
+  "revision": "599c44030008fd326995e3c213e1922a12bb512a",
+  "sha256": "ccfeb41d9f1b84538279b7ffa35b9aa55605bfdd72acc63e51438cac00e0e5d8",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "changed": [
+    "enchants",
+    "spellIcons"
+  ],
+  "directRaidHttp": 403
+}

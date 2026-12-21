@@ -1,0 +1,16 @@
+[
+  {
+    "mode": "enhanced",
+    "cache": "cold",
+    "seconds": 149.334009735,
+    "nativeProfiles": 461,
+    "verdict": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "mode": "enhanced",
+    "cache": "warm",
+    "seconds": 3.4753427110000046,
+    "nativeProfiles": 0,
+    "verdict": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "id": 5198,
+  "spec": "mage-fire",
+  "index": 16,
+  "slot": "ranged",
+  "item": "ac4789b1a2922ec0df21ef98ee33548994fcd7886fd3e5ae3c0a3b938c248cc2",
+  "request": "ade1a2feab7a8e126e52d32e9071e0f53e83c148b3e7dca4e25983410f80d178",
+  "sources": [
+    [
+      "the-deadmines",
+      645
+    ]
+  ],
+  "effects": [
+    1322312
+  ],
+  "samples": 750,
+  "primary": "a4dd1deec3c401b0b6d09811c82f706f9264cbab0bc501596e93dcbdf0e1e85e",
+  "stripped": "a4dd1deec3c401b0b6d09811c82f706f9264cbab0bc501596e93dcbdf0e1e85e",
+  "primaryDps": 583.4477863129106,
+  "hits": 57534,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

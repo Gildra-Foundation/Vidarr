@@ -1,0 +1,49 @@
+{
+  "spec": "rogue-combat",
+  "foreignGuestHTTP": 404,
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 236.03150609639653,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 18376
+        },
+        "name": "Timeworn Mace",
+        "oldItem": {
+          "id": 14151
+        },
+        "oldName": "Chanting Blade",
+        "acquisition": "owned"
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 303.9630343137475,
+    "gain": 67.931528217351,
+    "gainPerGold": null,
+    "gainStandardError": 0.40522180623182086
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "excavation-site"
+  ],
+  "domainExhausted": true,
+  "inventoryCount": 1,
+  "inventorySkipped": 0,
+  "manualBags": true
+}

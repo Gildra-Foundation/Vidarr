@@ -1,0 +1,62 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "854530453240106e7df097669da7ef4bcb2775c1",
+  "mode": "full",
+  "slots": [
+    9
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 464.3095500972858,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Feet",
+        "item": {
+          "id": 22247
+        },
+        "name": "Faith Healer's Boots",
+        "oldItem": {
+          "id": 22311
+        },
+        "oldName": "Ironweave Boots",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 477.5815153077976,
+    "gain": 13.27196521051178,
+    "gainPerGold": null,
+    "gainStandardError": 0.8799673480905784
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4",
+  "setEffects": {
+    "bestDps": {
+      "unavailable": true
+    }
+  }
+}

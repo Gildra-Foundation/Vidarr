@@ -1,0 +1,83 @@
+{
+  "threeStats": {
+    "31459": {
+      "groups": 78,
+      "members": 305,
+      "groupsUnderestimated": 14,
+      "largestMiss": 8.16355422000197
+    },
+    "19791119": {
+      "groups": 78,
+      "members": 305,
+      "groupsUnderestimated": 14,
+      "largestMiss": 8.183303315821831
+    }
+  },
+  "withArmor": {
+    "31459": {
+      "groups": 78,
+      "members": 305,
+      "groupsUnderestimated": 0,
+      "largestMiss": 0
+    },
+    "19791119": {
+      "groups": 78,
+      "members": 305,
+      "groupsUnderestimated": 0,
+      "largestMiss": 0
+    }
+  },
+  "withIncumbent-value": {
+    "groups": 78,
+    "purchasedSets": 305,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "withIncumbent-dps": {
+    "groups": 50,
+    "purchasedSets": 148,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "nineSlotDomain": {
+    "loadouts": 1099308672,
+    "critHasteGroups": 6481,
+    "sampledGroups": 33
+  },
+  "sampled-owned": {
+    "groups": 33,
+    "purchasedSets": 223,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "sampled-weapon": {
+    "groups": 33,
+    "purchasedSets": 223,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "sampled-radiance": {
+    "groups": 31,
+    "purchasedSets": 186,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "sampled-symbiosis": {
+    "groups": 31,
+    "purchasedSets": 186,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "exhaustiveGroups-31459": {
+    "groups": 2,
+    "purchasedSets": 392,
+    "overshoots": 0,
+    "largestMiss": 0
+  },
+  "exhaustiveGroups-4862137": {
+    "groups": 2,
+    "purchasedSets": 392,
+    "overshoots": 0,
+    "largestMiss": 0
+  }
+}

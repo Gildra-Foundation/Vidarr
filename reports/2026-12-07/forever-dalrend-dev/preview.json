@@ -1,0 +1,88 @@
+{
+  "finish": {
+    "hands": [
+      12940,
+      12939
+    ],
+    "gain": 57.60530741583767,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 280.3836492604606,
+      "dps": 266.51907318420575,
+      "gain": -13.864576076254822,
+      "standardError": 0.83475226449276,
+      "changes": {
+        "main_hand": 12940
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  "main": {
+    "hands": [
+      12940,
+      5192
+    ],
+    "gain": 48.250049905483024,
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 298.33144554753784,
+      "dps": 276.277828197617,
+      "gain": -22.053617349920845,
+      "standardError": 0.959932250121672,
+      "changes": {
+        "main_hand": 12940
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  "off": {
+    "hands": [
+      12940,
+      12590
+    ],
+    "gain": 32.63926024237077,
+    "native": {
+      "unsupported": true
+    }
+  },
+  "pair": {
+    "hands": [
+      12940,
+      12590
+    ],
+    "gain": 80.88931014785379,
+    "native": {
+      "unsupported": true
+    }
+  }
+}

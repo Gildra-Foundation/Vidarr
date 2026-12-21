@@ -1,0 +1,232 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "2222a703e4cf02fcc44db999d55c26c0f4b7472b4f94181968e3a40e71442060",
+      "disabled": "2222a703e4cf02fcc44db999d55c26c0f4b7472b4f94181968e3a40e71442060",
+      "active": "286985487b7a180c32463bbae405a39f3f57ae451483c951f77f6db9848994a5",
+      "removed": "f4ff3f63f40ff1da16a35843a077300a2dd516e0fd85c750271de03bceef07d1",
+      "restored": "286985487b7a180c32463bbae405a39f3f57ae451483c951f77f6db9848994a5",
+      "gain": 7.340553137743188,
+      "error": 0.014245860812081906,
+      "different": 0
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "ef185e02cc9bb04b486ddd432f98846aeb81a9e1aace6bbbd761be8cc408f4e5",
+      "disabled": "ef185e02cc9bb04b486ddd432f98846aeb81a9e1aace6bbbd761be8cc408f4e5",
+      "active": "ef185e02cc9bb04b486ddd432f98846aeb81a9e1aace6bbbd761be8cc408f4e5",
+      "removed": "ef185e02cc9bb04b486ddd432f98846aeb81a9e1aace6bbbd761be8cc408f4e5",
+      "restored": "ef185e02cc9bb04b486ddd432f98846aeb81a9e1aace6bbbd761be8cc408f4e5",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 944
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "772d302aac04dd7e4011bd246960b87a9d7c8410c2882558b6e3c83934ec5620",
+      "disabled": "772d302aac04dd7e4011bd246960b87a9d7c8410c2882558b6e3c83934ec5620",
+      "active": "14af35c9b859fbd06bec15e19c45ccfa72897d4c1a43f0df2fc8aa876e6a051f",
+      "removed": "772d302aac04dd7e4011bd246960b87a9d7c8410c2882558b6e3c83934ec5620",
+      "restored": "14af35c9b859fbd06bec15e19c45ccfa72897d4c1a43f0df2fc8aa876e6a051f",
+      "gain": 4.7052499640540955,
+      "error": 0.015059895065420447,
+      "different": 0
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "f0803f6de8204601909378bff82d624cbaafd4f75d1083d94dbc6553b0c82394",
+      "disabled": "f0803f6de8204601909378bff82d624cbaafd4f75d1083d94dbc6553b0c82394",
+      "active": "3d52b247c7d28b9dd4a56918bd91adf0a15cea4edfc8b5b0c497e7632b5f4e93",
+      "removed": "f0803f6de8204601909378bff82d624cbaafd4f75d1083d94dbc6553b0c82394",
+      "restored": "3d52b247c7d28b9dd4a56918bd91adf0a15cea4edfc8b5b0c497e7632b5f4e93",
+      "gain": 4.560706621682381,
+      "error": 0.006263489359655716,
+      "different": 0
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "35fa09037b365cecb3325fe38eab8f09980db70b788e92ed68f1b77788db9ec5",
+      "disabled": "35fa09037b365cecb3325fe38eab8f09980db70b788e92ed68f1b77788db9ec5",
+      "active": "f469ddcac2477068dc3e1cf0a4a28a7c603901066aa382f97f7b0797d04c2431",
+      "removed": "f469ddcac2477068dc3e1cf0a4a28a7c603901066aa382f97f7b0797d04c2431",
+      "restored": "f469ddcac2477068dc3e1cf0a4a28a7c603901066aa382f97f7b0797d04c2431",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "2b56df1d5ad946155ba96c4dfceafac967b93d3a053f64d4c8502ce24e5a9c89",
+      "disabled": "2b56df1d5ad946155ba96c4dfceafac967b93d3a053f64d4c8502ce24e5a9c89",
+      "active": "42425138cdeb8389594e253672fa86ae61ed40b55e575f2f7493203e1b4df0f8",
+      "removed": "ad69f74e256208c8fd5f16302851e59dccff493654de067d5f7e323b1bd8edec",
+      "restored": "42425138cdeb8389594e253672fa86ae61ed40b55e575f2f7493203e1b4df0f8",
+      "gain": 5.861088228823388,
+      "error": 0.010838340288397872,
+      "different": 0
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "323451301a1741ff03c9f767b856dd9287ca502a3740b4726daa19956210fadd",
+      "disabled": "323451301a1741ff03c9f767b856dd9287ca502a3740b4726daa19956210fadd",
+      "active": "b77a6f4be60cfc16794fefc7862eb150ea1cadb35c0fda54fd3f5e63c3505e0b",
+      "removed": "323451301a1741ff03c9f767b856dd9287ca502a3740b4726daa19956210fadd",
+      "restored": "2ad678ce38e11cc240f74e3b32034aaf58bfbcf69d039ce9e34b91d2751f791f",
+      "gain": 6.564710385817036,
+      "error": 0.012982171501806496,
+      "different": 750
+    },
+    {
+      "id": 2169,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "5e52fad4c2b3a946c6ca76674ab58c62027c95b8c27209a22aeee0cc75c9f91d",
+      "disabled": "5e52fad4c2b3a946c6ca76674ab58c62027c95b8c27209a22aeee0cc75c9f91d",
+      "active": "5e52fad4c2b3a946c6ca76674ab58c62027c95b8c27209a22aeee0cc75c9f91d",
+      "removed": "5e52fad4c2b3a946c6ca76674ab58c62027c95b8c27209a22aeee0cc75c9f91d",
+      "restored": "5e52fad4c2b3a946c6ca76674ab58c62027c95b8c27209a22aeee0cc75c9f91d",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    }
+  ]
+}

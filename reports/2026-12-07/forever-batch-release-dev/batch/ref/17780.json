@@ -1,0 +1,27 @@
+{
+  "id": 17780,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "d2426b215d4e7d57d1d118f2ed143f1a7b3a0115342e9f5764a555957208b03f",
+  "request": "751dc359e58837aaa84410ff50e5b1c39a3ba1d6ee91f9e9a8e83771de05bcf4",
+  "sources": [
+    [
+      "maraudon",
+      12201
+    ]
+  ],
+  "effects": [
+    27860
+  ],
+  "samples": 750,
+  "primary": "479d2c605875b98c051641383da23220042819a732f7e202f71247c528652a8f",
+  "stripped": "c2a9076f668ab97cbcb10cb308cd1a4a0d503214d96941dac56cbbf2555787c0",
+  "primaryDps": 534.2409200734105,
+  "hits": 60307,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 15.22064574757997,
+  "standardError": 1.370683998935451,
+  "identicalFights": 21
+}

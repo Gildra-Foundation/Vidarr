@@ -1,0 +1,2380 @@
+{
+  "seconds": 21.867268175119534,
+  "distinctAdditionalNativeProfiles": 158,
+  "widths": [
+    {
+      "width": 8,
+      "boxes": 118,
+      "underestimatingBoxes": 21,
+      "underestimatedGroups": 51,
+      "largestExcess": 960.0930253772094,
+      "falsePrunesAtObservedTargets": 0,
+      "detail": [
+        {
+          "key": [
+            0,
+            0
+          ],
+          "price": 10174900,
+          "groups": 44,
+          "probe": 94308.49228263211,
+          "highest": 93726.45220530218,
+          "highestIndex": 418,
+          "delta": -582.0400773299334,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            1
+          ],
+          "price": 9694600,
+          "groups": 56,
+          "probe": 94304.79625377989,
+          "highest": 93828.8503039697,
+          "highestIndex": 507,
+          "delta": -475.94594981019327,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            2
+          ],
+          "price": 11696000,
+          "groups": 56,
+          "probe": 95509.28435526243,
+          "highest": 95253.42121976576,
+          "highestIndex": 520,
+          "delta": -255.86313549666374,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            3
+          ],
+          "price": 11215700,
+          "groups": 56,
+          "probe": 95862.0945140534,
+          "highest": 96067.52810579736,
+          "highestIndex": 440,
+          "delta": 205.43359174396028,
+          "above": 7,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            4
+          ],
+          "price": 13585100,
+          "groups": 56,
+          "probe": 96590.28769458433,
+          "highest": 96122.59204012498,
+          "highestIndex": 280,
+          "delta": -467.69565445935586,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            5
+          ],
+          "price": 14463700,
+          "groups": 56,
+          "probe": 97139.41850122076,
+          "highest": 96370.73857673413,
+          "highestIndex": 457,
+          "delta": -768.679924486627,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            6
+          ],
+          "price": 15266100,
+          "groups": 56,
+          "probe": 97151.26051848441,
+          "highest": 95798.2559283969,
+          "highestIndex": 548,
+          "delta": -1353.004590087512,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            7
+          ],
+          "price": 18673700,
+          "groups": 56,
+          "probe": 96246.7300498657,
+          "highest": 95459.42852738389,
+          "highestIndex": 474,
+          "delta": -787.3015224818082,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            8
+          ],
+          "price": 23580600,
+          "groups": 56,
+          "probe": 95796.42134791342,
+          "highest": 95194.21408047175,
+          "highestIndex": 227,
+          "delta": -602.2072674416704,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            9
+          ],
+          "price": 26629600,
+          "groups": 55,
+          "probe": 94406.22175448785,
+          "highest": 94630.77495275732,
+          "highestIndex": 575,
+          "delta": 224.55319826946652,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            10
+          ],
+          "price": 30895900,
+          "groups": 37,
+          "probe": 92385.99092047656,
+          "highest": 92799.19283800201,
+          "highestIndex": 582,
+          "delta": 413.2019175254536,
+          "above": 7,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            11
+          ],
+          "price": 44666900,
+          "groups": 2,
+          "probe": 88616.14206706372,
+          "highest": 88616.14206706372,
+          "highestIndex": 499,
+          "delta": 0.0,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            0
+          ],
+          "price": 8774800,
+          "groups": 56,
+          "probe": 95232.12569713709,
+          "highest": 94566.5448163724,
+          "highestIndex": 1104,
+          "delta": -665.5808807646827,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            1
+          ],
+          "price": 7667400,
+          "groups": 64,
+          "probe": 95140.00191490275,
+          "highest": 94498.82310185772,
+          "highestIndex": 764,
+          "delta": -641.1788130450295,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            2
+          ],
+          "price": 8949800,
+          "groups": 64,
+          "probe": 96399.13355549882,
+          "highest": 96014.14108952142,
+          "highestIndex": 1118,
+          "delta": -384.99246597739693,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            3
+          ],
+          "price": 9668800,
+          "groups": 64,
+          "probe": 96603.97788505866,
+          "highest": 96756.47583349652,
+          "highestIndex": 1126,
+          "delta": 152.4979484378564,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            4
+          ],
+          "price": 9188500,
+          "groups": 64,
+          "probe": 97522.70548425036,
+          "highest": 96708.88527648024,
+          "highestIndex": 794,
+          "delta": -813.8202077701135,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            5
+          ],
+          "price": 12994600,
+          "groups": 64,
+          "probe": 97774.03743382984,
+          "highest": 97175.93749258808,
+          "highestIndex": 1143,
+          "delta": -598.0999412417586,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            6
+          ],
+          "price": 13081600,
+          "groups": 64,
+          "probe": 97849.10036523204,
+          "highest": 96329.7354588395,
+          "highestIndex": 809,
+          "delta": -1519.3649063925404,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            7
+          ],
+          "price": 17347900,
+          "groups": 64,
+          "probe": 97189.40464294447,
+          "highest": 96366.04173276726,
+          "highestIndex": 1160,
+          "delta": -823.3629101772094,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            8
+          ],
+          "price": 22254800,
+          "groups": 64,
+          "probe": 96616.7197274587,
+          "highest": 95581.65237965314,
+          "highestIndex": 823,
+          "delta": -1035.0673478055542,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "price": 23844600,
+          "groups": 64,
+          "probe": 95087.46025509658,
+          "highest": 95199.51506687747,
+          "highestIndex": 829,
+          "delta": 112.05481178089394,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            10
+          ],
+          "price": 31337700,
+          "groups": 50,
+          "probe": 93289.51379769464,
+          "highest": 93543.5324676568,
+          "highestIndex": 836,
+          "delta": 254.0186699621554,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            0
+          ],
+          "price": 9097400,
+          "groups": 56,
+          "probe": 95317.61329813064,
+          "highest": 94630.70364799327,
+          "highestIndex": 1447,
+          "delta": -686.9096501373715,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            1
+          ],
+          "price": 7580400,
+          "groups": 64,
+          "probe": 95297.91540758734,
+          "highest": 94562.38398507121,
+          "highestIndex": 1720,
+          "delta": -735.5314225161273,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            2
+          ],
+          "price": 8527400,
+          "groups": 64,
+          "probe": 96774.77051325067,
+          "highest": 96315.42077483925,
+          "highestIndex": 1461,
+          "delta": -459.3497384114162,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            3
+          ],
+          "price": 9101500,
+          "groups": 64,
+          "probe": 97177.51360840286,
+          "highest": 97213.5453261539,
+          "highestIndex": 1930,
+          "delta": 36.031717751029646,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            4
+          ],
+          "price": 9961500,
+          "groups": 64,
+          "probe": 98002.02433532453,
+          "highest": 96843.64124212606,
+          "highestIndex": 1386,
+          "delta": -1158.3830931984703,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            5
+          ],
+          "price": 12367700,
+          "groups": 64,
+          "probe": 98498.87591377567,
+          "highest": 97597.33957610284,
+          "highestIndex": 1662,
+          "delta": -901.5363376728346,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            6
+          ],
+          "price": 13854600,
+          "groups": 64,
+          "probe": 98325.9655473125,
+          "highest": 97204.16351848988,
+          "highestIndex": 1766,
+          "delta": -1121.8020288226253,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            7
+          ],
+          "price": 16260800,
+          "groups": 64,
+          "probe": 98629.44662410824,
+          "highest": 97315.43485569836,
+          "highestIndex": 1677,
+          "delta": -1314.0117684098805,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            8
+          ],
+          "price": 22036600,
+          "groups": 64,
+          "probe": 97397.624158336,
+          "highest": 96053.01884435701,
+          "highestIndex": 1587,
+          "delta": -1344.6053139789874,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            9
+          ],
+          "price": 26163800,
+          "groups": 64,
+          "probe": 96590.57872790087,
+          "highest": 97142.75586793154,
+          "highestIndex": 1977,
+          "delta": 552.1771400306752,
+          "above": 5,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            10
+          ],
+          "price": 30479100,
+          "groups": 57,
+          "probe": 96316.28310407732,
+          "highest": 96916.52911818566,
+          "highestIndex": 1697,
+          "delta": 600.2460141083429,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            11
+          ],
+          "price": 33886700,
+          "groups": 38,
+          "probe": 95929.59936521458,
+          "highest": 94877.63409654007,
+          "highestIndex": 1704,
+          "delta": -1051.9652686745103,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            12
+          ],
+          "price": 42477200,
+          "groups": 5,
+          "probe": 89553.14955951151,
+          "highest": 90513.24258488872,
+          "highestIndex": 1997,
+          "delta": 960.0930253772094,
+          "above": 3,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            0
+          ],
+          "price": 16552000,
+          "groups": 56,
+          "probe": 95157.34509544565,
+          "highest": 94639.48382358885,
+          "highestIndex": 2006,
+          "delta": -517.8612718568038,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            1
+          ],
+          "price": 11182000,
+          "groups": 64,
+          "probe": 94942.70651441926,
+          "highest": 94533.43083897253,
+          "highestIndex": 2008,
+          "delta": -409.2756754467264,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            2
+          ],
+          "price": 10759600,
+          "groups": 64,
+          "probe": 96817.17898558266,
+          "highest": 95925.41808225251,
+          "highestIndex": 2304,
+          "delta": -891.760903330156,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            3
+          ],
+          "price": 12977400,
+          "groups": 64,
+          "probe": 96937.66930396981,
+          "highest": 97075.14516591537,
+          "highestIndex": 2028,
+          "delta": 137.47586194555333,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            4
+          ],
+          "price": 12280700,
+          "groups": 64,
+          "probe": 97933.29662417824,
+          "highest": 97298.7745439908,
+          "highestIndex": 2705,
+          "delta": -634.5220801874384,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            5
+          ],
+          "price": 14498500,
+          "groups": 64,
+          "probe": 98575.38047861514,
+          "highest": 97634.11188272202,
+          "highestIndex": 2330,
+          "delta": -941.2685958931252,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            6
+          ],
+          "price": 16445600,
+          "groups": 64,
+          "probe": 98571.55111652908,
+          "highest": 97994.85591894576,
+          "highestIndex": 2721,
+          "delta": -576.6951975833217,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            7
+          ],
+          "price": 18391600,
+          "groups": 64,
+          "probe": 98959.81425139969,
+          "highest": 97944.86242244882,
+          "highestIndex": 2342,
+          "delta": -1014.9518289508705,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            8
+          ],
+          "price": 19251600,
+          "groups": 64,
+          "probe": 97670.22130920507,
+          "highest": 96922.31906889516,
+          "highestIndex": 2348,
+          "delta": -747.9022403099079,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            9
+          ],
+          "price": 24158500,
+          "groups": 64,
+          "probe": 97268.74021335597,
+          "highest": 97724.51349540196,
+          "highestIndex": 2362,
+          "delta": 455.77328204599326,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            10
+          ],
+          "price": 28294600,
+          "groups": 64,
+          "probe": 96322.61386073292,
+          "highest": 96753.24011685299,
+          "highestIndex": 2749,
+          "delta": 430.62625612007105,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            11
+          ],
+          "price": 32560900,
+          "groups": 61,
+          "probe": 95723.22299542713,
+          "highest": 94711.94902315756,
+          "highestIndex": 2373,
+          "delta": -1011.2739722695696,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            12
+          ],
+          "price": 40292700,
+          "groups": 5,
+          "probe": 90204.54627849626,
+          "highest": 90516.23998487805,
+          "highestIndex": 2477,
+          "delta": 311.6937063817895,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            0
+          ],
+          "price": 18768900,
+          "groups": 45,
+          "probe": 98028.13916055343,
+          "highest": 97694.6472665519,
+          "highestIndex": 3314,
+          "delta": -333.4918940015341,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            1
+          ],
+          "price": 18339900,
+          "groups": 64,
+          "probe": 97999.16956827689,
+          "highest": 97735.86142343257,
+          "highestIndex": 3323,
+          "delta": -263.3081448443263,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            2
+          ],
+          "price": 15931100,
+          "groups": 64,
+          "probe": 99470.56496992207,
+          "highest": 99303.48333041879,
+          "highestIndex": 3332,
+          "delta": -167.08163950327435,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            3
+          ],
+          "price": 13837400,
+          "groups": 64,
+          "probe": 99752.11486191067,
+          "highest": 100182.13868907,
+          "highestIndex": 3338,
+          "delta": 430.0238271593262,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            4
+          ],
+          "price": 15119800,
+          "groups": 64,
+          "probe": 100461.81921785917,
+          "highest": 100044.94347959787,
+          "highestIndex": 3348,
+          "delta": -416.87573826129665,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            5
+          ],
+          "price": 15780900,
+          "groups": 64,
+          "probe": 101129.8125697576,
+          "highest": 100323.89337544574,
+          "highestIndex": 3350,
+          "delta": -805.919194311864,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            6
+          ],
+          "price": 15358500,
+          "groups": 64,
+          "probe": 100679.88843133417,
+          "highest": 98967.57103161704,
+          "highestIndex": 3358,
+          "delta": -1712.3173997171252,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            7
+          ],
+          "price": 21404800,
+          "groups": 64,
+          "probe": 100506.48997241244,
+          "highest": 99390.30397362306,
+          "highestIndex": 3370,
+          "delta": -1116.185998789384,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            8
+          ],
+          "price": 21570800,
+          "groups": 64,
+          "probe": 98935.31154399685,
+          "highest": 97839.65761690894,
+          "highestIndex": 3374,
+          "delta": -1095.6539270879148,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            9
+          ],
+          "price": 25657600,
+          "groups": 64,
+          "probe": 97943.1931751798,
+          "highest": 96740.79863713683,
+          "highestIndex": 3383,
+          "delta": -1202.394538042965,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            10
+          ],
+          "price": 31473800,
+          "groups": 64,
+          "probe": 96009.00490147407,
+          "highest": 96181.85908512856,
+          "highestIndex": 2843,
+          "delta": 172.85418365449004,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            11
+          ],
+          "price": 33241400,
+          "groups": 41,
+          "probe": 95345.12811491525,
+          "highest": 94140.2360946012,
+          "highestIndex": 2849,
+          "delta": -1204.8920203140442,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            0
+          ],
+          "price": 14359000,
+          "groups": 53,
+          "probe": 98917.25751249485,
+          "highest": 98292.21865466186,
+          "highestIndex": 3841,
+          "delta": -625.0388578329876,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            1
+          ],
+          "price": 15161400,
+          "groups": 64,
+          "probe": 98974.21568393231,
+          "highest": 98506.9181562658,
+          "highestIndex": 4099,
+          "delta": -467.29752766650927,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            2
+          ],
+          "price": 15880100,
+          "groups": 64,
+          "probe": 100246.97375153187,
+          "highest": 99864.03071110895,
+          "highestIndex": 3766,
+          "delta": -382.9430404229206,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            3
+          ],
+          "price": 16682500,
+          "groups": 64,
+          "probe": 100404.37965368948,
+          "highest": 100609.14536896924,
+          "highestIndex": 3603,
+          "delta": 204.76571527976193,
+          "above": 3,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            4
+          ],
+          "price": 18143000,
+          "groups": 64,
+          "probe": 101210.21650764164,
+          "highest": 100508.57823162626,
+          "highestIndex": 3873,
+          "delta": -701.6382760153792,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            5
+          ],
+          "price": 19036200,
+          "groups": 64,
+          "probe": 101692.85721987324,
+          "highest": 100508.35385654274,
+          "highestIndex": 3526,
+          "delta": -1184.5033633304993,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            6
+          ],
+          "price": 20263100,
+          "groups": 64,
+          "probe": 100711.1954146953,
+          "highest": 99577.68579084713,
+          "highestIndex": 3626,
+          "delta": -1133.5096238481783,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            7
+          ],
+          "price": 20317700,
+          "groups": 64,
+          "probe": 100744.29165870245,
+          "highest": 99828.91537716358,
+          "highestIndex": 3983,
+          "delta": -915.3762815388764,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            8
+          ],
+          "price": 27543800,
+          "groups": 64,
+          "probe": 100186.29003644099,
+          "highest": 99451.73787890587,
+          "highestIndex": 3638,
+          "delta": -734.5521575351158,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            9
+          ],
+          "price": 28243000,
+          "groups": 64,
+          "probe": 97303.96798203248,
+          "highest": 96861.15872763199,
+          "highestIndex": 3559,
+          "delta": -442.8092544004903,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            10
+          ],
+          "price": 36626700,
+          "groups": 49,
+          "probe": 94439.5448682655,
+          "highest": 94333.79602745843,
+          "highestIndex": 3568,
+          "delta": -105.74884080706397,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            11
+          ],
+          "price": 43140900,
+          "groups": 5,
+          "probe": 91214.58125042023,
+          "highest": 91102.13830222993,
+          "highestIndex": 3573,
+          "delta": -112.4429481903062,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            0
+          ],
+          "price": 14171300,
+          "groups": 56,
+          "probe": 99664.8679219526,
+          "highest": 99146.57872381622,
+          "highestIndex": 4653,
+          "delta": -518.2891981363791,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            1
+          ],
+          "price": 12976900,
+          "groups": 64,
+          "probe": 99763.08415519555,
+          "highest": 99302.3104314747,
+          "highestIndex": 4660,
+          "delta": -460.7737237208494,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            2
+          ],
+          "price": 15119300,
+          "groups": 64,
+          "probe": 101076.32301271985,
+          "highest": 100520.16633445417,
+          "highestIndex": 4511,
+          "delta": -556.1566782656737,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            3
+          ],
+          "price": 14498000,
+          "groups": 64,
+          "probe": 101290.92146056394,
+          "highest": 101212.4586954741,
+          "highestIndex": 4199,
+          "delta": -78.46276508984738,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            4
+          ],
+          "price": 15358000,
+          "groups": 64,
+          "probe": 101957.76735352553,
+          "highest": 101124.53990308021,
+          "highestIndex": 4209,
+          "delta": -833.2274504453235,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            5
+          ],
+          "price": 18391100,
+          "groups": 64,
+          "probe": 102525.68602801485,
+          "highest": 101432.42945327879,
+          "highestIndex": 4211,
+          "delta": -1093.256574736064,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            6
+          ],
+          "price": 19251100,
+          "groups": 64,
+          "probe": 101390.92057420296,
+          "highest": 99990.70222986086,
+          "highestIndex": 4219,
+          "delta": -1400.2183443420945,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            7
+          ],
+          "price": 25215300,
+          "groups": 64,
+          "probe": 101536.7508597542,
+          "highest": 100433.85493782768,
+          "highestIndex": 4550,
+          "delta": -1102.8959219265234,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            8
+          ],
+          "price": 29154100,
+          "groups": 64,
+          "probe": 99696.27916568403,
+          "highest": 98914.24453527197,
+          "highestIndex": 4235,
+          "delta": -782.0346304120612,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            9
+          ],
+          "price": 34328000,
+          "groups": 57,
+          "probe": 98141.09580656115,
+          "highest": 97779.98493500447,
+          "highestIndex": 4244,
+          "delta": -361.11087155668065,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            6,
+            10
+          ],
+          "price": 44268000,
+          "groups": 5,
+          "probe": 93056.89645930295,
+          "highest": 92884.78301673222,
+          "highestIndex": 4250,
+          "delta": -172.11344257072778,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            0
+          ],
+          "price": 19532100,
+          "groups": 56,
+          "probe": 99818.15289260409,
+          "highest": 98864.76223204489,
+          "highestIndex": 4957,
+          "delta": -953.3906605592056,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            1
+          ],
+          "price": 15563000,
+          "groups": 64,
+          "probe": 99692.8337363156,
+          "highest": 99081.41297087769,
+          "highestIndex": 4887,
+          "delta": -611.4207654379134,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            2
+          ],
+          "price": 16156100,
+          "groups": 64,
+          "probe": 100930.77523187612,
+          "highest": 99770.98881076265,
+          "highestIndex": 4818,
+          "delta": -1159.786421113473,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            3
+          ],
+          "price": 18658400,
+          "groups": 64,
+          "probe": 100994.85903802038,
+          "highest": 100757.45326662692,
+          "highestIndex": 4974,
+          "delta": -237.40577139345987,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            4
+          ],
+          "price": 17677200,
+          "groups": 64,
+          "probe": 101218.62456464095,
+          "highest": 100277.84582969669,
+          "highestIndex": 4989,
+          "delta": -940.778734944266,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            5
+          ],
+          "price": 21404300,
+          "groups": 64,
+          "probe": 101069.01558918357,
+          "highest": 100267.52785804353,
+          "highestIndex": 4992,
+          "delta": -801.4877311400487,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            6
+          ],
+          "price": 24155700,
+          "groups": 64,
+          "probe": 100902.37981851514,
+          "highest": 99335.68551647244,
+          "highestIndex": 5001,
+          "delta": -1566.6943020426988,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            7
+          ],
+          "price": 25657100,
+          "groups": 64,
+          "probe": 100152.8982179273,
+          "highest": 99109.16598984566,
+          "highestIndex": 4933,
+          "delta": -1043.7322280816443,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            8
+          ],
+          "price": 34106400,
+          "groups": 62,
+          "probe": 98569.0306635434,
+          "highest": 98103.61314640695,
+          "highestIndex": 4940,
+          "delta": -465.4175171364477,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            7,
+            9
+          ],
+          "price": 35560100,
+          "groups": 18,
+          "probe": 94863.8122813764,
+          "highest": 94167.76325174395,
+          "highestIndex": 4874,
+          "delta": -696.049029632457,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            0
+          ],
+          "price": 28323500,
+          "groups": 46,
+          "probe": 98915.30660458609,
+          "highest": 97448.15295554529,
+          "highestIndex": 5391,
+          "delta": -1467.1536490408034,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            1
+          ],
+          "price": 22669600,
+          "groups": 64,
+          "probe": 99171.53107113494,
+          "highest": 98200.55980996368,
+          "highestIndex": 5398,
+          "delta": -970.9712611712603,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            2
+          ],
+          "price": 21327600,
+          "groups": 64,
+          "probe": 99352.60985154481,
+          "highest": 98238.37374829124,
+          "highestIndex": 5407,
+          "delta": -1114.23610325357,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            3
+          ],
+          "price": 21115300,
+          "groups": 64,
+          "probe": 99941.22821018254,
+          "highest": 99932.00439940696,
+          "highestIndex": 5408,
+          "delta": -9.223810775583843,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            4
+          ],
+          "price": 23930700,
+          "groups": 64,
+          "probe": 99687.86650271597,
+          "highest": 98905.12316110572,
+          "highestIndex": 5417,
+          "delta": -782.7433416102576,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            5
+          ],
+          "price": 22636400,
+          "groups": 64,
+          "probe": 99333.63086809976,
+          "highest": 98564.31806394304,
+          "highestIndex": 5426,
+          "delta": -769.3128041567252,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            6
+          ],
+          "price": 27543300,
+          "groups": 64,
+          "probe": 99101.82944746311,
+          "highest": 97857.07636027334,
+          "highestIndex": 5640,
+          "delta": -1244.7530871897761,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            7
+          ],
+          "price": 31427200,
+          "groups": 62,
+          "probe": 96768.87500355703,
+          "highest": 95414.71097833927,
+          "highestIndex": 5711,
+          "delta": -1354.1640252177604,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            8,
+            8
+          ],
+          "price": 36626200,
+          "groups": 25,
+          "probe": 94243.31978558561,
+          "highest": 93873.64535774832,
+          "highestIndex": 5517,
+          "delta": -369.6744278372935,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            0
+          ],
+          "price": 38835000,
+          "groups": 15,
+          "probe": 93633.36310582132,
+          "highest": 93417.00330817443,
+          "highestIndex": 5905,
+          "delta": -216.35979764688818,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            1
+          ],
+          "price": 31209800,
+          "groups": 62,
+          "probe": 96587.15742873662,
+          "highest": 96825.60074193426,
+          "highestIndex": 5912,
+          "delta": 238.44331319764024,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            2
+          ],
+          "price": 28695600,
+          "groups": 64,
+          "probe": 97110.53349236066,
+          "highest": 96502.62242663151,
+          "highestIndex": 5973,
+          "delta": -607.9110657291458,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            3
+          ],
+          "price": 26286800,
+          "groups": 64,
+          "probe": 96903.42780771304,
+          "highest": 96429.46038991754,
+          "highestIndex": 5928,
+          "delta": -473.9674177955021,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            4
+          ],
+          "price": 27788200,
+          "groups": 64,
+          "probe": 97742.73577495317,
+          "highest": 96628.18788837655,
+          "highestIndex": 5992,
+          "delta": -1114.54788657662,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            5
+          ],
+          "price": 30174100,
+          "groups": 63,
+          "probe": 96892.47596567632,
+          "highest": 96883.60059029126,
+          "highestIndex": 5938,
+          "delta": -8.875375385061488,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            6
+          ],
+          "price": 31627800,
+          "groups": 44,
+          "probe": 96409.2206200572,
+          "highest": 95845.87162831977,
+          "highestIndex": 5953,
+          "delta": -563.3489917374245,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            9,
+            7
+          ],
+          "price": 40119700,
+          "groups": 20,
+          "probe": 95210.58012672361,
+          "highest": 94533.37503514448,
+          "highestIndex": 5955,
+          "delta": -677.2050915791333,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            10,
+            1
+          ],
+          "price": 41874600,
+          "groups": 15,
+          "probe": 89866.09144061667,
+          "highest": 89779.84043942358,
+          "highestIndex": 6303,
+          "delta": -86.25100119308627,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            10,
+            2
+          ],
+          "price": 36179400,
+          "groups": 47,
+          "probe": 92949.84267941251,
+          "highest": 92705.44115813749,
+          "highestIndex": 6346,
+          "delta": -244.4015212750237,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            10,
+            3
+          ],
+          "price": 35368500,
+          "groups": 58,
+          "probe": 93265.3214274426,
+          "highest": 93485.63066505064,
+          "highestIndex": 6385,
+          "delta": 220.3092376080458,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            10,
+            4
+          ],
+          "price": 38969400,
+          "groups": 33,
+          "probe": 92107.88580478182,
+          "highest": 91766.62382277563,
+          "highestIndex": 6362,
+          "delta": -341.26198200619547,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            10,
+            5
+          ],
+          "price": 39208100,
+          "groups": 24,
+          "probe": 92358.79162391982,
+          "highest": 92366.22759156411,
+          "highestIndex": 6365,
+          "delta": 7.435967644283664,
+          "above": 1,
+          "crossing": false
+        },
+        {
+          "key": [
+            11,
+            2
+          ],
+          "price": 45795900,
+          "groups": 2,
+          "probe": 89342.54201120001,
+          "highest": 89342.54201120001,
+          "highestIndex": 6476,
+          "delta": 0.0,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            11,
+            3
+          ],
+          "price": 44924000,
+          "groups": 4,
+          "probe": 89277.60484092984,
+          "highest": 89960.36472703305,
+          "highestIndex": 6478,
+          "delta": 682.7598861032166,
+          "above": 3,
+          "crossing": false
+        }
+      ]
+    },
+    {
+      "width": 16,
+      "boxes": 33,
+      "underestimatingBoxes": 2,
+      "underestimatedGroups": 8,
+      "largestExcess": 745.8412568087952,
+      "falsePrunesAtObservedTargets": 0,
+      "detail": [
+        {
+          "key": [
+            0,
+            0
+          ],
+          "price": 7667400,
+          "groups": 220,
+          "probe": 95355.52333036913,
+          "highest": 94566.5448163724,
+          "highestIndex": 1104,
+          "delta": -788.978513996728,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            1
+          ],
+          "price": 8949800,
+          "groups": 240,
+          "probe": 96988.46467427317,
+          "highest": 96756.47583349652,
+          "highestIndex": 1126,
+          "delta": -231.9888407766557,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            2
+          ],
+          "price": 9188500,
+          "groups": 240,
+          "probe": 98227.02670794116,
+          "highest": 97175.93749258808,
+          "highestIndex": 1143,
+          "delta": -1051.089215353073,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            3
+          ],
+          "price": 13081600,
+          "groups": 240,
+          "probe": 98442.37519726637,
+          "highest": 96366.04173276726,
+          "highestIndex": 1160,
+          "delta": -2076.333464499112,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            4
+          ],
+          "price": 22254800,
+          "groups": 239,
+          "probe": 96905.03005845904,
+          "highest": 95581.65237965314,
+          "highestIndex": 823,
+          "delta": -1323.377678805904,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            5
+          ],
+          "price": 30895900,
+          "groups": 89,
+          "probe": 93743.02437484462,
+          "highest": 93543.5324676568,
+          "highestIndex": 836,
+          "delta": -199.49190718782484,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            0
+          ],
+          "price": 7580400,
+          "groups": 240,
+          "probe": 95726.0549894461,
+          "highest": 94639.48382358885,
+          "highestIndex": 2006,
+          "delta": -1086.5711658572545,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            1
+          ],
+          "price": 8527400,
+          "groups": 256,
+          "probe": 97643.4311207068,
+          "highest": 97213.5453261539,
+          "highestIndex": 1930,
+          "delta": -429.88579455290164,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            2
+          ],
+          "price": 9961500,
+          "groups": 256,
+          "probe": 99208.0636002464,
+          "highest": 97634.11188272202,
+          "highestIndex": 2330,
+          "delta": -1573.9517175243818,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            3
+          ],
+          "price": 13854600,
+          "groups": 256,
+          "probe": 99360.77664916948,
+          "highest": 97994.85591894576,
+          "highestIndex": 2721,
+          "delta": -1365.9207302237191,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            4
+          ],
+          "price": 19251600,
+          "groups": 256,
+          "probe": 98348.32653905105,
+          "highest": 97724.51349540196,
+          "highestIndex": 2362,
+          "delta": -623.8130436490901,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            5
+          ],
+          "price": 28294600,
+          "groups": 220,
+          "probe": 98434.93165380547,
+          "highest": 96916.52911818566,
+          "highestIndex": 1697,
+          "delta": -1518.4025356198108,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            6
+          ],
+          "price": 40292700,
+          "groups": 10,
+          "probe": 89770.39872806925,
+          "highest": 90516.23998487805,
+          "highestIndex": 2477,
+          "delta": 745.8412568087952,
+          "above": 6,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            0
+          ],
+          "price": 14359000,
+          "groups": 226,
+          "probe": 99199.05850826325,
+          "highest": 98506.9181562658,
+          "highestIndex": 4099,
+          "delta": -692.140351997441,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            1
+          ],
+          "price": 13837400,
+          "groups": 256,
+          "probe": 100690.30485697249,
+          "highest": 100609.14536896924,
+          "highestIndex": 3603,
+          "delta": -81.15948800324986,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            2
+          ],
+          "price": 15119800,
+          "groups": 256,
+          "probe": 101926.60588744795,
+          "highest": 100508.57823162626,
+          "highestIndex": 3873,
+          "delta": -1418.0276558216865,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            3
+          ],
+          "price": 15358500,
+          "groups": 256,
+          "probe": 101914.44303482825,
+          "highest": 99828.91537716358,
+          "highestIndex": 3983,
+          "delta": -2085.527657664672,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            4
+          ],
+          "price": 21570800,
+          "groups": 256,
+          "probe": 100493.13844647007,
+          "highest": 99451.73787890587,
+          "highestIndex": 3638,
+          "delta": -1041.4005675641965,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            5
+          ],
+          "price": 31473800,
+          "groups": 159,
+          "probe": 98112.71317598023,
+          "highest": 96181.85908512856,
+          "highestIndex": 2843,
+          "delta": -1930.8540908516734,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            0
+          ],
+          "price": 12976900,
+          "groups": 240,
+          "probe": 100262.58152852402,
+          "highest": 99302.3104314747,
+          "highestIndex": 4660,
+          "delta": -960.2710970493208,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            1
+          ],
+          "price": 14498000,
+          "groups": 256,
+          "probe": 101814.55699911054,
+          "highest": 101212.4586954741,
+          "highestIndex": 4199,
+          "delta": -602.0983036364487,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            2
+          ],
+          "price": 15358000,
+          "groups": 256,
+          "probe": 102861.07543953996,
+          "highest": 101432.42945327879,
+          "highestIndex": 4211,
+          "delta": -1428.6459862611664,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            3
+          ],
+          "price": 19251100,
+          "groups": 256,
+          "probe": 102389.1448900885,
+          "highest": 100433.85493782768,
+          "highestIndex": 4550,
+          "delta": -1955.2899522608204,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            4
+          ],
+          "price": 29154100,
+          "groups": 201,
+          "probe": 100383.35354259143,
+          "highest": 98914.24453527197,
+          "highestIndex": 4235,
+          "delta": -1469.1090073194646,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            3,
+            5
+          ],
+          "price": 44268000,
+          "groups": 5,
+          "probe": 93056.89645930295,
+          "highest": 92884.78301673222,
+          "highestIndex": 4250,
+          "delta": -172.11344257072778,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            0
+          ],
+          "price": 22669600,
+          "groups": 187,
+          "probe": 99570.13856938614,
+          "highest": 98200.55980996368,
+          "highestIndex": 5398,
+          "delta": -1369.578759422453,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            1
+          ],
+          "price": 21115300,
+          "groups": 256,
+          "probe": 100316.84247494349,
+          "highest": 99932.00439940696,
+          "highestIndex": 5408,
+          "delta": -384.83807553653605,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            2
+          ],
+          "price": 22636400,
+          "groups": 255,
+          "probe": 100696.51067181701,
+          "highest": 98905.12316110572,
+          "highestIndex": 5417,
+          "delta": -1791.387510711298,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            3
+          ],
+          "price": 27543300,
+          "groups": 190,
+          "probe": 99378.45728604356,
+          "highest": 97857.07636027334,
+          "highestIndex": 5640,
+          "delta": -1521.3809257702233,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            4,
+            4
+          ],
+          "price": 36626200,
+          "groups": 25,
+          "probe": 94243.31978558561,
+          "highest": 93873.64535774832,
+          "highestIndex": 5517,
+          "delta": -369.6744278372935,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            0
+          ],
+          "price": 41874600,
+          "groups": 15,
+          "probe": 89866.09144061667,
+          "highest": 89779.84043942358,
+          "highestIndex": 6303,
+          "delta": -86.25100119308627,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            1
+          ],
+          "price": 35368500,
+          "groups": 111,
+          "probe": 93379.32923763643,
+          "highest": 93485.63066505064,
+          "highestIndex": 6385,
+          "delta": 106.30142741421878,
+          "above": 2,
+          "crossing": false
+        },
+        {
+          "key": [
+            5,
+            2
+          ],
+          "price": 38969400,
+          "groups": 57,
+          "probe": 92638.06227805985,
+          "highest": 92366.22759156411,
+          "highestIndex": 6365,
+          "delta": -271.83468649574206,
+          "above": 0,
+          "crossing": false
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "boxes": 10,
+      "underestimatingBoxes": 1,
+      "underestimatedGroups": 6,
+      "largestExcess": 745.8412568087952,
+      "falsePrunesAtObservedTargets": 0,
+      "detail": [
+        {
+          "key": [
+            0,
+            0
+          ],
+          "price": 7580400,
+          "groups": 956,
+          "probe": 97920.07578812352,
+          "highest": 97213.5453261539,
+          "highestIndex": 1930,
+          "delta": -706.5304619696253,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            1
+          ],
+          "price": 9188500,
+          "groups": 992,
+          "probe": 100231.33518827894,
+          "highest": 97994.85591894576,
+          "highestIndex": 2721,
+          "delta": -2236.4792693331838,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            2
+          ],
+          "price": 19251600,
+          "groups": 804,
+          "probe": 100399.1731104254,
+          "highest": 97724.51349540196,
+          "highestIndex": 2362,
+          "delta": -2674.65961502344,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            3
+          ],
+          "price": 40292700,
+          "groups": 10,
+          "probe": 89770.39872806925,
+          "highest": 90516.23998487805,
+          "highestIndex": 2477,
+          "delta": 745.8412568087952,
+          "above": 6,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            0
+          ],
+          "price": 12976900,
+          "groups": 978,
+          "probe": 102336.4508659967,
+          "highest": 101212.4586954741,
+          "highestIndex": 4199,
+          "delta": -1123.9921705226006,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            1
+          ],
+          "price": 15119800,
+          "groups": 1024,
+          "probe": 103940.00611611611,
+          "highest": 101432.42945327879,
+          "highestIndex": 4211,
+          "delta": -2507.576662837324,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            2
+          ],
+          "price": 21570800,
+          "groups": 621,
+          "probe": 103062.6128784603,
+          "highest": 99451.73787890587,
+          "highestIndex": 3638,
+          "delta": -3610.874999554435,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            0
+          ],
+          "price": 21115300,
+          "groups": 569,
+          "probe": 101539.88975752285,
+          "highest": 99932.00439940696,
+          "highestIndex": 5408,
+          "delta": -1607.885358115891,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            1
+          ],
+          "price": 22636400,
+          "groups": 502,
+          "probe": 101893.33154411562,
+          "highest": 98905.12316110572,
+          "highestIndex": 5417,
+          "delta": -2988.2083830099,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            2,
+            2
+          ],
+          "price": 36626200,
+          "groups": 25,
+          "probe": 94243.31978558561,
+          "highest": 93873.64535774832,
+          "highestIndex": 5517,
+          "delta": -369.6744278372935,
+          "above": 0,
+          "crossing": false
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "boxes": 4,
+      "underestimatingBoxes": 0,
+      "underestimatedGroups": 0,
+      "largestExcess": -369.6744278372935,
+      "falsePrunesAtObservedTargets": 0,
+      "detail": [
+        {
+          "key": [
+            0,
+            0
+          ],
+          "price": 7580400,
+          "groups": 3950,
+          "probe": 105115.37288677915,
+          "highest": 101432.42945327879,
+          "highestIndex": 4211,
+          "delta": -3682.9434335003607,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            0,
+            1
+          ],
+          "price": 19251600,
+          "groups": 1435,
+          "probe": 103601.42422334547,
+          "highest": 99451.73787890587,
+          "highestIndex": 3638,
+          "delta": -4149.6863444396,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            0
+          ],
+          "price": 21115300,
+          "groups": 1071,
+          "probe": 103693.02742408973,
+          "highest": 99932.00439940696,
+          "highestIndex": 5408,
+          "delta": -3761.0230246827705,
+          "above": 0,
+          "crossing": false
+        },
+        {
+          "key": [
+            1,
+            1
+          ],
+          "price": 36626200,
+          "groups": 25,
+          "probe": 94243.31978558561,
+          "highest": 93873.64535774832,
+          "highestIndex": 5517,
+          "delta": -369.6744278372935,
+          "above": 0,
+          "crossing": false
+        }
+      ]
+    },
+    {
+      "width": 128,
+      "boxes": 1,
+      "underestimatingBoxes": 0,
+      "underestimatedGroups": 0,
+      "largestExcess": -6529.226061946189,
+      "falsePrunesAtObservedTargets": 0,
+      "detail": [
+        {
+          "key": [
+            0,
+            0
+          ],
+          "price": 7580400,
+          "groups": 6481,
+          "probe": 107961.65551522498,
+          "highest": 101432.42945327879,
+          "highestIndex": 4211,
+          "delta": -6529.226061946189,
+          "above": 0,
+          "crossing": false
+        }
+      ]
+    }
+  ]
+}

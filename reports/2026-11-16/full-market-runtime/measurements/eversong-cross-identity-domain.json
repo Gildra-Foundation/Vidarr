@@ -1,0 +1,89 @@
+{
+  "assumption": "Hypothetical merge only of the measured per-ID representatives in each slot. Cost, quantity, equipment interactions and cross-slot conflicts not certified by these scores. Counts are planner ordinals before constraints.",
+  "before": "2369605949965998406207733760",
+  "after": "1246524114569836997281907520",
+  "fractionRemoved": 0.4739529943416443,
+  "maxPerGroupRetained": 1,
+  "slots": {
+    "HEAD": {
+      "groups": 38,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "NECK": {
+      "groups": 38,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "SHOULDER": {
+      "groups": 33,
+      "clusters": 1,
+      "swappableIdsBeyondRepresentative": 1
+    },
+    "BACK": {
+      "groups": 65,
+      "clusters": 6,
+      "swappableIdsBeyondRepresentative": 6
+    },
+    "CHEST": {
+      "groups": 78,
+      "clusters": 2,
+      "swappableIdsBeyondRepresentative": 2
+    },
+    "WRIST": {
+      "groups": 63,
+      "clusters": 3,
+      "swappableIdsBeyondRepresentative": 5
+    },
+    "HANDS": {
+      "groups": 45,
+      "clusters": 3,
+      "swappableIdsBeyondRepresentative": 3
+    },
+    "WAIST": {
+      "groups": 39,
+      "clusters": 1,
+      "swappableIdsBeyondRepresentative": 1
+    },
+    "LEGS": {
+      "groups": 36,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "FEET": {
+      "groups": 51,
+      "clusters": 1,
+      "swappableIdsBeyondRepresentative": 1
+    },
+    "FINGER_1": {
+      "groups": 36,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "FINGER_2": {
+      "groups": 36,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "TRINKET_1": {
+      "groups": 21,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "TRINKET_2": {
+      "groups": 21,
+      "clusters": 0,
+      "swappableIdsBeyondRepresentative": 0
+    },
+    "MAIN_HAND": {
+      "groups": 246,
+      "clusters": 16,
+      "swappableIdsBeyondRepresentative": 34
+    },
+    "OFF_HAND": {
+      "groups": 236,
+      "clusters": 15,
+      "swappableIdsBeyondRepresentative": 33
+    }
+  }
+}

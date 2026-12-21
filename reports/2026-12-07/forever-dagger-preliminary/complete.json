@@ -1,0 +1,71 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "cases": {
+    "hunter": {
+      "rows": [
+        {
+          "id": 18392,
+          "npcs": [
+            11486
+          ],
+          "samples": "cb76588cb5fba23f1d8bfcf316d786f5ae779e02947743bb32761ebeed20db7d",
+          "dps": 1034.0812838736013,
+          "dpsPerUnit": 3.046936157749307,
+          "standardError": 0.0914036291875115,
+          "identicalFights": 0
+        },
+        {
+          "id": 18462,
+          "npcs": [
+            14321,
+            14323,
+            14326
+          ],
+          "samples": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+          "dps": 1031.034347715852,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "id": 18463,
+          "npcs": [
+            14321,
+            14323,
+            14326
+          ],
+          "samples": "d50d911459c403c8b7008262adc2ebadbac45bec8bc97c89498d7d3d8dc10ae7",
+          "dps": 1035.6529188580153,
+          "dpsPerUnit": 4.6185711421633115,
+          "standardError": 0.007903523934701874,
+          "identicalFights": 0
+        },
+        {
+          "id": 18310,
+          "npcs": [
+            11492
+          ],
+          "samples": "01203e89b3b407b4cbe750ab06c4ddcfb2691b9a932e400498c31723b2f704f3",
+          "dps": 1040.9210584705152,
+          "dpsPerUnit": 9.886710754663182,
+          "standardError": 0.12258432741083332,
+          "identicalFights": 0
+        },
+        {
+          "id": 18347,
+          "npcs": [
+            11488
+          ],
+          "samples": "3bea2cd7b4499bb1b4e2be725fc86165bededf5ff17dc73a81e0f279d9f56aa2",
+          "dps": 1040.2955283325114,
+          "dpsPerUnit": 9.261180616659491,
+          "standardError": 0.16755848577702998,
+          "identicalFights": 0
+        }
+      ],
+      "winner": 18310,
+      "baseline": 1031.034347715852,
+      "samples": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e"
+    }
+  }
+}

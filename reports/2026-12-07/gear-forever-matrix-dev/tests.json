@@ -1,0 +1,23 @@
+{
+  "python": [
+    355,
+    12,
+    58,
+    2
+  ],
+  "node": 130,
+  "additionalNodeScripts": 33,
+  "mutationsRejected": 154,
+  "screenshots": 324,
+  "commits": [
+    "ef1bcef59 Player Check all 509 current placements including nine independently measured rogue combinations",
+    "da9cb0cd3 Player Pin the independently reproduced inventory comparison for the current warrior preset",
+    "843c375ce Player Reproduce eight target-dependent slot previews from archived inputs and verify current DEV behavior",
+    "34d7bb6fc Player Cross-check 26 armor trials on the updated simulator against the original placement table",
+    "7451e9545 Player Verify the newly supported shoulder comparison against 750 fights and retain the utility caveat",
+    "5a2c0b21d Player Build slot diagnostics with current DEV patches and reject mismatched simulators before scoring",
+    "7b170f63d Player Check small DPS differences and uncertainty at the precision shown in both locales",
+    "2611edb16 Player Check the collapsed ForeverSims loss warning for every DEV gear comparison",
+    "0f273d32b Player Require King Op in the current boss catalog for localized gear comparisons"
+  ]
+}

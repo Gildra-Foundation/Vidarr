@@ -1,0 +1,686 @@
+{
+  "environment": "dev",
+  "revision": "fc7044f1c",
+  "note": "Public EU profiles, trusted snapshot runner with dev API and simulation worker. No user login. Runs include intermediate regression controls.",
+  "runs": [
+    {
+      "case": "deep1",
+      "scenario": "Друид, баланс. Первый проход",
+      "time": "2026-12-08T07:04:00.549Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "selectedSlots": [
+          "HEAD",
+          "NECK",
+          "SHOULDER",
+          "BACK",
+          "CHEST",
+          "WRIST",
+          "HANDS",
+          "WAIST",
+          "LEGS",
+          "FEET",
+          "FINGER_1",
+          "FINGER_2"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 0,
+        "executions": 49,
+        "remaining": 35,
+        "weighted": 35,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 55,
+        "simulations": 49,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 10,
+      "week": {
+        "killed": [],
+        "resetAt": "2026-12-09T04:00:00.000Z"
+      },
+      "default": {
+        "slots": [
+          "WAIST",
+          "HANDS"
+        ],
+        "deltaDps": 4924.36,
+        "gainPercent": 3.747,
+        "marginPercent": 1.455,
+        "locations": 1,
+        "gold": 0.0
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "HANDS",
+            "NECK",
+            "WAIST",
+            "FINGER_1",
+            "FEET"
+          ],
+          "deltaDps": 10454.27,
+          "gainPercent": 7.954,
+          "marginPercent": 1.435,
+          "locations": 4,
+          "gold": 0.0
+        },
+        "fast": {
+          "slots": [
+            "WAIST",
+            "HANDS"
+          ],
+          "deltaDps": 4924.36,
+          "gainPercent": 3.747,
+          "marginPercent": 1.455,
+          "locations": 1,
+          "gold": 0.0
+        },
+        "dps": {
+          "slots": [
+            "HANDS",
+            "NECK",
+            "WAIST",
+            "FINGER_1",
+            "FEET"
+          ],
+          "deltaDps": 10454.27,
+          "gainPercent": 7.954,
+          "marginPercent": 1.435,
+          "locations": 4,
+          "gold": 0.0
+        }
+      }
+    },
+    {
+      "case": "deep1b",
+      "scenario": "Друид, баланс. Продолжение в новом процессе",
+      "time": "2026-12-08T07:05:13.291Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "depth": 1,
+        "selectedSlots": [
+          "HEAD",
+          "NECK",
+          "SHOULDER",
+          "BACK",
+          "CHEST",
+          "WRIST",
+          "HANDS",
+          "WAIST",
+          "LEGS",
+          "FEET",
+          "FINGER_1",
+          "FINGER_2"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 35,
+        "executions": 62,
+        "remaining": 3,
+        "weighted": 35,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 55,
+        "simulations": 97,
+        "sets": 32,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 10,
+      "week": {
+        "killed": [],
+        "resetAt": "2026-12-09T04:00:00.000Z"
+      },
+      "default": {
+        "slots": [
+          "HANDS",
+          "FINGER_1",
+          "FEET",
+          "WAIST"
+        ],
+        "deltaDps": 7257.91,
+        "gainPercent": 5.522,
+        "marginPercent": 1.453,
+        "locations": 1,
+        "gold": 0.0
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "SHOULDER",
+            "HANDS",
+            "FINGER_1",
+            "NECK",
+            "FEET",
+            "FINGER_2",
+            "WAIST"
+          ],
+          "deltaDps": 10604.91,
+          "gainPercent": 8.069,
+          "marginPercent": 1.48,
+          "locations": 5,
+          "gold": 0.0
+        },
+        "fast": {
+          "slots": [
+            "HANDS",
+            "FINGER_1",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 7257.91,
+          "gainPercent": 5.522,
+          "marginPercent": 1.453,
+          "locations": 1,
+          "gold": 0.0
+        },
+        "dps": {
+          "slots": [
+            "SHOULDER",
+            "HANDS",
+            "FINGER_1",
+            "NECK",
+            "FEET",
+            "FINGER_2",
+            "WAIST"
+          ],
+          "deltaDps": 10604.91,
+          "gainPercent": 8.069,
+          "marginPercent": 1.48,
+          "locations": 5,
+          "gold": 0.0
+        }
+      }
+    },
+    {
+      "case": "mixed2",
+      "scenario": "Разбойник, скрытность. Добыча, аукцион, чары и камни",
+      "time": "2026-12-08T07:06:57.136Z",
+      "spec": 261,
+      "level": 90,
+      "settings": {
+        "sources": "combined",
+        "enhancementMode": "enhanced",
+        "budgetGold": 250000,
+        "selectedSlots": [
+          "CHEST",
+          "LEGS",
+          "FEET",
+          "FINGER_1",
+          "FINGER_2"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 1,
+        "executions": 96,
+        "enhancedSets": 4,
+        "remaining": 47,
+        "weighted": 31,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 22,
+        "simulations": 97,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": {
+        "status": "available",
+        "updatedAt": "Tue, 8 Dec 2026 06:36:20 GMT",
+        "variants": 48,
+        "measured": 5
+      },
+      "enhancement": "no_gain",
+      "removedAtRecheck": 0,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 4,
+      "week": null,
+      "default": {
+        "slots": [
+          "FEET"
+        ],
+        "deltaDps": 2597.62,
+        "gainPercent": 1.927,
+        "marginPercent": 1.028,
+        "locations": 1,
+        "gold": 0.0
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "FINGER_2",
+            "FEET",
+            "FINGER_1"
+          ],
+          "deltaDps": 5203.09,
+          "gainPercent": 3.859,
+          "marginPercent": 0.953,
+          "locations": 3,
+          "gold": 0.0
+        },
+        "fast": {
+          "slots": [
+            "FEET"
+          ],
+          "deltaDps": 2597.62,
+          "gainPercent": 1.927,
+          "marginPercent": 1.028,
+          "locations": 1,
+          "gold": 0.0
+        },
+        "dps": {
+          "slots": [
+            "FINGER_2",
+            "FEET",
+            "FINGER_1"
+          ],
+          "deltaDps": 5203.09,
+          "gainPercent": 3.859,
+          "marginPercent": 0.953,
+          "locations": 3,
+          "gold": 0.0
+        }
+      }
+    },
+    {
+      "case": "vault1v2",
+      "scenario": "Друид, баланс. Возможная награда хранилища",
+      "time": "2026-12-08T07:08:14.047Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "vault": true,
+        "selectedSlots": [
+          "NECK",
+          "BACK",
+          "WRIST",
+          "WAIST",
+          "FEET"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 0,
+        "executions": 21,
+        "remaining": 0,
+        "weighted": 8,
+        "instancesChecked": 9,
+        "lootItemsChecked": 327,
+        "exactVariants": 20,
+        "simulations": 21,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 0,
+      "week": null,
+      "default": {
+        "slots": [
+          "NECK"
+        ],
+        "deltaDps": 4260.05,
+        "gainPercent": 3.241,
+        "marginPercent": 1.449,
+        "locations": 1,
+        "gold": 0.0
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "NECK"
+          ],
+          "deltaDps": 4260.05,
+          "gainPercent": 3.241,
+          "marginPercent": 1.449,
+          "locations": 1,
+          "gold": 0.0
+        },
+        "fast": {
+          "slots": [
+            "NECK"
+          ],
+          "deltaDps": 4260.05,
+          "gainPercent": 3.241,
+          "marginPercent": 1.449,
+          "locations": 1,
+          "gold": 0.0
+        },
+        "dps": {
+          "slots": [
+            "NECK"
+          ],
+          "deltaDps": 4260.05,
+          "gainPercent": 3.241,
+          "marginPercent": 1.449,
+          "locations": 1,
+          "gold": 0.0
+        }
+      }
+    },
+    {
+      "case": "finalrole19",
+      "scenario": "Друид, страж",
+      "time": "2026-12-08T07:08:31.430Z",
+      "spec": 104,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 0,
+        "executions": 0,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 73,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": "tank",
+      "positiveRoleComparisons": 22,
+      "verifiedTokenPaths": 10,
+      "week": {
+        "killed": []
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "finalrole24",
+      "scenario": "Охотник на демонов, месть",
+      "time": "2026-12-08T07:09:07.345Z",
+      "spec": 581,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 0,
+        "executions": 0,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 73,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": "tank",
+      "positiveRoleComparisons": 3,
+      "verifiedTokenPaths": 10,
+      "week": {
+        "killed": [],
+        "resetAt": "2026-12-09T04:00:00.000Z"
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "finalrole0",
+      "scenario": "Пробудитель, хранитель",
+      "time": "2026-12-08T07:08:49.570Z",
+      "spec": 1468,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 0,
+        "executions": 0,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 68,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": "healer",
+      "positiveRoleComparisons": 64,
+      "verifiedTokenPaths": 10,
+      "week": {
+        "killed": []
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "tok2",
+      "scenario": "Маг, огонь. Жетон и универсальный обмен",
+      "time": "2026-12-08T07:00:43.233Z",
+      "spec": 63,
+      "level": 90,
+      "settings": {
+        "excludedSources": [
+          "altar-of-fangs",
+          "den-of-nalorakk",
+          "magisters-terrace",
+          "maisara-caverns",
+          "murder-row",
+          "nexus-point-xenas",
+          "the-blinding-vale",
+          "tidebound-grotto",
+          "voidscar-arena",
+          "windrunner-spire"
+        ],
+        "selectedSlots": [
+          "HANDS"
+        ],
+        "dungeonDifficulty": "normal",
+        "raidDifficulty": "heroic"
+      },
+      "coverage": {
+        "cacheHits": 3,
+        "executions": 3,
+        "weighted": 1,
+        "instancesChecked": 1,
+        "lootItemsChecked": 118,
+        "exactVariants": 2,
+        "simulations": 6,
+        "sets": 2,
+        "searchLimited": false,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 2,
+      "week": null,
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "full4ru",
+      "scenario": "Маг, огонь. Полный поиск с исключениями",
+      "time": "2026-12-08T07:15:08.475Z",
+      "spec": 63,
+      "level": 90,
+      "settings": {
+        "excludedSources": [
+          "altar-of-fangs",
+          "den-of-nalorakk",
+          "magisters-terrace",
+          "maisara-caverns",
+          "murder-row",
+          "nexus-point-xenas",
+          "the-blinding-vale",
+          "tidebound-grotto",
+          "voidscar-arena",
+          "windrunner-spire"
+        ],
+        "excludedItems": [
+          271565
+        ],
+        "excludedBosses": [
+          2874
+        ],
+        "mode": "full",
+        "selectedSlots": [
+          "CHEST",
+          "HANDS"
+        ],
+        "dungeonDifficulty": "normal",
+        "raidDifficulty": "heroic"
+      },
+      "coverage": {
+        "cacheHits": 1,
+        "executions": 4,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 1,
+        "lootItemsChecked": 118,
+        "exactVariants": 2,
+        "simulations": 5,
+        "sets": 1,
+        "searchLimited": false,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 2,
+      "week": null,
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "empty90",
+      "scenario": "Друид, баланс. Контроль с искусственно снятыми перчатками",
+      "time": "2026-12-08T06:54:38.677Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "selectedSlots": [
+          "HANDS"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 4,
+        "executions": 5,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 4,
+        "simulations": 9,
+        "sets": 4,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "removedAtRecheck": null,
+      "role": null,
+      "positiveRoleComparisons": 0,
+      "verifiedTokenPaths": 0,
+      "week": null,
+      "default": {
+        "slots": [
+          "HANDS"
+        ],
+        "deltaDps": 14608.13,
+        "gainPercent": 12.079,
+        "marginPercent": 1.514,
+        "locations": 1,
+        "gold": 0.0
+      },
+      "alternatives": {}
+    }
+  ],
+  "commits": [
+    "fc7044f1c Player Enable farm slot controls only after the tab selection has hydrated",
+    "8bcda8ddf Player Offer only supported loot and Vault stat controls for tanks and healers",
+    "8cd57be40 Player Restore the last matching saved search on demand while leaving a fresh tab unselected",
+    "87c031415 Player Exercise source filters, deeper recovery, local plan switching, role stats and Vault in both languages",
+    "d74f48c38 Player Add localized source and boss controls, one-click continuation, item exclusions and switchable action lists",
+    "4ea269dfc Player Recheck auction identities, quantities, buyouts and commodity ladders before publishing",
+    "85fc0dc54 Player Keep an unavailable raid history typed as an empty list of encounter IDs",
+    "851fcde08 Player Compare enhancements across competing measured loadouts and worn gear with shared quotes",
+    "78833e893 Player Search interacting sets and tier thresholds and rank cheap, fewest-stop and DPS alternatives",
+    "4d6659f60 Player Encrypt completed farm searches by account and retain engine-scoped measurements across restarts",
+    "405f9f93a Player Validate tier bonus markers against the native set and season item before scaling",
+    "3fbae5647 Player Compare verified healer and tank stats with equipped items and show secondary tradeoffs",
+    "d63cb1482 Player Model a single potential Great Vault pick using separate season ranks",
+    "0c178a306 Player Resolve class-specific raid token exchanges and curio slot offsets with native checks",
+    "4eb9cfc19 Player Filter verified raid kills by character, region, week and difficulty",
+    "2600fdfe7 Player Scope deeper searches and exclude sources, bosses and items across discovery and recovery",
+    "a9dedaf62 Player Include empty slots without changing the original armory baseline",
+    "232194406 Player Distribute loot probes and simulations across eligible sources and slots"
+  ]
+}

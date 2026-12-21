@@ -1,0 +1,555 @@
+{
+  "source": "Isolated Playwright harness with fixture responses and real application components",
+  "auction": [
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "build modes: three visible choices explain the longer enhanced calculation",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: initial budget and encounter lead to one primary action",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: working state has cancellation and no premature recommendation",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: recommendation leads directly to shopping and alternatives stay lower",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: empty completed search stays honest and idle",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: server error keeps a clear retry without a purchase claim",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: stale recommendation retains facts and visibly requires refresh",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: keyboard opens advanced settings and invalid hidden input is revealed",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux flow: visible slot rows constrain both objectives",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "ux layout: intermediate width keeps settings and shopping readable",
+      "project": "ru-1440",
+      "status": "passed"
+    }
+  ],
+  "farm": [
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "en-390",
+      "status": "passed"
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "en-1440",
+      "status": "passed"
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "ru-390",
+      "status": "passed"
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "ru-1440",
+      "status": "passed"
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "ru-1440",
+      "status": "passed"
+    }
+  ],
+  "farmStats": {
+    "startTime": "2026-12-08T11:28:38.839Z",
+    "duration": 207044.999,
+    "expected": 68,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

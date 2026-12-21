@@ -1,0 +1,41 @@
+{
+  "weapon": {
+    "fixedCost": 636900,
+    "seconds": 0.32889467501081526,
+    "groups": 6481,
+    "members": 1099308672,
+    "removedGroups": 0,
+    "changedCorners": 0,
+    "jointTighter": 5216,
+    "medianStatScoreReduction": 432.0,
+    "maxStatScoreReduction": 2339,
+    "checks": 223,
+    "violations": []
+  },
+  "radiance": {
+    "fixedCost": 50626400,
+    "seconds": 0.34053938603028655,
+    "groups": 6431,
+    "members": 941585768,
+    "removedGroups": 50,
+    "changedCorners": 1814,
+    "jointTighter": 5060,
+    "medianStatScoreReduction": 406.0,
+    "maxStatScoreReduction": 2339,
+    "checks": 186,
+    "violations": []
+  },
+  "symbiosis": {
+    "fixedCost": 50626900,
+    "seconds": 0.3579269158653915,
+    "groups": 6431,
+    "members": 941570380,
+    "removedGroups": 50,
+    "changedCorners": 1814,
+    "jointTighter": 5060,
+    "medianStatScoreReduction": 406.0,
+    "maxStatScoreReduction": 2339,
+    "checks": 186,
+    "violations": []
+  }
+}

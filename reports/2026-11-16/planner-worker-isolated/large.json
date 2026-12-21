@@ -1,0 +1,57 @@
+[
+  {
+    "round": 1,
+    "wallMs": 121.59346800000003,
+    "cpuMs": 183.01,
+    "slots": 16,
+    "options": 1284,
+    "domain": "1433015539956000000000",
+    "visited": "620",
+    "accepted": 512,
+    "budget": 5000000
+  },
+  {
+    "round": 2,
+    "wallMs": 118.05239800000004,
+    "cpuMs": 240.011,
+    "slots": 16,
+    "options": 1284,
+    "domain": "1433015539956000000000",
+    "visited": "620",
+    "accepted": 512,
+    "budget": 5000000
+  },
+  {
+    "round": 3,
+    "wallMs": 127.3881980000001,
+    "cpuMs": 247.677,
+    "slots": 16,
+    "options": 1284,
+    "domain": "1433015539956000000000",
+    "visited": "620",
+    "accepted": 512,
+    "budget": 5000000
+  },
+  {
+    "round": 4,
+    "wallMs": 112.96494400000006,
+    "cpuMs": 211.665,
+    "slots": 16,
+    "options": 1284,
+    "domain": "1433015539956000000000",
+    "visited": "620",
+    "accepted": 512,
+    "budget": 5000000
+  },
+  {
+    "round": 5,
+    "wallMs": 116.93724099999986,
+    "cpuMs": 219.282,
+    "slots": 16,
+    "options": 1284,
+    "domain": "1433015539956000000000",
+    "visited": "620",
+    "accepted": 512,
+    "budget": 5000000
+  }
+]

@@ -1,0 +1,288 @@
+[
+  {
+    "seed": 31459,
+    "pairs": 44,
+    "profiles": 42,
+    "hits": 2101616,
+    "unaligned": 0,
+    "nonMonotonicHits": 0,
+    "worstDpsError": 0.04808039838457237,
+    "actions": {
+      "auto_attack_mh": {
+        "maxResidual": 0.042231021219777176,
+        "below": 103488,
+        "above": 0,
+        "hits": 354156
+      },
+      "auto_attack_oh": {
+        "maxResidual": 0.007704849316723994,
+        "below": 74756,
+        "above": 0,
+        "hits": 253528
+      },
+      "crushing_blow_oh": {
+        "maxResidual": 0.03326956945966231,
+        "below": 15664,
+        "above": 0,
+        "hits": 56188
+      },
+      "crushing_blow_mh": {
+        "maxResidual": 0.24929102358873934,
+        "below": 15664,
+        "above": 0,
+        "hits": 56188
+      },
+      "lightning_strike_raging_blow": {
+        "maxResidual": 0.12548675230937079,
+        "below": 4708,
+        "above": 0,
+        "hits": 18172
+      },
+      "lightning_strike_crushing_blow": {
+        "maxResidual": 0.15159779584791977,
+        "below": 4268,
+        "above": 0,
+        "hits": 14476
+      },
+      "lightning_strike_execute": {
+        "maxResidual": 0.1310705115320161,
+        "below": 2684,
+        "above": 0,
+        "hits": 9900
+      },
+      "deep_wounds": {
+        "maxResidual": 0.024130183599481825,
+        "below": 56188,
+        "above": 0,
+        "hits": 182952
+      },
+      "bloodbath": {
+        "maxResidual": 0.34340857330244035,
+        "below": 22308,
+        "above": 0,
+        "hits": 79420
+      },
+      "charge_impact": {
+        "maxResidual": 4.547473508864641e-13,
+        "below": 0,
+        "above": 0,
+        "hits": 4356
+      },
+      "execute_offhand": {
+        "maxResidual": 0.023517706044003717,
+        "below": 12936,
+        "above": 0,
+        "hits": 41184
+      },
+      "bloodbath_dot": {
+        "maxResidual": 0.06073157743230695,
+        "below": 41448,
+        "above": 0,
+        "hits": 136224
+      },
+      "bloodthirst": {
+        "maxResidual": 0.3339447345060762,
+        "below": 25872,
+        "above": 0,
+        "hits": 89188
+      },
+      "execute_mainhand": {
+        "maxResidual": 0.1840608963248087,
+        "below": 12936,
+        "above": 0,
+        "hits": 41184
+      },
+      "raging_blow_mh": {
+        "maxResidual": 0.15634337917435914,
+        "below": 19184,
+        "above": 0,
+        "hits": 66924
+      },
+      "raging_blow_oh": {
+        "maxResidual": 0.02379092619412404,
+        "below": 19184,
+        "above": 0,
+        "hits": 66924
+      },
+      "rampage1": {
+        "maxResidual": 0.016709009987607715,
+        "below": 42416,
+        "above": 0,
+        "hits": 143264
+      },
+      "rampage2": {
+        "maxResidual": 0.07641210616566241,
+        "below": 42284,
+        "above": 0,
+        "hits": 143088
+      },
+      "rampage3": {
+        "maxResidual": 0.024541374961700058,
+        "below": 42240,
+        "above": 0,
+        "hits": 142692
+      },
+      "rampage4": {
+        "maxResidual": 0.09887686448928434,
+        "below": 42240,
+        "above": 0,
+        "hits": 142692
+      },
+      "odyns_fury_mh": {
+        "maxResidual": 0.08375854593032273,
+        "below": 14916,
+        "above": 0,
+        "hits": 44132
+      },
+      "odyns_fury_oh": {
+        "maxResidual": 0.009933819767866225,
+        "below": 5280,
+        "above": 0,
+        "hits": 14784
+      }
+    }
+  },
+  {
+    "seed": 4862137,
+    "pairs": 44,
+    "profiles": 42,
+    "hits": 2104212,
+    "unaligned": 0,
+    "nonMonotonicHits": 0,
+    "worstDpsError": 0.05013252736044435,
+    "actions": {
+      "auto_attack_mh": {
+        "maxResidual": 0.042497568523685914,
+        "below": 107888,
+        "above": 0,
+        "hits": 354288
+      },
+      "auto_attack_oh": {
+        "maxResidual": 0.008078770942120173,
+        "below": 78144,
+        "above": 0,
+        "hits": 257092
+      },
+      "crushing_blow_oh": {
+        "maxResidual": 0.03572388196334941,
+        "below": 16852,
+        "above": 0,
+        "hits": 56584
+      },
+      "crushing_blow_mh": {
+        "maxResidual": 0.25587781105423346,
+        "below": 16852,
+        "above": 0,
+        "hits": 56584
+      },
+      "lightning_strike_raging_blow": {
+        "maxResidual": 0.1286123058962403,
+        "below": 5544,
+        "above": 0,
+        "hits": 16808
+      },
+      "lightning_strike_crushing_blow": {
+        "maxResidual": 0.12880237332137767,
+        "below": 3784,
+        "above": 0,
+        "hits": 12848
+      },
+      "lightning_strike_execute": {
+        "maxResidual": 0.12548675230937079,
+        "below": 3212,
+        "above": 0,
+        "hits": 10736
+      },
+      "deep_wounds": {
+        "maxResidual": 0.021848200203749002,
+        "below": 56760,
+        "above": 0,
+        "hits": 180884
+      },
+      "bloodbath": {
+        "maxResidual": 0.34340857330244035,
+        "below": 22440,
+        "above": 0,
+        "hits": 78760
+      },
+      "charge_impact": {
+        "maxResidual": 4.547473508864641e-13,
+        "below": 0,
+        "above": 0,
+        "hits": 4356
+      },
+      "execute_offhand": {
+        "maxResidual": 0.027509488179930486,
+        "below": 12540,
+        "above": 0,
+        "hits": 40788
+      },
+      "bloodbath_dot": {
+        "maxResidual": 0.06152346359885996,
+        "below": 42196,
+        "above": 0,
+        "hits": 135872
+      },
+      "bloodthirst": {
+        "maxResidual": 0.3270558941876516,
+        "below": 27192,
+        "above": 0,
+        "hits": 88616
+      },
+      "execute_mainhand": {
+        "maxResidual": 0.17621968388266396,
+        "below": 12540,
+        "above": 0,
+        "hits": 40788
+      },
+      "raging_blow_mh": {
+        "maxResidual": 0.17055641366459895,
+        "below": 21340,
+        "above": 0,
+        "hits": 69124
+      },
+      "raging_blow_oh": {
+        "maxResidual": 0.02162811472589965,
+        "below": 21340,
+        "above": 0,
+        "hits": 69124
+      },
+      "rampage1": {
+        "maxResidual": 0.017973534027987625,
+        "below": 43736,
+        "above": 0,
+        "hits": 144320
+      },
+      "rampage2": {
+        "maxResidual": 0.07690386725880671,
+        "below": 42856,
+        "above": 0,
+        "hits": 143968
+      },
+      "rampage3": {
+        "maxResidual": 0.02396494806635019,
+        "below": 42944,
+        "above": 0,
+        "hits": 143396
+      },
+      "rampage4": {
+        "maxResidual": 0.09887686448928434,
+        "below": 42944,
+        "above": 0,
+        "hits": 143396
+      },
+      "odyns_fury_mh": {
+        "maxResidual": 0.08375854593032273,
+        "below": 12100,
+        "above": 0,
+        "hits": 41888
+      },
+      "odyns_fury_oh": {
+        "maxResidual": 0.008492366404425411,
+        "below": 3960,
+        "above": 0,
+        "hits": 13992
+      }
+    }
+  }
+]

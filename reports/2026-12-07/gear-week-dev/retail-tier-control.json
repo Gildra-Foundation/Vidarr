@@ -1,0 +1,56 @@
+{
+  "spec": "balance-druid",
+  "id": 2057,
+  "delta": {
+    "id": 2057,
+    "before": 4,
+    "after": 3,
+    "crossed": [
+      4
+    ]
+  },
+  "out": [
+    {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "confidence": 95,
+      "dps": 131743.9601112853,
+      "dpsError": 243.28319341080666,
+      "iterations": 750,
+      "off": false,
+      "trial": false
+    },
+    {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "confidence": 95,
+      "dps": 124076.89866745216,
+      "dpsError": 226.950965332438,
+      "iterations": 750,
+      "off": false,
+      "trial": true
+    },
+    {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "confidence": 95,
+      "dps": 117589.33026980523,
+      "dpsError": 212.73906168474204,
+      "iterations": 750,
+      "off": true,
+      "trial": false
+    },
+    {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "confidence": 95,
+      "dps": 116881.48373058448,
+      "dpsError": 208.78552969578962,
+      "iterations": 750,
+      "off": true,
+      "trial": true
+    }
+  ],
+  "effect": {
+    "delta": -6959.214904612396,
+    "margin": 891.7587501237763,
+    "before": 14154.62984148007,
+    "after": 7195.4149368676735
+  }
+}

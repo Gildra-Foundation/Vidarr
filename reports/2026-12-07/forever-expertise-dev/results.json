@@ -1,0 +1,187 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 280059,
+      "slot": 14,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "blackmaw-hold",
+          247198
+        ]
+      ],
+      "rating": 20,
+      "request": "2a6ab2e0d27ac8b1546959814d0abb423efa48590f2cc23679f297406485b134",
+      "full": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "removed": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "restored": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13163,
+      "slot": 14,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "blackrock-spire",
+          9568
+        ]
+      ],
+      "rating": 10,
+      "request": "b1c4755fd4a37205d73da9d887ecd8600bf21c6b8c6778f11eb81da5f49ea241",
+      "full": "c6a408d37fd8664a59d9ef8c1785a6ed4184e1b5f46a947d1ed5f55c2bc72f3c",
+      "removed": "c6a408d37fd8664a59d9ef8c1785a6ed4184e1b5f46a947d1ed5f55c2bc72f3c",
+      "restored": "c6a408d37fd8664a59d9ef8c1785a6ed4184e1b5f46a947d1ed5f55c2bc72f3c",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 280059,
+      "slot": 14,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "blackmaw-hold",
+          247198
+        ]
+      ],
+      "rating": 20,
+      "request": "c250d687b887edb7cad9e51978c498e1d31907cacea822f3be98e5f4f458336d",
+      "full": "7d5e59044511f4a5931cd50f07044213c17631c4eb5b812e2e1b27e633b3b3c9",
+      "removed": "7d5e59044511f4a5931cd50f07044213c17631c4eb5b812e2e1b27e633b3b3c9",
+      "restored": "7d5e59044511f4a5931cd50f07044213c17631c4eb5b812e2e1b27e633b3b3c9",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 13163,
+      "slot": 14,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "blackrock-spire",
+          9568
+        ]
+      ],
+      "rating": 10,
+      "request": "8c5b8899544c7a38973f32feaff565d96287ccffe20b070c650771d77b02b48a",
+      "full": "bca0630b35972f4a4d1b5f8d42b6f27637d75988dc0be980a40af29a7f6fcd8c",
+      "removed": "441c1cf66f42e067f2e75a6aeb2d67f6be73b1fc998b1911721e41a423512c4d",
+      "restored": "bca0630b35972f4a4d1b5f8d42b6f27637d75988dc0be980a40af29a7f6fcd8c",
+      "dpsPerUnit": 7.440142861235436,
+      "standardError": 0.5674596926938077,
+      "identicalFights": 145
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 280059,
+      "slot": 14,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "blackmaw-hold",
+          247198
+        ]
+      ],
+      "rating": 20,
+      "request": "2237004c6a3ba426505c8a12cfd551bae3581ff2d01e502b0be1cb848b914117",
+      "full": "547b155a164434437bd88b17fe3b240f332cfcafdd18090463e10eb57af9e382",
+      "removed": "2baba9d67a40eff4cb1bd3e4a3fb3eb274b18de4b6158ae0643fc8e80d8adda3",
+      "restored": "547b155a164434437bd88b17fe3b240f332cfcafdd18090463e10eb57af9e382",
+      "dpsPerUnit": 15.53021483445666,
+      "standardError": 0.7590991160836069,
+      "identicalFights": 25
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18392,
+      "slot": 15,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "dire-maul",
+          11486
+        ]
+      ],
+      "rating": 5,
+      "request": "32e33acbc5e7f7df77a9a86b2c4c96f5a048e354c616061cba7d18f9eacd2d34",
+      "full": "e39865b1804969aea47db591c97a6de3bf7d35621cf3c89f297163b4035692ee",
+      "removed": "eaa2a7422a2ff91c1a8a76b9669fe911415cc568eaf5020022ee76ea5c112af0",
+      "restored": "e39865b1804969aea47db591c97a6de3bf7d35621cf3c89f297163b4035692ee",
+      "dpsPerUnit": 1.0059771863554947,
+      "standardError": 0.24085695454750183,
+      "identicalFights": 40
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18392,
+      "slot": 15,
+      "clearOffHand": false,
+      "sources": [
+        [
+          "dire-maul",
+          11486
+        ]
+      ],
+      "rating": 5,
+      "request": "7579268d5252ffe6226c944b54ed686b32d45cf144805d5b782a768b4b6b4f53",
+      "full": "609b6861f9342a70db9aad12830b60208d589722ed92ec552c265bf89dc00c64",
+      "removed": "e8cbf4bd5381766ff5d3edd45c87e3bf8a3ea9f6b6b3aec54a8ca1658ff3b11d",
+      "restored": "609b6861f9342a70db9aad12830b60208d589722ed92ec552c265bf89dc00c64",
+      "dpsPerUnit": -1.7541118962442879,
+      "standardError": 0.8847203881523534,
+      "identicalFights": 58
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13163,
+      "slot": 14,
+      "clearOffHand": true,
+      "sources": [
+        [
+          "blackrock-spire",
+          9568
+        ]
+      ],
+      "rating": 10,
+      "request": "3faedb2b0104de3944e523f0a9697674ea9dc83ef6e39fa7e3c97f6fdb4024ab",
+      "full": "39178342836fce8332c1dc4ebc99ba927e90553776ffaf8f03293c14c3c4fbdf",
+      "removed": "b6deda88804f904b24281e9438de5b73b3c1b25f8a691c5d87be3e0c734ce297",
+      "restored": "39178342836fce8332c1dc4ebc99ba927e90553776ffaf8f03293c14c3c4fbdf",
+      "dpsPerUnit": -1.6446293926910893,
+      "standardError": 0.8024147545303689,
+      "identicalFights": 138
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 280059,
+      "slot": 14,
+      "clearOffHand": true,
+      "sources": [
+        [
+          "blackmaw-hold",
+          247198
+        ]
+      ],
+      "rating": 20,
+      "request": "504776d30bab4a85b20c05060f95d3bce46b3863ffe8e0259f98afd372642fda",
+      "full": "9dd699d1ee84761ee00031ed78399af658a9f3385a0f692df7cd042dadaf7043",
+      "removed": "6885ba987b46dd53cb0b7d9b83d476296aeee9902337020207081843ca293f44",
+      "restored": "9dd699d1ee84761ee00031ed78399af658a9f3385a0f692df7cd042dadaf7043",
+      "dpsPerUnit": -0.7901689284551893,
+      "standardError": 0.9949444790120894,
+      "identicalFights": 30
+    }
+  ]
+}

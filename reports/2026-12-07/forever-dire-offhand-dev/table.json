@@ -1,0 +1,84 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "primary": "c66bf73ba2474938e1e0034dda923fb4d7867663ebad022313ac630df878a19d",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18392,
+      "target": null,
+      "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+      "item": "008cfc61427063a409677929cb0af962793d675ceb1ad810196226dc848a373d",
+      "row": "00f58774a72ed29ac23e2055a03026468f03e46defab45faf74485694ae72f36",
+      "starts": 750,
+      "attempts": 0,
+      "control": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+      "trial": "1a089d05e6b4d8343979943d76e4d086138af3fc41545ba03086f6997658ba46",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "0e4258865c80fb83287b9a9f537eb3dbf852041ad95d8193a77e18360c5096ff",
+      "restored": "0e4258865c80fb83287b9a9f537eb3dbf852041ad95d8193a77e18360c5096ff",
+      "stats": {
+        "agility": 3
+      }
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18463,
+      "target": null,
+      "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+      "item": "293cc98245f3ab4af9f1e91ed9268b43593dc265bb7fb6a6de7f3e0c7ce55485",
+      "row": "5a91c274555f0a68d12983c0ba3f744658288518adcf9ecc93679764bcbe98c9",
+      "starts": 750,
+      "attempts": 0,
+      "control": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+      "trial": "910fa3ecb7f6ee1c40a333c5f201ca310c3c5dd43ee98ff3007597652e6245c7",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "12fc2d4f6c030180a102204f36bdce3219f5264760df92de88b3a99073ee2574",
+      "restored": "12fc2d4f6c030180a102204f36bdce3219f5264760df92de88b3a99073ee2574",
+      "stats": {
+        "stamina": 5,
+        "attackPower": 16
+      }
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18310,
+      "target": 3,
+      "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+      "item": "ff8cd86e6bb42dc3d91d0ae39cdfa871cad98d851e2f84bba0815a19e9c46013",
+      "row": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "starts": 750,
+      "attempts": 0,
+      "control": "0027940b1c78cbcb0b5b9ea0ca9953b844f7c1f979dd61788eb976a9fcfa0a5c",
+      "trial": "9c2411a59e35f4b295083def460bee1e82ec11db51a95bda88a35d3228da8dcf",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "7bf26464aa16f346f1c9b75a7a98af4c0d68cc6f167d7aa32221d41d2060a312",
+      "restored": "7bf26464aa16f346f1c9b75a7a98af4c0d68cc6f167d7aa32221d41d2060a312",
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      }
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18310,
+      "target": 4,
+      "encounter": "799d789af6bac652fb64dc4268dcfbff8acf7c6753037ffc1991552b3e23b8f8",
+      "item": "ff8cd86e6bb42dc3d91d0ae39cdfa871cad98d851e2f84bba0815a19e9c46013",
+      "row": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "starts": 750,
+      "attempts": 0,
+      "control": "5c3c131314bd173a53d98f1d4e9f13b1386bfa3ec4299cf2a5de89d895dc138b",
+      "trial": "5d1fa34deb20d19767c4e9d1ebe26723f8e92d6d02faf0f58b8258c092d8059f",
+      "before": "b02da59b8890055b96230f6f36476d6b790005b9c1c6f5567ffabd83b2eddf4f",
+      "after": "357d4edcf3c68d800f3162baf7d519fc5e29b37d53326e86710c4a9bc81291d9",
+      "restored": "357d4edcf3c68d800f3162baf7d519fc5e29b37d53326e86710c4a9bc81291d9",
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      }
+    }
+  ]
+}

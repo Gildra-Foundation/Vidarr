@@ -1,0 +1,2684 @@
+{
+  "scope": "Eversong frozen market, physical prices/stock, 16 selected slots, 10,000 gold, 2 CPUs. Full cold deadline data and separate complete reduced-market and fixed-work experiments.",
+  "commit": "d1f394f05",
+  "parent": "72e7b02ff",
+  "release": "3183dbd325",
+  "precision": [
+    100,
+    750
+  ],
+  "evidence": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/boot-health.puwBYv",
+  "webBenchmarks": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/armor-finalist-classes.gZ6SmJ",
+  "goalAchieved": false,
+  "algorithm": "An unenchanted original head or shoulder can represent a paid ordinary pure-rating replacement when the native process attests to not reading that rating. The current fingerprint must identify the same item and purchases may not replace its slot. Preserve physical gem changes, installed enchants, every other equipment input, and all receipts. Boot stamina is always retained. Independent baseline remains physical.",
+  "fixed315": {
+    "before": {
+      "checked": 315,
+      "seconds": 29.186767717,
+      "httpCalls": 12,
+      "workerInputs": 12,
+      "processes": 12,
+      "profiles": 12
+    },
+    "after": {
+      "checked": 315,
+      "seconds": 9.868425703,
+      "httpCalls": 4,
+      "workerInputs": 4,
+      "processes": 4,
+      "profiles": 4
+    }
+  },
+  "fixed315Method": "Both jobs pinned to CPUs 0,1 sequentially, each fresh worker and website measurement cache. Identical 315 750-iteration receipt requests, seed 4862137, exact mean and standard error checked for every row against independent native physical scores. Timing is shared-host wall time, not a market-wide forecast.",
+  "finite": {
+    "small": {
+      "31459": {
+        "winners": {
+          "dps": {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [],
+            "edits": [],
+            "mean": 180267.23038177157,
+            "se": 236.2091667416381,
+            "cost": 0
+          },
+          "value": {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [],
+            "edits": [],
+            "mean": 180267.23038177157,
+            "se": 236.2091667416381,
+            "cost": 0
+          }
+        },
+        "arms": {
+          "deployed": {
+            "seconds": 113.39606676599999,
+            "workerCpuSeconds": 190.720371,
+            "http": 18,
+            "workerInputProfiles": 49,
+            "nativeProfiles": 49,
+            "nativeProcesses": 18,
+            "stages": {
+              "ownership": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 2.7923330000053284,
+                "wallMs": 2.7923330000053284
+              },
+              "armory": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 7.743778999980805,
+                "wallMs": 7.743778999980805
+              },
+              "market": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 152.36425800000734,
+                "wallMs": 152.36425800000734
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.073380000000043,
+                "wallMs": 3.073380000000043
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 2.8987140000001546,
+                "wallMs": 2.8987140000001546
+              },
+              "search": {
+                "calls": 6,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 646.1552209999936,
+                "wallMs": 646.1552209999936
+              },
+              "checkpoint": {
+                "calls": 16,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 193.2940139999705,
+                "wallMs": 193.2940139999705
+              },
+              "assembly": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 8.23967199999288,
+                "wallMs": 8.23967199999288
+              },
+              "enhancements": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 112298.769739,
+                "wallMs": 112298.769739
+              }
+            }
+          },
+          "probe": {
+            "seconds": 39.385579056,
+            "workerCpuSeconds": 39.207792,
+            "http": 9,
+            "workerInputProfiles": 9,
+            "nativeProfiles": 9,
+            "nativeProcesses": 9,
+            "stages": {
+              "ownership": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.6530509999979586,
+                "wallMs": 3.6530509999979586
+              },
+              "armory": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.472953999999845,
+                "wallMs": 6.472953999999845
+              },
+              "market": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 266.72991600000023,
+                "wallMs": 266.72991600000023
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.278404000000137,
+                "wallMs": 5.278404000000137
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.032783999999992,
+                "wallMs": 5.032783999999992
+              },
+              "search": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1352.937935000003,
+                "wallMs": 1352.937935000003
+              },
+              "checkpoint": {
+                "calls": 13,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 515.4011689999952,
+                "wallMs": 515.4011689999952
+              },
+              "assembly": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 19.91257200000473,
+                "wallMs": 19.91257200000473
+              },
+              "enhancements": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 36948.144984,
+                "wallMs": 36948.144984
+              }
+            }
+          },
+          "barehost": {
+            "seconds": 9.850499869,
+            "workerCpuSeconds": 11.076459999999999,
+            "http": 4,
+            "workerInputProfiles": 4,
+            "nativeProfiles": 4,
+            "nativeProcesses": 4,
+            "stages": {
+              "ownership": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.160990000000311,
+                "wallMs": 3.160990000000311
+              },
+              "armory": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1.4488289999999324,
+                "wallMs": 1.4488289999999324
+              },
+              "market": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 152.70765299999948,
+                "wallMs": 152.70765299999948
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.765008999999736,
+                "wallMs": 5.765008999999736
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.451760000000377,
+                "wallMs": 5.451760000000377
+              },
+              "search": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 922.4033690000006,
+                "wallMs": 922.4033690000006
+              },
+              "checkpoint": {
+                "calls": 8,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 100.61946500000067,
+                "wallMs": 100.61946500000067
+              },
+              "assembly": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.805281999999806,
+                "wallMs": 6.805281999999806
+              },
+              "enhancements": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 8611.832092,
+                "wallMs": 8611.832092
+              }
+            }
+          }
+        }
+      },
+      "4862137": {
+        "winners": {
+          "dps": {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [],
+            "edits": [],
+            "mean": 180373.08095612383,
+            "se": 237.10109708865798,
+            "cost": 0
+          },
+          "value": {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [],
+            "edits": [],
+            "mean": 180373.08095612383,
+            "se": 237.10109708865798,
+            "cost": 0
+          }
+        },
+        "arms": {
+          "deployed": {
+            "seconds": 162.28263228699998,
+            "workerCpuSeconds": 221.12810000000002,
+            "http": 18,
+            "workerInputProfiles": 49,
+            "nativeProfiles": 49,
+            "nativeProcesses": 18,
+            "stages": {
+              "ownership": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.3198119999751725,
+                "wallMs": 3.3198119999751725
+              },
+              "armory": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 8.46428399998922,
+                "wallMs": 8.46428399998922
+              },
+              "market": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 187.00000799999543,
+                "wallMs": 187.00000799999543
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.5908610000001318,
+                "wallMs": 3.5908610000001318
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.405352000000221,
+                "wallMs": 3.405352000000221
+              },
+              "search": {
+                "calls": 6,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 819.5549709999809,
+                "wallMs": 819.5549709999809
+              },
+              "checkpoint": {
+                "calls": 16,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 176.66848199998503,
+                "wallMs": 176.66848199998503
+              },
+              "assembly": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 14.094477999986339,
+                "wallMs": 14.094477999986339
+              },
+              "enhancements": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 160880.56454899997,
+                "wallMs": 160880.56454899997
+              }
+            }
+          },
+          "probe": {
+            "seconds": 28.556127588,
+            "workerCpuSeconds": 38.381578999999995,
+            "http": 9,
+            "workerInputProfiles": 9,
+            "nativeProfiles": 9,
+            "nativeProcesses": 9,
+            "stages": {
+              "ownership": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.648820000001706,
+                "wallMs": 3.648820000001706
+              },
+              "armory": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 4.448927000001277,
+                "wallMs": 4.448927000001277
+              },
+              "market": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 268.6097090000012,
+                "wallMs": 268.6097090000012
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.377803999999742,
+                "wallMs": 6.377803999999742
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.03610800000024,
+                "wallMs": 6.03610800000024
+              },
+              "search": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1003.815668999996,
+                "wallMs": 1003.815668999996
+              },
+              "checkpoint": {
+                "calls": 11,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 115.64291899999898,
+                "wallMs": 115.64291899999898
+              },
+              "assembly": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 10.103703999998288,
+                "wallMs": 10.103703999998288
+              },
+              "enhancements": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 26972.335285999998,
+                "wallMs": 26972.335285999998
+              }
+            }
+          },
+          "barehost": {
+            "seconds": 13.446666035,
+            "workerCpuSeconds": 12.831455,
+            "http": 4,
+            "workerInputProfiles": 4,
+            "nativeProfiles": 4,
+            "nativeProcesses": 4,
+            "stages": {
+              "ownership": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 15.835861000000932,
+                "wallMs": 15.835861000000932
+              },
+              "armory": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.173162000000502,
+                "wallMs": 5.173162000000502
+              },
+              "market": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 227.97853299999906,
+                "wallMs": 227.97853299999906
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.6484559999998964,
+                "wallMs": 5.6484559999998964
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.378417999999783,
+                "wallMs": 5.378417999999783
+              },
+              "search": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1130.5093430000006,
+                "wallMs": 1130.5093430000006
+              },
+              "checkpoint": {
+                "calls": 11,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 174.5223240000023,
+                "wallMs": 174.5223240000023
+              },
+              "assembly": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 10.335194999999658,
+                "wallMs": 10.335194999999658
+              },
+              "enhancements": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 11720.214937,
+                "wallMs": 11720.214937
+              }
+            }
+          }
+        }
+      }
+    },
+    "priced": {
+      "31459": {
+        "winners": {
+          "dps": {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "edits": [
+              {
+                "slotType": "CHEST",
+                "itemId": 271459,
+                "gems": [],
+                "enchantId": 7956
+              }
+            ],
+            "mean": 181764.9027548871,
+            "se": 238.0906654970198,
+            "cost": 1289900
+          },
+          "value": {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "edits": [
+              {
+                "slotType": "CHEST",
+                "itemId": 271459,
+                "gems": [],
+                "enchantId": 7956
+              }
+            ],
+            "mean": 181764.9027548871,
+            "se": 238.0906654970198,
+            "cost": 1289900
+          }
+        },
+        "arms": {
+          "deployed": {
+            "seconds": 125.876616288,
+            "workerCpuSeconds": 167.143644,
+            "http": 16,
+            "workerInputProfiles": 37,
+            "nativeProfiles": 37,
+            "nativeProcesses": 16,
+            "stages": {
+              "ownership": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 2.419261000005008,
+                "wallMs": 2.419261000005008
+              },
+              "armory": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 14.88528499999802,
+                "wallMs": 14.88528499999802
+              },
+              "market": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 179.04487399999152,
+                "wallMs": 179.04487399999152
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.772303000000193,
+                "wallMs": 5.772303000000193
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.509927999999945,
+                "wallMs": 5.509927999999945
+              },
+              "search": {
+                "calls": 6,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 871.0614589999973,
+                "wallMs": 871.0614589999973
+              },
+              "checkpoint": {
+                "calls": 16,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 207.88933199996518,
+                "wallMs": 207.88933199996518
+              },
+              "assembly": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 9.68826299999455,
+                "wallMs": 9.68826299999455
+              },
+              "enhancements": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 124336.87826999999,
+                "wallMs": 124336.87826999999
+              }
+            }
+          },
+          "probe": {
+            "seconds": 53.266266646000005,
+            "workerCpuSeconds": 58.168533,
+            "http": 12,
+            "workerInputProfiles": 13,
+            "nativeProfiles": 13,
+            "nativeProcesses": 12,
+            "stages": {
+              "ownership": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.4429819999995743,
+                "wallMs": 3.4429819999995743
+              },
+              "armory": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 7.643020000003617,
+                "wallMs": 7.643020000003617
+              },
+              "market": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 227.04284499999085,
+                "wallMs": 227.04284499999085
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.303168999999798,
+                "wallMs": 5.303168999999798
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.029072000000269,
+                "wallMs": 5.029072000000269
+              },
+              "search": {
+                "calls": 6,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1047.9672420000056,
+                "wallMs": 1047.9672420000056
+              },
+              "checkpoint": {
+                "calls": 16,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 207.84724200000255,
+                "wallMs": 207.84724200000255
+              },
+              "assembly": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 13.355176999999458,
+                "wallMs": 13.355176999999458
+              },
+              "enhancements": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 51541.591294,
+                "wallMs": 51541.591294
+              }
+            }
+          },
+          "barehost": {
+            "seconds": 17.573692743,
+            "workerCpuSeconds": 17.860481,
+            "http": 5,
+            "workerInputProfiles": 5,
+            "nativeProfiles": 5,
+            "nativeProcesses": 5,
+            "stages": {
+              "ownership": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.4227869999976974,
+                "wallMs": 3.4227869999976974
+              },
+              "armory": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.857394999999997,
+                "wallMs": 3.857394999999997
+              },
+              "market": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 132.62750599999845,
+                "wallMs": 132.62750599999845
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.3121759999999085,
+                "wallMs": 3.3121759999999085
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.1183670000000347,
+                "wallMs": 3.1183670000000347
+              },
+              "search": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 765.6257650000039,
+                "wallMs": 765.6257650000039
+              },
+              "checkpoint": {
+                "calls": 11,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 115.42934900000228,
+                "wallMs": 115.42934900000228
+              },
+              "assembly": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.731316999999763,
+                "wallMs": 6.731316999999763
+              },
+              "enhancements": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 16482.589642,
+                "wallMs": 16482.589642
+              }
+            }
+          }
+        }
+      },
+      "4862137": {
+        "winners": {
+          "dps": {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "edits": [
+              {
+                "slotType": "CHEST",
+                "itemId": 271459,
+                "gems": [],
+                "enchantId": 7956
+              }
+            ],
+            "mean": 181872.18083166753,
+            "se": 238.99332670005506,
+            "cost": 1289900
+          },
+          "value": {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "optionIds": [],
+            "equipment": [],
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "edits": [
+              {
+                "slotType": "CHEST",
+                "itemId": 271459,
+                "gems": [],
+                "enchantId": 7956
+              }
+            ],
+            "mean": 181872.18083166753,
+            "se": 238.99332670005506,
+            "cost": 1289900
+          }
+        },
+        "arms": {
+          "deployed": {
+            "seconds": 101.435538913,
+            "workerCpuSeconds": 151.20714599999997,
+            "http": 16,
+            "workerInputProfiles": 37,
+            "nativeProfiles": 37,
+            "nativeProcesses": 16,
+            "stages": {
+              "ownership": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.9569089999959033,
+                "wallMs": 3.9569089999959033
+              },
+              "armory": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 11.036697999998978,
+                "wallMs": 11.036697999998978
+              },
+              "market": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 297.9228089999933,
+                "wallMs": 297.9228089999933
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.313665000000583,
+                "wallMs": 5.313665000000583
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.0580989999998565,
+                "wallMs": 5.0580989999998565
+              },
+              "search": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1327.997790999997,
+                "wallMs": 1327.997790999997
+              },
+              "checkpoint": {
+                "calls": 13,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 151.410403999992,
+                "wallMs": 151.410403999992
+              },
+              "assembly": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 16.14160100001027,
+                "wallMs": 16.14160100001027
+              },
+              "enhancements": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 99415.80029800002,
+                "wallMs": 99415.80029800002
+              }
+            }
+          },
+          "probe": {
+            "seconds": 51.759904235,
+            "workerCpuSeconds": 57.11682099999999,
+            "http": 12,
+            "workerInputProfiles": 13,
+            "nativeProfiles": 13,
+            "nativeProcesses": 12,
+            "stages": {
+              "ownership": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 7.802650000004178,
+                "wallMs": 7.802650000004178
+              },
+              "armory": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.749812000001839,
+                "wallMs": 6.749812000001839
+              },
+              "market": {
+                "calls": 5,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 303.35229300000447,
+                "wallMs": 303.35229300000447
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 6.074631999999838,
+                "wallMs": 6.074631999999838
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.8025339999994685,
+                "wallMs": 5.8025339999994685
+              },
+              "search": {
+                "calls": 6,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 1209.769293000014,
+                "wallMs": 1209.769293000014
+              },
+              "checkpoint": {
+                "calls": 16,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 247.64221300000827,
+                "wallMs": 247.64221300000827
+              },
+              "assembly": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 12.342047999994065,
+                "wallMs": 12.342047999994065
+              },
+              "enhancements": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 49724.126236,
+                "wallMs": 49724.126236
+              }
+            }
+          },
+          "barehost": {
+            "seconds": 20.183344766999998,
+            "workerCpuSeconds": 18.554865,
+            "http": 5,
+            "workerInputProfiles": 5,
+            "nativeProfiles": 5,
+            "nativeProcesses": 5,
+            "stages": {
+              "ownership": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.4957779999972445,
+                "wallMs": 3.4957779999972445
+              },
+              "armory": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 3.8913310000007186,
+                "wallMs": 3.8913310000007186
+              },
+              "market": {
+                "calls": 3,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 271.8215239999986,
+                "wallMs": 271.8215239999986
+              },
+              "equippedPresentation": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.5611690000000635,
+                "wallMs": 5.5611690000000635
+              },
+              "equippedCatalog": {
+                "calls": 1,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 5.281871000000137,
+                "wallMs": 5.281871000000137
+              },
+              "search": {
+                "calls": 4,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 909.293576,
+                "wallMs": 909.293576
+              },
+              "checkpoint": {
+                "calls": 11,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 119.39411700000073,
+                "wallMs": 119.39411700000073
+              },
+              "assembly": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 17.179096999999274,
+                "wallMs": 17.179096999999274
+              },
+              "enhancements": {
+                "calls": 2,
+                "errors": 0,
+                "active": 0,
+                "operationMs": 18692.115282,
+                "wallMs": 18692.115282
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "finiteMethod": "Cold local website jobs, two seeds each, exhaustive small markets. Raw DPS, standard error, exact objective winners, price/stock tiers, shopping receipts revalidated against the deployed stack and separately re-fought release winner records. Small market has 48 physical enchant choices, second has 36 including a bought chest enchant.",
+  "priceBreakpoints": {
+    "local-31459-100": {
+      "readMaskObservedForAnchors": 0,
+      "checkedBudgetBoundaries": 612,
+      "goldProfiles": 315,
+      "maximumBudget": {
+        "copperAvailable": 100000000,
+        "affordable": 315,
+        "boots": {
+          "classes": 135,
+          "retainedAllLowestPriceTies": 135
+        },
+        "alsoBareHeadShoulder": {
+          "classes": 3,
+          "retainedAllLowestPriceTies": 3
+        }
+      }
+    },
+    "local-4862137-750": {
+      "readMaskObservedForAnchors": 0,
+      "checkedBudgetBoundaries": 612,
+      "goldProfiles": 315,
+      "maximumBudget": {
+        "copperAvailable": 100000000,
+        "affordable": 315,
+        "boots": {
+          "classes": 135,
+          "retainedAllLowestPriceTies": 135
+        },
+        "alsoBareHeadShoulder": {
+          "classes": 3,
+          "retainedAllLowestPriceTies": 3
+        }
+      }
+    },
+    "momentum-31459-100": {
+      "readMaskObservedForAnchors": 1,
+      "checkedBudgetBoundaries": 612,
+      "goldProfiles": 315,
+      "maximumBudget": {
+        "copperAvailable": 100000000,
+        "affordable": 315,
+        "boots": {
+          "classes": 225,
+          "retainedAllLowestPriceTies": 225
+        },
+        "alsoBareHeadShoulder": {
+          "classes": 75,
+          "retainedAllLowestPriceTies": 75
+        }
+      }
+    }
+  },
+  "adversarialFury": {
+    "bare": {
+      "physicalRows": 18,
+      "distinctScores": 6,
+      "releaseEqualsAll": true,
+      "preservedOriginalScore": [
+        168696.19406879862,
+        216.6445079316188,
+        750
+      ],
+      "replacedWithAvoidance": [
+        168696.19406879862,
+        216.6445079316188,
+        750
+      ],
+      "processes": 8,
+      "profiles": 14
+    },
+    "existingSpeedHeadEnchant": {
+      "physicalRows": 18,
+      "distinctScores": 6,
+      "releaseEqualsAll": true,
+      "preservedOriginalScore": [
+        168696.20460596148,
+        216.64451381526658,
+        750
+      ],
+      "replacedWithAvoidance": [
+        168696.19406879862,
+        216.6445079316188,
+        750
+      ],
+      "processes": 8,
+      "profiles": 14
+    }
+  },
+  "fireMage": {
+    "total": 28,
+    "release": 24,
+    "checks": 20,
+    "anchors": [
+      {
+        "seed": 31459,
+        "gear": "ordinary",
+        "engine": "instrumented",
+        "ids": [
+          8014,
+          7998,
+          7962
+        ],
+        "score": [
+          252782.85304669713,
+          455.1906038598775,
+          4241161
+        ],
+        "mask": 0
+      },
+      {
+        "seed": 31459,
+        "gear": "speed-trinket",
+        "engine": "instrumented",
+        "ids": [
+          8014,
+          7998,
+          7962
+        ],
+        "score": [
+          234992.87060520996,
+          395.0527529262193,
+          4230519
+        ],
+        "mask": 0
+      },
+      {
+        "seed": 4862137,
+        "gear": "ordinary",
+        "engine": "instrumented",
+        "ids": [
+          8014,
+          7998,
+          7962
+        ],
+        "score": [
+          252304.37527019155,
+          446.09691862054785,
+          4248738
+        ],
+        "mask": 0
+      },
+      {
+        "seed": 4862137,
+        "gear": "speed-trinket",
+        "engine": "instrumented",
+        "ids": [
+          8014,
+          7998,
+          7962
+        ],
+        "score": [
+          234832.00352587298,
+          392.40106246010015,
+          4236438
+        ],
+        "mask": 0
+      }
+    ]
+  },
+  "first145": {
+    "receipts": 145,
+    "checkedUnroundedAll": true,
+    "previous": {
+      "processes": 31,
+      "profiles": 70
+    },
+    "current": {
+      "processes": 31,
+      "profiles": 70
+    },
+    "seconds": 165.4943989,
+    "scope": "The first 145 physical finalists in captured request order all had explicit head and shoulder enchantments. No additional pruning there. Timings for this replay were contended."
+  },
+  "full": {
+    "equipment": {
+      "status": "cancelled",
+      "seconds": 180.177906411,
+      "firstComparisonSeconds": 6.412238607000001,
+      "counts": {
+        "auth": 1258,
+        "getBattleNetCharacterBySlug": 10,
+        "getBattleNetSimulationSnapshot": 10,
+        "getCharacterAuctionMarket": 10,
+        "getAuctionEquippedPresentation": 1,
+        "lookupGearEntities": 1,
+        "schedulePlannerItemIcons": 11,
+        "lookupGearRecords": 8,
+        "gearEntityDetails": 29,
+        "getAuctionItemReferences": 43,
+        "variantRequests": 47,
+        "variantRows": 514
+      },
+      "stageTimes": {
+        "ownership": {
+          "calls": 10,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3.9379159999894,
+          "wallMs": 3.9379159999894
+        },
+        "armory": {
+          "calls": 10,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 0.8680670000017017,
+          "wallMs": 0.8680670000017017
+        },
+        "market": {
+          "calls": 10,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 255.32525100000203,
+          "wallMs": 255.32525100000203
+        },
+        "equippedPresentation": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3.6214740000000347,
+          "wallMs": 3.6214740000000347
+        },
+        "equippedCatalog": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 2.948993999999857,
+          "wallMs": 2.948993999999857
+        },
+        "catalog": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 4.23539999998593,
+          "wallMs": 4.23539999998593
+        },
+        "details": {
+          "calls": 29,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 472.24958900000547,
+          "wallMs": 472.24958900000547
+        },
+        "references": {
+          "calls": 43,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 76.02662799998961,
+          "wallMs": 76.02662799998961
+        },
+        "search": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 4349.803524000016,
+          "wallMs": 4349.803524000016
+        },
+        "checkpoint": {
+          "calls": 21,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 5372.078550000032,
+          "wallMs": 5372.078550000032
+        },
+        "variants": {
+          "calls": 45,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 26238.945032999985,
+          "wallMs": 26238.945032999985
+        },
+        "assembly": {
+          "calls": 2,
+          "errors": 0,
+          "active": 1,
+          "operationMs": 137668.872064,
+          "wallMs": 137668.872064
+        }
+      },
+      "completed": false
+    },
+    "enhanced": {
+      "status": "cancelled",
+      "seconds": 180.11565331300002,
+      "firstComparisonSeconds": 5.7014025140000015,
+      "counts": {
+        "auth": 1227,
+        "getBattleNetCharacterBySlug": 9,
+        "getBattleNetSimulationSnapshot": 9,
+        "getCharacterAuctionMarket": 9,
+        "getAuctionEquippedPresentation": 1,
+        "lookupGearEntities": 1,
+        "schedulePlannerItemIcons": 10,
+        "lookupGearRecords": 9,
+        "gearEntityDetails": 30,
+        "getAuctionItemReferences": 44,
+        "variantRequests": 47,
+        "variantRows": 514,
+        "exactCommodityPrices": 2
+      },
+      "stageTimes": {
+        "ownership": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3.9263729999929637,
+          "wallMs": 3.9263729999929637
+        },
+        "armory": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 0.8037459999677594,
+          "wallMs": 0.8037459999677594
+        },
+        "market": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 326.450452999999,
+          "wallMs": 326.450452999999
+        },
+        "equippedPresentation": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3.1682129999999233,
+          "wallMs": 3.1682129999999233
+        },
+        "equippedCatalog": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 2.879503999999997,
+          "wallMs": 2.879503999999997
+        },
+        "catalog": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 4.013375999993514,
+          "wallMs": 4.013375999993514
+        },
+        "details": {
+          "calls": 30,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 297.90031300000373,
+          "wallMs": 297.90031300000373
+        },
+        "references": {
+          "calls": 44,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 60.52379900002143,
+          "wallMs": 60.52379900002143
+        },
+        "search": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3573.6586260000295,
+          "wallMs": 3573.6586260000295
+        },
+        "checkpoint": {
+          "calls": 21,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 4198.341246999982,
+          "wallMs": 4198.341246999982
+        },
+        "variants": {
+          "calls": 45,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 16684.189319999994,
+          "wallMs": 16684.189319999994
+        },
+        "assembly": {
+          "calls": 3,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 1559.581624000024,
+          "wallMs": 1559.581624000024
+        },
+        "enhancements": {
+          "calls": 3,
+          "errors": 0,
+          "active": 1,
+          "operationMs": 150050.42562399997,
+          "wallMs": 150050.42562399997
+        }
+      },
+      "completed": false
+    }
+  },
+  "bootStaminaResearch": {
+    "shipped": false,
+    "releaseControls": [
+      {
+        "ench": 0,
+        "mode": "ordinary",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 182010.70376202237,
+        "se": 692.951908472777,
+        "events": 427926
+      },
+      {
+        "ench": 7962,
+        "mode": "ordinary",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 182010.70376202237,
+        "se": 692.951908472777,
+        "events": 427926
+      },
+      {
+        "ench": 7963,
+        "mode": "ordinary",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 182010.70376202237,
+        "se": 692.951908472777,
+        "events": 427926
+      },
+      {
+        "ench": 0,
+        "mode": "ordinary",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 182109.99939806288,
+        "se": 235.85761344961608,
+        "events": 3207060
+      },
+      {
+        "ench": 7962,
+        "mode": "ordinary",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 182109.99939806288,
+        "se": 235.85761344961608,
+        "events": 3207060
+      },
+      {
+        "ench": 7963,
+        "mode": "ordinary",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 182109.99939806288,
+        "se": 235.85761344961608,
+        "events": 3207060
+      },
+      {
+        "ench": 0,
+        "mode": "stat.stamina",
+        "n": 100,
+        "seed": 31459,
+        "threshold": 44440.5,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462
+      },
+      {
+        "ench": 7962,
+        "mode": "stat.stamina",
+        "n": 100,
+        "seed": 31459,
+        "threshold": 44440.5,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462
+      },
+      {
+        "ench": 7963,
+        "mode": "stat.stamina",
+        "n": 100,
+        "seed": 31459,
+        "threshold": 44440.5,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 29037.99665368552,
+        "se": 258.899065585565,
+        "events": 248574
+      },
+      {
+        "ench": 0,
+        "mode": "health.max",
+        "n": 100,
+        "seed": 31459,
+        "threshold": 888810.0,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462
+      },
+      {
+        "ench": 7962,
+        "mode": "health.max",
+        "n": 100,
+        "seed": 31459,
+        "threshold": 888810.0,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 10855.986413230026,
+        "se": 146.69681493127646,
+        "events": 311462
+      },
+      {
+        "ench": 7963,
+        "mode": "health.max",
+        "n": 100,
+        "seed": 31459,
+        "threshold": 888810.0,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 29037.99665368552,
+        "se": 258.899065585565,
+        "events": 248574
+      },
+      {
+        "ench": 0,
+        "mode": "stat.stamina",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": 44440.5,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 11191.710145812362,
+        "se": 63.84870619905299,
+        "events": 2342414
+      },
+      {
+        "ench": 7962,
+        "mode": "stat.stamina",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": 44440.5,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 11191.710145812362,
+        "se": 63.84870619905299,
+        "events": 2342414
+      },
+      {
+        "ench": 7963,
+        "mode": "stat.stamina",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": 44440.5,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 29031.355242495956,
+        "se": 88.71093724802702,
+        "events": 1863243
+      },
+      {
+        "ench": 0,
+        "mode": "health.max",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": 888810.0,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 11191.710145812362,
+        "se": 63.84870619905299,
+        "events": 2342414
+      },
+      {
+        "ench": 7962,
+        "mode": "health.max",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": 888810.0,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 11191.710145812362,
+        "se": 63.84870619905299,
+        "events": 2342414
+      },
+      {
+        "ench": 7963,
+        "mode": "health.max",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": 888810.0,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 29031.355242495956,
+        "se": 88.71093724802702,
+        "events": 1863243
+      }
+    ],
+    "trinketControls": [
+      {
+        "ench": 0,
+        "mode": "symbiosis",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44199.0,
+        "health": 883980.0,
+        "mean": 170848.53007231574,
+        "se": 577.9710824758272,
+        "events": 405814
+      },
+      {
+        "ench": 7962,
+        "mode": "symbiosis",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44414.0,
+        "health": 888280.0,
+        "mean": 170848.53007231574,
+        "se": 577.9710824758272,
+        "events": 405814
+      },
+      {
+        "ench": 7963,
+        "mode": "symbiosis",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44467.0,
+        "health": 889340.0,
+        "mean": 170848.53007231574,
+        "se": 577.9710824758272,
+        "events": 405814
+      },
+      {
+        "ench": 0,
+        "mode": "frozen-trinket",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 169203.40274038137,
+        "se": 519.4808873752287,
+        "events": 403197
+      },
+      {
+        "ench": 7962,
+        "mode": "frozen-trinket",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 169203.40274038137,
+        "se": 519.4808873752287,
+        "events": 403197
+      },
+      {
+        "ench": 7963,
+        "mode": "frozen-trinket",
+        "n": 100,
+        "seed": 31459,
+        "threshold": null,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 169203.40274038137,
+        "se": 519.4808873752287,
+        "events": 403197
+      },
+      {
+        "ench": 0,
+        "mode": "symbiosis",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44199.0,
+        "health": 883980.0,
+        "mean": 169708.32793042294,
+        "se": 214.66949383683917,
+        "events": 3036780
+      },
+      {
+        "ench": 7962,
+        "mode": "symbiosis",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44414.0,
+        "health": 888280.0,
+        "mean": 169708.32793042294,
+        "se": 214.66949383683917,
+        "events": 3036780
+      },
+      {
+        "ench": 7963,
+        "mode": "symbiosis",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44467.0,
+        "health": 889340.0,
+        "mean": 169708.32793042294,
+        "se": 214.66949383683917,
+        "events": 3036780
+      },
+      {
+        "ench": 0,
+        "mode": "frozen-trinket",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44199.0,
+        "health": null,
+        "mean": 169016.9986217153,
+        "se": 215.32382555594018,
+        "events": 3023925
+      },
+      {
+        "ench": 7962,
+        "mode": "frozen-trinket",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44414.0,
+        "health": null,
+        "mean": 169016.9986217153,
+        "se": 215.32382555594018,
+        "events": 3023925
+      },
+      {
+        "ench": 7963,
+        "mode": "frozen-trinket",
+        "n": 750,
+        "seed": 4862137,
+        "threshold": null,
+        "stamina": 44467.0,
+        "health": null,
+        "mean": 169016.9986217153,
+        "se": 215.32382555594018,
+        "events": 3023925
+      }
+    ],
+    "thresholds": {
+      "midpoints": {
+        "stat.stamina": 44440.5,
+        "health.max": 888810.0
+      },
+      "healthAPL": {
+        "7962": 888280,
+        "7963": 889340
+      }
+    },
+    "accessorDiagnostic": {
+      "ordinary": [
+        [
+          "gear.get_stat(STA)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.get_stat(STA)",
+          "player_t::init_initial_stats()",
+          4
+        ],
+        [
+          "gear.get_stat(STA)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "player.get_attribute(STA)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "player.health_percentage",
+          "player_t::do_damage(action_state_t*)",
+          6731
+        ],
+        [
+          "player.health_percentage",
+          "player_t::collect_resource_timeline_information()",
+          89131
+        ],
+        [
+          "gear.get_stat(STA)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          6
+        ],
+        [
+          "gear.get_stat(STA)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.get_attribute(STA)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "gear.get_stat(STA)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ],
+      "stat.stamina": [
+        [
+          "gear.get_stat(STA)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.get_stat(STA)",
+          "player_t::init_initial_stats()",
+          4
+        ],
+        [
+          "gear.get_stat(STA)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "player.get_attribute(STA)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "player.health_percentage",
+          "player_t::do_damage(action_state_t*)",
+          2250
+        ],
+        [
+          "cache.get_attribute(STA)",
+          "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()",
+          29903
+        ],
+        [
+          "player.get_attribute(STA)",
+          "player_stat_cache_t::get_attribute(attribute_e) const",
+          750
+        ],
+        [
+          "player.health_percentage",
+          "player_t::collect_resource_timeline_information()",
+          89131
+        ],
+        [
+          "gear.get_stat(STA)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          6
+        ],
+        [
+          "gear.get_stat(STA)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.get_attribute(STA)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "gear.get_stat(STA)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ],
+      "health.max": [
+        [
+          "gear.get_stat(STA)",
+          "player_t::init_base_stats()",
+          2
+        ],
+        [
+          "gear.get_stat(STA)",
+          "player_t::init_initial_stats()",
+          4
+        ],
+        [
+          "gear.get_stat(STA)",
+          "item_t::total_stats() const",
+          36
+        ],
+        [
+          "player.get_attribute(STA)",
+          "snapshot_stats_t::execute()",
+          2
+        ],
+        [
+          "player.health_percentage",
+          "player_t::do_damage(action_state_t*)",
+          2250
+        ],
+        [
+          "player.health_percentage",
+          "player_t::collect_resource_timeline_information()",
+          89131
+        ],
+        [
+          "gear.get_stat(STA)",
+          "player_t::create_profile[abi:cxx11](save_e)",
+          6
+        ],
+        [
+          "gear.get_stat(STA)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "player.get_attribute(STA)",
+          "(anonymous namespace)::print_player(std::ostream&, player_t&)",
+          2
+        ],
+        [
+          "gear.get_stat(STA)",
+          "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)",
+          17
+        ]
+      ]
+    },
+    "primaryHealthReads": {
+      "ordinary": [
+        [
+          "    resources.initial[ resource ] = max_resource;",
+          "2299",
+          "initial",
+          2251
+        ],
+        [
+          "    resources.max[ resource ]     = max_resource;",
+          "2300",
+          "max",
+          2251
+        ],
+        [
+          "      resources.current[ resource ] = std::min( max_resource, resources.start_at[ resource ] );",
+          "2313",
+          "current",
+          2251
+        ],
+        [
+          "        if ( resources.max[ resource ] > 0 )",
+          "2326",
+          "max",
+          1
+        ],
+        [
+          "    collected_data.combat_start_resource[ i ].add( resources.current[ i ] );",
+          "6216",
+          "current",
+          750
+        ],
+        [
+          "    elem.timeline.add( sim->current_time(), resources.current[ elem.type ] );",
+          "7482",
+          "current",
+          89131
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "max",
+          11156
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "current",
+          11156
+        ],
+        [
+          "double player_t::health_percentage() const",
+          "7732",
+          "health_percentage",
+          95862
+        ],
+        [
+          "double player_t::get_attribute( attribute_e a ) const",
+          "11231",
+          "get_attribute(stamina)",
+          2253
+        ]
+      ],
+      "stat.stamina": [
+        [
+          "    resources.initial[ resource ] = max_resource;",
+          "2299",
+          "initial",
+          2251
+        ],
+        [
+          "    resources.max[ resource ]     = max_resource;",
+          "2300",
+          "max",
+          2251
+        ],
+        [
+          "      resources.current[ resource ] = std::min( max_resource, resources.start_at[ resource ] );",
+          "2313",
+          "current",
+          2251
+        ],
+        [
+          "        if ( resources.max[ resource ] > 0 )",
+          "2326",
+          "max",
+          1
+        ],
+        [
+          "    collected_data.combat_start_resource[ i ].add( resources.current[ i ] );",
+          "6216",
+          "current",
+          750
+        ],
+        [
+          "    elem.timeline.add( sim->current_time(), resources.current[ elem.type ] );",
+          "7482",
+          "current",
+          89131
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "max",
+          29851
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "current",
+          29851
+        ],
+        [
+          "double player_t::health_percentage() const",
+          "7732",
+          "health_percentage",
+          91381
+        ],
+        [
+          "double player_t::get_attribute( attribute_e a ) const",
+          "11231",
+          "get_attribute(stamina)",
+          3003
+        ]
+      ],
+      "health.max": [
+        [
+          "    resources.initial[ resource ] = max_resource;",
+          "2299",
+          "initial",
+          2251
+        ],
+        [
+          "    resources.max[ resource ]     = max_resource;",
+          "2300",
+          "max",
+          2251
+        ],
+        [
+          "      resources.current[ resource ] = std::min( max_resource, resources.start_at[ resource ] );",
+          "2313",
+          "current",
+          2251
+        ],
+        [
+          "        if ( resources.max[ resource ] > 0 )",
+          "2326",
+          "max",
+          1
+        ],
+        [
+          "    collected_data.combat_start_resource[ i ].add( resources.current[ i ] );",
+          "6216",
+          "current",
+          750
+        ],
+        [
+          "    elem.timeline.add( sim->current_time(), resources.current[ elem.type ] );",
+          "7482",
+          "current",
+          89131
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "max",
+          29851
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "current",
+          29851
+        ],
+        [
+          "double player_t::health_percentage() const",
+          "7732",
+          "health_percentage",
+          91381
+        ],
+        [
+          "double player_t::get_attribute( attribute_e a ) const",
+          "11231",
+          "get_attribute(stamina)",
+          2253
+        ],
+        [
+          "      return make_ref_expr( expression_str, resources.max[ r ] );",
+          "12608",
+          "max",
+          1
+        ]
+      ],
+      "symbiosis": [
+        [
+          "    resources.initial[ resource ] = max_resource;",
+          "2299",
+          "initial",
+          2251
+        ],
+        [
+          "    resources.max[ resource ]     = max_resource;",
+          "2300",
+          "max",
+          2251
+        ],
+        [
+          "      resources.current[ resource ] = std::min( max_resource, resources.start_at[ resource ] );",
+          "2313",
+          "current",
+          2251
+        ],
+        [
+          "        if ( resources.max[ resource ] > 0 )",
+          "2326",
+          "max",
+          1
+        ],
+        [
+          "    collected_data.combat_start_resource[ i ].add( resources.current[ i ] );",
+          "6216",
+          "current",
+          750
+        ],
+        [
+          "    elem.timeline.add( sim->current_time(), resources.current[ elem.type ] );",
+          "7482",
+          "current",
+          89131
+        ],
+        [
+          "    resources.current[ resource_type ] -= actual_amount;",
+          "7525",
+          "current",
+          8250
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "max",
+          10761
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "current",
+          10761
+        ],
+        [
+          "    resources.current[ resource_type ] += actual_amount;",
+          "7571",
+          "current",
+          4440
+        ],
+        [
+          "double player_t::health_percentage() const",
+          "7732",
+          "health_percentage",
+          104003
+        ],
+        [
+          "double player_t::get_attribute( attribute_e a ) const",
+          "11231",
+          "get_attribute(stamina)",
+          2253
+        ]
+      ],
+      "frozen-trinket": [
+        [
+          "    resources.initial[ resource ] = max_resource;",
+          "2299",
+          "initial",
+          2251
+        ],
+        [
+          "    resources.max[ resource ]     = max_resource;",
+          "2300",
+          "max",
+          2251
+        ],
+        [
+          "      resources.current[ resource ] = std::min( max_resource, resources.start_at[ resource ] );",
+          "2313",
+          "current",
+          2251
+        ],
+        [
+          "        if ( resources.max[ resource ] > 0 )",
+          "2326",
+          "max",
+          1
+        ],
+        [
+          "    collected_data.combat_start_resource[ i ].add( resources.current[ i ] );",
+          "6216",
+          "current",
+          750
+        ],
+        [
+          "    elem.timeline.add( sim->current_time(), resources.current[ elem.type ] );",
+          "7482",
+          "current",
+          89131
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "max",
+          10766
+        ],
+        [
+          "  double actual_amount = std::min( amount, resources.max[ resource_type ] - resources.current[ resource_type ] );",
+          "7558",
+          "current",
+          10766
+        ],
+        [
+          "double player_t::health_percentage() const",
+          "7732",
+          "health_percentage",
+          95762
+        ],
+        [
+          "double player_t::get_attribute( attribute_e a ) const",
+          "11231",
+          "get_attribute(stamina)",
+          2253
+        ]
+      ]
+    },
+    "bareGroups": {
+      "NECK": {
+        "receipts": 83,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 81,
+            "tertiaries": 81,
+            "alsoStamina": 81
+          },
+          "sameHosts": {
+            "full": 80,
+            "tertiaries": 80,
+            "alsoStamina": 80
+          },
+          "anyDirectStatHost": {
+            "full": 74,
+            "tertiaries": 74,
+            "alsoStamina": 72
+          }
+        }
+      },
+      "SHOULDER": {
+        "receipts": 12,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 12,
+            "tertiaries": 12,
+            "alsoStamina": 12
+          },
+          "sameHosts": {
+            "full": 12,
+            "tertiaries": 12,
+            "alsoStamina": 12
+          },
+          "anyDirectStatHost": {
+            "full": 12,
+            "tertiaries": 12,
+            "alsoStamina": 12
+          }
+        }
+      },
+      "WAIST": {
+        "receipts": 6,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 5,
+            "tertiaries": 5,
+            "alsoStamina": 5
+          },
+          "sameHosts": {
+            "full": 5,
+            "tertiaries": 5,
+            "alsoStamina": 5
+          },
+          "anyDirectStatHost": {
+            "full": 5,
+            "tertiaries": 5,
+            "alsoStamina": 5
+          }
+        }
+      },
+      "FINGER_1": {
+        "receipts": 132,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 130,
+            "tertiaries": 129,
+            "alsoStamina": 129
+          },
+          "sameHosts": {
+            "full": 130,
+            "tertiaries": 129,
+            "alsoStamina": 128
+          },
+          "anyDirectStatHost": {
+            "full": 120,
+            "tertiaries": 119,
+            "alsoStamina": 107
+          }
+        }
+      },
+      "FINGER_2": {
+        "receipts": 132,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 130,
+            "tertiaries": 129,
+            "alsoStamina": 129
+          },
+          "sameHosts": {
+            "full": 130,
+            "tertiaries": 129,
+            "alsoStamina": 128
+          },
+          "anyDirectStatHost": {
+            "full": 120,
+            "tertiaries": 119,
+            "alsoStamina": 107
+          }
+        }
+      },
+      "NECK+SHOULDER": {
+        "receipts": 996,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 972,
+            "tertiaries": 972,
+            "alsoStamina": 972
+          },
+          "sameHosts": {
+            "full": 960,
+            "tertiaries": 960,
+            "alsoStamina": 960
+          },
+          "anyDirectStatHost": {
+            "full": 888,
+            "tertiaries": 888,
+            "alsoStamina": 864
+          }
+        }
+      },
+      "NECK+WAIST": {
+        "receipts": 457,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 371,
+            "tertiaries": 371,
+            "alsoStamina": 371
+          },
+          "sameHosts": {
+            "full": 367,
+            "tertiaries": 367,
+            "alsoStamina": 367
+          },
+          "anyDirectStatHost": {
+            "full": 345,
+            "tertiaries": 345,
+            "alsoStamina": 336
+          }
+        }
+      },
+      "NECK+FINGER_1": {
+        "receipts": 10658,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 10239,
+            "tertiaries": 10159,
+            "alsoStamina": 10159
+          },
+          "sameHosts": {
+            "full": 10109,
+            "tertiaries": 10030,
+            "alsoStamina": 9946
+          },
+          "anyDirectStatHost": {
+            "full": 8235,
+            "tertiaries": 8162,
+            "alsoStamina": 6974
+          }
+        }
+      },
+      "NECK+FINGER_2": {
+        "receipts": 10658,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 10239,
+            "tertiaries": 10159,
+            "alsoStamina": 10159
+          },
+          "sameHosts": {
+            "full": 10109,
+            "tertiaries": 10030,
+            "alsoStamina": 9946
+          },
+          "anyDirectStatHost": {
+            "full": 8235,
+            "tertiaries": 8162,
+            "alsoStamina": 6974
+          }
+        }
+      },
+      "SHOULDER+WAIST": {
+        "receipts": 72,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 60,
+            "tertiaries": 60,
+            "alsoStamina": 60
+          },
+          "sameHosts": {
+            "full": 60,
+            "tertiaries": 60,
+            "alsoStamina": 60
+          },
+          "anyDirectStatHost": {
+            "full": 60,
+            "tertiaries": 60,
+            "alsoStamina": 60
+          }
+        }
+      },
+      "SHOULDER+FINGER_1": {
+        "receipts": 1559,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 1535,
+            "tertiaries": 1523,
+            "alsoStamina": 1523
+          },
+          "sameHosts": {
+            "full": 1535,
+            "tertiaries": 1523,
+            "alsoStamina": 1511
+          },
+          "anyDirectStatHost": {
+            "full": 1417,
+            "tertiaries": 1405,
+            "alsoStamina": 1261
+          }
+        }
+      },
+      "SHOULDER+FINGER_2": {
+        "receipts": 1559,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 1535,
+            "tertiaries": 1523,
+            "alsoStamina": 1523
+          },
+          "sameHosts": {
+            "full": 1535,
+            "tertiaries": 1523,
+            "alsoStamina": 1511
+          },
+          "anyDirectStatHost": {
+            "full": 1417,
+            "tertiaries": 1405,
+            "alsoStamina": 1261
+          }
+        }
+      },
+      "WAIST+FINGER_1": {
+        "receipts": 712,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 588,
+            "tertiaries": 584,
+            "alsoStamina": 584
+          },
+          "sameHosts": {
+            "full": 588,
+            "tertiaries": 584,
+            "alsoStamina": 579
+          },
+          "anyDirectStatHost": {
+            "full": 545,
+            "tertiaries": 541,
+            "alsoStamina": 491
+          }
+        }
+      },
+      "WAIST+FINGER_2": {
+        "receipts": 712,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 588,
+            "tertiaries": 584,
+            "alsoStamina": 584
+          },
+          "sameHosts": {
+            "full": 588,
+            "tertiaries": 584,
+            "alsoStamina": 579
+          },
+          "anyDirectStatHost": {
+            "full": 545,
+            "tertiaries": 541,
+            "alsoStamina": 491
+          }
+        }
+      },
+      "FINGER_1+FINGER_2": {
+        "receipts": 16474,
+        "counts": {
+          "sameHostsAndLevels": {
+            "full": 15963,
+            "tertiaries": 15719,
+            "alsoStamina": 15719
+          },
+          "sameHosts": {
+            "full": 15913,
+            "tertiaries": 15673,
+            "alsoStamina": 15432
+          },
+          "anyDirectStatHost": {
+            "full": 6772,
+            "tertiaries": 6658,
+            "alsoStamina": 5334
+          }
+        }
+      }
+    },
+    "conclusion": "The default physical boot ranks give identical DPS here. Direct stamina and max-health action conditions separate them at both precisions. The accessor-only trace fails to notice health.max: this expression captures a reference to the resource array before combat. Instrumenting its capture during initialization detects it. A real Darkmoon Deck: Symbiosis uses raw health for self-damage and changes healing paths while DPS remains identical in this sample. These observations are not a general certificate. 15 eligible single/pair slot families show zero new same-host/same-level equalities when also removing stamina after tertiaries; high-order purchases and combat proofs remain open."
+  },
+  "verification": [
+    "45 transport tests passed, including retained buff, observed speed, purchased host and gem regressions",
+    "auction gear, exact selection, service, variant and discovery regressions passed",
+    "TypeScript project typecheck passed; eslint zero errors with one pre-existing unused binding; git diff --check passed",
+    "native research traced controls checked against unmodified deployed executable at 100/750"
+  ]
+}

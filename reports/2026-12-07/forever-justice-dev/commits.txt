@@ -1,0 +1,7 @@
+95a027a4b Player Correct Hand of Justice power and extra attacks in both ForeverSims paths and replay 185 controls
+e0fdd7881 Player Compare Hand of Justice drops in either trinket slot on three measured Forever presets
+6f0030e3e Player Check both Hand of Justice slots and their source in English and Russian DEV results
+4b8e13332 Player Separate extra attack and attack power gains on 7500 additional paired paladin fights
+3e758e091 Player Replay all 185 corrected Forever placements through equipment eligibility checks
+61fa2aeae Player Audit Hand of Justice measurements and DEV evidence against 29 deliberate corruptions
+6cfd60e17 Player Include the eighth Forever evidence bundle in cross-edition release checks

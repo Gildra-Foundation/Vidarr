@@ -1,0 +1,19 @@
+{
+  "contexts": 6,
+  "timeForNativeTablesAndKeys": 1.0512139280326664,
+  "profiles": 461,
+  "modes": {
+    "direct": {
+      "unique": 383,
+      "saved": 78,
+      "dpsOrSeConflicts": 0,
+      "disagreeWithNativeParsedGroups": 0
+    },
+    "noAssociatedSpell": {
+      "unique": 418,
+      "saved": 43,
+      "dpsOrSeConflicts": 0,
+      "disagreeWithNativeParsedGroups": 0
+    }
+  }
+}

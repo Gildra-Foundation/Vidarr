@@ -1,0 +1,35 @@
+{
+  "market": "Eversong Nov 18; five purchased slots, untouched gear elsewhere. For each attainable pair of raw crit/haste totals store the minimum actual copper spend. Scope excludes other slots, edited gear and non-inert purchased pieces; these counts are not counts of DPS results or time bounds.",
+  "unrestrictedRingRatingPairs": 837,
+  "additionalPhysicalOptions": {
+    "NECK": 106,
+    "SHOULDER": 14,
+    "WAIST": 20
+  },
+  "independentAxisWidths": {
+    "two purchased rings": 837,
+    "NECK": 26,
+    "SHOULDER": 9,
+    "WAIST": 5
+  },
+  "cumulativeRatingPairsAtBudget": {
+    "1000000": {
+      "two purchased rings": 20,
+      "NECK": 68,
+      "SHOULDER": 0,
+      "WAIST": 0
+    },
+    "10000000": {
+      "two purchased rings": 305,
+      "NECK": 2893,
+      "SHOULDER": 8539,
+      "WAIST": 5963
+    },
+    "100000000": {
+      "two purchased rings": 837,
+      "NECK": 9708,
+      "SHOULDER": 39094,
+      "WAIST": 66186
+    }
+  }
+}

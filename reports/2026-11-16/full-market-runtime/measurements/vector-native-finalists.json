@@ -1,0 +1,65 @@
+{
+  "screening": [
+    {
+      "seed": 31459,
+      "baseline": {
+        "index": null,
+        "iterations": 100,
+        "seed": 31459,
+        "dps": 20123.453199082265,
+        "se": 79.15012579080317
+      },
+      "screened": 392,
+      "winners": {
+        "dps": 384,
+        "value": 116
+      },
+      "costs": {
+        "dps": 47866100,
+        "value": 30564000
+      }
+    },
+    {
+      "seed": 4862137,
+      "baseline": {
+        "index": null,
+        "iterations": 100,
+        "seed": 4862137,
+        "dps": 20241.07408229432,
+        "se": 76.99999769391849
+      },
+      "screened": 392,
+      "winners": {
+        "dps": 384,
+        "value": 116
+      },
+      "costs": {
+        "dps": 47866100,
+        "value": 30564000
+      }
+    }
+  ],
+  "independent": [
+    {
+      "index": null,
+      "iterations": 750,
+      "seed": 19791119,
+      "dps": 20248.669140958147,
+      "se": 30.002891098616896
+    },
+    {
+      "index": 116,
+      "iterations": 750,
+      "seed": 19791119,
+      "dps": 91687.1218948978,
+      "se": 130.7005344446969
+    },
+    {
+      "index": 384,
+      "iterations": 750,
+      "seed": 19791119,
+      "dps": 99191.0533288429,
+      "se": 141.24509601273735
+    }
+  ]
+}

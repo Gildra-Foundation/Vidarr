@@ -1,0 +1,842 @@
+[
+  {
+    "slot": "neck",
+    "itemIds": 89,
+    "publicPreviewSocketedItemIds": 24,
+    "publicPreviewSocketedRejectedReferenceIds": 24,
+    "examples": [
+      {
+        "itemId": 136712,
+        "name": "Queen's Opal Pendant",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173140,
+        "name": "Versatile Laestrite Choker",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173142,
+        "name": "Quick Laestrite Choker",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173143,
+        "name": "Deadly Laestrite Choker",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173141,
+        "name": "Masterful Laestrite Choker",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173145,
+        "name": "Masterful Phaedrum Necklace",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173146,
+        "name": "Quick Oxxein Necklace",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173147,
+        "name": "Deadly Sinvyr Necklace",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 215131,
+        "name": "Malleable Pendant",
+        "previewItemLevel": 78,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130226,
+        "name": "Deep Amber Pendant",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130227,
+        "name": "Skystone Pendant",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130228,
+        "name": "Azsunite Pendant",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130243,
+        "name": "Raging Furystone Gorget",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173144,
+        "name": "Versatile Solenium Necklace",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 43244,
+        "name": "Crystal Citrine Necklace",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 43245,
+        "name": "Crystal Chalcedony Amulet",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 32508,
+        "name": "Necklace of the Deep",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          },
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 50452,
+        "name": "Wodin's Lucky Necklace",
+        "previewItemLevel": 15,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 240948,
+        "name": "Nocturnal Charm",
+        "previewItemLevel": 165,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 240952,
+        "name": "Thalassian Competitor's Amulet",
+        "previewItemLevel": 175,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 42338,
+        "name": "Jade Dagger Pendant",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 42339,
+        "name": "Blood Sun Necklace",
+        "previewItemLevel": 15,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 258911,
+        "name": "Tarnished Dawnlit Pendant",
+        "previewItemLevel": 44,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 192996,
+        "name": "Pendant of Impending Perils",
+        "previewItemLevel": 76,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      }
+    ]
+  },
+  {
+    "slot": "finger",
+    "itemIds": 126,
+    "publicPreviewSocketedItemIds": 34,
+    "publicPreviewSocketedRejectedReferenceIds": 34,
+    "examples": [
+      {
+        "itemId": 136711,
+        "name": "Queen's Opal Loop",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 136713,
+        "name": "Shadowruby Band",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 194082,
+        "name": "Band of New Beginnings",
+        "previewItemLevel": 76,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173131,
+        "name": "Versatile Solenium Ring",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173132,
+        "name": "Masterful Phaedrum Ring",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173133,
+        "name": "Quick Oxxein Ring",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173134,
+        "name": "Deadly Sinvyr Ring",
+        "previewItemLevel": 35,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173135,
+        "name": "Versatile Laestrite Band",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173136,
+        "name": "Masterful Laestrite Band",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173137,
+        "name": "Quick Laestrite Band",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 173138,
+        "name": "Deadly Laestrite Band",
+        "previewItemLevel": 26,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153683,
+        "name": "Royal Quartz Loop",
+        "previewItemLevel": 19,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153685,
+        "name": "Owlseye Loop",
+        "previewItemLevel": 19,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153687,
+        "name": "Kyanite Ring",
+        "previewItemLevel": 18,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153690,
+        "name": "Solstone Ring",
+        "previewItemLevel": 18,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 215130,
+        "name": "Malleable Band",
+        "previewItemLevel": 78,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153688,
+        "name": "Kubiline Ring",
+        "previewItemLevel": 18,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153686,
+        "name": "Amberblaze Loop",
+        "previewItemLevel": 19,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153689,
+        "name": "Golden Beryl Ring",
+        "previewItemLevel": 18,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 153684,
+        "name": "Tidal Amethyst Loop",
+        "previewItemLevel": 19,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130223,
+        "name": "Deep Amber Loop",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130224,
+        "name": "Skystone Loop",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 130225,
+        "name": "Azsunite Loop",
+        "previewItemLevel": 17,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 43248,
+        "name": "Stoneguard Band",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 43249,
+        "name": "Shadowmight Ring",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          },
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 50447,
+        "name": "Harbinger's Bone Band",
+        "previewItemLevel": 15,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 50453,
+        "name": "Ring of Rotting Sinew",
+        "previewItemLevel": 15,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 240947,
+        "name": "Gleaming Copper Band",
+        "previewItemLevel": 165,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 240951,
+        "name": "Thalassian Competitor's Signet",
+        "previewItemLevel": 175,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 258908,
+        "name": "Tarnished Dawnlit Band",
+        "previewItemLevel": 44,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 258909,
+        "name": "Tarnished Dawnlit Signet",
+        "previewItemLevel": 44,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 258910,
+        "name": "Tarnished Dawnlit Loop",
+        "previewItemLevel": 44,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 42336,
+        "name": "Bloodstone Band",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      },
+      {
+        "itemId": 42337,
+        "name": "Sun Rock Ring",
+        "previewItemLevel": 14,
+        "sockets": [
+          {
+            "socket_type": {
+              "type": "PRISMATIC",
+              "name": "Prismatic Socket"
+            }
+          }
+        ],
+        "rejectedReference": true
+      }
+    ]
+  }
+]

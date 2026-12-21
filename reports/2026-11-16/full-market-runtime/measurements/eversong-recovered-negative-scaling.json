@@ -1,0 +1,58 @@
+{
+  "nativeRevision": "18428cd",
+  "nativeItemScalingData": "12.1.0.69587, original pinned binary",
+  "archivedBlizzardNamespace": "static-12.1.5_70077-eu",
+  "sample": "All 70 base references reporting nativeError after historical inputs were restored on the original 18 November Eversong snapshot. 41 previews report only bonus 6657, 29 only 6656, all omit the drop level. The official preview reports level 53 for all seventy.",
+  "cause": "6657 applies 6656. The latter runs the type-51 SCALE_CONFIG_2 program 144, whose item level is zero. Its offset row 35 selects curve 16520 and applies -6. Without a drop-level modifier the curve samples the lower bound 1, so the signed template level becomes -5; item_t::item_level() copies it into unsigned, yielding 4294967291. The worker correctly rejects the value.",
+  "nativeProbes": {
+    "0": {
+      "ids": 70,
+      "levelMatches": 0,
+      "passesIncludingWeapons": 0,
+      "levels": {
+        "4294967291": 70
+      }
+    },
+    "66": {
+      "ids": 70,
+      "levelMatches": 0,
+      "passesIncludingWeapons": 0,
+      "levels": {
+        "52": 70
+      }
+    },
+    "67": {
+      "ids": 70,
+      "levelMatches": 70,
+      "passesIncludingWeapons": 70,
+      "levels": {
+        "53": 70
+      }
+    },
+    "68": {
+      "ids": 70,
+      "levelMatches": 0,
+      "passesIncludingWeapons": 0,
+      "levels": {
+        "54": 70
+      }
+    }
+  },
+  "actualMarket": {
+    "affordablePhysicalLotsForTheseIDs": 104,
+    "publishedDropLevels": {
+      "80": 19,
+      "90": 71,
+      "27": 3,
+      "38": 1,
+      "78": 4,
+      "81": 2,
+      "16": 1,
+      "13": 1,
+      "14": 1,
+      "18": 1
+    }
+  },
+  "interpretation": "A hypothetical drop level of 67 reproduces the displayed level, yet is missing from every base preview. A fitted default cannot stand in for the auction lot or authorize a change to the proof. Even after deriving the correct displayed level, weapon endpoints and all other source data must agree independently. No combat or metadata acceptance rule changed.",
+  "rawEvidence": "outputs/full-market-runtime/private-replay/requested-slot-product/fixed-target-domains.q4JVPJ"
+}

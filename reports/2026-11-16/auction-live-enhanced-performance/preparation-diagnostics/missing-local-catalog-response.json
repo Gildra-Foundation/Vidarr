@@ -1,0 +1,60 @@
+{
+  "mode": "all16-500g-v3-endpoint",
+  "sourceRef": "working-tree",
+  "workerURL": "http://127.0.0.1:58994",
+  "fixtureFile": "prepared-neck100-v3-lvl90.json",
+  "scope": "Actual Runner start/search/full task/assembly/exact enhancement/Jobs/SearchStore with real recorded public profile, realm auction and commodity snapshots; local-record ownership/armory/catalog/reference/market transports. No production session or live market network. Native mode calls isolated worker; replay mode returns recorded actual worker responses.",
+  "preparationMs": 1237.661931,
+  "fullWallMs": 2546.8101570000003,
+  "endpoint": true,
+  "postStatus": 202,
+  "getStatus": 200,
+  "postMs": 55.24715699999979,
+  "counts": {
+    "searchWrites": 2,
+    "jobWrites": 4,
+    "assembly": 0,
+    "searchPlanning": 0,
+    "stage": 0,
+    "publications": 0,
+    "turns": 1,
+    "ownership": 1,
+    "armory": 1,
+    "market": 1,
+    "native": 0
+  },
+  "times": {
+    "searchWrites": 507.714285,
+    "jobWrites": 87.87071799999876,
+    "assembly": 0,
+    "searchPlanning": 0,
+    "stage": 0
+  },
+  "serialization": {
+    "calls": 6,
+    "bytes": 4400255,
+    "ms": 285.0035240000002
+  },
+  "sharedHashes": {
+    "auctionGearPlanner": "3fa28fd912d8dadec6f10d8885374ac48af86c0f8f9f550047da10efd08d8dff",
+    "auctionGearEnhancedLoadouts": "15bf3c494372eef3c8b86294fa2acff67c6a9f9c1e1a97b90a4e525d521bbef2",
+    "auctionGearEnhancementStage": "42462f7c48724bad688c45787295c0deea7802adfd0500d4a40319e15fe4e240",
+    "auctionGearEnhancementOptimizer": "ca276a2273df863eaf905ba01059ff0d3de7ff865fee4fa40860eeb5ae96357b",
+    "auctionGearPersistence": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d"
+  },
+  "elapsedMs": 1309.1482260000002,
+  "status": "failed",
+  "error": "auction_plan_unavailable",
+  "taskError": "Error: missing_recorded_entity_268475\n    at entityFor (file://~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/full-job.mjs:51:163)\n    at file://~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/full-job.mjs:108:49\n    at Array.map (<anonymous>)\n    at gearEntityDetails (file://~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/full-job.mjs:108:40)\n    at evalmachine.<anonymous>:449:55\n    at Object.measureStage (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/auctionGearDiagnostics.ts:33:26)\n    at Object.measure (evalmachine.<anonymous>:242:71)\n    at measure (evalmachine.<anonymous>:312:27)\n    at advanceAuctionGearDiscovery (evalmachine.<anonymous>:449:30)\n    at async Object.measure (~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/apps/web/lib/wow/auctionGearDiagnostics.ts:44:20)",
+  "sourceHashes": {
+    "auctionGearRunner": "e1d06bbb05ff6c21599ed46c9b11f98e6a6e725a9a9b555cb411b7f42788dc8b",
+    "auctionGearExhaustiveEnhancements": "ea71039451aa4aa85e74e17f5061f6c806e9921a05e1cf7b4fdba323f29da9c9",
+    "auctionGearSearchStore": "fd829e57877194aef48e9ae4dc1771a4d2e13c0d9c0695d57f79ee0cefe74a19",
+    "auctionGearJobs": "41c6aa921f049f792e9e70ba96b4053181871291fc3c748a0a870b8b45c48c33",
+    "auctionGearBackground": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12"
+  },
+  "defaultCompareScenarios": [],
+  "nativePrecision": [],
+  "transportTrace": [],
+  "semantic": null
+}

@@ -1,0 +1,338 @@
+{
+  "market": "Eversong, 2026-11-18, 16 selected slots, 10,000 gold; 812 admitted physical slot offers",
+  "candidateBase": "db9949bcf",
+  "implementation": "Bare gear Fury ring mirror also covers local Bronze Band of Force 30804 when its original native no-bonus item, no sockets/customization, and only optional content tuning are present. DBC pins its only effect to equip 26596, zero proc flags. SimC disables the equip record before callback creation. Retain same physical lots, cost, stock, aggregate stats/level and lexicographically preferred orientation.",
+  "counts": {
+    "before": 449005017,
+    "after": 441769588,
+    "delta": 7235429,
+    "physicalPairsRemoved": 133,
+    "remainingRingChoices": 9025,
+    "snapshot": "Eversong 2026-11-18, 10k, complete 16-slot compatible/buyable product within admitted pool"
+  },
+  "native": [
+    {
+      "who": "Fury",
+      "pos": 0,
+      "other": "21768,bonus_id=1680",
+      "n": 100,
+      "seed": 31459,
+      "dps": 157670.80389722812,
+      "se": 550.2592191889095,
+      "events": 419753
+    },
+    {
+      "who": "Fury",
+      "pos": 1,
+      "other": "21768,bonus_id=1680",
+      "n": 100,
+      "seed": 31459,
+      "dps": 157670.80389722812,
+      "se": 550.2592191889095,
+      "events": 419753
+    },
+    {
+      "who": "Fury",
+      "pos": 0,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 100,
+      "seed": 31459,
+      "dps": 160851.974999297,
+      "se": 567.2136591417702,
+      "events": 422862
+    },
+    {
+      "who": "Fury",
+      "pos": 1,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 100,
+      "seed": 31459,
+      "dps": 160851.974999297,
+      "se": 567.2136591417702,
+      "events": 422862
+    },
+    {
+      "who": "Fire",
+      "pos": 0,
+      "other": "21768,bonus_id=1680",
+      "n": 100,
+      "seed": 31459,
+      "dps": 213268.79355315634,
+      "se": 1162.9952367924861,
+      "events": 526427
+    },
+    {
+      "who": "Fire",
+      "pos": 1,
+      "other": "21768,bonus_id=1680",
+      "n": 100,
+      "seed": 31459,
+      "dps": 213268.79355315634,
+      "se": 1162.9952367924861,
+      "events": 526427
+    },
+    {
+      "who": "Fire",
+      "pos": 0,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 100,
+      "seed": 31459,
+      "dps": 217516.46057574198,
+      "se": 1096.8935727457208,
+      "events": 530271
+    },
+    {
+      "who": "Fire",
+      "pos": 1,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 100,
+      "seed": 31459,
+      "dps": 217516.46057574198,
+      "se": 1096.8935727457208,
+      "events": 530271
+    },
+    {
+      "who": "Fury",
+      "pos": 0,
+      "other": "21768,bonus_id=1680",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 158356.05069411302,
+      "se": 209.68974602546058,
+      "events": 3162015
+    },
+    {
+      "who": "Fury",
+      "pos": 1,
+      "other": "21768,bonus_id=1680",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 158356.05069411302,
+      "se": 209.68974602546058,
+      "events": 3162015
+    },
+    {
+      "who": "Fury",
+      "pos": 0,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 160654.82529217095,
+      "se": 208.4869005204125,
+      "events": 3176280
+    },
+    {
+      "who": "Fury",
+      "pos": 1,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 160654.82529217095,
+      "se": 208.4869005204125,
+      "events": 3176280
+    },
+    {
+      "who": "Fire",
+      "pos": 0,
+      "other": "21768,bonus_id=1680",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 212487.64716287365,
+      "se": 379.3474163149429,
+      "events": 3961201
+    },
+    {
+      "who": "Fire",
+      "pos": 1,
+      "other": "21768,bonus_id=1680",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 212487.64716287365,
+      "se": 379.3474163149429,
+      "events": 3961201
+    },
+    {
+      "who": "Fire",
+      "pos": 0,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 216796.05817055743,
+      "se": 400.2705410421485,
+      "events": 3983038
+    },
+    {
+      "who": "Fire",
+      "pos": 1,
+      "other": "258910,bonus_id=13668/13900,drop_level=82,content_tuning=3321",
+      "n": 750,
+      "seed": 4862137,
+      "dps": 216796.05817055743,
+      "se": 400.2705410421485,
+      "events": 3983038
+    }
+  ],
+  "debug": "0.000 'weapon_damage type=equip source=item driver=26596 trigger=26596' no proc flags / trigger type",
+  "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/bare-weapon-damage-ring.MKnT1Z",
+  "fullMarketAccepted": false,
+  "finite": {
+    "harness": "Site handler and real local worker on frozen Fury with starting fingers emptied, three physical ring lots, two cores per arm; shared machine. Not a timing for full market.",
+    "lots": [
+      1205682885,
+      1205704671,
+      1208562878
+    ],
+    "runs": {
+      "31459": {
+        "runs": {
+          "deployed": {
+            "seconds": 185.812414857,
+            "processes": 12,
+            "physicalProfiles": 23,
+            "pruned": "0",
+            "logicalDomain": "16"
+          },
+          "parent": {
+            "seconds": 90.96245672300002,
+            "processes": 12,
+            "physicalProfiles": 22,
+            "pruned": "1",
+            "logicalDomain": "16"
+          },
+          "verified": {
+            "seconds": 141.56184937799998,
+            "processes": 11,
+            "physicalProfiles": 20,
+            "pruned": "3",
+            "logicalDomain": "16"
+          }
+        },
+        "winners": [
+          {
+            "spend": 68626500,
+            "lots": [
+              [
+                1205704671,
+                "FINGER_1"
+              ],
+              [
+                1208562878,
+                "FINGER_2"
+              ]
+            ],
+            "comparison": {
+              "baselineDps": 157544.75483217876,
+              "candidateDps": 161348.29247433314,
+              "deltaDps": 3803.537642154377,
+              "deltaPercent": 2.4142585046427065,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 593,
+                "marginPercent": 0.3763615808758172,
+                "significant": true
+              }
+            }
+          },
+          {
+            "spend": 68626500,
+            "lots": [
+              [
+                1205704671,
+                "FINGER_1"
+              ],
+              [
+                1208562878,
+                "FINGER_2"
+              ]
+            ],
+            "comparison": {
+              "baselineDps": 157544.75483217876,
+              "candidateDps": 161348.29247433314,
+              "deltaDps": 3803.537642154377,
+              "deltaPercent": 2.4142585046427065,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 593,
+                "marginPercent": 0.3763615808758172,
+                "significant": true
+              }
+            }
+          }
+        ]
+      },
+      "4862137": {
+        "runs": {
+          "deployed": {
+            "seconds": 143.12918853,
+            "processes": 12,
+            "physicalProfiles": 23,
+            "pruned": "0",
+            "logicalDomain": "16"
+          },
+          "parent": {
+            "seconds": 131.84661308800003,
+            "processes": 12,
+            "physicalProfiles": 22,
+            "pruned": "1",
+            "logicalDomain": "16"
+          },
+          "verified": {
+            "seconds": 109.455710544,
+            "processes": 11,
+            "physicalProfiles": 20,
+            "pruned": "3",
+            "logicalDomain": "16"
+          }
+        },
+        "winners": [
+          {
+            "spend": 68626500,
+            "lots": [
+              [
+                1205704671,
+                "FINGER_1"
+              ],
+              [
+                1208562878,
+                "FINGER_2"
+              ]
+            ],
+            "comparison": {
+              "baselineDps": 157387.24398567207,
+              "candidateDps": 161234.3100590711,
+              "deltaDps": 3847.066073399037,
+              "deltaPercent": 2.444331558248303,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 581,
+                "marginPercent": 0.36858251330020286,
+                "significant": true
+              }
+            }
+          },
+          {
+            "spend": 8626500,
+            "lots": [
+              [
+                1205704671,
+                "FINGER_1"
+              ]
+            ],
+            "comparison": {
+              "baselineDps": 157387.24398567207,
+              "candidateDps": 158356.05069411302,
+              "deltaDps": 968.8067084409413,
+              "deltaPercent": 0.6155560539131988,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 573,
+                "marginPercent": 0.3638195852933733,
+                "significant": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "spec": "warrior-fury",
+  "base": "c5103162ffd7e013866bf7ef0486d2c10be22fd65f01b7ceb7f8933ba9c9a08f",
+  "baseline": 392.49849945658093,
+  "rows": [
+    {
+      "id": 9394,
+      "dps": 396.1047934213275,
+      "sha": "e52237c87b9be126648735f2b7dba8c4d690fed540793738748e9053e4472a45",
+      "dpsPerUnit": 3.606293964746556,
+      "standardError": 0.6446695662152923,
+      "identicalFights": 234
+    }
+  ],
+  "rejected": [],
+  "winner": 9394
+}

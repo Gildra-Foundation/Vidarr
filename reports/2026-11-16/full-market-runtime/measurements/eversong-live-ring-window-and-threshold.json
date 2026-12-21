@@ -1,0 +1,175 @@
+{
+  "scope": "Local isolated research, never used by online selection. Racial and secondary-stat selection checked dynamically. For Radiance additionally check which hit crosses the accumulation cap and the exact resulting buff coefficient. No generic proof for uninstrumented combat consumers.",
+  "trinketGuards": [
+    {
+      "item": "radiance",
+      "iterations": 100,
+      "seed": 31459,
+      "realBaskets": 6,
+      "anchorsBefore": 3,
+      "maxDeviationBefore": 192.80995546875056,
+      "anchorsAfter": 5,
+      "maxDeviationAfter": 5.820766091346741e-11,
+      "thresholdMaskCounts": {
+        "0": 10,
+        "3": 6,
+        "1": 1
+      }
+    },
+    {
+      "item": "radiance",
+      "iterations": 750,
+      "seed": 4862137,
+      "realBaskets": 6,
+      "anchorsBefore": 3,
+      "maxDeviationBefore": 732.6055648069596,
+      "anchorsAfter": 6,
+      "maxDeviationAfter": 0.0,
+      "thresholdMaskCounts": {
+        "0": 6,
+        "3": 15
+      }
+    },
+    {
+      "item": "symbiosis",
+      "iterations": 100,
+      "seed": 31459,
+      "realBaskets": 6,
+      "anchorsBefore": 2,
+      "maxDeviationBefore": 2.6193447411060333e-10,
+      "anchorsAfter": 2,
+      "maxDeviationAfter": 2.6193447411060333e-10,
+      "thresholdMaskCounts": {
+        "0": 7
+      }
+    },
+    {
+      "item": "symbiosis",
+      "iterations": 750,
+      "seed": 4862137,
+      "realBaskets": 6,
+      "anchorsBefore": 2,
+      "maxDeviationBefore": 2.0372681319713593e-10,
+      "anchorsAfter": 2,
+      "maxDeviationAfter": 2.0372681319713593e-10,
+      "thresholdMaskCounts": {
+        "0": 7
+      }
+    }
+  ],
+  "secondFuryProfile": [
+    {
+      "family": 0,
+      "iterations": 100,
+      "count": 10,
+      "anchors": 3,
+      "maxDpsDifference": 2.3283064365386963e-10
+    },
+    {
+      "family": 0,
+      "iterations": 750,
+      "count": 10,
+      "anchors": 5,
+      "maxDpsDifference": 3.4924596548080444e-10
+    },
+    {
+      "family": 29,
+      "iterations": 100,
+      "count": 6,
+      "anchors": 4,
+      "maxDpsDifference": 3.7834979593753815e-10
+    },
+    {
+      "family": 29,
+      "iterations": 750,
+      "count": 6,
+      "anchors": 6,
+      "maxDpsDifference": 2.0372681319713593e-10
+    }
+  ],
+  "first48LiveEquipmentRows": [
+    {
+      "n": 100,
+      "seed": 31459,
+      "mode": "strict",
+      "rows": 48,
+      "exactSingletons": 32,
+      "nativeAnchors": 8,
+      "conditionalStandaloneRowsAvoided": 8,
+      "maxMeanError": 3.7834979593753815e-10,
+      "maxSeError": 3.979039320256561e-12,
+      "mismatches": [],
+      "groupWallExcludingSingletons": 2.9982478911988437,
+      "referenceWall": 10.341716276016086
+    },
+    {
+      "n": 100,
+      "seed": 31459,
+      "mode": "projected",
+      "rows": 48,
+      "exactSingletons": 14,
+      "nativeAnchors": 8,
+      "conditionalStandaloneRowsAvoided": 26,
+      "maxMeanError": 4.0745362639427185e-10,
+      "maxSeError": 6.480149750132114e-12,
+      "mismatches": [],
+      "groupWallExcludingSingletons": 2.872554102912545,
+      "referenceWall": 10.341716276016086
+    },
+    {
+      "n": 750,
+      "seed": 4862137,
+      "mode": "strict",
+      "rows": 48,
+      "exactSingletons": 32,
+      "nativeAnchors": 8,
+      "conditionalStandaloneRowsAvoided": 8,
+      "maxMeanError": 4.0745362639427185e-10,
+      "maxSeError": 1.1084466677857563e-12,
+      "mismatches": [],
+      "groupWallExcludingSingletons": 15.340210465714335,
+      "referenceWall": 72.64754185080528
+    },
+    {
+      "n": 750,
+      "seed": 4862137,
+      "mode": "projected",
+      "rows": 48,
+      "exactSingletons": 14,
+      "nativeAnchors": 8,
+      "conditionalStandaloneRowsAvoided": 26,
+      "maxMeanError": 4.3655745685100555e-10,
+      "maxSeError": 1.4210854715202004e-12,
+      "mismatches": [],
+      "groupWallExcludingSingletons": 18.911048693116754,
+      "referenceWall": 72.64754185080528
+    }
+  ],
+  "branchIncludingFinalistChecks": {
+    "seconds": 39.50994173483923,
+    "nativeFinalistProfiles": 5,
+    "nativeBaselineProfiles": 1,
+    "nativeProjectionAnchorProfiles": 1,
+    "dps": {
+      "index": 39,
+      "lots": [
+        1206253357,
+        1205788365
+      ],
+      "copper": 13015300,
+      "mean": 159535.5287605225,
+      "se": 206.0825911665081
+    },
+    "value": {
+      "index": 45,
+      "lots": [
+        1206252479,
+        1207329577
+      ],
+      "copper": 2700000,
+      "mean": 158233.04341576507,
+      "se": 204.4431859874588
+    }
+  },
+  "fullMarketComplete": false
+}

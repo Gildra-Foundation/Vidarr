@@ -1,0 +1,70 @@
+[
+  {
+    "options": [],
+    "profiles": 25,
+    "elapsed": 8.406301813200116,
+    "cpu": 8.137846999999999,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [
+      "optimize_expressions=1"
+    ],
+    "profiles": 25,
+    "elapsed": 6.617264000000432,
+    "cpu": 6.582113000000001,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [
+      "optimize_expressions_rounds=3"
+    ],
+    "profiles": 25,
+    "elapsed": 7.076778842136264,
+    "cpu": 6.889775999999999,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [
+      "optimize_expressions=4"
+    ],
+    "profiles": 25,
+    "elapsed": 7.092987646115944,
+    "cpu": 6.8541039999999995,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [
+      "optimize_expressions=4"
+    ],
+    "profiles": 25,
+    "elapsed": 6.076707940781489,
+    "cpu": 6.057408000000003,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [
+      "optimize_expressions_rounds=3"
+    ],
+    "profiles": 25,
+    "elapsed": 5.805376813048497,
+    "cpu": 5.801303999999998,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [
+      "optimize_expressions=1"
+    ],
+    "profiles": 25,
+    "elapsed": 6.367588411085308,
+    "cpu": 6.350125000000002,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  },
+  {
+    "options": [],
+    "profiles": 25,
+    "elapsed": 7.989017722196877,
+    "cpu": 7.443980999999996,
+    "digest": "9f73f5992a2c4de87b016b4f3b5642b660c38d0aadd26b0cbc85859e3af6d9fa"
+  }
+]

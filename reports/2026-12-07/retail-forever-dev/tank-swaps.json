@@ -1,0 +1,860 @@
+[
+  {
+    "spec": 66,
+    "checked": {
+      "executions": 6,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 11,
+      "simulations": 6,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "FEET",
+        "itemId": 193728,
+        "currentItemId": 237902,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 447,
+          "haste": 0,
+          "mastery": -15,
+          "versatility": 26,
+          "crit": 0,
+          "model": {
+            "before": 1051042.1226262862,
+            "after": 1064527.7633425742,
+            "percent": 1.2830732875473094
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 60.674402690634494,
+              "profile": "[redacted]",
+              "dtps": 4457.860566309801,
+              "healing": 3067.4177857902996,
+              "absorption": 10431.823445523467,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 59.652515961772956,
+              "profile": "[redacted]",
+              "dtps": 4236.085552893468,
+              "healing": 2809.9334790191083,
+              "absorption": 10608.156874941566,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 87.55115279720734,
+              "profile": "[redacted]",
+              "dtps": 13192.137895244723,
+              "healing": 8804.393905521887,
+              "absorption": 10641.037388125316,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 93.61267117639402,
+              "profile": "[redacted]",
+              "dtps": 13048.153071661998,
+              "healing": 8642.414670292352,
+              "absorption": 10750.311082767123,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      },
+      {
+        "slotType": "WRIST",
+        "itemId": 159425,
+        "currentItemId": 270803,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 336,
+          "haste": 42,
+          "mastery": -31,
+          "versatility": -3,
+          "crit": 0,
+          "model": {
+            "before": 1051042.1226262862,
+            "after": 1058575.8040015656,
+            "percent": 0.7167820597384411
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 60.674402690634494,
+              "profile": "[redacted]",
+              "dtps": 4457.860566309801,
+              "healing": 3067.4177857902996,
+              "absorption": 10431.823445523467,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 60.545560368453685,
+              "profile": "[redacted]",
+              "dtps": 4283.600801372992,
+              "healing": 2948.502791084821,
+              "absorption": 10579.672386193175,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 87.55115279720734,
+              "profile": "[redacted]",
+              "dtps": 13192.137895244723,
+              "healing": 8804.393905521887,
+              "absorption": 10641.037388125316,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 94.53010924941776,
+              "profile": "[redacted]",
+              "dtps": 13265.5611894529,
+              "healing": 8861.516364518595,
+              "absorption": 10860.525940728858,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 73,
+    "checked": {
+      "executions": 6,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 11,
+      "simulations": 6,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "FEET",
+        "itemId": 193728,
+        "currentItemId": 270807,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 447,
+          "haste": -36,
+          "mastery": 48,
+          "versatility": 0,
+          "crit": 0,
+          "model": {
+            "before": 1150174.802376495,
+            "after": 1160415.786713333,
+            "percent": 0.8903850367507848
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 22.863076180336915,
+              "profile": "[redacted]",
+              "dtps": 6216.3500991158035,
+              "healing": 5616.691092542252,
+              "absorption": 5254.518825174136,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 23.349433607808027,
+              "profile": "[redacted]",
+              "dtps": 6111.866326425711,
+              "healing": 5549.854767015303,
+              "absorption": 5131.857516599848,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 60.12304979055651,
+              "profile": "[redacted]",
+              "dtps": 18895.928636021657,
+              "healing": 7678.931967166703,
+              "absorption": 13225.832548220927,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 62.1651457402733,
+              "profile": "[redacted]",
+              "dtps": 18931.696669973797,
+              "healing": 7700.458338337869,
+              "absorption": 13180.375026338901,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      },
+      {
+        "slotType": "WRIST",
+        "itemId": 159425,
+        "currentItemId": 270820,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 336,
+          "haste": 9,
+          "mastery": 0,
+          "versatility": -1,
+          "crit": 0,
+          "model": {
+            "before": 1150174.802376495,
+            "after": 1157749.9243873155,
+            "percent": 0.6586061523143005
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 22.863076180336915,
+              "profile": "[redacted]",
+              "dtps": 6216.3500991158035,
+              "healing": 5616.691092542252,
+              "absorption": 5254.518825174136,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 21.783182837223197,
+              "profile": "[redacted]",
+              "dtps": 6158.702322839555,
+              "healing": 5599.929341013303,
+              "absorption": 5222.732868990519,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 60.12304979055651,
+              "profile": "[redacted]",
+              "dtps": 18895.928636021657,
+              "healing": 7678.931967166703,
+              "absorption": 13225.832548220927,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 59.00264393395526,
+              "profile": "[redacted]",
+              "dtps": 19047.230279700347,
+              "healing": 7685.730638885448,
+              "absorption": 13020.284636698989,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 104,
+    "checked": {
+      "executions": 6,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 11,
+      "simulations": 6,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "WRIST",
+        "itemId": 251135,
+        "currentItemId": 270691,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 336,
+          "haste": 35,
+          "mastery": 0,
+          "versatility": -65,
+          "crit": 38,
+          "model": {
+            "before": 760568.3525048903,
+            "after": 763848.7903634859,
+            "percent": 0.43131400981801793
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 45.67750756409896,
+              "profile": "[redacted]",
+              "dtps": 2944.103866019482,
+              "healing": 5801.821573625299,
+              "absorption": 28808.539741402186,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 46.14283149626273,
+              "profile": "[redacted]",
+              "dtps": 2804.336574513006,
+              "healing": 5777.967262306672,
+              "absorption": 28734.98857185076,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 28.420572756828506,
+              "profile": "[redacted]",
+              "dtps": 1411.0776051256648,
+              "healing": 5460.475518211347,
+              "absorption": 24844.924582021733,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 29.814505001094876,
+              "profile": "[redacted]",
+              "dtps": 1366.7017701872094,
+              "healing": 5437.4762437224545,
+              "absorption": 25110.402146460983,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      },
+      {
+        "slotType": "FEET",
+        "itemId": 159327,
+        "currentItemId": 270512,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 981,
+          "haste": -48,
+          "mastery": 57,
+          "versatility": -60,
+          "crit": 80,
+          "model": {
+            "before": 760568.3525048903,
+            "after": 780497.4226106954,
+            "percent": 2.6202865317981994
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 45.67750756409896,
+              "profile": "[redacted]",
+              "dtps": 2944.103866019482,
+              "healing": 5801.821573625299,
+              "absorption": 28808.539741402186,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 44.88195894341658,
+              "profile": "[redacted]",
+              "dtps": 2284.20520689021,
+              "healing": 5794.981901975887,
+              "absorption": 28681.46302347583,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 28.420572756828506,
+              "profile": "[redacted]",
+              "dtps": 1411.0776051256648,
+              "healing": 5460.475518211347,
+              "absorption": 24844.924582021733,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 27.10791659153039,
+              "profile": "[redacted]",
+              "dtps": 1172.899344620014,
+              "healing": 5453.170776501293,
+              "absorption": 25251.42118727773,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 250,
+    "checked": {
+      "executions": 6,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 11,
+      "simulations": 6,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "FEET",
+        "itemId": 193728,
+        "currentItemId": 244766,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 588,
+          "haste": 0,
+          "mastery": -73,
+          "versatility": 89,
+          "crit": 0,
+          "model": {
+            "before": 1122679.8422295272,
+            "after": 1146249.275811174,
+            "percent": 2.0993904669064145
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 0,
+              "profile": "[redacted]",
+              "dtps": 0,
+              "healing": 0,
+              "absorption": 24705.103608025864,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 0,
+              "profile": "[redacted]",
+              "dtps": 0,
+              "healing": 0,
+              "absorption": 24308.928719398526,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 27.377603090917194,
+              "profile": "[redacted]",
+              "dtps": 41073.28186450946,
+              "healing": 41013.71629739751,
+              "absorption": 3721.3972191180833,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 27.432302459917786,
+              "profile": "[redacted]",
+              "dtps": 40579.23439883421,
+              "healing": 40405.28139057943,
+              "absorption": 3805.881733093343,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      },
+      {
+        "slotType": "WRIST",
+        "itemId": 159425,
+        "currentItemId": 244742,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 441,
+          "haste": 42,
+          "mastery": -91,
+          "versatility": 60,
+          "crit": 0,
+          "model": {
+            "before": 1122679.8422295272,
+            "after": 1139519.1081441916,
+            "percent": 1.4999170093963121
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 0,
+              "profile": "[redacted]",
+              "dtps": 0,
+              "healing": 0,
+              "absorption": 24705.103608025864,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 0,
+              "profile": "[redacted]",
+              "dtps": 0,
+              "healing": 0,
+              "absorption": 24517.086268251198,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 27.377603090917194,
+              "profile": "[redacted]",
+              "dtps": 41073.28186450946,
+              "healing": 41013.71629739751,
+              "absorption": 3721.3972191180833,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 27.1830120393696,
+              "profile": "[redacted]",
+              "dtps": 40723.206169871846,
+              "healing": 40818.00678896827,
+              "absorption": 3742.3307894511186,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 268,
+    "checked": {
+      "executions": 6,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 11,
+      "simulations": 6,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "WRIST",
+        "itemId": 251135,
+        "currentItemId": 244560,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 396,
+          "haste": 64,
+          "mastery": -46,
+          "versatility": -46,
+          "crit": 38,
+          "model": {
+            "before": 1089499.8073631343,
+            "after": 1093879.3334109841,
+            "percent": 0.4019758441673682
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 41.282619129759446,
+              "profile": "[redacted]",
+              "dtps": 8168.287643427281,
+              "healing": 8791.112166923787,
+              "absorption": 2780.8104442498125,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 40.945336980279954,
+              "profile": "[redacted]",
+              "dtps": 8170.513025862899,
+              "healing": 8821.69218141115,
+              "absorption": 2821.7911715034943,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 58.28332019232561,
+              "profile": "[redacted]",
+              "dtps": 19755.245667584048,
+              "healing": 19515.144193703833,
+              "absorption": 6550.750475299595,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 60.901188549135505,
+              "profile": "[redacted]",
+              "dtps": 19767.76089235989,
+              "healing": 19707.10616562894,
+              "absorption": 6587.905782739723,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      },
+      {
+        "slotType": "FEET",
+        "itemId": 159327,
+        "currentItemId": 244553,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 447,
+          "haste": 0,
+          "mastery": -6,
+          "versatility": -63,
+          "crit": 80,
+          "model": {
+            "before": 1089499.8073631343,
+            "after": 1093055.3363789534,
+            "percent": 0.3263450798054235
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 41.282619129759446,
+              "profile": "[redacted]",
+              "dtps": 8168.287643427281,
+              "healing": 8791.112166923787,
+              "absorption": 2780.8104442498125,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 42.35612959707893,
+              "profile": "[redacted]",
+              "dtps": 8176.279337685562,
+              "healing": 8793.137619826608,
+              "absorption": 2799.967625639439,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 58.28332019232561,
+              "profile": "[redacted]",
+              "dtps": 19755.245667584048,
+              "healing": 19515.144193703833,
+              "absorption": 6550.750475299595,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 60.02160260609632,
+              "profile": "[redacted]",
+              "dtps": 20075.70597816714,
+              "healing": 19844.029890903632,
+              "absorption": 6445.959089758177,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "spec": 581,
+    "checked": {
+      "executions": 6,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 11,
+      "simulations": 6,
+      "sets": 0,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "measured": [
+      {
+        "slotType": "WRIST",
+        "itemId": 251135,
+        "currentItemId": 270500,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 736,
+          "haste": 64,
+          "mastery": -36,
+          "versatility": -45,
+          "crit": 38,
+          "model": {
+            "before": 1110814.0142354635,
+            "after": 1123303.7927756868,
+            "percent": 1.1243807136174455
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 44.58904940812503,
+              "profile": "[redacted]",
+              "dtps": 16818.59602452769,
+              "healing": 16741.437192809335,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 43.39464620044011,
+              "profile": "[redacted]",
+              "dtps": 16594.43026774239,
+              "healing": 16547.59770740672,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 21.894290514445274,
+              "profile": "[redacted]",
+              "dtps": 25925.503555140192,
+              "healing": 25618.8190698351,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 21.278820872497683,
+              "profile": "[redacted]",
+              "dtps": 25945.275671518983,
+              "healing": 25679.017272306915,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      },
+      {
+        "slotType": "FEET",
+        "itemId": 159327,
+        "currentItemId": 270664,
+        "roleGain": {
+          "metric": "stamina",
+          "gain": 447,
+          "haste": -38,
+          "mastery": 57,
+          "versatility": -87,
+          "crit": 80,
+          "model": {
+            "before": 1110814.0142354635,
+            "after": 1111412.4555786909,
+            "percent": 0.053874126141573164
+          }
+        },
+        "tank": [
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 44.58904940812503,
+              "profile": "[redacted]",
+              "dtps": 16818.59602452769,
+              "healing": 16741.437192809335,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 43.32929196141663,
+              "profile": "[redacted]",
+              "dtps": 16408.383347525225,
+              "healing": 16349.089230271871,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            }
+          },
+          {
+            "engine": "SimulationCraft 1210-01 · 2353129",
+            "before": {
+              "dtpsStandardError": 21.894290514445274,
+              "profile": "[redacted]",
+              "dtps": 25925.503555140192,
+              "healing": 25618.8190698351,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            },
+            "after": {
+              "dtpsStandardError": 20.907573737353044,
+              "profile": "[redacted]",
+              "dtps": 26057.403550016636,
+              "healing": 25832.113590613735,
+              "absorption": 0,
+              "deaths": 0,
+              "samples": 749
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

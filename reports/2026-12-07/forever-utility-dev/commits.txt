@@ -1,0 +1,7 @@
+0fdc7629c Player Build an isolated WoWSims scorer with fresh IDs for 19 passive utility controls
+55071c556 Player Verify utility-item DPS against stripped WoWSims controls and restrict ForeverSims to 122 measured swaps
+834db3251 Player Replay seven DEV searches including a changed encounter and check localized effect warnings
+a02a3c96a Player Exercise simultaneous melee and magic damage in the independent Retail tank replay
+1e9edfcc8 Player Reconcile Retail tank damage by actual school across advanced combat logs
+ada82d453 Player Check seven Forever DEV searches and reject 24 mutations of passive effect evidence
+59c860acf Player Resample Retail tank swaps across five deterministic streams per attack profile

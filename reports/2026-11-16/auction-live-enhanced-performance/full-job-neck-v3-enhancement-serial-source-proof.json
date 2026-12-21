@@ -1,0 +1,37 @@
+{
+  "sourceRef": "df63a1fcd2b9fbdccab9a7fcdc2426cb1cd782f5",
+  "workerBinarySha256": "f9a6b0153e035cd2b41b9e2bafb72a417c77284168aab1b38599cdfa63d417e8",
+  "workerThreadsAffinity": {
+    "2739841": [
+      3,
+      4
+    ],
+    "2739842": [
+      3,
+      4
+    ],
+    "2739843": [
+      3,
+      4
+    ],
+    "2739844": [
+      3,
+      4
+    ],
+    "2739845": [
+      3,
+      4
+    ],
+    "2739846": [
+      3,
+      4
+    ],
+    "2741118": [
+      3,
+      4
+    ]
+  },
+  "capacity": 2,
+  "enhancementConcurrencyOverride": 1,
+  "ordinaryConcurrency": "actual worker health2"
+}

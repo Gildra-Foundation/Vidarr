@@ -1,0 +1,8 @@
+5079bea95 Player Warn about unmodeled Corruption on Ebon Hilt despite its registered threat effect
+da4282ab9 Player Exercise partial-effect notes in guest searches, saved results and comparisons on DEV
+54b923da0 Player Replay divergent Forever effects in both simulators over 750 pairs
+f21f8533a Player Repeat uncertain Forever effect estimates across three fresh seeds
+193af04ba Player Check Ebon Hilt registrations and replay both DEV comparisons
+9251d8b69 Player Validate divergent effect trials and pool within and between series variation
+e1a258a8c Player Check partial-effect DEV release, controls, isolation and archived evidence
+736294042 Player Record partial-effect limitations and the unchanged Forever coverage

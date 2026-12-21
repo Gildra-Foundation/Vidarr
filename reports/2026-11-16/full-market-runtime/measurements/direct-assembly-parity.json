@@ -1,0 +1,74 @@
+[
+  {
+    "name": "direct-small",
+    "mode": "equipment",
+    "cache": "cold",
+    "seconds": 9.478390323,
+    "controlSeconds": 12.152052612,
+    "nativeProfiles": 16,
+    "selectionDigest": "3291659db8ea5ae927d9c88be58ca1acf1620aba0683c582b029b170ec079b70"
+  },
+  {
+    "name": "product-small",
+    "mode": "equipment",
+    "cache": "cold",
+    "seconds": 9.739475988,
+    "controlSeconds": 12.152052612,
+    "nativeProfiles": 16,
+    "selectionDigest": "3291659db8ea5ae927d9c88be58ca1acf1620aba0683c582b029b170ec079b70"
+  },
+  {
+    "name": "direct-small",
+    "mode": "equipment",
+    "cache": "warm",
+    "seconds": 0.7628009619999994,
+    "controlSeconds": 1.0570343229999999,
+    "nativeProfiles": 0,
+    "selectionDigest": "3291659db8ea5ae927d9c88be58ca1acf1620aba0683c582b029b170ec079b70"
+  },
+  {
+    "name": "product-small",
+    "mode": "equipment",
+    "cache": "warm",
+    "seconds": 0.6189068280000011,
+    "controlSeconds": 1.0570343229999999,
+    "nativeProfiles": 0,
+    "selectionDigest": "3291659db8ea5ae927d9c88be58ca1acf1620aba0683c582b029b170ec079b70"
+  },
+  {
+    "name": "direct-small",
+    "mode": "enhanced",
+    "cache": "cold",
+    "seconds": 230.019176034,
+    "controlSeconds": 230.260253253,
+    "nativeProfiles": 461,
+    "selectionDigest": "23abf395b26fff3e7b7837b304d27143e3858ded7a38a17bcefb509a66e8994a"
+  },
+  {
+    "name": "product-small",
+    "mode": "enhanced",
+    "cache": "cold",
+    "seconds": 269.016196561,
+    "controlSeconds": 230.260253253,
+    "nativeProfiles": 461,
+    "selectionDigest": "23abf395b26fff3e7b7837b304d27143e3858ded7a38a17bcefb509a66e8994a"
+  },
+  {
+    "name": "direct-small",
+    "mode": "enhanced",
+    "cache": "warm",
+    "seconds": 4.962535830999986,
+    "controlSeconds": 3.7077285440000125,
+    "nativeProfiles": 0,
+    "selectionDigest": "23abf395b26fff3e7b7837b304d27143e3858ded7a38a17bcefb509a66e8994a"
+  },
+  {
+    "name": "product-small",
+    "mode": "enhanced",
+    "cache": "warm",
+    "seconds": 4.637974363999965,
+    "controlSeconds": 3.7077285440000125,
+    "nativeProfiles": 0,
+    "selectionDigest": "23abf395b26fff3e7b7837b304d27143e3858ded7a38a17bcefb509a66e8994a"
+  }
+]

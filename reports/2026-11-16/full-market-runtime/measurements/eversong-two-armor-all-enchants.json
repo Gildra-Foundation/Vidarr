@@ -1,0 +1,787 @@
+{
+  "comparisons": 78,
+  "disagreements": 0,
+  "finalistChecks": [],
+  "rows": [
+    {
+      "slot": "chest",
+      "enchant": 0,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 15,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 16,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 17,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 18,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 24,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 41,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 44,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 63,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 242,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 246,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 254,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 843,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 847,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 850,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 857,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 866,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 908,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 913,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 928,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 1843,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 1891,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 1892,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 1893,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 1953,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2381,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2503,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2659,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2661,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2792,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2793,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2794,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2841,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 2933,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3150,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3233,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3236,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3245,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3297,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3329,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 3330,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4070,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4077,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4088,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4103,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4120,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4121,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4417,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4418,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4420,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 4869,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 5237,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 5260,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6213,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6214,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6216,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6217,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6230,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6265,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6614,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6615,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6616,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6617,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6618,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6619,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6620,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6621,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6622,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6623,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6624,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "chest",
+      "enchant": 6625,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 0,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 5952,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 5953,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 5967,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 6904,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 6905,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    },
+    {
+      "slot": "waist",
+      "enchant": 6906,
+      "n": 100,
+      "seed": 31459,
+      "meanDelta": 0.0,
+      "errorDelta": 0.0,
+      "eventDelta": 0,
+      "statsMatch": true
+    }
+  ]
+}

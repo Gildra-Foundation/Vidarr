@@ -1,0 +1,10 @@
+Ran 183 tests in 17.935s
+Ran 12 tests in 0.011s
+PASS reproducible Forever addon download 10565 bytes
+PASS controlled Lua bank scan and 18 rejected snapshots
+PASS 496 effects, old/new/both, empty slots, build isolation and localized copy
+PASS Echo cadence, residual balance, rating bands, mastery-sensitive routes and corrupted saves
+# tests 130
+# pass 130
+# fail 0
+# skipped 0

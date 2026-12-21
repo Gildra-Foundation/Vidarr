@@ -1,0 +1,53 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "mode": "full",
+  "slots": [
+    8
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 538.4294543312463,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Legs",
+        "item": {
+          "id": 271207
+        },
+        "name": "Rotmender's Leggings",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "ruins-of-lordaeron",
+            "kind": "dungeon",
+            "zone": "Ruins of Lordaeron",
+            "zoneId": 16611,
+            "boss": "The Abandoned",
+            "npcId": 250631,
+            "evidence": "https://azeroth.wiki/forever/dungeons/ruins-of-lordaeron"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 541.7049941495792,
+    "gain": 3.2755398183328452,
+    "gainPerGold": null,
+    "gainStandardError": 0.49143776196336264
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "ruins-of-lordaeron"
+  ],
+  "domainExhausted": true
+}

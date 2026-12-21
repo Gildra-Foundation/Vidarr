@@ -1,0 +1,17 @@
+{
+  "mixed": {
+    "seconds": 67.98098155,
+    "cpu": 110.85122300000002,
+    "simulationEvents": 108663583,
+    "scoreParity": true,
+    "leaderAndPurchaseParity": true
+  },
+  "neutral": {
+    "seconds": 60.44159183200001,
+    "cpu": 102.58793400000003,
+    "simulationEvents": 104653007,
+    "scoreParity": true,
+    "leaderAndPurchaseParity": true
+  },
+  "avoidedEvents": 4010576
+}

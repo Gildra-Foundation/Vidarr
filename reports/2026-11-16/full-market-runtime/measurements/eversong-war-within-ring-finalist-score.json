@@ -1,0 +1,106 @@
+{
+  "revision": "cf683790d141029ed00bef9d0878052925845516",
+  "parent": "cab12008997ab1a91426f8c4909d4543a9e80073",
+  "source": "Frozen Eversong auctions and stock/price tiers dated 2026-11-18, two real purchases initially unequipped, 10,000g budget. Only 2 physical scroll SKUs enabled in completed endpoint runs. Isolated cold state, actual site route in process and real Go worker over localhost using two pinned logical CPUs. Concurrent local verification on shared cores makes wall time unsuitable for a speedup estimate.",
+  "coldFinite": {
+    "31459": {
+      "byRevision": {
+        "parent": {
+          "wallSeconds": 143.665406552,
+          "nativeCompleteProfiles": {
+            "auction-candidate": 6,
+            "auction-finalist": 31
+          },
+          "workerCalls": 20,
+          "finishedWorkerChildCpuSeconds": 134.962158
+        },
+        "candidate": {
+          "wallSeconds": 139.588750645,
+          "nativeCompleteProfiles": {
+            "auction-candidate": 6,
+            "auction-finalist": 25
+          },
+          "workerCalls": 20,
+          "finishedWorkerChildCpuSeconds": 103.209806
+        }
+      },
+      "winnerKeys": {
+        "dps": "68854554a22e813be02ce1a7e15e9a00b54ece7e56970f74dad56c8c1e4c9b59",
+        "value": "62a647bedcbefa732f4d410266dc07a0f66fd890f8ac3816060effe8c5c5a930"
+      },
+      "publicRecommendations": 4
+    },
+    "4862137": {
+      "byRevision": {
+        "parent": {
+          "wallSeconds": 152.631837487,
+          "nativeCompleteProfiles": {
+            "auction-candidate": 6,
+            "auction-finalist": 31
+          },
+          "workerCalls": 20,
+          "finishedWorkerChildCpuSeconds": 116.49370900000001
+        },
+        "candidate": {
+          "wallSeconds": 63.077821795000006,
+          "nativeCompleteProfiles": {
+            "auction-candidate": 6,
+            "auction-finalist": 25
+          },
+          "workerCalls": 20,
+          "finishedWorkerChildCpuSeconds": 79.103978
+        }
+      },
+      "winnerKeys": {
+        "dps": "68854554a22e813be02ce1a7e15e9a00b54ece7e56970f74dad56c8c1e4c9b59",
+        "value": "62a647bedcbefa732f4d410266dc07a0f66fd890f8ac3816060effe8c5c5a930"
+      },
+      "publicRecommendations": 4
+    }
+  },
+  "endpointParity": "Exact equality for all 3 rankings, displayed purchases, spent and free budget, DPS and full comparison structures, every enhanced recommendation (including ties), winner keys, market, eligibility and coverage.",
+  "purchasedHosts": [
+    {
+      "lot": 1206425365,
+      "item": 244473,
+      "level": 100,
+      "sockets": 0
+    },
+    {
+      "lot": 1208586289,
+      "item": 233483,
+      "level": 98,
+      "sockets": 0
+    }
+  ],
+  "stockedSkus": [
+    223657,
+    223658
+  ],
+  "additionalNative": "Stock pinned SimC 18428cd, real physical purchase modifiers and bonuses; both 750-iteration actors Fury and Fire. Equal full rating vector, mean DPS, SE and events for two TWW scrolls and mixed TWW/legacy swaps on the socketless ilvl 100/98 pair; also for the TWW swap on a second real pair, ilvl 168 empty prismatic + ilvl 98 socketless. A duplicate later finger1 replacement masked that scroll: swapped 7329/7330 produced different Fire DPS; the key rejects this case.",
+  "maskedFireMeans": [
+    218151.28140746363,
+    218132.65615106752
+  ],
+  "projectedClasses": {
+    "beforeWithAllBareOtherSlots": 39488062004,
+    "beforeRingPairsOnly": 882881,
+    "afterWithAllBareOtherSlots": 37963856461,
+    "afterRingPairsOnly": 845017,
+    "savedWithAllBareOtherSlots": 1524205543,
+    "savedRingPairsOnly": 37864
+  },
+  "equipmentPairRows": {
+    "admittedAssignmentRows": 1646,
+    "anySavings": 93
+  },
+  "savedClassesBySocketConfiguration": {
+    "one-prismatic,one-prismatic": 20607,
+    "one-prismatic,socketless": 9801,
+    "socketless,one-prismatic": 5142,
+    "socketless,socketless": 2314
+  },
+  "projectionScope": "Two paid, verified direct enchants and two bought rings with at least one in range 70..170 or a socketless host at 120+. After stock, budget and strictly-cheaper substitutions plus existing Midnight/legacy score pooling. With-all-bare-other-slots counts budget-admissible equipment purchases with no other improvements. The model assumes an unlimited per-equipment cache. These are potential equivalent score classes, not a measurement of native calls or whole-market wall time.",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/modern-scroll-fights.QMjTEE",
+  "newlyAdmittedFamilies": "24 pure TWW scrolls 7329..7352, minimum ilvl 70, maximum 170. Actor level 90; one matched, unmasked purchased item per slot, verified plain ring with known empty sockets. No Midnight socketless lots in this market. Zero production inclusion for those unmeasured cases."
+}

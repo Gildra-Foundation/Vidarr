@@ -1,0 +1,1811 @@
+[
+  {
+    "spec": "rogue-combat",
+    "creature": "Humanoid",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 336,19 DPS · Δ 2,82 ± 0,01",
+        "bonus": "Гуманоид · Бонус предмета действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "335,58",
+            "335,58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 336,19 DPS · Δ 2,82 ± 0,01",
+        "bonus": "Гуманоид · Бонус предмета действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "335,58",
+            "335,58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 336.19 DPS · Δ 2.82 ± 0.01",
+        "bonus": "Humanoid · Item bonus active against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "335.58",
+            "335.58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 336.19 DPS · Δ 2.82 ± 0.01",
+        "bonus": "Humanoid · Item bonus active against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "335.58",
+            "335.58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      16
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 332.621339952549,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Ranged",
+          "item": {
+            "id": 273033
+          },
+          "name": "Gravespike Repeater",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "city-of-dalaran",
+              "kind": "dungeon",
+              "zone": "City of Dalaran",
+              "zoneId": 16544,
+              "boss": "Atrexis the Grave Knight",
+              "npcId": 247126,
+              "evidence": "https://azeroth.wiki/forever/dungeons/city-of-dalaran"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 335.5762423538016,
+      "gain": 2.954902401252582,
+      "gainPerGold": null,
+      "gainStandardError": 0.004839481600244133
+    },
+    "native": {
+      "targetType": 6,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 336.19019947290644,
+      "gain": 2.8195076201920117,
+      "standardError": 0.005209305653623226,
+      "changes": {
+        "ranged": 273033
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "city-of-dalaran"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "creature": "Dragonkin",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 334,7 DPS · Δ 1,33 ± 0",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "334,01",
+            "334,01"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 334,7 DPS · Δ 1,33 ± 0",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "334,01",
+            "334,01"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 334.7 DPS · Δ 1.33 ± 0",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "334.01",
+            "334.01"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 334.7 DPS · Δ 1.33 ± 0",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "334.01",
+            "334.01"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      16
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 332.621339952549,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Ranged",
+          "item": {
+            "id": 273033
+          },
+          "name": "Gravespike Repeater",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "city-of-dalaran",
+              "kind": "dungeon",
+              "zone": "City of Dalaran",
+              "zoneId": 16544,
+              "boss": "Atrexis the Grave Knight",
+              "npcId": 247126,
+              "evidence": "https://azeroth.wiki/forever/dungeons/city-of-dalaran"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 334.0118822590208,
+      "gain": 1.3905423064717866,
+      "gainPerGold": null,
+      "gainStandardError": 0.0022774031059973067
+    },
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 334.6975189680989,
+      "gain": 1.326827115384482,
+      "standardError": 0.002451437954646202,
+      "changes": {
+        "ranged": 273033
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "city-of-dalaran"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "creature": "Humanoid",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 050,69",
+            "1 050,69"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 050,69",
+            "1 050,69"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,050.69",
+            "1,050.69"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,050.69",
+            "1,050.69"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      16
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1013.443898612953,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Ranged",
+          "item": {
+            "id": 273033
+          },
+          "name": "Gravespike Repeater",
+          "oldItem": {
+            "id": 2505
+          },
+          "oldName": "Polished Shortbow",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "city-of-dalaran",
+              "kind": "dungeon",
+              "zone": "City of Dalaran",
+              "zoneId": 16544,
+              "boss": "Atrexis the Grave Knight",
+              "npcId": 247126,
+              "evidence": "https://azeroth.wiki/forever/dungeons/city-of-dalaran"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1050.688694236397,
+      "gain": 37.244795623443906,
+      "gainPerGold": null,
+      "gainStandardError": 1.010495192269877
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "city-of-dalaran"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "creature": "Dragonkin",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 252,81 DPS · Δ -32 ± 0,55",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 048,03",
+            "1 048,03"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 252,81 DPS · Δ -32 ± 0,55",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1 048,03",
+            "1 048,03"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 252.81 DPS · Δ -32 ± 0.55",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,048.03",
+            "1,048.03"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 252.81 DPS · Δ -32 ± 0.55",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Atrexis the Grave Knight"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "1,048.03",
+            "1,048.03"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      16
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1013.443898612953,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Ranged",
+          "item": {
+            "id": 273033
+          },
+          "name": "Gravespike Repeater",
+          "oldItem": {
+            "id": 2505
+          },
+          "oldName": "Polished Shortbow",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "city-of-dalaran",
+              "kind": "dungeon",
+              "zone": "City of Dalaran",
+              "zoneId": 16544,
+              "boss": "Atrexis the Grave Knight",
+              "npcId": 247126,
+              "evidence": "https://azeroth.wiki/forever/dungeons/city-of-dalaran"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1048.0267927575685,
+      "gain": 34.582894144615466,
+      "gainPerGold": null,
+      "gainStandardError": 1.0090986588089614
+    },
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 252.80665470426268,
+      "gain": -31.99940898647295,
+      "standardError": 0.5523092936409533,
+      "changes": {
+        "ranged": 273033
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "city-of-dalaran"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "creature": "Humanoid",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "207,54 → 282,5 DPS · Δ 74,96 ± 0,98",
+        "bonus": "Гуманоид · Бонус предмета действует против этой цели",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "410,47",
+            "410,47"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "207,54 → 282,5 DPS · Δ 74,96 ± 0,98",
+        "bonus": "Гуманоид · Бонус предмета действует против этой цели",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "410,47",
+            "410,47"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "207.54 → 282.5 DPS · Δ 74.96 ± 0.98",
+        "bonus": "Humanoid · Item bonus active against this target",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "410.47",
+            "410.47"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "207.54 → 282.5 DPS · Δ 74.96 ± 0.98",
+        "bonus": "Humanoid · Item bonus active against this target",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "410.47",
+            "410.47"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 294.9611830010065,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 276738
+          },
+          "name": "Katerina's Shanker",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "alcaz-prison",
+              "kind": "dungeon",
+              "zone": "Alcaz Prison",
+              "zoneId": 16620,
+              "boss": "Katerina the Cleaner",
+              "npcId": 257016,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 410.46580362746437,
+      "gain": 115.50462062645789,
+      "gainPerGold": null,
+      "gainStandardError": 1.2945026142359175
+    },
+    "native": {
+      "targetType": 6,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 207.53818953553818,
+      "dps": 282.4972928552512,
+      "gain": 74.95910331971301,
+      "standardError": 0.9769908482353294,
+      "changes": {
+        "off_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "alcaz-prison"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "creature": "Dragonkin",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "207,54 → 279,49 DPS · Δ 71,95 ± 0,97",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "406,58",
+            "406,58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "207,54 → 279,49 DPS · Δ 71,95 ± 0,97",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "406,58",
+            "406,58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "207.54 → 279.49 DPS · Δ 71.95 ± 0.97",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "406.58",
+            "406.58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "207.54 → 279.49 DPS · Δ 71.95 ± 0.97",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "406.58",
+            "406.58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      15
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 294.9611830010065,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 276738
+          },
+          "name": "Katerina's Shanker",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "alcaz-prison",
+              "kind": "dungeon",
+              "zone": "Alcaz Prison",
+              "zoneId": 16620,
+              "boss": "Katerina the Cleaner",
+              "npcId": 257016,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 406.57825792924575,
+      "gain": 111.61707492823928,
+      "gainPerGold": null,
+      "gainStandardError": 1.2903486939018287
+    },
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 207.53818953553818,
+      "dps": 279.48998495037165,
+      "gain": 71.95179541483348,
+      "standardError": 0.9721734474364343,
+      "changes": {
+        "off_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "alcaz-prison"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "creature": "Humanoid",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 266,18 DPS · Δ -67,19 ± 0,71",
+        "bonus": "Гуманоид · Бонус предмета действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "273,17",
+            "273,17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 266,18 DPS · Δ -67,19 ± 0,71",
+        "bonus": "Гуманоид · Бонус предмета действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "273,17",
+            "273,17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 266.18 DPS · Δ -67.19 ± 0.71",
+        "bonus": "Humanoid · Item bonus active against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "273.17",
+            "273.17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 266.18 DPS · Δ -67.19 ± 0.71",
+        "bonus": "Humanoid · Item bonus active against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "273.17",
+            "273.17"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      14
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 236.03150609639653,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 276738
+          },
+          "name": "Katerina's Shanker",
+          "oldItem": {
+            "id": 14151
+          },
+          "oldName": "Chanting Blade",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "alcaz-prison",
+              "kind": "dungeon",
+              "zone": "Alcaz Prison",
+              "zoneId": 16620,
+              "boss": "Katerina the Cleaner",
+              "npcId": 257016,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 273.1669439808959,
+      "gain": 37.13543788449937,
+      "gainPerGold": null,
+      "gainStandardError": 0.32357713016334466
+    },
+    "native": {
+      "targetType": 6,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 266.1812422441007,
+      "gain": -67.18944960861373,
+      "standardError": 0.7114530806615946,
+      "changes": {
+        "main_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "alcaz-prison"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "creature": "Dragonkin",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 263,14 DPS · Δ -70,23 ± 0,71",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "270,04",
+            "270,04"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333,37 → 263,14 DPS · Δ -70,23 ± 0,71",
+        "bonus": "Дракон · Бонус предмета не действует против этой цели",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "270,04",
+            "270,04"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 263.14 DPS · Δ -70.23 ± 0.71",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "270.04",
+            "270.04"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "333.37 → 263.14 DPS · Δ -70.23 ± 0.71",
+        "bonus": "Dragonkin · Item bonus inactive against this target",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Katerina the Cleaner"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "270.04",
+            "270.04"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "mode": "full",
+    "slots": [
+      14
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 236.03150609639653,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 276738
+          },
+          "name": "Katerina's Shanker",
+          "oldItem": {
+            "id": 14151
+          },
+          "oldName": "Chanting Blade",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "alcaz-prison",
+              "kind": "dungeon",
+              "zone": "Alcaz Prison",
+              "zoneId": 16620,
+              "boss": "Katerina the Cleaner",
+              "npcId": 257016,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/alcaz-prison"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 270.04190217013144,
+      "gain": 34.01039607373491,
+      "gainPerGold": null,
+      "gainStandardError": 0.3218379617363247
+    },
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 263.13961673483044,
+      "gain": -70.23107511788399,
+      "standardError": 0.7094698864453216,
+      "changes": {
+        "main_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "alcaz-prison"
+    ],
+    "domainExhausted": true
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "summonedGuardian": 11200,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "rogue-combat",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 207.51928723400653,
+  "dps": 220.8480942897406,
+  "gain": 13.328807055734076,
+  "standardError": 0.0405209115505396,
+  "changes": {
+    "off_hand": 13353
+  },
+  "controlLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "off_hand"
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "scope": "Real Eversong lot, two initially empty ring slots; editable head, shoulder and FINGER_1. Two leech helm scrolls and four shoulder scrolls plus free retention. Sixteen-slot cutoff runs use the full market and commodity catalog. All HTTP jobs have two pinned cores and budget 10000g on a shared machine.",
+  "proof": "Exact pinned default Fury actor reports no healing recording and no leech action. Native DPS damage and healing only consume the leech percentage through this disabled action. The six certified IDs apply only leech rating, with no driver, resource, offensive statistic or side effect. The optimization applies to a verified originally bare armor slot, keeps every other edit, frees the scroll and lowers copper strictly. The cheaper identical native outcome wins ties and cannot reduce confirmed gain per gold. Missing certificate, wrong spec or engine, installed or customized item, or older saved traversal retains the choices.",
+  "nativeAttestationControls": [
+    {
+      "spec": "Fury",
+      "dpsHealingEnabled": false,
+      "seed": 31459,
+      "nativeEvidence": true,
+      "scoreErrorEvents": [
+        180478.89036971674,
+        656.5183830515474,
+        427000
+      ]
+    },
+    {
+      "spec": "Fury",
+      "dpsHealingEnabled": false,
+      "seed": 4862137,
+      "nativeEvidence": true,
+      "scoreErrorEvents": [
+        180373.08095612383,
+        237.10109708865798,
+        3204764
+      ]
+    },
+    {
+      "spec": "Fury",
+      "dpsHealingEnabled": true,
+      "seed": 31459,
+      "nativeEvidence": false,
+      "scoreErrorEvents": [
+        180478.89036971674,
+        656.5183830515474,
+        455543
+      ]
+    },
+    {
+      "spec": "Fury",
+      "dpsHealingEnabled": true,
+      "seed": 4862137,
+      "nativeEvidence": false,
+      "scoreErrorEvents": [
+        180373.08095612383,
+        237.10109708865798,
+        3418898
+      ]
+    },
+    {
+      "spec": "Mage_Fire",
+      "dpsHealingEnabled": false,
+      "seed": 31459,
+      "nativeEvidence": false,
+      "scoreErrorEvents": [
+        253022.43935452698,
+        1289.4075310067178,
+        567496
+      ]
+    },
+    {
+      "spec": "Mage_Fire",
+      "dpsHealingEnabled": false,
+      "seed": 4862137,
+      "nativeEvidence": false,
+      "scoreErrorEvents": [
+        252304.37527019155,
+        446.09691862054785,
+        4248738
+      ]
+    },
+    {
+      "spec": "Warrior_Protection",
+      "dpsHealingEnabled": false,
+      "seed": 31459,
+      "nativeEvidence": false,
+      "scoreErrorEvents": [
+        167275.67963161538,
+        698.2083962855646,
+        416409
+      ]
+    },
+    {
+      "spec": "Warrior_Protection",
+      "dpsHealingEnabled": false,
+      "seed": 4862137,
+      "nativeEvidence": false,
+      "scoreErrorEvents": [
+        166909.8426481641,
+        230.62397587043577,
+        3129153
+      ]
+    }
+  ],
+  "nativeControls": {
+    "Fury750": {
+      "momentsMatchUnmodified": [
+        168449.4290165054,
+        138.94659128555642,
+        7897830
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 0,
+      "leechCacheCallStacks": 2,
+      "leechCacheStacksThroughSnapshot": 2
+    },
+    "FuryMomentum100": {
+      "momentsMatchUnmodified": [
+        155886.7204934613,
+        362.08835912039643,
+        1013046
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 1,
+      "leechCacheCallStacks": 2,
+      "leechCacheStacksThroughSnapshot": 2
+    },
+    "FuryHealing100": {
+      "momentsMatchUnmodified": [
+        168995.2185614932,
+        392.8326294694601,
+        1122099
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 0,
+      "leechCacheCallStacks": 36,
+      "leechCacheStacksThroughSnapshot": 2
+    },
+    "Mage100": {
+      "momentsMatchUnmodified": [
+        228049.32413530065,
+        723.9499881811417,
+        1327466
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 0,
+      "leechCacheCallStacks": 2,
+      "leechCacheStacksThroughSnapshot": 2
+    }
+  },
+  "seeds": {
+    "31459": {
+      "oracleDistinctScores": 2,
+      "completeIndependentPhysicalReceipts": 30,
+      "before": {
+        "wallSeconds": 80.95754815800001,
+        "affinity": "6-7",
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 30
+        },
+        "objectives": {
+          "dps": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 164742.78750833427,
+            "standardError": 214.55893294390827
+          },
+          "value": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 164742.78750833427,
+            "standardError": 214.55893294390827
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 14.337386298999999,
+        "affinity": "6-7",
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 2
+        },
+        "objectives": {
+          "dps": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 164742.78750833427,
+            "standardError": 214.55893294390827
+          },
+          "value": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 164742.78750833427,
+            "standardError": 214.55893294390827
+          }
+        }
+      }
+    },
+    "4862137": {
+      "oracleDistinctScores": 2,
+      "completeIndependentPhysicalReceipts": 30,
+      "before": {
+        "wallSeconds": 80.609906853,
+        "affinity": "2-3",
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 30
+        },
+        "objectives": {
+          "dps": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 165027.328760725,
+            "standardError": 202.37702574371013
+          },
+          "value": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 165027.328760725,
+            "standardError": 202.37702574371013
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 13.562513224000002,
+        "affinity": "2-3",
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 2
+        },
+        "objectives": {
+          "dps": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 165027.328760725,
+            "standardError": 202.37702574371013
+          },
+          "value": {
+            "ringLot": 1207977460,
+            "totalCopper": 30000000,
+            "mean": 165027.328760725,
+            "standardError": 202.37702574371013
+          }
+        }
+      }
+    }
+  },
+  "full16": {
+    "enhanced": {
+      "status": "cancelled",
+      "wallSeconds": 120.194950609,
+      "nativeProfiles": {
+        "auction-candidate": 5,
+        "auction-finalist": 7
+      },
+      "lastProgress": {
+        "seconds": 120.106757578,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 12,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1
+      }
+    },
+    "equipment": {
+      "status": "cancelled",
+      "wallSeconds": 120.32502966300001,
+      "nativeProfiles": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      },
+      "lastProgress": {
+        "seconds": 120.091078304,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 6,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true
+      }
+    }
+  },
+  "unchangedGearAndJewelry": {
+    "scope": "A single fixed worn equipment layout; all jewelry, its gems and its enchants unchanged. Only actual purchasable choices on other slots vary. Affordability includes shared-commodity marginal prices on both weapons. Receipt counts are not counts of eliminated SimC runs.",
+    "affordableReceiptsBefore": 58132620,
+    "affordableReceiptsAfter": 34054020,
+    "removed": 24078600
+  },
+  "commit": "43b48efa26",
+  "legacyNative": {
+    "sameWinners": true,
+    "finalistRows": 30,
+    "wallSeconds": 83.982076937
+  }
+}

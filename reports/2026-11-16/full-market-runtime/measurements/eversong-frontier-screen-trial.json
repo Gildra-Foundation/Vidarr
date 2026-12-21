@@ -1,0 +1,45 @@
+[
+  {
+    "name": "frontier-radiance-individual-100-trial",
+    "seed": 4862137,
+    "matchedGroups": 2,
+    "receipts": 297,
+    "pruned": 281,
+    "dominancePairs": 10269,
+    "reversals": 41,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 0,
+    "maxDpsLost": 0,
+    "worstPair": {
+      "group": [
+        53,
+        62
+      ],
+      "lower": [
+        225,
+        95296500,
+        [
+          97,
+          60,
+          6,
+          300
+        ],
+        14412.60168966497,
+        59.11780050714945
+      ],
+      "higher": [
+        222,
+        88299700,
+        [
+          97,
+          60,
+          6,
+          301
+        ],
+        14343.846861923115,
+        56.9147274668496
+      ],
+      "delta": 68.75482774185548
+    }
+  }
+]

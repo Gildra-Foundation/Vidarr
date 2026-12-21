@@ -1,0 +1,58 @@
+{
+  "id": 9419,
+  "spec": "druid-balance",
+  "slot": "main_hand",
+  "index": 14,
+  "item": "b755659b2588f84515d77eff71ad9e211c5ad542b7036217b1371e8150e2211d",
+  "request": "21ad0bf64d5cfdb6c70b3f7ee945e8e9a0571b6d1924baec2909c98257a8420b",
+  "primary": "5cd8e5f49d63a84c1375650d4f564b6cf3a71d5f181901562cecf3d0ef8b3feb",
+  "stripped": "5cd8e5f49d63a84c1375650d4f564b6cf3a71d5f181901562cecf3d0ef8b3feb",
+  "events": {
+    "complete": 53508,
+    "harmful": 50508,
+    "pets": null,
+    "taken": 750
+  },
+  "native": {
+    "spec": "druid-balance",
+    "id": 9419,
+    "slot": "main_hand",
+    "item": "b755659b2588f84515d77eff71ad9e211c5ad542b7036217b1371e8150e2211d",
+    "row": "35160a43e8dab7e4606e961efc79e954b7b4f22394d5126f0e1e78db8d8e4f5d",
+    "trial": "b831520057774e443bfe0c8fdcdbf24d6531e27e1ebb0ca908c41194538528e4",
+    "after": "2f5ba5d9bdcd463159f7f97ebcd5e9fffc4af58c91134ac4d76d15069e4b835b",
+    "restored": "2f5ba5d9bdcd463159f7f97ebcd5e9fffc4af58c91134ac4d76d15069e4b835b",
+    "observed": "2f5ba5d9bdcd463159f7f97ebcd5e9fffc4af58c91134ac4d76d15069e4b835b",
+    "weak": "2f5ba5d9bdcd463159f7f97ebcd5e9fffc4af58c91134ac4d76d15069e4b835b",
+    "starts": 750,
+    "attempts": 0,
+    "dps": 288.08636404141185,
+    "actions": {
+      "Insect Swarm": [
+        4447.0,
+        25170.0,
+        2898533.7196708554
+      ],
+      "Item - Burst of Knowledge": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Moonfire": [
+        4061.0,
+        19190.0,
+        3916676.017346385
+      ],
+      "Starfire": [
+        12410.0,
+        11621.0,
+        13128291.144583968
+      ],
+      "Wrath": [
+        18203.0,
+        17118.0,
+        5984271.882125862
+      ]
+    }
+  }
+}

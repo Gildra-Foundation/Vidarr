@@ -1,0 +1,202 @@
+{
+  "revision": "341b62ae407a4d4d815517901a785bf578651098",
+  "marketUpdated": "Tue, 8 Dec 2026 18:19:00 GMT",
+  "tooltips": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 11977,
+        "randomSuffix": 12730
+      },
+      "expected": "Serpentine Loop of Spirit",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 11977,
+        "randomSuffix": 12730
+      },
+      "expected": "Serpentine Loop of Spirit",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 11977,
+        "randomSuffix": 12730
+      },
+      "expected": "Serpentine Loop of Spirit",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 11977,
+        "randomSuffix": 12730
+      },
+      "expected": "Serpentine Loop of Spirit",
+      "icon": 133354,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 5011
+      },
+      "expected": "Welken Ring",
+      "icon": 133354,
+      "fits": true
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "phase": "before",
+  "label": "finger500",
+  "scope": {
+    "profile": "[redacted]",
+    "level": 90,
+    "budgetCopper": 5000000,
+    "slots": [
+      "FINGER_1"
+    ],
+    "physicalOptions": 158,
+    "scenario": {
+      "scenario": "single-target",
+      "fightLengthSeconds": 120,
+      "targets": 1
+    },
+    "profileFingerprint": "0ba1adbce34aa8d8b7419b0c89b27da1c59075593aea78cd580b3d533469167e",
+    "replayEpoch": "2026-11-18T21:58:30.000Z",
+    "marketSource": "2026-11-18T21:23:38Z"
+  },
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "catalog": {
+    "version": 2,
+    "build": "12.1.0.69587",
+    "revision": "31df27791b487e7d45273a4272c77e432bd6dbdec21c6ee1bc67ffed388d7737",
+    "simcRevision": "18428cd3902412abc8ee274d19567d603e674e66",
+    "completeness": "supported_subset",
+    "rankedMappingSourceBuild": "12.1.5.70783",
+    "coverage": {
+      "gems": 75,
+      "enchants": 109
+    },
+    "missing": [
+      "historical_CraftingDataEnchantQuality",
+      "ranked_effect_288",
+      "conditional_enhancements",
+      "non_prismatic_socket_types"
+    ]
+  },
+  "discovery": {
+    "rawLots": 239,
+    "rawItemIds": 74,
+    "catalogRejections": [],
+    "variants": 117,
+    "rejectedReferenceIds": [
+      5011,
+      11967,
+      11971,
+      11996,
+      11998,
+      25052,
+      25053,
+      25054,
+      25057,
+      36420,
+      42336,
+      43248,
+      50447,
+      50453,
+      55420,
+      82063,
+      82228,
+      82283,
+      116722,
+      121137,
+      130225,
+      153683,
+      153684,
+      173131,
+      173132,
+      173133,
+      173134,
+      173136,
+      173138,
+      188055,
+      194082,
+      240947,
+      258908,
+      258909,
+      258910
+    ],
+    "coverage": {
+      "affordableLots": 239,
+      "matchedLots": 158,
+      "itemsTotal": 74,
+      "itemsScanned": 74,
+      "itemsDetailed": 74,
+      "supportedModifierLots": 239,
+      "unsupportedModifierLots": 0,
+      "variantsPending": 0,
+      "variantsResolved": 47,
+      "variantsRejected": 70,
+      "referenceItemsVerified": 39,
+      "referenceItemsRejected": 35,
+      "catalogItemsMissing": 0,
+      "catalogUnmatchedItemIds": 0,
+      "eligibilityUnverifiedItems": 0,
+      "discoveryComplete": true,
+      "dataComplete": false
+    },
+    "variantMs": 3242.3081660000003,
+    "totalMs": 3281.251995
+  },
+  "timing": {
+    "baselineMs": 2857.7287520000004,
+    "enhancementMs": 5702.618682999999,
+    "totalMs": 8560.730948,
+    "nativeMs": 8330.141467,
+    "nativeWorkerMs": 8204.858,
+    "quoteMs": 0,
+    "persistenceMs": 7.231418000002122,
+    "optimizerAndOrchestrationMs": 230.2059680000002,
+    "cpuMs": 440.442,
+    "maxTurnMs": 2863.116602
+  },
+  "calls": {
+    "native": 3,
+    "measuredRequests": 30,
+    "cacheHits": 27,
+    "quoteCalls": 0,
+    "turns": 20,
+    "purchasedEnhancementNative": 0
+  },
+  "semantic": {
+    "complete": true,
+    "status": "ready",
+    "visited": "159",
+    "equipmentChecked": 159,
+    "reasons": [
+      "enhancement_catalog_subset",
+      "owned_equipment_preserved",
+      "no_supported_enchant"
+    ],
+    "recommendations": [
+      {
+        "optionIds": [],
+        "configuration": {
+          "key": "3a6bcb6d4e7db50e2008ae72b624497dc6115d79942025826fdb6bb1600c38ea",
+          "slots": [
+            {
+              "slotType": "BACK",
+              "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "CHEST",
+              "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "FEET",
+              "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "FINGER_1",
+              "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+              "enchantId": 0,
+              "gemIds": [
+                0
+              ]
+            },
+            {
+              "slotType": "FINGER_2",
+              "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+              "enchantId": 0,
+              "gemIds": [
+                0
+              ]
+            },
+            {
+              "slotType": "HANDS",
+              "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "HEAD",
+              "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "LEGS",
+              "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "MAIN_HAND",
+              "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "NECK",
+              "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+              "enchantId": 0,
+              "gemIds": [
+                0
+              ]
+            },
+            {
+              "slotType": "OFF_HAND",
+              "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+              "enchantId": 7983,
+              "gemIds": []
+            },
+            {
+              "slotType": "SHOULDER",
+              "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "TABARD",
+              "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "TRINKET_1",
+              "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "TRINKET_2",
+              "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "WAIST",
+              "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "WRIST",
+              "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+              "enchantId": 0,
+              "gemIds": []
+            }
+          ],
+          "consumables": [],
+          "itemsCopper": 0,
+          "totalCopper": 0,
+          "fullyEnhanced": true,
+          "status": "priced",
+          "sourceUpdatedAt": "2026-11-18T21:58:34.204Z"
+        },
+        "simulation": {
+          "dps": 180267.23038177157,
+          "dpsError": 236.2091667416381,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "comparison": {
+          "baselineDps": 180267.23038177157,
+          "candidateDps": 180267.23038177157,
+          "deltaDps": 0,
+          "deltaPercent": 0,
+          "confidence": 95,
+          "uncertainty": {
+            "marginDps": 655,
+            "marginPercent": 0.36320434094018034,
+            "significant": false
+          }
+        }
+      }
+    ]
+  },
+  "trace": [
+    {
+      "key": "e902e26fce3fec1c00824e78600ba78297d95ec7277c449c4a377b3c6877bea4",
+      "changes": [],
+      "simulation": {
+        "dps": 180267.23038177157,
+        "dpsError": 236.2091667416381,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2842.013137,
+      "workerMs": 2763.841
+    },
+    {
+      "key": "2c6beb1fb5e0fd59271e0a57fffc53d786e67e782a650e6e95763dd9a005e678",
+      "changes": [
+        {
+          "slot": "finger1",
+          "itemId": 20906,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 166974.66663584166,
+        "dpsError": 216.36086295022318,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2851.0954500000007,
+      "workerMs": 2827.89
+    },
+    {
+      "key": "38a00acb5619a608600efd2471c1763d02c280d617943f7d6fe2703151f669d8",
+      "changes": [
+        {
+          "slot": "finger1",
+          "itemId": 21931,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 166917.80483892828,
+        "dpsError": 216.2871831058675,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2637.032879999999,
+      "workerMs": 2613.127
+    }
+  ],
+  "states": [
+    {
+      "turn": 1,
+      "visited": "8",
+      "equipmentChecked": 8,
+      "complete": false,
+      "checkpointBytes": 3650
+    },
+    {
+      "turn": 2,
+      "visited": "16",
+      "equipmentChecked": 16,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 3,
+      "visited": "24",
+      "equipmentChecked": 24,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 4,
+      "visited": "32",
+      "equipmentChecked": 32,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 5,
+      "visited": "40",
+      "equipmentChecked": 40,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 6,
+      "visited": "48",
+      "equipmentChecked": 48,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 7,
+      "visited": "56",
+      "equipmentChecked": 56,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 8,
+      "visited": "64",
+      "equipmentChecked": 64,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 9,
+      "visited": "72",
+      "equipmentChecked": 72,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 10,
+      "visited": "80",
+      "equipmentChecked": 80,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 11,
+      "visited": "88",
+      "equipmentChecked": 88,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 12,
+      "visited": "96",
+      "equipmentChecked": 96,
+      "complete": false,
+      "checkpointBytes": 3653
+    },
+    {
+      "turn": 13,
+      "visited": "104",
+      "equipmentChecked": 104,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 14,
+      "visited": "112",
+      "equipmentChecked": 112,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 15,
+      "visited": "120",
+      "equipmentChecked": 120,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 16,
+      "visited": "128",
+      "equipmentChecked": 128,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 17,
+      "visited": "136",
+      "equipmentChecked": 136,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 18,
+      "visited": "144",
+      "equipmentChecked": 144,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 19,
+      "visited": "152",
+      "equipmentChecked": 152,
+      "complete": false,
+      "checkpointBytes": 3656
+    },
+    {
+      "turn": 20,
+      "visited": "159",
+      "equipmentChecked": 159,
+      "complete": true,
+      "checkpointBytes": 3653
+    }
+  ]
+}

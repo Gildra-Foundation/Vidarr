@@ -1,0 +1,60 @@
+[
+  {
+    "spec": "warrior-fury",
+    "control": {
+      "blocks": 0,
+      "casts": 0,
+      "crits": 943,
+      "damage": {
+        "1302247": 237773,
+        "27655": 1136903.3421274067
+      },
+      "enemyDamage": 0,
+      "hits": 6681,
+      "mana": 0,
+      "misses": 829,
+      "procs": 0,
+      "taken": 0
+    },
+    "after": "4b7b69b67b0d2286f46026b1791f24ca3e908a977353d85a33595e7a328cb276",
+    "clone": "272fd2ff4b06f909f9909809722b9e4f321f094fa76d5e91bcbbed7d2d963607",
+    "gain": 2.7304301023908693,
+    "armor": {
+      "fullScores": "4b7b69b67b0d2286f46026b1791f24ca3e908a977353d85a33595e7a328cb276",
+      "minusBonusScores": "4b7b69b67b0d2286f46026b1791f24ca3e908a977353d85a33595e7a328cb276",
+      "minusOrdinaryScores": "4b7b69b67b0d2286f46026b1791f24ca3e908a977353d85a33595e7a328cb276",
+      "field": 80,
+      "bonus": 80,
+      "ordinary": 80
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "control": {
+      "blocks": 0,
+      "casts": 0,
+      "crits": 1846,
+      "damage": {
+        "1302247": 158824.6,
+        "27655": 1284461.0360759478
+      },
+      "enemyDamage": 0,
+      "hits": 5574,
+      "mana": 0,
+      "misses": 651,
+      "procs": 0,
+      "taken": 10.375013436517118
+    },
+    "after": "fdfc206ead1cc15a87f7d8ecdbb3eb7793778cd8c221766f287b2944185359a7",
+    "clone": "fe7b363ff7d589563922fd8c9dc7abf382bf4ce0e52549a034b5b30d23f103ff",
+    "gain": 4.853839119373447,
+    "armor": {
+      "fullScores": "fdfc206ead1cc15a87f7d8ecdbb3eb7793778cd8c221766f287b2944185359a7",
+      "minusBonusScores": "fdfc206ead1cc15a87f7d8ecdbb3eb7793778cd8c221766f287b2944185359a7",
+      "minusOrdinaryScores": "fdfc206ead1cc15a87f7d8ecdbb3eb7793778cd8c221766f287b2944185359a7",
+      "field": 80,
+      "bonus": 80,
+      "ordinary": 80
+    }
+  }
+]

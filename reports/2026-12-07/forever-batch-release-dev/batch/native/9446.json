@@ -1,0 +1,15 @@
+{
+  "spec": "mage-fire",
+  "id": 9446,
+  "slot": "main_hand",
+  "item": "f40d7c3c9a01afb01b44c926b9ef84907b6235390d063f4d58fc6dcb899ea53e",
+  "row": "34a0d918f072ac4adc7fb4d3dc63db3a49453b81ac37ebbcea142b33c3ff6995",
+  "trial": "a407a46bf4c795f1867e454044e89287176487793ffd68a37c21dba25a998976",
+  "after": "30afc9ebaa49806edc4de2c0d934d2f5d8c745b893a2ca3d0fc99e75d242d907",
+  "restored": "30afc9ebaa49806edc4de2c0d934d2f5d8c745b893a2ca3d0fc99e75d242d907",
+  "observed": "30afc9ebaa49806edc4de2c0d934d2f5d8c745b893a2ca3d0fc99e75d242d907",
+  "weak": "30afc9ebaa49806edc4de2c0d934d2f5d8c745b893a2ca3d0fc99e75d242d907",
+  "starts": 750,
+  "attempts": 0,
+  "dps": 223.16754359813712
+}

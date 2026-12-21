@@ -1,0 +1,71 @@
+{
+  "phase": "green",
+  "mode": "Synthetic transport fixtures, current actual production modules, zero external/native requests",
+  "cases": [
+    {
+      "name": "market: relisted item with unknown profession keeps data coverage incomplete",
+      "status": "passed"
+    },
+    {
+      "name": "market: relisted item with missing registry keeps data coverage incomplete",
+      "status": "passed"
+    },
+    {
+      "name": "market: negative reference recovers after TTL for existing and new exact variants",
+      "status": "passed"
+    },
+    {
+      "name": "market: negative reference is not retried before TTL on every snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: cosmetic profile fields do not invalidate a combat snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: harmless profile key and equipment order do not invalidate a snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: changed combat level invalidates the snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: changed combat talents invalidates the snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: changed combat item invalidates the snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: changed combat bonuses invalidates the snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: changed combat enchantments invalidates the snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: changed combat gems invalidates the snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "market: runner forwards caller cancellation to initial and refreshed market reads",
+      "status": "passed"
+    },
+    {
+      "name": "market: cancelling one consumer releases Jobs while another keeps its shared fetch",
+      "status": "passed"
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "sourceHashes": {
+    "auctionGearRunner.ts": "db42280c5c8947a9cf1c1e7e573556e835d200c539a1f1865be11848ab5ef416",
+    "auctionGearDiscovery.ts": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+    "auctionMarketProvider.ts": "50522bafe7c4dc5a48f9c733c36f88b2211d64ca6e69908d0fce1f418f99ae95",
+    "auctionItemReference.ts": "8fc16c094830edf271d6c92b094d7015f28b6b09491b55b10a55df1a7ad975fc",
+    "auctionGearJobs.ts": "73aed06e59dbfa37ef644fb3e586ba5526431462606d5452af740ae01e815588"
+  }
+}

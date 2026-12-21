@@ -1,0 +1,210 @@
+{
+  "revision": "c9d1c97654b58a4798a92ccc15e6054c2b08f789",
+  "parent": "e4c60abcaf2895854732796d72051f4f3d412ce5",
+  "proof": "Full enhanced precision mode. All substitutions preserve the physical item, ordered hand, applicable enhancements, certified capped native scaling, full metadata and all non-tuning modifiers. Both hands are re-priced using actual physical listings, quantities and shared stack cost when they compete for the same item. Other slots cannot consume the certified lots. Retain all ties. Unknown cases keep their original traversal.",
+  "source": "Frozen EU Eversong November 18 level 90 Fury, budget 10000 gold. Relational census across absolutely every admitted ordered pair of hands. Exact price histogram cross-checked against independent cheapest feasible receipts; all 16-slot counts cover only the affordable equipment stage before consumables.",
+  "market": {
+    "old": 2965098697327790705831096554,
+    "oldThreeComponentsChecked": 257939,
+    "fresh": 2852260809686309934504242259,
+    "freshThreeComponentsChecked": 257939,
+    "eliminated": 112837887641480771326854295,
+    "percent": 3.8055356384316195,
+    "scope": "Complete joint enhanced equipment group choices before buying consumables. Local equipment compatibility, stock and snapshot prices checked. Unique item IDs, equip categories and auction IDs confined to their single component; weapons and hand removal are joint.",
+    "budgetCopper": 100000000,
+    "componentCount": 13
+  },
+  "hands": [
+    {
+      "version": 4,
+      "raw": "174276",
+      "valid": 160213,
+      "checkedPriceBuckets": 20876,
+      "visited": "174276",
+      "elapsedSeconds": 7.294004741
+    },
+    {
+      "version": 5,
+      "raw": "174276",
+      "valid": 155406,
+      "checkedPriceBuckets": 19940,
+      "visited": "174276",
+      "elapsedSeconds": 6.8358641559999995
+    }
+  ],
+  "dominatedHandsByCause": {
+    "eligible": 160213,
+    "coveredByPooledStock": 813,
+    "otherHandIndependent": 3927,
+    "residualSameItem": 67
+  },
+  "smallColdSite": {
+    "market": "three real one-unit 258949 listings in both hands and all 47 actual offers for 243973, real Go worker and SimC 100/750, fixed seed 31459, 2 physical cores on a shared machine; single A/B, overlapping other experiments",
+    "originalListings": [
+      {
+        "lot": 1207460515,
+        "cost": 1000200,
+        "qty": 1,
+        "id": 258949,
+        "subclass": 4,
+        "inventory": 13,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 5381
+          }
+        ],
+        "bonuses": [
+          6652,
+          13901
+        ],
+        "context": 134,
+        "variant": "auction:e5e8c77ee576f09ea26586b31927b099"
+      },
+      {
+        "lot": 1208256176,
+        "cost": 1000200,
+        "qty": 1,
+        "id": 258949,
+        "subclass": 4,
+        "inventory": 13,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 7442
+          }
+        ],
+        "bonuses": [
+          6652,
+          13901
+        ],
+        "context": 134,
+        "variant": "auction:7f64907cf4c25b99705521af72e63807"
+      },
+      {
+        "lot": 1204860002,
+        "cost": 1500200,
+        "qty": 1,
+        "id": 258949,
+        "subclass": 4,
+        "inventory": 13,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 3022
+          }
+        ],
+        "bonuses": [
+          6652,
+          13901
+        ],
+        "context": 134,
+        "variant": "auction:bc1d092c42e643ea29a4ff0dc94e0177"
+      }
+    ],
+    "observations": {
+      "before": {
+        "secondsFromSite": 24.757347049,
+        "validCombinations": 13,
+        "equipmentChecked": 13,
+        "returnedWorkerProfiles": 16,
+        "returnedProfilesByStage": {
+          "auction-finalist": 12,
+          "auction-candidate": 4
+        },
+        "nativeInvocations": 15,
+        "elapsedCPUSeconds": 37.216212999999996,
+        "finalJsonDigest": "97e912038e0cadc333c748f56cdbd628f81da1ec7447aef7b32d90f9a82109b9"
+      },
+      "after": {
+        "secondsFromSite": 34.03410651899999,
+        "validCombinations": 7,
+        "equipmentChecked": 7,
+        "returnedWorkerProfiles": 16,
+        "returnedProfilesByStage": {
+          "auction-finalist": 12,
+          "auction-candidate": 4
+        },
+        "nativeInvocations": 15,
+        "elapsedCPUSeconds": 47.108900000000006,
+        "finalJsonDigest": "1eae6ef1a7d487a2d95fcbc7a7eaa39f2d61e27c36a346ba9c0d2cb8242adad4"
+      }
+    },
+    "completePublicResultIdenticalExceptSearchIdsAndTwoCoverageCounts": true,
+    "verifiedObjectives": {
+      "dps": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+      "value": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f"
+    },
+    "finalistRecheck": {
+      "keys": [
+        "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+        "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98"
+      ],
+      "leaderKey": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+      "preferredKey": "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f",
+      "significant": true,
+      "marginDps": 672,
+      "indistinguishableKeys": [
+        "ca894c62f2d389c3b4fb6e0da55ca9a5f6f5a3892c789866318c118b05a94d1f"
+      ]
+    }
+  },
+  "nativeControls": {
+    "panel": {
+      "fights": 100,
+      "eliminatedInputsCompared": 48,
+      "marketBudgetChecks": 68,
+      "byActor": [
+        {
+          "actor": "Fury",
+          "iterations": 100,
+          "seed": 31459,
+          "physicalChoices": 25,
+          "choicesAfter": 13
+        },
+        {
+          "actor": "Fury",
+          "iterations": 750,
+          "seed": 4862137,
+          "physicalChoices": 25,
+          "choicesAfter": 13
+        },
+        {
+          "actor": "Enhancement",
+          "iterations": 100,
+          "seed": 19791119,
+          "physicalChoices": 25,
+          "choicesAfter": 13
+        },
+        {
+          "actor": "Enhancement",
+          "iterations": 750,
+          "seed": 91703,
+          "physicalChoices": 25,
+          "choicesAfter": 13
+        }
+      ]
+    },
+    "method": "All 13 legal ordered equipment receipts, first without scrolls and then with a physical scroll on every bought hand (25 configurations, per character/precision). Mean, standard error, native applied stats per hand, processed events and every post-warmup fight sample compared. Tested winner, preferred, runner-up, margin and both verified objectives at each price and one copper below.",
+    "samplesSha256": "402f2de229c4127d75d2877cbf7bd2bc8725526adcce324a0e767364ca7c894b"
+  },
+  "tests": {
+    "focused": 85,
+    "auctionSuite": "pass",
+    "typescript": "pass"
+  },
+  "evidence": "outputs/full-market-runtime/private-replay/requested-slot-product/pooled-weapons.S4OEIayn",
+  "fullDeadlineReport": "eversong-recovered-http-3183dbd325-c9d1c9765.json"
+}

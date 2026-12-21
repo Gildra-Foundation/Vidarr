@@ -1,0 +1,82 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "906c5d3dc8990d118cf88864e87c27c695132c40",
+  "mode": "full",
+  "slots": [
+    0
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 399.0357795463074,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Head",
+        "item": {
+          "id": 11729
+        },
+        "name": "Savage Gladiator Helm",
+        "oldItem": {
+          "id": 11808
+        },
+        "oldName": "Circle of Flame",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Hedrum the Creeper",
+            "npcId": 9032,
+            "evidence": "https://azeroth.wiki/forever/items/savage-gladiator-helm"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 405.8628474669467,
+    "gain": 6.8270679206392515,
+    "gainPerGold": null,
+    "gainStandardError": 0.6556061491718947
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 281.5235773933148,
+    "gain": -16.807868154223065,
+    "standardError": 0.9693201173396935,
+    "changes": {
+      "head": 11729
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5",
+  "effectRevision": "25715669b6084b513abc518950a487d22ebcf9bd",
+  "foreignGuestHTTP": 404
+}

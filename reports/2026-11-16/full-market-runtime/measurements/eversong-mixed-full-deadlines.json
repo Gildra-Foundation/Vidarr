@@ -1,0 +1,209 @@
+{
+  "notes": "Observation windows, not completion times. Runs shared a machine with other workloads; throughput ratios are not controlled.",
+  "runs": {
+    "mixed-equipment": {
+      "atDeadline": "running",
+      "observationSeconds": 120.254255666,
+      "candidatesMeasured": 506,
+      "resultKind": "assembly",
+      "dataComplete": false,
+      "coverage": {
+        "affordableLots": 15864,
+        "matchedLots": 1183,
+        "itemsTotal": 4578,
+        "itemsScanned": 4578,
+        "itemsDetailed": 4550,
+        "supportedModifierLots": 15864,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 795,
+        "variantsRejected": 712,
+        "referenceItemsVerified": 630,
+        "referenceItemsRejected": 503,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 16,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "archive": {
+        "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": false,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    },
+    "head-enhanced": {
+      "atDeadline": "running",
+      "observationSeconds": 120.013480753,
+      "candidatesMeasured": 155,
+      "resultKind": "assembly",
+      "dataComplete": false,
+      "coverage": {
+        "affordableLots": 15864,
+        "matchedLots": 1183,
+        "itemsTotal": 4578,
+        "itemsScanned": 4578,
+        "itemsDetailed": 4550,
+        "supportedModifierLots": 15864,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 795,
+        "variantsRejected": 712,
+        "referenceItemsVerified": 630,
+        "referenceItemsRejected": 503,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 16,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "archive": {
+        "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": false,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    },
+    "mixed-enhanced": {
+      "atDeadline": "running",
+      "observationSeconds": 120.118385111,
+      "candidatesMeasured": 456,
+      "resultKind": "assembly",
+      "dataComplete": false,
+      "coverage": {
+        "affordableLots": 15864,
+        "matchedLots": 1183,
+        "itemsTotal": 4578,
+        "itemsScanned": 4578,
+        "itemsDetailed": 4550,
+        "supportedModifierLots": 15864,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 795,
+        "variantsRejected": 712,
+        "referenceItemsVerified": 630,
+        "referenceItemsRejected": 503,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 16,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "archive": {
+        "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": false,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    },
+    "head-equipment": {
+      "atDeadline": "running",
+      "observationSeconds": 120.047856281,
+      "candidatesMeasured": 456,
+      "resultKind": "search",
+      "dataComplete": false,
+      "coverage": {
+        "affordableLots": 15864,
+        "matchedLots": 1183,
+        "itemsTotal": 4578,
+        "itemsScanned": 4578,
+        "itemsDetailed": 4550,
+        "supportedModifierLots": 15864,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 795,
+        "variantsRejected": 712,
+        "referenceItemsVerified": 630,
+        "referenceItemsRejected": 503,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 16,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "archive": {
+        "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": false,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    },
+    "full-equipment": {
+      "atDeadline": "running",
+      "observationSeconds": 120.59265274600001,
+      "candidatesMeasured": 207,
+      "resultKind": "search",
+      "dataComplete": false,
+      "coverage": {
+        "affordableLots": 15864,
+        "matchedLots": 1183,
+        "itemsTotal": 4578,
+        "itemsScanned": 4578,
+        "itemsDetailed": 4550,
+        "supportedModifierLots": 15864,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 795,
+        "variantsRejected": 712,
+        "referenceItemsVerified": 630,
+        "referenceItemsRejected": 503,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 16,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "archive": {
+        "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": false,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    },
+    "full-enhanced": {
+      "atDeadline": "running",
+      "observationSeconds": 120.082996597,
+      "candidatesMeasured": 455,
+      "resultKind": "assembly",
+      "dataComplete": false,
+      "coverage": {
+        "affordableLots": 15864,
+        "matchedLots": 1183,
+        "itemsTotal": 4578,
+        "itemsScanned": 4578,
+        "itemsDetailed": 4550,
+        "supportedModifierLots": 15864,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 795,
+        "variantsRejected": 712,
+        "referenceItemsVerified": 630,
+        "referenceItemsRejected": 503,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 0,
+        "eligibilityUnverifiedItems": 16,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "archive": {
+        "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+        "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+        "matched": false,
+        "requests": 0,
+        "pricedIds": 0,
+        "unlistedIds": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "slot": "finger1",
+    "full": "19624703b63f55d05e5e65f479acc1ef4ec7814f405b1368e7ec173d32892dcf",
+    "removed": "19624703b63f55d05e5e65f479acc1ef4ec7814f405b1368e7ec173d32892dcf"
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "slot": "finger2",
+    "full": "dcfc05093696852197327b92a76649033fe49d6db22b776fbc07cc7007d5934a",
+    "removed": "dcfc05093696852197327b92a76649033fe49d6db22b776fbc07cc7007d5934a"
+  },
+  {
+    "spec": "mage-fire",
+    "slot": "finger1",
+    "full": "efb106c70bffb762c7e1e00400847d49c00e33f3cfd3fa4ac1fdcff7b0d04d55",
+    "removed": "efb106c70bffb762c7e1e00400847d49c00e33f3cfd3fa4ac1fdcff7b0d04d55"
+  },
+  {
+    "spec": "mage-fire",
+    "slot": "finger2",
+    "full": "a5e17bbbd563a84cfed2c3c8275c6640a295c1baac14c7e02e41b251a53d2799",
+    "removed": "a5e17bbbd563a84cfed2c3c8275c6640a295c1baac14c7e02e41b251a53d2799"
+  },
+  {
+    "spec": "priest-shadow",
+    "slot": "finger1",
+    "full": "6b76bd94570dc9085ea006e7b9a16b8434a18d52dd2a594ccae95709a3e8db9d",
+    "removed": "6b76bd94570dc9085ea006e7b9a16b8434a18d52dd2a594ccae95709a3e8db9d"
+  },
+  {
+    "spec": "priest-shadow",
+    "slot": "finger2",
+    "full": "bcbd07699175fbdd9635c00327bc2bc68afe24ba2752936aec966630c5c79536",
+    "removed": "bcbd07699175fbdd9635c00327bc2bc68afe24ba2752936aec966630c5c79536"
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "finger1",
+    "full": "3ef3aff748e9676cf8458897afa84f4d971ed755e9699ac75455577109c2918e",
+    "removed": "3ef3aff748e9676cf8458897afa84f4d971ed755e9699ac75455577109c2918e"
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "finger2",
+    "full": "8ae926207dd8640ffbf330dcfc9bed9e474f619fd5b4648705ffa7b1d5fb2bbc",
+    "removed": "8ae926207dd8640ffbf330dcfc9bed9e474f619fd5b4648705ffa7b1d5fb2bbc"
+  },
+  {
+    "spec": "warlock-destruction",
+    "slot": "finger1",
+    "full": "bd69ecea18cd12036d1df7ae5bac00765da30e17fbe3d33e28170d3db74befa0",
+    "removed": "bd69ecea18cd12036d1df7ae5bac00765da30e17fbe3d33e28170d3db74befa0"
+  },
+  {
+    "spec": "warlock-destruction",
+    "slot": "finger2",
+    "full": "6df5e326640870bc46ad46241e537214dd41d15fb0d0500361d991fd33a24e59",
+    "removed": "6df5e326640870bc46ad46241e537214dd41d15fb0d0500361d991fd33a24e59"
+  }
+]

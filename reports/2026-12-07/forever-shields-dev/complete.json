@@ -1,0 +1,242 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "cases": {
+    "scarlet-monastery": {
+      "rows": [
+        {
+          "id": 7682,
+          "npcs": [
+            3983
+          ],
+          "samples": "843b930c33c55b8374cf6e01a739e1b3dcee0286713773e79993192dedbf7e26",
+          "dps": 391.097366864766,
+          "dpsPerUnit": 96.13618386375954,
+          "standardError": 1.276372577392093,
+          "identicalFights": 0
+        },
+        {
+          "id": 7683,
+          "npcs": [
+            3983
+          ],
+          "samples": "95bf856b4d80c478d9aeeca5ad5e9839cbdd5a0d06b78a5f8768e4fd899b7362",
+          "dps": 398.3439077205336,
+          "dpsPerUnit": 103.38272471952718,
+          "standardError": 1.2808574558227726,
+          "identicalFights": 0
+        },
+        {
+          "id": 7685,
+          "npcs": [
+            4543
+          ],
+          "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+          "dps": 294.9611830010065,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "id": 274290,
+          "npcs": [
+            3983
+          ],
+          "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+          "dps": 294.9611830010065,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "id": 7726,
+          "npcs": [
+            3976
+          ],
+          "samples": "c730589cd3dad4308fe808366b450a1f5590e50b9923dabbe3c1a1d1df4713e3",
+          "dps": 296.72748447065027,
+          "dpsPerUnit": 1.7663014696438204,
+          "standardError": 0.005733400434530502,
+          "identicalFights": 0
+        }
+      ],
+      "winner": 7683,
+      "baseline": 294.9611830010065,
+      "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9"
+    },
+    "stratholme": {
+      "rows": [
+        {
+          "id": 13385,
+          "npcs": [
+            10811
+          ],
+          "samples": "3a148ea20a8c019b8ad5a148738d2b8ab0e5e1392a8688b5b95c45f8880758b4",
+          "dps": 298.53680840292407,
+          "dpsPerUnit": 3.5756254019176343,
+          "standardError": 0.30659070729150334,
+          "identicalFights": 0
+        },
+        {
+          "id": 13529,
+          "npcs": [
+            10437
+          ],
+          "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+          "dps": 294.9611830010065,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "id": 13524,
+          "npcs": [
+            10438
+          ],
+          "samples": "f5b59ae8bbad40617189c0f47fc1ca154a67cc7995b5b624f0c59543c9234f6f",
+          "dps": 295.0565081008227,
+          "dpsPerUnit": 0.09532509981626075,
+          "standardError": 0.012673822437928955,
+          "identicalFights": 694
+        },
+        {
+          "id": 18737,
+          "npcs": [
+            10438
+          ],
+          "samples": "0622229beb38acbb91073ce1bf34b4c21256231b4b267e75ffe621769dd5502c",
+          "dps": 415.27728317834317,
+          "dpsPerUnit": 120.31610017733672,
+          "standardError": 1.3085508307946492,
+          "identicalFights": 0
+        },
+        {
+          "id": 13353,
+          "npcs": [
+            10812
+          ],
+          "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+          "dps": 294.9611830010065,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        {
+          "id": 13375,
+          "npcs": [
+            10439
+          ],
+          "samples": "961f071d0e98dd90afcfb222da0c5315b3bdcaac2667a5332832e4c89a2885f6",
+          "dps": 298.4937859402941,
+          "dpsPerUnit": 3.5326029392876435,
+          "standardError": 0.011466800869060965,
+          "identicalFights": 0
+        },
+        {
+          "id": 13361,
+          "npcs": [
+            10440
+          ],
+          "samples": "7c1746be9d65687ce41e30b1ab1bd99ecd0e0e3bff9b629e88b1580f0161f13e",
+          "dps": 415.39398743257726,
+          "dpsPerUnit": 120.43280443157082,
+          "standardError": 1.3376266565316905,
+          "identicalFights": 0
+        },
+        {
+          "id": 13368,
+          "npcs": [
+            10440
+          ],
+          "samples": "9b76f047cd313aff29196e7b8d44cd3a65f360616fc5c1d225f4f4ffa382dc16",
+          "dps": 413.80604808833147,
+          "dpsPerUnit": 118.844865087325,
+          "standardError": 1.2739515516169586,
+          "identicalFights": 0
+        },
+        {
+          "id": 276398,
+          "npcs": [
+            11032
+          ],
+          "samples": "408427db2bad920238bac68c14b4d3c65282c5c176dc9e14b42a9e659d81bfc8",
+          "dps": 412.47201118662696,
+          "dpsPerUnit": 117.51082818562051,
+          "standardError": 1.324049491552798,
+          "identicalFights": 0
+        },
+        {
+          "id": 276419,
+          "npcs": [
+            11120
+          ],
+          "samples": "bf9a212c7cd20e655d6757ca42e85c1dfca270babb737ce55d2c0b25a30b7580",
+          "dps": 416.81828718333486,
+          "dpsPerUnit": 121.85710418232841,
+          "standardError": 1.3444767449018376,
+          "identicalFights": 0
+        }
+      ],
+      "winner": 276419,
+      "baseline": 294.9611830010065,
+      "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9"
+    },
+    "the-drowned-city": {
+      "rows": [
+        {
+          "id": 274598,
+          "npcs": [
+            258905
+          ],
+          "samples": "dc2df2623824fa9f055a21896cec3682ee71bbf213efa36aee7779effcdf4d53",
+          "dps": 397.4254284592739,
+          "dpsPerUnit": 102.46424545826746,
+          "standardError": 1.3195827076874038,
+          "identicalFights": 0
+        },
+        {
+          "id": 274608,
+          "npcs": [
+            260243
+          ],
+          "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+          "dps": 294.9611830010065,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        }
+      ],
+      "winner": 274598,
+      "baseline": 294.9611830010065,
+      "samples": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9"
+    },
+    "maraudon": {
+      "rows": [
+        {
+          "id": 17752,
+          "npcs": [
+            12236
+          ],
+          "samples": "a1b5124e36d0da15ac6aca7a0aa6a97b6f6429f552c92edfd1a4db49d134e395",
+          "dps": 1035.7190368291785,
+          "dpsPerUnit": 4.68468911332671,
+          "standardError": 0.12159494352190571,
+          "identicalFights": 0
+        },
+        {
+          "id": 17738,
+          "npcs": [
+            12225
+          ],
+          "samples": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+          "dps": 1031.034347715852,
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        }
+      ],
+      "winner": 17752,
+      "baseline": 1031.034347715852,
+      "samples": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+REJECT smoke-final api
+REJECT smoke-after webImage
+REJECT ui/after shots 0 scope
+REJECT ui/after shots 0 labels
+REJECT ui/after shots 4 scope
+REJECT ui/after shots 1 overflow
+REJECT ui/before shots 1 errors
+REJECT ui/after shots
+REJECT ui/after runs 0 guestHTTP
+REJECT ui/after runs 0 data bestDps gain
+REJECT replay rows 0 old
+REJECT summary pairs
+REJECT seeds.jsonl
+REJECT ui/after-clean-en-390-compare.png

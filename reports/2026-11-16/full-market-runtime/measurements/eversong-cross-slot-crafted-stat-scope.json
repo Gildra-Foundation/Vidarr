@@ -1,0 +1,15 @@
+{
+  "dated": {
+    "pairs": 2,
+    "bySlot": {
+      "FINGER_1+NECK": 1,
+      "FINGER_2+NECK": 1
+    },
+    "witnesses": 2
+  },
+  "full": {
+    "pairs": 0,
+    "bySlot": {},
+    "witnesses": 0
+  }
+}

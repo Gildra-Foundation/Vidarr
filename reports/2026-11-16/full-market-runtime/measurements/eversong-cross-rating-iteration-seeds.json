@@ -1,0 +1,762 @@
+{
+  "scope": "Fixed time, deterministic native RNG. A trace match is only evidence about control flow, not damage equality.",
+  "fights": 58,
+  "pairs": [
+    {
+      "stat": "crit",
+      "delta": 1,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 9,
+      "firstEventDifference": 8,
+      "matchingSeeds": 8,
+      "matchingSeedAndEvents": 7,
+      "firstLots": [
+        1206324938,
+        1205697959
+      ],
+      "secondLots": [
+        1206324938,
+        1207742323
+      ],
+      "meanDpsDelta": 434.5049760671973,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 1,
+      "control": "real-1",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": null,
+      "firstEventDifference": null,
+      "matchingSeeds": 99,
+      "matchingSeedAndEvents": 99,
+      "firstLots": [
+        1208315938,
+        1205697959
+      ],
+      "secondLots": [
+        1208315938,
+        1207742323
+      ],
+      "meanDpsDelta": 9.42328031224315,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 1,
+      "control": "real-2",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": null,
+      "firstEventDifference": null,
+      "matchingSeeds": 99,
+      "matchingSeedAndEvents": 99,
+      "firstLots": [
+        1206492474,
+        1205697959
+      ],
+      "secondLots": [
+        1206492474,
+        1207742323
+      ],
+      "meanDpsDelta": 34.87556927706464,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 2,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 15,
+      "firstEventDifference": 14,
+      "matchingSeeds": 14,
+      "matchingSeedAndEvents": 13,
+      "firstLots": [
+        1206324938,
+        1205726467
+      ],
+      "secondLots": [
+        1206324938,
+        1205811032
+      ],
+      "meanDpsDelta": -663.4963786708831,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 2,
+      "control": "real-1",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 27,
+      "firstEventDifference": 26,
+      "matchingSeeds": 26,
+      "matchingSeedAndEvents": 25,
+      "firstLots": [
+        1206324938,
+        1205758301
+      ],
+      "secondLots": [
+        1206324938,
+        1205707519
+      ],
+      "meanDpsDelta": 810.1614707768022,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 2,
+      "control": "real-2",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 5,
+      "firstEventDifference": 4,
+      "matchingSeeds": 4,
+      "matchingSeedAndEvents": 3,
+      "firstLots": [
+        1206324938,
+        1209025262
+      ],
+      "secondLots": [
+        1206324938,
+        1205680660
+      ],
+      "meanDpsDelta": 119.62653039369616,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 5,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 7,
+      "firstEventDifference": 6,
+      "matchingSeeds": 6,
+      "matchingSeedAndEvents": 5,
+      "firstLots": [
+        1205778897,
+        1209033406
+      ],
+      "secondLots": [
+        1205659194,
+        1207454887
+      ],
+      "meanDpsDelta": -101.12949270161334,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 5,
+      "control": "real-1",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 16,
+      "firstEventDifference": 15,
+      "matchingSeeds": 15,
+      "matchingSeedAndEvents": 14,
+      "firstLots": [
+        1207441943,
+        1209033406
+      ],
+      "secondLots": [
+        1205758832,
+        1207454887
+      ],
+      "meanDpsDelta": -50.12712975524482,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 5,
+      "control": "real-2",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 7,
+      "firstEventDifference": 6,
+      "matchingSeeds": 6,
+      "matchingSeedAndEvents": 5,
+      "firstLots": [
+        1205666236,
+        1205674743
+      ],
+      "secondLots": [
+        1206719699,
+        1209012376
+      ],
+      "meanDpsDelta": -101.32520095116342,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 10,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 16,
+      "firstEventDifference": 15,
+      "matchingSeeds": 15,
+      "matchingSeedAndEvents": 14,
+      "firstLots": [
+        1205724217,
+        1205666114
+      ],
+      "secondLots": [
+        1205778356,
+        1205674477
+      ],
+      "meanDpsDelta": 583.1168139569054,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 1,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": null,
+      "firstEventDifference": null,
+      "matchingSeeds": 99,
+      "matchingSeedAndEvents": 99,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 10.080309120268794,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 1,
+      "control": "controlled",
+      "iterations": 750,
+      "seed": 4862137,
+      "firstSeedDifference": 95,
+      "firstEventDifference": 94,
+      "matchingSeeds": 94,
+      "matchingSeedAndEvents": 93,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 114.86767417861847,
+      "measured": 749
+    },
+    {
+      "stat": "crit",
+      "delta": 2,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": null,
+      "firstEventDifference": null,
+      "matchingSeeds": 99,
+      "matchingSeedAndEvents": 99,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 30.51929741021013,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 5,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 16,
+      "firstEventDifference": 15,
+      "matchingSeeds": 15,
+      "matchingSeedAndEvents": 14,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": -0.3918907011684496,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 5,
+      "control": "controlled",
+      "iterations": 750,
+      "seed": 4862137,
+      "firstSeedDifference": 18,
+      "firstEventDifference": 17,
+      "matchingSeeds": 17,
+      "matchingSeedAndEvents": 16,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 87.6506069310999,
+      "measured": 749
+    },
+    {
+      "stat": "crit",
+      "delta": 10,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 16,
+      "firstEventDifference": 15,
+      "matchingSeeds": 15,
+      "matchingSeedAndEvents": 14,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 583.0837715456728,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 20,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 5,
+      "firstEventDifference": 4,
+      "matchingSeeds": 4,
+      "matchingSeedAndEvents": 3,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 954.5361556833668,
+      "measured": 99
+    },
+    {
+      "stat": "crit",
+      "delta": 50,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 5,
+      "firstEventDifference": 4,
+      "matchingSeeds": 4,
+      "matchingSeedAndEvents": 3,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 1541.511785027862,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 1,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205811032,
+        1205666183
+      ],
+      "secondLots": [
+        1205726467,
+        1205663230
+      ],
+      "meanDpsDelta": 814.0384884525556,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 1,
+      "control": "real-1",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205707519,
+        1205666183
+      ],
+      "secondLots": [
+        1205758301,
+        1205663230
+      ],
+      "meanDpsDelta": 318.0681432626734,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 1,
+      "control": "real-2",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205659194,
+        1205674821
+      ],
+      "secondLots": [
+        1205790262,
+        1205755841
+      ],
+      "meanDpsDelta": -471.21896240871865,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 2,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205755754,
+        1205677223
+      ],
+      "secondLots": [
+        1206252479,
+        1205668318
+      ],
+      "meanDpsDelta": 762.197598785744,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 2,
+      "control": "real-1",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205758301,
+        1205790793
+      ],
+      "secondLots": [
+        1206252956,
+        1205674743
+      ],
+      "meanDpsDelta": 1358.0294218863419,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 2,
+      "control": "real-2",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205726467,
+        1205689141
+      ],
+      "secondLots": [
+        1205811032,
+        1205679869
+      ],
+      "meanDpsDelta": 356.4176675743365,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 5,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205707519,
+        1205674743
+      ],
+      "secondLots": [
+        1206252956,
+        1209034327
+      ],
+      "meanDpsDelta": 600.9563058263739,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 5,
+      "control": "real-1",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205652733,
+        1205789795
+      ],
+      "secondLots": [
+        1207329392,
+        1205755841
+      ],
+      "meanDpsDelta": 515.6975632518297,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 5,
+      "control": "real-2",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1207329577,
+        1205789795
+      ],
+      "secondLots": [
+        1205679869,
+        1205755841
+      ],
+      "meanDpsDelta": 925.5511532797245,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 10,
+      "control": "real-0",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205680660,
+        1205663230
+      ],
+      "secondLots": [
+        1205758301,
+        1205389759
+      ],
+      "meanDpsDelta": 1453.9206115784764,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 1,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 916.1628628637118,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 1,
+      "control": "controlled",
+      "iterations": 750,
+      "seed": 4862137,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 379.1588517620694,
+      "measured": 749
+    },
+    {
+      "stat": "haste",
+      "delta": 2,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 759.664931756095,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 5,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 925.9274625997641,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 5,
+      "control": "controlled",
+      "iterations": 750,
+      "seed": 4862137,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 565.7031511811656,
+      "measured": 749
+    },
+    {
+      "stat": "haste",
+      "delta": 10,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 1160.401608645101,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 20,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 370.8761964032892,
+      "measured": 99
+    },
+    {
+      "stat": "haste",
+      "delta": 50,
+      "control": "controlled",
+      "iterations": 100,
+      "seed": 31459,
+      "firstSeedDifference": 1,
+      "firstEventDifference": 0,
+      "matchingSeeds": 0,
+      "matchingSeedAndEvents": 0,
+      "firstLots": [
+        1205779143,
+        1209034327
+      ],
+      "secondLots": [
+        1205779143,
+        1209034327
+      ],
+      "meanDpsDelta": 1404.1188720424252,
+      "measured": 99
+    }
+  ]
+}

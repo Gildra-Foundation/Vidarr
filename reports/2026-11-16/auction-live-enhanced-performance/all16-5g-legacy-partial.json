@@ -1,0 +1,44 @@
+{
+  "status": "stopped_incomplete",
+  "reason": "Exploratory full all16/5g job still in ordinary equipment assembly after several minutes; prioritized complete positive-socket NECK on corrected native metadata v3. No truncation or estimate presented as completion.",
+  "elapsedProcessSeconds": 427.6799999999348,
+  "sourceRef": "4714411ff6827e7344db44baa68c9002c17ec67c",
+  "worker": "http://127.0.0.1:58991",
+  "metadataVersion": 2,
+  "checkpointDirectory": "~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/all16-5g-legacy-partial-checkpoint",
+  "timingLimitations": [
+    "Process elapsed includes module startup, not same boundary as completed full job rows.",
+    "Initially CPU affinity0-7; changed to0,1 midway. Concurrent other benchmark existed; unsuitable for clean speed comparison."
+  ],
+  "recordedAtUTC": "2026-11-18T22:36:08Z",
+  "coverage": {
+    "affordableLots": 398,
+    "matchedLots": 108,
+    "itemsTotal": 55,
+    "itemsScanned": 55,
+    "itemsDetailed": 55,
+    "supportedModifierLots": 398,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 12,
+    "variantsRejected": 4,
+    "referenceItemsVerified": 12,
+    "referenceItemsRejected": 4,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 0,
+    "eligibilityUnverifiedItems": 0,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "search": {
+    "next": 184,
+    "order": 208,
+    "simulations": 20
+  },
+  "assembly": {
+    "simulations": 99,
+    "checks": 354,
+    "exhausted": false
+  },
+  "enhancementStarted": false
+}

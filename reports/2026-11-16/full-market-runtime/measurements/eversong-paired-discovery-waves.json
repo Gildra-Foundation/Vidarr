@@ -1,0 +1,52 @@
+{
+  "runs": {
+    "control": {
+      "seconds": 61.757145409,
+      "cpuSeconds": 39.030409,
+      "variantRequests": 90,
+      "variantRows": 2889,
+      "detailRequests": 72,
+      "options": 1657,
+      "optionHash": "712c3243258430db3af3ab7ac7f09415f280f38ec0bc4450b99a0792603ccfaa"
+    },
+    "control-repeat": {
+      "seconds": 50.566911339,
+      "cpuSeconds": 34.106536999999996,
+      "variantRequests": 90,
+      "variantRows": 2889,
+      "detailRequests": 72,
+      "options": 1657,
+      "optionHash": "712c3243258430db3af3ab7ac7f09415f280f38ec0bc4450b99a0792603ccfaa"
+    },
+    "width192": {
+      "seconds": 44.618858753,
+      "cpuSeconds": 37.221833,
+      "variantRequests": 66,
+      "variantRows": 2894,
+      "detailRequests": 25,
+      "options": 1657,
+      "optionHash": "712c3243258430db3af3ab7ac7f09415f280f38ec0bc4450b99a0792603ccfaa"
+    },
+    "width192-repeat": {
+      "seconds": 32.08422441,
+      "cpuSeconds": 30.616797000000002,
+      "variantRequests": 66,
+      "variantRows": 2894,
+      "detailRequests": 25,
+      "options": 1657,
+      "optionHash": "712c3243258430db3af3ab7ac7f09415f280f38ec0bc4450b99a0792603ccfaa"
+    },
+    "width64": {
+      "seconds": 41.85331782600001,
+      "cpuSeconds": 32.315191999999996,
+      "variantRequests": 79,
+      "variantRows": 2895,
+      "detailRequests": 72,
+      "options": 1657,
+      "optionHash": "712c3243258430db3af3ab7ac7f09415f280f38ec0bc4450b99a0792603ccfaa"
+    }
+  },
+  "cold": true,
+  "affinity": "4,5",
+  "concurrentSiblingLoad": "first control and first width192 overlapped independent measurement; rely on isolated route comparison for wall time"
+}

@@ -1,0 +1,276 @@
+{
+  "scope": "Actual route beforeAcceptance closure, actual SearchStore and synchronous durable checkpoint IO. Synthetic960/60000supported offers,960resultrows. Five paired repeats; not whole-path/native/production latency.",
+  "baselineCommit": "7b219512e",
+  "baselineHash": "bf52fcbc77b77fae69c8bdba7e4f1b8130acacc78ef6c70546ed91cfa7e26b96",
+  "currentHash": "36bd15c5e741b401fd2ad3f9cdbd4a69d15543415b87712f0bfc7f555de1bfc1",
+  "summary": [
+    {
+      "offers": 960,
+      "version": "baseline",
+      "medianMs": 7.2871920000000046,
+      "medianSerializeMs": 2.587724999999864,
+      "serializations": 1,
+      "serializedBytes": 361117,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 960,
+      "version": "current",
+      "medianMs": 0.026592000000164262,
+      "medianSerializeMs": 0,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 60000,
+      "version": "baseline",
+      "medianMs": 262.04460599999993,
+      "medianSerializeMs": 112.99709200000052,
+      "serializations": 1,
+      "serializedBytes": 13310288,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 60000,
+      "version": "current",
+      "medianMs": 0.036050000000159343,
+      "medianSerializeMs": 0,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "writes": 0,
+      "fsyncs": 0
+    }
+  ],
+  "rows": [
+    {
+      "offers": 960,
+      "version": "baseline",
+      "repeat": 0,
+      "elapsedMs": 7.2871920000000046,
+      "serializations": 1,
+      "serializedBytes": 361117,
+      "serializeMs": 2.352965999999924,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 960,
+      "version": "current",
+      "repeat": 0,
+      "elapsedMs": 0.14215300000000752,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 960,
+      "version": "current",
+      "repeat": 1,
+      "elapsedMs": 0.026592000000164262,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 960,
+      "version": "baseline",
+      "repeat": 1,
+      "elapsedMs": 7.418890000000147,
+      "serializations": 1,
+      "serializedBytes": 361117,
+      "serializeMs": 2.8175750000000335,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 960,
+      "version": "baseline",
+      "repeat": 2,
+      "elapsedMs": 7.496289999999817,
+      "serializations": 1,
+      "serializedBytes": 361117,
+      "serializeMs": 2.697396000000026,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 960,
+      "version": "current",
+      "repeat": 2,
+      "elapsedMs": 0.024891000000025088,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 960,
+      "version": "current",
+      "repeat": 3,
+      "elapsedMs": 0.023816000000124404,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 960,
+      "version": "baseline",
+      "repeat": 3,
+      "elapsedMs": 7.063744000000042,
+      "serializations": 1,
+      "serializedBytes": 361117,
+      "serializeMs": 2.587724999999864,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 960,
+      "version": "baseline",
+      "repeat": 4,
+      "elapsedMs": 7.005869999999959,
+      "serializations": 1,
+      "serializedBytes": 361117,
+      "serializeMs": 2.564638000000059,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 960,
+      "version": "current",
+      "repeat": 4,
+      "elapsedMs": 0.028477000000066255,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 60000,
+      "version": "baseline",
+      "repeat": 0,
+      "elapsedMs": 282.8382780000002,
+      "serializations": 1,
+      "serializedBytes": 13310288,
+      "serializeMs": 121.5381339999999,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 60000,
+      "version": "current",
+      "repeat": 0,
+      "elapsedMs": 0.036050000000159343,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 60000,
+      "version": "current",
+      "repeat": 1,
+      "elapsedMs": 0.027391000000079657,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 60000,
+      "version": "baseline",
+      "repeat": 1,
+      "elapsedMs": 262.04460599999993,
+      "serializations": 1,
+      "serializedBytes": 13310288,
+      "serializeMs": 108.21848799999998,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 60000,
+      "version": "baseline",
+      "repeat": 2,
+      "elapsedMs": 292.6011499999995,
+      "serializations": 1,
+      "serializedBytes": 13310288,
+      "serializeMs": 120.63215400000036,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 60000,
+      "version": "current",
+      "repeat": 2,
+      "elapsedMs": 0.035337999999683234,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 60000,
+      "version": "current",
+      "repeat": 3,
+      "elapsedMs": 0.04571600000053877,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    },
+    {
+      "offers": 60000,
+      "version": "baseline",
+      "repeat": 3,
+      "elapsedMs": 259.5639279999996,
+      "serializations": 1,
+      "serializedBytes": 13310288,
+      "serializeMs": 112.99709200000052,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 60000,
+      "version": "baseline",
+      "repeat": 4,
+      "elapsedMs": 255.66327,
+      "serializations": 1,
+      "serializedBytes": 13310288,
+      "serializeMs": 107.63896299999942,
+      "writes": 1,
+      "fsyncs": 2
+    },
+    {
+      "offers": 60000,
+      "version": "current",
+      "repeat": 4,
+      "elapsedMs": 0.0417250000000422,
+      "serializations": 0,
+      "serializedBytes": 0,
+      "serializeMs": 0,
+      "writes": 0,
+      "fsyncs": 0
+    }
+  ],
+  "sourceHashes": {
+    "apps/web/app/api/wow/auction-gear-plans/route.ts": "469b9ba63ea2467961b895d67f9378b8d967e4cc9edee36bdae63ebb1d1e7174",
+    "apps/web/tests/auction/performance/assembly-admission.test.mjs": "fc4735d8b7c7587035e44e0b04b499df95846813edb43437f687032ac8d281ab",
+    "apps/web/tests/auction/performance/fixtures/assembly-admission-before-identical-selection.ts.txt": "bf52fcbc77b77fae69c8bdba7e4f1b8130acacc78ef6c70546ed91cfa7e26b96"
+  },
+  "capturedAt": "2026-11-16T22:46:20.446793+00:00"
+}

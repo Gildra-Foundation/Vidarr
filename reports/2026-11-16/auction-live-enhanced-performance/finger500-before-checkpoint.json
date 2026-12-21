@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "inputKey": "0e5036839a8545f185f734dd6048d2c1899b6fb17c9b4d232408b733e50c51b5",
+  "cursor": {
+    "version": 1,
+    "inputKey": "0069d97a20fe0ce3be1b8ba99b827675e669b5eee76c2c55ab45410d658f4847",
+    "cursor": [
+      0
+    ],
+    "exhausted": true,
+    "visited": "159"
+  },
+  "stage": {
+    "checkpoints": {},
+    "quotes": {
+      "prices": {},
+      "sourceUpdatedAt": "2026-11-18T21:58:34.204Z",
+      "fetchedAt": "2026-11-18T21:58:34.204Z"
+    },
+    "quotedItemIds": []
+  },
+  "equipmentChecked": 159,
+  "reasons": [
+    "enhancement_catalog_subset",
+    "owned_equipment_preserved",
+    "no_supported_enchant"
+  ],
+  "unavailable": true,
+  "quoteSignatures": {},
+  "measured": {
+    "recommendation": {
+      "label": "exhaustive",
+      "configuration": {
+        "key": "3a6bcb6d4e7db50e2008ae72b624497dc6115d79942025826fdb6bb1600c38ea",
+        "slots": [
+          {
+            "slotType": "BACK",
+            "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "CHEST",
+            "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FEET",
+            "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FINGER_1",
+            "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "FINGER_2",
+            "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "HANDS",
+            "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "HEAD",
+            "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "LEGS",
+            "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "MAIN_HAND",
+            "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "NECK",
+            "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "OFF_HAND",
+            "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+            "enchantId": 7983,
+            "gemIds": []
+          },
+          {
+            "slotType": "SHOULDER",
+            "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TABARD",
+            "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_1",
+            "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_2",
+            "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WAIST",
+            "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WRIST",
+            "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+            "enchantId": 0,
+            "gemIds": []
+          }
+        ],
+        "consumables": [],
+        "itemsCopper": 0,
+        "totalCopper": 0,
+        "fullyEnhanced": true,
+        "status": "priced",
+        "sourceUpdatedAt": "2026-11-18T21:58:34.204Z"
+      },
+      "simulation": {
+        "dps": 180267.23038177157,
+        "dpsError": 236.2091667416381,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "comparison": {
+        "baselineDps": 180267.23038177157,
+        "candidateDps": 180267.23038177157,
+        "deltaDps": 0,
+        "deltaPercent": 0,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 655,
+          "marginPercent": 0.36320434094018034,
+          "significant": false
+        }
+      },
+      "optionIds": [],
+      "removedSlots": [],
+      "purchases": [],
+      "enhancementNames": {
+        "gems": {},
+        "enchants": {
+          "7983": "Enchant Weapon - Berserker's Rage"
+        }
+      },
+      "consumableNames": {}
+    },
+    "options": []
+  }
+}

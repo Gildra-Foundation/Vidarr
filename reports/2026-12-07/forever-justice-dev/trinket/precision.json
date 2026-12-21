@@ -1,0 +1,126 @@
+[
+  {
+    "seed": 3241701,
+    "n": 750,
+    "dps": [
+      706.4993811062193,
+      704.8786953949574,
+      706.7693819917521
+    ],
+    "proc": {
+      "dpsPerUnit": -1.6206857112618782,
+      "standardError": 2.5990008957259447,
+      "identicalFights": 0
+    },
+    "ap": {
+      "dpsPerUnit": 1.890686596794663,
+      "standardError": 0.0065779881839616566,
+      "identicalFights": 0
+    },
+    "total": {
+      "dpsPerUnit": 0.2700008855327848,
+      "standardError": 2.603197273639511,
+      "identicalFights": 0
+    }
+  },
+  {
+    "seed": 6399021,
+    "n": 2500,
+    "dps": [
+      703.5581037551838,
+      707.4268828340364,
+      709.3238061002613
+    ],
+    "proc": {
+      "dpsPerUnit": 3.8687790788526857,
+      "standardError": 1.444350641684315,
+      "identicalFights": 0
+    },
+    "ap": {
+      "dpsPerUnit": 1.896923266224942,
+      "standardError": 0.0037529492802343854,
+      "identicalFights": 0
+    },
+    "total": {
+      "dpsPerUnit": 5.765702345077628,
+      "standardError": 1.4467980613049014,
+      "identicalFights": 0
+    }
+  },
+  {
+    "seed": 6401521,
+    "n": 2500,
+    "dps": [
+      705.1120430964478,
+      706.5077366162747,
+      708.403555201641
+    ],
+    "proc": {
+      "dpsPerUnit": 1.3956935198269258,
+      "standardError": 1.4556578661784285,
+      "identicalFights": 0
+    },
+    "ap": {
+      "dpsPerUnit": 1.8958185853662874,
+      "standardError": 0.0037769317883940396,
+      "identicalFights": 0
+    },
+    "total": {
+      "dpsPerUnit": 3.2915121051932132,
+      "standardError": 1.4581380507074329,
+      "identicalFights": 0
+    }
+  },
+  {
+    "seed": 6404021,
+    "n": 2500,
+    "dps": [
+      704.9555554235277,
+      708.7646376176591,
+      710.6690968708019
+    ],
+    "proc": {
+      "dpsPerUnit": 3.80908219413138,
+      "standardError": 1.442005272703356,
+      "identicalFights": 0
+    },
+    "ap": {
+      "dpsPerUnit": 1.9044592531428028,
+      "standardError": 0.003840403288711821,
+      "identicalFights": 0
+    },
+    "total": {
+      "dpsPerUnit": 5.713541447274183,
+      "standardError": 1.4446088446138545,
+      "identicalFights": 0
+    }
+  },
+  {
+    "seeds": [
+      6399021,
+      6401521,
+      6404021
+    ],
+    "n": 7500,
+    "dps": [
+      704.5419007583864,
+      707.5664190226568,
+      709.4654860575681
+    ],
+    "proc": {
+      "dpsPerUnit": 3.0245182642703305,
+      "standardError": 0.8356224886333138,
+      "identicalFights": 0
+    },
+    "ap": {
+      "dpsPerUnit": 1.899067034911344,
+      "standardError": 0.00218847326313375,
+      "identicalFights": 0
+    },
+    "total": {
+      "dpsPerUnit": 4.923585299181674,
+      "standardError": 0.8370718125071982,
+      "identicalFights": 0
+    }
+  }
+]

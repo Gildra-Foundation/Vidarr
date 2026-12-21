@@ -1,0 +1,66 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 18520,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "dire-maul",
+          11501
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 33,
+        "15": 33
+      },
+      "inactive": "4bc2bd99a9bbe011f729611fbdd40f05d91ace1f01e7ea9abfc34504dcae8eb6",
+      "disabled": "4bc2bd99a9bbe011f729611fbdd40f05d91ace1f01e7ea9abfc34504dcae8eb6",
+      "active": "aa7d7b30ffdafb625b35f966addf1a3b5448871f470a5b0110a85ce6fdb2539d",
+      "removed": "4bc2bd99a9bbe011f729611fbdd40f05d91ace1f01e7ea9abfc34504dcae8eb6",
+      "restored": "e36658daa5b0b8d7a84fba396ccb6b459fc89dfb7bd242d76fee7f5439e0afad",
+      "gain": 9.477101194778799,
+      "error": 0.016125334495024308,
+      "different": 750
+    },
+    {
+      "id": 18520,
+      "slot": "main_hand",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "dire-maul",
+          11501
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 647
+      },
+      "bonus": {
+        "14": 33,
+        "15": 33
+      },
+      "inactive": "cc58c7b42fc7bed0a2c42dcf59d5fbcc4090708104ff445f9e489a8aca95ea4c",
+      "disabled": "cc58c7b42fc7bed0a2c42dcf59d5fbcc4090708104ff445f9e489a8aca95ea4c",
+      "active": "2b1573e9a0e90d8ae53cc54a57c07eab25edb6f2dd94a679f8473d646e11e8ac",
+      "removed": "cc58c7b42fc7bed0a2c42dcf59d5fbcc4090708104ff445f9e489a8aca95ea4c",
+      "restored": "2b1573e9a0e90d8ae53cc54a57c07eab25edb6f2dd94a679f8473d646e11e8ac",
+      "gain": 6.378364437291764,
+      "error": 0.021431743217424196,
+      "different": 0
+    }
+  ]
+}

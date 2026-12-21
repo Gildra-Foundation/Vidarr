@@ -1,0 +1,39 @@
+{
+  "id": 12243,
+  "spec": "hunter-marksmanship",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "670bf7a3d582eafb847371b581403bdfaf972b27d045c47375df966a14bc5341",
+  "request": "21d09c9adccb49e31e657676a3043b7e4967f2ac34a9b5febf6b621b705b10a0",
+  "sources": [
+    [
+      "sunken-temple",
+      5719
+    ],
+    [
+      "sunken-temple",
+      5720
+    ],
+    [
+      "sunken-temple",
+      5721
+    ],
+    [
+      "sunken-temple",
+      5722
+    ]
+  ],
+  "effects": [
+    15662
+  ],
+  "samples": 750,
+  "primary": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+  "stripped": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+  "primaryDps": 1031.034347715852,
+  "hits": 84866,
+  "main": 0,
+  "ranged": 75315,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

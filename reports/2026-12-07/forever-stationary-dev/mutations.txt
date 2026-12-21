@@ -1,0 +1,22 @@
+REJECT complete ('cases', 'smelting', 'winner') Changed evidence: complete.json
+REJECT primary-stats ('spirit', 'scores') Changed evidence: primary-stats.json
+REJECT a ('rows', 0, 'samples') Changed evidence: a.json
+REJECT b ('rows', 0, 'nativeSamples') Changed evidence: b.json
+REJECT baseline ('movement', 'blank') Changed evidence: baseline.json
+REJECT table ('rows', 0, 3) Changed evidence: table.json
+REJECT preview ('smelting', 'native', 'iterations') Changed evidence: preview.json
+REJECT ui/forever-stationary-dev (0, 'rows', 0, 'utilityNote') Missing profile warning
+REJECT before/smelting ('revision',) Changed evidence: smelting.json
+REJECT preview ('revival', 'gain') Changed evidence: preview.json
+REJECT replay ('smelting', 'native', 'gain') Different replay
+REJECT after/smelting ('bestDps', 'changes', 0, 'item', 'id') Different search domain or ranking
+REJECT after/smelting ('native', 'gain') Different search domain or ranking
+REJECT after/revival ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Different search domain or ranking
+REJECT after/smelting ('scored',) Different search domain or ranking
+REJECT after/revival ('slots', 0) Different search domain or ranking
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-stationary-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-stationary-dev (0, 'rows', 1, 'overflow') Bad UI evidence
+REJECT ui/forever-stationary-dev (0, 'rows', 0, 'primaryError') Missing profile warning
+REJECT ui/forever-stationary-dev (1, 'rows', 2, 'clipped') Bad UI evidence
+REJECT ui/forever-stationary-dev (1, 'rows', 1, 'profileCaveat') Missing profile warning

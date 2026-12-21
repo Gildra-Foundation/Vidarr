@@ -1,0 +1,27 @@
+{
+  "id": 6472,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "74c8fcfe7e8a3351ebe7e03db69135c82814f2149f7bc2e6e1c08e9380737475",
+  "request": "10cfb5ed1af659e6991bec59914b397acd7037c825f1565b2f335999b634f006",
+  "sources": [
+    [
+      "wailing-caverns",
+      3670
+    ]
+  ],
+  "effects": [
+    1291663
+  ],
+  "samples": 750,
+  "primary": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "stripped": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "primaryDps": 770.5116809008446,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

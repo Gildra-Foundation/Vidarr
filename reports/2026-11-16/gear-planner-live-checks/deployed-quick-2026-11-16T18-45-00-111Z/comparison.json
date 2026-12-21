@@ -1,0 +1,15 @@
+{
+  "previousCheck": "2026-11-16T17:57:23.696Z",
+  "currentCheck": "2026-11-16T18:45:00.113Z",
+  "uiStatusAndRedirectsUnchanged": true,
+  "apiStatusesUnchanged": true,
+  "pageErrors": [],
+  "failedSameOriginResources": [],
+  "blockedNonReadRequests": [],
+  "reportedDeployment": {
+    "revision": "b38b679f8bae9e60858490c8f0ba4a15d381265e",
+    "webDigest": "73669bee96e19a7c7d5b7dbf511f976ded1ead24c1925413040c567a300d6c9d",
+    "workflowRun": "43931816658",
+    "source": "deployment agent report; not inferred from public UI"
+  }
+}

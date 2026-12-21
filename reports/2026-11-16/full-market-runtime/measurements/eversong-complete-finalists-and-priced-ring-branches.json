@@ -1,0 +1,1066 @@
+{
+  "branch": "perf/full-market-runtime",
+  "commits": [
+    "dd8bedadad",
+    "c6d56fb5d1",
+    "2b5d29276c"
+  ],
+  "deployed": false,
+  "verifiedFinalists": "All feasible native finalist keys get an independent 750 measurement. 100 rankings cannot exclude legal contenders. Up to 64 exact classes use lowest price then original configuration key. Above that capacity, stream all precise receipts, collect the true peak and rank against its error. After a peak change, replay only the already seen equipment prefix; measurements can hit the distinct finalist cache. Same-ladder refresh restamps receipts, changed ladders revoke the ranking. No cap on candidates.",
+  "fourRings": {
+    "domain": {
+      "controlledEquipmentLayouts": 11,
+      "physicalReceipts": 53,
+      "retained": 35,
+      "removed": 18,
+      "potentialQualifiedSlotOffers": 156,
+      "potentialQualifiedLots": 78,
+      "fullOptions": 812
+    },
+    "endpoints": [
+      {
+        "label": "published-31459",
+        "seed": 31459,
+        "rawReceipts": 53,
+        "actualProfiles": 30,
+        "elapsedSeconds": 50.137623527,
+        "preciseConfigurations": 4,
+        "dpsReceipt": {
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            0,
+            0
+          ],
+          "price": 60000000,
+          "mean": 172336.26731993665,
+          "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+        },
+        "valueReceipt": {
+          "lots": [
+            1207977460,
+            null
+          ],
+          "gems": [
+            130215,
+            0
+          ],
+          "price": 30051800,
+          "mean": 165147.99998512628,
+          "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+        },
+        "matchesIndependentOracleAndShoppingPanel": true
+      },
+      {
+        "label": "published-4862137",
+        "seed": 4862137,
+        "rawReceipts": 53,
+        "actualProfiles": 30,
+        "elapsedSeconds": 37.039892377,
+        "preciseConfigurations": 4,
+        "dpsReceipt": {
+          "lots": [
+            1207977460,
+            1204211828
+          ],
+          "gems": [
+            0,
+            0
+          ],
+          "price": 60000000,
+          "mean": 171917.3695101903,
+          "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+        },
+        "valueReceipt": {
+          "lots": [
+            null,
+            1207977460
+          ],
+          "gems": [
+            0,
+            22459
+          ],
+          "price": 30030000,
+          "mean": 165055.3898606672,
+          "key": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060"
+        },
+        "matchesIndependentOracleAndShoppingPanel": true
+      }
+    ],
+    "note": "Real archived Eversong offers with a controlled empty ring start, two ring slots, three priced gems. Exhaustive raw means and standard errors for all 53 affordable receipts on both seeds. Physical lots, gem order, total cost and both shopping selectors agree with the oracle. One published report includes a bounded set of examples."
+  },
+  "mixedRing": {
+    "domain": {
+      "raw": 13,
+      "retained": 11,
+      "removedEnchants": [
+        0,
+        7964
+      ]
+    },
+    "seeds": [
+      {
+        "seed": 31459,
+        "mode": "control",
+        "battles": 21,
+        "elapsedSeconds": 28.204320296000002,
+        "meanPeak": 166195.44173116147,
+        "value": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 130215,
+          "iterations": 750,
+          "seed": 31459,
+          "cost": 30052300,
+          "mean": 165909.30214701418,
+          "se": 211.06249406202022,
+          "dps": 165909.30214701418,
+          "dpsError": 211.06249406202022,
+          "confidence": 95
+        },
+        "dps": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 130215,
+          "iterations": 750,
+          "seed": 31459,
+          "cost": 30052300,
+          "mean": 165909.30214701418,
+          "se": 211.06249406202022,
+          "dps": 165909.30214701418,
+          "dpsError": 211.06249406202022,
+          "confidence": 95
+        }
+      },
+      {
+        "seed": 31459,
+        "mode": "proof",
+        "battles": 21,
+        "elapsedSeconds": 29.557373479000002,
+        "meanPeak": 166195.44173116147,
+        "value": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 130215,
+          "iterations": 750,
+          "seed": 31459,
+          "cost": 30052300,
+          "mean": 165909.30214701418,
+          "se": 211.06249406202022,
+          "dps": 165909.30214701418,
+          "dpsError": 211.06249406202022,
+          "confidence": 95
+        },
+        "dps": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 130215,
+          "iterations": 750,
+          "seed": 31459,
+          "cost": 30052300,
+          "mean": 165909.30214701418,
+          "se": 211.06249406202022,
+          "dps": 165909.30214701418,
+          "dpsError": 211.06249406202022,
+          "confidence": 95
+        }
+      },
+      {
+        "seed": 4862137,
+        "mode": "control",
+        "battles": 21,
+        "elapsedSeconds": 32.644309953,
+        "meanPeak": 166098.89405533933,
+        "value": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 0,
+          "iterations": 750,
+          "seed": 4862137,
+          "cost": 30000500,
+          "mean": 165788.85326097583,
+          "se": 203.24405976730048,
+          "dps": 165788.85326097583,
+          "dpsError": 203.24405976730048,
+          "confidence": 95
+        },
+        "dps": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 0,
+          "iterations": 750,
+          "seed": 4862137,
+          "cost": 30000500,
+          "mean": 165788.85326097583,
+          "se": 203.24405976730048,
+          "dps": 165788.85326097583,
+          "dpsError": 203.24405976730048,
+          "confidence": 95
+        }
+      },
+      {
+        "seed": 4862137,
+        "mode": "proof",
+        "battles": 21,
+        "elapsedSeconds": 32.222996026000004,
+        "meanPeak": 166098.89405533933,
+        "value": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 0,
+          "iterations": 750,
+          "seed": 4862137,
+          "cost": 30000500,
+          "mean": 165788.85326097583,
+          "se": 203.24405976730048,
+          "dps": 165788.85326097583,
+          "dpsError": 203.24405976730048,
+          "confidence": 95
+        },
+        "dps": {
+          "ring": true,
+          "ench": 7964,
+          "gem": 0,
+          "iterations": 750,
+          "seed": 4862137,
+          "cost": 30000500,
+          "mean": 165788.85326097583,
+          "se": 203.24405976730048,
+          "dps": 165788.85326097583,
+          "dpsError": 203.24405976730048,
+          "confidence": 95
+        }
+      }
+    ],
+    "independentNativeProfiles": 52,
+    "scope": "Independent literal 100 and 750 fights across 13 configurations and two seeds, one purchased ring, three gems, normal enchant 7964 and unsupported enchant 7966. With 7966 both gem IDs remain in the product. Table compares the two actual endpoint paths with literal exhaustive means."
+  },
+  "provedSubstitution": "One purchased effect-free ring with one ordinary prismatic socket, no socket bonus and an accepted native build. Both gems have the same certified native contribution in the chosen slot and enchant. For every feasible continuation, buy the alternative at a strictly lower marginal price even after all other sockets consume the stock. Installed or restricted identities and equal prices retain their alternatives. Any other host or unsupported enchant remains eligible. The split skips every lower radix assignment when the gem and permitted enchant are fixed.",
+  "actualSixteenSlotBranch": {
+    "lot": 1207977460,
+    "slot": "FINGER_1",
+    "gearCost": 30000000,
+    "budgetCopper": 100000000,
+    "raw": "636275431079608320",
+    "rawRemoved": "39534657632870400",
+    "gemEnchantPairs": 170,
+    "discards": [
+      {
+        "gem": 153712,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 153713,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 130215,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 22460,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 153711,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 130221,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 130220,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 151580,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 154126,
+        "enchantChoices": 17
+      },
+      {
+        "gem": 168641,
+        "enchantChoices": 17
+      }
+    ],
+    "affordableRemoved": {
+      "lowerBound": "10501008267859200",
+      "upperBasketCost": 69979700,
+      "perSlot": [
+        {
+          "slot": "BACK",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "CHEST",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 5391500
+        },
+        {
+          "slot": "FEET",
+          "socket": null,
+          "choices": 7,
+          "priceCeiling": 7188100
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": null,
+          "choices": 17,
+          "priceCeiling": 2399600
+        },
+        {
+          "slot": "FINGER_1",
+          "socket": 0,
+          "choices": 10,
+          "priceCeiling": 720000
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": null,
+          "choices": 19,
+          "priceCeiling": 2709900
+        },
+        {
+          "slot": "FINGER_2",
+          "socket": 0,
+          "choices": 104,
+          "priceCeiling": 3250000
+        },
+        {
+          "slot": "HANDS",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "HEAD",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 4189700
+        },
+        {
+          "slot": "LEGS",
+          "socket": null,
+          "choices": 13,
+          "priceCeiling": 12000000
+        },
+        {
+          "slot": "MAIN_HAND",
+          "socket": null,
+          "choices": 21,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "NECK",
+          "socket": 0,
+          "choices": 107,
+          "priceCeiling": 3686400
+        },
+        {
+          "slot": "OFF_HAND",
+          "socket": null,
+          "choices": 20,
+          "priceCeiling": 6798500
+        },
+        {
+          "slot": "SHOULDER",
+          "socket": null,
+          "choices": 42,
+          "priceCeiling": 14840000
+        },
+        {
+          "slot": "WAIST",
+          "socket": null,
+          "choices": 1,
+          "priceCeiling": 0
+        },
+        {
+          "slot": "WRIST",
+          "socket": null,
+          "choices": 2,
+          "priceCeiling": 7500
+        }
+      ]
+    },
+    "scope": "Single purchased Eversong ring, all other slots retain equipment, purchased upgrades allowed in all 16 slots. Marginal stock and budget verified. Counts of installed combinations, not necessarily distinct combats.",
+    "rawForbiddenPrefixes": "627534248140800",
+    "rawLowerAssignmentsPerPrefix": 63,
+    "priceBasis": "Full original Eversong character, purchased lot 1207977460 for 3000 gold, 7000 gold remaining for improvements throughout the 16 slots. Independently computed lower bound uses unique installed IDs per slot, sufficient commodity quantities and a joint spend ceiling. Logical branch volumes do not count physical SimC calls or predict endpoint time."
+  },
+  "otherRealms": [
+    {
+      "realm": "draenor",
+      "spec": "Death_Knight_Blood",
+      "seed": 31459,
+      "inputs": 25,
+      "classes": 13,
+      "budgets": [
+        {
+          "budget": 100000000,
+          "raw": 17,
+          "strictlyRemoved": 4,
+          "classes": 7,
+          "winners": [
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 88009800,
+              "mean": 123366.48259301967
+            },
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 88009800,
+              "mean": 123366.48259301967
+            }
+          ]
+        },
+        {
+          "budget": 200000000,
+          "raw": 49,
+          "strictlyRemoved": 18,
+          "classes": 13,
+          "winners": [
+            {
+              "lots": [
+                1210248447,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 177319600,
+              "mean": 129084.4814857906
+            },
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                130215
+              ],
+              "cost": 88061600,
+              "mean": 123694.99132643444
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        },
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        }
+      ]
+    },
+    {
+      "realm": "draenor",
+      "spec": "Death_Knight_Blood",
+      "seed": 4862137,
+      "inputs": 25,
+      "classes": 13,
+      "budgets": [
+        {
+          "budget": 100000000,
+          "raw": 17,
+          "strictlyRemoved": 4,
+          "classes": 7,
+          "winners": [
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 88009800,
+              "mean": 123118.28532776312
+            },
+            {
+              "lots": [
+                null,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 88009800,
+              "mean": 123118.28532776312
+            }
+          ]
+        },
+        {
+          "budget": 200000000,
+          "raw": 49,
+          "strictlyRemoved": 18,
+          "classes": 13,
+          "winners": [
+            {
+              "lots": [
+                1210248447,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 177319600,
+              "mean": 129350.34785069579
+            },
+            {
+              "lots": [
+                1210248447,
+                1211637551
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 177319600,
+              "mean": 129350.34785069579
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        },
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        }
+      ]
+    },
+    {
+      "realm": "silvermoon",
+      "spec": "Mage_Fire",
+      "seed": 31459,
+      "inputs": 25,
+      "classes": 13,
+      "budgets": [
+        {
+          "budget": 100000000,
+          "raw": 17,
+          "strictlyRemoved": 4,
+          "classes": 7,
+          "winners": [
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 74894600,
+              "mean": 221898.96876014635
+            },
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 74894600,
+              "mean": 221898.96876014635
+            }
+          ]
+        },
+        {
+          "budget": 200000000,
+          "raw": 49,
+          "strictlyRemoved": 18,
+          "classes": 13,
+          "winners": [
+            {
+              "lots": [
+                1210463336,
+                1210463353
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 149789200,
+              "mean": 230398.3597755196
+            },
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                22459
+              ],
+              "cost": 74924600,
+              "mean": 221932.99016200064
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        },
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        }
+      ]
+    },
+    {
+      "realm": "silvermoon",
+      "spec": "Mage_Fire",
+      "seed": 4862137,
+      "inputs": 25,
+      "classes": 13,
+      "budgets": [
+        {
+          "budget": 100000000,
+          "raw": 17,
+          "strictlyRemoved": 4,
+          "classes": 7,
+          "winners": [
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                130215
+              ],
+              "cost": 74946400,
+              "mean": 222824.9941114341
+            },
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                130215
+              ],
+              "cost": 74946400,
+              "mean": 222824.9941114341
+            }
+          ]
+        },
+        {
+          "budget": 200000000,
+          "raw": 49,
+          "strictlyRemoved": 18,
+          "classes": 13,
+          "winners": [
+            {
+              "lots": [
+                1210463336,
+                1210463353
+              ],
+              "gems": [
+                0,
+                0
+              ],
+              "cost": 149789200,
+              "mean": 230489.24231988806
+            },
+            {
+              "lots": [
+                null,
+                1210463336
+              ],
+              "gems": [
+                0,
+                130215
+              ],
+              "cost": 74946400,
+              "mean": 222824.9941114341
+            }
+          ]
+        }
+      ],
+      "proofs": [
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        },
+        {
+          "id": 258910,
+          "ilevel": 266,
+          "gildra_no_item_effects": true,
+          "socket_colors": [
+            7,
+            0,
+            0
+          ],
+          "socket_bonus_id": 0,
+          "required_profession_id": 0
+        }
+      ]
+    }
+  ],
+  "otherRealmsMethod": "Two actual physical listings per realm, real regional ladders, each literal 750 input independently scored with the pinned binary. For every removed purchase compare its strict cheaper feasible substitution with identical native mean and error, and compare exhaustive and reduced winners at 10,000 and 20,000 gold.",
+  "hands": [
+    {
+      "seed": 31459,
+      "label": "published-gloves-31459",
+      "purchases": 114,
+      "strictlyDominated": 108,
+      "retained": 6,
+      "native": {
+        "auction-candidate": 6,
+        "auction-finalist": 6
+      },
+      "elapsedSeconds": 21.947469504,
+      "value": {
+        "key": "4d990bd762eb66dc15a917e99ccaa4466d51df43efb710a2ee730f54e8a59dc0",
+        "copper": 1289900,
+        "mean": 158843.04709549755
+      },
+      "dps": {
+        "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+        "copper": 31289900,
+        "mean": 166103.8252504992
+      }
+    },
+    {
+      "seed": 4862137,
+      "label": "published-gloves-4862137",
+      "purchases": 114,
+      "strictlyDominated": 108,
+      "retained": 6,
+      "native": {
+        "auction-candidate": 6,
+        "auction-finalist": 6
+      },
+      "elapsedSeconds": 18.430903157999996,
+      "value": {
+        "key": "4d990bd762eb66dc15a917e99ccaa4466d51df43efb710a2ee730f54e8a59dc0",
+        "copper": 1289900,
+        "mean": 158683.66779253347
+      },
+      "dps": {
+        "key": "70f637026692081b442c81b01a36a960ce1bd1e40aa417dde15f1c49efa1d39a",
+        "copper": 31289900,
+        "mean": 166390.92901733457
+      }
+    }
+  ],
+  "bareFourRings": [
+    {
+      "seed": 31459,
+      "rawReceipts": 11,
+      "nativeProfiles": 8,
+      "elapsedSeconds": 11.215087674,
+      "choices": [
+        {
+          "objective": "dps",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gold": 6000,
+          "mean": 172336.26731993665
+        },
+        {
+          "objective": "value",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gold": 6000,
+          "mean": 172336.26731993665
+        }
+      ]
+    },
+    {
+      "seed": 4862137,
+      "rawReceipts": 11,
+      "nativeProfiles": 9,
+      "elapsedSeconds": 15.387664958999999,
+      "choices": [
+        {
+          "objective": "dps",
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "gold": 6000,
+          "mean": 171917.3695101903
+        },
+        {
+          "objective": "value",
+          "lots": [
+            1204211828,
+            null
+          ],
+          "gold": 3000,
+          "mean": 165027.328760725
+        }
+      ]
+    }
+  ],
+  "overflowRealChecks": [
+    {
+      "label": "wide-first",
+      "seed": 31459,
+      "rawReceipts": 53,
+      "actualProfiles": 30,
+      "elapsedSeconds": 110.011979184,
+      "preciseConfigurations": 4,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 172336.26731993665,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          1207977460,
+          null
+        ],
+        "gems": [
+          130215,
+          0
+        ],
+        "price": 30051800,
+        "mean": 165147.99998512628,
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    },
+    {
+      "label": "wide-second",
+      "seed": 4862137,
+      "rawReceipts": 53,
+      "actualProfiles": 30,
+      "elapsedSeconds": 107.850365179,
+      "preciseConfigurations": 4,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 171917.3695101903,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          null,
+          1207977460
+        ],
+        "gems": [
+          0,
+          22459
+        ],
+        "price": 30030000,
+        "mean": 165055.3898606672,
+        "key": "0f9284b8d0894a719bfb9b030f73496c641d7238c42acd04f426206f3b362060"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    }
+  ],
+  "overflowScope": "Isolated threshold of 3 forces the bounded streaming path on the same native ring data. In the product the threshold is 64. The integrated test with 442 native classes also exercises the standard overflow threshold and all independent fights.",
+  "abba": [
+    {
+      "label": "priced-abba-ref1",
+      "status": "completed",
+      "seconds": 62.314547329,
+      "cpuSeconds": 84.20079,
+      "nativeProfiles": 30,
+      "observedResponseRows": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "rawAssemblyDomain": "9",
+      "checked": 9,
+      "atDeadline": null
+    },
+    {
+      "label": "priced-abba-cut1",
+      "status": "completed",
+      "seconds": 47.872976044000005,
+      "cpuSeconds": 68.29274799999999,
+      "nativeProfiles": 30,
+      "observedResponseRows": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "rawAssemblyDomain": "9",
+      "checked": 9,
+      "atDeadline": null
+    },
+    {
+      "label": "priced-abba-cut2",
+      "status": "completed",
+      "seconds": 32.270051796999994,
+      "cpuSeconds": 48.432835000000004,
+      "nativeProfiles": 30,
+      "observedResponseRows": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "rawAssemblyDomain": "9",
+      "checked": 9,
+      "atDeadline": null
+    },
+    {
+      "label": "priced-abba-ref2",
+      "status": "completed",
+      "seconds": 37.974145503,
+      "cpuSeconds": 55.146118,
+      "nativeProfiles": 30,
+      "observedResponseRows": {
+        "auction-candidate": 15,
+        "auction-finalist": 15
+      },
+      "rawAssemblyDomain": "9",
+      "checked": 9,
+      "atDeadline": null
+    }
+  ],
+  "performance": "Both routes execute 15 candidate and 15 precise native profiles on the four-ring case. A smaller purchase space does not remove extra fights here because the certified native cache already recognized equivalent gems. ABBA wall times vary under shared load.",
+  "fullMarket": [
+    {
+      "label": "conditional-market-equipment",
+      "status": "cancelled",
+      "seconds": 120.184941826,
+      "cpuSeconds": 144.00027899999998,
+      "nativeProfiles": 204,
+      "observedResponseRows": {
+        "auction-candidate": 204
+      },
+      "rawAssemblyDomain": null,
+      "checked": null,
+      "atDeadline": {
+        "phase": "simulating",
+        "completed": 50,
+        "total": 50
+      }
+    },
+    {
+      "label": "conditional-market-enhanced",
+      "status": "cancelled",
+      "seconds": 120.090870284,
+      "cpuSeconds": 144.869096,
+      "nativeProfiles": 204,
+      "observedResponseRows": {
+        "auction-candidate": 204
+      },
+      "rawAssemblyDomain": "6578145756",
+      "checked": 277,
+      "atDeadline": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      }
+    }
+  ],
+  "goalAchieved": false
+}

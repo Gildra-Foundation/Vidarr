@@ -1,0 +1,777 @@
+{
+  "fixture": "Frozen public-eu-1925-20261118, authenticated level 90, all 16 slot selections and 10,000g. Each census fixes every edit except a single socketed ring and the original prismatic neck. Both finger placements, with the host worn or actually bought; the second finger and other slots remain unchanged. Purchased listings 1206492474 and 1207977460.",
+  "parent": "db9949bcf",
+  "raw": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/one-ring-neck.1xBg2O",
+  "audit": "Actual layout construction, stock-aware prices, every preceding price rule and equal-price swap pruning, current physical finalist keys. Baseline toggles only the new ring+neck branch in the optimizer. Iterate all certified ring(gem,enchant)+paid neck gem receipts; compare all surviving cheapest physical keys per precise class in both directions. Counts include physical receipts, not distinct SimC requests or whole-market times.",
+  "algorithm": "Combine one ring and neck via exact four integer rating totals. The cheapest replacement at the maximum marginal price of each changed SKU must cost strictly less than the source at its minimum marginal prices. Stock demand is bounded by original unpruned axes, including other slots. Keep other pieces fixed. Positional costs are proven for every lower-order axis. Unknown hosts, non-90 players, old checkpoints, restricted choices and ties stay on prior rules. An owned ring must use an explicit paid enchant on both sides to preserve the pre-existing public finalist class. Two simultaneously purchased rings keep the previous price proof to retain its physical gem normalization.",
+  "checkedLayouts": [
+    {
+      "allPublicClassesHaveIdenticalCheapestPhysicalReceipt": true,
+      "newlyKept": 0,
+      "noStrictKeyWitness": 0,
+      "label": "owned",
+      "equip": "FINGER_1",
+      "before": 2703,
+      "after": 2057,
+      "removed": 646,
+      "distinctBefore": 1903,
+      "distinctAfter": 1903,
+      "allRemovedHaveStrictlyCheaperSurvivor": true,
+      "example": {
+        "precise": "28a8edd9a408b6a8d9daa7615eb02b8602ccc9089b590d0d59c9ccdf11f9cf76",
+        "key": "1de4025ff4043a033285660808aff1967e0b840b7ef919b40dda32dc5f6ba27b",
+        "eq": 35,
+        "cost": 2776700,
+        "changes": [
+          [
+            "FINGER_1",
+            8027,
+            151585
+          ],
+          [
+            "NECK",
+            0,
+            22459
+          ]
+        ]
+      },
+      "substitute": {
+        "precise": "28a8edd9a408b6a8d9daa7615eb02b8602ccc9089b590d0d59c9ccdf11f9cf76",
+        "key": "0c5aa668890bab323dbf161ed4aa565c216238cbbcfab9d2801edc7460c70a53",
+        "eq": 35,
+        "cost": 539400,
+        "changes": [
+          [
+            "FINGER_1",
+            8026,
+            154128
+          ],
+          [
+            "NECK",
+            0,
+            154128
+          ]
+        ]
+      }
+    },
+    {
+      "allPublicClassesHaveIdenticalCheapestPhysicalReceipt": true,
+      "newlyKept": 0,
+      "noStrictKeyWitness": 0,
+      "label": "purchased",
+      "equip": "FINGER_1",
+      "before": 2666,
+      "after": 1941,
+      "removed": 725,
+      "distinctBefore": 1938,
+      "distinctAfter": 1938,
+      "allRemovedHaveStrictlyCheaperSurvivor": true,
+      "example": {
+        "precise": "5703e0298f3368991c88c9ecf8891299c041319bfa94a856b3be1a8628e92b3c",
+        "key": "3e5c24bba838902f9c86482ccf1efe92a561e0d3f392ca820c3db17156e921ce",
+        "eq": 35,
+        "cost": 6016700,
+        "changes": [
+          [
+            "FINGER_1",
+            8027,
+            151585
+          ],
+          [
+            "NECK",
+            0,
+            22459
+          ]
+        ]
+      },
+      "substitute": {
+        "precise": "5703e0298f3368991c88c9ecf8891299c041319bfa94a856b3be1a8628e92b3c",
+        "key": "e2a3777fd0bf453e8ba4b2394130875f3f4311d4c62672f26a68047fc1f10183",
+        "eq": 35,
+        "cost": 3779400,
+        "changes": [
+          [
+            "FINGER_1",
+            8026,
+            154128
+          ],
+          [
+            "NECK",
+            0,
+            154128
+          ]
+        ]
+      }
+    },
+    {
+      "allPublicClassesHaveIdenticalCheapestPhysicalReceipt": true,
+      "newlyKept": 0,
+      "noStrictKeyWitness": 0,
+      "label": "owned",
+      "equip": "FINGER_2",
+      "before": 2703,
+      "after": 2057,
+      "removed": 646,
+      "distinctBefore": 1903,
+      "distinctAfter": 1903,
+      "allRemovedHaveStrictlyCheaperSurvivor": true,
+      "example": {
+        "precise": "2dc9f35b66c1e57af8e71cd6049dd76919ed713dc51a53b032411018a0f0faeb",
+        "key": "94f24e263bbb24d2735d8fce74555e6f9d5e49fbd8aa83cf55fc0616db5e434a",
+        "eq": 35,
+        "cost": 2776700,
+        "changes": [
+          [
+            "FINGER_2",
+            8027,
+            151585
+          ],
+          [
+            "NECK",
+            0,
+            22459
+          ]
+        ]
+      },
+      "substitute": {
+        "precise": "2dc9f35b66c1e57af8e71cd6049dd76919ed713dc51a53b032411018a0f0faeb",
+        "key": "25a246feb183bc2cf7fa6cfd991fc58e23c022a65fb7b49d76357dfd9a443ffe",
+        "eq": 35,
+        "cost": 539400,
+        "changes": [
+          [
+            "FINGER_2",
+            8026,
+            154128
+          ],
+          [
+            "NECK",
+            0,
+            154128
+          ]
+        ]
+      }
+    },
+    {
+      "allPublicClassesHaveIdenticalCheapestPhysicalReceipt": true,
+      "newlyKept": 0,
+      "noStrictKeyWitness": 0,
+      "label": "purchased",
+      "equip": "FINGER_2",
+      "before": 2666,
+      "after": 1941,
+      "removed": 725,
+      "distinctBefore": 1938,
+      "distinctAfter": 1938,
+      "allRemovedHaveStrictlyCheaperSurvivor": true,
+      "example": {
+        "precise": "25616047c24b24261d82e60086e198c275c18e501b43ed0e03cd82be70cebd3c",
+        "key": "293bc9379b2c60966907aa31d2f4e1cc0f4a6efe8ade2586a10663dbfd9155f5",
+        "eq": 35,
+        "cost": 32776700,
+        "changes": [
+          [
+            "FINGER_2",
+            8027,
+            151585
+          ],
+          [
+            "NECK",
+            0,
+            22459
+          ]
+        ]
+      },
+      "substitute": {
+        "precise": "25616047c24b24261d82e60086e198c275c18e501b43ed0e03cd82be70cebd3c",
+        "key": "6afe25accef260a94ff0f97e65f08d9bbb55c2b29e2ce7bc6ea154eda98fd37d",
+        "eq": 35,
+        "cost": 30539400,
+        "changes": [
+          [
+            "FINGER_2",
+            8026,
+            154128
+          ],
+          [
+            "NECK",
+            0,
+            154128
+          ]
+        ]
+      }
+    }
+  ],
+  "independentSimc": [
+    {
+      "section": "owned-FINGER_1",
+      "spec": "Fury",
+      "iterations": 100,
+      "seed": 31459,
+      "original": [
+        181554.81630447053,
+        660.4322211382108,
+        427000
+      ],
+      "substitute": [
+        181554.81630447053,
+        660.4322211382108,
+        427000
+      ],
+      "negative": [
+        181394.11188332256,
+        652.4392429389629,
+        427149
+      ]
+    },
+    {
+      "section": "owned-FINGER_1",
+      "spec": "Fury",
+      "iterations": 750,
+      "seed": 19791119,
+      "original": [
+        181551.95275536148,
+        236.6778865180534,
+        3204817
+      ],
+      "substitute": [
+        181551.95275536148,
+        236.6778865180534,
+        3204817
+      ],
+      "negative": [
+        181361.1455165712,
+        231.05293312904763,
+        3204796
+      ]
+    },
+    {
+      "section": "owned-FINGER_1",
+      "spec": "Fire",
+      "iterations": 100,
+      "seed": 31459,
+      "original": [
+        238386.05732885993,
+        1277.7573477433875,
+        555043
+      ],
+      "substitute": [
+        238386.05732885993,
+        1277.7573477433875,
+        555043
+      ],
+      "negative": [
+        237864.30452476785,
+        1275.3198068830147,
+        552450
+      ]
+    },
+    {
+      "section": "owned-FINGER_1",
+      "spec": "Fire",
+      "iterations": 750,
+      "seed": 19791119,
+      "original": [
+        237223.6267706465,
+        423.4409158843872,
+        4159681
+      ],
+      "substitute": [
+        237223.6267706465,
+        423.4409158843872,
+        4159681
+      ],
+      "negative": [
+        237990.6965620807,
+        423.1280433088541,
+        4144863
+      ]
+    },
+    {
+      "section": "purchased-FINGER_2",
+      "spec": "Fury",
+      "iterations": 100,
+      "seed": 31459,
+      "original": [
+        178622.72675555202,
+        611.2115025533903,
+        434048
+      ],
+      "substitute": [
+        178622.72675555202,
+        611.2115025533903,
+        434048
+      ],
+      "negative": [
+        178975.58873339894,
+        607.7227989402609,
+        433889
+      ]
+    },
+    {
+      "section": "purchased-FINGER_2",
+      "spec": "Fury",
+      "iterations": 750,
+      "seed": 19791119,
+      "original": [
+        178808.008767353,
+        219.6481514418683,
+        3252647
+      ],
+      "substitute": [
+        178808.008767353,
+        219.6481514418683,
+        3252647
+      ],
+      "negative": [
+        178798.25128419825,
+        235.91314549074787,
+        3250672
+      ]
+    },
+    {
+      "section": "purchased-FINGER_2",
+      "spec": "Fire",
+      "iterations": 100,
+      "seed": 31459,
+      "original": [
+        231919.49736097417,
+        1078.016648115765,
+        553070
+      ],
+      "substitute": [
+        231919.49736097417,
+        1078.016648115765,
+        553070
+      ],
+      "negative": [
+        234575.7175057895,
+        1198.1229361736832,
+        553575
+      ]
+    },
+    {
+      "section": "purchased-FINGER_2",
+      "spec": "Fire",
+      "iterations": 750,
+      "seed": 19791119,
+      "original": [
+        233257.31156873002,
+        431.4259846054535,
+        4161734
+      ],
+      "substitute": [
+        233257.31156873002,
+        431.4259846054535,
+        4161734
+      ],
+      "negative": [
+        232897.39413345154,
+        415.1320765454843,
+        4161359
+      ]
+    }
+  ],
+  "productionRankingChecks": [
+    {
+      "filename": "owned-FINGER_1.json",
+      "mode": "flat",
+      "before": {
+        "peak": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "dps": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "value": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "second": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "confirmedDps": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "tiedAlternative": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944"
+      },
+      "after": {
+        "peak": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "dps": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "value": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "second": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "confirmedDps": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "tiedAlternative": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944"
+      }
+    },
+    {
+      "filename": "owned-FINGER_1.json",
+      "mode": "separated",
+      "before": {
+        "peak": "17312223f3f3e51611bdabad32abdcd987073513afe186166a4c8646a080702d",
+        "dps": "17312223f3f3e51611bdabad32abdcd987073513afe186166a4c8646a080702d",
+        "value": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "second": "4fb7092a09a0e29d14ef1dbcea8fbc3711fc0ade68e10f5563b7823c7b791268",
+        "confirmedDps": "17312223f3f3e51611bdabad32abdcd987073513afe186166a4c8646a080702d"
+      },
+      "after": {
+        "peak": "17312223f3f3e51611bdabad32abdcd987073513afe186166a4c8646a080702d",
+        "dps": "17312223f3f3e51611bdabad32abdcd987073513afe186166a4c8646a080702d",
+        "value": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "second": "4fb7092a09a0e29d14ef1dbcea8fbc3711fc0ade68e10f5563b7823c7b791268",
+        "confirmedDps": "17312223f3f3e51611bdabad32abdcd987073513afe186166a4c8646a080702d"
+      }
+    },
+    {
+      "filename": "owned-FINGER_1.json",
+      "mode": "overlap",
+      "before": {
+        "peak": "445a08f5467b583a2aade0502758fb98e670c99cf039b5913af13471ebbd7655",
+        "dps": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "value": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "second": "13790f1f30b38764acc5aaf7c64ac95cc213015e2d369d4eea8e47d37cc18b3f",
+        "confirmedDps": "445a08f5467b583a2aade0502758fb98e670c99cf039b5913af13471ebbd7655",
+        "tiedAlternative": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944"
+      },
+      "after": {
+        "peak": "445a08f5467b583a2aade0502758fb98e670c99cf039b5913af13471ebbd7655",
+        "dps": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "value": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "second": "13790f1f30b38764acc5aaf7c64ac95cc213015e2d369d4eea8e47d37cc18b3f",
+        "confirmedDps": "445a08f5467b583a2aade0502758fb98e670c99cf039b5913af13471ebbd7655",
+        "tiedAlternative": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944"
+      }
+    },
+    {
+      "filename": "owned-FINGER_1.json",
+      "mode": "below",
+      "before": {
+        "peak": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "dps": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "value": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "second": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "tiedAlternative": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944"
+      },
+      "after": {
+        "peak": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "dps": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "value": "57a43df202ac19d6791fee5e7f30781bc56cbba61f4290e4ce6be5cb847850d4",
+        "second": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944",
+        "tiedAlternative": "8984456b7af16b31ac8de507a3470f2a06bbccc8672d9005ac765e0ff2d94944"
+      }
+    },
+    {
+      "filename": "owned-FINGER_1.json",
+      "mode": "onlyOne",
+      "before": {
+        "peak": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "dps": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "value": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "second": "581f3aa50230b68c32f9108c879058c30a06cb56532b7fccec4dbc781fd009ee",
+        "confirmedDps": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "tiedAlternative": "581f3aa50230b68c32f9108c879058c30a06cb56532b7fccec4dbc781fd009ee"
+      },
+      "after": {
+        "peak": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "dps": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "value": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "second": "581f3aa50230b68c32f9108c879058c30a06cb56532b7fccec4dbc781fd009ee",
+        "confirmedDps": "05f952256771515280f89afd3f7ed1e732219b48575a0616bdf89849f52c3af9",
+        "tiedAlternative": "581f3aa50230b68c32f9108c879058c30a06cb56532b7fccec4dbc781fd009ee"
+      }
+    },
+    {
+      "filename": "owned-FINGER_2.json",
+      "mode": "flat",
+      "before": {
+        "peak": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "dps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "value": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "second": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a",
+        "confirmedDps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "tiedAlternative": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a"
+      },
+      "after": {
+        "peak": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "dps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "value": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "second": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a",
+        "confirmedDps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "tiedAlternative": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a"
+      }
+    },
+    {
+      "filename": "owned-FINGER_2.json",
+      "mode": "separated",
+      "before": {
+        "peak": "b6c9549c8f153ec78279277b3b40e1b867354944d031c1d0d663ec6d1bb2c0a8",
+        "dps": "b6c9549c8f153ec78279277b3b40e1b867354944d031c1d0d663ec6d1bb2c0a8",
+        "value": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a",
+        "second": "13717b316f0493598f99b28c320cbc480034fad22365e5a09c9d8cc76dcbbccf",
+        "confirmedDps": "b6c9549c8f153ec78279277b3b40e1b867354944d031c1d0d663ec6d1bb2c0a8",
+        "tiedAlternative": "13717b316f0493598f99b28c320cbc480034fad22365e5a09c9d8cc76dcbbccf"
+      },
+      "after": {
+        "peak": "b6c9549c8f153ec78279277b3b40e1b867354944d031c1d0d663ec6d1bb2c0a8",
+        "dps": "b6c9549c8f153ec78279277b3b40e1b867354944d031c1d0d663ec6d1bb2c0a8",
+        "value": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a",
+        "second": "13717b316f0493598f99b28c320cbc480034fad22365e5a09c9d8cc76dcbbccf",
+        "confirmedDps": "b6c9549c8f153ec78279277b3b40e1b867354944d031c1d0d663ec6d1bb2c0a8",
+        "tiedAlternative": "13717b316f0493598f99b28c320cbc480034fad22365e5a09c9d8cc76dcbbccf"
+      }
+    },
+    {
+      "filename": "owned-FINGER_2.json",
+      "mode": "overlap",
+      "before": {
+        "peak": "200ae2296231535686c5551c96dc51704cffa0bc9b0d57bdf0bbc064331a6a29",
+        "dps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "value": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "second": "9a183e66debeaff2668d545b24c1aad59135d86a995fb0ebd3d03c5ae3bd188e",
+        "confirmedDps": "200ae2296231535686c5551c96dc51704cffa0bc9b0d57bdf0bbc064331a6a29",
+        "tiedAlternative": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8"
+      },
+      "after": {
+        "peak": "200ae2296231535686c5551c96dc51704cffa0bc9b0d57bdf0bbc064331a6a29",
+        "dps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "value": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "second": "9a183e66debeaff2668d545b24c1aad59135d86a995fb0ebd3d03c5ae3bd188e",
+        "confirmedDps": "200ae2296231535686c5551c96dc51704cffa0bc9b0d57bdf0bbc064331a6a29",
+        "tiedAlternative": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8"
+      }
+    },
+    {
+      "filename": "owned-FINGER_2.json",
+      "mode": "below",
+      "before": {
+        "peak": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "dps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "value": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "second": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a",
+        "tiedAlternative": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a"
+      },
+      "after": {
+        "peak": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "dps": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "value": "62d3e3c6219bd770a461c1eb2b35e7ea32d132c836870551b0299e281c2b27e8",
+        "second": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a",
+        "tiedAlternative": "6565b7f2017f698e57e59c3b26bbe75387a826dd34f64926f9608f2a5116f06a"
+      }
+    },
+    {
+      "filename": "owned-FINGER_2.json",
+      "mode": "onlyOne",
+      "before": {
+        "peak": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "dps": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "value": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "second": "844e86acd76a20313456b9455fedcfdae826544832e241a1923df83129266b17",
+        "confirmedDps": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "tiedAlternative": "844e86acd76a20313456b9455fedcfdae826544832e241a1923df83129266b17"
+      },
+      "after": {
+        "peak": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "dps": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "value": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "second": "844e86acd76a20313456b9455fedcfdae826544832e241a1923df83129266b17",
+        "confirmedDps": "1554049a1d1136a722a7d295257605f89e1d28dc1a33df50eaee681de39382f9",
+        "tiedAlternative": "844e86acd76a20313456b9455fedcfdae826544832e241a1923df83129266b17"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_1.json",
+      "mode": "flat",
+      "before": {
+        "peak": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "dps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "value": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "second": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb",
+        "confirmedDps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "tiedAlternative": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb"
+      },
+      "after": {
+        "peak": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "dps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "value": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "second": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb",
+        "confirmedDps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "tiedAlternative": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_1.json",
+      "mode": "separated",
+      "before": {
+        "peak": "214035bcb76c706c24fb2f6ef7ece8e7529cf3fbe740b56a89fc3b77dae37253",
+        "dps": "214035bcb76c706c24fb2f6ef7ece8e7529cf3fbe740b56a89fc3b77dae37253",
+        "value": "659da5d62a4e4bbab84054e0e049d65dfd51dd8917d5f8bacf292270c2302a01",
+        "second": "195039020c30c4586945cfe1678c87c15d22dc9818be620f2dbd8181d03bb87e",
+        "confirmedDps": "214035bcb76c706c24fb2f6ef7ece8e7529cf3fbe740b56a89fc3b77dae37253"
+      },
+      "after": {
+        "peak": "214035bcb76c706c24fb2f6ef7ece8e7529cf3fbe740b56a89fc3b77dae37253",
+        "dps": "214035bcb76c706c24fb2f6ef7ece8e7529cf3fbe740b56a89fc3b77dae37253",
+        "value": "659da5d62a4e4bbab84054e0e049d65dfd51dd8917d5f8bacf292270c2302a01",
+        "second": "195039020c30c4586945cfe1678c87c15d22dc9818be620f2dbd8181d03bb87e",
+        "confirmedDps": "214035bcb76c706c24fb2f6ef7ece8e7529cf3fbe740b56a89fc3b77dae37253"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_1.json",
+      "mode": "overlap",
+      "before": {
+        "peak": "82f5220c3644b6d17f28ad17000992be33d44bbd3af5aa638940cc41b04c4da6",
+        "dps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "value": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "second": "5648442dff4394a4a3e19b26f02c62fc2b64d15fc1603588bc9533e83126920f",
+        "confirmedDps": "82f5220c3644b6d17f28ad17000992be33d44bbd3af5aa638940cc41b04c4da6",
+        "tiedAlternative": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496"
+      },
+      "after": {
+        "peak": "82f5220c3644b6d17f28ad17000992be33d44bbd3af5aa638940cc41b04c4da6",
+        "dps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "value": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "second": "5648442dff4394a4a3e19b26f02c62fc2b64d15fc1603588bc9533e83126920f",
+        "confirmedDps": "82f5220c3644b6d17f28ad17000992be33d44bbd3af5aa638940cc41b04c4da6",
+        "tiedAlternative": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_1.json",
+      "mode": "below",
+      "before": {
+        "peak": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "dps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "value": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "second": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb",
+        "tiedAlternative": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb"
+      },
+      "after": {
+        "peak": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "dps": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "value": "b1ba2dd510c7ecb664a01f83190a04e7f4156470bec34b26278a29db4eadc496",
+        "second": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb",
+        "tiedAlternative": "d90607b609c5abc34026db6cb494164b6e2fb9a78b8593e9b3e31ac5d3aff0eb"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_1.json",
+      "mode": "onlyOne",
+      "before": {
+        "peak": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "dps": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "value": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "second": "5710991314f4682c3458f5f43079a8a2b37a81fb4d273f00fe91b435ea9e2727",
+        "confirmedDps": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "tiedAlternative": "5710991314f4682c3458f5f43079a8a2b37a81fb4d273f00fe91b435ea9e2727"
+      },
+      "after": {
+        "peak": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "dps": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "value": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "second": "5710991314f4682c3458f5f43079a8a2b37a81fb4d273f00fe91b435ea9e2727",
+        "confirmedDps": "cb666f1e4333b4e5e3caa7963042e0308a228fdd7c4f0c00c2a8ac5e2b231d03",
+        "tiedAlternative": "5710991314f4682c3458f5f43079a8a2b37a81fb4d273f00fe91b435ea9e2727"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_2.json",
+      "mode": "flat",
+      "before": {
+        "peak": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "dps": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "value": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "second": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f",
+        "confirmedDps": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "tiedAlternative": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f"
+      },
+      "after": {
+        "peak": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "dps": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "value": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "second": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f",
+        "confirmedDps": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "tiedAlternative": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_2.json",
+      "mode": "separated",
+      "before": {
+        "peak": "0405e47bd55c41b79c552264eeb2e4aeadfc49dc053a8c261a30e0388709e181",
+        "dps": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877",
+        "value": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877",
+        "second": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877",
+        "confirmedDps": "0405e47bd55c41b79c552264eeb2e4aeadfc49dc053a8c261a30e0388709e181",
+        "tiedAlternative": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877"
+      },
+      "after": {
+        "peak": "0405e47bd55c41b79c552264eeb2e4aeadfc49dc053a8c261a30e0388709e181",
+        "dps": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877",
+        "value": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877",
+        "second": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877",
+        "confirmedDps": "0405e47bd55c41b79c552264eeb2e4aeadfc49dc053a8c261a30e0388709e181",
+        "tiedAlternative": "0934d9d024a46f6c8f7eed3c5ee3c727f949897b8af62d42a611d95501644877"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_2.json",
+      "mode": "overlap",
+      "before": {
+        "peak": "64a07d55c60961f7f06a76c7d619fc47246e7c52d1ce12e0ff6190894ab9dff9",
+        "dps": "05eac9e48b8f76d98c06340a30afa7a83edc74d31dc59713584b5592d04b0bb2",
+        "value": "387c0aab2c9535a00b6bf1097c139c4c310c5ced24b343504eadce7e46654296",
+        "second": "00d3f21467fb21b4f7e0bdafb291a233718ff74a3d72b2ee6e67c19bbcc10ca4",
+        "confirmedDps": "64a07d55c60961f7f06a76c7d619fc47246e7c52d1ce12e0ff6190894ab9dff9",
+        "tiedAlternative": "05eac9e48b8f76d98c06340a30afa7a83edc74d31dc59713584b5592d04b0bb2"
+      },
+      "after": {
+        "peak": "64a07d55c60961f7f06a76c7d619fc47246e7c52d1ce12e0ff6190894ab9dff9",
+        "dps": "05eac9e48b8f76d98c06340a30afa7a83edc74d31dc59713584b5592d04b0bb2",
+        "value": "387c0aab2c9535a00b6bf1097c139c4c310c5ced24b343504eadce7e46654296",
+        "second": "00d3f21467fb21b4f7e0bdafb291a233718ff74a3d72b2ee6e67c19bbcc10ca4",
+        "confirmedDps": "64a07d55c60961f7f06a76c7d619fc47246e7c52d1ce12e0ff6190894ab9dff9",
+        "tiedAlternative": "05eac9e48b8f76d98c06340a30afa7a83edc74d31dc59713584b5592d04b0bb2"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_2.json",
+      "mode": "below",
+      "before": {
+        "peak": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "dps": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "value": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "second": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f",
+        "tiedAlternative": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f"
+      },
+      "after": {
+        "peak": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "dps": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "value": "561ab4830c6281c8d2425c2956f40640e2ff66777b4b76e9a87475d68b4f49d0",
+        "second": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f",
+        "tiedAlternative": "63d8ad43b2b07ee6bca25b63e79f11da10391dac346956cf810c29e291cf594f"
+      }
+    },
+    {
+      "filename": "purchased-FINGER_2.json",
+      "mode": "onlyOne",
+      "before": {
+        "peak": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "dps": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "value": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "second": "a88e08281a573f06bc96f81cc69bd23c1bc0caf484de11aac90f54b943441de5",
+        "confirmedDps": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "tiedAlternative": "a88e08281a573f06bc96f81cc69bd23c1bc0caf484de11aac90f54b943441de5"
+      },
+      "after": {
+        "peak": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "dps": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "value": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "second": "a88e08281a573f06bc96f81cc69bd23c1bc0caf484de11aac90f54b943441de5",
+        "confirmedDps": "650451868ab53f0673e24b1637ae773da151b1eafcac7f0b84ed64be2bf36f20",
+        "tiedAlternative": "a88e08281a573f06bc96f81cc69bd23c1bc0caf484de11aac90f54b943441de5"
+      }
+    }
+  ],
+  "evidenceScope": "DPS and standard error and event counts matched bit for bit on original vs cheaper real physical alternatives for the FINGER_1 worn and FINGER_2 purchased witnesses on Fury and Fire with independent seeds at 100 and 750. The deliberately changed gem changed DPS in every group. The 20 ranking stress passes use the production ranking code with generated tie/no-gain/uncertainty scores per real public class; unlike the eight native controls, they are not real SimC DPS runs. Every cheapest public physical representative was independently identical, for all 4 real receipts corpora. No full-site speed claim.",
+  "tests": "158 enhancement-completion tests passed; additional updated owned bare-ring regression separately rerun. Independent full project typecheck managed by parent.",
+  "files": [
+    "market.mjs",
+    "register.mjs",
+    "loader.mjs",
+    "native.py",
+    "purchased.py",
+    "rank.mjs",
+    "rankcheck/market.json",
+    "report.py"
+  ]
+}

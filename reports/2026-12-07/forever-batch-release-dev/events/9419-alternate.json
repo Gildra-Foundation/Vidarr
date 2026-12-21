@@ -1,0 +1,103 @@
+{
+  "id": 9419,
+  "spec": "warrior-fury",
+  "slot": "main_hand",
+  "index": 14,
+  "item": "b755659b2588f84515d77eff71ad9e211c5ad542b7036217b1371e8150e2211d",
+  "request": "590ebd8e004183f398276ad0bf093e53a28b4e1a5410a69c102a9f9a501a41d4",
+  "primary": "4a397a9fb8aa6f55a5249bc118089810fb0c3f98a65ef7c620f21ff0805280a7",
+  "stripped": "4a397a9fb8aa6f55a5249bc118089810fb0c3f98a65ef7c620f21ff0805280a7",
+  "events": {
+    "complete": 68340,
+    "harmful": 0,
+    "pets": null,
+    "taken": 0
+  },
+  "native": {
+    "spec": "warrior-fury",
+    "id": 9419,
+    "slot": "main_hand",
+    "item": "b755659b2588f84515d77eff71ad9e211c5ad542b7036217b1371e8150e2211d",
+    "row": "35160a43e8dab7e4606e961efc79e954b7b4f22394d5126f0e1e78db8d8e4f5d",
+    "trial": "189297d422a42b0508de0fc1493bf8f7538db6c0a93b0a41f4344b557c6f10bd",
+    "after": "bd3be3bdd0d73fe38babb0173d7f2f8c5e9c5089e854a36b0d5eac3748248b67",
+    "restored": "bd3be3bdd0d73fe38babb0173d7f2f8c5e9c5089e854a36b0d5eac3748248b67",
+    "observed": "bd3be3bdd0d73fe38babb0173d7f2f8c5e9c5089e854a36b0d5eac3748248b67",
+    "weak": "ebae9cb1b8cef0c9bceb6b938e855ef745adb3c212ae905cea9585c43b90e7a2",
+    "starts": 750,
+    "attempts": 130529,
+    "dps": 250.21406386913802,
+    "actions": {
+      "Bloodrage": [
+        1500.0,
+        0.0,
+        0.0
+      ],
+      "Bloodthirst": [
+        10156.0,
+        9467.0,
+        3184772.8800780005
+      ],
+      "Death Wish": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Deep Wounds": [
+        0.0,
+        18831.0,
+        593923.602559885
+      ],
+      "Execute": [
+        10185.0,
+        9533.0,
+        5100101.817354565
+      ],
+      "Hamstring": [
+        341.0,
+        326.0,
+        11386.447838804006
+      ],
+      "Heroic Strike": [
+        9767.0,
+        9122.0,
+        2366774.684129374
+      ],
+      "Melee (Extra Attack)": [
+        890.0,
+        673.0,
+        82239.13530509327
+      ],
+      "Melee (Main-Hand)": [
+        38296.0,
+        28819.0,
+        3424379.687718975
+      ],
+      "Melee (Off-Hand)": [
+        52757.0,
+        45015.0,
+        4466144.212316591
+      ],
+      "Rage gains": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Reckless Swings": [
+        6000.0,
+        0.0,
+        0.0
+      ],
+      "Rend": [
+        4041.0,
+        26250.0,
+        710357.6843999944
+      ],
+      "Whirlwind": [
+        8137.0,
+        7600.0,
+        2579185.5965211377
+      ]
+    }
+  }
+}

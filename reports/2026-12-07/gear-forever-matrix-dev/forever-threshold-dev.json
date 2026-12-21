@@ -1,0 +1,492 @@
+[
+  {
+    "setEffects": {
+      "bestDps": {
+        "gained": [],
+        "lost": [
+          {
+            "id": 162,
+            "name": "Embrace of the Viper",
+            "count": 2
+          }
+        ],
+        "gain": -6.761935314211085,
+        "standardError": 0.23099200546220927,
+        "withoutGain": 23.770003286303464,
+        "iterations": 750,
+        "controlFights": 750
+      }
+    },
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Король Гордок"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "1 017,34",
+            "1 017,34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · -6,76 DPS",
+          "Потеряно · Embrace of the Viper ×2",
+          "Без изменения бонусов · +23,77 DPS",
+          "Вклад бонусов уже в итоге · -6,76 ± 0,23 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Король Гордок"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "1 017,34",
+            "1 017,34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · -6,76 DPS",
+          "Потеряно · Embrace of the Viper ×2",
+          "Без изменения бонусов · +23,77 DPS",
+          "Вклад бонусов уже в итоге · -6,76 ± 0,23 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "King Gordok"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "1,017.34",
+            "1,017.34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · -6.76 DPS",
+          "Lost · Embrace of the Viper ×2",
+          "Item change alone · +23.77 DPS",
+          "Bonus effect included in total · -6.76 ± 0.23 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "King Gordok"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "1,017.34",
+            "1,017.34"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · -6.76 DPS",
+          "Lost · Embrace of the Viper ×2",
+          "Item change alone · +23.77 DPS",
+          "Bonus effect included in total · -6.76 ± 0.23 DPS",
+          "WoWSims · 750 fights"
+        ]
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1000.33633329714,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 18524
+          },
+          "name": "Leggings of Destruction",
+          "oldItem": {
+            "id": 10410
+          },
+          "oldName": "Leggings of the Fang",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "King Gordok",
+              "npcId": 11501,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1017.3444012692323,
+      "gain": 17.008067972092363,
+      "gainPerGold": null,
+      "gainStandardError": 0.37880623469311697
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 6,
+    "simulationFights": 4500,
+    "locations": [
+      "dire-maul"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "setEffects": {
+      "bestDps": {
+        "gained": [
+          {
+            "id": 186,
+            "name": "Beaststalker Armor",
+            "count": 3
+          }
+        ],
+        "lost": [
+          {
+            "id": 162,
+            "name": "Embrace of the Viper",
+            "count": 2
+          }
+        ],
+        "gain": 0.9280026573929128,
+        "standardError": 0.2619018042651601,
+        "withoutGain": 23.413687018993016,
+        "iterations": 750,
+        "controlFights": 1500
+      }
+    },
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Барон Ривендер"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "11",
+            "11"
+          ],
+          [
+            "998,56",
+            "998,56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +0,93 DPS",
+          "Получено · Beaststalker Armor ×3",
+          "Потеряно · Embrace of the Viper ×2",
+          "Без изменения бонусов · +23,41 DPS",
+          "Вклад бонусов уже в итоге · +0,93 ± 0,26 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Барон Ривендер"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "11",
+            "11"
+          ],
+          [
+            "998,56",
+            "998,56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +0,93 DPS",
+          "Получено · Beaststalker Armor ×3",
+          "Потеряно · Embrace of the Viper ×2",
+          "Без изменения бонусов · +23,41 DPS",
+          "Вклад бонусов уже в итоге · +0,93 ± 0,26 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Baron Rivendare"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "11",
+            "11"
+          ],
+          [
+            "998.56",
+            "998.56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +0.93 DPS",
+          "Gained · Beaststalker Armor ×3",
+          "Lost · Embrace of the Viper ×2",
+          "Item change alone · +23.41 DPS",
+          "Bonus effect included in total · +0.93 ± 0.26 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Baron Rivendare"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "11",
+            "11"
+          ],
+          [
+            "998.56",
+            "998.56"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +0.93 DPS",
+          "Gained · Beaststalker Armor ×3",
+          "Lost · Embrace of the Viper ×2",
+          "Item change alone · +23.41 DPS",
+          "Bonus effect included in total · +0.93 ± 0.26 DPS",
+          "WoWSims · 750 fights"
+        ]
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 974.217782016071,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 16678
+          },
+          "name": "Beaststalker's Pants",
+          "oldItem": {
+            "id": 10410
+          },
+          "oldName": "Leggings of the Fang",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "stratholme",
+              "kind": "dungeon",
+              "zone": "Stratholme",
+              "zoneId": 2017,
+              "boss": "Baron Rivendare",
+              "npcId": 10440,
+              "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 998.559471692457,
+      "gain": 24.341689676385954,
+      "gainPerGold": null,
+      "gainStandardError": 0.29013002646284664
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 11,
+    "simulationFights": 8250,
+    "locations": [
+      "stratholme"
+    ],
+    "domainExhausted": true
+  }
+]

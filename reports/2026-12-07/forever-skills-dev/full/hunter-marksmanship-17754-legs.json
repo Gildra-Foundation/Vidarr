@@ -1,0 +1,35 @@
+{
+  "spec": "hunter-marksmanship",
+  "id": 17754,
+  "slot": "legs",
+  "item": "80972a6f8db2a22702b46ac928056c2647ad661ad165da9dc5982b98aab48593",
+  "trial": "32aeb002af4cbda1464652a4c39bf7c69ffd1b160656c55b69a492c203a99ed6",
+  "row": "c4cbb1d22928abec0051ba34570a5401277d3c1480b24c55a1cbb6b1150ad0b4",
+  "direct": "5a1d0c94fb9c7c727fc873e0e0af0bd2ad9ca76613222b126ea1d61c52242072",
+  "restored": "5a1d0c94fb9c7c727fc873e0e0af0bd2ad9ca76613222b126ea1d61c52242072",
+  "removed": "e570be1065aad26d468f8c866220923b2e0941b727a32c7d00ca29a835563f8f",
+  "skill": {
+    "bonuses": {
+      "Bow": 8,
+      "Gun": 8,
+      "Crossbow": 8
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 308.0
+  },
+  "withoutSkill": {
+    "bonuses": {
+      "Bow": 8,
+      "Gun": 8,
+      "Crossbow": 8
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 308.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 1.28713020338148,
+  "primaryDelta": 10.17922908388381
+}

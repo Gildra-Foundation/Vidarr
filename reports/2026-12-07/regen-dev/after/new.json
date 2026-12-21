@@ -1,0 +1,89 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "a9a823f7e584ba9d665037b1bbdecaf25a14b65e",
+  "mode": "full",
+  "slots": [
+    10
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1069.4574634815756,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 276734
+        },
+        "name": "Wrex's Pinky Ring",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "alcaz-prison",
+            "kind": "dungeon",
+            "zone": "Alcaz Prison",
+            "zoneId": 16620,
+            "boss": "Overseer Wrex",
+            "npcId": 255391,
+            "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1078.6542593454806,
+    "gain": 9.196795863904981,
+    "gainPerGold": null,
+    "gainStandardError": 0.15974283468775494
+  },
+  "native": {
+    "unmodeledHealthPer5": 9,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 279.3989003791749,
+    "dps": 281.7846320817946,
+    "gain": 2.3857317026197005,
+    "standardError": 0.036162887938407315,
+    "changes": {
+      "finger1": 276734
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger1"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "alcaz-prison"
+  ],
+  "domainExhausted": true
+}

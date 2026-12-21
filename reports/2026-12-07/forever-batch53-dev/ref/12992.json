@@ -1,0 +1,27 @@
+{
+  "id": 12992,
+  "spec": "hunter-marksmanship",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "85fe0aa318680316e1a54a2f3dfe22bf87e9d198c1d90b6861cba20391d95907",
+  "request": "2229aa358ab9d25c27f0d0973a9515b0b4d47bf8454fb7230b4772314cf9eee5",
+  "sources": [
+    [
+      "wailing-caverns",
+      3671
+    ]
+  ],
+  "effects": [
+    1299850
+  ],
+  "samples": 750,
+  "primary": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+  "stripped": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+  "primaryDps": 1031.034347715852,
+  "hits": 84866,
+  "main": 0,
+  "ranged": 75315,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

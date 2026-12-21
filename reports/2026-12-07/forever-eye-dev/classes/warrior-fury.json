@@ -1,0 +1,31 @@
+{
+  "spec": "warrior-fury",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "4cabff5f6c3b6777c843c3df42b897eb53fbeb1779f2a4c5543251981dbb3e7c",
+  "before": "d31ddc9acf93243a13a4d47c84f2f2a9630b2147713a6d6bb859af884f49c6f6",
+  "after": "23f46b714eecc6df54635b456909f67197c685f3f9c26165ffab2ad05d351a2a",
+  "baseline": 415.21293825282123,
+  "dps": 418.0435678305666,
+  "observed": {
+    "casts": 16267,
+    "damage": 31911,
+    "crits": 1895,
+    "misses": 1259
+  },
+  "humanoid": {
+    "casts": 16267,
+    "damage": 31911,
+    "crits": 1895,
+    "misses": 1259
+  },
+  "murloc": {
+    "casts": 16267,
+    "damage": 127644,
+    "crits": 1895,
+    "misses": 1259
+  },
+  "dpsPerUnit": 2.8306295777453876,
+  "standardError": 0.1651039454107108,
+  "identicalFights": 0
+}

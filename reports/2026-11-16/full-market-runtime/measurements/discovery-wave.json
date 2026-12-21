@@ -1,0 +1,78 @@
+[
+  {
+    "run": "repeat-24",
+    "cache": "cold",
+    "profiles": 455,
+    "firstMs": 3198.917374,
+    "elapsedMs": 120232.160119,
+    "status": "cancelled",
+    "nativeRequests": 110
+  },
+  {
+    "run": "repeat-4",
+    "cache": "cold",
+    "profiles": 349,
+    "firstMs": 2617.742515,
+    "elapsedMs": 120312.531414,
+    "status": "cancelled",
+    "nativeRequests": 144
+  },
+  {
+    "run": "small-enhanced",
+    "cache": "cold",
+    "profiles": 461,
+    "firstMs": 2666.068007,
+    "elapsedMs": 148220.864208,
+    "status": "completed",
+    "nativeRequests": 62,
+    "equal": true
+  },
+  {
+    "run": "small-enhanced",
+    "cache": "warm",
+    "profiles": 0,
+    "firstMs": 135.96705799998017,
+    "elapsedMs": 2233.7989399999788,
+    "status": "completed",
+    "nativeRequests": 0,
+    "equal": true
+  },
+  {
+    "run": "small-equipment",
+    "cache": "cold",
+    "profiles": 16,
+    "firstMs": 2010.2606560000002,
+    "elapsedMs": 7992.755812,
+    "status": "completed",
+    "nativeRequests": 6,
+    "equal": true
+  },
+  {
+    "run": "small-equipment",
+    "cache": "warm",
+    "profiles": 0,
+    "firstMs": 118.62636099999872,
+    "elapsedMs": 429.25885799999924,
+    "status": "completed",
+    "nativeRequests": 0,
+    "equal": true
+  },
+  {
+    "run": "wave-24",
+    "cache": "cold",
+    "profiles": 470,
+    "firstMs": 2489.1533059999997,
+    "elapsedMs": 120182.612382,
+    "status": "cancelled",
+    "nativeRequests": 115
+  },
+  {
+    "run": "wave-4",
+    "cache": "cold",
+    "profiles": 417,
+    "firstMs": 2469.805873,
+    "elapsedMs": 120099.37953300001,
+    "status": "cancelled",
+    "nativeRequests": 176
+  }
+]

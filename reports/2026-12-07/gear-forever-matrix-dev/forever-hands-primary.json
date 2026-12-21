@@ -1,0 +1,151 @@
+{
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "341b62ae407a4d4d815517901a785bf578651098",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "paladin-retribution",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 276732
+        }
+      },
+      "baseline": 772.1773187149257,
+      "dps": 858.9498005576858,
+      "gain": 86.77248184276006,
+      "standardError": 0.878125301754037
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "changes": {
+        "15": {
+          "id": 14151
+        }
+      },
+      "baseline": 211.9464402637099,
+      "dps": 305.4184390015198,
+      "gain": 93.47199873780993,
+      "standardError": 0.5172509839913773
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 17717
+        }
+      },
+      "baseline": 1052.5102482659129,
+      "dps": 1079.4372363723596,
+      "gain": 26.926988106446696,
+      "standardError": 1.1412397473050666
+    },
+    {
+      "spec": "mage-fire",
+      "goal": "bestDps",
+      "changes": {
+        "15": {
+          "id": 7685
+        }
+      },
+      "baseline": 486.60633012901343,
+      "dps": 493.92560785087534,
+      "gain": 7.319277721861945,
+      "standardError": 0.023426503435098684
+    },
+    {
+      "spec": "warrior-fury",
+      "goal": "bestDps",
+      "changes": {
+        "15": {
+          "id": 273811
+        }
+      },
+      "baseline": 294.9611830010065,
+      "dps": 296.4751556892726,
+      "gain": 1.5139726882661222,
+      "standardError": 0.004914343229597616
+    },
+    {
+      "spec": "mage-fire",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 274998
+        }
+      },
+      "baseline": 486.60633012901343,
+      "dps": 516.9665094592679,
+      "gain": 30.36017933025445,
+      "standardError": 0.5757265699250215
+    },
+    {
+      "spec": "warrior-fury",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 273029
+        }
+      },
+      "baseline": 424.0752545851355,
+      "dps": 426.07458032101005,
+      "gain": 1.999325735874537,
+      "standardError": 0.5238293977718104
+    },
+    {
+      "spec": "druid-balance",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 274601
+        }
+      },
+      "baseline": 770.5116809008446,
+      "dps": 774.0810486644991,
+      "gain": 3.569367763654473,
+      "standardError": 0.5969167931245092
+    },
+    {
+      "spec": "paladin-retribution",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 276732
+        }
+      },
+      "baseline": 533.7153464364019,
+      "dps": 858.9498005576858,
+      "gain": 325.2344541212838,
+      "standardError": 1.6921845862106697
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 17717
+        }
+      },
+      "baseline": 2.9577456336010868,
+      "dps": 1079.4372363723596,
+      "gain": 1076.4794907387586,
+      "standardError": 1.6874121106897668
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 272996
+        }
+      },
+      "baseline": 181.95679897711938,
+      "dps": 254.7621307091354,
+      "gain": 72.805331732016,
+      "standardError": 0.42335796057286
+    }
+  ]
+}

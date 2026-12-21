@@ -1,0 +1,105 @@
+{
+  "signatures": 67199,
+  "crit": 415,
+  "haste": 401,
+  "scope": "Purchases of both rings, neck, shoulder, waist and both weapons on the frozen Eversong. Exact reachable costs for crit and haste from complete compatible slot components. Other ratings and effects can still split a signature.",
+  "fixedHaste": 0,
+  "distinctCritAvailable": 34,
+  "sample": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    13,
+    17,
+    21,
+    26,
+    30,
+    38,
+    41
+  ],
+  "adjacent": [
+    {
+      "lo": 0,
+      "hi": 2,
+      "match": 27
+    },
+    {
+      "lo": 2,
+      "hi": 3,
+      "match": 79
+    },
+    {
+      "lo": 3,
+      "hi": 4,
+      "match": 23
+    },
+    {
+      "lo": 4,
+      "hi": 5,
+      "match": 33
+    },
+    {
+      "lo": 5,
+      "hi": 6,
+      "match": 22
+    },
+    {
+      "lo": 6,
+      "hi": 7,
+      "match": 9
+    },
+    {
+      "lo": 7,
+      "hi": 8,
+      "match": 1
+    },
+    {
+      "lo": 8,
+      "hi": 9,
+      "match": 99
+    },
+    {
+      "lo": 9,
+      "hi": 13,
+      "match": 0
+    },
+    {
+      "lo": 13,
+      "hi": 17,
+      "match": 0
+    },
+    {
+      "lo": 17,
+      "hi": 21,
+      "match": 16
+    },
+    {
+      "lo": 21,
+      "hi": 26,
+      "match": 3
+    },
+    {
+      "lo": 26,
+      "hi": 30,
+      "match": 34
+    },
+    {
+      "lo": 30,
+      "hi": 38,
+      "match": 9
+    },
+    {
+      "lo": 38,
+      "hi": 41,
+      "match": 94
+    }
+  ],
+  "uniqueSchedulesPerIteration": 1151,
+  "individualIterations": 1600
+}

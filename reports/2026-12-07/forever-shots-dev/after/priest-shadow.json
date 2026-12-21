@@ -1,0 +1,91 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "40fa3fad87541e79b6838d5c24258f8c28222cf6",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 828.0302349842327,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 274425
+        },
+        "name": "White Obsidian Wand",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "uldaman",
+            "kind": "dungeon",
+            "zone": "Uldaman",
+            "zoneId": 1337,
+            "boss": "Obsidian Sentinel",
+            "npcId": 7023,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 831.078633535826,
+    "gain": 3.0483985515933227,
+    "gainPerGold": null,
+    "gainStandardError": 0.004201078962093821
+  },
+  "native": {
+    "noRangedAttacks": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 412.04316155083444,
+    "dps": 414.17220774016795,
+    "gain": 2.1290461893334864,
+    "standardError": 0.002412287752796688,
+    "changes": {
+      "ranged": 274425
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "ranged"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "uldaman"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2"
+}

@@ -1,0 +1,24 @@
+{
+  "enchListCount": 127,
+  "enchScalingReaders": [],
+  "azeriteListCount": 1,
+  "azeriteScalingReaders": [],
+  "extraIdentitiesBySlot": {
+    "FEET": 0,
+    "CHEST": 0,
+    "WRIST": 2,
+    "FINGER_1": 0,
+    "FINGER_2": 0,
+    "BACK": 0,
+    "WAIST": 0,
+    "MAIN_HAND": 20,
+    "OFF_HAND": 18,
+    "HANDS": 3,
+    "HEAD": 0,
+    "LEGS": 0,
+    "SHOULDER": 1,
+    "TRINKET_1": 0,
+    "TRINKET_2": 0,
+    "NECK": 1
+  }
+}

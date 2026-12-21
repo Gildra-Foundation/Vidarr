@@ -1,0 +1,39 @@
+{
+  "basis": "Retail inventory rank controls with 19 crests and no character discount. Both sources checked before any upgrade.",
+  "rows": [
+    {
+      "source": "personal-vault",
+      "itemId": 159337,
+      "slotType": "HANDS",
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "verification": "simulated",
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084
+    },
+    {
+      "source": "inventory",
+      "itemId": 159337,
+      "slotType": "HANDS",
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "verification": "simulated",
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084
+    }
+  ]
+}

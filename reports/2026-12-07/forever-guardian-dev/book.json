@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "a02ef186725180c47647e3929444ad662ea190d5",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 211.9464402637099,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 13361
+        },
+        "name": "Skullforge Reaver",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "stratholme",
+            "kind": "dungeon",
+            "zone": "Stratholme",
+            "zoneId": 2017,
+            "boss": "Baron Rivendare",
+            "npcId": 10440,
+            "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 336.49972248488774,
+    "gain": 124.55328222117785,
+    "gainPerGold": null,
+    "gainStandardError": 0.546773416910553
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 9,
+  "simulationFights": 6750,
+  "locations": [
+    "stratholme"
+  ],
+  "domainExhausted": true,
+  "visited": 10,
+  "domainSize": "10",
+  "effectRevision": "25715669b6084b513abc518950a487d22ebcf9bd",
+  "foreignGuestHTTP": 404
+}

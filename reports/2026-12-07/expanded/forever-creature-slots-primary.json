@@ -1,0 +1,120 @@
+{
+  "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3a995a9cf9a36f79c8a4772342eaef5f8319dfa1",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 273033
+        }
+      },
+      "baseline": 332.621339952549,
+      "dps": 335.5762423538016,
+      "gain": 2.954902401252597,
+      "standardError": 0.004839481600244133,
+      "creature": "Humanoid"
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 273033
+        }
+      },
+      "baseline": 332.621339952549,
+      "dps": 334.0118822590208,
+      "gain": 1.3905423064718123,
+      "standardError": 0.0022774031059973067,
+      "creature": "Dragonkin"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 273033
+        }
+      },
+      "baseline": 1013.443898612953,
+      "dps": 1050.688694236397,
+      "gain": 37.244795623443956,
+      "standardError": 1.010495192269877,
+      "creature": "Humanoid"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "goal": "bestDps",
+      "changes": {
+        "16": {
+          "id": 273033
+        }
+      },
+      "baseline": 1013.443898612953,
+      "dps": 1048.0267927575685,
+      "gain": 34.582894144615416,
+      "standardError": 1.0090986588089614,
+      "creature": "Dragonkin"
+    },
+    {
+      "spec": "warrior-fury",
+      "goal": "bestDps",
+      "changes": {
+        "15": {
+          "id": 276738
+        }
+      },
+      "baseline": 294.9611830010065,
+      "dps": 410.46580362746437,
+      "gain": 115.50462062645789,
+      "standardError": 1.2945026142359175,
+      "creature": "Humanoid"
+    },
+    {
+      "spec": "warrior-fury",
+      "goal": "bestDps",
+      "changes": {
+        "15": {
+          "id": 276738
+        }
+      },
+      "baseline": 294.9611830010065,
+      "dps": 406.57825792924575,
+      "gain": 111.61707492823932,
+      "standardError": 1.2903486939018287,
+      "creature": "Dragonkin"
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 276738
+        }
+      },
+      "baseline": 236.03150609639653,
+      "dps": 273.1669439808959,
+      "gain": 37.135437884499396,
+      "standardError": 0.32357713016334466,
+      "creature": "Humanoid"
+    },
+    {
+      "spec": "rogue-combat",
+      "goal": "bestDps",
+      "changes": {
+        "14": {
+          "id": 276738
+        }
+      },
+      "baseline": 236.03150609639653,
+      "dps": 270.04190217013144,
+      "gain": 34.010396073734896,
+      "standardError": 0.3218379617363247,
+      "creature": "Dragonkin"
+    }
+  ]
+}

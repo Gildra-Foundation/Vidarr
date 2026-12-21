@@ -1,0 +1,314 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 273.74727290299927,
+      "direct": "81a896f35fd2b5de9f29ae7d779f45834d67fdc5eeb242c52578bcde6fd7d44d",
+      "probe": "81a896f35fd2b5de9f29ae7d779f45834d67fdc5eeb242c52578bcde6fd7d44d",
+      "observed": "81a896f35fd2b5de9f29ae7d779f45834d67fdc5eeb242c52578bcde6fd7d44d"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 263.8891477453404,
+      "direct": "30ab8994936d21aea79a5c4655d8421d7600b53443a2bb6d3811b99a07a70d70",
+      "probe": "30ab8994936d21aea79a5c4655d8421d7600b53443a2bb6d3811b99a07a70d70",
+      "observed": "30ab8994936d21aea79a5c4655d8421d7600b53443a2bb6d3811b99a07a70d70"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 263.8891477453404,
+      "direct": "f089580e0858a470cd0b23494693936bcb59994bbd46b9f935b0fe6ccbf43806",
+      "probe": "f089580e0858a470cd0b23494693936bcb59994bbd46b9f935b0fe6ccbf43806",
+      "observed": "f089580e0858a470cd0b23494693936bcb59994bbd46b9f935b0fe6ccbf43806"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "6cb094302b708f36a0852e818adf3a51703d7cbc63c79f715d09a3e4eb959a5e",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 6
+      },
+      "dps": 263.8891477453404,
+      "direct": "4ec29fd0bd68091715420e57ddeb32c84ba014e485d59840f5ed661f2c15cde3",
+      "probe": "4ec29fd0bd68091715420e57ddeb32c84ba014e485d59840f5ed661f2c15cde3",
+      "observed": "4ec29fd0bd68091715420e57ddeb32c84ba014e485d59840f5ed661f2c15cde3"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "27c2aa32e98af6b5c222853e2a27ec7b81d5d9cc596343cb47ca561d75a2c2e6",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 6
+      },
+      "dps": 263.8891477453404,
+      "direct": "8500ad26c361f57ccaea9353381e9315aa8fe7edb5c2fb90f7e77f01560197a0",
+      "probe": "8500ad26c361f57ccaea9353381e9315aa8fe7edb5c2fb90f7e77f01560197a0",
+      "observed": "8500ad26c361f57ccaea9353381e9315aa8fe7edb5c2fb90f7e77f01560197a0"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 263.8891477453404,
+      "direct": "cf28e443b26209b0aaba90031f58e3d06611b13d2c18ebf74a2dcce52f106661",
+      "probe": "cf28e443b26209b0aaba90031f58e3d06611b13d2c18ebf74a2dcce52f106661",
+      "observed": "cf28e443b26209b0aaba90031f58e3d06611b13d2c18ebf74a2dcce52f106661"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 263.8891477453404,
+      "direct": "0d5d39fe15517b7863f6449db7ceb5f07c54fdb675b0f98e0b2ff111e6d6d315",
+      "probe": "0d5d39fe15517b7863f6449db7ceb5f07c54fdb675b0f98e0b2ff111e6d6d315",
+      "observed": "0d5d39fe15517b7863f6449db7ceb5f07c54fdb675b0f98e0b2ff111e6d6d315"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 277.7801422856777,
+      "direct": "78253ab51763ead8050ab3aacc8f67ae0e33fe174e0c522417b65b1799de7bdb",
+      "probe": "78253ab51763ead8050ab3aacc8f67ae0e33fe174e0c522417b65b1799de7bdb",
+      "observed": "78253ab51763ead8050ab3aacc8f67ae0e33fe174e0c522417b65b1799de7bdb"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 263.8891477453404,
+      "direct": "440eaab35f16ed816ac69bd2bdf762c5e363457d58083cb74670801d5aac4584",
+      "probe": "440eaab35f16ed816ac69bd2bdf762c5e363457d58083cb74670801d5aac4584",
+      "observed": "440eaab35f16ed816ac69bd2bdf762c5e363457d58083cb74670801d5aac4584"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 263.8891477453404,
+      "direct": "c95cc0e7099334b212c75cd896768edb12bc0557937d93e5b2ed1749e72a6b96",
+      "probe": "c95cc0e7099334b212c75cd896768edb12bc0557937d93e5b2ed1749e72a6b96",
+      "observed": "c95cc0e7099334b212c75cd896768edb12bc0557937d93e5b2ed1749e72a6b96"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "071e08de268d53f9f80032b0ec440b09e4e1cf6b0cbf573beae53c9fe7bb7fb8",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 263.8891477453404,
+      "direct": "30ab8994936d21aea79a5c4655d8421d7600b53443a2bb6d3811b99a07a70d70",
+      "probe": "30ab8994936d21aea79a5c4655d8421d7600b53443a2bb6d3811b99a07a70d70",
+      "observed": "30ab8994936d21aea79a5c4655d8421d7600b53443a2bb6d3811b99a07a70d70"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "62e0ae154f2f15cf1fb1f50de73313317ab1583ea3b30f78e8958511c6137b50",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 12
+      },
+      "dps": 263.8891477453404,
+      "direct": "27ea98f8998dcfa8354129f846eb1a0f773a0d5b332f2f7a1e8d565c4e190423",
+      "probe": "27ea98f8998dcfa8354129f846eb1a0f773a0d5b332f2f7a1e8d565c4e190423",
+      "observed": "27ea98f8998dcfa8354129f846eb1a0f773a0d5b332f2f7a1e8d565c4e190423"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 263.8891477453404,
+      "direct": "1a8476cf4b8cfedd94c79e47ebd0d46b535facbb2c30b882e5f39956b8614042",
+      "probe": "1a8476cf4b8cfedd94c79e47ebd0d46b535facbb2c30b882e5f39956b8614042",
+      "observed": "1a8476cf4b8cfedd94c79e47ebd0d46b535facbb2c30b882e5f39956b8614042"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 263.8891477453404,
+      "direct": "c2c7194a0bea1c918383e75a9b9063fc982bf619a1cd89d94f334e4e10f88fa4",
+      "probe": "c2c7194a0bea1c918383e75a9b9063fc982bf619a1cd89d94f334e4e10f88fa4",
+      "observed": "c2c7194a0bea1c918383e75a9b9063fc982bf619a1cd89d94f334e4e10f88fa4"
+    }
+  ]
+}

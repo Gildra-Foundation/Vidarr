@@ -1,0 +1,193 @@
+[
+  {
+    "file": "effects",
+    "path": [
+      "items",
+      0,
+      "group"
+    ],
+    "reason": "Changed evidence: effects.json"
+  },
+  {
+    "file": "a",
+    "path": [
+      "rows",
+      0,
+      "starts"
+    ],
+    "reason": "Changed evidence: a.json"
+  },
+  {
+    "file": "b",
+    "path": [
+      "rows",
+      0,
+      "direct"
+    ],
+    "reason": "Changed evidence: b.json"
+  },
+  {
+    "file": "native-regen",
+    "path": [
+      "rows",
+      0,
+      1
+    ],
+    "reason": "Changed evidence: native-regen.json"
+  },
+  {
+    "file": "sets-new",
+    "path": [
+      3,
+      "nativeAllowed"
+    ],
+    "reason": "Changed evidence: sets-new.json"
+  },
+  {
+    "file": "sets-new",
+    "path": [
+      7,
+      "lost",
+      0,
+      "count"
+    ],
+    "reason": "Changed evidence: sets-new.json"
+  },
+  {
+    "file": "placements",
+    "path": [
+      0,
+      "result",
+      "iterations"
+    ],
+    "reason": "Changed evidence: placements.json"
+  },
+  {
+    "file": "empty-sets",
+    "path": [
+      0,
+      "result",
+      "emptySlots"
+    ],
+    "reason": "Changed evidence: empty-sets.json"
+  },
+  {
+    "file": "smoke-before",
+    "path": [
+      "origin"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-after",
+    "path": [
+      "foreverWorker"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-final",
+    "path": [
+      "unverifiedRaidRequest"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "before/warrior-worn",
+    "path": [
+      "native"
+    ],
+    "reason": "Wrong prior preset"
+  },
+  {
+    "file": "after/warrior-set",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "after/paladin-worn",
+    "path": [
+      "native",
+      "gain"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "after/paladin-empty",
+    "path": [
+      "bestDps",
+      "changes",
+      0,
+      "item",
+      "id"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "preview/replay",
+    "path": [
+      0,
+      "gain"
+    ],
+    "reason": "Changed evidence: replay.json"
+  },
+  {
+    "file": "after/replay",
+    "path": [
+      0,
+      "native",
+      "iterations"
+    ],
+    "reason": "Different DEV replay"
+  },
+  {
+    "file": "ui/forever-highland-dev",
+    "path": [
+      0,
+      "foreignGuestHTTP"
+    ],
+    "reason": "Different browser response"
+  },
+  {
+    "file": "ui/forever-highland-dev",
+    "path": [
+      1,
+      "rows",
+      0,
+      "clipped"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-highland-dev",
+    "path": [
+      2,
+      "rows",
+      0,
+      "errors"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-highland-dev",
+    "path": [
+      3,
+      "native",
+      "gain"
+    ],
+    "reason": "Different browser response"
+  },
+  {
+    "file": "ui/forever-highland-dev",
+    "path": [
+      1,
+      "rows",
+      1,
+      "profileCaveat"
+    ],
+    "reason": "UI failure"
+  }
+]

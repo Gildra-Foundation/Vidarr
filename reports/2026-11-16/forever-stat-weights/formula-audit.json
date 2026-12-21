@@ -1,0 +1,85 @@
+{
+  "retested6000": {
+    "0": {
+      "rows": 10,
+      "kept": 10,
+      "saved": 0,
+      "trueDps": 287.22759081599946,
+      "foundDps": 287.22759081599946,
+      "powerKept": true,
+      "valueKept": true,
+      "trueValue": 1.368961630726785,
+      "foundValue": 1.368961630726785
+    },
+    "1": {
+      "rows": 10,
+      "kept": 10,
+      "saved": 0,
+      "trueDps": 287.22759081599946,
+      "foundDps": 287.22759081599946,
+      "powerKept": true,
+      "valueKept": true,
+      "trueValue": 1.368961630726785,
+      "foundValue": 1.368961630726785
+    }
+  },
+  "screenedWithOneDpsMargin": 511,
+  "reversedAt400": 0,
+  "lowerCostPairwiseClaims": 21817,
+  "pairwiseReversalsAt400": 92,
+  "freshPair": {
+    "discarded": {
+      "cost": 23.8494,
+      "dps400": 263.43691424835697,
+      "changes": [
+        {
+          "slot": "Finger 1",
+          "name": "Aquamarine Ring of the Hierophant",
+          "suffix": null,
+          "id": 10000331
+        },
+        {
+          "slot": "Finger 2",
+          "name": "Jungle Ring of the Tiger",
+          "suffix": null,
+          "id": 10022723
+        },
+        {
+          "slot": "Main Hand",
+          "name": "Serathil",
+          "suffix": null,
+          "id": 13015
+        }
+      ]
+    },
+    "cheaper": {
+      "cost": 20.17,
+      "dps400": 262.3677059825793,
+      "changes": [
+        {
+          "slot": "Head",
+          "name": "Commander's Helm of the Tiger",
+          "suffix": null,
+          "id": 10009803
+        },
+        {
+          "slot": "Finger 1",
+          "name": "Jasper Link of the Tiger",
+          "suffix": null,
+          "id": 10007743
+        },
+        {
+          "slot": "Main Hand",
+          "name": "Serathil",
+          "suffix": null,
+          "id": 13015
+        }
+      ]
+    },
+    "predictedGap": -1.423270524213251,
+    "seed": 220000,
+    "iterations": 3000,
+    "simulatedGap": -1.2941366102660654,
+    "ci95": 0.7237397135412061
+  }
+}

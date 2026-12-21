@@ -1,0 +1,3166 @@
+{
+  "mode": "neck-v3-endpoint-native",
+  "sourceRef": "working-tree",
+  "workerURL": "http://127.0.0.1:58993",
+  "fixtureFile": "prepared-neck100-v3-lvl90.json",
+  "budgetCopper": 1000000,
+  "selectedSlots": [
+    "NECK"
+  ],
+  "scope": "Actual Runner start/search/full task/assembly/exact enhancement/Jobs/SearchStore with real recorded public profile, realm auction and commodity snapshots; local-record ownership/armory/catalog/reference/market transports. No production session or live market network. Native mode calls isolated worker; replay mode returns recorded actual worker responses.",
+  "preparationMs": 756.1641809999999,
+  "fullWallMs": 134418.637122,
+  "endpoint": true,
+  "postStatus": 202,
+  "getStatus": 200,
+  "postMs": 22.96491100000003,
+  "counts": {
+    "searchWrites": 153,
+    "jobWrites": 181,
+    "assembly": 18,
+    "searchPlanning": 30,
+    "stage": 66,
+    "publications": 123,
+    "turns": 28,
+    "ownership": 28,
+    "armory": 28,
+    "market": 28,
+    "native": 69
+  },
+  "times": {
+    "searchWrites": 4567.11534599986,
+    "jobWrites": 385.19023400019614,
+    "assembly": 81.91971300003934,
+    "searchPlanning": 28213.13375399998,
+    "stage": 97936.38918800009
+  },
+  "serialization": {
+    "calls": 334,
+    "bytes": 168597460,
+    "ms": 1645.0522069999583
+  },
+  "sharedHashes": {
+    "auctionGearPlanner": "3fa28fd912d8dadec6f10d8885374ac48af86c0f8f9f550047da10efd08d8dff",
+    "auctionGearEnhancedLoadouts": "15bf3c494372eef3c8b86294fa2acff67c6a9f9c1e1a97b90a4e525d521bbef2",
+    "auctionGearEnhancementStage": "42462f7c48724bad688c45787295c0deea7802adfd0500d4a40319e15fe4e240",
+    "auctionGearEnhancementOptimizer": "ca276a2273df863eaf905ba01059ff0d3de7ff865fee4fa40860eeb5ae96357b",
+    "auctionGearPersistence": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d"
+  },
+  "elapsedMs": 133662.47294099999,
+  "status": "completed",
+  "error": null,
+  "equipmentChecked": 39,
+  "sourceHashes": {
+    "auctionGearRunner": "0b3a10e04cc1ab14a60aef14dc9752bdf8e488b401237eded5e42cac681fe9cd",
+    "auctionGearExhaustiveEnhancements": "ea71039451aa4aa85e74e17f5061f6c806e9921a05e1cf7b4fdba323f29da9c9",
+    "auctionGearSearchStore": "162e89effb8431bc9a030c193e6971e3731ac5697f050f27f9baea636ac42a4f",
+    "auctionGearJobs": "fb7a6657fc4f621e9ca291e39e05f8a57091d21ea6674b5daf4f89c5382cee1d",
+    "auctionGearBackground": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12"
+  },
+  "coverage": {
+    "affordableLots": 2706,
+    "matchedLots": 38,
+    "itemsTotal": 742,
+    "itemsScanned": 742,
+    "itemsDetailed": 226,
+    "supportedModifierLots": 2702,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 15,
+    "variantsRejected": 11,
+    "referenceItemsVerified": 11,
+    "referenceItemsRejected": 9,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 6,
+    "eligibilityUnverifiedItems": 0,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "options": 38,
+  "defaultCompareScenarios": [],
+  "nativePrecision": [
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    },
+    {
+      "actionListMode": "native"
+    }
+  ],
+  "transportTrace": [
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 173.14193600000044,
+      "recordedMs": 173.11906400000044,
+      "workerTiming": "queue;dur=0.002, native;dur=147.088"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2753.175444,
+      "recordedMs": 2753.164252,
+      "workerTiming": "queue;dur=0.003, native;dur=2730.111"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2913.1699259999996,
+      "recordedMs": 2913.162351,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2886.441"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2613.9771759999994,
+      "recordedMs": 2613.9668119999997,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            13668,
+            13900
+          ],
+          "contextId": 133,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 89
+            },
+            {
+              "type": 28,
+              "value": 3321
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2586.989"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 174.34728800000084,
+      "recordedMs": 174.34108799999922,
+      "workerTiming": "queue;dur=0.002, native;dur=165.324"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2577.843489000001,
+      "recordedMs": 2577.8344020000004,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115990,
+          "bonusIds": [
+            300
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2524.007"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2655.4577019999997,
+      "recordedMs": 2655.443326999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115991,
+          "bonusIds": [
+            184
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2606.673"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2588.1275430000005,
+      "recordedMs": 2588.120582999998,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115991,
+          "bonusIds": [
+            188
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.006, native;dur=2548.149"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2680.0512150000013,
+      "recordedMs": 2680.0440560000006,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 115991,
+          "bonusIds": [
+            108
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1218
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2631.522"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 142.2289039999996,
+      "recordedMs": 142.22026499999993,
+      "workerTiming": "queue;dur=0.002, native;dur=137.237"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 203.8576979999998,
+      "recordedMs": 203.84741700000086,
+      "workerTiming": "queue;dur=0.002, native;dur=196.393"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2932.8381059999992,
+      "recordedMs": 2932.8358499999995,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 90905,
+          "bonusIds": [
+            1688
+          ],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 860
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2906.610"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 208.2437119999995,
+      "recordedMs": 208.24047200000132,
+      "workerTiming": "queue;dur=0.002, native;dur=191.480"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 122.73499400000219,
+      "recordedMs": 122.73296500000288,
+      "workerTiming": "queue;dur=0.002, native;dur=118.722"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2724.5794659999992,
+      "recordedMs": 2724.576248000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 30419,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2702.675"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2842.359990000001,
+      "recordedMs": 2842.3579759999993,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 20950,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.007, native;dur=2812.141"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2750.2785390000026,
+      "recordedMs": 2750.276105000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 21933,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.016, native;dur=2703.393"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3195.405834000001,
+      "recordedMs": 3195.4020210000017,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 31154,
+          "bonusIds": []
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3162.956"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2526.3630029999986,
+      "recordedMs": 2526.3593239999973,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 21934,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2492.514"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2546.0256590000026,
+      "recordedMs": 2546.023328000003,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 25438,
+          "bonusIds": [],
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 1418
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2517.573"
+    },
+    {
+      "path": "/v1/wow/gear/variants",
+      "ms": 132.2597280000009,
+      "recordedMs": 132.25625099999888,
+      "workerTiming": "queue;dur=0.002, native;dur=127.096"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2753.0115269999988,
+      "recordedMs": 2753.0083489999997,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2715.195"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2823.0471480000015,
+      "recordedMs": 2823.0439420000002,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2781.899"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2609.9690340000016,
+      "recordedMs": 2609.9614539999966,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240867
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2573.927"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2734.1017169999977,
+      "recordedMs": 2734.097219999996,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240869
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2686.465"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2544.2862069999974,
+      "recordedMs": 2544.280601999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240873
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2502.466"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2639.404036,
+      "recordedMs": 2639.401665000005,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240877
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2587.895"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2640.170757,
+      "recordedMs": 2640.1687109999984,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240865
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2606.565"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2669.2542629999953,
+      "recordedMs": 2669.2511689999956,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240879
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.001, native;dur=2644.083"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2664.7738219999956,
+      "recordedMs": 2664.768517999997,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240885
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2627.114"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2678.6627140000055,
+      "recordedMs": 2678.659556000006,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240861
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.001, native;dur=2648.209"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2572.7773099999977,
+      "recordedMs": 2572.7727369999993,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240881
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2528.017"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2649.6003349999955,
+      "recordedMs": 2649.598238999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240871
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2610.011"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2588.7600010000024,
+      "recordedMs": 2588.757467999996,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240875
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2555.643"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2606.002403999999,
+      "recordedMs": 2605.9999489999973,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240859
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2553.215"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2547.292626000002,
+      "recordedMs": 2547.2899240000042,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240863
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2517.703"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2574.670075000002,
+      "recordedMs": 2574.667668000002,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240883
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.001, native;dur=2537.752"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3360.225492999998,
+      "recordedMs": 3360.2225459999972,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240855
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3328.797"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3519.3220040000015,
+      "recordedMs": 3519.319577000002,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240911
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3489.557"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2493.1362630000003,
+      "recordedMs": 2493.1316519999964,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240882
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2449.022"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2543.930110999994,
+      "recordedMs": 2543.927732999997,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240968
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2522.117"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2924.5508530000006,
+      "recordedMs": 2924.545560999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240880
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2882.114"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3048.2756119999976,
+      "recordedMs": 3048.272742000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240857
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3000.281"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2472.0022709999976,
+      "recordedMs": 2471.9749239999946,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240870
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.001, native;dur=2447.904"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2517.5165600000037,
+      "recordedMs": 2517.5146959999984,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240866
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2488.864"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2447.1142899999977,
+      "recordedMs": 2447.111453999998,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 258911,
+          "bonusIds": [
+            6652,
+            13668,
+            13901
+          ],
+          "contextId": 134,
+          "modifiers": [
+            {
+              "type": 9,
+              "value": 84
+            },
+            {
+              "type": 28,
+              "value": 3322
+            }
+          ],
+          "gemIds": [
+            240872
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2417.334"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2553.787117,
+      "recordedMs": 2553.783635,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240869
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2514.226"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2622.0354839999927,
+      "recordedMs": 2622.0334379999986,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240867
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2577.596"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2890.3225200000015,
+      "recordedMs": 2890.318954000002,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240877
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=2840.243"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2913.4375080000027,
+      "recordedMs": 2913.4346249999944,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240873
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=2885.498"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2863.7498199999973,
+      "recordedMs": 2863.7454730000027,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240879
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=2804.500"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3589.020862999998,
+      "recordedMs": 3589.0173820000055,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240865
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=3521.189"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3282.98447499999,
+      "recordedMs": 3282.9768320000003,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240885
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3241.274"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3318.254296999992,
+      "recordedMs": 3318.2429719999927,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240861
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.002, native;dur=3290.897"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3302.9682449999964,
+      "recordedMs": 3302.963266999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240871
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3246.247"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3361.138242999994,
+      "recordedMs": 3361.135104000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240881
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=3305.427"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3743.226846999998,
+      "recordedMs": 3743.2240759999986,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240875
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=3634.855"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4028.7208729999984,
+      "recordedMs": 4028.7181129999954,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240859
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=3996.248"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 2692.374171999996,
+      "recordedMs": 2692.369472999999,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240863
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=2648.458"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4858.721158,
+      "recordedMs": 4858.717769999988,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 32
+            },
+            {
+              "type": 30,
+              "value": 36
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 59
+            }
+          ],
+          "gemIds": [
+            240883
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=4807.314"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5043.997060000009,
+      "recordedMs": 5043.991791000008,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240867
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=4982.862"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5336.97897299999,
+      "recordedMs": 5336.975064999991,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240869
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=5275.237"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5688.651733999999,
+      "recordedMs": 5688.64847,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240873
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=5654.983"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5821.788751999993,
+      "recordedMs": 5821.784799000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240877
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=5749.002"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4715.848861999999,
+      "recordedMs": 4715.844657000009,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240865
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=4614.535"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5332.395187999995,
+      "recordedMs": 5332.392353000003,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240879
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=5280.419"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4547.4932490000065,
+      "recordedMs": 4547.490265,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240861
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=4499.252"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 5218.379728999993,
+      "recordedMs": 5218.376204999993,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240885
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=5168.024"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4882.075281999991,
+      "recordedMs": 4882.072732999994,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240881
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.005, native;dur=4813.633"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4970.963590999992,
+      "recordedMs": 4970.960573999997,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240871
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=4933.252"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4197.67510800001,
+      "recordedMs": 4197.671633999998,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240875
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=4158.602"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4320.200941000003,
+      "recordedMs": 4320.197287999996,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240859
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.003, native;dur=4288.279"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4015.0544149999914,
+      "recordedMs": 4015.0518509999965,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240883
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=3953.671"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4513.326814,
+      "recordedMs": 4513.324668000001,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240863
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=4478.924"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 3335.7543949999963,
+      "recordedMs": 3335.750995999988,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240911
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=3288.837"
+    },
+    {
+      "path": "/v1/wow/rotation/simulations",
+      "ms": 4102.206596999997,
+      "recordedMs": 4102.203148999994,
+      "changes": [
+        {
+          "slot": "neck",
+          "itemId": 240948,
+          "bonusIds": [
+            4785,
+            12248,
+            12249,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 40
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52623
+            },
+            {
+              "type": 40,
+              "value": 3127
+            },
+            {
+              "type": 42,
+              "value": 82
+            }
+          ],
+          "gemIds": [
+            240855
+          ]
+        }
+      ],
+      "workerTiming": "queue;dur=0.004, native;dur=4071.775"
+    }
+  ],
+  "semantic": {
+    "exhaustiveComplete": true,
+    "stage": {
+      "traversal": "exhaustive",
+      "equipmentChecked": 39,
+      "complete": true,
+      "status": "ready",
+      "searchLimited": true,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "owned_equipment_preserved",
+        "no_supported_enchant",
+        "over_budget"
+      ],
+      "recommendations": [
+        {
+          "label": "exhaustive",
+          "configuration": {
+            "key": "d308c61a20ea7dc4c59a62b4cfd36cd301592e3c01c2360ba1d047051c94611f",
+            "slots": [
+              {
+                "slotType": "BACK",
+                "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "CHEST",
+                "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FEET",
+                "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "FINGER_1",
+                "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "FINGER_2",
+                "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "HANDS",
+                "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "HEAD",
+                "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "LEGS",
+                "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "MAIN_HAND",
+                "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "NECK",
+                "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+                "enchantId": 0,
+                "gemIds": [
+                  0
+                ]
+              },
+              {
+                "slotType": "OFF_HAND",
+                "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+                "enchantId": 7983,
+                "gemIds": []
+              },
+              {
+                "slotType": "SHOULDER",
+                "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TABARD",
+                "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_1",
+                "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "TRINKET_2",
+                "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WAIST",
+                "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+                "enchantId": 0,
+                "gemIds": []
+              },
+              {
+                "slotType": "WRIST",
+                "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+                "enchantId": 0,
+                "gemIds": []
+              }
+            ],
+            "consumables": [],
+            "itemsCopper": 0,
+            "totalCopper": 0,
+            "fullyEnhanced": true,
+            "status": "priced",
+            "sourceUpdatedAt": "2026-11-18T21:23:38Z"
+          },
+          "simulation": {
+            "dps": 180267.23038177157,
+            "dpsError": 236.2091667416381,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "comparison": {
+            "baselineDps": 180267.23038177157,
+            "candidateDps": 180267.23038177157,
+            "deltaDps": 0,
+            "deltaPercent": 0,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 655,
+              "marginPercent": 0.36320434094018034,
+              "significant": false
+            }
+          },
+          "optionIds": [],
+          "removedSlots": [],
+          "purchases": [],
+          "enhancementNames": {
+            "gems": {},
+            "enchants": {
+              "7983": "Enchant Weapon - Berserker's Rage"
+            }
+          },
+          "consumableNames": {}
+        }
+      ],
+      "catalogRevision": "31df27791b487e7d45273a4272c77e432bd6dbdec21c6ee1bc67ffed388d7737"
+    },
+    "comparison": {
+      "baselineDps": 180267.23038177157,
+      "candidateDps": 180267.23038177157,
+      "deltaDps": 0,
+      "deltaPercent": 0,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 655,
+        "marginPercent": 0.36320434094018034,
+        "significant": false
+      }
+    }
+  },
+  "diskFinal": true
+}

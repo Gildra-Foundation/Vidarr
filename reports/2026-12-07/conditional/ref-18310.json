@@ -1,0 +1,240 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 18310,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "c7c0b36e1429ede9622ea9191afa9917d60f89cbc24cb2d788bb8a2f12049ec2",
+      "disabled": "c7c0b36e1429ede9622ea9191afa9917d60f89cbc24cb2d788bb8a2f12049ec2",
+      "active": "82e1fa3323658907542259d31abca2d1e9551f8c8d3fc5313382732cc231eda8",
+      "removed": "c7c0b36e1429ede9622ea9191afa9917d60f89cbc24cb2d788bb8a2f12049ec2",
+      "restored": "38e804046021d23c6c843f589d19a5fb9609698442754ecc3e4075a0bc7ed10b",
+      "gain": 5.127039793499713,
+      "error": 0.008681924341990473,
+      "different": 750
+    },
+    {
+      "id": 18310,
+      "slot": "main_hand",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 944
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "disabled": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "active": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "removed": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "restored": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18310,
+      "slot": "main_hand",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 647
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "64d35b03223a3a259c49485676f29596363d78a68fb0dbcaaba5f5d1c05a4d8f",
+      "disabled": "64d35b03223a3a259c49485676f29596363d78a68fb0dbcaaba5f5d1c05a4d8f",
+      "active": "0943063e450bebe0eca9473c911c7006b3faa1b5c59d2c82bcabdfd640374c01",
+      "removed": "64d35b03223a3a259c49485676f29596363d78a68fb0dbcaaba5f5d1c05a4d8f",
+      "restored": "0943063e450bebe0eca9473c911c7006b3faa1b5c59d2c82bcabdfd640374c01",
+      "gain": 2.8136091708963766,
+      "error": 0.008756978524033848,
+      "different": 0
+    },
+    {
+      "id": 18310,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "09e7ed430b5441ec9e34bbe2d2ddd77b2448138cfa7f478354e43551578398e7",
+      "disabled": "09e7ed430b5441ec9e34bbe2d2ddd77b2448138cfa7f478354e43551578398e7",
+      "active": "d89b5f404e555edf97efe85347a90066c27f10e54b5a237dd5534016c0cbd12c",
+      "removed": "ea54c3a585bf0d2ff2b3e4187bbd89139ffba5ba003d5dc0d0b92214ab4aa698",
+      "restored": "d89b5f404e555edf97efe85347a90066c27f10e54b5a237dd5534016c0cbd12c",
+      "gain": 2.9631726177026447,
+      "error": 0.004739579928945201,
+      "different": 0
+    },
+    {
+      "id": 18310,
+      "slot": "off_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "0e7987fbec8fac94a7b244adacd9d1bc1e89ce22f80b4a6ef4a7fb0ba6ced0ff",
+      "disabled": "0e7987fbec8fac94a7b244adacd9d1bc1e89ce22f80b4a6ef4a7fb0ba6ced0ff",
+      "active": "ce3810cfa254f04666c06caf7b090686a1d6eea60480009b92823a1673e4cc58",
+      "removed": "d280a62ee3d35285b0df4ad211b8407752553b3b40c04c231d3374ea4dc1eb6a",
+      "restored": "ce3810cfa254f04666c06caf7b090686a1d6eea60480009b92823a1673e4cc58",
+      "gain": 3.085730757501759,
+      "error": 0.0050730520821404,
+      "different": 0
+    },
+    {
+      "id": 18310,
+      "slot": "main_hand",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "disabled": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "active": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "removed": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "restored": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18310,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "ff1298581a297b4e3f8d1956d1717176fea6bda61c8bd1bad4dcf62e5b050457",
+      "disabled": "ff1298581a297b4e3f8d1956d1717176fea6bda61c8bd1bad4dcf62e5b050457",
+      "active": "db3cabc300ab9c1ae707a39c4dd2be7429ef73be07e552141e12f3ad733089af",
+      "removed": "ff1298581a297b4e3f8d1956d1717176fea6bda61c8bd1bad4dcf62e5b050457",
+      "restored": "db3cabc300ab9c1ae707a39c4dd2be7429ef73be07e552141e12f3ad733089af",
+      "gain": 3.4152685298671415,
+      "error": 0.008009950898317795,
+      "different": 0
+    },
+    {
+      "id": 18310,
+      "slot": "off_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "creature": 4,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 18,
+        "15": 18
+      },
+      "inactive": "6f9400d7c9305a74032b339ebc588b5dd28f9aeeea82f58ff816335c1aa15287",
+      "disabled": "6f9400d7c9305a74032b339ebc588b5dd28f9aeeea82f58ff816335c1aa15287",
+      "active": "36ce0a5b714819603da8194b7a14fc8dd131161db1ace055e68c1192a617d666",
+      "removed": "6f9400d7c9305a74032b339ebc588b5dd28f9aeeea82f58ff816335c1aa15287",
+      "restored": "36ce0a5b714819603da8194b7a14fc8dd131161db1ace055e68c1192a617d666",
+      "gain": 3.351034666989868,
+      "error": 0.00847150502771003,
+      "different": 0
+    }
+  ]
+}

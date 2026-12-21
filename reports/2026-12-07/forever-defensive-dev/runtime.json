@@ -1,0 +1,343 @@
+[
+  [
+    "druid-balance",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "druid-balance",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "druid-balance",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "druid-balance",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "hunter-marksmanship",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "hunter-marksmanship",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "hunter-marksmanship",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "hunter-marksmanship",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "mage-fire",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "mage-fire",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "mage-fire",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "mage-fire",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "paladin-retribution",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "paladin-retribution",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "paladin-retribution",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "paladin-retribution",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "paladin-retribution",
+    13955,
+    "shoulders",
+    {
+      "defense": 7.0,
+      "armor": 658
+    }
+  ],
+  [
+    "priest-shadow",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "priest-shadow",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "priest-shadow",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "priest-shadow",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "rogue-combat",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "rogue-combat",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "rogue-combat",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "rogue-combat",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "shaman-elemental",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "shaman-elemental",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "shaman-elemental",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "shaman-elemental",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "warlock-destruction",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "warlock-destruction",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0
+    }
+  ],
+  [
+    "warlock-destruction",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "warlock-destruction",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "warrior-fury",
+    11669,
+    "finger1",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "warrior-fury",
+    11669,
+    "finger2",
+    {
+      "stamina": 10,
+      "defense": 5.0,
+      "armor": 60
+    }
+  ],
+  [
+    "warrior-fury",
+    11810,
+    "trinket1",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "warrior-fury",
+    11810,
+    "trinket2",
+    {
+      "defense": 4.0
+    }
+  ],
+  [
+    "warrior-fury",
+    13955,
+    "shoulders",
+    {
+      "defense": 7.0,
+      "armor": 658
+    }
+  ],
+  [
+    "warrior-fury",
+    18351,
+    "wrist",
+    {
+      "defense": 5.0,
+      "armor": 359
+    }
+  ]
+]

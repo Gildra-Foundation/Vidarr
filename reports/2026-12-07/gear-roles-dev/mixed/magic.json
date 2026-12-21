@@ -1,0 +1,512 @@
+{
+  "engine": "23531295509a45365c45538c209a764583879d9b",
+  "binary": "969645547806ef7b24d28b339eeaa2d17e3aa2c03972f3da5d28d53676b9304f",
+  "rows": [
+    {
+      "spec": 268,
+      "seed": 31459,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 19755.245667584044,
+        "dtpsStandardError": 58.283320192325604,
+        "deaths": 0,
+        "healing": 19515.144193703833,
+        "absorption": 6550.750475299595
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19767.760892359907,
+          "dtpsStandardError": 60.90118854913544,
+          "deaths": 0,
+          "healing": 19707.10616562894,
+          "absorption": 6587.905782739723
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19495.056518956524,
+          "dtpsStandardError": 56.93043212339765,
+          "deaths": 0,
+          "healing": 19452.451270772144,
+          "absorption": 6808.156579063362
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 20075.70597816716,
+          "dtpsStandardError": 60.021602606096344,
+          "deaths": 0,
+          "healing": 19844.029890903632,
+          "absorption": 6445.959089758177
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 739391,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 19831.622357769236,
+        "dtpsStandardError": 58.33963252556845,
+        "deaths": 0,
+        "healing": 19633.355013998866,
+        "absorption": 6493.806143474146
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19877.634410039154,
+          "dtpsStandardError": 58.73304980138385,
+          "deaths": 0,
+          "healing": 19800.7316779892,
+          "absorption": 6458.768140561854
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19556.624311740925,
+          "dtpsStandardError": 59.60032181033447,
+          "deaths": 0,
+          "healing": 19623.159936706164,
+          "absorption": 6713.2309836735585
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19997.23728160044,
+          "dtpsStandardError": 58.14116247944873,
+          "deaths": 0,
+          "healing": 19765.00027921941,
+          "absorption": 6551.378656752056
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 2471101,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 19899.19044649186,
+        "dtpsStandardError": 59.15295798055281,
+        "deaths": 0,
+        "healing": 19579.021496600897,
+        "absorption": 6415.889155031686
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19844.739328077147,
+          "dtpsStandardError": 60.54560996505033,
+          "deaths": 0,
+          "healing": 19785.926332864623,
+          "absorption": 6501.538804028599
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19423.960688051535,
+          "dtpsStandardError": 56.58886958156631,
+          "deaths": 0,
+          "healing": 19405.07871777212,
+          "absorption": 6848.7444758458005
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19959.805101297843,
+          "dtpsStandardError": 59.57227966260279,
+          "deaths": 0,
+          "healing": 19758.971223832752,
+          "absorption": 6578.224952296883
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 3241701,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 19856.703873377883,
+        "dtpsStandardError": 59.42738782613191,
+        "deaths": 0,
+        "healing": 19613.472093641052,
+        "absorption": 6479.1321660509675
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19764.06850731129,
+          "dtpsStandardError": 57.2971404903462,
+          "deaths": 0,
+          "healing": 19661.865410038925,
+          "absorption": 6568.523386091865
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19406.7000258499,
+          "dtpsStandardError": 59.20120039709994,
+          "deaths": 0,
+          "healing": 19413.271199353538,
+          "absorption": 6873.127836212489
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19885.497197919714,
+          "dtpsStandardError": 57.9120359876794,
+          "deaths": 0,
+          "healing": 19690.768673209903,
+          "absorption": 6641.5093511401465
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 5187329,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 19681.510616724252,
+        "dtpsStandardError": 56.25119478281749,
+        "deaths": 0,
+        "healing": 19440.994424915956,
+        "absorption": 6618.990693834262
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19798.244402349555,
+          "dtpsStandardError": 58.72192142259088,
+          "deaths": 0,
+          "healing": 19691.63757170485,
+          "absorption": 6540.599097437727
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 19444.571623058102,
+          "dtpsStandardError": 58.533928464640745,
+          "deaths": 0,
+          "healing": 19429.680182503966,
+          "absorption": 6835.673359982494
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 20148.549418721166,
+          "dtpsStandardError": 59.64868040554616,
+          "deaths": 0,
+          "healing": 19917.860437861404,
+          "absorption": 6406.761962726876
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 31459,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 25925.50355514021,
+        "dtpsStandardError": 21.89429051444528,
+        "deaths": 0,
+        "healing": 25618.8190698351,
+        "absorption": 0.0
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25945.275671518975,
+          "dtpsStandardError": 21.278820872497672,
+          "deaths": 0,
+          "healing": 25679.017272306915,
+          "absorption": 0.0
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25934.79313737449,
+          "dtpsStandardError": 19.46612293477374,
+          "deaths": 0,
+          "healing": 25644.20231719677,
+          "absorption": 0.0
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26057.403550016636,
+          "dtpsStandardError": 20.907573737353033,
+          "deaths": 0,
+          "healing": 25832.113590613735,
+          "absorption": 0.0
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 739391,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 25926.550160094663,
+        "dtpsStandardError": 20.959341569732317,
+        "deaths": 0,
+        "healing": 25677.062381530868,
+        "absorption": 0.0
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25987.94016646825,
+          "dtpsStandardError": 21.430132608387087,
+          "deaths": 0,
+          "healing": 25745.250084331332,
+          "absorption": 0.0
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25976.942820942146,
+          "dtpsStandardError": 20.0696190372202,
+          "deaths": 0,
+          "healing": 25680.98467206493,
+          "absorption": 0.0
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26046.41066272823,
+          "dtpsStandardError": 21.93062975179375,
+          "deaths": 0,
+          "healing": 25782.27925859294,
+          "absorption": 0.0
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 2471101,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 25985.152110762152,
+        "dtpsStandardError": 22.780811161168405,
+        "deaths": 0,
+        "healing": 25702.707013015206,
+        "absorption": 0.0
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25966.774879096152,
+          "dtpsStandardError": 20.454365279507993,
+          "deaths": 0,
+          "healing": 25719.553688215616,
+          "absorption": 0.0
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25969.475278671063,
+          "dtpsStandardError": 19.370243956326092,
+          "deaths": 0,
+          "healing": 25675.19030495806,
+          "absorption": 0.0
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26038.572777149577,
+          "dtpsStandardError": 20.898797275879332,
+          "deaths": 0,
+          "healing": 25790.11865025802,
+          "absorption": 0.0
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 3241701,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 25946.998001789856,
+        "dtpsStandardError": 21.72571225962803,
+        "deaths": 0,
+        "healing": 25683.729839252523,
+        "absorption": 0.0
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25975.08572294014,
+          "dtpsStandardError": 21.80954859079827,
+          "deaths": 0,
+          "healing": 25747.86176229546,
+          "absorption": 0.0
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25940.89311414931,
+          "dtpsStandardError": 19.393035487775194,
+          "deaths": 0,
+          "healing": 25677.24427580824,
+          "absorption": 0.0
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26012.95787052062,
+          "dtpsStandardError": 20.77414735047782,
+          "deaths": 0,
+          "healing": 25773.79087564508,
+          "absorption": 0.0
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 5187329,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 25961.897801372997,
+        "dtpsStandardError": 21.6504187078498,
+        "deaths": 0,
+        "healing": 25699.263522824873,
+        "absorption": 0.0
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25994.02329809248,
+          "dtpsStandardError": 21.337174643915795,
+          "deaths": 0,
+          "healing": 25733.501023217952,
+          "absorption": 0.0
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 25956.149904849157,
+          "dtpsStandardError": 20.61396327828739,
+          "deaths": 0,
+          "healing": 25682.389825013484,
+          "absorption": 0.0
+        },
+        "159327": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 26060.28758304476,
+          "dtpsStandardError": 21.074863694243888,
+          "deaths": 0,
+          "healing": 25842.283406478942,
+          "absorption": 0.0
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "spec": 268,
+      "item": 251135,
+      "delta": 5.634915637954691,
+      "margin": 103.04246890769468,
+      "verdict": "uncertain",
+      "individual": [
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    {
+      "spec": 268,
+      "item": 251153,
+      "delta": -339.4719588580592,
+      "margin": 102.10359608586423,
+      "verdict": "lower",
+      "individual": [
+        "lower",
+        "lower",
+        "lower",
+        "lower",
+        "lower"
+      ]
+    },
+    {
+      "spec": 268,
+      "item": 159327,
+      "delta": 208.50440315180822,
+      "margin": 102.87665830853277,
+      "verdict": "higher",
+      "individual": [
+        "higher",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "higher"
+      ]
+    },
+    {
+      "spec": 581,
+      "item": 251135,
+      "delta": 24.599621791225218,
+      "margin": 37.75828935300226,
+      "verdict": "uncertain",
+      "individual": [
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    {
+      "spec": 581,
+      "item": 251153,
+      "delta": 6.430525365256472,
+      "margin": 36.46275873870853,
+      "verdict": "uncertain",
+      "individual": [
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    {
+      "spec": 581,
+      "item": 159327,
+      "delta": 93.9061628599884,
+      "margin": 37.63091812660453,
+      "verdict": "higher",
+      "individual": [
+        "higher",
+        "higher",
+        "uncertain",
+        "uncertain",
+        "higher"
+      ]
+    }
+  ]
+}

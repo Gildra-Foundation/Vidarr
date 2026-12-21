@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "1d08781f810716e61ee92efef247993301f08a6d",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 901.9778931612437,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 274425
+        },
+        "name": "White Obsidian Wand",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "uldaman",
+            "kind": "dungeon",
+            "zone": "Uldaman",
+            "zoneId": 1337,
+            "boss": "Obsidian Sentinel",
+            "npcId": 7023,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 906.5428617365723,
+    "gain": 4.564968575328521,
+    "gainPerGold": null,
+    "gainStandardError": 0.008997099399718902
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "uldaman"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2"
+}

@@ -1,0 +1,44 @@
+{
+  "commit": "6683940a0",
+  "character": "[redacted]",
+  "engine": "18428cd",
+  "budgetGold": 10000,
+  "scope": "The physical finalist score cache only. Every original logical finalist key, receipt and ordering is preserved. Fixed Eyes rank on each certified worn prismatic ring; one explicit purchased gem in socket 0.",
+  "primitiveStudy": {
+    "engineRuns": 20,
+    "matchedPairs": 9,
+    "checked": [
+      "DPS mean",
+      "standard error",
+      "events processed",
+      "instrumented full sample and event hashes"
+    ],
+    "negativeControl": "The same gear with no Eyes and with each enchant rank yields three different scores."
+  },
+  "marketSlice": {
+    "twoRingsWithEyesAndFixedOtherFourteenAxes": {
+      "physicalReceipts": 6400,
+      "distinctEffectsWithBothRanks": 1156
+    },
+    "publicRegression": {
+      "logicalRequests": 12,
+      "nativeCallsWithBaseline": {
+        "parent": 14,
+        "physical": 10
+      },
+      "checks": {
+        "picks": true,
+        "objectives": true,
+        "finalistRecheck": true,
+        "trace": true,
+        "reqs": true
+      },
+      "elapsedSecondsObserved": {
+        "before": 75.584181304,
+        "after": 34.798039102999994
+      },
+      "timingLimit": "Sequential windows on different worker loads. Counts are reproducible. These times do not estimate the whole market."
+    }
+  },
+  "rawEvidence": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/owned-eagle-gems.do57WPoE"
+}

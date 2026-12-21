@@ -1,0 +1,761 @@
+{
+  "commit": "e077dc70a6a6f322186d557fd189334f28ce2c06",
+  "parent": "f808fe21e",
+  "deployed": "3183dbd325",
+  "scope": "Frozen EU Eversong, 16 selected slots, 10,000 gold and two pinned cores for each cold endpoint run. Finite markets retain one real shoulder auction and the dated commodity ladders for three to five scrolls. Runs used disjoint pairs of cores on a shared host. Fixed seeds 31459 and 4862137 on the finite controls.",
+  "rule": "Ten direct head/shoulder or head/boot enchant exchanges have identical native level-90 integer stat totals. Verified bare armor, unrestricted slot-exclusive stocked purchases and strictly lower total copper only. Same-price offers remain in the search. No existing checkpoint adopts the new traversal.",
+  "census": {
+    "beforePriorFuryFilter": {
+      "feasible": 40131,
+      "exclusions": 5544,
+      "retained": 34587,
+      "exactTotals": 34587
+    },
+    "afterPriorFuryFilter": {
+      "feasible": 19845,
+      "exclusions": 2772,
+      "retained": 17073,
+      "exactTotals": 17073
+    }
+  },
+  "censusScope": "All affordable combinations of the archived worn head, shoulders, chest, feet and legs within the projected direct-enchant catalog. Zero denotes a confirmed bare original. Both figures count physical purchase configurations. They are not actual native call savings and do not represent all slots or the whole market.",
+  "native": {
+    "profiles": 80,
+    "equivalentPairs": 40,
+    "characters": [
+      "Fury",
+      "Fire"
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "compared": [
+      "native sum of the two item stat vectors",
+      "mean DPS",
+      "DPS standard error",
+      "combat event count"
+    ],
+    "negativeControl": [
+      {
+        "iterations": 100,
+        "staminaThreshold": 44440.5,
+        "dps": [
+          11075.022555058704,
+          11075.022555058704,
+          28966.814064289432
+        ]
+      },
+      {
+        "iterations": 750,
+        "staminaThreshold": 44440.5,
+        "dps": [
+          11041.006135728225,
+          11041.006135728225,
+          28795.743241637516
+        ]
+      }
+    ]
+  },
+  "finite": {
+    "head-and-shoulders": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 28.199,
+            "processes": 11,
+            "profiles": 15,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 12
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 3,
+              "unlistedIds": 0
+            }
+          },
+          "parent": {
+            "seconds": 21.391,
+            "processes": 8,
+            "profiles": 11,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 8
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 3,
+              "unlistedIds": 0
+            }
+          },
+          "candidate": {
+            "seconds": 21.842,
+            "processes": 8,
+            "profiles": 10,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 7
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 3,
+              "unlistedIds": 0
+            }
+          }
+        },
+        "objectives": [
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180267.23038177157,
+            "standardError": 236.2091667416381
+          },
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180267.23038177157,
+            "standardError": 236.2091667416381
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 27.051,
+            "processes": 11,
+            "profiles": 15,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 12
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 3,
+              "unlistedIds": 0
+            }
+          },
+          "parent": {
+            "seconds": 20.256,
+            "processes": 8,
+            "profiles": 11,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 8
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 3,
+              "unlistedIds": 0
+            }
+          },
+          "candidate": {
+            "seconds": 24.043,
+            "processes": 8,
+            "profiles": 10,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 7
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 3,
+              "unlistedIds": 0
+            }
+          }
+        },
+        "objectives": [
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180373.08095612383,
+            "standardError": 237.10109708865798
+          },
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180373.08095612383,
+            "standardError": 237.10109708865798
+          }
+        ]
+      }
+    },
+    "head-and-boots": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 68.535,
+            "processes": 13,
+            "profiles": 21,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 18
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 4,
+              "unlistedIds": 0
+            }
+          },
+          "parent": {
+            "seconds": 30.456,
+            "processes": 9,
+            "profiles": 9,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 6
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 4,
+              "unlistedIds": 0
+            }
+          },
+          "candidate": {
+            "seconds": 31.302,
+            "processes": 9,
+            "profiles": 9,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 6
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 4,
+              "unlistedIds": 0
+            }
+          }
+        },
+        "objectives": [
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180267.23038177157,
+            "standardError": 236.2091667416381
+          },
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180267.23038177157,
+            "standardError": 236.2091667416381
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 43.242,
+            "processes": 13,
+            "profiles": 21,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 18
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 4,
+              "unlistedIds": 0
+            }
+          },
+          "parent": {
+            "seconds": 29.41,
+            "processes": 9,
+            "profiles": 9,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 6
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 4,
+              "unlistedIds": 0
+            }
+          },
+          "candidate": {
+            "seconds": 25.943,
+            "processes": 9,
+            "profiles": 9,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 6
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 4,
+              "unlistedIds": 0
+            }
+          }
+        },
+        "objectives": [
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180373.08095612383,
+            "standardError": 237.10109708865798
+          },
+          {
+            "key": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+            "physicalLots": [],
+            "spendCopper": 0,
+            "consumables": [],
+            "mean": 180373.08095612383,
+            "standardError": 237.10109708865798
+          }
+        ]
+      }
+    },
+    "head-shoulder-chest": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 125.522,
+            "processes": 20,
+            "profiles": 39,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 36
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 2,
+              "pricedIds": 10,
+              "unlistedIds": 0
+            }
+          },
+          "parent": {
+            "seconds": 70.774,
+            "processes": 14,
+            "profiles": 25,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 22
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 5,
+              "unlistedIds": 0
+            }
+          },
+          "candidate": {
+            "seconds": 73.181,
+            "processes": 13,
+            "profiles": 24,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 21
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 2,
+              "pricedIds": 10,
+              "unlistedIds": 0
+            }
+          }
+        },
+        "objectives": [
+          {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "physicalLots": [],
+            "spendCopper": 1289900,
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "mean": 181764.9027548871,
+            "standardError": 238.0906654970198
+          },
+          {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "physicalLots": [],
+            "spendCopper": 1289900,
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "mean": 181764.9027548871,
+            "standardError": 238.0906654970198
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 90.66,
+            "processes": 20,
+            "profiles": 39,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 36
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 2,
+              "pricedIds": 10,
+              "unlistedIds": 0
+            }
+          },
+          "parent": {
+            "seconds": 71.539,
+            "processes": 14,
+            "profiles": 25,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 22
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 5,
+              "unlistedIds": 0
+            }
+          },
+          "candidate": {
+            "seconds": 54.574,
+            "processes": 13,
+            "profiles": 24,
+            "networkMeasurements": {
+              "auction-candidate": 2,
+              "auction-finalist": 21
+            },
+            "quoted": {
+              "marketSource": "2026-11-18T21:23:38Z",
+              "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+              "matched": true,
+              "requests": 1,
+              "pricedIds": 5,
+              "unlistedIds": 0
+            }
+          }
+        },
+        "objectives": [
+          {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "physicalLots": [],
+            "spendCopper": 1289900,
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "mean": 181872.18083166753,
+            "standardError": 238.99332670005506
+          },
+          {
+            "key": "f9d537cd998542d21b72d635cb67a1ac2cc144de8158d99d1d1888e643693841",
+            "physicalLots": [],
+            "spendCopper": 1289900,
+            "consumables": [
+              {
+                "itemId": 243946,
+                "kind": "enchant",
+                "quantity": 1,
+                "quotedCopper": 1289900,
+                "levels": [
+                  {
+                    "unitCopper": 1289900,
+                    "quantity": 1
+                  }
+                ],
+                "missingQuantity": 0
+              }
+            ],
+            "mean": 181872.18083166753,
+            "standardError": 238.99332670005506
+          }
+        ]
+      }
+    }
+  },
+  "full": {
+    "equipment": {
+      "seconds": 180.018238332,
+      "statusAtDeadline": "running",
+      "progress": {
+        "phase": "simulating",
+        "completed": 51,
+        "total": 393
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 94
+      },
+      "finalistsWithZeroAuctionGearChanges": 0,
+      "stageWallSeconds": {
+        "ownership": 0.004,
+        "armory": 0.001,
+        "market": 0.247,
+        "equippedPresentation": 0.003,
+        "equippedCatalog": 0.003,
+        "catalog": 0.004,
+        "details": 0.283,
+        "references": 0.06,
+        "search": 3.657,
+        "checkpoint": 3.396,
+        "variants": 17.459,
+        "assembly": 151.016
+      }
+    },
+    "enhanced": {
+      "seconds": 180.084911497,
+      "statusAtDeadline": "running",
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 68
+      },
+      "finalistsWithZeroAuctionGearChanges": 68,
+      "stageWallSeconds": {
+        "ownership": 0.004,
+        "armory": 0.001,
+        "market": 0.178,
+        "equippedPresentation": 0.002,
+        "equippedCatalog": 0.002,
+        "catalog": 0.002,
+        "details": 0.258,
+        "references": 0.06,
+        "search": 2.458,
+        "checkpoint": 3.647,
+        "variants": 17.219,
+        "assembly": 0.881,
+        "enhancements": 152.516
+      }
+    }
+  },
+  "enhancedPrefix": {
+    "profiles": 68,
+    "onlyOwned": 68,
+    "enchants": {
+      "CHEST": {
+        "7956": 8,
+        "7984": 8,
+        "7957": 8,
+        "8012": 8,
+        "8013": 7,
+        "7985": 7,
+        "7986": 7,
+        "7987": 7,
+        "0": 8
+      },
+      "FEET": {
+        "7962": 27,
+        "7963": 23,
+        "0": 18
+      },
+      "FINGER_1": {
+        "7964": 27,
+        "8022": 27,
+        "7994": 14
+      },
+      "HEAD": {
+        "8014": 68
+      },
+      "LEGS": {
+        "7938": 68
+      },
+      "MAIN_HAND": {
+        "8008": 68
+      },
+      "SHOULDER": {
+        "7970": 68
+      }
+    }
+  },
+  "metTarget": false,
+  "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/armor-price-exchanges.NjqiBM",
+  "recordedArmorBranchSkips": {
+    "candidate-enh-31459": [
+      [
+        [
+          "exhaustiveEnhancementState"
+        ],
+        {
+          "peak": {
+            "branches": "2",
+            "configurations": "2"
+          }
+        }
+      ]
+    ],
+    "boots/candidate-enh-31459": [
+      [
+        [
+          "exhaustiveEnhancementState"
+        ],
+        {
+          "peak": {
+            "branches": "2",
+            "configurations": "2"
+          }
+        }
+      ]
+    ],
+    "strength/candidate-enh-31459": [
+      [
+        [
+          "exhaustiveEnhancementState"
+        ],
+        {
+          "peak": {
+            "branches": "2",
+            "configurations": "6"
+          }
+        }
+      ]
+    ],
+    "armor-final-enhanced": [
+      [
+        [
+          "exhaustiveEnhancementState",
+          "stage",
+          "checkpoints",
+          "f6cc2017e312b62a0980b5b00b830c10d03b05dfb98bfef0aeb79ba4d8d9237b"
+        ],
+        {
+          "branches": "2",
+          "configurations": "18"
+        }
+      ]
+    ]
+  },
+  "recordedArmorBranchSkipsNote": "Durable cursor counts include all assignments below a proven suffix. Some assignments shared native scores under earlier filters.",
+  "equipmentPrefix": {
+    "finalistStarts": 94,
+    "singleFinger1": 94,
+    "distinctItemIds": 86
+  }
+}

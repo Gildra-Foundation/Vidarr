@@ -1,0 +1,6 @@
+e52872757 Player Reconcile every native slot attempt and reject altered baseline, faction and DEV evidence
+6678d7a3a Player Block empty native baselines that duplicate equipped items or synthesize damage
+c1e8b23c8 Player Replay eleven real DEV searches for the final three slots with explicit empty baseline controls
+48f78a47b Player Verify Horde-only Uldaman placements on faction-compatible Orc equipment
+3dafeb306 Player Audit three remaining Forever slots against equipped native states and separate stat probes
+3b39ac31d Player Build a separate ForeverSims diagnostic binary to inspect effective slots in combat

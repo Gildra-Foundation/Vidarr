@@ -1,0 +1,14 @@
+{
+  "control": {
+    "seconds": 39.172479626,
+    "nativeProfiles": 240,
+    "nativeCalls": 34
+  },
+  "candidate": {
+    "seconds": 20.152191648,
+    "nativeProfiles": 132,
+    "nativeCalls": 34
+  },
+  "exactResults": 240,
+  "slots": 12
+}

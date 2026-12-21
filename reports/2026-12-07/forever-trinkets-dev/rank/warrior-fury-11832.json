@@ -1,0 +1,43 @@
+{
+  "spec": "warrior-fury",
+  "base": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+  "baseline": 415.14469479542953,
+  "rows": [
+    {
+      "id": 11810,
+      "dps": 415.14469479542953,
+      "sha": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "id": 11815,
+      "dps": 421.58175257734325,
+      "sha": "b28a2590d1d4fa091ad8891ba5195abde1681d3931b727b2fcbdd31f3f6d6f8b",
+      "dpsPerUnit": 6.43705778191372,
+      "standardError": 0.8431359218212491,
+      "identicalFights": 0
+    },
+    {
+      "id": 11819,
+      "dps": 415.14469479542953,
+      "sha": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "id": 11832,
+      "dps": 415.14469479542953,
+      "sha": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    }
+  ],
+  "rejected": [
+    22321
+  ],
+  "winner": 11815
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "profileSha256": null,
+    "seed": null,
+    "dps": 180267.23038177157,
+    "dpsMeanStdDev": 236.2091667416381,
+    "iterations": 750
+  },
+  {
+    "profileSha256": null,
+    "seed": 19791119,
+    "dps": 180397.08660969307,
+    "dpsMeanStdDev": 118.88085497946982,
+    "iterations": 3000
+  },
+  {
+    "profileSha256": null,
+    "seed": 4862137,
+    "dps": 180228.45600044637,
+    "dpsMeanStdDev": 118.22616188637485,
+    "iterations": 3000
+  }
+]

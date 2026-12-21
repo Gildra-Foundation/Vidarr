@@ -1,0 +1,241 @@
+{
+  "audits": [
+    {
+      "name": "frontier-third",
+      "seed": 31459,
+      "matchedGroups": 2,
+      "receipts": 392,
+      "pruned": 376,
+      "dominancePairs": 16351,
+      "reversals": 0,
+      "equalVectorReversals": 0,
+      "losingBudgetBreakpoints": 0,
+      "maxDpsLost": 0,
+      "worstPair": null,
+      "requestedSeed": 4862137,
+      "seedSource": "SimC deterministic profileset reset"
+    },
+    {
+      "name": "frontier-radiance",
+      "seed": 31459,
+      "matchedGroups": 2,
+      "receipts": 297,
+      "pruned": 281,
+      "dominancePairs": 10269,
+      "reversals": 1,
+      "equalVectorReversals": 0,
+      "losingBudgetBreakpoints": 0,
+      "maxDpsLost": 0,
+      "worstPair": {
+        "group": [
+          53,
+          62
+        ],
+        "lower": [
+          153,
+          96065000,
+          [
+            67,
+            18,
+            3,
+            204
+          ],
+          85565.61442826585,
+          343.19102024973415
+        ],
+        "higher": [
+          285,
+          85245200,
+          [
+            68,
+            18,
+            5,
+            204
+          ],
+          85535.64715845503,
+          294.9054424768418
+        ],
+        "delta": 29.967269810818834
+      },
+      "requestedSeed": 4862137,
+      "seedSource": "SimC deterministic profileset reset"
+    },
+    {
+      "name": "frontier-symbiosis",
+      "seed": 31459,
+      "matchedGroups": 2,
+      "receipts": 297,
+      "pruned": 281,
+      "dominancePairs": 10269,
+      "reversals": 0,
+      "equalVectorReversals": 0,
+      "losingBudgetBreakpoints": 0,
+      "maxDpsLost": 0,
+      "worstPair": null,
+      "requestedSeed": 4862137,
+      "seedSource": "SimC deterministic profileset reset"
+    }
+  ],
+  "isolated": [
+    {
+      "engine": "stock",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 4862137,
+      "iterations": 100,
+      "mean": 85224.45388774807,
+      "se": 322.5163483268923
+    },
+    {
+      "engine": "stock",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 4862137,
+      "iterations": 100,
+      "mean": 85786.63429659451,
+      "se": 307.3248353440241
+    },
+    {
+      "engine": "stock",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 4862137,
+      "iterations": 750,
+      "mean": 85700.39744158588,
+      "se": 118.65499532720939
+    },
+    {
+      "engine": "stock",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 4862137,
+      "iterations": 750,
+      "mean": 85964.7426576309,
+      "se": 116.5929974385985
+    },
+    {
+      "engine": "stock",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 31459,
+      "iterations": 100,
+      "mean": 85565.61442826585,
+      "se": 343.19102024973415
+    },
+    {
+      "engine": "stock",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 31459,
+      "iterations": 100,
+      "mean": 85535.64715845503,
+      "se": 294.9054424768418
+    },
+    {
+      "engine": "stock",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 31459,
+      "iterations": 750,
+      "mean": 85600.6384034549,
+      "se": 122.88888994988035
+    },
+    {
+      "engine": "stock",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 31459,
+      "iterations": 750,
+      "mean": 85737.03570340037,
+      "se": 119.61318254253025
+    },
+    {
+      "engine": "candidate",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 4862137,
+      "iterations": 100,
+      "mean": 13129.23910155192,
+      "se": 56.68558349011776
+    },
+    {
+      "engine": "candidate",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 4862137,
+      "iterations": 100,
+      "mean": 13176.93726326713,
+      "se": 56.921318567268756
+    },
+    {
+      "engine": "candidate",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 4862137,
+      "iterations": 750,
+      "mean": 13159.927951294081,
+      "se": 19.28118767412275
+    },
+    {
+      "engine": "candidate",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 4862137,
+      "iterations": 750,
+      "mean": 13179.986570115549,
+      "se": 19.730789914171154
+    },
+    {
+      "engine": "candidate",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 31459,
+      "iterations": 100,
+      "mean": 13145.111390029377,
+      "se": 56.534997890307686
+    },
+    {
+      "engine": "candidate",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 31459,
+      "iterations": 100,
+      "mean": 13182.176138187431,
+      "se": 56.674028743090574
+    },
+    {
+      "engine": "candidate",
+      "side": "lower",
+      "originalIndex": 235,
+      "cost": 96065000,
+      "seed": 31459,
+      "iterations": 750,
+      "mean": 13122.675900872797,
+      "se": 19.54063914622
+    },
+    {
+      "engine": "candidate",
+      "side": "higher",
+      "originalIndex": 379,
+      "cost": 85245200,
+      "seed": 31459,
+      "iterations": 750,
+      "mean": 13194.980202005974,
+      "se": 18.766765795713756
+    }
+  ]
+}

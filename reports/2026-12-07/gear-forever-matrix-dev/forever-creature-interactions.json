@@ -1,0 +1,122 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "item": 11628,
+      "noPetOverride": false,
+      "neutral": false,
+      "different": 750,
+      "gap": 0.05386189069543692,
+      "error": 0.0002563990670557313,
+      "scores": {
+        "active": "fc6958a57f80d1eb2a86612963c09246367e953cdff75aba6188b1898721de6f",
+        "removed": "8531aff36e3b728ad81eafc862fe72ef5f6f2da3883f57e7537778c6979bbfb9",
+        "restored": "7e2e8087bddf85ba7d019965512efaba28a912e1c8d61edb0b3094c6473ac53e"
+      },
+      "dps": {
+        "active": 1092.7978820924156,
+        "removed": 1089.1965857747268,
+        "restored": 1092.8517439831112
+      }
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "item": 11628,
+      "noPetOverride": false,
+      "neutral": true,
+      "different": 0,
+      "gap": 0.0,
+      "error": 0.0,
+      "scores": {
+        "active": "ece3e8b47fbd1e1ed93e8c10fbd829176badd20781ffc3283dc0d1d9fddced00",
+        "removed": "89b6e13c361f97bcc92cdcc9cf6b8d51be8d931388633ca3eed29a1e25368806",
+        "restored": "ece3e8b47fbd1e1ed93e8c10fbd829176badd20781ffc3283dc0d1d9fddced00"
+      },
+      "dps": {
+        "active": 1083.6772686013226,
+        "removed": 1080.0759722836337,
+        "restored": 1083.6772686013226
+      }
+    },
+    {
+      "spec": "warlock-destruction",
+      "item": 2169,
+      "noPetOverride": false,
+      "neutral": false,
+      "different": 750,
+      "gap": 0.2557290001973013,
+      "error": 0.0007474184022657591,
+      "scores": {
+        "active": "b77a6f4be60cfc16794fefc7862eb150ea1cadb35c0fda54fd3f5e63c3505e0b",
+        "removed": "323451301a1741ff03c9f767b856dd9287ca502a3740b4726daa19956210fadd",
+        "restored": "2ad678ce38e11cc240f74e3b32034aaf58bfbcf69d039ce9e34b91d2751f791f"
+      },
+      "dps": {
+        "active": 812.7251425415079,
+        "removed": 806.1604321556908,
+        "restored": 812.9808715417051
+      }
+    },
+    {
+      "spec": "warlock-destruction",
+      "item": 2169,
+      "noPetOverride": false,
+      "neutral": true,
+      "different": 750,
+      "gap": 0.12556299962958048,
+      "error": 0.00027246489762536194,
+      "scores": {
+        "active": "6a0d18ea286392c6475c5a64bdf5dd07288b7332b15ff446e5124c41ceb5d231",
+        "removed": "2c46e81dd61f88b76e912feadbaca784f60fae210f1110b3f8123c7847126bfa",
+        "restored": "74511519a02d52fd6f37a77a5847fc0140b4014931181fec0d150a68abfec02e"
+      },
+      "dps": {
+        "active": 804.3222040604145,
+        "removed": 797.7574936745975,
+        "restored": 804.447767060044
+      }
+    },
+    {
+      "spec": "warlock-destruction",
+      "item": 2169,
+      "noPetOverride": true,
+      "neutral": false,
+      "different": 750,
+      "gap": 0.12910002561169176,
+      "error": 0.0006973890453978015,
+      "scores": {
+        "active": "86ca68b2d94e1314726293e28fc8f42a4e3edec9d51f4a06d7b1684e4ce2d3ef",
+        "removed": "35ec1670276b05943a30a702b7411b7910b299f9d9246275e1a6e128310ccb1e",
+        "restored": "2ba36f2f39d10cb2aac1cbc0e7036c261844030cc90eecb7b14fa1217c09ebdb"
+      },
+      "dps": {
+        "active": 751.4640067091815,
+        "removed": 744.8993342018672,
+        "restored": 751.5931067347932
+      }
+    },
+    {
+      "spec": "warlock-destruction",
+      "item": 2169,
+      "noPetOverride": true,
+      "neutral": true,
+      "different": 0,
+      "gap": 0.0,
+      "error": 0.0,
+      "scores": {
+        "active": "57e1e8ae4cd3b2d05abf4a40ab9475121b59185446f47f93ac66577102a84dee",
+        "removed": "5f639ded1746555132cbd2fda7115dc582d737b66881be814f2097c4104acfcb",
+        "restored": "57e1e8ae4cd3b2d05abf4a40ab9475121b59185446f47f93ac66577102a84dee"
+      },
+      "dps": {
+        "active": 743.1298828335833,
+        "removed": 736.565210326269,
+        "restored": 743.1298828335833
+      }
+    }
+  ]
+}

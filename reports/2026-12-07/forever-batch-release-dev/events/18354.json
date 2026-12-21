@@ -1,0 +1,73 @@
+{
+  "id": 18354,
+  "spec": "warlock-destruction",
+  "slot": "trinket2",
+  "index": 13,
+  "item": "85433fb20b58e91a0e0ca2710f7109ff83531b8d73127c231878c8333f859a5b",
+  "request": "bfb7ebb905cadbad0cf4222c48a1e39427092c81fa63e690576bdb3822bc9140",
+  "primary": "d2175fb73c84a3ce50633f2cb745f8f8fd6cae590cafe6308226a5b227862aeb",
+  "stripped": "d2175fb73c84a3ce50633f2cb745f8f8fd6cae590cafe6308226a5b227862aeb",
+  "events": {
+    "complete": 56476,
+    "harmful": 46789,
+    "pets": [
+      0,
+      0,
+      63.060702661668415,
+      0
+    ],
+    "taken": 750
+  },
+  "native": {
+    "spec": "warlock-destruction",
+    "id": 18354,
+    "slot": "trinket2",
+    "item": "85433fb20b58e91a0e0ca2710f7109ff83531b8d73127c231878c8333f859a5b",
+    "row": "31278170c702e387d475e2ab5eac303487e1c40fb75d98510b457b7f09a6fa67",
+    "trial": "9eca78b0a418d70c02cd575138f13382811c4df8bbe4d2dad4311002104da5b7",
+    "after": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+    "restored": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+    "observed": "75c3b51600af6371338fcd7dd478f770ea067464dac12b3fde824979580e58aa",
+    "weak": null,
+    "starts": 750,
+    "attempts": 0,
+    "dps": 290.54118776255405,
+    "actions": {
+      "Conflagrate": [
+        4500.0,
+        4316.0,
+        2995100.377410569
+      ],
+      "Immolate": [
+        5471.0,
+        29705.0,
+        5225523.234160253
+      ],
+      "Incinerate": [
+        23787.0,
+        22279.0,
+        14854475.230524097
+      ],
+      "Life Tap": [
+        9178.0,
+        0.0,
+        0.0
+      ],
+      "Shadowburn": [
+        1498.0,
+        1433.0,
+        911807.3482560549
+      ],
+      "Succubus - Lash of Pain": [
+        7493.0,
+        6276.0,
+        696524.3999999984
+      ],
+      "Succubus - Melee": [
+        44960.0,
+        38571.0,
+        1465276.3082788405
+      ]
+    }
+  }
+}

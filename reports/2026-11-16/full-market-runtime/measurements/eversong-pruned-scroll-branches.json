@@ -1,0 +1,1547 @@
+{
+  "scope": "Eversong test with the original 18 Nov lot 1208914440 and synchronized commodity ladders. Missing item-reference metadata was taken from the next saved catalog. Removed the original chest to exercise profitable purchases. Two pinned cores. Joint slice offers four direct ring scrolls in addition to seven chest scrolls. Native fights include baseline and independent precision.",
+  "runs": {
+    "ref3": {
+      "ms": 16606.286076999997,
+      "nativeFights": 8,
+      "workerCpuSeconds": 15.194859000000001,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [],
+          "copper": 113000,
+          "mean": 164838.4374496945,
+          "error": 228.15253584739764,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ]
+          ],
+          "copper": 154000,
+          "mean": 165020.45543574044,
+          "error": 228.37749721220231,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ]
+          ],
+          "copper": 292300,
+          "mean": 164929.37776107152,
+          "error": 228.267596597321,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ]
+    },
+    "trial3": {
+      "ms": 15893.510121999998,
+      "nativeFights": 8,
+      "workerCpuSeconds": 14.355597999999999,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [],
+          "copper": 113000,
+          "mean": 164838.4374496945,
+          "error": 228.15253584739764,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ]
+          ],
+          "copper": 154000,
+          "mean": 165020.45543574044,
+          "error": 228.37749721220231,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ]
+          ],
+          "copper": 292300,
+          "mean": 164929.37776107152,
+          "error": 228.267596597321,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ]
+    },
+    "trial4": {
+      "ms": 15154.124875,
+      "nativeFights": 8,
+      "workerCpuSeconds": 13.809073999999999,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [],
+          "copper": 113000,
+          "mean": 164838.4374496945,
+          "error": 228.15253584739764,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ]
+          ],
+          "copper": 154000,
+          "mean": 165020.45543574044,
+          "error": 228.37749721220231,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ]
+          ],
+          "copper": 292300,
+          "mean": 164929.37776107152,
+          "error": 228.267596597321,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ]
+    },
+    "ref4": {
+      "ms": 14270.270814,
+      "nativeFights": 8,
+      "workerCpuSeconds": 13.008468999999998,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [],
+          "copper": 113000,
+          "mean": 164838.4374496945,
+          "error": 228.15253584739764,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ]
+          ],
+          "copper": 154000,
+          "mean": 165020.45543574044,
+          "error": 228.37749721220231,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ]
+          ],
+          "copper": 292300,
+          "mean": 164929.37776107152,
+          "error": 228.267596597321,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ]
+    },
+    "refjoint": {
+      "ms": 41708.369237,
+      "nativeFights": 80,
+      "workerCpuSeconds": 54.42212700000001,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          200
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ]
+    },
+    "trialjoint": {
+      "ms": 37524.714219,
+      "nativeFights": 82,
+      "workerCpuSeconds": 50.146539,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ]
+    },
+    "trialjoint2": {
+      "ms": 33670.117523,
+      "nativeFights": 82,
+      "workerCpuSeconds": 44.69436800000001,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 13920.759452000002,
+      "peakActiveFinalistRequests": 1
+    },
+    "refjoint2": {
+      "ms": 33837.853588000005,
+      "nativeFights": 80,
+      "workerCpuSeconds": 44.833999,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          200
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 13964.278839999999,
+      "peakActiveFinalistRequests": 1
+    },
+    "finaljoint1": {
+      "ms": 48381.858209,
+      "nativeFights": 65,
+      "workerCpuSeconds": 47.809176,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 16395.011278000005,
+      "peakActiveFinalistRequests": 1
+    },
+    "finaljoint2": {
+      "ms": 40279.861443,
+      "nativeFights": 65,
+      "workerCpuSeconds": 45.742583,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 18924.485710999998,
+      "peakActiveFinalistRequests": 1
+    },
+    "refclean1": {
+      "ms": 35575.415999,
+      "nativeFights": 80,
+      "workerCpuSeconds": 46.422487999999994,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          200
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 15995.932232,
+      "peakActiveFinalistRequests": 1
+    },
+    "cleana": {
+      "ms": 42550.462961000005,
+      "nativeFights": 65,
+      "workerCpuSeconds": 51.729974999999996,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 12772.022086999998,
+      "peakActiveFinalistRequests": 2
+    },
+    "cleanb": {
+      "ms": 28695.155416,
+      "nativeFights": 65,
+      "workerCpuSeconds": 44.32884699999999,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 9395.858912,
+      "peakActiveFinalistRequests": 2
+    },
+    "refclean2": {
+      "ms": 38307.087788,
+      "nativeFights": 80,
+      "workerCpuSeconds": 50.879413,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          200
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 14933.006186999999,
+      "peakActiveFinalistRequests": 1
+    },
+    "cleanc": {
+      "ms": 28861.997989,
+      "nativeFights": 65,
+      "workerCpuSeconds": 44.711439999999996,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 8419.813652,
+      "peakActiveFinalistRequests": 2
+    },
+    "refclean3": {
+      "ms": 34423.847433999996,
+      "nativeFights": 80,
+      "workerCpuSeconds": 45.953109999999995,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          200
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 14562.916534999997,
+      "peakActiveFinalistRequests": 1
+    },
+    "refclean4": {
+      "ms": 36099.998577,
+      "nativeFights": 80,
+      "workerCpuSeconds": 47.261118999999994,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          200
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 15716.992423,
+      "peakActiveFinalistRequests": 1
+    },
+    "cleand": {
+      "ms": 38551.371769000005,
+      "nativeFights": 65,
+      "workerCpuSeconds": 57.99200699999999,
+      "domains": [
+        [
+          0,
+          25
+        ],
+        [
+          113000,
+          75
+        ]
+      ],
+      "winners": [
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 116000,
+          "mean": 165846.17045064393,
+          "error": 218.57878228494639,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [],
+          "consumables": [
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 3000,
+          "mean": 159379.2203129856,
+          "error": 205.4174102690528,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              74708,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 157000,
+          "mean": 166029.2673185736,
+          "error": 218.79070797738035,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208914440
+          ],
+          "consumables": [
+            [
+              52744,
+              1
+            ],
+            [
+              243984,
+              2
+            ]
+          ],
+          "copper": 295300,
+          "mean": 165937.6000816149,
+          "error": 218.69271529158328,
+          "baseline": 158035.22648959662,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 15920.287129999997,
+      "peakActiveFinalistRequests": 2
+    }
+  },
+  "nativeFinalistRechecks": [
+    {
+      "label": "cleand",
+      "seed": 31459,
+      "mean": 166029.2673185736,
+      "error": 218.79070797738035,
+      "source": "9826913e6b68f15b1ce4701ac754d01770f61e5b517e7437ab5b371083017eb5"
+    },
+    {
+      "label": "cleand",
+      "seed": 4862137,
+      "mean": 165596.1559778916,
+      "error": 232.13703111203318,
+      "source": "9826913e6b68f15b1ce4701ac754d01770f61e5b517e7437ab5b371083017eb5"
+    },
+    {
+      "label": "cleand",
+      "seed": 31459,
+      "mean": 165846.17045064393,
+      "error": 218.57878228494639,
+      "source": "be35aaafff7e221928b5eb8a2139e6c823a12f34f40be39f0630b589a36fb59c"
+    },
+    {
+      "label": "cleand",
+      "seed": 4862137,
+      "mean": 165413.3684251007,
+      "error": 231.9088170878279,
+      "source": "be35aaafff7e221928b5eb8a2139e6c823a12f34f40be39f0630b589a36fb59c"
+    },
+    {
+      "label": "cleand",
+      "seed": 31459,
+      "mean": 165937.6000816149,
+      "error": 218.69271529158328,
+      "source": "73a868da733dace2d184dc438d9eb4b4e6e15796bfb0b310f74ffc4492386a4e"
+    },
+    {
+      "label": "cleand",
+      "seed": 4862137,
+      "mean": 165504.65445285576,
+      "error": 232.03040805716915,
+      "source": "73a868da733dace2d184dc438d9eb4b4e6e15796bfb0b310f74ffc4492386a4e"
+    },
+    {
+      "label": "cleand",
+      "seed": 31459,
+      "mean": 159379.2203129856,
+      "error": 205.4174102690528,
+      "source": "de9ba866ae607439af7ac23cb21ee47a30e5c9fb87b023694381d1925b087dbc"
+    },
+    {
+      "label": "cleand",
+      "seed": 4862137,
+      "mean": 159375.37452103937,
+      "error": 209.35413675809696,
+      "source": "de9ba866ae607439af7ac23cb21ee47a30e5c9fb87b023694381d1925b087dbc"
+    },
+    {
+      "label": "cleand",
+      "seed": 31459,
+      "mean": 158035.22648959662,
+      "error": 200.66126224628243,
+      "source": "a1ceebcce4993ae2d07754374b816f092aabd1dafe6ff414286fc425282da32c"
+    },
+    {
+      "label": "cleand",
+      "seed": 4862137,
+      "mean": 158297.11853996516,
+      "error": 215.98691652484976,
+      "source": "a1ceebcce4993ae2d07754374b816f092aabd1dafe6ff414286fc425282da32c"
+    }
+  ],
+  "fullMarket": {
+    "status": "running",
+    "seconds": 120.180434552,
+    "nativeFights": 357,
+    "coverage": {
+      "affordableLots": 14970,
+      "matchedLots": 493,
+      "itemsTotal": 4729,
+      "itemsScanned": 4729,
+      "itemsDetailed": 4707,
+      "supportedModifierLots": 14596,
+      "unsupportedModifierLots": 0,
+      "variantsPending": 0,
+      "variantsResolved": 287,
+      "variantsRejected": 1909,
+      "referenceItemsVerified": 178,
+      "referenceItemsRejected": 1177,
+      "catalogItemsMissing": 0,
+      "catalogUnmatchedItemIds": 22,
+      "eligibilityUnverifiedItems": 17,
+      "discoveryComplete": false,
+      "dataComplete": false
+    }
+  }
+}

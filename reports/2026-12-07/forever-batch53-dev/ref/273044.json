@@ -1,0 +1,27 @@
+{
+  "id": 273044,
+  "spec": "mage-fire",
+  "index": 4,
+  "slot": "chest",
+  "item": "0ec143ca5c0c54f21ffe824b5cd895e101cea9367e0092fdd1763e66a8f2bc49",
+  "request": "ca50cbcc5da1cf9087b55fc2f40be120253dfae40e9c5f572f8c2ac75ec901ce",
+  "sources": [
+    [
+      "city-of-dalaran",
+      246016
+    ]
+  ],
+  "effects": [
+    12685
+  ],
+  "samples": 750,
+  "primary": "e559e4d5678e6c38628e82df82717d4f53bd0ad2bfeac8bb745985472056486c",
+  "stripped": "e559e4d5678e6c38628e82df82717d4f53bd0ad2bfeac8bb745985472056486c",
+  "primaryDps": 551.674081397358,
+  "hits": 56271,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

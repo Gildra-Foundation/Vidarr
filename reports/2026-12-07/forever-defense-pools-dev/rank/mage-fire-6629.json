@@ -1,0 +1,33 @@
+{
+  "spec": "mage-fire",
+  "base": "821111d742c04242ac6dc59923a1346d38b54550bb3ea6705271e11e3c9dc799",
+  "baseline": 572.3810186740111,
+  "rows": [
+    {
+      "id": 6449,
+      "dps": 572.3810186740111,
+      "sha": "821111d742c04242ac6dc59923a1346d38b54550bb3ea6705271e11e3c9dc799",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "id": 6629,
+      "dps": 572.3810186740111,
+      "sha": "821111d742c04242ac6dc59923a1346d38b54550bb3ea6705271e11e3c9dc799",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "id": 273084,
+      "dps": 572.3810186740111,
+      "sha": "821111d742c04242ac6dc59923a1346d38b54550bb3ea6705271e11e3c9dc799",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    }
+  ],
+  "rejected": [],
+  "winner": null
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Same frozen pair receipts, both ring slots emptied in starting gear. Full 100-iteration native oracle, independent 750-iteration control of recommendation finalists. One representative per distinct complete pair stat vector within the largest ranked group. Fixed other slots.",
+  "summary": {
+    "seed": 31459,
+    "iterations": 100,
+    "base": [
+      157509.31239401727,
+      550.3555447614217
+    ],
+    "vectors": 788,
+    "nativeScreened": 271,
+    "cornerNativeSimulations": 1,
+    "bounds": 102,
+    "discardedBranches": 32,
+    "unscored": 517,
+    "seconds": 115.84348699380644,
+    "conditional": {
+      "best": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedDps": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedValue": [
+        1206253357,
+        1205788365
+      ]
+    },
+    "stock": {
+      "best": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedDps": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedValue": [
+        1206253357,
+        1205788365
+      ]
+    },
+    "exhaustiveMeansWithPositiveSignificance": 22,
+    "minimumBoundSlack": 9.999581379815936e-06,
+    "checkedTreeNodes": 255,
+    "overlappingStockScoreMaxError": 0.0,
+    "validatedScreen": true,
+    "precisionNormal": {
+      "best": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedDps": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedValue": [
+        1206253357,
+        1205788365
+      ]
+    },
+    "precisionConditional": {
+      "best": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedDps": [
+        1206253357,
+        1205788365
+      ],
+      "confirmedValue": [
+        1206253357,
+        1205788365
+      ]
+    },
+    "precisionMatched": true,
+    "precision": [
+      {
+        "lots": [],
+        "cost": 0,
+        "gold": 157387.24398567207,
+        "se": 203.41910988037964
+      },
+      {
+        "lots": [
+          1206253357,
+          1205788365
+        ],
+        "cost": 13015300,
+        "gold": 159535.5287605225,
+        "se": 206.0825911665081
+      }
+    ]
+  }
+}

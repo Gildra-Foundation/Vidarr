@@ -1,0 +1,8 @@
+{
+  "batchedProfiles": 435,
+  "distinctGemIDs": 80,
+  "uniqueInputs": 435,
+  "afterMatchingEnchantColorDescription": 434,
+  "afterMatchingEnchantOnly": 434,
+  "scope": "Owned gems in batches only. Ignores gem name and ID observations by equipped effects. Potential reuse only."
+}

@@ -1,0 +1,100 @@
+{
+  "runs": {
+    "control1": {
+      "wallSeconds": 61.371717770000004,
+      "workerCpuSeconds": 99.86120200000002,
+      "requests": 105,
+      "scores": 399,
+      "native": null
+    },
+    "mixed1": {
+      "wallSeconds": 55.72859249,
+      "workerCpuSeconds": 94.50084399999997,
+      "requests": 37,
+      "scores": 399,
+      "native": null
+    },
+    "mixed2": {
+      "wallSeconds": 55.749117973,
+      "workerCpuSeconds": 93.72054499999999,
+      "requests": 37,
+      "scores": 399,
+      "native": null
+    },
+    "control2": {
+      "wallSeconds": 70.09832476300001,
+      "workerCpuSeconds": 111.72458299999998,
+      "requests": 105,
+      "scores": 399,
+      "native": null
+    },
+    "profile-head": {
+      "wallSeconds": 69.99091474199999,
+      "workerCpuSeconds": 111.82728699999998,
+      "requests": 105,
+      "scores": 399,
+      "native": {
+        "1": {
+          "processes": 7,
+          "profilesIncludingPrimary": 7,
+          "sumProcessWallSeconds": 2.4572663998696953
+        },
+        "100": {
+          "processes": 103,
+          "profilesIncludingPrimary": 397,
+          "sumProcessWallSeconds": 108.55950029240921,
+          "elapsed_cpu_seconds": 80.57508408600002,
+          "init_time_seconds": 9.389232894000001,
+          "analyze_time_seconds": 0.06720260799999997,
+          "total_events_processed": 100727297
+        },
+        "750": {
+          "processes": 2,
+          "profilesIncludingPrimary": 2,
+          "sumProcessWallSeconds": 3.0972374831326306,
+          "elapsed_cpu_seconds": 2.7188452080000003,
+          "init_time_seconds": 0.044478916,
+          "analyze_time_seconds": 0.00089467,
+          "total_events_processed": 3844846
+        }
+      }
+    },
+    "profile-mixed": {
+      "wallSeconds": 61.064320346,
+      "workerCpuSeconds": 101.99062199999999,
+      "requests": 37,
+      "scores": 399,
+      "native": {
+        "1": {
+          "processes": 7,
+          "profilesIncludingPrimary": 7,
+          "sumProcessWallSeconds": 1.5391696200240403
+        },
+        "100": {
+          "processes": 35,
+          "profilesIncludingPrimary": 413,
+          "sumProcessWallSeconds": 101.67164969374426,
+          "elapsed_cpu_seconds": 81.80556242300003,
+          "init_time_seconds": 9.242327963,
+          "analyze_time_seconds": 0.067567563,
+          "total_events_processed": 104818737
+        },
+        "750": {
+          "processes": 2,
+          "profilesIncludingPrimary": 2,
+          "sumProcessWallSeconds": 2.9577009468339384,
+          "elapsed_cpu_seconds": 2.5664066410000004,
+          "init_time_seconds": 0.042917358,
+          "analyze_time_seconds": 0.001042644,
+          "total_events_processed": 3844846
+        }
+      }
+    }
+  },
+  "budgetCopper": 215200,
+  "slots": 16,
+  "validCombinations": 397,
+  "allMeasurementsExact": true,
+  "leadersAndPurchasesExact": true,
+  "uninstrumentedWallReductionPct": 15.206758653768437
+}

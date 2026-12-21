@@ -1,0 +1,1986 @@
+{
+  "market": "EU Eversong 2026-11-18T21:23:38Z, frozen complete HTTP auction source, 16 selected slots, 10000 gold, 2 CPUs per request",
+  "commits": {
+    "candidate": "770194718",
+    "parent": "4b292931c",
+    "deployed": "3183dbd325"
+  },
+  "certificate": "Both pinned programs [13668,13729] and [13668,13900] add one prismatic socket, execute one certified native level curve, and have only ignored operations besides that. Require the same base ring, resolved level, 46 integer stats, equip constraints, verified unchanged socket and no effects. Full bare procurement still enforces quantities and physical receipt ordering. For enhanced scoring preserve every physical purchase, edition of the score key, actual currency quote and tie. Reuse score only for otherwise equal inputs with an audited prismatic gem/direct ring enchant (or a bare slot) on level-90 certified host.",
+  "census": {
+    "scope": "Eligible options admitted at the frozen discovery checkpoint. Histogram counts all in-budget, equip-compatible continuations under implemented substitutions. Unknown catalog eligibility is outside this count.",
+    "eligibleBefore": 462968050,
+    "eligibleAfter": 459448420,
+    "eligibleRemoved": 3519630,
+    "grossBefore": "6238814400",
+    "grossAfter": "6148724400",
+    "ringPurchaseChoicesBefore": 9283,
+    "ringPurchaseChoicesAfter": 9158,
+    "strictlyPreferredSameCostWitnesses": {
+      "direct": 119,
+      "certifiedReorientation": 6
+    },
+    "remainingSlotsUnchanged": true
+  },
+  "nativeOracle": {
+    "binary": "deployed 3183dbd325",
+    "physicalProfiles": 96,
+    "matchedPairs": 32,
+    "distinctNegativeControls": 32,
+    "fields": [
+      "mean DPS",
+      "DPS standard error",
+      "total events processed"
+    ],
+    "specs": [
+      "Eversong Fury",
+      "MID2 Fire Mage"
+    ],
+    "seeds": [
+      31459,
+      4862137
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "gemItem": 130219,
+    "enchantId": 7994,
+    "rows": [
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170727.6477128773,
+        "se": 674.3772049384285,
+        "events": 423595,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170727.6477128773,
+        "se": 674.3772049384285,
+        "events": 423595,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 173706.9875452632,
+        "se": 591.8428271687934,
+        "events": 425929,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 171678.874827453,
+        "se": 590.6630386894285,
+        "events": 423447,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 171678.874827453,
+        "se": 590.6630386894285,
+        "events": 423447,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 174853.26119237806,
+        "se": 639.4702653495954,
+        "events": 425937,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170968.61970832312,
+        "se": 653.9849392619429,
+        "events": 423379,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170968.61970832312,
+        "se": 653.9849392619429,
+        "events": 423379,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 174361.90762053596,
+        "se": 597.9593820946125,
+        "events": 427116,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 172370.13800612095,
+        "se": 644.9854072738698,
+        "events": 424433,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 172370.13800612095,
+        "se": 644.9854072738698,
+        "events": 424433,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 175276.52381426145,
+        "se": 661.9753029835379,
+        "events": 427176,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 173203.926809179,
+        "se": 549.8009616714495,
+        "events": 429902,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 173203.926809179,
+        "se": 549.8009616714495,
+        "events": 429902,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 178369.92430170573,
+        "se": 679.0573892922155,
+        "events": 433759,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 174154.88534587927,
+        "se": 639.5000275655481,
+        "events": 430767,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 174154.88534587927,
+        "se": 639.5000275655481,
+        "events": 430767,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 178344.11966843953,
+        "se": 640.8971638144367,
+        "events": 433950,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 172811.89735054018,
+        "se": 562.8544659094784,
+        "events": 429680,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 172811.89735054018,
+        "se": 562.8544659094784,
+        "events": 429680,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 177367.45933773302,
+        "se": 652.3523975904315,
+        "events": 433464,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 174241.85254622903,
+        "se": 626.1380613205985,
+        "events": 430493,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 174241.85254622903,
+        "se": 626.1380613205985,
+        "events": 430493,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 178153.6454533959,
+        "se": 576.6502374329674,
+        "events": 433740,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 234992.6386217813,
+        "se": 1206.787205356685,
+        "events": 547048,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 234992.6386217813,
+        "se": 1206.787205356685,
+        "events": 547048,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 243097.25102202414,
+        "se": 1033.9165958734495,
+        "events": 554660,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236015.25456242086,
+        "se": 1258.5075856722879,
+        "events": 552898,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236015.25456242086,
+        "se": 1258.5075856722879,
+        "events": 552898,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 242108.11946159124,
+        "se": 1194.0122796138753,
+        "events": 555536,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236405.15030297096,
+        "se": 1165.947236609597,
+        "events": 552546,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236405.15030297096,
+        "se": 1165.947236609597,
+        "events": 552546,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 240950.03959143563,
+        "se": 1220.9427445758774,
+        "events": 554483,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236977.36537892837,
+        "se": 1022.5152693348751,
+        "events": 550438,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236977.36537892837,
+        "se": 1022.5152693348751,
+        "events": 550438,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 241434.8467157089,
+        "se": 1170.2568448701072,
+        "events": 555076,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236128.25707919302,
+        "se": 1265.091212551391,
+        "events": 555882,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236128.25707919302,
+        "se": 1265.091212551391,
+        "events": 555882,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 241205.6411328729,
+        "se": 1457.3811563188403,
+        "events": 553784,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 238544.71173224357,
+        "se": 1137.971581752601,
+        "events": 555000,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 238544.71173224357,
+        "se": 1137.971581752601,
+        "events": 555000,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 240969.73296554183,
+        "se": 1180.803619593902,
+        "events": 557055,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236836.0273888973,
+        "se": 1164.7580925965076,
+        "events": 552705,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236836.0273888973,
+        "se": 1164.7580925965076,
+        "events": 552705,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 240687.67923320306,
+        "se": 1121.131045291596,
+        "events": 551980,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 100,
+        "seed": 31459,
+        "dps": 235641.53995541134,
+        "se": 1219.8010777004295,
+        "events": 552621,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 100,
+        "seed": 31459,
+        "dps": 235641.53995541134,
+        "se": 1219.8010777004295,
+        "events": 552621,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 100,
+        "seed": 31459,
+        "dps": 241228.20021395138,
+        "se": 1168.7209368700546,
+        "events": 553471,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171300.17949917828,
+        "se": 235.69210549493013,
+        "events": 3179484,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171300.17949917828,
+        "se": 235.69210549493013,
+        "events": 3179484,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173942.81607954646,
+        "se": 226.83240526293528,
+        "events": 3193135,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171476.8545904634,
+        "se": 223.4722002969496,
+        "events": 3178882,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171476.8545904634,
+        "se": 223.4722002969496,
+        "events": 3178882,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 175246.78525749527,
+        "se": 232.26663817169512,
+        "events": 3197195,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170912.34401463962,
+        "se": 222.35578943087327,
+        "events": 3179218,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170912.34401463962,
+        "se": 222.35578943087327,
+        "events": 3179218,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 174950.9977318424,
+        "se": 225.59409092910602,
+        "events": 3197860,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171791.00061775374,
+        "se": 223.3505146331468,
+        "events": 3180839,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171791.00061775374,
+        "se": 223.3505146331468,
+        "events": 3180839,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 175377.3224743966,
+        "se": 234.89286393130126,
+        "events": 3198529,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173705.11590490027,
+        "se": 227.26527304660215,
+        "events": 3230444,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173705.11590490027,
+        "se": 227.26527304660215,
+        "events": 3230444,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 177640.4595326237,
+        "se": 240.06952697357377,
+        "events": 3250743,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173748.49124452306,
+        "se": 232.12247578559854,
+        "events": 3222419,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173748.49124452306,
+        "se": 232.12247578559854,
+        "events": 3222419,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 178201.23614180577,
+        "se": 231.72551984255398,
+        "events": 3249497,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173987.73525148674,
+        "se": 221.268342379926,
+        "events": 3230620,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 173987.73525148674,
+        "se": 221.268342379926,
+        "events": 3230620,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 177234.48434748585,
+        "se": 223.01672515962295,
+        "events": 3247614,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 174015.0536156166,
+        "se": 227.93707413733088,
+        "events": 3222394,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 174015.0536156166,
+        "se": 227.93707413733088,
+        "events": 3222394,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 178018.50692033663,
+        "se": 232.02076131163528,
+        "events": 3250066,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236290.75240504328,
+        "se": 419.9255907670612,
+        "events": 4134128,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236290.75240504328,
+        "se": 419.9255907670612,
+        "events": 4134128,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 240503.65749079466,
+        "se": 431.6702558214306,
+        "events": 4155841,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 237116.62621721745,
+        "se": 431.29568246373145,
+        "events": 4123292,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 237116.62621721745,
+        "se": 431.29568246373145,
+        "events": 4123292,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 241096.01455586034,
+        "se": 429.10217567680496,
+        "events": 4146599,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236659.29556471348,
+        "se": 429.83862650659563,
+        "events": 4126022,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236659.29556471348,
+        "se": 429.83862650659563,
+        "events": 4126022,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 240697.94039787955,
+        "se": 422.01105812053396,
+        "events": 4152370,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236435.18034852107,
+        "se": 426.39318088022236,
+        "events": 4118168,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236435.18034852107,
+        "se": 426.39318088022236,
+        "events": 4118168,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 240906.56603747414,
+        "se": 438.23605616364983,
+        "events": 4151690,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236863.4973767969,
+        "se": 442.1091247188885,
+        "events": 4147817,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236863.4973767969,
+        "se": 442.1091247188885,
+        "events": 4147817,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 240789.06329459875,
+        "se": 442.0817516432855,
+        "events": 4186284,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236640.7017053119,
+        "se": 396.62402606332256,
+        "events": 4146857,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236640.7017053119,
+        "se": 396.62402606332256,
+        "events": 4146857,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 0,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 241697.8637478755,
+        "se": 435.38850231046604,
+        "events": 4175995,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 237157.6318333655,
+        "se": 435.19440802251233,
+        "events": 4148825,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 237157.6318333655,
+        "se": 435.19440802251233,
+        "events": 4148825,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 0,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 240128.02218385407,
+        "se": 434.9832369739485,
+        "events": 4178089,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,source=local,drop_level=90,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236807.83524962014,
+        "se": 420.8946264034329,
+        "events": 4151977,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3321"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 2,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236807.83524962014,
+        "se": 420.8946264034329,
+        "events": 4151977,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13729,gem_id=130219,enchant_id=7994,source=local,drop_level=82,content_tuning=3087"
+      },
+      {
+        "ench": 7994,
+        "gem": 130219,
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 3,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 241400.22088720626,
+        "se": 440.9418045448623,
+        "events": 4181116,
+        "encoded": "gildra_candidate,id=258910,bonus_id=13668/13900,gem_id=130219,enchant_id=7994,source=local,drop_level=90,content_tuning=3321"
+      }
+    ]
+  },
+  "finiteLocalEndpointScope": {
+    "equipment": "3 frozen ring lots in 2 initially empty ring slots",
+    "enhanced": "2 frozen rings in one initially empty selected slot with archived scroll and gem prices",
+    "timings": "Paired settings, 2 cores per run, shared host; physical profile counts are the deterministic comparison."
+  },
+  "finite": {
+    "equipment": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 48.297424043,
+            "physicalProfiles": 21,
+            "nativeCombatProcesses": 11,
+            "procurementDomain": "16"
+          },
+          "parent": {
+            "seconds": 59.273311805000006,
+            "physicalProfiles": 19,
+            "nativeCombatProcesses": 10,
+            "procurementDomain": "16"
+          },
+          "candidate": {
+            "seconds": 27.910327878999997,
+            "physicalProfiles": 13,
+            "nativeCombatProcesses": 9,
+            "procurementDomain": "9"
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ],
+              [
+                1208562878,
+                "FINGER_2"
+              ]
+            ],
+            "cost": 62000000,
+            "comparison": {
+              "baselineDps": 157544.75483217876,
+              "candidateDps": 168212.62506758628,
+              "deltaDps": 10667.870235407521,
+              "deltaPercent": 6.771326818700659,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 595,
+                "marginPercent": 0.3775333752966537,
+                "significant": true
+              }
+            }
+          },
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ]
+            ],
+            "cost": 2000000,
+            "comparison": {
+              "baselineDps": 157544.75483217876,
+              "candidateDps": 164614.6729894561,
+              "deltaDps": 7069.918157277338,
+              "deltaPercent": 4.487561750188649,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 582,
+                "marginPercent": 0.3689820777340957,
+                "significant": true
+              }
+            }
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 53.269121862,
+            "physicalProfiles": 21,
+            "nativeCombatProcesses": 11,
+            "procurementDomain": "16"
+          },
+          "parent": {
+            "seconds": 44.51263629900001,
+            "physicalProfiles": 19,
+            "nativeCombatProcesses": 10,
+            "procurementDomain": "16"
+          },
+          "candidate": {
+            "seconds": 26.070882699000002,
+            "physicalProfiles": 13,
+            "nativeCombatProcesses": 9,
+            "procurementDomain": "9"
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ],
+              [
+                1208562878,
+                "FINGER_2"
+              ]
+            ],
+            "cost": 62000000,
+            "comparison": {
+              "baselineDps": 157387.24398567207,
+              "candidateDps": 168509.02072713178,
+              "deltaDps": 11121.776741459704,
+              "deltaPercent": 7.066504539892818,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 572,
+                "marginPercent": 0.363411651053731,
+                "significant": true
+              }
+            }
+          },
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ]
+            ],
+            "cost": 2000000,
+            "comparison": {
+              "baselineDps": 157387.24398567207,
+              "candidateDps": 164717.5028032932,
+              "deltaDps": 7330.258817621128,
+              "deltaPercent": 4.657466915354618,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 583,
+                "marginPercent": 0.37014717744824,
+                "significant": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "enhanced": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 26.913226526,
+            "physicalProfiles": 13,
+            "nativeCombatProcesses": 11,
+            "procurementDomain": "3"
+          },
+          "parent": {
+            "seconds": 26.774047516000003,
+            "physicalProfiles": 13,
+            "nativeCombatProcesses": 11,
+            "procurementDomain": "3"
+          },
+          "candidate": {
+            "seconds": 22.580406328,
+            "physicalProfiles": 8,
+            "nativeCombatProcesses": 7,
+            "procurementDomain": "3"
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              "1208562878:FINGER_1:auction:96f96e902b9ce81da814bb17ec3070e3"
+            ],
+            "key": "0ddfd9c3391a58775164ac2a87e2f74a3b8da89b7b8d293af6be284b5f1b8770",
+            "cost": 60001500,
+            "combat": {
+              "dps": 161211.84625395588,
+              "dpsError": 212.66562452090682,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          },
+          {
+            "lots": [
+              "1208562878:FINGER_1:auction:96f96e902b9ce81da814bb17ec3070e3"
+            ],
+            "key": "0ddfd9c3391a58775164ac2a87e2f74a3b8da89b7b8d293af6be284b5f1b8770",
+            "cost": 60001500,
+            "combat": {
+              "dps": 161211.84625395588,
+              "dpsError": 212.66562452090682,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 24.429754705,
+            "physicalProfiles": 13,
+            "nativeCombatProcesses": 11,
+            "procurementDomain": "3"
+          },
+          "parent": {
+            "seconds": 20.686547585,
+            "physicalProfiles": 13,
+            "nativeCombatProcesses": 11,
+            "procurementDomain": "3"
+          },
+          "candidate": {
+            "seconds": 22.850836647,
+            "physicalProfiles": 8,
+            "nativeCombatProcesses": 7,
+            "procurementDomain": "3"
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              "1208562878:FINGER_1:auction:96f96e902b9ce81da814bb17ec3070e3"
+            ],
+            "key": "0ddfd9c3391a58775164ac2a87e2f74a3b8da89b7b8d293af6be284b5f1b8770",
+            "cost": 60001500,
+            "combat": {
+              "dps": 161538.72571470705,
+              "dpsError": 211.1642326678187,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          },
+          {
+            "lots": [
+              "1208562878:FINGER_1:auction:96f96e902b9ce81da814bb17ec3070e3"
+            ],
+            "key": "0ddfd9c3391a58775164ac2a87e2f74a3b8da89b7b8d293af6be284b5f1b8770",
+            "cost": 60001500,
+            "combat": {
+              "dps": 161538.72571470705,
+              "dpsError": 211.1642326678187,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "fullMarketDeadlines": {
+    "equipment": {
+      "statusAtCutoff": "running",
+      "seconds": 180.092243495,
+      "progress": {
+        "phase": "simulating",
+        "completed": 50,
+        "total": 395
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 73
+      },
+      "coverageAtCutoff": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "stageWallSeconds": {
+        "ownership": 0.003751678999998603,
+        "armory": 0.000906612999994195,
+        "market": 0.29255820899997614,
+        "equippedPresentation": 0.002896216000000095,
+        "equippedCatalog": 0.002683773000000201,
+        "catalog": 0.003984260999995968,
+        "details": 0.5570008830000065,
+        "references": 0.08870156300001872,
+        "search": 4.047976076999977,
+        "checkpoint": 6.693654619999957,
+        "variants": 25.733459603000007,
+        "assembly": 136.91140901100002
+      }
+    },
+    "enhanced": {
+      "statusAtCutoff": "running",
+      "seconds": 180.052489283,
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 72
+      },
+      "coverageAtCutoff": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "stageWallSeconds": {
+        "ownership": 0.0024524690000016563,
+        "armory": 0.0006598759999810682,
+        "market": 0.16659672199998796,
+        "equippedPresentation": 0.0029776309999997464,
+        "equippedCatalog": 0.0027000269999998636,
+        "catalog": 0.0021201170000122145,
+        "details": 0.26298176399999923,
+        "references": 0.058082601000001885,
+        "search": 3.0445117960000188,
+        "checkpoint": 4.572790997000006,
+        "variants": 19.24781556400001,
+        "assembly": 0.8159923990000061,
+        "enhancements": 148.30495080300003
+      }
+    }
+  },
+  "fullMarketAccepted": false,
+  "nextNeckInvestigation": {
+    "enabled": false,
+    "individuallyEligible": [
+      {
+        "lot": 1207422159,
+        "item": 115991,
+        "feasible": 5243102
+      },
+      {
+        "lot": 1207743241,
+        "item": 83794,
+        "feasible": 5200301
+      }
+    ],
+    "nativeExamples": [
+      {
+        "item": 115991,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 108,
+        "n": 100,
+        "seed": 31459,
+        "dps": 169264.13797182275,
+        "se": 666.4634765649138,
+        "events": 420583,
+        "encoded": "gildra_candidate,id=115991,bonus_id=108,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 188,
+        "n": 100,
+        "seed": 31459,
+        "dps": 169264.13797182275,
+        "se": 666.4634765649138,
+        "events": 420583,
+        "encoded": "gildra_candidate,id=115991,bonus_id=188,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 100,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170371.18466782305,
+        "se": 630.7864635664457,
+        "events": 420853,
+        "encoded": "gildra_candidate,id=115991,bonus_id=100,source=local,content_tuning=1218"
+      },
+      {
+        "item": 83794,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 1677,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170371.18466782305,
+        "se": 630.7864635664457,
+        "events": 420853,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1677,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 1678,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170371.18466782305,
+        "se": 630.7864635664457,
+        "events": 420853,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1678,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 1676,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170342.17544176016,
+        "se": 630.6790590945286,
+        "events": 420853,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1676,source=local,content_tuning=860"
+      },
+      {
+        "item": 115991,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 108,
+        "n": 100,
+        "seed": 31459,
+        "dps": 235730.5877845805,
+        "se": 1052.555726081179,
+        "events": 554438,
+        "encoded": "gildra_candidate,id=115991,bonus_id=108,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 188,
+        "n": 100,
+        "seed": 31459,
+        "dps": 235730.5877845805,
+        "se": 1052.555726081179,
+        "events": 554438,
+        "encoded": "gildra_candidate,id=115991,bonus_id=188,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 100,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236183.70213149037,
+        "se": 1172.500498602116,
+        "events": 554480,
+        "encoded": "gildra_candidate,id=115991,bonus_id=100,source=local,content_tuning=1218"
+      },
+      {
+        "item": 83794,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 1677,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236309.97765984325,
+        "se": 1173.200666410248,
+        "events": 554480,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1677,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 1678,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236309.97765984325,
+        "se": 1173.200666410248,
+        "events": 554480,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1678,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 1676,
+        "n": 100,
+        "seed": 31459,
+        "dps": 236273.75774733565,
+        "se": 1173.0149346830103,
+        "events": 554480,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1676,source=local,content_tuning=860"
+      },
+      {
+        "item": 115991,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 108,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170121.11187908208,
+        "se": 223.85848936676263,
+        "events": 3162489,
+        "encoded": "gildra_candidate,id=115991,bonus_id=108,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 188,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170121.11187908208,
+        "se": 223.85848936676263,
+        "events": 3162489,
+        "encoded": "gildra_candidate,id=115991,bonus_id=188,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 100,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 169959.96854526657,
+        "se": 224.48570432981828,
+        "events": 3152693,
+        "encoded": "gildra_candidate,id=115991,bonus_id=100,source=local,content_tuning=1218"
+      },
+      {
+        "item": 83794,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 1677,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 169959.96854526657,
+        "se": 224.48570432981828,
+        "events": 3152693,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1677,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 1678,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 169959.96854526657,
+        "se": 224.48570432981828,
+        "events": 3152693,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1678,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fury",
+        "slot": "neck",
+        "bonus": 1676,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 169931.029337273,
+        "se": 224.44748098496385,
+        "events": 3152693,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1676,source=local,content_tuning=860"
+      },
+      {
+        "item": 115991,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 108,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236297.66119105057,
+        "se": 410.3676814943421,
+        "events": 4162461,
+        "encoded": "gildra_candidate,id=115991,bonus_id=108,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 188,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 236297.66119105057,
+        "se": 410.3676814943421,
+        "events": 4162461,
+        "encoded": "gildra_candidate,id=115991,bonus_id=188,source=local,content_tuning=1218"
+      },
+      {
+        "item": 115991,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 100,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 235202.42996288615,
+        "se": 415.1306047400506,
+        "events": 4164047,
+        "encoded": "gildra_candidate,id=115991,bonus_id=100,source=local,content_tuning=1218"
+      },
+      {
+        "item": 83794,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 1677,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 235328.72618964768,
+        "se": 415.3488351151468,
+        "events": 4164047,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1677,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 1678,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 235328.72618964768,
+        "se": 415.3488351151468,
+        "events": 4164047,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1678,source=local,content_tuning=860"
+      },
+      {
+        "item": 83794,
+        "who": "Fire",
+        "slot": "neck",
+        "bonus": 1676,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 235292.53750397425,
+        "se": 415.28958733195014,
+        "events": 4164047,
+        "encoded": "gildra_candidate,id=83794,bonus_id=1676,source=local,content_tuning=860"
+      }
+    ],
+    "threeJewelrySlotCensus": {
+      "sameIdsSlotLevels": {
+        "triples": 691463,
+        "feasible": 355014017,
+        "groups": 17419,
+        "removableTriples": 17419,
+        "removableFeasible": 9857000
+      },
+      "sameIdsTotalLevel": {
+        "triples": 691463,
+        "feasible": 355014017,
+        "groups": 17743,
+        "removableTriples": 17744,
+        "removableFeasible": 10031697
+      },
+      "anyIdsSlotLevels": {
+        "triples": 691463,
+        "feasible": 355014017,
+        "groups": 64119,
+        "removableTriples": 87512,
+        "removableFeasible": 41366501
+      },
+      "anyIdsTotalLevel": {
+        "triples": 691463,
+        "feasible": 355014017,
+        "groups": 85820,
+        "removableTriples": 136027,
+        "removableFeasible": 64915944
+      }
+    }
+  },
+  "scratch": "outputs/full-market-runtime/private-replay/requested-slot-product/ring-programs.wqo5Vb"
+}

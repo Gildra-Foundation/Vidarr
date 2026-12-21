@@ -1,0 +1,20 @@
+{
+  "previous": {
+    "battles": 399,
+    "elapsedMs": 107954.378478,
+    "workerCpuSeconds": 155.54609200000002,
+    "pipelineAffinity": "2-3",
+    "combinationCount": "18416160",
+    "combinationsChecked": 3683,
+    "validCombinations": 503
+  },
+  "grouped": {
+    "battles": 399,
+    "elapsedMs": 78048.720391,
+    "workerCpuSeconds": 119.90869099999999,
+    "pipelineAffinity": "0-1",
+    "combinationCount": "12789000",
+    "combinationsChecked": 3082,
+    "validCombinations": 397
+  }
+}

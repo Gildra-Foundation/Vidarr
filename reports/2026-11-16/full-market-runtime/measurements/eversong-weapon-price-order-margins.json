@@ -1,0 +1,98 @@
+{
+  "description": "Cheap vs expensive lot in same slot, each compatible and affordable with fixed opposite weapon. Margins are multiples of sum of reported per-option SE, not a guarantee. Rows overlap and cannot be counted as simulations saved.",
+  "rows": {
+    "0": {
+      "comparisons": 68249,
+      "reversals": 5861,
+      "reversalsClearingBothMargins": 5861,
+      "worst": [
+        2537.752558626671,
+        [
+          1207070711,
+          "OFF_HAND"
+        ],
+        [
+          1208190770,
+          "OFF_HAND"
+        ],
+        64.28342041550786
+      ]
+    },
+    "1": {
+      "comparisons": 48065,
+      "reversals": 476,
+      "reversalsClearingBothMargins": 52,
+      "worst": [
+        2221.658047797071,
+        [
+          1208152541,
+          "OFF_HAND"
+        ],
+        [
+          1208190770,
+          "OFF_HAND"
+        ],
+        1456.2083738426154
+      ]
+    },
+    "1.96": {
+      "comparisons": 42875,
+      "reversals": 11,
+      "reversalsClearingBothMargins": 0,
+      "worst": [
+        754.721929860767,
+        [
+          1204272340,
+          "OFF_HAND"
+        ],
+        [
+          1205086611,
+          "OFF_HAND"
+        ],
+        2344.7106323011394
+      ]
+    },
+    "3": {
+      "comparisons": 38199,
+      "reversals": 0,
+      "reversalsClearingBothMargins": 0,
+      "worst": null
+    }
+  },
+  "furtherControls": {
+    "trinket-all": {
+      "1.96": {
+        "eligiblePairs": 42805,
+        "rankReversals": 24,
+        "worst": [
+          584.2549413111119,
+          [
+            1206442561,
+            "MAIN_HAND"
+          ],
+          [
+            1208159650,
+            "MAIN_HAND"
+          ]
+        ]
+      },
+      "3": {
+        "eligiblePairs": 38177,
+        "rankReversals": 0,
+        "worst": null
+      }
+    },
+    "stock-fury": {
+      "1.96": {
+        "eligiblePairs": 0,
+        "rankReversals": 0,
+        "worst": null
+      },
+      "3": {
+        "eligiblePairs": 0,
+        "rankReversals": 0,
+        "worst": null
+      }
+    }
+  }
+}

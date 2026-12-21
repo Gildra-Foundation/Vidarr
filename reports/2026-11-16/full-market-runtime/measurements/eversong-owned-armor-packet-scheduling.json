@@ -1,0 +1,270 @@
+{
+  "commit": "07b48b902",
+  "parent": "88a47d90f",
+  "deployedReference": "3183dbd325",
+  "scope": "Saved Eversong archive, local HTTP and fresh worker processes. All timings used two logical CPUs on a shared host. Exact row counts are comparable. Fixed-window samples use two held transport lanes to reproduce the same 5/25/19 ready-work boundaries. Holding the lanes does not submit an extra fight to SimC. Production first-result and continuous queues are covered separately by full endpoint runs.",
+  "same49": {
+    "deployed": {
+      "arm": "deployed",
+      "seconds": 88.38862944799999,
+      "sent": [
+        5,
+        25,
+        19
+      ],
+      "matched": 49,
+      "nativeProfiles": 49,
+      "nativeProfilesInCompletionOrder": [
+        5,
+        19,
+        25
+      ],
+      "affinity": "2-3"
+    },
+    "fifo": {
+      "arm": "fifo",
+      "seconds": 118.73836833200001,
+      "sent": [
+        5,
+        25,
+        19
+      ],
+      "matched": 49,
+      "nativeProfiles": 34,
+      "nativeProfilesInCompletionOrder": [
+        2,
+        16,
+        16
+      ],
+      "affinity": "0-1"
+    },
+    "packed": {
+      "arm": "packed",
+      "seconds": 48.751412812000005,
+      "sent": [
+        5,
+        25,
+        19
+      ],
+      "matched": 49,
+      "nativeProfiles": 19,
+      "nativeProfilesInCompletionOrder": [
+        2,
+        9,
+        8
+      ],
+      "affinity": "0-1"
+    },
+    "whole": {
+      "arm": "whole",
+      "seconds": 54.622771476,
+      "sent": [
+        5,
+        25,
+        19
+      ],
+      "matched": 49,
+      "nativeProfiles": 18,
+      "nativeProfilesInCompletionOrder": [
+        2,
+        7,
+        9
+      ],
+      "affinity": "0-1"
+    },
+    "controls": "deployed uses web transport and Go from 3183dbd325 with the prior pinned role-patched SimC build. fifo uses 88a47d90f, packed groups greedily, whole selects whole groups under the existing cap. All 49 were verified per physical input against recorded DPS, mean, standard error and 750 iterations."
+  },
+  "coldFullEndpoints": {
+    "fifo-enhanced": {
+      "affinity": "2-3",
+      "statusAtDeadline": "running",
+      "deadlineSeconds": 180.062241598,
+      "completedWorkerRows": 57,
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "commonMeasurementsWithFifo": null,
+      "eligibleMatchedLots": 493,
+      "catalogItemsScanned": 4729,
+      "equipmentAssignments": "6578145756",
+      "stagesWallMs": {
+        "ownership": 2.9,
+        "armory": 0.9,
+        "market": 125.0,
+        "equippedPresentation": 3.2,
+        "equippedCatalog": 3.0,
+        "catalog": 2.6,
+        "details": 812.7,
+        "references": 172.8,
+        "search": 2465.6,
+        "checkpoint": 4439.8,
+        "variants": 17199.0,
+        "assembly": 991.5,
+        "enhancements": 150324.4
+      },
+      "incompleteCatalog": true
+    },
+    "whole-enhanced": {
+      "affinity": "6-7",
+      "statusAtDeadline": "running",
+      "deadlineSeconds": 180.13488485599999,
+      "completedWorkerRows": 62,
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "commonMeasurementsWithFifo": 57,
+      "eligibleMatchedLots": 493,
+      "catalogItemsScanned": 4729,
+      "equipmentAssignments": "6578145756",
+      "stagesWallMs": {
+        "ownership": 3.3,
+        "armory": 0.8,
+        "market": 301.5,
+        "equippedPresentation": 7.1,
+        "equippedCatalog": 6.9,
+        "catalog": 12.1,
+        "details": 583.5,
+        "references": 98.2,
+        "search": 4479.8,
+        "checkpoint": 8738.7,
+        "variants": 29909.2,
+        "assembly": 1688.3,
+        "enhancements": 127648.6
+      },
+      "incompleteCatalog": true
+    },
+    "whole-equipment": {
+      "affinity": "2-3",
+      "statusAtDeadline": "running",
+      "deadlineSeconds": 180.06022173600002,
+      "completedWorkerRows": 6,
+      "progress": {
+        "phase": "simulating",
+        "completed": 1,
+        "total": 404
+      },
+      "commonMeasurementsWithFifo": null,
+      "eligibleMatchedLots": 493,
+      "catalogItemsScanned": 4729,
+      "equipmentAssignments": null,
+      "stagesWallMs": {
+        "ownership": 12.1,
+        "armory": 0.9,
+        "market": 275.3,
+        "equippedPresentation": 2.9,
+        "equippedCatalog": 2.7,
+        "catalog": 3.7,
+        "details": 590.0,
+        "references": 92.9,
+        "search": 5342.7,
+        "checkpoint": 8546.5,
+        "variants": 33162.3,
+        "assembly": 124423.9
+      },
+      "incompleteCatalog": true
+    }
+  },
+  "completeRestrictedMarkets": {
+    "31459": {
+      "slots": [
+        "FEET",
+        "FINGER_1"
+      ],
+      "market": "one saved ring lot and six boot scrolls; two equipment configurations",
+      "wallSeconds": 47.977606502,
+      "workerRows": 16,
+      "bothRecommendationsIdentical": true,
+      "bestDpsCopper": 30000000,
+      "bestValueCopper": 30000000,
+      "keys": {
+        "dps": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb",
+        "value": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb"
+      }
+    },
+    "4862137": {
+      "slots": [
+        "FEET",
+        "FINGER_1"
+      ],
+      "market": "one saved ring lot and six boot scrolls; two equipment configurations",
+      "wallSeconds": 52.181710679,
+      "workerRows": 16,
+      "bothRecommendationsIdentical": true,
+      "bestDpsCopper": 30000000,
+      "bestValueCopper": 30000000,
+      "keys": {
+        "dps": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb",
+        "value": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb"
+      }
+    }
+  },
+  "craftRingExploration": {
+    "crafted-31459-candidate": {
+      "215130": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      },
+      "240951": {
+        "equalMeanAndError": false,
+        "differenceDps": 935.7101972994569
+      },
+      "215137": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      }
+    },
+    "crafted-31459-finalist": {
+      "215130": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      },
+      "240951": {
+        "equalMeanAndError": false,
+        "differenceDps": 1080.9599050448742
+      },
+      "215137": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      }
+    },
+    "crafted-4862137-candidate": {
+      "215130": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      },
+      "240951": {
+        "equalMeanAndError": false,
+        "differenceDps": 1547.980984546477
+      },
+      "215137": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      }
+    },
+    "crafted-4862137-finalist": {
+      "215130": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      },
+      "240951": {
+        "equalMeanAndError": false,
+        "differenceDps": 1230.703590811463
+      },
+      "215137": {
+        "equalMeanAndError": true,
+        "differenceDps": 0.0
+      }
+    },
+    "scope": "Next bare-equipment lead only: three pairs from the first real 25-row finalist packet. Raw physical pairs independently simulated at both precisions and two seeds on the archived Fury player. No crafted-ring rule added."
+  },
+  "checks": {
+    "auctionCompletionAndPerformancePassed": 592,
+    "optInBenchmarksSkipped": 2,
+    "finalTransportTestsPassed": 38,
+    "webTypeCheck": "pass"
+  }
+}

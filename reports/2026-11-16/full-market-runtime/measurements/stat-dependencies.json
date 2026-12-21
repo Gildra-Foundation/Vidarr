@@ -1,0 +1,26 @@
+{
+  "control": {
+    "score": 19134.117243412187,
+    "contexts": 0,
+    "inEventLoop": 0,
+    "functions": {}
+  },
+  "envelope": {
+    "score": 19134.117243412187,
+    "contexts": 1273,
+    "inEventLoop": 66,
+    "functions": {
+      "round": 9,
+      "action_t::calculate_direct_amount(action_state_t*) const": 18,
+      "action_t::assess_damage(result_amount_type, action_state_t*)": 10,
+      "player_t::assess_damage(school_e, result_amount_type, action_state_t*)": 2,
+      "player_t::do_damage(action_state_t*)": 4,
+      "std::_Function_handler<assessor::command (result_amount_type, action_state_t*), player_t::init_assessors()::{lambda(result_amount_type, action_state_t*)#5}>::_M_invoke(std::_Any_data const&, result_amount_type&&, action_state_t*&&)": 3,
+      "player_t::time_to_percent(double) const": 2,
+      "util::round(double, unsigned int)": 1,
+      "item_database::curve_point_value(dbc_t const&, unsigned int, double)": 7,
+      "(anonymous namespace)::enemy_t::resource_loss(resource_e, double, gain_t*, action_t*)": 2,
+      "(anonymous namespace)::enemy_t::health_percentage() const": 8
+    }
+  }
+}

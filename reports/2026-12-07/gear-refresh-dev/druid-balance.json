@@ -1,0 +1,31 @@
+{
+  "spec": "druid-balance",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "6cf71560dd7e14cab5254fa41917f02988a3b5eb5b36ce6c54bcaf82ee3dea2a",
+  "before": "679906cfa63844eeb7924f25372fcb98f2c05ad8600261f21d54129d814c3f77",
+  "after": "3d1d29051f4a8296f3594e4495e1b3c00dd1e4634298cbc5955e02b3960aa47c",
+  "baseline": 879.1666632711093,
+  "dps": 876.0172792833505,
+  "observed": {
+    "casts": 5216,
+    "damage": 12832.534000000003,
+    "crits": 971,
+    "misses": 462
+  },
+  "humanoid": {
+    "casts": 5216,
+    "damage": 12832.534000000003,
+    "crits": 971,
+    "misses": 462
+  },
+  "murloc": {
+    "casts": 5216,
+    "damage": 51330.13600000001,
+    "crits": 971,
+    "misses": 462
+  },
+  "dpsPerUnit": -3.1493839877587995,
+  "standardError": 5.688022705127543,
+  "identicalFights": 0
+}

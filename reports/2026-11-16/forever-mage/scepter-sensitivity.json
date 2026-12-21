@@ -1,0 +1,60 @@
+{
+  "main": {
+    "index": 1551,
+    "item": 22383,
+    "suffix": 0,
+    "lot": 318330519,
+    "cost": 6999999,
+    "name": "Sageblade",
+    "group": "one",
+    "vector": [
+      6,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      94
+    ]
+  },
+  "wand": {
+    "index": 1285,
+    "item": 15283,
+    "suffix": 12746,
+    "lot": 317931682,
+    "cost": 154400,
+    "name": "Lunar Wand of the Elder",
+    "group": "wand",
+    "vector": [
+      7,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  },
+  "scepter": {
+    "item": 5028,
+    "cost": 20887,
+    "lot": 317108203
+  },
+  "baseDpsWithoutProc": 268.24389838764586,
+  "spellCasts": 32.17066666666666,
+  "estimatedIncrementAtOneProcPerCast": 14.190316889031111,
+  "resultAtFull": 282.434215276677,
+  "method": "Sensitivity only. Every Frostbolt/Ice Lance cast completes a 56 Holy damage proc; estimated average hit and crit from the profile and generic 1.5 multiplier. The item has no measured combat trigger rate in the source overrides.",
+  "seeds": [
+    10000,
+    12999
+  ],
+  "fractionOfCastsToTieObservedLeader": 0.7531200839263504,
+  "frequencySources": [
+    "https://sixtysim.com/testing/",
+    "https://www.curseforge.com/wow/addons/gearmatic/files/9819515/additional-files"
+  ],
+  "totalCostGold": 717.5286
+}

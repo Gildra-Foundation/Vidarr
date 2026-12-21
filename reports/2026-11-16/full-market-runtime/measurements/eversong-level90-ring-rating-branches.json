@@ -1,0 +1,973 @@
+{
+  "scope": "Local pinned SimulationCraft 18428cd. Level 90, Eversong, 18 Nov snapshot, 10,000 gold. Timings vary with host load. Each HTTP benchmark is bound to two CPUs; other validation runs used different affinity sets.",
+  "smallMarket": {
+    "lot": 1207977460,
+    "quotedImprovementSKUs": 15,
+    "selectedSlots": [
+      "FINGER_1"
+    ],
+    "twoSeeds": {
+      "31459": {
+        "before": {
+          "wallSeconds": 136.522076565,
+          "workerCPUSeconds": 225.555983,
+          "battles": 102,
+          "nativeByTier": {
+            "auction-candidate": 51,
+            "auction-finalist": 51
+          },
+          "objectives": {
+            "dps": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165359.06727796255,
+              "error": 215.3615679591723
+            },
+            "value": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165359.06727796255,
+              "error": 215.3615679591723
+            }
+          }
+        },
+        "after": {
+          "wallSeconds": 85.672655277,
+          "workerCPUSeconds": 119.31503699999999,
+          "battles": 48,
+          "nativeByTier": {
+            "auction-candidate": 24,
+            "auction-finalist": 24
+          },
+          "objectives": {
+            "dps": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165359.06727796255,
+              "error": 215.3615679591723
+            },
+            "value": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165359.06727796255,
+              "error": 215.3615679591723
+            }
+          }
+        }
+      },
+      "4862137": {
+        "before": {
+          "wallSeconds": 169.595952308,
+          "workerCPUSeconds": 274.435649,
+          "battles": 102,
+          "nativeByTier": {
+            "auction-candidate": 51,
+            "auction-finalist": 51
+          },
+          "objectives": {
+            "dps": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165644.67295945575,
+              "error": 203.13408994475785
+            },
+            "value": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165644.67295945575,
+              "error": 203.13408994475785
+            }
+          }
+        },
+        "after": {
+          "wallSeconds": 97.74176042799999,
+          "workerCPUSeconds": 129.184506,
+          "battles": 48,
+          "nativeByTier": {
+            "auction-candidate": 24,
+            "auction-finalist": 24
+          },
+          "objectives": {
+            "dps": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165644.67295945575,
+              "error": 203.13408994475785
+            },
+            "value": {
+              "key": "cef0c5c4b7227b164c171c98fbe7247e347fd7851e350fa660214c96e1edd8b0",
+              "auctionIds": [
+                1207977460
+              ],
+              "spentCopper": 30001300,
+              "enchant": 8022,
+              "gem": 0,
+              "dps": 165644.67295945575,
+              "error": 203.13408994475785
+            }
+          }
+        }
+      }
+    },
+    "singleRingTraversal": {
+      "affordableReceipts": 60,
+      "strictlyDearerGemBranches": 7,
+      "receiptsRemovedByGemCost": 35,
+      "remainingAfterPrice": 25,
+      "additionalIdenticalScoreClassesMerged": 2,
+      "distinctRingInputs": 23
+    }
+  },
+  "fullMarket120s": {
+    "equipment": {
+      "affinity": "6-7",
+      "wallAtObservation": 120.021049254,
+      "status": "running",
+      "nativeRowsSubmitted": 104,
+      "tiers": {
+        "auction-candidate": 104
+      },
+      "setAssignments": "6578145756",
+      "wasComplete": false
+    },
+    "enhanced": {
+      "affinity": "6-7",
+      "wallAtObservation": 120.09899533400001,
+      "status": "running",
+      "nativeRowsSubmitted": 106,
+      "tiers": {
+        "auction-candidate": 106
+      },
+      "setAssignments": "6578145756",
+      "wasComplete": false
+    }
+  },
+  "nativeOracle": {
+    "receipts": 697,
+    "statGroups": 271,
+    "matching": 271,
+    "differingGroups": [],
+    "seed": 31459,
+    "iterations": 750
+  },
+  "crossRealm": {
+    "pairs": 22,
+    "seeds": [
+      4862137,
+      19791119
+    ],
+    "realms": [
+      "draenor",
+      "silvermoon"
+    ],
+    "compared": [
+      "mean",
+      "standard error",
+      "processed event count"
+    ],
+    "allEqual": true,
+    "raw": [
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            7964,
+            151584
+          ],
+          [
+            7965,
+            127762
+          ]
+        ],
+        "scores": [
+          [
+            242453.6565379011,
+            430.6636375053019,
+            4144443
+          ],
+          [
+            242453.6565379011,
+            430.6636375053019,
+            4144443
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            7968,
+            130222
+          ],
+          [
+            7969,
+            115805
+          ]
+        ],
+        "scores": [
+          [
+            275508.3853690575,
+            437.8405398474529,
+            3648614
+          ],
+          [
+            275508.3853690575,
+            437.8405398474529,
+            3648614
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            8023,
+            151585
+          ],
+          [
+            8026,
+            115807
+          ]
+        ],
+        "scores": [
+          [
+            242347.97098900526,
+            413.1446210329886,
+            4164497
+          ],
+          [
+            242347.97098900526,
+            413.1446210329886,
+            4164497
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            7994,
+            151580
+          ],
+          [
+            7995,
+            127760
+          ]
+        ],
+        "scores": [
+          [
+            276294.0711963344,
+            435.1540232158634,
+            3655021
+          ],
+          [
+            276294.0711963344,
+            435.1540232158634,
+            3655021
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            7996,
+            130219
+          ],
+          [
+            7997,
+            115803
+          ]
+        ],
+        "scores": [
+          [
+            241797.97460896434,
+            444.2976830833148,
+            4165194
+          ],
+          [
+            241797.97460896434,
+            444.2976830833148,
+            4165194
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            8020,
+            130220
+          ],
+          [
+            8021,
+            115804
+          ]
+        ],
+        "scores": [
+          [
+            275840.4069953741,
+            418.52275363902714,
+            3662048
+          ],
+          [
+            275840.4069953741,
+            418.52275363902714,
+            3662048
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            8024,
+            154127
+          ],
+          [
+            8025,
+            115806
+          ]
+        ],
+        "scores": [
+          [
+            241844.79455659573,
+            433.3633207738815,
+            4170029
+          ],
+          [
+            241844.79455659573,
+            433.3633207738815,
+            4170029
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            8027,
+            22459
+          ],
+          [
+            8027,
+            22460
+          ]
+        ],
+        "scores": [
+          [
+            275196.4745783063,
+            436.7809390501411,
+            3648614
+          ],
+          [
+            275196.4745783063,
+            436.7809390501411,
+            3648614
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            8022,
+            115811
+          ],
+          [
+            8022,
+            115813
+          ]
+        ],
+        "scores": [
+          [
+            242999.6319319117,
+            446.306291105175,
+            4156734
+          ],
+          [
+            242999.6319319117,
+            446.306291105175,
+            4156734
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            0,
+            115812
+          ],
+          [
+            0,
+            154129
+          ]
+        ],
+        "scores": [
+          [
+            274230.44460545166,
+            435.8162300830295,
+            3648614
+          ],
+          [
+            274230.44460545166,
+            435.8162300830295,
+            3648614
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            0,
+            130215
+          ],
+          [
+            0,
+            153710
+          ]
+        ],
+        "scores": [
+          [
+            241616.65532969637,
+            451.50259535923794,
+            4152009
+          ],
+          [
+            241616.65532969637,
+            451.50259535923794,
+            4152009
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            0,
+            127761
+          ],
+          [
+            0,
+            130216
+          ]
+        ],
+        "scores": [
+          [
+            274468.55152694636,
+            417.1154259871958,
+            3659523
+          ],
+          [
+            274468.55152694636,
+            417.1154259871958,
+            3659523
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            0,
+            130218
+          ],
+          [
+            0,
+            153713
+          ]
+        ],
+        "scores": [
+          [
+            241010.83006381412,
+            430.0986825357731,
+            4150222
+          ],
+          [
+            241010.83006381412,
+            430.0986825357731,
+            4150222
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            0,
+            127764
+          ],
+          [
+            0,
+            130217
+          ]
+        ],
+        "scores": [
+          [
+            274233.2206247844,
+            435.82242771767795,
+            3648614
+          ],
+          [
+            274233.2206247844,
+            435.82242771767795,
+            3648614
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            0,
+            130221
+          ],
+          [
+            0,
+            154128
+          ]
+        ],
+        "scores": [
+          [
+            240577.07455453766,
+            431.8246049911789,
+            4149887
+          ],
+          [
+            240577.07455453766,
+            431.8246049911789,
+            4149887
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            0,
+            151583
+          ],
+          [
+            0,
+            168641
+          ]
+        ],
+        "scores": [
+          [
+            274809.85616873164,
+            447.8038941527165,
+            3653919
+          ],
+          [
+            274809.85616873164,
+            447.8038941527165,
+            3653919
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            8023,
+            168642
+          ],
+          [
+            8026,
+            115814
+          ]
+        ],
+        "scores": [
+          [
+            242347.97098900526,
+            413.1446210329886,
+            4164497
+          ],
+          [
+            242347.97098900526,
+            413.1446210329886,
+            4164497
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            7996,
+            115809
+          ],
+          [
+            7995,
+            168639
+          ]
+        ],
+        "scores": [
+          [
+            276382.910065237,
+            443.5590028512593,
+            3660465
+          ],
+          [
+            276382.910065237,
+            443.5590028512593,
+            3660465
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            0,
+            127761
+          ],
+          [
+            0,
+            153711
+          ]
+        ],
+        "scores": [
+          [
+            241580.38815153047,
+            426.8496539093593,
+            4156230
+          ],
+          [
+            241580.38815153047,
+            426.8496539093593,
+            4156230
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            0,
+            127764
+          ],
+          [
+            0,
+            153712
+          ]
+        ],
+        "scores": [
+          [
+            274233.2206247844,
+            435.82242771767795,
+            3648614
+          ],
+          [
+            274233.2206247844,
+            435.82242771767795,
+            3648614
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "draenor",
+        "spec": "Mage_Fire",
+        "seed": 4862137,
+        "lot": 1210566598,
+        "copper": 28990000,
+        "pair": [
+          [
+            0,
+            130219
+          ],
+          [
+            0,
+            154126
+          ]
+        ],
+        "scores": [
+          [
+            241302.5990679245,
+            421.32953542537126,
+            4157539
+          ],
+          [
+            241302.5990679245,
+            421.32953542537126,
+            4157539
+          ]
+        ],
+        "equal": true
+      },
+      {
+        "realm": "silvermoon",
+        "spec": "Death_Knight_Frost",
+        "seed": 19791119,
+        "lot": 1211144548,
+        "copper": 15003100,
+        "pair": [
+          [
+            0,
+            151584
+          ],
+          [
+            0,
+            168640
+          ]
+        ],
+        "scores": [
+          [
+            274367.155680257,
+            436.00961055204397,
+            3648614
+          ],
+          [
+            274367.155680257,
+            436.00961055204397,
+            3648614
+          ]
+        ],
+        "equal": true
+      }
+    ]
+  },
+  "all697Market": {
+    "endpoint": {
+      "wallSeconds": 807.3376632339999,
+      "workerCPUSeconds": 1187.874657,
+      "battles": 274,
+      "nativeByTier": {
+        "auction-candidate": 2,
+        "auction-finalist": 272
+      },
+      "objectives": {
+        "dps": {
+          "key": "491a2fb4b9301eaeeab28d6aa7a118a354fd469e873a3c82ce50fcdd7ed71a20",
+          "auctionIds": [
+            1207977460
+          ],
+          "spentCopper": 30015500,
+          "enchant": 7964,
+          "gem": 115804,
+          "dps": 165726.5718242979,
+          "error": 217.66842979772682
+        },
+        "value": {
+          "key": "491a2fb4b9301eaeeab28d6aa7a118a354fd469e873a3c82ce50fcdd7ed71a20",
+          "auctionIds": [
+            1207977460
+          ],
+          "spentCopper": 30015500,
+          "enchant": 7964,
+          "gem": 115804,
+          "dps": 165726.5718242979,
+          "error": 217.66842979772682
+        }
+      }
+    },
+    "baseline": {
+      "mean": 157544.75483217876,
+      "se": 206.80873618578957,
+      "copper": 0,
+      "e": 0,
+      "g": 0
+    },
+    "highestMean": {
+      "e": 7969,
+      "g": 115803,
+      "copper": 32432300,
+      "group": 37,
+      "mean": 166166.25593466393,
+      "se": 220.4793309205702,
+      "events": 3205149
+    },
+    "exhaustiveOracleDps": {
+      "e": 7964,
+      "g": 115804,
+      "copper": 30015500,
+      "group": 231,
+      "mean": 165726.5718242979,
+      "se": 217.66842979772682,
+      "events": 3203627
+    },
+    "exhaustiveOracleValue": {
+      "e": 7964,
+      "g": 115804,
+      "copper": 30015500,
+      "group": 231,
+      "mean": 165726.5718242979,
+      "se": 217.66842979772682,
+      "events": 3203627
+    },
+    "singleRingTraversal": {
+      "affordableReceipts": 697,
+      "strictlyDearerGemBranches": 23,
+      "receiptsRemovedByGemCost": 391,
+      "remainingAfterPrice": 306,
+      "additionalIdenticalScoreClassesMerged": 35,
+      "distinctRingInputs": 271
+    }
+  },
+  "twoRingResearchOnly": {
+    "scope": "Preliminary count for the next two-ring experiment. See twoRingFollowupReport for validated runtime behavior on its explicit test domain.",
+    "lotIds": [
+      1206492474,
+      1207977460
+    ],
+    "itemCostsCopper": 33240000,
+    "budgetCopper": 100000000,
+    "affordable": 483497,
+    "perHostRatings": 73441,
+    "summedRatings": 13509,
+    "minCostAcrossGroupsCopper": 33240000,
+    "crossSlotNativeChecks": {
+      "pairs": 18,
+      "seeds": [
+        31459,
+        4862137,
+        19791119
+      ],
+      "specializations": [
+        "Death_Knight_Frost",
+        "Fury",
+        "Mage_Fire"
+      ],
+      "meanStandardErrorAndEventsAgreed": true
+    }
+  },
+  "commit": "50b102879d",
+  "twoRingFollowupReport": "eversong-two-ring-total-ratings.json"
+}

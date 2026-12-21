@@ -1,0 +1,47 @@
+{
+  "scope": "Conditional on the shared fixed Fury combat schedule and native rating monotonicity. All cut node envelopes challenged against 750-iteration streamed exhaustive reference, individual stock 750 controls for finalists.",
+  "population": 3152,
+  "setupSeconds": 16.417134239105508,
+  "results": [
+    {
+      "mode": "as_worn",
+      "seconds": 0.020340326009318233,
+      "upperBoundsTested": 3,
+      "extraNativeTraces": 0,
+      "branchesCut": 3,
+      "unscoredReceipts": 3152,
+      "scored": 0,
+      "winner": [
+        null,
+        null
+      ],
+      "violations": 0,
+      "withSetupSeconds": 16.437474565114826
+    },
+    {
+      "mode": "two_maces_owned_no_rings",
+      "seconds": 28.79532726900652,
+      "upperBoundsTested": 209,
+      "extraNativeTraces": 6,
+      "branchesCut": 55,
+      "unscoredReceipts": 2581,
+      "scored": 571,
+      "winner": [
+        [
+          1206253357,
+          1205788365,
+          260901,
+          260901
+        ],
+        [
+          1206253357,
+          1209034327,
+          260901,
+          260902
+        ]
+      ],
+      "violations": 0,
+      "withSetupSeconds": 45.21246150811203
+    }
+  ]
+}

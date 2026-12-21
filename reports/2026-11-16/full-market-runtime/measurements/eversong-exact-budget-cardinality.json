@@ -1,0 +1,122 @@
+{
+  "before": "2369605949965998406207733760",
+  "afterDominance": "2077214515212219828467742720",
+  "afterLocalAvailabilityAndCompatibility": "908552497922913242080281600",
+  "affordableByGold": {
+    "5": "11",
+    "100": "15756761",
+    "1000": "6708381023763",
+    "5000": "412614089250120291214",
+    "10000": "331272476658614868606282"
+  },
+  "globallyOverBudget": "908221225446254627211675318",
+  "components": [
+    {
+      "label": "HEAD",
+      "total": 39,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 39,
+      "prices": 32
+    },
+    {
+      "label": "NECK",
+      "total": 39,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 39,
+      "prices": 27
+    },
+    {
+      "label": "SHOULDER",
+      "total": 33,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 33,
+      "prices": 30
+    },
+    {
+      "label": "BACK",
+      "total": 66,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 66,
+      "prices": 64
+    },
+    {
+      "label": "CHEST",
+      "total": 77,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 77,
+      "prices": 40
+    },
+    {
+      "label": "WRIST",
+      "total": 62,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 62,
+      "prices": 48
+    },
+    {
+      "label": "HANDS",
+      "total": 44,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 44,
+      "prices": 36
+    },
+    {
+      "label": "WAIST",
+      "total": 40,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 40,
+      "prices": 35
+    },
+    {
+      "label": "LEGS",
+      "total": 37,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 37,
+      "prices": 31
+    },
+    {
+      "label": "FEET",
+      "total": 52,
+      "unaffordable": 0,
+      "invalid": 0,
+      "valid": 52,
+      "prices": 43
+    },
+    {
+      "label": "FINGER_1+FINGER_2",
+      "total": 1369,
+      "unaffordable": 31,
+      "invalid": 48,
+      "valid": 1290,
+      "prices": 324
+    },
+    {
+      "label": "TRINKET_1+TRINKET_2",
+      "total": 484,
+      "unaffordable": 226,
+      "invalid": 9,
+      "valid": 249,
+      "prices": 51
+    },
+    {
+      "label": "MAIN_HAND+OFF_HAND",
+      "total": 58539,
+      "unaffordable": 5722,
+      "invalid": 0,
+      "valid": 52817,
+      "prices": 9796
+    }
+  ],
+  "scope": "Equipment effect-group assignments including the unchanged loadout, among accepted placements. Local procurement, compatibility and existing certified dominance applied. Physical prices in copper. Not distinct combat simulations.",
+  "withinPhysicalBudgetOnly": "464248579327947860306110",
+  "withinBudgetIgnoringSharedLots": "502922969064841717080523"
+}

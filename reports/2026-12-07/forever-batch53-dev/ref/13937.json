@@ -1,0 +1,27 @@
+{
+  "id": 13937,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "1c465f79b03dcea757b7b039c6c0b3d687b73fd83289d4a3e9ae4383579a40e4",
+  "request": "1281c8ac57db6883fdae198a916d18dd0f6222b09a4a468ecfc7fa890fdd5765",
+  "sources": [
+    [
+      "scholomance",
+      1853
+    ]
+  ],
+  "effects": [
+    18264
+  ],
+  "samples": 750,
+  "primary": "34bf4dfa344b30c5b49c720a65ec7b7169df3b0848fff7a7107b7327b28b3691",
+  "stripped": "28ec1ebd71e0f3048d1e502e06bf65acc5e05c943fa9792104ec1f3c390bed63",
+  "primaryDps": 842.9363878781654,
+  "hits": 52785,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 3.048425522580791,
+  "standardError": 0.8363526286962021,
+  "identicalFights": 4
+}

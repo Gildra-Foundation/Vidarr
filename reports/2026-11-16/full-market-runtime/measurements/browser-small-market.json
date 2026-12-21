@@ -1,0 +1,82 @@
+[
+  {
+    "version": "before",
+    "mode": "equipment",
+    "cache": "cold",
+    "elapsedMs": 12833.681369,
+    "firstPanelMs": 2816.6256049999993,
+    "cost": "Loadout cost\n0 gold",
+    "battles": 16,
+    "cpuSeconds": 10.280337000000001
+  },
+  {
+    "version": "after",
+    "mode": "equipment",
+    "cache": "cold",
+    "elapsedMs": 8709.562662999999,
+    "firstPanelMs": 2264.4683440000003,
+    "cost": "Loadout cost\n0 gold",
+    "battles": 16,
+    "cpuSeconds": 8.983366
+  },
+  {
+    "version": "before",
+    "mode": "equipment",
+    "cache": "warm",
+    "elapsedMs": 4165.171461999998,
+    "firstPanelMs": 562.0497009999999,
+    "cost": "Loadout cost\n0 gold",
+    "battles": 0,
+    "cpuSeconds": 1.1890959999999993
+  },
+  {
+    "version": "after",
+    "mode": "equipment",
+    "cache": "warm",
+    "elapsedMs": 1932.4101179999998,
+    "firstPanelMs": 335.12947600000007,
+    "cost": "Loadout cost\n0 gold",
+    "battles": 0,
+    "cpuSeconds": 0
+  },
+  {
+    "version": "before",
+    "mode": "enhanced",
+    "cache": "cold",
+    "elapsedMs": 134304.87101799998,
+    "firstPanelMs": 2314.5456059999997,
+    "cost": "Loadout cost\n40 gold",
+    "battles": 461,
+    "cpuSeconds": 224.26680999999994
+  },
+  {
+    "version": "after",
+    "mode": "enhanced",
+    "cache": "cold",
+    "elapsedMs": 149457.029172,
+    "firstPanelMs": 2232.8478780000005,
+    "cost": "Loadout cost\n40 gold",
+    "battles": 461,
+    "cpuSeconds": 247.14875899999998
+  },
+  {
+    "version": "before",
+    "mode": "enhanced",
+    "cache": "warm",
+    "elapsedMs": 7483.106546999974,
+    "firstPanelMs": 528.4518659999885,
+    "cost": "Loadout cost\n40 gold",
+    "battles": 0,
+    "cpuSeconds": 1.386065000000002
+  },
+  {
+    "version": "after",
+    "mode": "enhanced",
+    "cache": "warm",
+    "elapsedMs": 4553.192035999993,
+    "firstPanelMs": 425.8413099999889,
+    "cost": "Loadout cost\n40 gold",
+    "battles": 0,
+    "cpuSeconds": 0
+  }
+]

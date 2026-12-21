@@ -1,0 +1,119 @@
+{
+  "scope": "Actual store/persistence. Synthetic 60000 market offers and900 result items; five paired local IO runs. Clean publication/final barriers only; not end-to-end production or native latency.",
+  "summary": [
+    {
+      "mode": "force",
+      "serializations": 2,
+      "writes": 2,
+      "medianMs": 705.2244569999998,
+      "medianSerializationMs": 271.7398950000006
+    },
+    {
+      "mode": "pending",
+      "serializations": 1,
+      "writes": 1,
+      "medianMs": 328.79751600000054,
+      "medianSerializationMs": 133.24962900000173
+    }
+  ],
+  "rows": [
+    {
+      "mode": "force",
+      "repeat": 0,
+      "elapsedMs": 705.2244569999998,
+      "serializations": 2,
+      "serializedBytes": 26748774,
+      "serializationMs": 273.62490100000014,
+      "writes": 2
+    },
+    {
+      "mode": "pending",
+      "repeat": 0,
+      "elapsedMs": 503.7568900000001,
+      "serializations": 1,
+      "serializedBytes": 13374387,
+      "serializationMs": 184.7299039999998,
+      "writes": 1
+    },
+    {
+      "mode": "pending",
+      "repeat": 1,
+      "elapsedMs": 600.5288409999994,
+      "serializations": 1,
+      "serializedBytes": 13374387,
+      "serializationMs": 226.87587199999962,
+      "writes": 1
+    },
+    {
+      "mode": "force",
+      "repeat": 1,
+      "elapsedMs": 787.1024379999999,
+      "serializations": 2,
+      "serializedBytes": 26748774,
+      "serializationMs": 297.98673899999903,
+      "writes": 2
+    },
+    {
+      "mode": "force",
+      "repeat": 2,
+      "elapsedMs": 671.6217400000005,
+      "serializations": 2,
+      "serializedBytes": 26748774,
+      "serializationMs": 221.30443699999887,
+      "writes": 2
+    },
+    {
+      "mode": "pending",
+      "repeat": 2,
+      "elapsedMs": 328.79751600000054,
+      "serializations": 1,
+      "serializedBytes": 13374387,
+      "serializationMs": 115.71694500000012,
+      "writes": 1
+    },
+    {
+      "mode": "pending",
+      "repeat": 3,
+      "elapsedMs": 309.32184400000006,
+      "serializations": 1,
+      "serializedBytes": 13374387,
+      "serializationMs": 117.18385599999965,
+      "writes": 1
+    },
+    {
+      "mode": "force",
+      "repeat": 3,
+      "elapsedMs": 789.8499579999989,
+      "serializations": 2,
+      "serializedBytes": 26748774,
+      "serializationMs": 257.53582800000004,
+      "writes": 2
+    },
+    {
+      "mode": "force",
+      "repeat": 4,
+      "elapsedMs": 657.2543409999998,
+      "serializations": 2,
+      "serializedBytes": 26748774,
+      "serializationMs": 271.7398950000006,
+      "writes": 2
+    },
+    {
+      "mode": "pending",
+      "repeat": 4,
+      "elapsedMs": 325.4339420000015,
+      "serializations": 1,
+      "serializedBytes": 13374387,
+      "serializationMs": 133.24962900000173,
+      "writes": 1
+    }
+  ],
+  "capturedAt": "2026-11-16T20:55:08.928534+00:00",
+  "sourceHashes": {
+    "apps/web/lib/wow/auctionGearSearchStore.ts": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+    "apps/web/lib/wow/auctionGearPersistence.ts": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d",
+    "apps/web/lib/wow/auctionGearRunner.ts": "27bcb8f5212ea3c8c5f6ab8750598655046dbb5fa6ac8f91f66049b8c10bfd5c",
+    "apps/web/tests/auction/completion/persistence-async.test.mjs": "56fc4d0902470b6f15c73e2dfa4dae2eda8fe3205cdec0d2f5df6df5a92e9f5d",
+    "apps/web/tests/auction/performance/checkpoint-barrier.test.mjs": "6fca706a33263e40b61cbcbbf5baabe596f053c3e3fe776b59c2df35b5c5b827"
+  }
+}

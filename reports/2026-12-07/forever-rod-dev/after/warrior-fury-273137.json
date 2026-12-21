@@ -1,0 +1,82 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "dbf0f483483986d4515b71dd6740f4cac3e96a1c",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 294.9611830010065,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 6448
+        },
+        "name": "Tail Spike",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "wailing-caverns",
+            "kind": "dungeon",
+            "zone": "Wailing Caverns",
+            "zoneId": 718,
+            "boss": "Skum",
+            "npcId": 3674,
+            "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 387.5983488483964,
+    "gain": 92.63716584738995,
+    "gainPerGold": null,
+    "gainStandardError": 1.2876582195259356
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 206.36652910220906,
+    "dps": 264.7301409881557,
+    "gain": 58.36361188594667,
+    "standardError": 0.9607503348510117,
+    "changes": {
+      "off_hand": 6448
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "scored": 7,
+  "simulationFights": 5250,
+  "locations": [
+    "wailing-caverns"
+  ],
+  "domainExhausted": true,
+  "visited": 8,
+  "domainSize": "8",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

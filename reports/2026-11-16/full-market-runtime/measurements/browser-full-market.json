@@ -1,0 +1,82 @@
+[
+  {
+    "version": "before",
+    "mode": "equipment",
+    "cache": "cold",
+    "firstPanelSeconds": 4.743,
+    "observationSeconds": 120.051,
+    "nativeProfiles": 315,
+    "nativeCpuSeconds": 123.41038900000004,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "after",
+    "mode": "equipment",
+    "cache": "cold",
+    "firstPanelSeconds": 2.862,
+    "observationSeconds": 120.227,
+    "nativeProfiles": 312,
+    "nativeCpuSeconds": 120.60466799999998,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "before",
+    "mode": "equipment",
+    "cache": "warm",
+    "firstPanelSeconds": 1.263,
+    "observationSeconds": 120.014,
+    "nativeProfiles": 215,
+    "nativeCpuSeconds": 97.82652799999997,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "after",
+    "mode": "equipment",
+    "cache": "warm",
+    "firstPanelSeconds": 1.097,
+    "observationSeconds": 120.001,
+    "nativeProfiles": 265,
+    "nativeCpuSeconds": 103.11849199999997,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "before",
+    "mode": "enhanced",
+    "cache": "cold",
+    "firstPanelSeconds": 2.878,
+    "observationSeconds": 120.003,
+    "nativeProfiles": 347,
+    "nativeCpuSeconds": 128.48537799999997,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "after",
+    "mode": "enhanced",
+    "cache": "cold",
+    "firstPanelSeconds": 3.514,
+    "observationSeconds": 120.001,
+    "nativeProfiles": 372,
+    "nativeCpuSeconds": 132.122506,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "before",
+    "mode": "enhanced",
+    "cache": "warm",
+    "firstPanelSeconds": 1.325,
+    "observationSeconds": 120.0,
+    "nativeProfiles": 242,
+    "nativeCpuSeconds": 101.56842100000011,
+    "exhaustiveSearchCompleted": false
+  },
+  {
+    "version": "after",
+    "mode": "enhanced",
+    "cache": "warm",
+    "firstPanelSeconds": 0.904,
+    "observationSeconds": 120.176,
+    "nativeProfiles": 304,
+    "nativeCpuSeconds": 110.4513880000001,
+    "exhaustiveSearchCompleted": false
+  }
+]

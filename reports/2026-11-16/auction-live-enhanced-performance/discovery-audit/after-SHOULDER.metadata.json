@@ -1,0 +1,1611 @@
+[
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 237924,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              12247,
+              12246
+            ],
+            "modifiers": [
+              {
+                "type": 29,
+                "value": 32
+              },
+              {
+                "type": 30,
+                "value": 49
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1204329542,
+            "itemId": 237924,
+            "buyoutCopper": 1500000,
+            "quantity": 1,
+            "contextId": 13,
+            "bonusIds": [
+              12246,
+              12247,
+              12494
+            ],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 3615
+              },
+              {
+                "type": 29,
+                "value": 36
+              },
+              {
+                "type": 30,
+                "value": 49
+              },
+              {
+                "type": 38,
+                "value": 5
+              },
+              {
+                "type": 39,
+                "value": 52357
+              },
+              {
+                "type": 40,
+                "value": 2711
+              },
+              {
+                "type": 42,
+                "value": 64
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 158.35929600000009,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:cddac1186791f15616d7112f0ee98636",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:cddac1186791f15616d7112f0ee98636",
+            "itemId": 237924,
+            "itemLevel": 201,
+            "requiredLevel": 90,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 3,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 34,
+              "mastery_rating": 34,
+              "stamina": 586,
+              "strint": 41
+            }
+          }
+        ],
+        [
+          "auction:0b804c41cd36da16ef6cb796bf3a0be7",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:0b804c41cd36da16ef6cb796bf3a0be7",
+            "itemId": 237924,
+            "itemLevel": 204,
+            "requiredLevel": 90,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 3,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "haste_rating": 35,
+              "mastery_rating": 35,
+              "stamina": 611,
+              "strint": 42
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 171379,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6890
+            ],
+            "modifiers": [
+              {
+                "type": 29,
+                "value": 40
+              },
+              {
+                "type": 30,
+                "value": 32
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1208183317,
+            "itemId": 171379,
+            "buyoutCopper": 2007000,
+            "quantity": 1,
+            "contextId": 13,
+            "bonusIds": [
+              6890
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 88
+              },
+              {
+                "type": 28,
+                "value": 391
+              },
+              {
+                "type": 29,
+                "value": 36
+              },
+              {
+                "type": 30,
+                "value": 40
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 140.841007,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:f9142c66d3943d2862f1a959ddceaa5b",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:f9142c66d3943d2862f1a959ddceaa5b",
+            "itemId": 171379,
+            "itemLevel": 26,
+            "requiredLevel": 53,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 5,
+              "stamina": 8,
+              "strint": 5,
+              "versatility_rating": 5
+            }
+          }
+        ],
+        [
+          "auction:49349bda88da75c662ac22f753fae312",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:49349bda88da75c662ac22f753fae312",
+            "itemId": 171379,
+            "itemLevel": 32,
+            "requiredLevel": 53,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "haste_rating": 6,
+              "stamina": 8,
+              "strint": 6,
+              "versatility_rating": 6
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 82292,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1206512223,
+            "itemId": 82292,
+            "buyoutCopper": 1110000,
+            "quantity": 1,
+            "contextId": 6,
+            "bonusIds": [
+              1695,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 90
+              },
+              {
+                "type": 28,
+                "value": 2904
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1206738872,
+            "itemId": 82292,
+            "buyoutCopper": 3000000,
+            "quantity": 1,
+            "contextId": 4,
+            "bonusIds": [
+              1678,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 35
+              },
+              {
+                "type": 28,
+                "value": 2897
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1206512174,
+            "itemId": 82292,
+            "buyoutCopper": 1110000,
+            "quantity": 1,
+            "contextId": 4,
+            "bonusIds": [
+              1716,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 90
+              },
+              {
+                "type": 28,
+                "value": 2898
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 142.92280400000004,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:b91747f00a35656758d6998ede422739",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:b91747f00a35656758d6998ede422739",
+            "itemId": 82292,
+            "itemLevel": 1,
+            "requiredLevel": 34,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:c8fb5f91f75856ab576b66f023781bb8",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:c8fb5f91f75856ab576b66f023781bb8",
+            "itemId": 82292,
+            "itemLevel": 30,
+            "requiredLevel": 34,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 4,
+              "haste_rating": 7,
+              "stamina": 8,
+              "strint": 5
+            }
+          }
+        ],
+        [
+          "auction:7d76f716467aee431c0fed2a6f7713af",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:7d76f716467aee431c0fed2a6f7713af",
+            "itemId": 82292,
+            "itemLevel": 30,
+            "requiredLevel": 34,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 6,
+              "stamina": 8,
+              "strint": 5,
+              "versatility_rating": 5
+            }
+          }
+        ],
+        [
+          "auction:c98e96b96fdad6055a76526e253ca35e",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:c98e96b96fdad6055a76526e253ca35e",
+            "itemId": 82292,
+            "itemLevel": 30,
+            "requiredLevel": 34,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "mastery_rating": 4,
+              "stamina": 8,
+              "strint": 5,
+              "versatility_rating": 7
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 82904,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 55546,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 43865,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1208152808,
+            "itemId": 82904,
+            "buyoutCopper": 2837200,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              1686
+            ],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 860
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1208210943,
+            "itemId": 55546,
+            "buyoutCopper": 1008600,
+            "quantity": 1,
+            "contextId": 2,
+            "bonusIds": [
+              1714,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 90
+              },
+              {
+                "type": 28,
+                "value": 2672
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1208100802,
+            "itemId": 43865,
+            "buyoutCopper": 4572800,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1734
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 180.410169,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:f3aa7b25953954b1a3e90bdcae31a89a",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:f3aa7b25953954b1a3e90bdcae31a89a",
+            "itemId": 82904,
+            "itemLevel": 15,
+            "requiredLevel": 32,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "stamina": 5,
+              "strint": 3
+            }
+          }
+        ],
+        [
+          "auction:38edff6560b16a7e9c4b3836f1ad19ee",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:38edff6560b16a7e9c4b3836f1ad19ee",
+            "itemId": 55546,
+            "itemLevel": 1,
+            "requiredLevel": 30,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:78325c12265fea67ed7cf4868455e6fa",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:78325c12265fea67ed7cf4868455e6fa",
+            "itemId": 43865,
+            "itemLevel": 14,
+            "requiredLevel": 29,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 3,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "stamina": 4,
+              "strint": 4,
+              "versatility_rating": 3
+            }
+          }
+        ],
+        [
+          "auction:41304802516ec2d7c4995d54b97b3b8a",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:41304802516ec2d7c4995d54b97b3b8a",
+            "itemId": 82904,
+            "itemLevel": 15,
+            "requiredLevel": 32,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 3,
+              "mastery_rating": 3,
+              "stamina": 5,
+              "strint": 3
+            }
+          }
+        ],
+        [
+          "auction:35bac3ecd93b11af2d1edbfb2ba0d3fd",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:35bac3ecd93b11af2d1edbfb2ba0d3fd",
+            "itemId": 55546,
+            "itemLevel": 30,
+            "requiredLevel": 30,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "mastery_rating": 5,
+              "stamina": 8,
+              "strint": 5,
+              "versatility_rating": 5
+            }
+          }
+        ],
+        [
+          "auction:5b64e4124ad0603d030d619e25f8f5e6",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:5b64e4124ad0603d030d619e25f8f5e6",
+            "itemId": 43865,
+            "itemLevel": 14,
+            "requiredLevel": 29,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 3,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "stamina": 4,
+              "strint": 4,
+              "versatility_rating": 3
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 40950,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1208617865,
+            "itemId": 40950,
+            "buyoutCopper": 1357300,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1701
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 152.63748999999984,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:29231a1627c4d58a8b23ae762531517a",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:29231a1627c4d58a8b23ae762531517a",
+            "itemId": 40950,
+            "itemLevel": 14,
+            "requiredLevel": 28,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 5,
+              "haste_rating": 2,
+              "strint": 4
+            }
+          }
+        ],
+        [
+          "auction:969076c93a90d83ab985708fe9298860",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:969076c93a90d83ab985708fe9298860",
+            "itemId": 40950,
+            "itemLevel": 14,
+            "requiredLevel": 28,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 5,
+              "haste_rating": 2,
+              "strint": 4
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 25396,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6656
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 24948,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1207228077,
+            "itemId": 25396,
+            "buyoutCopper": 64300,
+            "quantity": 1,
+            "contextId": 5,
+            "bonusIds": [
+              6656
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 80
+              },
+              {
+                "type": 28,
+                "value": 1015
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1207581892,
+            "itemId": 25396,
+            "buyoutCopper": 54300,
+            "quantity": 1,
+            "contextId": 1,
+            "bonusIds": [
+              6656
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 80
+              },
+              {
+                "type": 28,
+                "value": 2927
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1206739123,
+            "itemId": 24948,
+            "buyoutCopper": 2500000,
+            "quantity": 1,
+            "contextId": 2,
+            "bonusIds": [
+              1692,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 30
+              },
+              {
+                "type": 28,
+                "value": 1065
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 150.723841,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:eec104ce8fa000d4d29f4b4e6249e083",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "unknown"
+            },
+            "key": "auction:eec104ce8fa000d4d29f4b4e6249e083",
+            "itemId": 25396,
+            "itemLevel": 4294967291,
+            "requiredLevel": 26,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 0,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {},
+            "error": "item_variant_unverified"
+          }
+        ],
+        [
+          "auction:ce178ad24781e9a377afafade85c51db",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:ce178ad24781e9a377afafade85c51db",
+            "itemId": 24948,
+            "itemLevel": 1,
+            "requiredLevel": 25,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:8aefe80f25696337abdc88f983ed1683",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:8aefe80f25696337abdc88f983ed1683",
+            "itemId": 25396,
+            "itemLevel": 19,
+            "requiredLevel": 26,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 0,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:1fd9415b4da0b1698ddc02f460c933cd",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:1fd9415b4da0b1698ddc02f460c933cd",
+            "itemId": 25396,
+            "itemLevel": 19,
+            "requiredLevel": 26,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 0,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:d3961bd63e82fd73fdab423f721f8c61",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:d3961bd63e82fd73fdab423f721f8c61",
+            "itemId": 24948,
+            "itemLevel": 25,
+            "requiredLevel": 25,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 6,
+              "haste_rating": 4,
+              "stamina": 8,
+              "strint": 5
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 10170,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1206480566,
+            "itemId": 10170,
+            "buyoutCopper": 759000,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              1677,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 82
+              },
+              {
+                "type": 28,
+                "value": 36
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 135.35785199999987,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:59d85b0f732cb845baa31ae123526afc",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:59d85b0f732cb845baa31ae123526afc",
+            "itemId": 10170,
+            "itemLevel": 1,
+            "requiredLevel": 22,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:d75dc11ed446f269adf7739dbd210160",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:d75dc11ed446f269adf7739dbd210160",
+            "itemId": 10170,
+            "itemLevel": 25,
+            "requiredLevel": 22,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 7,
+              "stamina": 8,
+              "strint": 5,
+              "versatility_rating": 4
+            }
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "input": {
+      "offers": [
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 7918,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 14841,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 0,
+            "itemId": 14909,
+            "buyoutCopper": 0,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": []
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1208111272,
+            "itemId": 7918,
+            "buyoutCopper": 2002400,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1418
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1209096886,
+            "itemId": 14841,
+            "buyoutCopper": 216600,
+            "quantity": 1,
+            "contextId": 1,
+            "bonusIds": [
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 80
+              },
+              {
+                "type": 28,
+                "value": 2884
+              }
+            ]
+          },
+          "slot": "shoulder"
+        },
+        {
+          "offer": {
+            "auctionId": 1206479187,
+            "itemId": 14909,
+            "buyoutCopper": 759200,
+            "quantity": 1,
+            "contextId": 0,
+            "bonusIds": [
+              1680,
+              6654
+            ],
+            "modifiers": [
+              {
+                "type": 9,
+                "value": 82
+              },
+              {
+                "type": 28,
+                "value": 28
+              }
+            ]
+          },
+          "slot": "shoulder"
+        }
+      ],
+      "spec": "fury-warrior",
+      "characterLevel": 90
+    },
+    "ms": 153.65930500000013,
+    "result": {
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "variants": [
+        [
+          "auction:46b2f3de67a778fc8e21164c275ae884",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:46b2f3de67a778fc8e21164c275ae884",
+            "itemId": 7918,
+            "itemLevel": 13,
+            "requiredLevel": 17,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 3,
+              "stamina": 4
+            }
+          }
+        ],
+        [
+          "auction:7f2cb9c5e60a8ef588e6fa6fac00d2a2",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:7f2cb9c5e60a8ef588e6fa6fac00d2a2",
+            "itemId": 14841,
+            "itemLevel": 1,
+            "requiredLevel": 17,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:5d231a710b6b8c57c3f591c94f23334e",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:5d231a710b6b8c57c3f591c94f23334e",
+            "itemId": 14909,
+            "itemLevel": 1,
+            "requiredLevel": 17,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {}
+          }
+        ],
+        [
+          "auction:90cdf611918094925efdd4848269f013",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:90cdf611918094925efdd4848269f013",
+            "itemId": 7918,
+            "itemLevel": 13,
+            "requiredLevel": 17,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 3,
+              "stamina": 4
+            }
+          }
+        ],
+        [
+          "auction:36557d6d5b1256c25d72f5ace5aa87dd",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:36557d6d5b1256c25d72f5ace5aa87dd",
+            "itemId": 14841,
+            "itemLevel": 25,
+            "requiredLevel": 17,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "stamina": 8,
+              "strint": 3
+            }
+          }
+        ],
+        [
+          "auction:7ff019981fc0814196cc542ab103a60c",
+          {
+            "metadataVersion": 2,
+            "enhancements": {
+              "status": "verified",
+              "socketColors": [
+                0,
+                0,
+                0
+              ],
+              "socketCount": 0,
+              "socketBonusId": 0,
+              "requiredProfessionId": 0,
+              "requiredProfessionRank": 0
+            },
+            "key": "auction:7ff019981fc0814196cc542ab103a60c",
+            "itemId": 14909,
+            "itemLevel": 25,
+            "requiredLevel": 17,
+            "inventoryType": 3,
+            "itemClassId": 4,
+            "itemSubclassId": 4,
+            "quality": 2,
+            "uniqueEquipped": false,
+            "setId": 0,
+            "stats": {
+              "crit_rating": 4,
+              "stamina": 8,
+              "strint": 5,
+              "versatility_rating": 6
+            }
+          }
+        ]
+      ]
+    }
+  }
+]

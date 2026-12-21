@@ -1,0 +1,170 @@
+[
+  {
+    "spec": 66,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 17.0,
+    "dtps": 13192.137895244728,
+    "healing": 8804.393905521887,
+    "absorption": 10641.037388125316,
+    "difference": {
+      "dtps": 5.4569682106375694e-12,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 66,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 58.0,
+    "dtps": 4457.8605663098,
+    "healing": 3067.4177857902996,
+    "absorption": 10431.823445523467,
+    "difference": {
+      "dtps": -9.094947017729282e-13,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 73,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 17.0,
+    "dtps": 18895.92863602166,
+    "healing": 7678.931967166703,
+    "absorption": 13225.832548220927,
+    "difference": {
+      "dtps": 3.637978807091713e-12,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 73,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 58.0,
+    "dtps": 6216.350099115803,
+    "healing": 5616.691092542252,
+    "absorption": 5254.518825174136,
+    "difference": {
+      "dtps": -9.094947017729282e-13,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 104,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 17.0,
+    "dtps": 1411.0776051256655,
+    "healing": 5460.475518211347,
+    "absorption": 24844.924582021733,
+    "difference": {
+      "dtps": 6.821210263296962e-13,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 104,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 58.0,
+    "dtps": 2944.103866019477,
+    "healing": 5801.821573625299,
+    "absorption": 28808.539741402186,
+    "difference": {
+      "dtps": -5.002220859751105e-12,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 250,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 17.0,
+    "dtps": 41073.28186450949,
+    "healing": 41013.71629739751,
+    "absorption": 3721.3972191180833,
+    "difference": {
+      "dtps": 2.9103830456733704e-11,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 250,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 58.0,
+    "dtps": 0.0,
+    "healing": 0.0,
+    "absorption": 24705.103608025864,
+    "difference": {
+      "dtps": 0.0,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 268,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 17.0,
+    "dtps": 19755.24566758403,
+    "healing": 19515.144193703833,
+    "absorption": 6550.750475299595,
+    "difference": {
+      "dtps": -1.8189894035458565e-11,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 268,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 58.0,
+    "dtps": 8168.28764342727,
+    "healing": 8791.112166923787,
+    "absorption": 2780.8104442498125,
+    "difference": {
+      "dtps": -1.0913936421275139e-11,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 581,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 17.0,
+    "dtps": 25925.50355514022,
+    "healing": 25618.8190698351,
+    "absorption": 0.0,
+    "difference": {
+      "dtps": 2.9103830456733704e-11,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  },
+  {
+    "spec": 581,
+    "profile": "[redacted]",
+    "engine": "SimulationCraft 1210-01 · 2353129",
+    "hits": 58.0,
+    "dtps": 16818.59602452768,
+    "healing": 16741.437192809335,
+    "absorption": 0.0,
+    "difference": {
+      "dtps": -1.0913936421275139e-11,
+      "healing": 0.0,
+      "absorption": 0.0
+    }
+  }
+]

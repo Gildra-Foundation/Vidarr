@@ -1,0 +1,18 @@
+[
+  {
+    "worker": "worker",
+    "wallSeconds": 32.96,
+    "physicalProfiles": 2679,
+    "processes": 80,
+    "completeResponsesCompared": 80,
+    "publicRows": 2679
+  },
+  {
+    "worker": "dedup-worker",
+    "wallSeconds": 32.58,
+    "physicalProfiles": 2674,
+    "processes": 80,
+    "completeResponsesCompared": 80,
+    "publicRows": 2679
+  }
+]

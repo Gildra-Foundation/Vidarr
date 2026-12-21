@@ -1,0 +1,138 @@
+{
+  "frozenPriceAndHashCensus": {
+    "scope": "Original three owned sockets on Eversong, all 64 supported modern prismatic gems, other physical choices held fixed at their priced values. Uses full site receipt SHA and logical ranking identity; different lower digits can change the physical tie. Numbers are receipt counts for this fixed slice.",
+    "counts": {
+      "physicalReceipts": 262144,
+      "additionalIfCheckAllEqualPrices": 97906,
+      "newWith0StrictlyCheaper": 97845,
+      "newWithThreeEqualCostPermutations": 97890,
+      "alreadyStrictlyPriced": 55522,
+      "newWith1StrictlyCheaper": 61
+    },
+    "examples": {
+      "source": [
+        2206800,
+        "bb91e13665e9b4575ae421651e5c2929f44ab41836c4448bef00c0daf37892c3",
+        "269954c1364cb806e9deb8ce339f0bf2f6e0899a434b8f617dc80dbca232e1d8",
+        [
+          240867,
+          240869,
+          240877
+        ]
+      ],
+      "witnesses": [
+        [
+          2206800,
+          "509dc540d217943da71ad93e12e860de3a79a6414d1bddb8168e5dc052394d49",
+          "2f32f368308d6939ca771ce6c6ebc9ca9352298031256b3ac963dcb2f105a457",
+          [
+            240877,
+            240869,
+            240867
+          ]
+        ],
+        [
+          2206800,
+          "5be3cd5f17e2472209dc0979f11553331a1b459da4dbfc444b97772594d0e07c",
+          "ee1674a7f22f45a4872eb8d60d5eb8ffd3e0afae35deca787cb783d9e3571c19",
+          [
+            240877,
+            240867,
+            240869
+          ]
+        ],
+        [
+          2206800,
+          "bb7dcbc88c3a04e5b571b10abfcf34c94bd57584b26ec139cada2ad095f487bd",
+          "4277dc16b884553355081bf338cdd0bc6df560f1e0571908116db3854bb6e0a6",
+          [
+            240869,
+            240867,
+            240877
+          ]
+        ]
+      ],
+      "ratingsTags": [
+        [
+          14276,
+          14278,
+          14278
+        ],
+        [
+          11,
+          4,
+          22,
+          8
+        ]
+      ]
+    }
+  },
+  "finiteCacheModel": {
+    "physicalReceiptsBefore": 206622,
+    "after": 108732,
+    "model": {
+      "1": {
+        "before": 206622,
+        "after": 108732,
+        "difference": 97890
+      },
+      "25": {
+        "before": 206622,
+        "after": 108495,
+        "difference": 98127
+      },
+      "128": {
+        "before": 199502,
+        "after": 105546,
+        "difference": 93956
+      },
+      "4096": {
+        "before": 98372,
+        "after": 80503,
+        "difference": 17869
+      },
+      "1000000000": {
+        "before": 36268,
+        "after": 36268,
+        "difference": 0
+      }
+    },
+    "scope": "Fixed other enhancements and gear, only three modern socket axes in their production mixed-radix priority. Prices and full-receipt hashes are real. LRU with the specified capacity, no TTL, queue coalescing, extra gear, workers or duplicate packet anchors. These are modeled cache misses inside one isolated slice, not native calls or whole-market time."
+  },
+  "closedNative": {
+    "100": {
+      "comparisons": 226,
+      "beforeMax": 528,
+      "afterMax": 507,
+      "rankDigest": "0bac4de239a6255a15811cd6ff62b9bdbc8adf4a02ae03fb48de63108b6cc082"
+    },
+    "750": {
+      "comparisons": 226,
+      "beforeMax": 528,
+      "afterMax": 507,
+      "rankDigest": "d5000a64a61d8f380d765c20c0d0ada58a1e1486abe78d92aa52e503174d48b6"
+    }
+  },
+  "actualPricedPermutations": {
+    "groups": 1024,
+    "allPermutations": 6144,
+    "base": 4926,
+    "kept": 2463,
+    "removed": 2463,
+    "extraCompleteReceiptsPrepared": 21454,
+    "beforeMs": 1397.016474,
+    "beforeAndProofPlusIndependentRankingChecksMs": 7065.561153,
+    "method": "Actual production single-socket owned jewelry graph with the real unit ladders for all 64 modern SKUs and remaining equipment fixed. 1024 deterministic unordered distinct gem triples; all 6 physical placements independently repriced with site code. Compare exact physical key, logical keys, and complete physical receipt hash. Full-rank/scoring audit is included only in the second timing, so times are not an isolated implementation comparison."
+  },
+  "receiptOrderWithTwoChestChoices": {
+    "groups": 1024,
+    "closedGroupsUnderBothChestChoices": 821,
+    "groupsWhosePreferredThreeOrdersChangeWithChest": 783,
+    "fullyPricedReceipts": 9852,
+    "sha256IdentityMatches": 9852,
+    "fullProductionMaterializationMs": 2548.4615679999997,
+    "hashFromFixedReceiptFieldsMs": 432.7997230000001,
+    "scope": "Two authentic chest choices; three real gem purchases; all remaining digits fixed. Full site repricing and current receipt keys checked individually for all eligible physical orders. Direct hash study materializes the six sibling hash inputs per cohort and reproduces all original SHA-256 keys. Hash timing excludes all source preparation and native fights."
+  },
+  "status": "Research only. A full receipt hash depends on all other equipment and edits. A tied single-leaf comparison does not authorize skipping a radix stride. Estimated physical cache misses are not measured wall time."
+}

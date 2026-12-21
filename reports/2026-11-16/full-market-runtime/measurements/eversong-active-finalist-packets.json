@@ -1,0 +1,88 @@
+{
+  "scope": "Full Eversong 16 slots, 10000g, 2 pinned cores. HTTP instrumentation logs request entry before fetch and headers on return. A sampler records CPU of every live native worker descendant. Jobs were interrupted at 120 seconds. Started profiles in outstanding packets are not counted as completed simulations; no final leaderboard obtained.",
+  "runs": {
+    "equipment": {
+      "cancelledAtSeconds": 120.278484492,
+      "completedNativeRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      },
+      "outstandingRequests": [
+        {
+          "precision": "auction-finalist",
+          "rows": 25,
+          "startedAtHarnessSeconds": 23.488251165999998
+        },
+        {
+          "precision": "auction-finalist",
+          "rows": 23,
+          "startedAtHarnessSeconds": 28.428151995
+        }
+      ],
+      "liveNativeChildren": 2,
+      "sampleServerSeconds": 117.671,
+      "sampleWindowSeconds": 6.116,
+      "cpuGrowthPerNativeChildSeconds": [
+        4.71,
+        4.01
+      ]
+    },
+    "enhanced": {
+      "cancelledAtSeconds": 120.210139702,
+      "completedNativeRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 7
+      },
+      "outstandingRequests": [
+        {
+          "precision": "auction-finalist",
+          "rows": 25,
+          "startedAtHarnessSeconds": 29.908097859
+        },
+        {
+          "precision": "auction-finalist",
+          "rows": 19,
+          "startedAtHarnessSeconds": 60.264014658
+        }
+      ],
+      "liveNativeChildren": 2,
+      "sampleServerSeconds": 117.684,
+      "sampleWindowSeconds": 6.097999999999999,
+      "cpuGrowthPerNativeChildSeconds": [
+        4.29,
+        3.8
+      ]
+    }
+  },
+  "startingEquipmentPackets": {
+    "startedProfileRows": 48,
+    "singleFinger1Replacements": 48,
+    "unresolved": 0,
+    "uniquePhysicalItemIds": 44,
+    "matchedNativeStats": 48,
+    "distinctFullAppliedVectors": 45,
+    "noItemEffectMatches": 44,
+    "distinctNoEffectVectors": 41,
+    "statsPresent": [
+      "agility",
+      "crit_rating",
+      "haste_rating",
+      "intellect",
+      "mastery_rating",
+      "stamina",
+      "stragi",
+      "strength",
+      "versatility_rating"
+    ]
+  },
+  "sampledEnhancedPackets": {
+    "rows": 23,
+    "differentEquipmentLayouts": 1,
+    "purchasedEquipmentItems": 0,
+    "varyingChoicesIncludingUnchanged": {
+      "FEET": 5,
+      "CHEST": 9
+    },
+    "scope": "Separate shorter full-market start trace. Records submitted payloads, not a completed job."
+  }
+}

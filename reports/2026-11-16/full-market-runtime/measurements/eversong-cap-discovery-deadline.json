@@ -1,0 +1,76 @@
+{
+  "commit": "87a06fb4db",
+  "slots": 16,
+  "gold": 10000,
+  "coresPerRun": 2,
+  "runs": [
+    {
+      "mode": "equipment",
+      "seconds": 120.30525953499999,
+      "nativeProfiles": 256,
+      "status": "cancelled",
+      "observation": {
+        "status": "running",
+        "progress": {
+          "phase": "catalog",
+          "completed": 4729,
+          "total": 4729
+        },
+        "elapsedMs": 120241.71270399999,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      }
+    },
+    {
+      "mode": "enhanced",
+      "seconds": 120.200663171,
+      "nativeProfiles": 209,
+      "status": "cancelled",
+      "observation": {
+        "status": "running",
+        "progress": {
+          "phase": "enhancements",
+          "completed": 0,
+          "total": 0
+        },
+        "elapsedMs": 120100.696135,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      }
+    }
+  ]
+}

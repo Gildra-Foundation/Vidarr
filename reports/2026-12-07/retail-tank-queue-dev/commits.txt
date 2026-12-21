@@ -1,0 +1,6 @@
+e7196f312 Player Respect Blizzard item rate limits across Retail searches with bounded cancellable retries
+5cbbf275c Player Share simulation capacity across tank searches and stop on persistent worker saturation
+a4722d640 Player Record all-slot Retail queue contention and per-encounter evidence on DEV
+b88c0e36c Player Check bilingual busy feedback and keyboard retry on mobile and desktop
+88b912d23 Player Resolve Next cache imports for standalone DEV queue measurements
+f100671b4 Player Reconcile queued tank recommendations with reference runs, per-request seeds and observed timings

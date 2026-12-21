@@ -1,0 +1,50 @@
+{
+  "spec": "mage-fire",
+  "slot": "trinket2",
+  "id": 273840,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "198b220978e929bdc6126a9f9a2ef4a35e94ba4a0e06cd68aa503a27d8d427be",
+  "row": "771682753e90d48d093d3d833d19e2e838afa8f1799e0eadca9bed5952db59cb",
+  "after": "f194dbfa2846790e4a3c389f3cb3d72c052eb64b9a18d98f1025722ff894a6d2",
+  "actions": {
+    "Combustion": [
+      750.0,
+      0.0,
+      0.0
+    ],
+    "Fireball": [
+      5768.0,
+      17785.0,
+      7437646.185489889
+    ],
+    "Ignite": [
+      0.0,
+      10215.0,
+      2992841.18089082
+    ],
+    "Item - Cursed Murloc Eye": [
+      20472.0,
+      19449.0,
+      40181.0
+    ],
+    "Item - Robe of the Archmage": [
+      750.0,
+      0.0,
+      0.0
+    ],
+    "Pyroblast": [
+      2845.0,
+      11317.0,
+      5299639.915064038
+    ],
+    "Scorch": [
+      12932.0,
+      12295.0,
+      5739625.384607813
+    ]
+  },
+  "casts": 20472.0,
+  "hits": 19449.0,
+  "damage": 40181.0,
+  "delta": 1.878289064515485
+}

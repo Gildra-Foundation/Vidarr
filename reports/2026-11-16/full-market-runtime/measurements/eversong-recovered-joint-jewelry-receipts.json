@@ -1,0 +1,130 @@
+{
+  "engine": "SimulationCraft 1210-01 18428cd, pinned two-CPU recorded market and independent precision seed 31459",
+  "raw": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/enh-owned-start.QhiyC0fX",
+  "correctedRecoveredMarket": {
+    "equipmentLots": 2237,
+    "gold": 10000,
+    "input": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/cold-http-route.0r8bq3v0/combined-nov21.MMFGOXU5/combined-enhanced.native.jsonl",
+    "nativeFinalists": 34,
+    "withoutPurchases": 34,
+    "withoutOwnedChanges": 1,
+    "scoreAndSeClasses": 9,
+    "gemSignatures": {
+      "()": 1,
+      "(('FINGER_1', (115804,)), ('FINGER_2', (115804,)), ('NECK', (115804,)))": 33
+    },
+    "directlyRemovedHere": 0
+  },
+  "prices": {
+    "scope": "priced physical receipts in the start layout before joint dominance/tie proofs",
+    "marketBudget": 100000000,
+    "perUnitConservativeCap": 15199900,
+    "maximumTotalCopper": 84390400,
+    "physicalAffordableLowerBound": "9049316821845300",
+    "domainAtCap": [
+      1,
+      7,
+      7,
+      19,
+      110,
+      19,
+      110,
+      1,
+      11,
+      13,
+      19,
+      91,
+      19,
+      9,
+      1,
+      1
+    ],
+    "maxByAxis": [
+      0,
+      5391500,
+      7188100,
+      2709900,
+      15199900,
+      2709900,
+      15199900,
+      0,
+      4189700,
+      12000000,
+      5979900,
+      3686400,
+      5979900,
+      4155300,
+      0,
+      0
+    ],
+    "rawPricedAxes": "26327971553515632"
+  },
+  "closedRealSubset": {
+    "allFeasible": 1600,
+    "current": 665,
+    "joint": 607,
+    "classesPerPrice": 584,
+    "allPreferredPhysicalReceiptsPerClassAndPricePreserved": true
+  },
+  "early": {
+    "slices": 16,
+    "rawPositions": 1024,
+    "feasibleBeforeTies": 608,
+    "physicalReceipts": {
+      "single": 481,
+      "ring-gems": 467
+    },
+    "scope": "16 windows of 64 positions. Early from 0 every 256 positions; later fixed by ((n+1)*20996011+31459)."
+  },
+  "later": {
+    "slices": 16,
+    "rawPositions": 1024,
+    "feasibleBeforeTies": 711,
+    "physicalReceipts": {
+      "single": 583,
+      "ring-gems": 583
+    },
+    "scope": "16 windows of 64 positions. Early from 0 every 256 positions; later fixed by ((n+1)*20996011+31459)."
+  },
+  "native": {
+    "fromOrdinal": 1280,
+    "lastOrdinal": 1343,
+    "cpuAffinity": "4,5",
+    "iterations": 750,
+    "seed": 31459,
+    "includesBaselineInTime": true,
+    "arms": {
+      "parent": {
+        "completed": 17,
+        "seconds": 83.92317122,
+        "nativeCpuSeconds": 75.434686
+      },
+      "candidate": {
+        "completed": 11,
+        "seconds": 53.058567697,
+        "nativeCpuSeconds": 47.739369999999994
+      },
+      "witness": {
+        "completed": 6,
+        "seconds": 24.461088432,
+        "nativeCpuSeconds": 23.533165999999998
+      }
+    },
+    "identicalMeasurementsForRetained": 11,
+    "identicalMeasurementsForEveryAdditionalWinningWitness": 6,
+    "wallClockLimits": "A single diagnostic window, not a whole-market speedup. The optional periodic host CPU sampler was unavailable; process CPU meter and pinned worker wrapper recorded each native call."
+  },
+  "guards": [
+    "Each side prices legal configuration on actual host and checks full commodity availability. Same consumables, same price, exact same independently established finalist combat key, strictly lower physical receipt hash.",
+    "Check only a single finalist receipt after pricing. Preserve pre-change layout checkpoints on their original v1 single swap rule.",
+    "Both the unmodified and new implementation continued the same historical fixture with 206 price/combat classes, 558 visited physical receipts and 456 exclusions.",
+    "The good results for chest and boot duplicates are limited to those recorded fights; no general chest/boot pruning is admitted."
+  ],
+  "implementation": "abbca97a43cb6d9a5fbe42a82246a7852b162b9d",
+  "validation": [
+    "Full exhaustive enhancement suite 29/29",
+    "Focused TypeScript strict check of optimizer and all imported production dependencies",
+    "ESLint on changed production and test files",
+    "Prior-release checkpoint resumed without changes to ordered physical visits, pruning counters or winners"
+  ]
+}

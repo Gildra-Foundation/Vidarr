@@ -1,0 +1,29 @@
+REJECT summary.json Changed evidence: summary.json
+REJECT results/rogue-combat.json Changed evidence: rogue-combat.json
+REJECT results/mage-fire.json Changed evidence: mage-fire.json
+REJECT regen.json Changed evidence: regen.json
+REJECT passive-ranged.json Changed evidence: passive-ranged.json
+REJECT native-justice.json Changed evidence: native-justice.json
+REJECT trinket/native-justice-swaps.json Changed evidence: native-justice-swaps.json
+REJECT trinket/precision.json Changed evidence: precision.json
+REJECT trinket/swaps.json Changed evidence: swaps.json
+REJECT trinket/reference.json Changed evidence: reference.json
+REJECT trinket/preview.json Changed evidence: preview.json
+REJECT smoke-before.json Wrong DEV deployment
+REJECT smoke-after.json Wrong DEV deployment
+REJECT smoke-final.json Wrong DEV deployment
+REJECT before/seal.json Primary search changed
+REJECT after/seal-ret.json Browser response differs
+REJECT after/gloves.json Primary search changed
+REJECT after/replay.json Preset replay changed
+REJECT trinket/after/warrior-fury-13.json Primary search changed
+REJECT trinket/after/rogue-combat-13.json Primary search changed
+REJECT trinket/after/paladin-retribution-12.json Pre-deployment replay mismatch
+REJECT ui/forever-justice-dev.json Browser response differs
+REJECT ui/forever-justice-dev.json Invalid browser evidence
+REJECT ui/forever-utility-extra-dev.json Invalid browser evidence
+REJECT placements-a.jsonl Missing eligibility replays
+REJECT placements-b.jsonl Duplicate or unknown placement
+REJECT ui/forever-justice-fury-swap-ru-390.png Invalid browser evidence
+REJECT forever-coverage.csv Altered report
+REJECT remaining.csv Altered report

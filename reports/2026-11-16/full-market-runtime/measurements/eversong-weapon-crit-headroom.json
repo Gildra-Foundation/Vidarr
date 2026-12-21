@@ -1,0 +1,86 @@
+{
+  "scope": "Fixed observed schedules. Changes neither the event count, ability choice nor buff uptime. Diagnostic only; this does not bound other schedules.",
+  "worn": 180478.89036971674,
+  "results": [
+    {
+      "context": "shoulder",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 159128.94696945618,
+      "critEligibleHitReplay": 230113.1202820564,
+      "allLandedHitReplay": 230113.1202820564
+    },
+    {
+      "context": "belt",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 158695.8779451859,
+      "critEligibleHitReplay": 226587.45868469393,
+      "allLandedHitReplay": 226587.45868469393
+    },
+    {
+      "context": "main",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 126581.77848746121,
+      "critEligibleHitReplay": 185721.23639058304,
+      "allLandedHitReplay": 185721.23639058304
+    },
+    {
+      "context": "two_weapons",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 106215.41206557183,
+      "critEligibleHitReplay": 156167.4128089785,
+      "allLandedHitReplay": 156167.4128089785
+    },
+    {
+      "context": "armor_weapons",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 98025.89335241533,
+      "critEligibleHitReplay": 144391.8241619196,
+      "allLandedHitReplay": 144391.8241619196
+    },
+    {
+      "context": "neck_gem",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 158780.71522230702,
+      "critEligibleHitReplay": 234671.71472899796,
+      "allLandedHitReplay": 234671.71472899796
+    },
+    {
+      "context": "weapon_enchant",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 126581.77848746121,
+      "critEligibleHitReplay": 185721.23639058304,
+      "allLandedHitReplay": 185721.23639058304
+    },
+    {
+      "context": "armor_weapons_enhanced",
+      "lots": [
+        1204439591,
+        1205697959
+      ],
+      "mean": 94725.53706037664,
+      "critEligibleHitReplay": 143873.47508862877,
+      "allLandedHitReplay": 143873.47508862877
+    }
+  ]
+}

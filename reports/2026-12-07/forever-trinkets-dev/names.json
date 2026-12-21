@@ -1,0 +1,72 @@
+[
+  {
+    "id": 250483,
+    "en": "Witherfang",
+    "name": "Сухожвал",
+    "zone": "ruins-of-lordaeron",
+    "url": "https://warcraft-forever.ru/npc/250483/"
+  },
+  {
+    "id": 250631,
+    "en": "The Abandoned",
+    "name": "Покинутый",
+    "zone": "ruins-of-lordaeron",
+    "url": "https://warcraft-forever.ru/npc/250631/"
+  },
+  {
+    "id": 250657,
+    "en": "Rath'mael",
+    "name": "Рат'маэль",
+    "zone": "ruins-of-lordaeron",
+    "url": "https://warcraft-forever.ru/npc/250657/"
+  },
+  {
+    "id": 250660,
+    "en": "The Baron",
+    "name": "Барон",
+    "zone": "ruins-of-lordaeron",
+    "url": "https://warcraft-forever.ru/npc/250660/"
+  },
+  {
+    "id": 256035,
+    "en": "Viktor the Vile",
+    "name": "Виктор Вероломный",
+    "zone": "ruins-of-lordaeron",
+    "url": "https://warcraft-forever.ru/npc/256035/"
+  },
+  {
+    "id": 256097,
+    "en": "Bjork",
+    "name": "Бьорк",
+    "zone": "ruins-of-lordaeron",
+    "url": "https://warcraft-forever.ru/npc/256097/"
+  },
+  {
+    "id": 261306,
+    "en": "Faldrim Anvilmar",
+    "name": "Фалдрим Старая Наковальня",
+    "zone": "hall-of-thanes",
+    "url": "https://warcraft-forever.ru/npc/261306/"
+  },
+  {
+    "id": 261311,
+    "en": "Plunder",
+    "name": "Крад",
+    "zone": "hall-of-thanes",
+    "url": "https://warcraft-forever.ru/npc/261311/"
+  },
+  {
+    "id": 261316,
+    "en": "Magmatus",
+    "name": "Магматий",
+    "zone": "hall-of-thanes",
+    "url": "https://warcraft-forever.ru/npc/261316/"
+  },
+  {
+    "id": 261319,
+    "en": "Durgen Dirgehammer",
+    "name": "Дурген Горемолот",
+    "zone": "hall-of-thanes",
+    "url": "https://warcraft-forever.ru/npc/261319/"
+  }
+]

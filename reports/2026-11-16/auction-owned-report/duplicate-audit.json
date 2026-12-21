@@ -1,0 +1,28 @@
+{
+  "calls": 461,
+  "counts": {
+    "equipped": 86,
+    "purchase": 375
+  },
+  "purchasedItemIds": [
+    20950,
+    21933,
+    21934,
+    25438,
+    30419,
+    31154,
+    90905,
+    115990,
+    115991,
+    240948,
+    258911
+  ],
+  "equippedItemIds": [
+    273781
+  ],
+  "overlappingIDs": [],
+  "looseGroups": 360,
+  "ambiguousGroups": 88,
+  "ambiguousRows": 189,
+  "sameMeanWithinAmbiguousGroups": 13
+}

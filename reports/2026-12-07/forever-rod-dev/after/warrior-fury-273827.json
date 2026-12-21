@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "dbf0f483483986d4515b71dd6740f4cac3e96a1c",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 287.19771022954916,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 273809
+        },
+        "name": "Hamhock's Cleaver",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "the-stockade",
+            "kind": "dungeon",
+            "zone": "The Stockade",
+            "zoneId": 717,
+            "boss": "Hamhock",
+            "npcId": 1717,
+            "evidence": "https://azeroth.wiki/forever/dungeons/the-stockade"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 355.43939764585014,
+    "gain": 68.24168741630098,
+    "gainPerGold": null,
+    "gainStandardError": 1.0786165433920036
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "the-stockade"
+  ],
+  "domainExhausted": true,
+  "visited": 7,
+  "domainSize": "7",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

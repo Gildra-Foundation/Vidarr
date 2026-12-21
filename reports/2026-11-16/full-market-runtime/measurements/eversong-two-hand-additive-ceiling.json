@@ -1,0 +1,94 @@
+{
+  "rule": "DPS(A+B) <= DPS(A)+DPS(B)-DPS(worn)",
+  "scope": "Frozen Fury, same native settings and seed within each tier, one fixed purchasable partner in the opposite hand. 750 cases previously selected challenges, not an unbiased sample. Optional-gain estimate is separate. Error sums descriptive only, no proof of uniform coverage.",
+  "results": {
+    "100": {
+      "checked": 729,
+      "underestimates": 710,
+      "aboveTwiceSumErrors": 0,
+      "aboveOptionalGainEstimate": 0,
+      "worst": {
+        "slot": "OFF_HAND",
+        "lot": 1208267684,
+        "item": 152830,
+        "partnerLot": 1205410276,
+        "combinedGold": 1971.42,
+        "estimated": 130051.76086322666,
+        "measured": 133482.0237441348,
+        "gap": 3430.2628809081507,
+        "sumOfStandardErrors": 2199.8940009420776,
+        "exceedsOptionalBound": false
+      }
+    },
+    "750": {
+      "checked": 4,
+      "underestimates": 4,
+      "aboveTwiceSumErrors": 4,
+      "aboveOptionalGainEstimate": 0,
+      "worst": {
+        "slot": "OFF_HAND",
+        "lot": 1206452091,
+        "item": 266384,
+        "partnerLot": 1205410276,
+        "combinedGold": 2000.01,
+        "estimated": 130364.74630375567,
+        "measured": 132291.91595680354,
+        "gap": 1927.1696530478657,
+        "sumOfStandardErrors": 829.3334352172669,
+        "exceedsOptionalBound": false
+      }
+    }
+  },
+  "inputSha256": {
+    "baselines.json": "71d8796af6d08e59321b4b9a26b1dcf40a3530ceaa0595fa7d11d5a23b6d6e35",
+    "hands.json": "f2c593bada5c3a115da07957406e366d29d2c2db642ea12d8776a4747965dceb",
+    "hands-100-worn.jsonl": "d10b99c2ced0371643283aafdf233c8afae5faa55662ef4a9638d3954ae0ff8f",
+    "hands-100-other-hand-all.jsonl": "d622b73a9d4d5e9302df32d3c3617a74f5fd300579abc7e30eb28aca3119e94a",
+    "hands-750-challenge-worn.jsonl": "3e1545910328c0cc9c17362d0b48d3d875c4de160d754fd343d025588e18ba25",
+    "hands-750-challenge-other-hand-all.jsonl": "64dd53ebad6c106a73dd65887d6005c5c4de772cd58f53da16caa34f3a52d3bc"
+  },
+  "freshWorst100CaseAt750": {
+    "scoresBySeed": {
+      "4862137": {
+        "worn": [
+          180373.08095612383,
+          237.10109708865798
+        ],
+        "main": [
+          154799.6132934764,
+          209.384770798867
+        ],
+        "off": [
+          156796.47709615034,
+          216.08047057685962
+        ],
+        "both": [
+          132349.33476756327,
+          183.7702762384638
+        ]
+      },
+      "172939": {
+        "worn": [
+          180332.8203920284,
+          240.4738926453952
+        ],
+        "main": [
+          154762.8174003332,
+          200.6166819884186
+        ],
+        "off": [
+          156850.1703521189,
+          209.10412814111731
+        ],
+        "both": [
+          132482.87813471624,
+          181.7083172788392
+        ]
+      }
+    },
+    "lots": [
+      1208267684,
+      1205410276
+    ]
+  }
+}

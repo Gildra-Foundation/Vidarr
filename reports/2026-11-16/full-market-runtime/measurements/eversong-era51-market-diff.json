@@ -1,0 +1,34 @@
+{
+  "placements": 1657,
+  "unchanged": 1655,
+  "differences": [
+    {
+      "id": 224639,
+      "placement": "1209265475:MAIN_HAND:auction:4db9f57fa6ac5580e61bfc337cfa1b4d",
+      "level": [
+        538,
+        79
+      ],
+      "fields": [
+        "appliedStatsV1",
+        "itemLevel",
+        "stats",
+        "weapon"
+      ]
+    },
+    {
+      "id": 224639,
+      "placement": "1209265475:OFF_HAND:auction:4db9f57fa6ac5580e61bfc337cfa1b4d",
+      "level": [
+        538,
+        79
+      ],
+      "fields": [
+        "appliedStatsV1",
+        "itemLevel",
+        "stats",
+        "weapon"
+      ]
+    }
+  ]
+}

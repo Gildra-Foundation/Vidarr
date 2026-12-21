@@ -1,0 +1,599 @@
+{
+  "trials750": [
+    {
+      "melee": [
+        "Warmonger"
+      ],
+      "ranged": "Gryphonwing Long Bow",
+      "totalCost": 31.66,
+      "incrementalGold": 31.66,
+      "dps": 197.71300907271845,
+      "ci95": 0.6561267708600725,
+      "gainOverRangedAlone": -2.6635368722313615,
+      "rangedId": 1000101,
+      "meleeIds": [
+        13052
+      ],
+      "rap": 1009.0,
+      "lots": [
+        {
+          "id": 318941146,
+          "costGold": 31.66
+        }
+      ],
+      "gain": -2.6635368722313615,
+      "value": -0.08412940215512828
+    },
+    {
+      "melee": [
+        "Warmonger"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 37.004400000000004,
+      "incrementalGold": 31.660000000000004,
+      "dps": 218.09139274808783,
+      "ci95": 0.8455130333125822,
+      "gainOverRangedAlone": -0.651257647564421,
+      "rangedId": 1000218,
+      "meleeIds": [
+        13052
+      ],
+      "rap": 998.0,
+      "lots": [
+        {
+          "id": 318941146,
+          "costGold": 31.66
+        }
+      ],
+      "gain": 17.714846803138016,
+      "value": 0.47872271414042694
+    },
+    {
+      "melee": [
+        "Warmonger"
+      ],
+      "ranged": "Sniper Rifle of Spirit",
+      "totalCost": 32.7895,
+      "incrementalGold": 31.659999999999997,
+      "dps": 205.8890680074478,
+      "ci95": 0.6931625567277688,
+      "gainOverRangedAlone": -2.667186986039553,
+      "rangedId": 1000031,
+      "meleeIds": [
+        13052
+      ],
+      "rap": 993.0,
+      "lots": [
+        {
+          "id": 318941146,
+          "costGold": 31.66
+        }
+      ],
+      "gain": 5.512522062497993,
+      "value": 0.1681185154545813
+    },
+    {
+      "melee": [
+        "Thorium Poleaxe"
+      ],
+      "ranged": "Gryphonwing Long Bow",
+      "totalCost": 13.5,
+      "incrementalGold": 13.5,
+      "dps": 199.09204535441822,
+      "ci95": 0.7129025677674133,
+      "gainOverRangedAlone": -1.284500590531593,
+      "rangedId": 1000101,
+      "meleeIds": [
+        250615
+      ],
+      "rap": 1059.0,
+      "lots": [
+        {
+          "id": 318695046,
+          "costGold": 13.5
+        }
+      ],
+      "gain": -1.284500590531593,
+      "value": -0.09514819189122911
+    },
+    {
+      "melee": [
+        "Thorium Poleaxe"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 18.8444,
+      "incrementalGold": 13.5,
+      "dps": 217.30835821418557,
+      "ci95": 0.8899073045393092,
+      "gainOverRangedAlone": -1.4342921814666738,
+      "rangedId": 1000218,
+      "meleeIds": [
+        250615
+      ],
+      "rap": 1048.0,
+      "lots": [
+        {
+          "id": 318695046,
+          "costGold": 13.5
+        }
+      ],
+      "gain": 16.931812269235763,
+      "value": 0.8985063079342278
+    },
+    {
+      "melee": [
+        "Thorium Poleaxe"
+      ],
+      "ranged": "Sniper Rifle of Spirit",
+      "totalCost": 14.6295,
+      "incrementalGold": 13.5,
+      "dps": 207.2365604113465,
+      "ci95": 0.7420676656461425,
+      "gainOverRangedAlone": -1.319694582140869,
+      "rangedId": 1000031,
+      "meleeIds": [
+        250615
+      ],
+      "rap": 1043.0,
+      "lots": [
+        {
+          "id": 318695046,
+          "costGold": 13.5
+        }
+      ],
+      "gain": 6.860014466396677,
+      "value": 0.46891653620401774
+    },
+    {
+      "melee": [
+        "Death Striker of Agility"
+      ],
+      "ranged": "Gryphonwing Long Bow",
+      "totalCost": 10.0083,
+      "incrementalGold": 10.0083,
+      "dps": 199.63327730153634,
+      "ci95": 0.7144981358706822,
+      "gainOverRangedAlone": -0.7432686434134723,
+      "rangedId": 1000101,
+      "meleeIds": [
+        15273
+      ],
+      "rap": 1065.0,
+      "lots": [
+        {
+          "id": 310567548,
+          "costGold": 10.0083
+        }
+      ],
+      "gain": -0.7432686434134723,
+      "value": -0.07426522420525687
+    },
+    {
+      "melee": [
+        "Death Striker of Agility"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 15.3527,
+      "incrementalGold": 10.0083,
+      "dps": 217.89044075362622,
+      "ci95": 0.8919694548360958,
+      "gainOverRangedAlone": -0.8522096420260254,
+      "rangedId": 1000218,
+      "meleeIds": [
+        15273
+      ],
+      "rap": 1054.0,
+      "lots": [
+        {
+          "id": 310567548,
+          "costGold": 10.0083
+        }
+      ],
+      "gain": 17.51389480867641,
+      "value": 1.1407696892843873
+    },
+    {
+      "melee": [
+        "Death Striker of Agility"
+      ],
+      "ranged": "Sniper Rifle of Spirit",
+      "totalCost": 11.1378,
+      "incrementalGold": 10.0083,
+      "dps": 207.80313661254593,
+      "ci95": 0.7440494274208669,
+      "gainOverRangedAlone": -0.7531183809414301,
+      "rangedId": 1000031,
+      "meleeIds": [
+        15273
+      ],
+      "rap": 1049.0,
+      "lots": [
+        {
+          "id": 310567548,
+          "costGold": 10.0083
+        }
+      ],
+      "gain": 7.426590667596116,
+      "value": 0.6667915268361899
+    },
+    {
+      "melee": [
+        "Bold Dirk",
+        "Bold Dirk"
+      ],
+      "ranged": "Gryphonwing Long Bow",
+      "totalCost": 19.9995,
+      "incrementalGold": 19.9995,
+      "dps": 199.30111440289863,
+      "ci95": 0.7120671865303367,
+      "gainOverRangedAlone": -1.0754315420511773,
+      "rangedId": 1000101,
+      "meleeIds": [
+        250616,
+        250616
+      ],
+      "rap": 1065.0,
+      "lots": [
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        },
+        {
+          "id": 316686745,
+          "costGold": 9.9998
+        }
+      ],
+      "gain": -1.0754315420511773,
+      "value": -0.0537729214255945
+    },
+    {
+      "melee": [
+        "Bold Dirk",
+        "Bold Dirk"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 25.3439,
+      "incrementalGold": 19.9995,
+      "dps": 217.50956174534866,
+      "ci95": 0.8890464970485263,
+      "gainOverRangedAlone": -1.2330886503035856,
+      "rangedId": 1000218,
+      "meleeIds": [
+        250616,
+        250616
+      ],
+      "rap": 1054.0,
+      "lots": [
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        },
+        {
+          "id": 316686745,
+          "costGold": 9.9998
+        }
+      ],
+      "gain": 17.13301580039885,
+      "value": 0.6760212832436543
+    },
+    {
+      "melee": [
+        "Bold Dirk",
+        "Bold Dirk"
+      ],
+      "ranged": "Sniper Rifle of Spirit",
+      "totalCost": 21.129,
+      "incrementalGold": 19.9995,
+      "dps": 207.41595201044387,
+      "ci95": 0.7414642743136509,
+      "gainOverRangedAlone": -1.1403029830434832,
+      "rangedId": 1000031,
+      "meleeIds": [
+        250616,
+        250616
+      ],
+      "rap": 1049.0,
+      "lots": [
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        },
+        {
+          "id": 316686745,
+          "costGold": 9.9998
+        }
+      ],
+      "gain": 7.039406065494063,
+      "value": 0.33316323846344187
+    },
+    {
+      "melee": [
+        "Heartseeker",
+        "Bold Dirk"
+      ],
+      "ranged": "Gryphonwing Long Bow",
+      "totalCost": 468.9997,
+      "incrementalGold": 468.9997,
+      "dps": 198.9705139348429,
+      "ci95": 0.7159520126262088,
+      "gainOverRangedAlone": -1.4060320101069124,
+      "rangedId": 1000101,
+      "meleeIds": [
+        12783,
+        250616
+      ],
+      "rap": 1045.0,
+      "lots": [
+        {
+          "id": 318188403,
+          "costGold": 459.0
+        },
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        }
+      ],
+      "gain": -1.4060320101069124,
+      "value": -0.0029979379733226104
+    },
+    {
+      "melee": [
+        "Heartseeker",
+        "Bold Dirk"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 474.3441,
+      "incrementalGold": 468.9997,
+      "dps": 217.29033173592617,
+      "ci95": 0.8962401916515718,
+      "gainOverRangedAlone": -1.4523186597260747,
+      "rangedId": 1000218,
+      "meleeIds": [
+        12783,
+        250616
+      ],
+      "rap": 1034.0,
+      "lots": [
+        {
+          "id": 318188403,
+          "costGold": 459.0
+        },
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        }
+      ],
+      "gain": 16.913785790976362,
+      "value": 0.03565720705912936
+    },
+    {
+      "melee": [
+        "Heartseeker",
+        "Bold Dirk"
+      ],
+      "ranged": "Sniper Rifle of Spirit",
+      "totalCost": 470.1292,
+      "incrementalGold": 468.9997,
+      "dps": 207.05806418465414,
+      "ci95": 0.7481397111692285,
+      "gainOverRangedAlone": -1.4981908088332148,
+      "rangedId": 1000031,
+      "meleeIds": [
+        12783,
+        250616
+      ],
+      "rap": 1029.0,
+      "lots": [
+        {
+          "id": 318188403,
+          "costGold": 459.0
+        },
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        }
+      ],
+      "gain": 6.681518239704332,
+      "value": 0.01421208944201792
+    }
+  ],
+  "verified3000": [
+    {
+      "melee": [
+        "Warmonger"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 37.004400000000004,
+      "incrementalGold": 31.660000000000004,
+      "dps": 218.39818423934125,
+      "ci95": 0.4167620647958961,
+      "gainOverRangedAlone": -0.7845746289115709,
+      "rangedId": 1000218,
+      "meleeIds": [
+        13052
+      ],
+      "rap": 998.0,
+      "lots": [
+        {
+          "id": 318941146,
+          "costGold": 31.66
+        }
+      ],
+      "gain": 18.584509875765917,
+      "value": 0.5022243267223875
+    },
+    {
+      "melee": [
+        "Death Striker of Agility"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 15.3527,
+      "incrementalGold": 10.0083,
+      "dps": 218.31654262738334,
+      "ci95": 0.4550592587483265,
+      "gainOverRangedAlone": -0.8662162408694769,
+      "rangedId": 1000218,
+      "meleeIds": [
+        15273
+      ],
+      "rap": 1054.0,
+      "lots": [
+        {
+          "id": 310567548,
+          "costGold": 10.0083
+        }
+      ],
+      "gain": 18.50286826380801,
+      "value": 1.2051865967424629
+    },
+    {
+      "melee": [
+        "Bold Dirk",
+        "Bold Dirk"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 25.3439,
+      "incrementalGold": 19.9995,
+      "dps": 218.00517316702098,
+      "ci95": 0.4534660986213505,
+      "gainOverRangedAlone": -1.177585701231834,
+      "rangedId": 1000218,
+      "meleeIds": [
+        250616,
+        250616
+      ],
+      "rap": 1054.0,
+      "lots": [
+        {
+          "id": 318409536,
+          "costGold": 9.9997
+        },
+        {
+          "id": 316686745,
+          "costGold": 9.9998
+        }
+      ],
+      "gain": 18.191498803445654,
+      "value": 0.717786086728785
+    },
+    {
+      "melee": [
+        "Thorium Poleaxe"
+      ],
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 18.8444,
+      "incrementalGold": 13.5,
+      "dps": 217.7623111809935,
+      "ci95": 0.4540065282947599,
+      "gainOverRangedAlone": -1.4204476872593261,
+      "rangedId": 1000218,
+      "meleeIds": [
+        250615
+      ],
+      "rap": 1048.0,
+      "lots": [
+        {
+          "id": 318695046,
+          "costGold": 13.5
+        }
+      ],
+      "gain": 17.948636817418162,
+      "value": 0.9524652850405512
+    },
+    {
+      "melee": [
+        "Peacemaker"
+      ],
+      "meleeIds": [
+        18725
+      ],
+      "rangedId": 1000101,
+      "ranged": "Gryphonwing Long Bow",
+      "totalCost": 0.0,
+      "incrementalGold": 0,
+      "dps": 199.81367436357533,
+      "ci95": 0.365965064468328,
+      "rap": 1065.0,
+      "lots": [],
+      "gainOverRangedAlone": 0,
+      "gain": 0.0,
+      "value": null
+    },
+    {
+      "melee": [
+        "Peacemaker"
+      ],
+      "meleeIds": [
+        18725
+      ],
+      "rangedId": 1000218,
+      "ranged": "Sharpshooter Harquebus of the Owl",
+      "totalCost": 5.3444,
+      "incrementalGold": 0,
+      "dps": 219.18275886825282,
+      "ci95": 0.457262292078086,
+      "rap": 1054.0,
+      "lots": [],
+      "gainOverRangedAlone": 0,
+      "gain": 19.369084504677488,
+      "value": 3.6241831645605656
+    },
+    {
+      "melee": [
+        "Peacemaker"
+      ],
+      "meleeIds": [
+        18725
+      ],
+      "rangedId": 1000031,
+      "ranged": "Sniper Rifle of Spirit",
+      "totalCost": 1.1295,
+      "incrementalGold": 0,
+      "dps": 208.2606168038106,
+      "ci95": 0.38594987109757445,
+      "rap": 1049.0,
+      "lots": [],
+      "gainOverRangedAlone": 0,
+      "gain": 8.446942440235262,
+      "value": 7.478479362758089
+    }
+  ],
+  "maxDPS": {
+    "melee": [
+      "Peacemaker"
+    ],
+    "meleeIds": [
+      18725
+    ],
+    "rangedId": 1000218,
+    "ranged": "Sharpshooter Harquebus of the Owl",
+    "totalCost": 5.3444,
+    "incrementalGold": 0,
+    "dps": 219.18275886825282,
+    "ci95": 0.457262292078086,
+    "rap": 1054.0,
+    "lots": [],
+    "gainOverRangedAlone": 0,
+    "gain": 19.369084504677488,
+    "value": 3.6241831645605656
+  },
+  "bestValue": {
+    "melee": [
+      "Peacemaker"
+    ],
+    "meleeIds": [
+      18725
+    ],
+    "rangedId": 1000031,
+    "ranged": "Sniper Rifle of Spirit",
+    "totalCost": 1.1295,
+    "incrementalGold": 0,
+    "dps": 208.2606168038106,
+    "ci95": 0.38594987109757445,
+    "rap": 1049.0,
+    "lots": [],
+    "gainOverRangedAlone": 0,
+    "gain": 8.446942440235262,
+    "value": 7.478479362758089
+  }
+}

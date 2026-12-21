@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "604d3d6595367fec8f2c4763d1a6faa69c569249",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 424.0752545851355,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 274293
+        },
+        "name": "Spellsever Crossbow",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scarlet-monastery",
+            "kind": "dungeon",
+            "zone": "Scarlet Monastery",
+            "zoneId": 796,
+            "boss": "Arcanist Doan",
+            "npcId": 6487,
+            "evidence": "https://azeroth.wiki/forever/dungeons/scarlet-monastery"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 425.6130169338322,
+    "gain": 1.537762348696731,
+    "gainPerGold": null,
+    "gainStandardError": 0.0035491501436746725
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "scarlet-monastery"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

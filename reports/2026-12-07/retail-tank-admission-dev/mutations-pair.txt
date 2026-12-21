@@ -1,0 +1,27 @@
+REJECT pair worker overload
+REJECT pair wrong roster
+REJECT pair timeout
+REJECT pair partial data
+REJECT pair missing measurement
+REJECT pair unsuccessful request
+REJECT pair lost progress
+REJECT pair missing seed
+REJECT pair duplicated seed
+REJECT pair wrong item
+REJECT pair missing magic
+REJECT pair changed samples
+REJECT pair incorrect engine
+REJECT pair wrong confidence
+REJECT pair incorrect recommendation
+REJECT pair missing replacement
+REJECT pair wrong gain
+REJECT pair unsafe replacement
+REJECT pair double admission
+REJECT pair reservation bypass
+REJECT pair invisible queue
+REJECT pair late request
+REJECT pair wrong token
+REJECT pair lost source
+REJECT pair wrong variant
+REJECT pair wrong reuse count
+REJECT pair lost comparison

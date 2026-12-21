@@ -1,0 +1,289 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "paladin-retribution",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c3bf6de18d13445adea0f880cc402700b1523d3f15adf315432d549bd4e4af00",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18,
+        "rangedAttackPower": 18
+      },
+      "dps": 580.7869428973637,
+      "direct": "e2f026bc39693412dbb23eec6c6a8c69756a6d37007cb33b5d4f0c240364b150",
+      "probe": "e2f026bc39693412dbb23eec6c6a8c69756a6d37007cb33b5d4f0c240364b150",
+      "observed": "e2f026bc39693412dbb23eec6c6a8c69756a6d37007cb33b5d4f0c240364b150"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18502,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "590a2326fcd2942af4d3349057759e3fe7cc5f8a4087b676c7de22854a841860",
+      "routes": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "stats": {
+        "stamina": 23,
+        "attackPower": 24,
+        "rangedAttackPower": 24,
+        "parry": 1.0
+      },
+      "dps": 661.7539170243579,
+      "direct": "c608491bfd02eae2c46b77d98b20df6df41e7eb5bc9d1fa5f7c3b703c6f90de7",
+      "probe": "c608491bfd02eae2c46b77d98b20df6df41e7eb5bc9d1fa5f7c3b703c6f90de7",
+      "observed": "c608491bfd02eae2c46b77d98b20df6df41e7eb5bc9d1fa5f7c3b703c6f90de7"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18520,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "50fb6e96c6028f62bd55d457b7e12bc48847dce25db6a794481d9fefac245ba0",
+      "routes": [
+        [
+          "dire-maul",
+          11501
+        ]
+      ],
+      "stats": {
+        "attackPower": 50,
+        "rangedAttackPower": 50,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0
+      },
+      "dps": 673.9517541561252,
+      "direct": "82e042bf6f3d5b5592616134fbc2a790f6ca9464a4a6cde30523f33a8f647e9b",
+      "probe": "82e042bf6f3d5b5592616134fbc2a790f6ca9464a4a6cde30523f33a8f647e9b",
+      "observed": "82e042bf6f3d5b5592616134fbc2a790f6ca9464a4a6cde30523f33a8f647e9b"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "10a76eae9d64265aadff120a58c8f4600b967988ef6b79bd78c22e755d88f5ea",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5
+      },
+      "dps": 596.8271640568589,
+      "direct": "234f38b1712ae7748ac015c3dca4695ef814e9ee3a1744abe39a656384194a6a",
+      "probe": "234f38b1712ae7748ac015c3dca4695ef814e9ee3a1744abe39a656384194a6a",
+      "observed": "234f38b1712ae7748ac015c3dca4695ef814e9ee3a1744abe39a656384194a6a"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a86a1c7d31c0b5d94c0194b7fd7b9007a2e861473ff7f481bbb769bcdac992fa",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 8,
+        "rangedAttackPower": 8
+      },
+      "dps": 542.2394739905691,
+      "direct": "4ad6b5444eb54560e4f2f0a1e63e27d3e719b8d65ec52cbf0f4a7f29268bfa16",
+      "probe": "4ad6b5444eb54560e4f2f0a1e63e27d3e719b8d65ec52cbf0f4a7f29268bfa16",
+      "observed": "4ad6b5444eb54560e4f2f0a1e63e27d3e719b8d65ec52cbf0f4a7f29268bfa16"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "2aea95802f7039f460d44fd73b6325cd000c16bb0f6a822126d2126d688a1528",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16,
+        "rangedAttackPower": 16
+      },
+      "dps": 587.8029948148198,
+      "direct": "a5b1a1edf4258b986cd3251ecfc7a2ebbbeda7b8a5418df927b041247cc191e6",
+      "probe": "a5b1a1edf4258b986cd3251ecfc7a2ebbbeda7b8a5418df927b041247cc191e6",
+      "observed": "a5b1a1edf4258b986cd3251ecfc7a2ebbbeda7b8a5418df927b041247cc191e6"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "040f5a601edb14ec06f537f05d1bfb905ff438808c6d38a92011ac8c48335ff0",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36,
+        "rangedAttackPower": 36
+      },
+      "dps": 583.420653594911,
+      "direct": "f0a6b72d1c5c610492b9f31a122d5cc70cfbd4a1bc48c8e20dfcdc2618d6fbed",
+      "probe": "f0a6b72d1c5c610492b9f31a122d5cc70cfbd4a1bc48c8e20dfcdc2618d6fbed",
+      "observed": "f0a6b72d1c5c610492b9f31a122d5cc70cfbd4a1bc48c8e20dfcdc2618d6fbed"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18502,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "7e7698bfa47335f2ad21b611094905e19b0376666fe5f1cba9e14ba064a38ce6",
+      "routes": [
+        [
+          "dire-maul",
+          14325
+        ]
+      ],
+      "stats": {
+        "stamina": 23,
+        "attackPower": 60,
+        "rangedAttackPower": 60,
+        "parry": 1.0
+      },
+      "dps": 667.5432392737501,
+      "direct": "e0e193859ddad087349c87fbac05ec823a5b0e122a5f347999828d82af9c48b8",
+      "probe": "e0e193859ddad087349c87fbac05ec823a5b0e122a5f347999828d82af9c48b8",
+      "observed": "e0e193859ddad087349c87fbac05ec823a5b0e122a5f347999828d82af9c48b8"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18520,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "8ffd2959977829d8e59bd98681e1835321211cc6cc817b07250ca7cdca4e8f13",
+      "routes": [
+        [
+          "dire-maul",
+          11501
+        ]
+      ],
+      "stats": {
+        "attackPower": 83,
+        "rangedAttackPower": 83,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0
+      },
+      "dps": 679.3578354574122,
+      "direct": "fdb8ef444090cfe22abd27cb8b8c326fd6e13f7dce56b4928c67719af2f86695",
+      "probe": "fdb8ef444090cfe22abd27cb8b8c326fd6e13f7dce56b4928c67719af2f86695",
+      "observed": "fdb8ef444090cfe22abd27cb8b8c326fd6e13f7dce56b4928c67719af2f86695"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "4131ed84b70261fcc0963b7b609486d331092389df69f275f2d72066aad51168",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5,
+        "attackPower": 9,
+        "rangedAttackPower": 9
+      },
+      "dps": 592.9091918639455,
+      "direct": "223098ea3f98150d6fa47b53eb02f3bf248cf65b652831fcd9dfc432d8f10a08",
+      "probe": "223098ea3f98150d6fa47b53eb02f3bf248cf65b652831fcd9dfc432d8f10a08",
+      "observed": "223098ea3f98150d6fa47b53eb02f3bf248cf65b652831fcd9dfc432d8f10a08"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "de70ec6bdbd56e20b80674a70e56595653bf2956a33739d22eb34463daa7b13f",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 17,
+        "rangedAttackPower": 17
+      },
+      "dps": 543.5499427632245,
+      "direct": "ab49056f2289c1c0f766b9ddd5ac7d2c5fca0fe2682566ac1f30091934f1821d",
+      "probe": "ab49056f2289c1c0f766b9ddd5ac7d2c5fca0fe2682566ac1f30091934f1821d",
+      "observed": "ab49056f2289c1c0f766b9ddd5ac7d2c5fca0fe2682566ac1f30091934f1821d"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "597379081d79e2f6658bef2ee22bd23c0caaf3003568b6cc925e3a5b5e5c8d8c",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31,
+        "rangedAttackPower": 31
+      },
+      "dps": 595.7894651075804,
+      "direct": "0c7eac4fd250362423f7fcabf4edfd6b2910ac7b8c85eef02dec2cd8c6d196c3",
+      "probe": "0c7eac4fd250362423f7fcabf4edfd6b2910ac7b8c85eef02dec2cd8c6d196c3",
+      "observed": "0c7eac4fd250362423f7fcabf4edfd6b2910ac7b8c85eef02dec2cd8c6d196c3"
+    }
+  ]
+}

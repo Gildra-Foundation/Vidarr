@@ -1,0 +1,93 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 11629,
+      "slot": "ranged",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 664,
+        "id": 19107
+      },
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "90e34bed3f23a9acc81cb45d325cea704843029a66fda6019b85e3ff7dfaf155",
+      "disabled": "90e34bed3f23a9acc81cb45d325cea704843029a66fda6019b85e3ff7dfaf155",
+      "active": "8b9b0534c43d238327b0c996e0a78cffc0f1b6c1db371bec896d4a5ed6027ba5",
+      "removed": "90e34bed3f23a9acc81cb45d325cea704843029a66fda6019b85e3ff7dfaf155",
+      "restored": "1f454cdefeba1b52cd8fdffff8482fc2449a8bb734ea5fecafc2d112b2ba0b4e",
+      "gain": 3.5511537229315584,
+      "error": 0.005544626650226167,
+      "different": 750
+    },
+    {
+      "id": 11629,
+      "slot": "ranged",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "id": 18323
+      },
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "1be297fa1ed47ee01fcc6d050ffa9cd95026432d15c8ffad6dd86fd869333104",
+      "disabled": "1be297fa1ed47ee01fcc6d050ffa9cd95026432d15c8ffad6dd86fd869333104",
+      "active": "cbcd9918585cce4e45bea3c5a42b9c445657d5fce305c63bcceb9b56c37f5fc3",
+      "removed": "1be297fa1ed47ee01fcc6d050ffa9cd95026432d15c8ffad6dd86fd869333104",
+      "restored": "cbcd9918585cce4e45bea3c5a42b9c445657d5fce305c63bcceb9b56c37f5fc3",
+      "gain": 2.087777219292571,
+      "error": 0.0034229054663086843,
+      "different": 0
+    },
+    {
+      "id": 11629,
+      "slot": "ranged",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "id": 19107
+      },
+      "bonus": {
+        "14": 12,
+        "15": 12
+      },
+      "inactive": "372c090737902e947fc8f24ee1aa02c694c95777c363ea603edb7f8cae765576",
+      "disabled": "372c090737902e947fc8f24ee1aa02c694c95777c363ea603edb7f8cae765576",
+      "active": "0fc02525d66f1bc0d3a712612a800b4d312acefd413309bf17a8446acc909571",
+      "removed": "372c090737902e947fc8f24ee1aa02c694c95777c363ea603edb7f8cae765576",
+      "restored": "0fc02525d66f1bc0d3a712612a800b4d312acefd413309bf17a8446acc909571",
+      "gain": 2.3130012130933197,
+      "error": 0.0053704472916911924,
+      "different": 0
+    }
+  ]
+}

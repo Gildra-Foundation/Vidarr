@@ -1,0 +1,333 @@
+{
+  "scope": "Two real Eversong lots, 10,000 gold, one gem and two enchant scrolls plus bare choices. Ring slots were initially empty. Previous revision already shares equivalent two-ring measurements. Both seeds were compared to all 97 physical receipts verified by SimC at 750 iterations.",
+  "fixedLots": [
+    1206492474,
+    1207977460
+  ],
+  "seeds": {
+    "31459": {
+      "before": {
+        "seconds": 200.70839426499998,
+        "affinity": "0-1",
+        "nativeCounts": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "winners": {
+          "dps": {
+            "key": "09a56ed7a4309eb2046d162b136636dbdaeda44669b79c819c6938259fcb035d",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                115804
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 33278800,
+            "mean": 170711.12891592737,
+            "se": 231.02116556981326
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162914.76570977073,
+            "se": 214.88306231337057
+          }
+        }
+      },
+      "after": {
+        "seconds": 210.701304137,
+        "affinity": "6-7",
+        "nativeCounts": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "winners": {
+          "dps": {
+            "key": "09a56ed7a4309eb2046d162b136636dbdaeda44669b79c819c6938259fcb035d",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                115804
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 33278800,
+            "mean": 170711.12891592737,
+            "se": 231.02116556981326
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162914.76570977073,
+            "se": 214.88306231337057
+          }
+        }
+      },
+      "rawIndependentReceipts": 97,
+      "matchedPhysicalPreciseRows": 45,
+      "peak": {
+        "gear": [
+          [
+            "finger1",
+            258909,
+            8020,
+            115804
+          ],
+          [
+            "finger2",
+            258910,
+            8021,
+            115804
+          ]
+        ],
+        "cost": 33329400,
+        "mean": 171254.98398341666,
+        "se": 215.22701956441225,
+        "captured": true
+      }
+    },
+    "4862137": {
+      "before": {
+        "seconds": 272.49190956,
+        "affinity": "6-7",
+        "nativeCounts": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "winners": {
+          "dps": {
+            "key": "767268bbebc8ff3f55cc7dceaa25a8385451c3002bfcd9baa46ef8e8ade41345",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                0
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                0
+              ]
+            ],
+            "cost": 33248800,
+            "mean": 170466.5429460475,
+            "se": 226.5819787128762
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162960.43432112067,
+            "se": 212.58887140194764
+          }
+        }
+      },
+      "after": {
+        "seconds": 231.682123438,
+        "affinity": "6-7",
+        "nativeCounts": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "winners": {
+          "dps": {
+            "key": "767268bbebc8ff3f55cc7dceaa25a8385451c3002bfcd9baa46ef8e8ade41345",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                0
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                0
+              ]
+            ],
+            "cost": 33248800,
+            "mean": 170466.5429460475,
+            "se": 226.5819787128762
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162960.43432112067,
+            "se": 212.58887140194764
+          }
+        }
+      },
+      "rawIndependentReceipts": 97,
+      "matchedPhysicalPreciseRows": 45,
+      "peak": {
+        "gear": [
+          [
+            "finger1",
+            258909,
+            8020,
+            115804
+          ],
+          [
+            "finger2",
+            258910,
+            8021,
+            115804
+          ]
+        ],
+        "cost": 33329400,
+        "mean": 171021.9160582159,
+        "se": 204.86992400299596,
+        "captured": true
+      }
+    }
+  },
+  "commit": "df6680d60f",
+  "pruningCounts": {
+    "screen": {
+      "branches": "16",
+      "configurations": "26"
+    }
+  },
+  "countMethod": "Replayed the same recorded SimC responses for seed 31459 through the normal endpoint. Only the durable forward cursor increments the counters. Both recommendations matched the live SimC trial.",
+  "rawPhysicalAssignments": 97,
+  "remainingPhysicalAssignments": 71,
+  "full16Deadline": {
+    "seconds": 120.080699171,
+    "status": "running",
+    "completedNativeRows": 106,
+    "wholeMarketFinished": false
+  },
+  "largerRunBeforeAdaptiveBatches": {
+    "physicalReceipts": 697,
+    "seconds": 204.557871484,
+    "status": "failed",
+    "error": "plan_timeout",
+    "timedOutRows": 49
+  },
+  "oneRingOracleReplay": {
+    "physicalReceipts": 697,
+    "finished": true,
+    "exactRawNativeSource": "697 independently measured raw receipts, plus recorded unmodified endpoint responses for baseline and previews.",
+    "completedLayoutCutsByPass": {
+      "peak": {
+        "branches": "35",
+        "configurations": "35"
+      },
+      "rank": {
+        "branches": "35",
+        "configurations": "35"
+      }
+    },
+    "simulationsRequested": 274,
+    "previousSimulations": 274,
+    "winners": [
+      [
+        "dps",
+        "491a2fb4b9301eaeeab28d6aa7a118a354fd469e873a3c82ce50fcdd7ed71a20",
+        [
+          1207977460
+        ],
+        30015500,
+        165726.5718242979,
+        217.66842979772682,
+        750
+      ],
+      [
+        "value",
+        "491a2fb4b9301eaeeab28d6aa7a118a354fd469e873a3c82ce50fcdd7ed71a20",
+        [
+          1207977460
+        ],
+        30015500,
+        165726.5718242979,
+        217.66842979772682,
+        750
+      ]
+    ]
+  },
+  "verifiedAtRevision": "ce2a91ff62",
+  "localValidation": {
+    "auctionCompletionAndPerformanceTests": 584,
+    "passed": 582,
+    "failed": 0,
+    "optionalBenchmarkSkips": 2,
+    "TypeScript": "passed"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "spec": "druid-balance",
+  "id": 18505,
+  "slot": "waist",
+  "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+  "trial": "52cc7ec3497316ffeb419caef4838659c3f254b3be8501dfc6ff71a74d45b44c",
+  "row": "aaa61e1dbee5feda443cbdf968472a5fe102bbd0d232eec79e7ee978ef9bfc25",
+  "direct": "5441b1974db99c02cb960e036dfcbb3ad5ec65860c27bd9f8fd867c0d6dbc75c",
+  "restored": "5441b1974db99c02cb960e036dfcbb3ad5ec65860c27bd9f8fd867c0d6dbc75c",
+  "removed": "5441b1974db99c02cb960e036dfcbb3ad5ec65860c27bd9f8fd867c0d6dbc75c",
+  "skill": {
+    "bonuses": {
+      "Dagger": 1
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

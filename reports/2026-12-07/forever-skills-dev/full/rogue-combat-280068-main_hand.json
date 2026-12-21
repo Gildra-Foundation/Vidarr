@@ -1,0 +1,29 @@
+{
+  "spec": "rogue-combat",
+  "id": 280068,
+  "slot": "main_hand",
+  "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+  "trial": "bc0989ceacdf3ec755e78ae3bd3dfba0b80af978b0adfcdc3bc9e96dc9d1350d",
+  "row": "0a71575965b2569d35c0662851cfb8a3cd7c16da0dc7c9668525a24ee3316942",
+  "direct": "0d7cd832ed2f04e800967d7e354aced2886a88a1ed7ace2554bddb27a49c97ac",
+  "restored": "0d7cd832ed2f04e800967d7e354aced2886a88a1ed7ace2554bddb27a49c97ac",
+  "removed": "15307536ad1ec69d0c730f802ee50a790761a791bbd5443690f6feb50309b95b",
+  "skill": {
+    "bonuses": {
+      "Fist Weapon": 1
+    },
+    "main": 301.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 2.096812449511958,
+  "primaryDelta": 1.930972475593165
+}

@@ -1,0 +1,1244 @@
+{
+  "sourceReport": "eversong-finalist-cards-armor-curve.json",
+  "market": "Frozen full Eversong auction, 2026-11-18, 10,000 gold, baseline stage at 4e9fe47a8. These are the first 49 returned BACK finalist profiles from actual SimC, excluding the unchanged baseline and the one CHEST row in the source report.",
+  "engine": "SimulationCraft 1210-01 18428cd3902412abc8ee274d19567d603e674e66",
+  "counts": {
+    "inputProfiles": 49,
+    "distinctPhysicalItemIds": 45,
+    "distinctMeanAndStandardError": 32,
+    "singletonClasses": 25,
+    "repeatedClasses": 7,
+    "allPairwiseEqualComparisons": 49,
+    "numericallyRedundantProfiles": 17,
+    "sameItemNumericallyRedundantProfiles": 2,
+    "crossIdNumericallyRedundantProfiles": 15,
+    "crossIdWithSameLevelAnd46Stats": [
+      [
+        18510,
+        14044
+      ],
+      [
+        4311,
+        3719
+      ],
+      [
+        190929,
+        245950
+      ]
+    ]
+  },
+  "sameIdContrasts": [
+    {
+      "item": 239674,
+      "lot": 1208208736,
+      "priceCopper": 4999900,
+      "mean": 176320.52869295166,
+      "standardError": 232.80307967906654
+    },
+    {
+      "item": 239674,
+      "lot": 1208791755,
+      "priceCopper": 4999900,
+      "mean": 176599.51151271557,
+      "standardError": 232.83108082301598
+    },
+    {
+      "item": 85851,
+      "lot": 1206623730,
+      "priceCopper": 50134100,
+      "mean": 172575.9024503144,
+      "standardError": 233.2613174143371
+    },
+    {
+      "item": 85851,
+      "lot": 1209073119,
+      "priceCopper": 50134100,
+      "mean": 172638.67806072978,
+      "standardError": 236.50466568532698
+    }
+  ],
+  "sameIdCandidate": {
+    "item": 239678,
+    "allPricesCopper": [
+      20000000,
+      20000000,
+      20000000
+    ],
+    "physicalLots": [
+      1204113599,
+      1204113604,
+      1204113610
+    ],
+    "commonLevel": 243,
+    "itemTemplateStatTypeAllocation": [
+      [
+        7,
+        7889
+      ],
+      [
+        24,
+        3500
+      ],
+      [
+        25,
+        3500
+      ],
+      [
+        71,
+        5259
+      ]
+    ],
+    "commonBonusPrograms": {
+      "12245": [
+        [
+          49,
+          277
+        ],
+        [
+          43,
+          263
+        ]
+      ],
+      "12497": [
+        [
+          52,
+          13
+        ]
+      ],
+      "13760": [
+        [
+          0,
+          0
+        ]
+      ],
+      "13762": [
+        [
+          43,
+          318
+        ]
+      ],
+      "13763": [
+        [
+          3,
+          2
+        ],
+        [
+          49,
+          440
+        ]
+      ]
+    },
+    "missive8794": [
+      [
+        25,
+        49
+      ],
+      [
+        25,
+        40
+      ]
+    ],
+    "reason": "For this local bare item, the base table has exactly one type-24 crafting placeholder followed by one type-25 placeholder. The unchanged list writes item level, quality or PvP state and never replaces those two stats. Without missive 8794, worker modifiers 29/30=(49,40) replace the two placeholders in order during decode_stats. With the missive, its two type-25 bonus operations have already written exactly (49,40) into those same slots. Modifiers (36,40) or (32,40) then have no remaining placeholders to replace. The common native type 49 scaling inputs are identical, the item ID and default Fury character stay fixed, and no weapon-ID equivalence is needed.",
+    "criterion": "Restrict any future implementation to pinned, local, bare 239678, the verified template and these exact common ordered bonuses, identical native level and all 46 applied stats, compatible source/tuning, unchanged gem/enchant/effect and equip constraints, and physical receipts allocated at the actual price with the existing public tie breaker. Do not infer this from equal DPS alone. The existing missive helper is limited to jewelry.",
+    "potentialPhysicalFightSaving": 2,
+    "firstCloakWindowFraction": "2/49",
+    "plannedSinglesIncludingBaselineFraction": "2/1710",
+    "runtimeChange": false
+  },
+  "crossIdScope": "The 15 additional equal scores compare different physical item IDs. Among their six score classes three pairs match the complete 46-entry stat vector and item level. Only 190929/245950 have an all-zero vector. Other cases can differ by level, applied stats or item-specific readers. Even exact score or equal schedules on a baseline do not prove a substitution under another complete loadout; see the linked weapon identity counterexample.",
+  "crossIdCounterexample": "eversong-recovered-weapon-identity-read-guards.json",
+  "repeatedNumericClasses": [
+    {
+      "mean": 172484.98818198493,
+      "standardError": 236.30021893291553,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 2310,
+          "name": "Embossed Leather Cloak",
+          "lot": 1206664815,
+          "priceCopper": 3007400,
+          "optionId": "1206664815:BACK:auction:36b9dd627cf3a8a96159eef7a0d6b931",
+          "itemLevel": 6,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              1,
+              2
+            ],
+            [
+              36,
+              2
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 2584,
+          "name": "Woolen Cape",
+          "lot": 1209017071,
+          "priceCopper": 7255300,
+          "optionId": "1209017071:BACK:auction:0fc8e8a766b501bb4e8945286595c325",
+          "itemLevel": 9,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              36,
+              2
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 2308,
+          "name": "Fine Leather Cloak",
+          "lot": 1206661982,
+          "priceCopper": 8005200,
+          "optionId": "1206661982:BACK:auction:f34c902c4bafbdbb5104e81905576528",
+          "itemLevel": 8,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              2,
+              2
+            ],
+            [
+              36,
+              2
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 7276,
+          "name": "Handstitched Leather Cloak",
+          "lot": 1206664789,
+          "priceCopper": 2581700,
+          "optionId": "1206664789:BACK:auction:a973b6028ab61ebf7efb3fb593d7a9dc",
+          "itemLevel": 4,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              36,
+              2
+            ]
+          ],
+          "craftingModifiers": {}
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1206664815,
+            1209017071
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1206664815,
+            1206661982
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1206664815,
+            1206664789
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017071,
+            1206661982
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017071,
+            1206664789
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1206661982,
+            1206664789
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        }
+      ]
+    },
+    {
+      "mean": 172517.13320037385,
+      "standardError": 233.18188226452824,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 38441,
+          "name": "Cloak of Harsh Winds",
+          "lot": 1206665300,
+          "priceCopper": 59881800,
+          "optionId": "1206665300:BACK:auction:a490cf278fb142df390e702ef6917179",
+          "itemLevel": 14,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 30735,
+          "name": "Ancient Spellcloak of the Highborne",
+          "lot": 1208838259,
+          "priceCopper": 15000200,
+          "optionId": "1208838259:BACK:auction:5de07681c9723ce0690f7b26a01f44e4",
+          "itemLevel": 14,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1206665300,
+            1208838259
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        }
+      ]
+    },
+    {
+      "mean": 172485.01594459632,
+      "standardError": 236.30021805403578,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 6466,
+          "name": "Deviate Scale Cloak",
+          "lot": 1209017156,
+          "priceCopper": 34325700,
+          "optionId": "1209017156:BACK:auction:a15e5afc6af75da4260e3858423b9666",
+          "itemLevel": 10,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 5542,
+          "name": "Pearl-Clasped Cloak",
+          "lot": 1209018687,
+          "priceCopper": 37700800,
+          "optionId": "1209018687:BACK:auction:320a5ed0f5a17de6bb2456b05d429283",
+          "itemLevel": 10,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              3,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 7056,
+          "name": "Crimson Silk Cloak",
+          "lot": 1209024823,
+          "priceCopper": 47804000,
+          "optionId": "1209024823:BACK:auction:635667ddc1117730eb88db53566d34e0",
+          "itemLevel": 12,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              2,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 15138,
+          "name": "Onyxia Scale Cloak",
+          "lot": 1207929263,
+          "priceCopper": 25009900,
+          "optionId": "1207929263:BACK:auction:dfba59c37a3c1c712d73ba6cd4d3c565",
+          "itemLevel": 13,
+          "bonuses": [],
+          "nativeNoItemEffects": null,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              2,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 18510,
+          "name": "Hide of the Wild",
+          "lot": 1204364592,
+          "priceCopper": 69750000,
+          "optionId": "1204364592:BACK:auction:267fd0050c4e5a541c41840f43c2a23a",
+          "itemLevel": 13,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 9779,
+          "name": "Bandit Cloak",
+          "lot": 1204613317,
+          "priceCopper": 350100,
+          "optionId": "1204613317:BACK:auction:8ba78d5572b7f446aa27153dc2e5934a",
+          "itemLevel": 10,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 14044,
+          "name": "Cindercloth Cloak",
+          "lot": 1205068467,
+          "priceCopper": 8254500,
+          "optionId": "1205068467:BACK:auction:3d080cd88d0aa8b1e81a6942b1d0406a",
+          "itemLevel": 13,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 7377,
+          "name": "Frost Leather Cloak",
+          "lot": 1206652005,
+          "priceCopper": 23701100,
+          "optionId": "1206652005:BACK:auction:1334b81c3da42adea137882b0a7ff399",
+          "itemLevel": 12,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              3,
+              3
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 2316,
+          "name": "Dark Leather Cloak",
+          "lot": 1206655162,
+          "priceCopper": 1008400,
+          "optionId": "1206655162:BACK:auction:50f5fcff85128a033341d32578f43203",
+          "itemLevel": 11,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1209017156,
+            1209018687
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1209024823
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1207929263
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1204364592
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1204613317
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1205068467
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209017156,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1209018687,
+            1209024823
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209018687,
+            1207929263
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209018687,
+            1204364592
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209018687,
+            1204613317
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209018687,
+            1205068467
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209018687,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1209018687,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209024823,
+            1207929263
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1209024823,
+            1204364592
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209024823,
+            1204613317
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209024823,
+            1205068467
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209024823,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1209024823,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1207929263,
+            1204364592
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1207929263,
+            1204613317
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1207929263,
+            1205068467
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1207929263,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1207929263,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1204364592,
+            1204613317
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1204364592,
+            1205068467
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1204364592,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1204364592,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1204613317,
+            1205068467
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1204613317,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1204613317,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1205068467,
+            1206652005
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1205068467,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        },
+        {
+          "lots": [
+            1206652005,
+            1206655162
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": false
+        }
+      ]
+    },
+    {
+      "mean": 172602.53256251113,
+      "standardError": 236.46121292240846,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 13860,
+          "name": "Runecloth Cloak",
+          "lot": 1209018897,
+          "priceCopper": 34392200,
+          "optionId": "1209018897:BACK:auction:b1fe48b63b70285670118059d975993f",
+          "itemLevel": 13,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              3,
+              2
+            ],
+            [
+              30,
+              4
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 5965,
+          "name": "Guardian Cloak",
+          "lot": 1206643423,
+          "priceCopper": 31958400,
+          "optionId": "1206643423:BACK:auction:037617088cf928fdc08cb30bc9b6495e",
+          "itemLevel": 12,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              3,
+              2
+            ],
+            [
+              30,
+              4
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1209018897,
+            1206643423
+          ],
+          "sameItemId": false,
+          "sameItemLevel": false,
+          "equal46AppliedStats": true
+        }
+      ]
+    },
+    {
+      "mean": 172631.91171699006,
+      "standardError": 236.50146163950163,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 4311,
+          "name": "Heavy Woolen Cloak",
+          "lot": 1209024712,
+          "priceCopper": 72504800,
+          "optionId": "1209024712:BACK:auction:d25f4982c9d080bbe111715a77895045",
+          "itemLevel": 11,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              30,
+              5
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 3719,
+          "name": "Hillman's Cloak",
+          "lot": 1206622874,
+          "priceCopper": 10354800,
+          "optionId": "1206622874:BACK:auction:4218c927bc6ab1116c20e8b5d5fc8128",
+          "itemLevel": 11,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              30,
+              5
+            ],
+            [
+              36,
+              3
+            ]
+          ],
+          "craftingModifiers": {}
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1209024712,
+            1206622874
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": true
+        }
+      ]
+    },
+    {
+      "mean": 172484.38753819803,
+      "standardError": 236.30142178732453,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 190929,
+          "name": "Ebony Protocloak",
+          "lot": 1203981181,
+          "priceCopper": 25000000,
+          "optionId": "1203981181:BACK:auction:a75230e7e99f07a84832cea160531df8",
+          "itemLevel": 1,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [],
+          "craftingModifiers": {}
+        },
+        {
+          "item": 245950,
+          "name": "Dark Iron Portable Forge",
+          "lot": 1205034855,
+          "priceCopper": 5000100,
+          "optionId": "1205034855:BACK:auction:8217fb9fb7746a90ed6f3bc1ca825ed8",
+          "itemLevel": 1,
+          "bonuses": [],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [],
+          "craftingModifiers": {}
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1203981181,
+            1205034855
+          ],
+          "sameItemId": false,
+          "sameItemLevel": true,
+          "equal46AppliedStats": true
+        }
+      ]
+    },
+    {
+      "mean": 177084.66124178315,
+      "standardError": 242.28533348761204,
+      "iterations": 750,
+      "profiles": [
+        {
+          "item": 239678,
+          "name": "Thalassian Competitor's Cloth Cloak",
+          "lot": 1204113599,
+          "priceCopper": 20000000,
+          "optionId": "1204113599:BACK:auction:62a93ea036c42d4f058481627aaa9614",
+          "itemLevel": 243,
+          "bonuses": [
+            12245,
+            12497,
+            13760,
+            13762,
+            13763
+          ],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              0,
+              45
+            ],
+            [
+              2,
+              757
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              30,
+              36
+            ],
+            [
+              36,
+              46
+            ]
+          ],
+          "craftingModifiers": {
+            "29": 49,
+            "30": 40
+          }
+        },
+        {
+          "item": 239678,
+          "name": "Thalassian Competitor's Cloth Cloak",
+          "lot": 1204113604,
+          "priceCopper": 20000000,
+          "optionId": "1204113604:BACK:auction:19271884f7dcd2e9b4433c1e32861a19",
+          "itemLevel": 243,
+          "bonuses": [
+            8794,
+            12245,
+            12497,
+            13760,
+            13762,
+            13763
+          ],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              0,
+              45
+            ],
+            [
+              2,
+              757
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              30,
+              36
+            ],
+            [
+              36,
+              46
+            ]
+          ],
+          "craftingModifiers": {
+            "29": 36,
+            "30": 40
+          }
+        },
+        {
+          "item": 239678,
+          "name": "Thalassian Competitor's Cloth Cloak",
+          "lot": 1204113610,
+          "priceCopper": 20000000,
+          "optionId": "1204113610:BACK:auction:68d663a1aff46bc93e444dc097c1072a",
+          "itemLevel": 243,
+          "bonuses": [
+            8794,
+            12245,
+            12497,
+            13760,
+            13762,
+            13763
+          ],
+          "nativeNoItemEffects": true,
+          "nonzeroAppliedStatsByNativeIndex": [
+            [
+              0,
+              45
+            ],
+            [
+              2,
+              757
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              30,
+              36
+            ],
+            [
+              36,
+              46
+            ]
+          ],
+          "craftingModifiers": {
+            "29": 32,
+            "30": 40
+          }
+        }
+      ],
+      "observedEqualPairs": [
+        {
+          "lots": [
+            1204113599,
+            1204113604
+          ],
+          "sameItemId": true,
+          "sameItemLevel": true,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1204113599,
+            1204113610
+          ],
+          "sameItemId": true,
+          "sameItemLevel": true,
+          "equal46AppliedStats": true
+        },
+        {
+          "lots": [
+            1204113604,
+            1204113610
+          ],
+          "sameItemId": true,
+          "sameItemLevel": true,
+          "equal46AppliedStats": true
+        }
+      ]
+    }
+  ],
+  "statEncoding": "The stored native stat array has length 46. Each listed pair is [zero-based native index,value]. Every unlisted entry is zero; the compressed list fully reconstructs the original vector."
+}

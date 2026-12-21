@@ -1,0 +1,370 @@
+{
+  "engine": "23531295509a45365c45538c209a764583879d9b",
+  "binary": "969645547806ef7b24d28b339eeaa2d17e3aa2c03972f3da5d28d53676b9304f",
+  "rows": [
+    {
+      "spec": 268,
+      "itemId": 0,
+      "slot": null,
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29698.885226960712,
+          "dtpsStandardError": 66.16562895685497,
+          "deaths": 0,
+          "healing": 27392.758247074227,
+          "absorption": 8181.559376634924,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 679496.836855253
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2259573.451677323
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 159327,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 30025.030639070214,
+          "dtpsStandardError": 67.44518062850288,
+          "deaths": 0,
+          "healing": 27826.652436806937,
+          "absorption": 8201.026442811386,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 688876.9438229048
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2282130.0249719974
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 251135,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29969.755343649365,
+          "dtpsStandardError": 65.96111352993125,
+          "deaths": 0,
+          "healing": 27985.054448425606,
+          "absorption": 8360.989996602122,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 692242.8418343728
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2267920.399628202
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 251153,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29974.366726240678,
+          "dtpsStandardError": 62.49116575683776,
+          "deaths": 0,
+          "healing": 28092.429867351857,
+          "absorption": 8321.317187089235,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 696117.1545364168
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2275178.1744422694
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 251183,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 30044.795636548177,
+          "dtpsStandardError": 66.470455363078,
+          "deaths": 0,
+          "healing": 27694.656998614264,
+          "absorption": 8193.935604615255,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 684407.4924918857
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2282564.5562020713
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 268240,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 30167.563956343,
+          "dtpsStandardError": 67.47834672300596,
+          "deaths": 0,
+          "healing": 28125.03744719563,
+          "absorption": 8327.315627778054,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 700371.6685947252
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2270702.0303052356
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 268,
+      "itemId": 268261,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 30055.494689740066,
+          "dtpsStandardError": 67.61953083596273,
+          "deaths": 0,
+          "healing": 28105.571547053918,
+          "absorption": 8444.901728203215,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 695549.6060904432
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2265339.15763635
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 0,
+      "slot": null,
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41999.88909727516,
+          "dtpsStandardError": 47.037724155354745,
+          "deaths": 0,
+          "healing": 40273.512491033274,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 2018532.4570919534
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3021454.2345810677
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 159327,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42121.191130213134,
+          "dtpsStandardError": 50.7755186808461,
+          "deaths": 0,
+          "healing": 40449.79935749194,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1962597.278509511
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3091945.6571160657
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 251135,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41887.42563533621,
+          "dtpsStandardError": 45.99667914714881,
+          "deaths": 0,
+          "healing": 39950.51874551349,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1985327.7790696067
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3041163.29717074
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 251153,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42234.72542328819,
+          "dtpsStandardError": 49.873911049538535,
+          "deaths": 0,
+          "healing": 40159.33113764209,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1997061.9917664037
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3071105.0590281812
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 251183,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41784.42235030653,
+          "dtpsStandardError": 51.75918799833128,
+          "deaths": 0,
+          "healing": 40041.31866602577,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1979241.5622171448
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3034889.119819636
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 268240,
+      "slot": "WRIST",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41831.39142482738,
+          "dtpsStandardError": 46.90613714737603,
+          "deaths": 0,
+          "healing": 39667.7769887935,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1993151.5641200542
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3026615.406859226
+            }
+          }
+        }
+      ]
+    },
+    {
+      "spec": 581,
+      "itemId": 268261,
+      "slot": "FEET",
+      "trials": [
+        {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41926.047343425045,
+          "dtpsStandardError": 49.867139217224214,
+          "deaths": 0,
+          "healing": 40169.86675277998,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1985691.9075551755
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3045433.773655827
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

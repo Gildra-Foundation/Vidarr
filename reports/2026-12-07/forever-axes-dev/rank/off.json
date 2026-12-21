@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5196,
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750,
+    "sha": "9628610307de3bfa6962c91ee719f35d31b5cd97b45a04ae06dbfc707b27d212",
+    "dps": 311.5886647368149
+  },
+  {
+    "id": 6681,
+    "dpsPerUnit": -0.8673397472079653,
+    "standardError": 0.4248959171675298,
+    "identicalFights": 0,
+    "sha": "6fcb0ccb447b79838f57008f284482054fced44c2c4ab9742ad9da98ce4e95d5",
+    "dps": 310.72132498960696
+  },
+  {
+    "id": 6692,
+    "dpsPerUnit": 5.814303589515821,
+    "standardError": 0.44265097636261247,
+    "identicalFights": 0,
+    "sha": "51de6ec1465d34f67995ded193cbede56ff35276ca8116a28fc8ca08b6dcdb2e",
+    "dps": 317.4029683263307
+  }
+]

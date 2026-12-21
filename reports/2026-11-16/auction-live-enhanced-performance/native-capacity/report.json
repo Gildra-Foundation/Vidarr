@@ -1,0 +1,242 @@
+{
+  "worker": "http://127.0.0.1:58992",
+  "advertisedCapacity": 2,
+  "profile": "[redacted]",
+  "level": 90,
+  "requests": 9,
+  "phases": [
+    {
+      "name": "serial",
+      "concurrency": 1,
+      "wallMs": 31037.169787,
+      "rows": [
+        {
+          "index": 0,
+          "ms": 3874.1405129999994,
+          "serverTiming": "queue;dur=0.004, native;dur=3825.575",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 1,
+          "ms": 3420.7463930000004,
+          "serverTiming": "queue;dur=0.005, native;dur=3377.726",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 2,
+          "ms": 3262.3464600000007,
+          "serverTiming": "queue;dur=0.004, native;dur=3223.327",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 3,
+          "ms": 3661.718229,
+          "serverTiming": "queue;dur=0.004, native;dur=3622.995",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 4,
+          "ms": 3699.117645999999,
+          "serverTiming": "queue;dur=0.005, native;dur=3663.639",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 5,
+          "ms": 3586.8802880000003,
+          "serverTiming": "queue;dur=0.004, native;dur=3554.736",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 6,
+          "ms": 3428.8707539999996,
+          "serverTiming": "queue;dur=0.004, native;dur=3402.581",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 7,
+          "ms": 3035.1562870000016,
+          "serverTiming": "queue;dur=0.003, native;dur=3000.210",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 8,
+          "ms": 3065.493996000001,
+          "serverTiming": "queue;dur=0.004, native;dur=3022.820",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pairs",
+      "concurrency": 2,
+      "wallMs": 16187.207204999999,
+      "rows": [
+        {
+          "index": 0,
+          "ms": 3408.6936350000033,
+          "serverTiming": "queue;dur=0.003, native;dur=3377.284",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 1,
+          "ms": 3105.7387689999996,
+          "serverTiming": "queue;dur=0.002, native;dur=3058.493",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 2,
+          "ms": 2734.376049999999,
+          "serverTiming": "queue;dur=0.003, native;dur=2702.302",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 3,
+          "ms": 3487.4080250000043,
+          "serverTiming": "queue;dur=0.001, native;dur=3461.771",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 4,
+          "ms": 3274.8564039999983,
+          "serverTiming": "queue;dur=0.004, native;dur=3243.878",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 5,
+          "ms": 3701.2665720000005,
+          "serverTiming": "queue;dur=0.003, native;dur=3675.390",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 6,
+          "ms": 2891.2357420000044,
+          "serverTiming": "queue;dur=0.011, native;dur=2856.610",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 7,
+          "ms": 2843.4495989999996,
+          "serverTiming": "queue;dur=0.003, native;dur=2813.701",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        },
+        {
+          "index": 8,
+          "ms": 2690.232183,
+          "serverTiming": "queue;dur=0.003, native;dur=2663.263",
+          "simulation": {
+            "dps": 175182.21676462074,
+            "dpsError": 234.63650862136205,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        }
+      ]
+    }
+  ],
+  "sameSimulationResults": true,
+  "sameOriginalTrace": true,
+  "speedup": 1.917388799311413
+}

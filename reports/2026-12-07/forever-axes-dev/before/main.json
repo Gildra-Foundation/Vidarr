@@ -1,0 +1,59 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "dbf0f483483986d4515b71dd6740f4cac3e96a1c",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 232.00709117905785,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 270256
+        },
+        "name": "Durgen's Crescent Axe",
+        "oldItem": {
+          "id": 271095
+        },
+        "oldName": "Fang of Magmatus",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "hall-of-thanes",
+            "kind": "dungeon",
+            "zone": "The Hall of Thanes",
+            "zoneId": 16919,
+            "boss": "Durgen Dirgehammer",
+            "npcId": 261319,
+            "evidence": "https://azeroth.wiki/forever/dungeons/hall-of-thanes"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 251.6731876865435,
+    "gain": 19.666096507485662,
+    "gainPerGold": null,
+    "gainStandardError": 0.3853283195394798
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "hall-of-thanes"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

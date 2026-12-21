@@ -1,0 +1,31 @@
+{
+  "spec": "shaman-elemental",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "baa7cc7f1c7e9f895a5ff65a5ff0e926e4d0cfe56601935a5928a9a29c544898",
+  "before": "c58490424df8fbf9aad523bb522a59a3a70d645374bdecb246809564a0fdc6aa",
+  "after": "d8f753707deab42983eb788ea1d5169bed32dac8dc638969d8101cb1c0cea5b3",
+  "baseline": 832.7883619667232,
+  "dps": 841.9609413977771,
+  "observed": {
+    "casts": 5838,
+    "damage": 13800.820000000003,
+    "crits": 1248,
+    "misses": 262
+  },
+  "humanoid": {
+    "casts": 5838,
+    "damage": 13800.820000000003,
+    "crits": 1248,
+    "misses": 262
+  },
+  "murloc": {
+    "casts": 5838,
+    "damage": 55203.28000000001,
+    "crits": 1248,
+    "misses": 262
+  },
+  "dpsPerUnit": 9.172579431053942,
+  "standardError": 4.180621325883302,
+  "identicalFights": 0
+}

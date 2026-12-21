@@ -1,0 +1,16 @@
+{
+  "enhanced": {
+    "elapsedMs": 120193.54245000001,
+    "battles": 607,
+    "pipelineAffinity": "2-3",
+    "status": "cancelled",
+    "statusAtDeadline": "running"
+  },
+  "equipment": {
+    "elapsedMs": 120196.591462,
+    "battles": 506,
+    "pipelineAffinity": "2-3",
+    "status": "cancelled",
+    "statusAtDeadline": "running"
+  }
+}

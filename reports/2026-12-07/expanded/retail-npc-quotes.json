@@ -1,0 +1,31 @@
+{
+  "controlledCosts": true,
+  "personalReceipt": false,
+  "addonSHA256": "6d15ee0b2d4fe7ee1ade0e080d9612b284c89e269c1db08407c5e49d846709d7",
+  "uiSHA256": "386fb0e9dd8347ab6e5e414fd6a9ba029f19391618092a2e2df0abf728b0c337",
+  "addon": "52b37fef19ff1eba6eaf6336d93efdd735489459",
+  "ui": "440c243e015489ff216f2f57a92530ee10643c2d",
+  "cases": [
+    {
+      "comment": "# upgrade_levels=5:3:c#3445#0#1:/6:6:c#3445#20#0:",
+      "totals": [
+        0,
+        20
+      ]
+    },
+    {
+      "comment": "# upgrade_levels=5:3:c#3445#10#1:/6:6:c#3445#20#0:",
+      "totals": [
+        10,
+        30
+      ]
+    },
+    {
+      "comment": "# upgrade_levels=5:3:c#3445#20#0:/6:6:c#3445#20#0:",
+      "totals": [
+        20,
+        40
+      ]
+    }
+  ]
+}

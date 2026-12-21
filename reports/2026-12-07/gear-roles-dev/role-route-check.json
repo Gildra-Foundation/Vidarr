@@ -1,0 +1,359 @@
+[
+  {
+    "spec": 66,
+    "extra": false,
+    "itemId": 193728,
+    "slot": "FEET",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -221.7750134163325,
+        "margin": 235.84076055871859
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -143.98482358272486,
+        "margin": 355.08109498825866
+      }
+    ]
+  },
+  {
+    "spec": 66,
+    "extra": false,
+    "itemId": 159425,
+    "slot": "WRIST",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -174.259764936809,
+        "margin": 237.59112759581282
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 73.42329420817623,
+        "margin": 356.8792736113852
+      }
+    ]
+  },
+  {
+    "spec": 73,
+    "extra": false,
+    "itemId": 193728,
+    "slot": "FEET",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -104.48377269009234,
+        "margin": 90.57651918476408
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 35.768033952139376,
+        "margin": 239.68486324042644
+      }
+    ]
+  },
+  {
+    "spec": 73,
+    "extra": false,
+    "itemId": 159425,
+    "slot": "WRIST",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -57.647776276248806,
+        "margin": 87.50666767441781
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 151.3016436786893,
+        "margin": 233.48635970004304
+      }
+    ]
+  },
+  {
+    "spec": 104,
+    "extra": false,
+    "itemId": 251135,
+    "slot": "WRIST",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -139.76729150647634,
+        "margin": 179.96786455830892
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -44.375834938455455,
+        "margin": 114.14075240552982
+      }
+    ]
+  },
+  {
+    "spec": 104,
+    "extra": false,
+    "itemId": 159327,
+    "slot": "FEET",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -659.8986591292723,
+        "margin": 177.49655435473045
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -238.17826050565077,
+        "margin": 108.83583912278344
+      }
+    ]
+  },
+  {
+    "spec": 250,
+    "extra": false,
+    "itemId": 193728,
+    "slot": "FEET",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 0,
+        "margin": 0
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -494.04746567524853,
+        "margin": 107.42741487963657
+      }
+    ]
+  },
+  {
+    "spec": 250,
+    "extra": false,
+    "itemId": 159425,
+    "slot": "WRIST",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 0,
+        "margin": 0
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -350.0756946376132,
+        "margin": 106.9388056553621
+      }
+    ]
+  },
+  {
+    "spec": 268,
+    "extra": false,
+    "itemId": 251135,
+    "slot": "WRIST",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 2.2253824356175755,
+        "margin": 161.16679397567722
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 12.515224775841489,
+        "margin": 233.60163713326378
+      }
+    ]
+  },
+  {
+    "spec": 268,
+    "extra": false,
+    "itemId": 159327,
+    "slot": "FEET",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 7.991694258280404,
+        "margin": 163.93194750460322
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "higher",
+        "delta": 320.4603105830938,
+        "margin": 231.87764868490697
+      }
+    ]
+  },
+  {
+    "spec": 581,
+    "extra": false,
+    "itemId": 251135,
+    "slot": "WRIST",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -224.1657567852999,
+        "margin": 172.44804339278767
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 19.772116378790088,
+        "margin": 84.6192983184082
+      }
+    ]
+  },
+  {
+    "spec": 581,
+    "extra": false,
+    "itemId": 159327,
+    "slot": "FEET",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -410.2126770024661,
+        "margin": 172.31994908430164
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "higher",
+        "delta": 131.8999948764431,
+        "margin": 83.89165393352471
+      }
+    ]
+  },
+  {
+    "spec": 66,
+    "extra": true,
+    "itemId": 251142,
+    "slot": "NECK",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 6.344135798404977,
+        "margin": 140.5201844447175
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -1059.3430387691023,
+        "margin": 319.57985769305105
+      }
+    ]
+  },
+  {
+    "spec": 104,
+    "extra": true,
+    "itemId": 251142,
+    "slot": "NECK",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 0,
+        "margin": 0
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -77.929052982173,
+        "margin": 34.60051196357623
+      }
+    ]
+  },
+  {
+    "spec": 581,
+    "extra": true,
+    "itemId": 251142,
+    "slot": "NECK",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -323.54821039105536,
+        "margin": 132.5321377386848
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -55.77500246359705,
+        "margin": 117.74064031281087
+      }
+    ]
+  },
+  {
+    "spec": 268,
+    "extra": true,
+    "itemId": 251142,
+    "slot": "NECK",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -290.284801363674,
+        "margin": 173.16253648820378
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "lower",
+        "delta": -192.56911485546516,
+        "margin": 124.02428485627217
+      }
+    ]
+  },
+  {
+    "spec": 250,
+    "extra": true,
+    "itemId": 251142,
+    "slot": "NECK",
+    "eligible": false,
+    "encounters": [
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": 11.523502594246665,
+        "margin": 18.410294881961782
+      },
+      {
+        "profile": "[redacted]",
+        "kind": "uncertain",
+        "delta": -21.062693582505744,
+        "margin": 123.12842490846216
+      }
+    ]
+  }
+]

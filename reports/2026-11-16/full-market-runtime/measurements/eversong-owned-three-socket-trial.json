@@ -1,0 +1,74 @@
+{
+  "status": "Standalone native research; no cross-slot rule enabled in the application.",
+  "scope": "Saved Eversong, 17 representatives from the 40 certified prismatic gems. Prospective strict basket replacements, upper price on added quantities versus lower price on removed quantities after cancelling shared SKUs. Assignment counts precede budget and compatibility checks and apply only when all selected sockets buy certified gem IDs. They do not estimate end-to-end speed or saved SimC work.",
+  "projection": {
+    "2": {
+      "orderedGemAssignments": 289,
+      "distinctRatingVectors": 138,
+      "strictlyMoreExpensiveAssignments": 28
+    },
+    "3": {
+      "orderedGemAssignments": 4913,
+      "distinctRatingVectors": 692,
+      "strictlyMoreExpensiveAssignments": 1424
+    }
+  },
+  "nativeTrials": [
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "ratings": "4crit4haste",
+      "physicalArrangements": 6,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "ratings": "7crit3mastery",
+      "physicalArrangements": 12,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "ratings": "4crit4haste",
+      "physicalArrangements": 6,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "ratings": "7crit3mastery",
+      "physicalArrangements": 12,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "ratings": "4crit4haste",
+      "physicalArrangements": 6,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "ratings": "7crit3mastery",
+      "physicalArrangements": 12,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "ratings": "4crit4haste",
+      "physicalArrangements": 6,
+      "distinctMeanErrorEvents": 1
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "ratings": "7crit3mastery",
+      "physicalArrangements": 12,
+      "distinctMeanErrorEvents": 1
+    }
+  ]
+}

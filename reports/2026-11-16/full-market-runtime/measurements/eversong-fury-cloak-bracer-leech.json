@@ -1,0 +1,500 @@
+{
+  "revision": "7b88343645738e74f4182acfe398f4b2fbd46657",
+  "parent": "93751eaca",
+  "rule": "On the pinned Fury actor with the no-leech-healing attestation, share the independent finalist fight for a pure cloak or bracer leech scroll. Retain the real receipt, its logical ranking identity and its physical native request. Owned hosts must have no original enchant. Existing enchant overwrites and missing evidence fall back to individual fights.",
+  "native": {
+    "profiles": 92,
+    "enchants": 18,
+    "actors": 2,
+    "seeds": [
+      31459,
+      91703,
+      4862137,
+      19791119
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "bareControls": 8,
+    "pairedEqualityComparisons": 72,
+    "comparison": "Exact individual iteration DPS sample hash, mean DPS, standard error and processed event count. Every paid scroll raised its observed leech rating.",
+    "healingEnabledControlsWithoutCertificate": 12,
+    "digest": "04c26e816e8a09ed521a9099bc6294ac0d8b6ee00caa44e9cfa9175a766bf8dc"
+  },
+  "marketWitnesses": {
+    "domain": "Production enhanced-loadout iterator for BACK and WRIST on Eversong, budget 10,000g, original equipped items kept elsewhere. For purchased hosts, enumerate zero or one of every usable listed enchant independently. All original installed gems and other slots stay fixed. Kept hosts are not re-enchanted. Raw consumable receipts before other physical-score reuse or price dominance. Actual SimC call reduction measured separately.",
+    "gearLoadouts": 3555,
+    "bothPurchased": 3426,
+    "allPricedLayouts": 10040994,
+    "layoutsWithCheaperEqualCombatWitness": 1286640,
+    "retainedWithoutNewWitness": 8754354,
+    "affectedBareGearLoadouts": 3307,
+    "hostsWithPricedChoices": 128,
+    "hostsWithPricedPureLeech": 98,
+    "bareOrPureLeechOnly": {
+      "oneScroll": 25404,
+      "twoScrolls": 39654,
+      "eliminated": 65058
+    },
+    "bySlot": {
+      "backOnly": 419393,
+      "wristOnly": 827593,
+      "both": 39654
+    },
+    "distinctEligiblePricedLeechEnchantIds": [
+      6575,
+      6576,
+      6577,
+      6578,
+      6579,
+      6580,
+      6593,
+      6594,
+      6595,
+      7386,
+      7387,
+      7388,
+      7389,
+      7390,
+      7391,
+      7404,
+      7405,
+      7406
+    ],
+    "source": "2026-11-18T21:23:38Z",
+    "examples": [
+      {
+        "purchases": [
+          1207929263,
+          1204372800
+        ],
+        "scrolls": [
+          {
+            "id": 199951,
+            "cost": 71000,
+            "ench": 6593,
+            "leech": true
+          },
+          {
+            "id": 199938,
+            "cost": 39998900,
+            "ench": 6578,
+            "leech": true
+          }
+        ],
+        "price": 67579800,
+        "witness": 27509900
+      }
+    ]
+  },
+  "threeCheaperFeasibilityStudy": {
+    "gearLoadouts": 3555,
+    "allPriced": 10040994,
+    "oneEarlier": 1286640,
+    "twoEarlier": 1030565,
+    "threeEarlier": 774618,
+    "meaning": "Counts affordable two-slot scroll receipts with strict price witnesses at unchanged combat input. Distinct scroll IDs are counted. No logical rank pruning from this study is enabled. They are not omitted fights."
+  },
+  "closedRealAuction": {
+    "case": "Original dated market cut to one physical cloak and one bracer, two utility scrolls and one throughput scroll per slot. The starting character wears neither of those two slots. Same EU price and stock ladders. Consecutive, independently cold site runs on CPUs 0 and 1, sharing the host with other jobs.",
+    "before": {
+      "elapsedSeconds": 86.929,
+      "workerChildCpuSeconds": 110.545,
+      "physicalProfiles": {
+        "auction-candidate": 4,
+        "auction-finalist": 25
+      },
+      "cache": "cold",
+      "cpu": "0-1",
+      "rawDigest": "ef0884278d0423d5d73052f0f8503b5e6bafeb387507a9a7b670e2179e570da3"
+    },
+    "after": {
+      "elapsedSeconds": 39.441,
+      "workerChildCpuSeconds": 46.11,
+      "physicalProfiles": {
+        "auction-candidate": 4,
+        "auction-finalist": 9
+      },
+      "cache": "cold",
+      "cpu": "0-1",
+      "rawDigest": "2b7005b2366bf6e76b2f63f5a03413bf1ff13da69e2c25f8cd29007cef7c5ee3"
+    },
+    "rejectedPrototype": {
+      "elapsedSeconds": 33.628,
+      "workerChildCpuSeconds": 40.869,
+      "physicalProfiles": {
+        "auction-candidate": 4,
+        "auction-finalist": 9
+      },
+      "cache": "cold",
+      "cpu": "2-3",
+      "rawDigest": "298b1370b9cc4aa5bb849b389d97080a1c6cceedc4b394c56608dfa798220cda"
+    },
+    "checked": "All public result fields including the four recommendations, their order, finalists, tie margin, both winners, costs and leases compared recursively. Only the run IDs and number of physical simulations excluded.",
+    "finalists": {
+      "keys": [
+        "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+        "19a9dafd3f8ad0f07737c22d6f16b75c948b210357c1f8561c45ee527630faef",
+        "232010756f1829738c867ad8ee90a0894050be71cddcd34938e22d6f31a2bf62",
+        "64e7eaca286b7ba6b6830155304ab888704e16d29643c7758ac98b0a6c6f5d59"
+      ],
+      "leaderKey": "232010756f1829738c867ad8ee90a0894050be71cddcd34938e22d6f31a2bf62",
+      "preferredKey": "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+      "significant": false,
+      "marginDps": 605,
+      "indistinguishableKeys": [
+        "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+        "232010756f1829738c867ad8ee90a0894050be71cddcd34938e22d6f31a2bf62",
+        "64e7eaca286b7ba6b6830155304ab888704e16d29643c7758ac98b0a6c6f5d59"
+      ]
+    },
+    "verifiedObjectives": {
+      "dps": "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+      "value": "19a9dafd3f8ad0f07737c22d6f16b75c948b210357c1f8561c45ee527630faef"
+    },
+    "publicResultDigest": "14ad760b32ca5dedbedaac7c2fa5a3fc4ffdd915c17994552d79ac154e28c806"
+  },
+  "fullMarket": {
+    "dataset": "Public EU Eversong, 2026-11-18 21:23:38 UTC, 21,221 auction rows, saved character and all 16 slots, budget 10,000 gold.",
+    "fixtureDigests": {
+      "snapshot": "public-eu-1925-20261118",
+      "sourceUpdatedAt": "2026-11-18T21:23:38Z",
+      "deployedImage": "sha256:50bc0b2c6b234ce0dae16313fb9453d07f7145efce2db9b15289305fdc635693",
+      "deployedRevision": "3183dbd325afbf1e3841eb48e9812e1580164951",
+      "sha256": {
+        "market": "16a54978b3f56784bb571b768bfe4bcdbf63b045c89cb47b37bb50a77ec1dc9d",
+        "character": "[redacted]",
+        "datedCatalog": "220685c5177b576f1e822b22e689878302ca68b266a113a273b0bf00c10b5a06",
+        "candidateSimC": "fb5fbbe3557eafddb93e93d665f45092bbf1a98095065cbe26943b96dd98954d",
+        "deployedSimC": "540ab76cc5ae7021bbee199179898909fd7d8b5f4864324d9ded910af5ac765a",
+        "workerRebuiltFromDeployment": "53695de6094915131408af2122573c4f723ff3f44ccf5a246d0f5874ba3b4283",
+        "workerRebuiltFromCurrent": "2bd78f9b28336f866de703f86865349d46b91a633a3e68584250cbd9d9795d21",
+        "workerSavedFromImage": "ad1b07bd6dd3fdaf8d8161e52adac9421fb5b518856d3ad7dca0df35032da156"
+      }
+    },
+    "priorDeployed": {
+      "revision": "3183dbd325afbf1e3841eb48e9812e1580164951",
+      "modes": {
+        "equipment": {
+          "client": "site-revision",
+          "affinity": "0-1",
+          "statusAtDeadline": "running",
+          "observedSeconds": 180.004702603,
+          "firstComparisonSeconds": 5.329858763,
+          "httpWorkerProfilesRequested": {
+            "auction-candidate": 5,
+            "auction-finalist": 48
+          },
+          "phaseWallSeconds": {
+            "ownership": 0.003,
+            "armory": 0.001,
+            "market": 0.295,
+            "equippedPresentation": 0.003,
+            "equippedCatalog": 0.003,
+            "catalog": 0.004,
+            "details": 0.381,
+            "references": 0.612,
+            "variants": 39.737,
+            "search": 3.593,
+            "checkpoint": 7.956,
+            "assembly": 121.475
+          },
+          "cpuTreeLowerBounds": {
+            "web": 38.71,
+            "worker": 221.9
+          },
+          "transport": {
+            "POST": 1,
+            "GET": 61,
+            "DELETE": 1,
+            "responseBytes": 171845176
+          },
+          "admissionCoverage": {
+            "affordableLots": 14970,
+            "matchedLots": 2237,
+            "itemsTotal": 4729,
+            "itemsScanned": 4729,
+            "itemsDetailed": 4707,
+            "supportedModifierLots": 14596,
+            "unsupportedModifierLots": 0,
+            "variantsPending": 0,
+            "variantsResolved": 1355,
+            "variantsRejected": 841,
+            "referenceItemsVerified": 772,
+            "referenceItemsRejected": 583,
+            "catalogItemsMissing": 0,
+            "catalogUnmatchedItemIds": 0,
+            "eligibilityUnverifiedItems": 17,
+            "discoveryComplete": true,
+            "dataComplete": false
+          },
+          "evidenceSha256": "07749efa01298b5667615c50cd2c3e50fe5b16b4e9e3e390c1b8ffde8105a25b",
+          "coldDirectory": "recovered-deployed-1-equipment/equipment.cold.json",
+          "fullResultVerified": false,
+          "completedWorkerProfiles": {
+            "auction-candidate": 5,
+            "auction-finalist": 1
+          },
+          "referenceArchiveStats": {
+            "frozen": 238,
+            "recovered": 1138,
+            "observed404": 1,
+            "missingIds": []
+          },
+          "resultFieldsFromCancellationResponse": {
+            "searchComplete": false,
+            "discoveryComplete": true,
+            "dataComplete": false,
+            "pendingItems": 3460,
+            "optionsConsidered": 3463
+          }
+        },
+        "enhanced": {
+          "client": "site-revision",
+          "affinity": "2-3",
+          "statusAtDeadline": "running",
+          "observedSeconds": 180.00445115,
+          "firstComparisonSeconds": 5.345593564999999,
+          "httpWorkerProfilesRequested": {
+            "auction-candidate": 5,
+            "auction-finalist": 49
+          },
+          "phaseWallSeconds": {
+            "ownership": 0.003,
+            "armory": 0.001,
+            "market": 0.243,
+            "equippedPresentation": 0.003,
+            "equippedCatalog": 0.003,
+            "catalog": 0.002,
+            "details": 0.382,
+            "references": 0.662,
+            "variants": 38.96,
+            "search": 3.427,
+            "checkpoint": 8.431,
+            "assembly": 0.932,
+            "enhancements": 121.486
+          },
+          "cpuTreeLowerBounds": {
+            "web": 40.04,
+            "worker": 214.03
+          },
+          "transport": {
+            "POST": 1,
+            "GET": 62,
+            "DELETE": 1,
+            "responseBytes": 180093207
+          },
+          "admissionCoverage": {
+            "affordableLots": 14970,
+            "matchedLots": 2237,
+            "itemsTotal": 4729,
+            "itemsScanned": 4729,
+            "itemsDetailed": 4707,
+            "supportedModifierLots": 14596,
+            "unsupportedModifierLots": 0,
+            "variantsPending": 0,
+            "variantsResolved": 1355,
+            "variantsRejected": 841,
+            "referenceItemsVerified": 772,
+            "referenceItemsRejected": 583,
+            "catalogItemsMissing": 0,
+            "catalogUnmatchedItemIds": 0,
+            "eligibilityUnverifiedItems": 17,
+            "discoveryComplete": true,
+            "dataComplete": false
+          },
+          "evidenceSha256": "5d7ddb10032f23e85ca8ddcf031d03195fba9206551b961d896342efa432be1e",
+          "coldDirectory": "recovered-deployed-1-enhanced/enhanced.cold.json",
+          "fullResultVerified": false,
+          "completedWorkerProfiles": {
+            "auction-candidate": 5,
+            "auction-finalist": 7
+          },
+          "referenceArchiveStats": {
+            "frozen": 238,
+            "recovered": 1138,
+            "observed404": 1,
+            "missingIds": []
+          },
+          "resultFieldsFromCancellationResponse": {
+            "searchComplete": null,
+            "discoveryComplete": true,
+            "dataComplete": false,
+            "pendingItems": null,
+            "optionsConsidered": 3463
+          }
+        }
+      },
+      "sourceBuild": "isolated production web route and site poll from git archive at revision",
+      "goWorker": "rebuilt from deployment sources",
+      "nativeSha256": "540ab76cc5ae7021bbee199179898909fd7d8b5f4864324d9ded910af5ac765a"
+    },
+    "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/fury-utility-market.yoTX9peT",
+    "deadlineSeconds": 180,
+    "passingRuns": 0,
+    "modes": {
+      "equipment": {
+        "observedSeconds": 180.003884215,
+        "statusAtDeadline": "running",
+        "httpWorkerProfilesRequested": {
+          "auction-candidate": 4,
+          "auction-finalist": 49
+        },
+        "nativeProcessCounters": {
+          "processes": 88,
+          "nativeProfileStartsIncludingBaselines": 133
+        },
+        "firstComparisonSeconds": 4.791260147999999,
+        "phaseWallSeconds": {
+          "ownership": 0.003,
+          "armory": 0.001,
+          "market": 0.21,
+          "equippedPresentation": 0.002,
+          "equippedCatalog": 0.002,
+          "catalog": 0.002,
+          "details": 0.461,
+          "references": 0.85,
+          "variants": 46.919,
+          "search": 4.289,
+          "checkpoint": 11.225,
+          "assembly": 109.735
+        },
+        "evidenceSha256": "cc83a7abf30c645376a3b8ea031fb05cef8e6091560dd97d4d5e6364e4152314",
+        "affinity": "4-5",
+        "finalObservation": {
+          "seconds": 180.003710457,
+          "status": "running",
+          "kind": "search",
+          "phase": "simulating",
+          "battles": 21,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": true
+        }
+      },
+      "enhanced": {
+        "observedSeconds": 180.003581021,
+        "statusAtDeadline": "running",
+        "httpWorkerProfilesRequested": {
+          "auction-candidate": 4,
+          "auction-finalist": 61
+        },
+        "nativeProcessCounters": {
+          "processes": 96,
+          "nativeProfileStartsIncludingBaselines": 145
+        },
+        "firstComparisonSeconds": 4.036752598,
+        "phaseWallSeconds": {
+          "ownership": 0.004,
+          "armory": 0.001,
+          "market": 0.173,
+          "equippedPresentation": 0.004,
+          "equippedCatalog": 0.003,
+          "catalog": 0.003,
+          "details": 2.33,
+          "references": 0.992,
+          "variants": 39.835,
+          "search": 3.709,
+          "checkpoint": 14.462,
+          "assembly": 3.007,
+          "enhancements": 108.635
+        },
+        "evidenceSha256": "89a15f10193467001c9da97b6374c35355cc08a88a4a733e2401f1e3cbcef8e0",
+        "affinity": "2-3",
+        "finalObservation": {
+          "seconds": 180.003367195,
+          "status": "running",
+          "kind": "search",
+          "phase": "enhancements",
+          "battles": 38,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 2237,
+          "discoveryComplete": false
+        }
+      }
+    }
+  },
+  "checks": {
+    "typescript": true,
+    "auctionGearSuite": true,
+    "relatedTests": 61,
+    "pinnedEngineSourceGuard": true
+  },
+  "neutralScrollRankCensus": {
+    "domain": "Original Eversong 10000g, BACK + WRIST, affordable bare or pure leech scrolls on newly bought hosts, other slots fixed. Three distinct strictly cheaper actual production finalist keys per marked receipt, verified separately on each exact gear loadout. This study does not delete receipts in production.",
+    "distinctLayouts": 3555,
+    "total": 68613,
+    "withThree": 58444,
+    "oneAxis": 47046,
+    "bothRequired": 11398,
+    "exactRankChecks": 68365,
+    "priceTies": 0,
+    "inputReceiptDigest": "c5c77e4768ddae941476be7048fd37e3900166b302be05693249558d8137770d"
+  },
+  "closedWithAllEighteenScrolls": {
+    "scope": "The same two-slot fixture with every one of the 18 compatible real Leech scrolls, one throughput enchant per slot, original Eversong lot and commodity ladders; each site run cold with its own two-CPU affinity. Shared host, not a full-market timing.",
+    "before": {
+      "elapsedSeconds": 201.69958959,
+      "workerChildCpuSeconds": 387.22042400000004,
+      "affinity": "2-3",
+      "physicalProfiles": {
+        "auction-candidate": 4,
+        "auction-finalist": 135
+      },
+      "nativeHttpRequests": 20,
+      "digest": "9aaa56c73efc4004bcd4c837ff7fc164b959d65a70f6418b60cb713c734adf91"
+    },
+    "after": {
+      "elapsedSeconds": 18.641447281,
+      "workerChildCpuSeconds": 28.877426000000003,
+      "affinity": "0-1",
+      "physicalProfiles": {
+        "auction-candidate": 4,
+        "auction-finalist": 9
+      },
+      "nativeHttpRequests": 12,
+      "digest": "5dcb00c0856ec68f13da7fd918d15d21109daf845e87dc83563594de2284543a"
+    },
+    "allObservableResultsMatched": true,
+    "recommendations": 4,
+    "verifiedObjectives": {
+      "dps": "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+      "value": "19a9dafd3f8ad0f07737c22d6f16b75c948b210357c1f8561c45ee527630faef"
+    },
+    "tiedKeys": [
+      "51087562261d384fa0375b9064de6b186fc2b710935eec35967a0512900d0817",
+      "232010756f1829738c867ad8ee90a0894050be71cddcd34938e22d6f31a2bf62",
+      "64e7eaca286b7ba6b6830155304ab888704e16d29643c7758ac98b0a6c6f5d59"
+    ],
+    "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/fury-ranked-scrolls.9hhM5YAy"
+  },
+  "prototypeAfterPhysicalReuse": {
+    "status": "Research only; production branch remains at 7b8834364.",
+    "smallMarket": "Same 18 scrolls and two throughput scrolls; skip purchased single-slot scrolls only after the whole receipt index overflowed and three cheaper distinct scroll IDs remain. Retested through the real site route.",
+    "publicResultMatched": true,
+    "physicalProfiles": [
+      13,
+      13
+    ],
+    "wallSeconds": [
+      18.641447281,
+      19.476369309
+    ],
+    "cacheHits": [
+      273,
+      105
+    ],
+    "omittedPeak": {
+      "branches": 12,
+      "configurations": 66
+    },
+    "omittedRank": {
+      "branches": 40,
+      "configurations": 110
+    },
+    "conclusion": "The physical cache already saved all these native fights. Fewer logical visits did not shorten this cold site run. This prototype is not part of the commit."
+  }
+}

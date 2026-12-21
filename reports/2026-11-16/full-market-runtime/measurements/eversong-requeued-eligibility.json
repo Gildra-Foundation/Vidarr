@@ -1,0 +1,938 @@
+{
+  "groups": {
+    "slot_mismatch,armor_specialization_mismatch|false|false|false": 4,
+    "slot_mismatch,|false|false|false": 7,
+    "armor_specialization_mismatch,slot_mismatch|false|false|false": 39,
+    ",slot_mismatch|false|false|false": 9
+  },
+  "rows": [
+    {
+      "id": 245337,
+      "inventory": 8,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "slot_mismatch",
+        "armor_specialization_mismatch"
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified",
+        "armor_specialization_mismatch"
+      ],
+      "lots": 7
+    },
+    {
+      "id": 245338,
+      "inventory": 8,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "slot_mismatch",
+        "armor_specialization_mismatch"
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified",
+        "armor_specialization_mismatch"
+      ],
+      "lots": 6
+    },
+    {
+      "id": 245339,
+      "inventory": 8,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "slot_mismatch",
+        "armor_specialization_mismatch"
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified",
+        "armor_specialization_mismatch"
+      ],
+      "lots": 7
+    },
+    {
+      "id": 245340,
+      "inventory": 8,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 6
+    },
+    {
+      "id": 239638,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 10
+    },
+    {
+      "id": 239644,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 19
+    },
+    {
+      "id": 222842,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 7
+    },
+    {
+      "id": 225642,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 225644,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 225645,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 198328,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 198329,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 4
+    },
+    {
+      "id": 198330,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 198331,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 244751,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 5
+    },
+    {
+      "id": 244752,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 20
+    },
+    {
+      "id": 244753,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 5
+    },
+    {
+      "id": 244754,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 4
+    },
+    {
+      "id": 152637,
+      "inventory": 12,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 127842,
+      "inventory": 12,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132504,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132505,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132506,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132507,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 144331,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 144332,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132500,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132501,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132502,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 132503,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 109171,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 8
+    },
+    {
+      "id": 59453,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 3
+    },
+    {
+      "id": 60403,
+      "inventory": 12,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 3
+    },
+    {
+      "id": 42550,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 44949,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 32472,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 32473,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 32475,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 32476,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 32494,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 32495,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 6
+    },
+    {
+      "id": 41112,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 44740,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 44741,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 3,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 44742,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 4,
+      "placement": [
+        null,
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 23758,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 2,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 40767,
+      "inventory": 12,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 40865,
+      "inventory": 12,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 10576,
+      "inventory": 12,
+      "cls": 4,
+      "sub": 0,
+      "placement": [
+        "slot_mismatch",
+        null
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 7189,
+      "inventory": 8,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "slot_mismatch",
+        "armor_specialization_mismatch"
+      ],
+      "reasons": [
+        "slot_mismatch",
+        "equip_requirements_unverified",
+        "armor_specialization_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 10501,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 10503,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 2
+    },
+    {
+      "id": 10504,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 10506,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 5,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 4
+    },
+    {
+      "id": 15999,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 16008,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 10502,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 4373,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    },
+    {
+      "id": 4385,
+      "inventory": 1,
+      "cls": 4,
+      "sub": 1,
+      "placement": [
+        "armor_specialization_mismatch",
+        "slot_mismatch"
+      ],
+      "reasons": [
+        "armor_specialization_mismatch",
+        "equip_requirements_unverified",
+        "slot_mismatch"
+      ],
+      "lots": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "spec": "shaman-elemental",
+  "id": 280016,
+  "slot": "chest",
+  "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+  "trial": "2f386819bc014b7eb54774a3c01458fc2e421620bf2ef0cb1ad87cf427120fc1",
+  "row": "d323ee33631cf632f9eee3d8f3866dceb43fa1eec5b40282a44988804181c653",
+  "direct": "957f2f18c607f1a450026926d1409564012b6bb51bdf849c6476cdd416ce8863",
+  "restored": "957f2f18c607f1a450026926d1409564012b6bb51bdf849c6476cdd416ce8863",
+  "removed": "957f2f18c607f1a450026926d1409564012b6bb51bdf849c6476cdd416ce8863",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

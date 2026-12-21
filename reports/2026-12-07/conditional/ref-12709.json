@@ -1,0 +1,240 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "disabled": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "active": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "removed": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "restored": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "285e2d78bbc8e1c7af5b40860960f818c5395192bf0fabcb4cf7e9c29146bb1e",
+      "disabled": "285e2d78bbc8e1c7af5b40860960f818c5395192bf0fabcb4cf7e9c29146bb1e",
+      "active": "878a9babaad15647b3c78f1d340c6c671c3e4fc1cbddb541ac2705f72a00067e",
+      "removed": "285e2d78bbc8e1c7af5b40860960f818c5395192bf0fabcb4cf7e9c29146bb1e",
+      "restored": "bc68f07d97284b341bc47a2d62c8e173055403427546757392caf58548aa7df8",
+      "gain": 8.535048003441371,
+      "error": 0.01448656478243477,
+      "different": 750
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 944
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "disabled": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "active": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "removed": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "restored": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "disabled": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "active": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "removed": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "restored": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "f4ce29a09e0cf0a4365b15648fe3741050e801fc781633afaffbb6a1fa3b7cf5",
+      "disabled": "f4ce29a09e0cf0a4365b15648fe3741050e801fc781633afaffbb6a1fa3b7cf5",
+      "active": "ce9c31bb8132162338ea359d65623ea1f53c9f107fd7e327c8b5fdf347e4ca68",
+      "removed": "f4ce29a09e0cf0a4365b15648fe3741050e801fc781633afaffbb6a1fa3b7cf5",
+      "restored": "ce9c31bb8132162338ea359d65623ea1f53c9f107fd7e327c8b5fdf347e4ca68",
+      "gain": 4.410727397427299,
+      "error": 0.005875013538653853,
+      "different": 0
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "disabled": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "active": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "removed": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "restored": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 12709,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "creature": 1,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 30,
+        "15": 30
+      },
+      "inactive": "1e69eaf1e9afe01af1233eec674c706b97f1abf873c0d10b91b835cdc07ea9bc",
+      "disabled": "1e69eaf1e9afe01af1233eec674c706b97f1abf873c0d10b91b835cdc07ea9bc",
+      "active": "1bf4614e3105d3c725aab8bdb4ebcc74167808d7d8d134db3661ba7c8914f97c",
+      "removed": "1e69eaf1e9afe01af1233eec674c706b97f1abf873c0d10b91b835cdc07ea9bc",
+      "restored": "1bf4614e3105d3c725aab8bdb4ebcc74167808d7d8d134db3661ba7c8914f97c",
+      "gain": 5.323004613019348,
+      "error": 0.011122846599503924,
+      "different": 0
+    }
+  ]
+}

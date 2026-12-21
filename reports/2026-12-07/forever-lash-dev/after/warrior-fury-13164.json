@@ -1,0 +1,85 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "35ad348a88fe850a0646236bd17b9baa7b007b13",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 415.14469479542953,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 13213
+        },
+        "name": "Smolderweb's Eye",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Mother Smolderweb",
+            "npcId": 10596,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 417.5085691154003,
+    "gain": 2.363874319970762,
+    "gainPerGold": null,
+    "gainStandardError": 1.0563575225428892
+  },
+  "native": {
+    "unmodeledUtilitySpells": [
+      1308917
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.90916812740886,
+    "dps": 289.7240289807264,
+    "gain": 2.814860853317565,
+    "standardError": 0.8502074001858262,
+    "changes": {
+      "trinket2": 13213
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

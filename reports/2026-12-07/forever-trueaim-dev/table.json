@@ -1,0 +1,55 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "primary": "1a43261dc48f62f7b694ef4f7049c217e90c2cb838a800289d33201268675e02",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13255,
+      "item": "56376496feca3c55aabe636b2ad961129eb46e3b12411d6d5a38efdb57b7d2b9",
+      "row": "181a58b580742705b5de1728c42e2096c0e4c68c65403c173209c07acabc0ac0",
+      "trial": "f3bb39e5e8d0ae6793c1c54c7bf2f553f5ca6ba74f2190c4ec5f22657cbbe05b",
+      "before": "677b266a531e230d2b0832fae5534597b4ac1d4691033112b2bb8c4741b2222e",
+      "after": "f079bbbba676564ec2067086424f318a5c9f7d87f4cd2b684102a2ae0cdda2a6",
+      "restored": "f079bbbba676564ec2067086424f318a5c9f7d87f4cd2b684102a2ae0cdda2a6",
+      "stats": {
+        "armor": 218,
+        "rangedHit": 3,
+        "rangedDamage": 1
+      },
+      "melee": 0,
+      "ranged": 44531,
+      "iterations": 750,
+      "samples": "947fc105d54c7d32f304556c78c93fefe39c5d103086e2e3dc9f8cc7d98783a2",
+      "cross": "947fc105d54c7d32f304556c78c93fefe39c5d103086e2e3dc9f8cc7d98783a2",
+      "legacyDps": 284.80606369073575,
+      "dps": 283.1954930293162,
+      "baseline": 279.620309531753
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 13255,
+      "item": "56376496feca3c55aabe636b2ad961129eb46e3b12411d6d5a38efdb57b7d2b9",
+      "row": "79b13b7e03f81761bc7d75df1863628ec4a01fdde634cf17c67251753b708953",
+      "trial": "d2faed54f8b9426e9ceee43c98a37699246e4d260dba9367af6c5d56d2e46be4",
+      "before": "ed1e360027e359c51d24ebce3be55170ce8ed5fa62d31e966bbae92211cf7b5a",
+      "after": "01e666f15aba25c99eeab732fcb564c6e8601aa99cb6c28f7ef3e1356a36c7c8",
+      "restored": "01e666f15aba25c99eeab732fcb564c6e8601aa99cb6c28f7ef3e1356a36c7c8",
+      "stats": {
+        "armor": 218,
+        "rangedHit": 3
+      },
+      "melee": 0,
+      "ranged": 0,
+      "iterations": 750,
+      "samples": "1eba44346779267c6893b252c13f42ee0751ccca9b2808ff14d93964340bfd85",
+      "cross": "1eba44346779267c6893b252c13f42ee0751ccca9b2808ff14d93964340bfd85",
+      "legacyDps": 207.58965157673558,
+      "dps": 207.58965157673558,
+      "baseline": 207.58965157673558
+    }
+  ]
+}

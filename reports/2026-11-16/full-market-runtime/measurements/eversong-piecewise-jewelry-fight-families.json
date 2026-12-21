@@ -1,0 +1,1057 @@
+{
+  "commit": "db9949bcfdc8ab6bd75e44f64f118455270c61c9",
+  "rawEvidence": "outputs/full-market-runtime/private-replay/requested-slot-product/jewelry-combat-families.0DG8DS",
+  "prototype": "4 actual native fights at fixed crit/haste use per-iteration DPS to interpolate each feasible mastery/versatility combination, and standard error from its per-iteration vector. Then rerun uncertain ranking candidates with stock SimC. Numerical padding of 0.01 DPS for provisional shortlist is an experiment, not a certified full-search assumption.",
+  "limits": [
+    "Offline fixed equipment families only. Neither these families nor unrestricted character profiles are proven admissible by a complete native control-flow or rounding certificate.",
+    "Each reported cold prototype duration is on 2 pinned CPUs for that family at one precision, with a baseline and native finalist rechecks. The 750-reference verification shards ran on separate CPU pairs and are not an end-to-end timing.",
+    "The frozen receipt corpus is the subset with two directly purchased ring scrolls and three paid direct jewelry gems, all other upgrades fixed. Physical and price ties are retained from the prior production census.",
+    "A complete-site result and a sub-three-minute result require the four full HTTP runs in the active goal. No product behavior changed in this experiment."
+  ],
+  "market": {
+    "snapshot": "Eversong public-eu-1925-20261118",
+    "budgetCopper": 100000000,
+    "distinctProductionFinalistKeys": 44535,
+    "fixedCritHasteGroups": 1257,
+    "largest": 858,
+    "groupsWithAtLeast32": 445,
+    "classesInThoseGroups": 39996,
+    "distinctRatingVectorsWithStrictlyCheaperAndStrongerReceipt": 10643,
+    "firstDisjointOrdinalWindows": {
+      "sampled": 1024,
+      "eligible": 708,
+      "kept": 559,
+      "included": 201,
+      "groups": 126,
+      "distinct": 201,
+      "groupsOverFour": 0
+    }
+  },
+  "comparisons": [
+    {
+      "label": "Fury-100-0,0",
+      "allPhysicalReferenceProfiles": 858,
+      "calibrationProfiles": 4,
+      "baselineProfiles": 1,
+      "independentlyMeasuredPhysicalFinalists": 3,
+      "totalProfiles": 8,
+      "conditionalColdSeconds": 6.230725017841905,
+      "secondsToCalibrate": 4.062273572199047,
+      "cpus": [
+        0,
+        1
+      ],
+      "meanError": 1.7462298274040222e-10,
+      "standardErrorError": 1.3642420526593924e-12,
+      "priceAndReceiptEquality": true,
+      "numberOfDistinctNativeEventCounts": 1
+    },
+    {
+      "label": "Fury-750-0,0",
+      "allPhysicalReferenceProfiles": 858,
+      "calibrationProfiles": 4,
+      "baselineProfiles": 1,
+      "independentlyMeasuredPhysicalFinalists": 4,
+      "totalProfiles": 9,
+      "conditionalColdSeconds": 27.698889701161534,
+      "secondsToCalibrate": 16.767133377026767,
+      "cpus": [
+        0,
+        1
+      ],
+      "meanError": 4.656612873077393e-10,
+      "standardErrorError": 3.979039320256561e-13,
+      "priceAndReceiptEquality": true,
+      "numberOfDistinctNativeEventCounts": 1
+    },
+    {
+      "label": "Fury-750-0,11",
+      "allPhysicalReferenceProfiles": 34,
+      "calibrationProfiles": 4,
+      "baselineProfiles": 1,
+      "independentlyMeasuredPhysicalFinalists": 3,
+      "totalProfiles": 8,
+      "conditionalColdSeconds": 28.640468226745725,
+      "secondsToCalibrate": 18.82219891389832,
+      "cpus": [
+        0,
+        1
+      ],
+      "meanError": 2.6193447411060333e-10,
+      "standardErrorError": 1.9895196601282805e-13,
+      "priceAndReceiptEquality": true,
+      "numberOfDistinctNativeEventCounts": 1
+    },
+    {
+      "label": "Fury-750-60,0",
+      "allPhysicalReferenceProfiles": 40,
+      "calibrationProfiles": 4,
+      "baselineProfiles": 1,
+      "independentlyMeasuredPhysicalFinalists": 3,
+      "totalProfiles": 8,
+      "conditionalColdSeconds": 27.836184112820774,
+      "secondsToCalibrate": 17.5482795429416,
+      "cpus": [
+        0,
+        1
+      ],
+      "meanError": 2.6193447411060333e-10,
+      "standardErrorError": 2.8421709430404007e-13,
+      "priceAndReceiptEquality": true,
+      "numberOfDistinctNativeEventCounts": 1
+    }
+  ],
+  "realEquipmentHoldout": {
+    "marketLot": 1206511849,
+    "slot": "WAIST",
+    "externalEnhancementSkus": [
+      240156,
+      243960,
+      243974,
+      243998,
+      244004,
+      244009
+    ],
+    "fixedSpendCopper": 8792500,
+    "fullJewelryClasses": 34,
+    "calibrationCorners": 6,
+    "edges": [
+      [
+        0,
+        42,
+        58
+      ],
+      [
+        0,
+        58
+      ]
+    ],
+    "knots": [
+      {
+        "axis": 0,
+        "rating": "mastery",
+        "nativeRawStat": 1338.0,
+        "knot": 30.0,
+        "rawOffset": "42"
+      }
+    ],
+    "allCornerAndMemberEventCounts": [
+      3223138
+    ],
+    "maxRawMeanError": 2.824354568554554,
+    "maxSplitMeanError": 3.4924596548080444e-10,
+    "maxRawSEError": 0.0011808793884426905,
+    "maxSplitSEError": 3.694822225952521e-13
+  },
+  "fireCounterexample": {
+    "scope": "Stock level-90 Fire profile with the same three jewelry hosts and snapshot purchase prices; four-receipt ranking including baseline. Not a completed Fire full market.",
+    "seed": 19791119,
+    "baseline": {
+      "physical": "unmodified-hosts",
+      "stockCost": 0,
+      "mean": 226011.45957336176,
+      "se": 391.6571716404556,
+      "n": 750
+    },
+    "lower": {
+      "physical": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+      "stockCost": 865000,
+      "mean": 228300.59053003998,
+      "se": 421.1929709213094,
+      "n": 750
+    },
+    "higher": {
+      "physical": "215c226f44cfd7f3fed91606b830bea28253b50a98ababfcc75bfa28d9e23028",
+      "stockCost": 842600,
+      "mean": 227983.2354359773,
+      "se": 405.45184123172965,
+      "n": 750
+    },
+    "third": {
+      "physical": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+      "stockCost": 4879400,
+      "mean": 229127.53388561337,
+      "se": 402.7099013621624,
+      "n": 750
+    },
+    "trials": [
+      {
+        "n": 100,
+        "seed": 31459,
+        "DpsDifferenceWithOneMoreMastery": -1461.8930773813627,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      },
+      {
+        "n": 750,
+        "seed": 4862137,
+        "DpsDifferenceWithOneMoreMastery": 57.433919672854245,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      },
+      {
+        "n": 750,
+        "seed": 31459,
+        "DpsDifferenceWithOneMoreMastery": 299.55676432544715,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      },
+      {
+        "n": 750,
+        "seed": 19791119,
+        "DpsDifferenceWithOneMoreMastery": -317.3550940626883,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      },
+      {
+        "n": 750,
+        "seed": 7193,
+        "DpsDifferenceWithOneMoreMastery": -321.6537999082939,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      },
+      {
+        "n": 750,
+        "seed": 42317,
+        "DpsDifferenceWithOneMoreMastery": 319.7439698135131,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      },
+      {
+        "n": 750,
+        "seed": 591751,
+        "DpsDifferenceWithOneMoreMastery": -694.8009667113947,
+        "sameOutcomeFromPhysicalSwapAndAddingOneRating": true
+      }
+    ],
+    "ranking": {
+      "label": "Fire-counterexample",
+      "original": {
+        "peak": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "dps": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+        "value": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+        "second": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+        "confirmedDps": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "tiedAlternative": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d"
+      },
+      "alternative": {
+        "peak": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "dps": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "value": "215c226f44cfd7f3fed91606b830bea28253b50a98ababfcc75bfa28d9e23028",
+        "second": "215c226f44cfd7f3fed91606b830bea28253b50a98ababfcc75bfa28d9e23028",
+        "confirmedDps": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b"
+      },
+      "rows": 4,
+      "retainedOrEstimated": 3
+    }
+  },
+  "allSiteRankingChecks": [
+    {
+      "label": "Fury-100-0,0-prediction",
+      "original": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "value": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3"
+      },
+      "alternative": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "value": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3"
+      },
+      "rows": 859,
+      "retainedOrEstimated": 859
+    },
+    {
+      "label": "Fury-100-0,0-finalists",
+      "original": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "value": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3"
+      },
+      "alternative": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "value": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "1372609e1410f28b417b7a89e8a9723d7443942fce00f81d7fd52f78db9d7ae3"
+      },
+      "rows": 859,
+      "retainedOrEstimated": 4
+    },
+    {
+      "label": "Fury-750-0,0-prediction",
+      "original": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505",
+        "value": "a43230103f6f524a65c22b401aa4411dc1495461626b003406571ee00beb0f7d",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505"
+      },
+      "alternative": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505",
+        "value": "a43230103f6f524a65c22b401aa4411dc1495461626b003406571ee00beb0f7d",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505"
+      },
+      "rows": 859,
+      "retainedOrEstimated": 859
+    },
+    {
+      "label": "Fury-750-0,0-finalists",
+      "original": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505",
+        "value": "a43230103f6f524a65c22b401aa4411dc1495461626b003406571ee00beb0f7d",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505"
+      },
+      "alternative": {
+        "peak": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "dps": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505",
+        "value": "a43230103f6f524a65c22b401aa4411dc1495461626b003406571ee00beb0f7d",
+        "second": "00e24435cd2d8d703e9bd7333fdc0a2b37510f72e2629e8629bfa6a3e8eb3a15",
+        "confirmedDps": "1e64256a8a37c61bec91039caa1e74dda9ecc8aaa81b9cec3b3bfc876c2b01fc",
+        "tiedAlternative": "082e1e7be10b3fef8f02763f377bd93fa71befb1c1b7cb74c73ac1054e908505"
+      },
+      "rows": 859,
+      "retainedOrEstimated": 5
+    },
+    {
+      "label": "Fury-750-0,11-prediction",
+      "original": {
+        "peak": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "dps": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "value": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "second": "25e20cfdaa6b922a9e06df785c84e3482047156c0c175a3d2ef89908074f74b1",
+        "confirmedDps": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "tiedAlternative": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63"
+      },
+      "alternative": {
+        "peak": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "dps": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "value": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "second": "25e20cfdaa6b922a9e06df785c84e3482047156c0c175a3d2ef89908074f74b1",
+        "confirmedDps": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "tiedAlternative": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63"
+      },
+      "rows": 35,
+      "retainedOrEstimated": 35
+    },
+    {
+      "label": "Fury-750-0,11-finalists",
+      "original": {
+        "peak": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "dps": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "value": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "second": "25e20cfdaa6b922a9e06df785c84e3482047156c0c175a3d2ef89908074f74b1",
+        "confirmedDps": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "tiedAlternative": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63"
+      },
+      "alternative": {
+        "peak": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "dps": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "value": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63",
+        "second": "25e20cfdaa6b922a9e06df785c84e3482047156c0c175a3d2ef89908074f74b1",
+        "confirmedDps": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "tiedAlternative": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63"
+      },
+      "rows": 35,
+      "retainedOrEstimated": 4
+    },
+    {
+      "label": "Fury-750-60,0-prediction",
+      "original": {
+        "peak": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "dps": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "value": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "second": "0f4eb6f4b5cbaf2f826974cfe0af9bbe19dd3008114d2586f7591d198bcde2ed",
+        "confirmedDps": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "tiedAlternative": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed"
+      },
+      "alternative": {
+        "peak": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "dps": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "value": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "second": "0f4eb6f4b5cbaf2f826974cfe0af9bbe19dd3008114d2586f7591d198bcde2ed",
+        "confirmedDps": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "tiedAlternative": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed"
+      },
+      "rows": 41,
+      "retainedOrEstimated": 41
+    },
+    {
+      "label": "Fury-750-60,0-finalists",
+      "original": {
+        "peak": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "dps": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "value": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "second": "0f4eb6f4b5cbaf2f826974cfe0af9bbe19dd3008114d2586f7591d198bcde2ed",
+        "confirmedDps": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "tiedAlternative": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed"
+      },
+      "alternative": {
+        "peak": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "dps": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "value": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed",
+        "second": "0f4eb6f4b5cbaf2f826974cfe0af9bbe19dd3008114d2586f7591d198bcde2ed",
+        "confirmedDps": "6e5b3e418092ea203a5a123b71566ba9bfced6f88f1c2c6449a9ef2f3e728aa5",
+        "tiedAlternative": "30353658e805558c4cb1a4eb6e782a490d3cb7daa1ce2af84859c648950196ed"
+      },
+      "rows": 41,
+      "retainedOrEstimated": 4
+    },
+    {
+      "label": "Fury-750-six-enchants-and-purchased-belt",
+      "original": {
+        "peak": "baseline",
+        "dps": "baseline",
+        "value": "baseline",
+        "second": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "tiedAlternative": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63"
+      },
+      "alternative": {
+        "peak": "baseline",
+        "dps": "baseline",
+        "value": "baseline",
+        "second": "8fbc646be1a83b93e8630a7556a4e580005524c268dcfe2ee914a0640d72adb9",
+        "tiedAlternative": "37499391760f08fac0bb20f2f989a9fe6d3ca019f1a2eac778dcdd803b9c6c63"
+      },
+      "rows": 35,
+      "retainedOrEstimated": 35
+    },
+    {
+      "label": "Fire-counterexample",
+      "original": {
+        "peak": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "dps": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+        "value": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+        "second": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d",
+        "confirmedDps": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "tiedAlternative": "2702d9063e1a9b3a83f46fa29accf8ec2ccb5add1f7ce7b34a03658e4f25638d"
+      },
+      "alternative": {
+        "peak": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "dps": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b",
+        "value": "215c226f44cfd7f3fed91606b830bea28253b50a98ababfcc75bfa28d9e23028",
+        "second": "215c226f44cfd7f3fed91606b830bea28253b50a98ababfcc75bfa28d9e23028",
+        "confirmedDps": "3928a4b34d2f4d0df14a9bc29c0a64df813c72bdeb4c21fcd2a6e57c455c1b8b"
+      },
+      "rows": 4,
+      "retainedOrEstimated": 3
+    }
+  ],
+  "ratingConversionGuard": {
+    "scope": "Pinned SimC raw rating conversion, observed Fury runtime states. This test isolates curvature only. Requires independent proof of stable combat decisions, all affected sinks, and directed numeric margins.",
+    "actual": [
+      {
+        "group": [
+          0,
+          0
+        ],
+        "iterations": 100,
+        "edges": [
+          [
+            0,
+            73
+          ],
+          [
+            0,
+            73
+          ]
+        ],
+        "cross": []
+      },
+      {
+        "group": [
+          0,
+          0
+        ],
+        "iterations": 750,
+        "edges": [
+          [
+            0,
+            73
+          ],
+          [
+            0,
+            73
+          ]
+        ],
+        "cross": []
+      },
+      {
+        "group": [
+          0,
+          11
+        ],
+        "iterations": 100,
+        "edges": [
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            58
+          ]
+        ],
+        "cross": []
+      },
+      {
+        "group": [
+          0,
+          11
+        ],
+        "iterations": 750,
+        "edges": [
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            58
+          ]
+        ],
+        "cross": []
+      },
+      {
+        "group": [
+          60,
+          0
+        ],
+        "iterations": 100,
+        "edges": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "cross": []
+      },
+      {
+        "group": [
+          60,
+          0
+        ],
+        "iterations": 750,
+        "edges": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "cross": []
+      }
+    ],
+    "shifted": {
+      "extraMastery": 185,
+      "edges": [
+        [
+          0,
+          34,
+          73
+        ],
+        [
+          0,
+          73
+        ]
+      ],
+      "cross": [
+        {
+          "axis": 0,
+          "rating": "mastery",
+          "nativeRawStat": 1346.0,
+          "knot": 30.0,
+          "rawOffset": "34"
+        }
+      ],
+      "checks": [
+        {
+          "pos": [
+            36,
+            28
+          ],
+          "method": "whole",
+          "absMeanError": 55.277532702544704,
+          "absSeError": 0.06626946689326019,
+          "largestFightDifference": 65.86148498969851
+        },
+        {
+          "pos": [
+            36,
+            28
+          ],
+          "method": "split",
+          "absMeanError": 0.0,
+          "absSeError": 1.1368683772161603e-13,
+          "largestFightDifference": 1.7462298274040222e-10
+        },
+        {
+          "pos": [
+            16,
+            16
+          ],
+          "method": "whole",
+          "absMeanError": 27.363285288156476,
+          "absSeError": 0.032716721558188055,
+          "largestFightDifference": 32.60251525635249
+        },
+        {
+          "pos": [
+            16,
+            16
+          ],
+          "method": "split",
+          "absMeanError": 5.820766091346741e-11,
+          "absSeError": 8.526512829121202e-14,
+          "largestFightDifference": 1.4551915228366852e-10
+        },
+        {
+          "pos": [
+            49,
+            11
+          ],
+          "method": "whole",
+          "absMeanError": 35.752366349479416,
+          "absSeError": 0.042904778946251554,
+          "largestFightDifference": 42.597848068660824
+        },
+        {
+          "pos": [
+            49,
+            11
+          ],
+          "method": "split",
+          "absMeanError": 1.7462298274040222e-10,
+          "absSeError": 3.126388037344441e-13,
+          "largestFightDifference": 2.3283064365386963e-10
+        }
+      ],
+      "eventCounts": [
+        3204764
+      ]
+    }
+  },
+  "ancestralCallAdmission": [
+    {
+      "group": [
+        0,
+        0
+      ],
+      "outer": false,
+      "n": 750,
+      "seed": 4862137,
+      "endpointWidth": [
+        73,
+        73
+      ],
+      "casts": 750,
+      "ambiguous": 0,
+      "patterns": [
+        [
+          751.0,
+          707.0,
+          1161.0,
+          309.0,
+          1161.0,
+          309.0,
+          1234.0,
+          382.0
+        ]
+      ],
+      "nativeLowDps": 180373.08095612383
+    },
+    {
+      "group": [
+        0,
+        11
+      ],
+      "outer": false,
+      "n": 750,
+      "seed": 4862137,
+      "endpointWidth": [
+        58,
+        58
+      ],
+      "casts": 750,
+      "ambiguous": 0,
+      "patterns": [
+        [
+          751.0,
+          718.0,
+          1161.0,
+          309.0,
+          1161.0,
+          309.0,
+          1219.0,
+          367.0
+        ]
+      ],
+      "nativeLowDps": 180251.5012935262
+    },
+    {
+      "group": [
+        60,
+        0
+      ],
+      "outer": false,
+      "n": 750,
+      "seed": 4862137,
+      "endpointWidth": [
+        10,
+        10
+      ],
+      "casts": 750,
+      "ambiguous": 0,
+      "patterns": [
+        [
+          811.0,
+          707.0,
+          1161.0,
+          309.0,
+          1161.0,
+          309.0,
+          1171.0,
+          319.0
+        ]
+      ],
+      "nativeLowDps": 181981.41376619478
+    },
+    {
+      "group": [
+        0,
+        11
+      ],
+      "outer": true,
+      "n": 750,
+      "seed": 4862137,
+      "endpointWidth": [
+        58,
+        58
+      ],
+      "casts": 750,
+      "ambiguous": 0,
+      "patterns": [
+        [
+          804.0,
+          767.0,
+          1114.0,
+          230.0,
+          1114.0,
+          230.0,
+          1172.0,
+          288.0
+        ]
+      ],
+      "nativeLowDps": 178254.56716001552
+    }
+  ],
+  "readFlowGuard": [
+    {
+      "profile": "[redacted]",
+      "n": 100,
+      "outsideStandardConversionStackPaths": 3,
+      "explicitExpressionReads": 0
+    },
+    {
+      "profile": "[redacted]",
+      "n": 100,
+      "outsideStandardConversionStackPaths": 11,
+      "explicitExpressionReads": 363600
+    },
+    {
+      "profile": "[redacted]",
+      "n": 100,
+      "outsideStandardConversionStackPaths": 3,
+      "explicitExpressionReads": 0
+    },
+    {
+      "profile": "[redacted]",
+      "n": 750,
+      "outsideStandardConversionStackPaths": 3,
+      "explicitExpressionReads": 0
+    }
+  ],
+  "artificialInteriorBranch": {
+    "purpose": "Negative control with an explicit, normally unused APL condition on mastery rating. All four corner event counts match, while an interior candidate changes action selection.",
+    "cornerEvents": [
+      312557,
+      312557,
+      312557,
+      312557
+    ],
+    "interiorEvents": 248485,
+    "cornerMeans": [
+      11075.022555058704,
+      11212.729359098777,
+      11075.022555058704,
+      11212.729359098777
+    ],
+    "interiorMean": 29202.133283337567
+  },
+  "conditionalMonotonicityOnly": [
+    {
+      "domain": 858,
+      "seedReceipts": 3,
+      "physicalCalls": 373,
+      "initialCalibration": 4,
+      "baseCalls": 1,
+      "pruned": 485,
+      "seEnclosure": [
+        345.67263548845057,
+        1087.3342869040825
+      ],
+      "rounds": 94,
+      "unresolvedByRound": [
+        850,
+        781,
+        675,
+        614,
+        540,
+        524,
+        510,
+        503,
+        484,
+        467,
+        458,
+        435,
+        430,
+        412,
+        404,
+        399,
+        384,
+        380,
+        374,
+        359,
+        355,
+        346,
+        339,
+        333,
+        329,
+        321,
+        311,
+        295,
+        291,
+        287,
+        283,
+        279,
+        273,
+        264,
+        260,
+        251,
+        246,
+        242,
+        236,
+        232,
+        228,
+        224,
+        214,
+        210,
+        206,
+        202,
+        198,
+        191,
+        186,
+        177,
+        173,
+        169,
+        165,
+        161,
+        156,
+        151,
+        147,
+        143,
+        139,
+        135,
+        131,
+        127,
+        123,
+        119,
+        115,
+        111,
+        107,
+        103,
+        99,
+        95,
+        90,
+        86,
+        82,
+        78,
+        74,
+        70,
+        66,
+        62,
+        58,
+        54,
+        50,
+        46,
+        42,
+        38,
+        34,
+        30,
+        26,
+        22,
+        18,
+        14,
+        10,
+        6,
+        2,
+        0
+      ],
+      "allPublishedRanksMatch": true,
+      "meanOrSEEnclosureViolations": 0,
+      "peek": []
+    },
+    {
+      "domain": 858,
+      "seedReceipts": 4,
+      "physicalCalls": 339,
+      "initialCalibration": 4,
+      "baseCalls": 1,
+      "pruned": 519,
+      "seEnclosure": [
+        123.23601335332444,
+        394.3364614072081
+      ],
+      "rounds": 85,
+      "unresolvedByRound": [
+        840,
+        762,
+        689,
+        623,
+        569,
+        532,
+        496,
+        451,
+        438,
+        416,
+        403,
+        380,
+        375,
+        370,
+        361,
+        357,
+        347,
+        333,
+        323,
+        317,
+        312,
+        304,
+        295,
+        287,
+        283,
+        279,
+        275,
+        271,
+        259,
+        255,
+        242,
+        238,
+        234,
+        230,
+        224,
+        220,
+        213,
+        209,
+        205,
+        201,
+        195,
+        189,
+        185,
+        179,
+        175,
+        171,
+        165,
+        161,
+        156,
+        150,
+        146,
+        142,
+        138,
+        134,
+        130,
+        122,
+        118,
+        114,
+        110,
+        106,
+        102,
+        98,
+        94,
+        90,
+        85,
+        79,
+        75,
+        71,
+        67,
+        63,
+        58,
+        54,
+        50,
+        46,
+        42,
+        38,
+        34,
+        28,
+        23,
+        19,
+        15,
+        11,
+        7,
+        3,
+        0
+      ],
+      "allPublishedRanksMatch": true,
+      "meanOrSEEnclosureViolations": 0,
+      "peek": []
+    }
+  ],
+  "reportEvidence": [
+    "solve.py",
+    "select_market.py",
+    "four.py",
+    "curve_rule.py",
+    "curve/build.py",
+    "flow/build.py",
+    "rank.mjs",
+    "monotonic.py",
+    "report.py"
+  ],
+  "lastFullHttpOnSameCommit": {
+    "equipment": {
+      "statusAtDeadline": "running",
+      "observedSeconds": 180.12865918399999,
+      "affinity": "0-1",
+      "lastKnownRawAssignments": "6025749912"
+    },
+    "enhanced": {
+      "statusAtDeadline": "running",
+      "observedSeconds": 180.049186963,
+      "affinity": "2-3",
+      "lastKnownRawAssignments": "6025749912"
+    }
+  },
+  "prototypeInputs": {
+    "snapshotArchive": "outputs/auction-live-enhanced-performance",
+    "engine": "SimulationCraft 1210-01, 18428cd",
+    "siteRankingSource": "apps/web/lib/wow/auctionGearExhaustiveEnhancements.ts",
+    "hardware": "Two CPUs for each cold solver process, local shared host. The exhaustive physical controls validate numerical results, and the endpoint on this commit is measured separately."
+  }
+}

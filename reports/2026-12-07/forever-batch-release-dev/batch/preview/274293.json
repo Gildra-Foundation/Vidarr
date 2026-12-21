@@ -1,0 +1,32 @@
+{
+  "noRangedAttacks": true,
+  "unmodeledUtilitySpells": [
+    1293714
+  ],
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "rogue-combat",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 329.20371565394646,
+  "dps": 330.5174928471556,
+  "gain": 1.313777193209145,
+  "standardError": 0.002347058542854648,
+  "changes": {
+    "ranged": 274293
+  },
+  "controlLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "ranged"
+  ]
+}

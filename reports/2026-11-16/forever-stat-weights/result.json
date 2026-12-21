@@ -1,0 +1,57 @@
+{
+  "seed": 42000,
+  "iterations": 2500,
+  "duration": 120,
+  "baseline": 282.75369097682983,
+  "deltas": {
+    "ring": {
+      "mean": 2.361407220250719,
+      "ci95": 0.5014218893797394,
+      "identical": 0
+    },
+    "main": {
+      "mean": 2.361407220250719,
+      "ci95": 0.5014218893797394,
+      "identical": 0
+    },
+    "off": {
+      "mean": 2.361407220250719,
+      "ci95": 0.5014218893797394,
+      "identical": 0
+    },
+    "main_vs_ring": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "identical": 2500
+    },
+    "off_vs_ring": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "identical": 2500
+    },
+    "subclass_only": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "identical": 2500
+    },
+    "agi_on_axe_profile": {
+      "mean": 2.361407220250719,
+      "ci95": 0.5014218893797394,
+      "identical": 0
+    },
+    "hit_0_to_1": {
+      "mean": 1.2740526941820056,
+      "ci95": 0.8401892261590714,
+      "identical": 30
+    },
+    "hit_40_to_41": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "identical": 2500
+    }
+  },
+  "agi_type_interaction": {
+    "mean": 0.0,
+    "ci95": 0.0
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "scope": "Pure allocator only; synthetic identical lots, full exact selection, no native simulation or end-to-end speed claim",
+  "samples": [
+    {
+      "fixture": "16 independent slots",
+      "lotsPerSelectedEffect": 40,
+      "slots": 16,
+      "optionRows": 640,
+      "physicalLots": 640,
+      "callsPerSample": 250,
+      "samplesMs": {
+        "before": [
+          313.952325,
+          314.3239000000001,
+          283.77779699999996,
+          303.4642640000002,
+          299.95366699999977
+        ],
+        "after": [
+          57.581055000000106,
+          67.81073100000003,
+          56.739410000000134,
+          50.70809999999983,
+          54.86984500000017
+        ]
+      },
+      "medianMs": {
+        "before": 303.4642640000002,
+        "after": 56.739410000000134
+      },
+      "mapAllocations": {
+        "before": {
+          "constructed": 1298,
+          "copied": 640
+        },
+        "after": {
+          "constructed": 642,
+          "copied": 0
+        }
+      },
+      "medianReductionPercent": 81.30277046393834
+    },
+    {
+      "fixture": "16 slots: 12 independent + overlapping ring/weapon pairs",
+      "lotsPerSelectedEffect": 40,
+      "slots": 16,
+      "optionRows": 640,
+      "physicalLots": 560,
+      "callsPerSample": 250,
+      "samplesMs": {
+        "before": [
+          310.12962100000004,
+          287.3017930000001,
+          285.9594229999998,
+          306.59707099999923,
+          336.3057549999994
+        ],
+        "after": [
+          118.45140199999969,
+          112.13576700000021,
+          121.8938589999998,
+          123.2202070000003,
+          112.15701199999967
+        ]
+      },
+      "medianMs": {
+        "before": 306.59707099999923,
+        "after": 118.45140199999969
+      },
+      "mapAllocations": {
+        "before": {
+          "constructed": 1136,
+          "copied": 560
+        },
+        "after": {
+          "constructed": 644,
+          "copied": 80
+        }
+      },
+      "medianReductionPercent": 61.365775082698036
+    },
+    {
+      "fixture": "16 slots: 12 independent + overlapping ring/weapon pairs",
+      "lotsPerSelectedEffect": 2,
+      "slots": 16,
+      "optionRows": 32,
+      "physicalLots": 28,
+      "callsPerSample": 250,
+      "samplesMs": {
+        "before": [
+          44.426212999999734,
+          17.75579099999959,
+          19.710887000000184,
+          16.462790999999925,
+          15.685962999999902
+        ],
+        "after": [
+          37.08769299999949,
+          36.53550600000017,
+          7.591354000000138,
+          7.228033000000323,
+          6.877598999999464
+        ]
+      },
+      "medianMs": {
+        "before": 17.75579099999959,
+        "after": 7.591354000000138
+      },
+      "mapAllocations": {
+        "before": {
+          "constructed": 72,
+          "copied": 28
+        },
+        "after": {
+          "constructed": 36,
+          "copied": 4
+        }
+      },
+      "medianReductionPercent": 57.24575717296789
+    }
+  ],
+  "baseRevision": "b38b679f8bae9e60858490c8f0ba4a15d381265e",
+  "sourcesSHA256": {
+    "apps/web/lib/wow/auctionGearEffects.ts": "b9edfc223ffb49459d89d77f4ca7ec9a687419ac4f199e58908c056d9e1300e1",
+    "apps/web/tests/auction/performance/effect-allocation.test.mjs": "d251e1c558eb22969160f46bc179f8af0a8bc52f31f406eeda2f827d9cc753c7"
+  },
+  "beforeSourceSHA256": "9873d406f8ac1b0ef3571ad43f18ab0e973480db68579f962ad947cb87628dbc",
+  "functionalChecks": {
+    "frozenDifferentialRandomCases": 720,
+    "independentExhaustiveCases": 100,
+    "allocatorTests": 7,
+    "focusedAllocatorAndPlannerChecksPassed": 14,
+    "optionalBenchmarkChecksPassed": 1,
+    "typecheck": "passed",
+    "targetedLint": "passed; existing Next pages-directory configuration notice only"
+  },
+  "limitations": [
+    "Synthetic pure-function benchmark; no live production market, auth, native engine or HTTP requests.",
+    "Before and after used identical full slot/lot scope and budget. No search truncation or native precision change.",
+    "Shared host timings vary; five paired samples alternate execution order after warmup. No end-to-end auction speedup is claimed.",
+    "Each selected effect has 40 duplicate lots in the large fixtures; the smaller fixture has two per effect."
+  ]
+}

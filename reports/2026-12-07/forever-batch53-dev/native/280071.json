@@ -1,0 +1,15 @@
+{
+  "spec": "hunter-marksmanship",
+  "id": 280071,
+  "slot": "trinket2",
+  "item": "8378a2fa2a11eac5949d8fcacc8160dec711a3a782e8dfa29d6c8e63a716ad5f",
+  "row": "8c38470a3b0adc5d87b07ee2f7967160e1e4b9f5d90cc0dc8001c57dd5b0ceab",
+  "trial": "2ca094cee92095347e20c7e3a7c53a81b8ee3023f9ae0980ec7a4619610a3d92",
+  "after": "9c8f02e096ae535f09a849869c392930520944e3459c4d0b59448441c98829d9",
+  "restored": "9c8f02e096ae535f09a849869c392930520944e3459c4d0b59448441c98829d9",
+  "observed": "9c8f02e096ae535f09a849869c392930520944e3459c4d0b59448441c98829d9",
+  "weak": null,
+  "starts": 750,
+  "attempts": 0,
+  "dps": 276.1938419231557
+}

@@ -1,0 +1,4498 @@
+{
+  "revision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "sources": {
+    "sim/core/spelldata/spells_auto_gen.go": "5015f62de0d819803b7144b04f8810180cdfb82a824a3a2e2e5f91fc315c509a",
+    "sim/core/dbcenums/mechanics.go": "05c77fe06f2ad8bf2b223e9df744168ca5a74dd1c48325b12d9be94102e700fa"
+  },
+  "total": 205,
+  "registry": {
+    "Обработчик не зарегистрирован": 99,
+    "Есть обработчик": 86,
+    "Нет записей itemEffects": 20
+  },
+  "unregistered": {
+    "mechanic-aura": 14,
+    "on-use": 19,
+    "movement-or-stealth": 6,
+    "other": 58,
+    "multiple": 2
+  },
+  "items": [
+    {
+      "id": 1155,
+      "name": "Rod of the Sleepwalker",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292652,
+          "name": "Resist Sleep 05 (1292652)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 5.0,
+              "mechanic": "MECHANIC_SLEEP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1447,
+      "name": "Ring of Saviors",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18826,
+          "name": "Savior's Sacrifice (18826)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ARMOR_NO_MODS",
+              "points": 300.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2280,
+      "name": "Kam's Walking Stick",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292546,
+          "name": "Reduce Mechanic Duration - Snare/Root 10 (1292546)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MECHANIC_DURATION_MOD",
+              "points": -10.0,
+              "mechanic": "MECHANIC_SNARE"
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MECHANIC_DURATION_MOD",
+              "points": -10.0,
+              "mechanic": "MECHANIC_ROOT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3078,
+      "name": "Naga Heartpiercer",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292647,
+          "name": "Pierce Heart (1292647)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 42.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3456,
+      "name": "Dog Whistle",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 9515,
+          "name": "Summon Tracking Hound (9515)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        },
+        {
+          "id": 1293501,
+          "name": "Summon Tracking Hound (1293501)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3748,
+      "name": "Feline Mantle",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "movement-or-stealth",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292150,
+          "name": "Safe Fall 05 (1292150)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_SAFE_FALL",
+              "points": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5192,
+      "name": "Thief's Blade",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291987,
+          "name": "Improved Pick Pocket and Distract 01 (1291987)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_PCT_MODIFIER",
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5197,
+      "name": "Cookie's Tenderizer",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292008,
+          "name": "Tenderized (1292008)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_TAKEN",
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5198,
+      "name": "Cookie's Stirring Rod",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1322312,
+          "name": "Cookie's Stirring Rod (1322312)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5199,
+      "name": "Smelting Pants",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291915,
+          "name": "Improved Smelting 01 (1291915)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5443,
+      "name": "Gold-plated Buckler",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291908,
+          "name": "Gold-plated (1291906)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_TAKEN",
+              "points": -15.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6220,
+      "name": "Meteor Shard",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292152,
+          "name": "Firebolt (1292152)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 42.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6319,
+      "name": "Girdle of the Blindwatcher",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "movement-or-stealth",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292149,
+          "name": "Stealth Detection 05 (1292149)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STEALTH_DETECT",
+              "points": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6321,
+      "name": "Silverlaine's Family Seal",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292121,
+          "name": "Lord of Shadowfang Keep (1292121)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_SPEED_ALWAYS",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6323,
+      "name": "Baron's Scepter",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292142,
+          "name": "Benevolence (1292142)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AREA_AURA_PARTY",
+              "aura": "A_MOD_HEALTH_REGEN_IN_COMBAT",
+              "points": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6469,
+      "name": "Venomstrike",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 29653,
+          "name": "Venom Shot (29653)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 28.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6472,
+      "name": "Stinging Viper",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291663,
+          "name": "Poison (1291663)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6629,
+      "name": "Sporid Cape",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291698,
+          "name": "Toxic Sporidium (1291698)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DAMAGE_SHIELD",
+              "points": 1.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6681,
+      "name": "Thornspike",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293183,
+          "name": "Thornspike (1293183)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 45.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6693,
+      "name": "Agamaggan's Clutch",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293199,
+          "name": "Agamaggan's Clutch (1293199)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_SPEED_ALWAYS",
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6904,
+      "name": "Bite of Serra'kis",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 8313,
+          "name": "Poison (8313)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 14.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6907,
+      "name": "Tortoise Armor",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292692,
+          "name": "Spell Damage Reduction 05 (1292692)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_TAKEN",
+              "points": -5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6909,
+      "name": "Strike of the Hydra",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292657,
+          "name": "Corrosive Poison (1292657)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 7.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ARMOR_NO_MODS",
+              "points": -50.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7682,
+      "name": "Torturing Poker",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293433,
+          "name": "Torture (1293433)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7710,
+      "name": "Loksey's Training Stick",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293482,
+          "name": "Tough Love (1293482)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 91.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7717,
+      "name": "Ravager",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 9632,
+          "name": "Bladestorm (9632)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_TRIGGER_SPELL",
+              "points": 0.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DECREASE_SPEED",
+              "points": 80.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7720,
+      "name": "Whitemane's Chapeau",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293540,
+          "name": "Improved Revival (1293540)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 20.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7726,
+      "name": "Aegis of the Scarlet Commander",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293539,
+          "name": "Scarlet Retribution (1293539)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PROC_TRIGGER_DAMAGE",
+              "points": 14.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9379,
+      "name": "Sang'thraze the Deflector",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294243,
+          "name": "Deflecting (1294243)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_PARRY_PERCENT",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9394,
+      "name": "Horned Viking Helmet",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 22641,
+          "name": "Reckless Charge (22641)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_CHARGE",
+              "aura": null,
+              "points": 0.0
+            },
+            {
+              "type": "E_TRIGGER_SPELL",
+              "aura": null,
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9404,
+      "name": "Olaf's All Purpose Shield",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 12438,
+          "name": "Slow Fall (12438)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_FEATHER_FALL",
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9412,
+      "name": "Galgann's Fireblaster",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 29644,
+          "name": "Fire Blast (29644)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 28.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9414,
+      "name": "Oilskin Leggings",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 9418,
+      "name": "Stoneslayer",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 12731,
+          "name": "Strength of Stone (12731)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 196.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9419,
+      "name": "Galgann's Firehammer",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18083,
+          "name": "Firebolt (1293980)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 77.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9446,
+      "name": "Electrocutioner Leg",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292851,
+          "name": "Lightning Bolt (1292851)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 28.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9449,
+      "name": "Manual Crowd Pummeler",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 13494,
+          "name": "Haste (13494)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MELEE_HASTE_3",
+              "points": 50.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9452,
+      "name": "Hydrocane",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "movement-or-stealth",
+      "setId": null,
+      "effects": [
+        {
+          "id": 11789,
+          "name": "Water Breathing (11789)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_WATER_BREATHING",
+              "points": 50.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9453,
+      "name": "Toxic Revenger",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 11790,
+          "name": "Poison Cloud (11790)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 14.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9458,
+      "name": "Thermaplugg's Central Core",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292879,
+          "name": "Lightning Bolt (1292880)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 93.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9467,
+      "name": "Gahz'rilla Fang",
+      "registry": "Есть обработчик",
+      "group": "multiple",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294477,
+          "name": "Static Electricity (1294477)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 2.0
+            }
+          ]
+        },
+        {
+          "id": 3742,
+          "name": "Gahz'rilla Fang (3742)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 84.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9475,
+      "name": "Diabolic Skiver",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18206,
+          "name": "Fatal Wound (18206)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 174.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 50.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9477,
+      "name": "The Chief's Enforcer",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294339,
+          "name": "Farraki Enforcement (1294339)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 294.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9478,
+      "name": "Ripsaw",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292573,
+          "name": "Wound (1292573)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 70.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9492,
+      "name": "Electromagnetic Gigaflux Reactivator",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 11826,
+          "name": "Electromagnetic Gigaflux Reactivator (11826)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 1.0
+            },
+            {
+              "type": "E_TRIGGER_SPELL",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9639,
+      "name": "The Hand of Antu'sul",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 13532,
+          "name": "Thunder Clap (13532)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 42.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MELEE_HASTE_3",
+              "points": -11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10758,
+      "name": "X'caliboar",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293787,
+          "name": "Holy Cleaver (1293787)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 42.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10760,
+      "name": "Swine Fists",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293782,
+          "name": "Swine Fists (1293783)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10761,
+      "name": "Coldrage Dagger",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293790,
+          "name": "Frostbolt (1293790)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DECREASE_SPEED",
+              "points": -50.0
+            },
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 42.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10772,
+      "name": "Glutton's Cleaver",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18075,
+          "name": "Rend (18075)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10776,
+      "name": "Silky Spider Cape",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293819,
+          "name": "Reduce Mechanic Duration - Snare/Root 07 (1293819)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MECHANIC_DURATION_MOD",
+              "points": -7.0,
+              "mechanic": "MECHANIC_SNARE"
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MECHANIC_DURATION_MOD",
+              "points": -7.0,
+              "mechanic": "MECHANIC_ROOT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10797,
+      "name": "Firebreather",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16413,
+          "name": "Fireball (16413)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 77.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10803,
+      "name": "Blade of the Wretched",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18088,
+          "name": "Corruption (18088)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 30.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10804,
+      "name": "Fist of the Damned",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18084,
+          "name": "Drain Life (18084)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_HEALTH_LEECH",
+              "aura": null,
+              "points": 56.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10805,
+      "name": "Eater of the Dead",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1299869,
+          "name": "Corpse Eater (1299869)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_HEALTH_LEECH",
+              "aura": null,
+              "points": 21.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10837,
+      "name": "Tooth of Eranikus",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300001,
+          "name": "Resist Sleep 03 (1300001)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 3.0,
+              "mechanic": "MECHANIC_SLEEP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10844,
+      "name": "Spire of Hakkar",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1299943,
+          "name": "Blood Siphon (1299948)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_LEECH",
+              "points": 28.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10847,
+      "name": "Dragon's Call",
+      "registry": "Есть обработчик",
+      "group": "multiple",
+      "setId": null,
+      "effects": [
+        {
+          "id": 13049,
+          "name": "Dragon's Call (13049)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        },
+        {
+          "id": 1318108,
+          "name": "Dragon's Call (1318108)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11086,
+      "name": "Jang'thraze the Protector",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 11657,
+          "name": "Jang'thraze (11657)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_SCHOOL_ABSORB",
+              "points": 84.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11121,
+      "name": "Darkwater Talwar",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16408,
+          "name": "Shadow Bolt (16408)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 28.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11625,
+      "name": "Enthralled Sphere",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300754,
+          "name": "Enthralled Sphere (1300754)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_CHARM",
+              "points": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11635,
+      "name": "Hookfang Shanker",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 13526,
+          "name": "Corrosive Poison (13526)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 13.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ARMOR_NO_MODS",
+              "points": -50.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11669,
+      "name": "Naglering",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15438,
+          "name": "Thorns (15438)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DAMAGE_SHIELD",
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11684,
+      "name": "Ironfoe",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15494,
+          "name": "Fury of Forgewright (1301046)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_ADD_EXTRA_ATTACKS",
+              "aura": null,
+              "points": 2.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_LANGUAGE",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11702,
+      "name": "Grizzle's Skinner",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300763,
+          "name": "Skinning (1300763)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11726,
+      "name": "Savage Gladiator Chain",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": 1,
+      "effects": [
+        {
+          "id": 1292574,
+          "name": "Resist Fear 04 (1292574)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 4.0,
+              "mechanic": "MECHANIC_FEAR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11744,
+      "name": "Bloodfist",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16433,
+          "name": "Wound (16433)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 35.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11750,
+      "name": "Kindling Stave",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300782,
+          "name": "Ignition (1300781)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 70.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11803,
+      "name": "Force of Magma",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18086,
+          "name": "Firebolt (18086)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 182.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11808,
+      "name": "Circle of Flame",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17447,
+          "name": "Circle of Flame (17447)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_ENERGIZE",
+              "points": 79.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 79.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11809,
+      "name": "Flame Wrath",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16559,
+          "name": "Flame Wrath (16559)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 154.0
+            },
+            {
+              "type": "E_TRIGGER_SPELL",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11810,
+      "name": "Force of Will",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15595,
+          "name": "Force of Will (15594)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_TAKEN",
+              "points": -51.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11815,
+      "name": "Hand of Justice",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15601,
+          "name": "Hand of Justice (15600)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_ADD_EXTRA_ATTACKS",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11816,
+      "name": "Angerforge's Battle Axe",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300783,
+          "name": "Slaughter (1300783)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 109.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11817,
+      "name": "Lord General's Sword",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15602,
+          "name": "Lord General's Sword (15602)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ATTACK_POWER",
+              "points": 84.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_RANGED_ATTACK_POWER",
+              "points": 84.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11819,
+      "name": "Second Wind",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15604,
+          "name": "Second Wind (15604)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_ENERGIZE",
+              "points": 63.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11832,
+      "name": "Burst of Knowledge",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15646,
+          "name": "Burst of Knowledge (15646)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_POWER_COST_SCHOOL",
+              "points": -150.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12243,
+      "name": "Smoldering Claw",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 15662,
+          "name": "Fireball (15662)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 171.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12463,
+      "name": "Drakefang Butcher",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 14118,
+          "name": "Rend (14118)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 23.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12556,
+      "name": "High Priestess Boots",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300925,
+          "name": "Resist Charm 10 (1300925)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 10.0,
+              "mechanic": "MECHANIC_CHARM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12582,
+      "name": "Keris of Zul'Serak",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16528,
+          "name": "Numbing Pain (16528)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 10.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MELEE_HASTE_3",
+              "points": -11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12583,
+      "name": "Blackhand Doomsaw",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16549,
+          "name": "Fatal Wound (16549)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 448.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 50.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12590,
+      "name": "Felstriker",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16551,
+          "name": "Felstriker (16551)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_CRIT_PCT",
+              "points": 100.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_HIT_CHANCE",
+              "points": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12592,
+      "name": "Blackblade of Shahram",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 16602,
+          "name": "Shahram (16602)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12939,
+      "name": "Dal'Rend's Tribal Guardian",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": 41,
+      "effects": []
+    },
+    {
+      "id": 12940,
+      "name": "Dal'Rend's Sacred Charge",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": 41,
+      "effects": []
+    },
+    {
+      "id": 12969,
+      "name": "Seeping Willow",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17196,
+          "name": "Seeping Willow (17196)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 51.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12992,
+      "name": "Searing Blade",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1299850,
+          "name": "Fireball (1299850)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 80.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13143,
+      "name": "Mark of the Dragon Lord",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17252,
+          "name": "Mark of the Dragon Lord (17252)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_SCHOOL_ABSORB",
+              "points": 500.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_ENERGIZE",
+              "points": 22.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13163,
+      "name": "Relentless Scythe",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 13164,
+      "name": "Heart of the Scale",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17275,
+          "name": "Heart of the Scale (17275)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DAMAGE_SHIELD",
+              "points": 20.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_RESISTANCE",
+              "points": 20.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13183,
+      "name": "Venomspitter",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": 65,
+      "effects": [
+        {
+          "id": 18203,
+          "name": "Poison (18203)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13213,
+      "name": "Smolderweb's Eye",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1308917,
+          "name": "Mother's Watch (1308917)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_DISPEL_MECHANIC",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13255,
+      "name": "Trueaim Gauntlets",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 13348,
+      "name": "Demonshear",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17483,
+          "name": "Shadow Bolt (17483)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 150.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 34.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13353,
+      "name": "Book of the Dead",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17490,
+          "name": "Summon Skeleton (17490)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        },
+        {
+          "id": 1298517,
+          "name": "Book of the Dead (1298517)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13361,
+      "name": "Skullforge Reaver",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17484,
+          "name": "Skullforge Brand (17484)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 21.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_HEAL",
+              "points": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13375,
+      "name": "Crest of Retribution",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17496,
+          "name": "Crest of Retribution (17495)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 22.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13382,
+      "name": "Cannonball Runner",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 6251,
+          "name": "Summon Scarlet Cannon (6251)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            },
+            {
+              "type": null,
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        },
+        {
+          "id": 1300668,
+          "name": "Summon Scarlet Cannon (1300668)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13385,
+      "name": "Tome of Knowledge",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "movement-or-stealth",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293068,
+          "name": "Stealth 05 (1293068)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STEALTH_LEVEL",
+              "points": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13393,
+      "name": "Malown's Slam",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17500,
+          "name": "Malown's Slam (17500)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STUN",
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13408,
+      "name": "Soul Breaker",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17506,
+          "name": "Soul Breaker (17506)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 10.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_MANA_LEECH",
+              "points": 10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13505,
+      "name": "Runeblade of Baron Rivendare",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 17625,
+          "name": "Unholy Aura (17625)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_HEAL",
+              "points": 60.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_INCREASE_SPEED",
+              "points": 8.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13515,
+      "name": "Ramstein's Lightning Bolts",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1299443,
+          "name": "Ramstein's Lightning Bolts (1299443)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STUN",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13937,
+      "name": "Headmaster's Charge",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18264,
+          "name": "Headmaster's Charge (18264)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AREA_AURA_PARTY",
+              "aura": "A_MOD_STAT",
+              "points": 20.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13953,
+      "name": "Silent Fang",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293654,
+          "name": "Silence (1293654)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_SILENCE",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13955,
+      "name": "Stoneform Shoulders",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1298231,
+          "name": "Stoneform Shoulders (1298230)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_TAKEN",
+              "points": -60.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13983,
+      "name": "Gravestone War Axe",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18289,
+          "name": "Creeping Mold (18289)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 42.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14024,
+      "name": "Frightalon",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 19755,
+          "name": "Frightalon (19755)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MECHANIC_DURATION_MOD",
+              "points": 25.0,
+              "mechanic": "MECHANIC_FEAR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14145,
+      "name": "Cursed Felblade",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18381,
+          "name": "Cripple (18381)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ATTACK_POWER",
+              "points": -24.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_RANGED_ATTACK_POWER",
+              "points": -24.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14531,
+      "name": "Frightskull Shaft",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18633,
+          "name": "Weakening Disease (18633)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 15.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ATTACK_POWER",
+              "points": -92.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14541,
+      "name": "Barovian Family Sword",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 18652,
+          "name": "Siphon Health (18652)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 49.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14576,
+      "name": "Ebon Hilt of Marduk",
+      "registry": "Есть обработчик",
+      "group": "multiple",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1298501,
+          "name": "Decrease Threat All 01 (1298501)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_THREAT",
+              "points": -1.0
+            }
+          ]
+        },
+        {
+          "id": 18656,
+          "name": "Corruption (18656)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 28.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15964,
+      "name": "Silksand Star",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 17730,
+      "name": "Gatorbite Axe",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 21949,
+          "name": "Rend (21949)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 30.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17738,
+      "name": "Claw of Celebras",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 21952,
+          "name": "Poison (21952)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 13.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17739,
+      "name": "Grovekeeper's Drape",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294786,
+          "name": "Resist Charm 05 (1294786)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 5.0,
+              "mechanic": "MECHANIC_CHARM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17744,
+      "name": "Heart of Noxxion",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294777,
+          "name": "Reduce Dispel Type Duration - Poison 10 (1294777)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_AURA_DURATION_BY_DISPEL",
+              "points": -10.0
+            }
+          ]
+        },
+        {
+          "id": 21954,
+          "name": "Dispel Poison (21954)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_DISPEL",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17752,
+      "name": "Satyr's Lash",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292155,
+          "name": "Shadow Bolt (1292155)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 70.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17754,
+      "name": "Infernal Trickster Leggings",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 17766,
+      "name": "Princess Theradras' Scepter",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 21961,
+          "name": "Wound (21961)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 168.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ARMOR_NO_MODS",
+              "points": -100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17780,
+      "name": "Blade of Eternal Darkness",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 27860,
+          "name": "Engulfing Shadows (21978)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 112.0
+            },
+            {
+              "type": "E_ENERGIZE",
+              "aura": null,
+              "points": 104.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17943,
+      "name": "Fist of Stone",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294794,
+          "name": "Fist of Stone (1294794)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18082,
+      "name": "Zum'rah's Vexing Cane",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294258,
+          "name": "Ward of Zum'rah (1294255)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18308,
+      "name": "Clever Hat",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1298505,
+          "name": "Decrease Threat All 04 (1298505)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_THREAT",
+              "points": -4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18313,
+      "name": "Helm of Awareness",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "movement-or-stealth",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292149,
+          "name": "Stealth Detection 05 (1292149)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STEALTH_DETECT",
+              "points": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18321,
+      "name": "Energetic Rod",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302191,
+          "name": "Demonic Energy (1302190)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_ENERGIZE",
+              "aura": null,
+              "points": 48.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18324,
+      "name": "Waveslicer",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302166,
+          "name": "Waveslicer (1302166)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 70.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18326,
+      "name": "Razor Gauntlets",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302193,
+          "name": "Razor Gauntlets (1302193)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DAMAGE_SHIELD",
+              "points": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18345,
+      "name": "Murmuring Ring",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 19786,
+          "name": "Resist Silence 07 (19786)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 7.0,
+              "mechanic": "MECHANIC_SILENCE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18351,
+      "name": "Magically Sealed Bracers",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292692,
+          "name": "Spell Damage Reduction 05 (1292692)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_TAKEN",
+              "points": -5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18353,
+      "name": "Stoneflower Staff",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 18354,
+      "name": "Pimgib's Collar",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 22855,
+          "name": "Pimgib's Collar (22855)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_TRIGGER_SPELL",
+              "points": 9.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18370,
+      "name": "Vigilance Charm",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302264,
+          "name": "Vigilant (1302264)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DODGE_PERCENT",
+              "points": 20.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18371,
+      "name": "Mindtap Talisman",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302205,
+          "name": "Mindtap (1302205)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_ENERGIZE",
+              "points": 125.0
+            },
+            {
+              "type": "E_TRIGGER_SPELL",
+              "aura": null,
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18383,
+      "name": "Force Imbued Gauntlets",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302247,
+          "name": "Force Imbued (1302248)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18388,
+      "name": "Stoneshatter",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302279,
+          "name": "Stoneshatter (1302279)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 49.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18392,
+      "name": "Distracting Dagger",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 18396,
+      "name": "Mind Carver",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302342,
+          "name": "Carved Mind (1302341)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_CASTING_SPEED_NOT_STACK",
+              "points": -10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18425,
+      "name": "Kreeg's Mug",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302346,
+          "name": "Resist Fear 10 (1302346)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 10.0,
+              "mechanic": "MECHANIC_FEAR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18463,
+      "name": "Ogre Pocket Knife",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302345,
+          "name": "Improved Pick Pocket and Distract 02 (1302345)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_PCT_MODIFIER",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18505,
+      "name": "Mugger's Belt",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 18722,
+      "name": "Death Grips",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 7219,
+          "name": "Immune to Disarm (7219)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MECHANIC_IMMUNITY",
+              "points": 0.0,
+              "mechanic": "MECHANIC_DISARM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18755,
+      "name": "Xorothian Firestick",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302343,
+          "name": "Xorothian Fire (1302343)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 14.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22207,
+      "name": "Sash of the Grand Hunt",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 22257,
+      "name": "Bloodclot Band",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1300755,
+          "name": "Resist Bleed 10 (1300755)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 10.0,
+              "mechanic": "MECHANIC_BLEED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22268,
+      "name": "Draconic Infused Emblem",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1318930,
+          "name": "Draconic Infused Emblem (1318931)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_DONE",
+              "points": 35.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_HEALING_DONE",
+              "points": 35.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_FLAT_SPELL_DAMAGE_VERSUS",
+              "points": 35.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22302,
+      "name": "Ironweave Cowl",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": 520,
+      "effects": []
+    },
+    {
+      "id": 22303,
+      "name": "Ironweave Pants",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": 520,
+      "effects": []
+    },
+    {
+      "id": 22311,
+      "name": "Ironweave Boots",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": 520,
+      "effects": []
+    },
+    {
+      "id": 22313,
+      "name": "Ironweave Bracers",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": 520,
+      "effects": []
+    },
+    {
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 27655,
+          "name": "Flame Lash (27656)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 140.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22332,
+      "name": "Blade of Necromancy",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302109,
+          "name": "Necromancy (1302108)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SUMMON",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22395,
+      "name": "Totem of Rage",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 27859,
+          "name": "Increased Shock Damage (27859)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_PCT_MODIFIER",
+              "points": 2.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_PCT_MODIFIER",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22397,
+      "name": "Idol of Ferocity",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 27851,
+          "name": "Reduced Claw and Rake Cost (27851)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_FLAT_MODIFIER",
+              "points": -2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22400,
+      "name": "Libram of Truth",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 27850,
+          "name": "Purify and Cleanse Cost Reduced (27850)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_PCT_MODIFIER",
+              "points": -10.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23198,
+      "name": "Idol of Brutality",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 28855,
+          "name": "Reduced Maul and Swipe Cost (28855)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_ADD_FLAT_MODIFIER",
+              "points": -20.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23201,
+      "name": "Libram of Divinity",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1302540,
+          "name": "Libram of Divinity (28853)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_HEAL",
+              "aura": null,
+              "points": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 272999,
+      "name": "Barbaric Crossbow",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291551,
+          "name": "Wound (1291551)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 14.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273003,
+      "name": "Searing Dagger",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291570,
+          "name": "Sear (1291568)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273041,
+      "name": "Slitherwrap Girdle",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292706,
+          "name": "Mana Drain (1292706)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273044,
+      "name": "Violet Sorcerer's Robes",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": 2134,
+      "effects": [
+        {
+          "id": 12685,
+          "name": "Fade (1292765)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_TOTAL_THREAT",
+              "points": -275.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273046,
+      "name": "Guardian's Dualblade",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293345,
+          "name": "Guardian's Durability (1293342)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ARMOR_NO_MODS",
+              "points": 1080.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273084,
+      "name": "Cloak of Hermitic Bliss",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "multiple",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291748,
+          "name": "-25% Movement Speed (1291748)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DECREASE_SPEED",
+              "points": -25.0
+            }
+          ]
+        },
+        {
+          "id": 1291749,
+          "name": "Swimming Speed 33% (1291749)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 33.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_INCREASE_SWIM_SPEED",
+              "points": 78.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273089,
+      "name": "Slither Cord",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291758,
+          "name": "Escape Root (1291758)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_DISPEL_MECHANIC",
+              "aura": null,
+              "points": 99.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273137,
+      "name": "Skum's Bucket",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1291782,
+          "name": "Skum's Bucket (1291782)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_POWER_REGEN",
+              "points": 174.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273293,
+      "name": "Bandsaw Wristbands",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292039,
+          "name": "Spikes (1292039)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PROC_TRIGGER_DAMAGE",
+              "points": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273457,
+      "name": "Sorcerer Collar",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292222,
+          "name": "Resist Silence 04 (1292222)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 4.0,
+              "mechanic": "MECHANIC_SILENCE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273643,
+      "name": "Worgenbane Talisman",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292252,
+          "name": "Worgenbane (1292252)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STUN",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273645,
+      "name": "Blindwatcher's Sight",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "mechanic-aura",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292268,
+          "name": "Resist Disorient 07 (1292268)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 7.0,
+              "mechanic": "MECHANIC_DISORIENTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273817,
+      "name": "Graverobber's Shovel",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292560,
+          "name": "Dig (1292560)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_CREATE_ITEM",
+              "aura": null,
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273819,
+      "name": "Boneslicer",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292573,
+          "name": "Wound (1292573)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 70.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273820,
+      "name": "Nightskulker Ring",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "multiple",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292574,
+          "name": "Resist Fear 04 (1292574)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_MECHANIC_RESISTANCE",
+              "points": 4.0,
+              "mechanic": "MECHANIC_FEAR"
+            }
+          ]
+        },
+        {
+          "id": 1292575,
+          "name": "Nightskulker (1292575)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_SPEED_ALWAYS",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273824,
+      "name": "Defias Jailbreakers",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292581,
+          "name": "Lockpicking 04 (1292581)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_SKILL",
+              "points": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273827,
+      "name": "Debt Collector",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292598,
+          "name": "Debt Collection (1292594)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_HEALTH_REGEN_IN_COMBAT",
+              "points": 6.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_POWER_REGEN",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273839,
+      "name": "Spiked Shell Band",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292670,
+          "name": "Spiked Shell (1292670)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DAMAGE_SHIELD",
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273840,
+      "name": "Cursed Murloc Eye",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292675,
+          "name": "Cursed Murloc Eye (1292674)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273841,
+      "name": "Twilight Maul",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292679,
+          "name": "Lightning Bolt (1292679)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 70.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 273842,
+      "name": "Treacherous Treads",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1292683,
+          "name": "Increase Threat All 01 (1292683)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_THREAT",
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274042,
+      "name": "Skullduggery Belt",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "movement-or-stealth",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293068,
+          "name": "Stealth 05 (1293068)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STEALTH_LEVEL",
+              "points": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274152,
+      "name": "Roogug's Severed Head",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293306,
+          "name": "Grim Fetish (1293306)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STUN",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274159,
+      "name": "Thorncursed Grips",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293333,
+          "name": "Thorncurse (1293331)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 2.0
+            },
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274290,
+      "name": "Painwalker Buckler",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293700,
+          "name": "Painwalker Buckler (1293701)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_POWER_REGEN",
+              "points": 12.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274292,
+      "name": "Houndmaster Boomerang",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 274293,
+      "name": "Spellsever Crossbow",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1293714,
+          "name": "Spellsever (1293714)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 36.0
+            },
+            {
+              "type": "E_INTERRUPT_CAST",
+              "aura": null,
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274425,
+      "name": "White Obsidian Wand",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294058,
+          "name": "White Obsidian (1294055)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_POWER_COST_SCHOOL",
+              "points": -24.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274430,
+      "name": "Rock Sentinel Slicer",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294065,
+          "name": "Rock Sentinel (1294064)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_ARMOR_NO_MODS",
+              "points": 300.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274484,
+      "name": "Axe of Inevitable Ruin",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294226,
+          "name": "Wound (1294226)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 168.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274603,
+      "name": "Dreadfrost Saber",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294940,
+          "name": "Dreadfrost Saber (1294939)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274608,
+      "name": "Maw of Min'loth",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1295065,
+          "name": "Fatal Bite (1295064)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_HEALTH_LEECH",
+              "aura": null,
+              "points": 40.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274609,
+      "name": "Serpentbane Crown",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1295039,
+          "name": "Serpentbane (1295039)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 100.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DAMAGE",
+              "points": 45.0
+            },
+            {
+              "type": null,
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274641,
+      "name": "Theka's Last Breath",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294617,
+          "name": "Theka's Last Breath (1294617)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DECREASE_SPEED",
+              "points": 45.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_TRANSFORM",
+              "points": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 274651,
+      "name": "Zealot Plate",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1294666,
+          "name": "Zealotry (1294668)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_ENERGIZE",
+              "aura": null,
+              "points": 88.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 276419,
+      "name": "Lightcrest Hammer",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1299631,
+          "name": "Smite (1299631)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_SCHOOL_DAMAGE",
+              "aura": null,
+              "points": 105.0
+            },
+            {
+              "type": "E_DUMMY",
+              "aura": null,
+              "points": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 276742,
+      "name": "Girdle of Extracted Answers",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1308777,
+          "name": "Shield Spike (1308777)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PROC_TRIGGER_DAMAGE",
+              "points": 25.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 276743,
+      "name": "Fingerbreaker Stamp",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1314784,
+          "name": "Fingerbreaker Stamp (1314784)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_PERIODIC_DUMMY",
+              "points": 38.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 280016,
+      "name": "Spiderchitin Wrap",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 280026,
+      "name": "Albinofur Grips",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 280032,
+      "name": "Bolt's Charged Eyeball",
+      "registry": "Есть обработчик",
+      "group": "other",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1311505,
+          "name": "Grounded Electroshocks (1311505)",
+          "onUse": false,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 0.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_DUMMY",
+              "points": 3.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 280059,
+      "name": "Tuskblade Halberd",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 280060,
+      "name": "Lucky Shovelnose Tuft",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1315844,
+          "name": "Lucky Shovelnose Snout (1315844)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DODGE_PERCENT",
+              "points": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1315849,
+          "name": "Behemoth Bone (1315849)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_HEAL",
+              "aura": null,
+              "points": 505.0
+            },
+            {
+              "type": "E_TRIGGER_SPELL_WITH_VALUE",
+              "aura": null,
+              "points": 505.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 280068,
+      "name": "Bloody Claws of Attack",
+      "registry": "Нет записей itemEffects",
+      "group": "no-item-effects",
+      "setId": null,
+      "effects": []
+    },
+    {
+      "id": 280071,
+      "name": "Flamebreak Talisman",
+      "registry": "Есть обработчик",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1315878,
+          "name": "Flamebreak Talisman (1315878)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STAT",
+              "points": 33.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_STAT",
+              "points": 33.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 280074,
+      "name": "Scalding Flamehoof",
+      "registry": "Обработчик не зарегистрирован",
+      "group": "on-use",
+      "setId": null,
+      "effects": [
+        {
+          "id": 1309551,
+          "name": "Scalding Flamehoof (1309551)",
+          "onUse": true,
+          "rows": [
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_DAMAGE_PERCENT_TAKEN",
+              "points": 14.0
+            },
+            {
+              "type": "E_APPLY_AURA",
+              "aura": "A_MOD_SPEED_ALWAYS",
+              "points": 14.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "profile": "[redacted]",
+    "kind": "quick",
+    "files": {
+      "baseline": "pipeline-baseline-delivery-native1000.json",
+      "final": "pipeline-current-delivery-final-native1000.json"
+    },
+    "exactEqualityFields": [
+      "firstServerCandidate",
+      "nativeCalls",
+      "verifiedItems",
+      "offeredItems",
+      "exhaustiveComplete",
+      "finalItems",
+      "selectedItems",
+      "workerRequestPrecision"
+    ],
+    "baseline": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+        "client": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760"
+      },
+      "postToDoneMs": 22405.676480000002,
+      "postToFirstComparisonMs": 2572.7439500000037,
+      "getCount": 28,
+      "postCount": 4,
+      "rawResponseBytes": 357817,
+      "encodedResponseBytes": 357817,
+      "changedGets": 12,
+      "emptyGets": 16,
+      "completedTailSumMs": 4903.085759000001,
+      "interJobGapSumMs": 3919.8796890000012,
+      "clientDispatchSumMs": 1.0461269999941578
+    },
+    "final": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+        "client": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9"
+      },
+      "postToDoneMs": 17522.905214000006,
+      "postToFirstComparisonMs": 2123.8115860000034,
+      "getCount": 21,
+      "postCount": 4,
+      "rawResponseBytes": 292140,
+      "encodedResponseBytes": 292140,
+      "changedGets": 21,
+      "emptyGets": 0,
+      "completedTailSumMs": 49.02834199999779,
+      "interJobGapSumMs": 43.194213999995554,
+      "clientDispatchSumMs": 1.1621779999986757
+    },
+    "timeChangePercent": -21.792563462024937
+  },
+  {
+    "profile": "[redacted]",
+    "kind": "full",
+    "files": {
+      "baseline": "pipeline-baseline-delivery-native1000.json",
+      "final": "pipeline-current-delivery-final-native1000.json"
+    },
+    "exactEqualityFields": [
+      "firstServerCandidate",
+      "nativeCalls",
+      "verifiedItems",
+      "offeredItems",
+      "exhaustiveComplete",
+      "finalItems",
+      "selectedItems",
+      "workerRequestPrecision"
+    ],
+    "baseline": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+        "client": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760"
+      },
+      "postToDoneMs": 19662.257609000008,
+      "postToFirstComparisonMs": 2573.8020109999925,
+      "getCount": 27,
+      "postCount": 5,
+      "rawResponseBytes": 325466,
+      "encodedResponseBytes": 325466,
+      "changedGets": 10,
+      "emptyGets": 17,
+      "completedTailSumMs": 5139.588027999998,
+      "interJobGapSumMs": 4940.402722999992,
+      "clientDispatchSumMs": 1.4430410000059055
+    },
+    "final": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+        "client": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9"
+      },
+      "postToDoneMs": 14579.455561999996,
+      "postToFirstComparisonMs": 2122.210011000003,
+      "getCount": 20,
+      "postCount": 5,
+      "rawResponseBytes": 232563,
+      "encodedResponseBytes": 232563,
+      "changedGets": 20,
+      "emptyGets": 0,
+      "completedTailSumMs": 70.29780699999537,
+      "interJobGapSumMs": 57.49481599999126,
+      "clientDispatchSumMs": 1.4581070000131149
+    },
+    "timeChangePercent": -25.850551590136117
+  },
+  {
+    "profile": "[redacted]",
+    "kind": "quick",
+    "files": {
+      "baseline": "pipeline-baseline-delivery-large-gzip-native1000.json",
+      "final": "pipeline-current-delivery-large-gzip-native1000.json"
+    },
+    "exactEqualityFields": [
+      "firstServerCandidate",
+      "nativeCalls",
+      "verifiedItems",
+      "offeredItems",
+      "exhaustiveComplete",
+      "finalItems",
+      "selectedItems",
+      "workerRequestPrecision"
+    ],
+    "baseline": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+        "client": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760"
+      },
+      "postToDoneMs": 21621.924324,
+      "postToFirstComparisonMs": 2587.2017210000013,
+      "getCount": 27,
+      "postCount": 4,
+      "rawResponseBytes": 11840519,
+      "encodedResponseBytes": 174200,
+      "changedGets": 13,
+      "emptyGets": 14,
+      "completedTailSumMs": 3399.245361999994,
+      "interJobGapSumMs": 2506.862144000006,
+      "clientDispatchSumMs": 1.9693160000060743
+    },
+    "final": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+        "client": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9"
+      },
+      "postToDoneMs": 18328.482857000003,
+      "postToFirstComparisonMs": 2158.2559729999994,
+      "getCount": 21,
+      "postCount": 4,
+      "rawResponseBytes": 9851219,
+      "encodedResponseBytes": 142494,
+      "changedGets": 21,
+      "emptyGets": 0,
+      "completedTailSumMs": 241.47148899999956,
+      "interJobGapSumMs": 183.33450800000082,
+      "clientDispatchSumMs": 1.3990630000007513
+    },
+    "timeChangePercent": -15.23195353775394
+  },
+  {
+    "profile": "[redacted]",
+    "kind": "full",
+    "files": {
+      "baseline": "pipeline-baseline-delivery-large-gzip-native1000.json",
+      "final": "pipeline-current-delivery-large-gzip-native1000.json"
+    },
+    "exactEqualityFields": [
+      "firstServerCandidate",
+      "nativeCalls",
+      "verifiedItems",
+      "offeredItems",
+      "exhaustiveComplete",
+      "finalItems",
+      "selectedItems",
+      "workerRequestPrecision"
+    ],
+    "baseline": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+        "client": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760"
+      },
+      "postToDoneMs": 20426.596426000004,
+      "postToFirstComparisonMs": 2592.7618999999977,
+      "getCount": 27,
+      "postCount": 5,
+      "rawResponseBytes": 11793865,
+      "encodedResponseBytes": 173242,
+      "changedGets": 11,
+      "emptyGets": 16,
+      "completedTailSumMs": 5268.336068999997,
+      "interJobGapSumMs": 5181.853616999986,
+      "clientDispatchSumMs": 1.9889489999914076
+    },
+    "final": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+        "client": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9"
+      },
+      "postToDoneMs": 15297.560395000008,
+      "postToFirstComparisonMs": 2150.7628879999975,
+      "getCount": 20,
+      "postCount": 5,
+      "rawResponseBytes": 8202997,
+      "encodedResponseBytes": 118855,
+      "changedGets": 20,
+      "emptyGets": 0,
+      "completedTailSumMs": 337.60600300000806,
+      "interJobGapSumMs": 249.31836100001237,
+      "clientDispatchSumMs": 1.715700000000652
+    },
+    "timeChangePercent": -25.109596939368227
+  },
+  {
+    "profile": "[redacted]",
+    "kind": "quick",
+    "files": {
+      "baseline": "pipeline-baseline-delivery-large-repeat-native1000.json",
+      "final": "pipeline-current-delivery-large-coalesced-native1000.json"
+    },
+    "exactEqualityFields": [
+      "firstServerCandidate",
+      "nativeCalls",
+      "verifiedItems",
+      "offeredItems",
+      "exhaustiveComplete",
+      "finalItems",
+      "selectedItems",
+      "workerRequestPrecision"
+    ],
+    "baseline": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+        "client": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760"
+      },
+      "postToDoneMs": 24296.212137999995,
+      "postToFirstComparisonMs": 2702.038579,
+      "getCount": 23,
+      "postCount": 4,
+      "rawResponseBytes": 9518979,
+      "encodedResponseBytes": 9518979,
+      "changedGets": 13,
+      "emptyGets": 10,
+      "completedTailSumMs": 6007.421757999997,
+      "interJobGapSumMs": 3582.3986689999947,
+      "clientDispatchSumMs": 2.044674999997369
+    },
+    "final": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+        "client": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9"
+      },
+      "postToDoneMs": 22220.559161999998,
+      "postToFirstComparisonMs": 2265.8989099999962,
+      "getCount": 21,
+      "postCount": 4,
+      "rawResponseBytes": 9851219,
+      "encodedResponseBytes": 9851219,
+      "changedGets": 21,
+      "emptyGets": 0,
+      "completedTailSumMs": 3829.4238189999996,
+      "interJobGapSumMs": 2968.6166980000053,
+      "clientDispatchSumMs": 2.1859299999987343
+    },
+    "timeChangePercent": -8.543113487034526
+  },
+  {
+    "profile": "[redacted]",
+    "kind": "full",
+    "files": {
+      "baseline": "pipeline-baseline-delivery-large-repeat-native1000.json",
+      "final": "pipeline-current-delivery-large-coalesced-native1000.json"
+    },
+    "exactEqualityFields": [
+      "firstServerCandidate",
+      "nativeCalls",
+      "verifiedItems",
+      "offeredItems",
+      "exhaustiveComplete",
+      "finalItems",
+      "selectedItems",
+      "workerRequestPrecision"
+    ],
+    "baseline": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "d6c499ad69d111ebc84b1f2e67a1cf155846de8475fbd087cbeffc4e6eaff8cd",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "d19f81f9e1144f2a0eb8f0851aa9b1fcd8d49bb7d82555d173867c4d7443a7a4",
+        "client": "edfad7c8250ee48c90c07771e159c5a67a70d8dc97f76869a4edba2ca8028760"
+      },
+      "postToDoneMs": 20663.641997,
+      "postToFirstComparisonMs": 2704.098133000007,
+      "getCount": 22,
+      "postCount": 5,
+      "rawResponseBytes": 8646041,
+      "encodedResponseBytes": 8646041,
+      "changedGets": 10,
+      "emptyGets": 12,
+      "completedTailSumMs": 5680.250629999995,
+      "interJobGapSumMs": 4737.871459000002,
+      "clientDispatchSumMs": 1.8237260000023525
+    },
+    "final": {
+      "repeats": 3,
+      "sourceHashes": {
+        "runner": "6eafadac3a6759355d602ca6570e0fb858bcd03989df828e2db8f66cd2fd7cbe",
+        "discovery": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+        "component": "cafcf3fabdf6b9429575dcbed4d432319661d48c235611cc75a5f73caa66ef40",
+        "store": "42d8456e248ca0f6b86228bff5668cb5674d524cd532570bc1f7bd6a839f558e",
+        "jobs": "e1313c4fd6710dafb1855ae966276a37218ef9b91ea2d91b5025c7c1aa178423",
+        "client": "90e2a36d330d5b6318bfe206b5be0ba530a20ea520ca1e572002971164c121f9"
+      },
+      "postToDoneMs": 21465.77674599999,
+      "postToFirstComparisonMs": 2284.9888959999953,
+      "getCount": 20,
+      "postCount": 5,
+      "rawResponseBytes": 8202997,
+      "encodedResponseBytes": 8202997,
+      "changedGets": 20,
+      "emptyGets": 0,
+      "completedTailSumMs": 6391.427291999993,
+      "interJobGapSumMs": 4677.089259,
+      "clientDispatchSumMs": 1.6521189999912167
+    },
+    "timeChangePercent": 3.881865302914389
+  }
+]

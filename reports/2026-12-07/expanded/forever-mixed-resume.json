@@ -1,0 +1,225 @@
+{
+  "checkpoint": "simulate",
+  "stopped": "cancelled",
+  "continuation": "done",
+  "foreignStop": 404,
+  "foreignResume": 400,
+  "foreignRead": 404,
+  "duplicate": 400,
+  "result": {
+    "source": "combined",
+    "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "slots": [
+      1,
+      10
+    ],
+    "locations": [
+      "dire-maul",
+      "scholomance"
+    ],
+    "mode": "quick",
+    "marketUpdated": "Tue, 8 Dec 2026 19:19:55 GMT",
+    "expiresAt": 1796779195,
+    "house": 111,
+    "region": "eu",
+    "budgetCopper": 1000000000,
+    "baselineDps": 551.1862535447357,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 1443
+          },
+          "name": "Jeweled Amulet of Cainwyn",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "market"
+        },
+        {
+          "slot": "Finger1",
+          "item": {
+            "id": 13001
+          },
+          "name": "Maiden's Circle",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "market"
+        }
+      ],
+      "lots": [
+        514021414,
+        516393992
+      ],
+      "purchases": [
+        {
+          "id": 514021414,
+          "name": "Jeweled Amulet of Cainwyn",
+          "copper": 1499000,
+          "quantity": 1
+        },
+        {
+          "id": 516393992,
+          "name": "Maiden's Circle",
+          "copper": 708000,
+          "quantity": 1
+        }
+      ],
+      "copper": 2207000,
+      "dps": 593.3116467960001,
+      "gain": 42.12539325126443,
+      "gainPerGold": 0.1908717410569299,
+      "gainStandardError": 1.1785481404429754
+    },
+    "bestValue": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        },
+        {
+          "slot": "Finger1",
+          "item": {
+            "id": 5011
+          },
+          "name": "Welken Ring",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "market"
+        }
+      ],
+      "lots": [
+        518518951
+      ],
+      "purchases": [
+        {
+          "id": 518518951,
+          "name": "Welken Ring",
+          "copper": 2095,
+          "quantity": 1
+        }
+      ],
+      "copper": 2095,
+      "dps": 576.7232664636065,
+      "gain": 25.5370129188708,
+      "gainPerGold": 121.8950497320802,
+      "gainStandardError": 1.0639136931706032
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 241.35887142721344,
+      "dps": 258.2409502358521,
+      "gain": 16.882078808638667,
+      "standardError": 0.20674548265165518,
+      "changes": {
+        "neck": 1443,
+        "finger1": 13001
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "neck",
+        "finger1"
+      ]
+    },
+    "nativeValue": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 241.35887142721344,
+      "dps": 249.69930826416814,
+      "gain": 8.340436836954712,
+      "standardError": 0.16021611234301966,
+      "changes": {
+        "neck": 18397,
+        "finger1": 5011
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "neck",
+        "finger1"
+      ]
+    },
+    "domainExhausted": false,
+    "scored": 68
+  }
+}

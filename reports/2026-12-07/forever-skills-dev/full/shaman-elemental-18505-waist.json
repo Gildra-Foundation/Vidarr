@@ -1,0 +1,29 @@
+{
+  "spec": "shaman-elemental",
+  "id": 18505,
+  "slot": "waist",
+  "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+  "trial": "ea32b015db097a3946d75fe04f859c836210655b9b739fb366a692e293f4f92e",
+  "row": "aaa61e1dbee5feda443cbdf968472a5fe102bbd0d232eec79e7ee978ef9bfc25",
+  "direct": "a35d60308ee38ab43ea5d55664bbceed910dee7e78d7c29ba88631b98f36994c",
+  "restored": "a35d60308ee38ab43ea5d55664bbceed910dee7e78d7c29ba88631b98f36994c",
+  "removed": "a35d60308ee38ab43ea5d55664bbceed910dee7e78d7c29ba88631b98f36994c",
+  "skill": {
+    "bonuses": {
+      "Dagger": 1
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

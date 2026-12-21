@@ -1,0 +1,114 @@
+{
+  "scope": "788 legal ordered ring pairs in one stat group times four purchasable main/off-hand pairs. Other slots fixed. Fury. Finite replay experiment, independent full native scores for every receipt.",
+  "count": 3152,
+  "guardSeconds": 3.2066524310503155,
+  "candidateSeconds": 7.493837429909036,
+  "maxMeanError": 2.9103830456733704e-10,
+  "maxSeError": 5.343281372915953e-12,
+  "leaves": [
+    {
+      "physical": 344,
+      "lanes": 176
+    },
+    {
+      "physical": 2788,
+      "lanes": 500
+    },
+    {
+      "physical": 20,
+      "lanes": 20
+    }
+  ],
+  "modes": [
+    {
+      "mode": "as_worn",
+      "baseline": [
+        180478.89036971674,
+        656.5183830515474
+      ],
+      "preciseBaseline": [
+        180373.08095612383,
+        237.10109708865798
+      ],
+      "screeningWinners": [
+        null,
+        null
+      ],
+      "confirmed": [
+        null,
+        null
+      ],
+      "finalists": []
+    },
+    {
+      "mode": "two_maces_owned_no_rings",
+      "baseline": [
+        101936.25156447673,
+        387.06628979614766
+      ],
+      "preciseBaseline": [
+        102189.03108751115,
+        139.62038681033704
+      ],
+      "screeningWinners": [
+        [
+          1206253357,
+          1205788365,
+          260901,
+          260901
+        ],
+        [
+          1206252479,
+          1207329577,
+          260901,
+          260902
+        ]
+      ],
+      "confirmed": [
+        [
+          1206253357,
+          1205788365,
+          260901,
+          260901
+        ],
+        [
+          1206253357,
+          1205788365,
+          260901,
+          260901
+        ]
+      ],
+      "finalists": [
+        {
+          "key": [
+            1206253357,
+            1205788365,
+            260901,
+            260901
+          ],
+          "price": 13115300,
+          "mean": 103274.58171991131,
+          "se": 148.14599351115106
+        },
+        {
+          "key": [
+            1206252479,
+            1207329577,
+            260901,
+            260902
+          ],
+          "price": 2750000,
+          "mean": 102417.78910507222,
+          "se": 146.97311005226717
+        }
+      ]
+    }
+  ],
+  "referenceSecondsByPair": {
+    "260901/260901": 163.28561079897918,
+    "260901/260902": 144.37773254001513,
+    "260902/260901": 166.75905956793576,
+    "260902/260902": 141.64447270613164
+  },
+  "referenceMeasurement": "Each 788-profile batch used two cores. The 260902/260901 control came from an earlier timed run of the same frozen input. The sum is native screening time across four separate runs."
+}

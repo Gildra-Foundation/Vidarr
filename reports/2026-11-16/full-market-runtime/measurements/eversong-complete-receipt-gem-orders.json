@@ -1,0 +1,175 @@
+{
+  "revision": "a5bf522c1b9e367f3460e819d25f8e396cd0bf1f",
+  "dataset": "Frozen Eversong 18 November 2026, 10000 gold. Each finite slice and the small local cold website test have their own declared domain.",
+  "implementation": "After the 64-entry original rank index overflows, retain the three best different preceding finalist ranks for the same three explicitly purchased modern gems. Check all reachable placements against the full purchase SHA and physical prices. Only a single fully specified receipt is excluded. Old checkpoints keep the old traversal.",
+  "fullPreparation": {
+    "kind": "modern",
+    "domain": 576,
+    "pricedBefore": 528,
+    "pricedAfter": 507,
+    "extraCuts": 21,
+    "nativeClassesBefore": 190,
+    "nativeClassesAfter": 190,
+    "originalTopThreePerClassUnchanged": true,
+    "allCutReceiptsHaveThreeEquallyPricedPreferredRetainedLogicalKeys": true,
+    "strides": {
+      "0": 21
+    }
+  },
+  "threeSocketAndChestStudy": {
+    "cohorts": 1024,
+    "orders": 12288,
+    "priced": 9852,
+    "removed": 4926,
+    "retained": 4926,
+    "changed": 783,
+    "both": 821,
+    "trials": [
+      [
+        1769.2923890000002,
+        2444.556818
+      ],
+      [
+        1283.4352729999991,
+        1537.6981190000006
+      ],
+      [
+        1269.4783939999998,
+        1262.951626
+      ]
+    ]
+  },
+  "closedNativeRanking": {
+    "100": {
+      "recordedPhysicalFights": 576,
+      "rankings": 226,
+      "budgets": 113,
+      "atTopBudget": [
+        [
+          528,
+          507
+        ],
+        [
+          528,
+          507
+        ]
+      ]
+    },
+    "750": {
+      "recordedPhysicalFights": 576,
+      "rankings": 226,
+      "budgets": 113,
+      "atTopBudget": [
+        [
+          528,
+          507
+        ],
+        [
+          528,
+          507
+        ]
+      ]
+    }
+  },
+  "checkpointReplay": {
+    "before": {
+      "calls": 1887,
+      "steps": 12,
+      "overflow": true
+    },
+    "restored": {
+      "calls": 1887,
+      "steps": 12,
+      "overflow": true
+    },
+    "after": {
+      "calls": 1812,
+      "steps": 12,
+      "overflow": true
+    }
+  },
+  "realNativeControls": {
+    "profiles": 48,
+    "actors": [
+      "Fury",
+      "Enhancement Shaman"
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "seeds": [
+      31459,
+      4862137,
+      19791119,
+      91703
+    ],
+    "compared": [
+      "each fight DPS",
+      "DPS mean",
+      "DPS standard error",
+      "processed event count",
+      "integer applied gear stats"
+    ]
+  },
+  "closedSiteAndGoWorkerRealSimc": {
+    "before": {
+      "elapsedSeconds": 393.842042613,
+      "battles": 115,
+      "logicalRequests": 39,
+      "returnedProfiles": 115,
+      "nativeProcesses": 39,
+      "status": "completed",
+      "overflow": true,
+      "mode": "enhanced"
+    },
+    "after": {
+      "elapsedSeconds": 416.78019183199996,
+      "battles": 115,
+      "logicalRequests": 40,
+      "returnedProfiles": 115,
+      "nativeProcesses": 40,
+      "status": "completed",
+      "pruned": {
+        "peak": {
+          "branches": "5",
+          "configurations": "5"
+        },
+        "rank": {
+          "branches": "9",
+          "configurations": "9"
+        }
+      },
+      "overflow": true,
+      "mode": "enhanced"
+    }
+  },
+  "closedSiteEquality": "All result fields except volatile searchId and updatedSearch matched. Both finite jobs returned 115 worker profiles. The new traversal skipped 14 receipt visits across two precision passes. Wall time did not improve on this small market.",
+  "largerFixedSliceFromPriorCensus": {
+    "physicalReceipts": 262144,
+    "additionalIfCheckAllEqualPrices": 97906,
+    "newWith0StrictlyCheaper": 97845,
+    "newWithThreeEqualCostPermutations": 97890,
+    "alreadyStrictlyPriced": 55522,
+    "newWith1StrictlyCheaper": 61
+  },
+  "modelOnly4096": {
+    "before": 98372,
+    "after": 80503,
+    "difference": 17869
+  },
+  "fullMarketDeadline": "eversong-recovered-http-3183dbd325-a5bf522c1.json",
+  "typecheck": "passed",
+  "auctionSuite": "passed",
+  "relatedTests": 21,
+  "rawEvidence": "outputs/full-market-runtime/private-replay/requested-slot-product/modern-gem-tie-orders.JDa2Kq02",
+  "digests": {
+    "combined-prepare-modern.json": "707b8fe8ed27b56872c920872a6da578f7a6e795cdb7a6b4305c5eb88d0bef95",
+    "combined-resume-modern.json": "9b3a7f37f29178910b52365058cbce68ad6c603e9bd255274573593374657ea0",
+    "tie-native-rank-100.json": "0bac4de239a6255a15811cd6ff62b9bdbc8adf4a02ae03fb48de63108b6cc082",
+    "tie-native-rank-750.json": "d5000a64a61d8f380d765c20c0d0ada58a1e1486abe78d92aa52e503174d48b6",
+    "tie-fights.jsonl": "477b4bf7c28343737c7ca0112d62a12c98d42e826734119a7cf35a2d1e97b6a4",
+    "host-orders.json": "1af74b7b9fd34806573194cfd03105719fb2081f7e16ea97f0ed8f7a54556e10",
+    "closed-arms.json": "9edd0e5f5fed873550c4737db100ef56c3cf3f3abe4efb5c6c0532f81eabf032"
+  }
+}

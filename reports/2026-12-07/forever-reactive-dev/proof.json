@@ -1,0 +1,157 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    {
+      "spec": "paladin-retribution",
+      "id": 18326,
+      "slot": "hands",
+      "item": "1c38041edbf8d57360085d8f9cf9027b01d27055a2367b33e084edb069cb5f91",
+      "sources": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "effects": [
+        1302193
+      ],
+      "row": "ee6c38f87309a7228483ccb122c88d672230f2837ee0f10163c22b3e7c5660d7",
+      "trial": "72fca393bae97200fee0645effa78ccb9827dfef5b0c8d4352695eea22216ac9",
+      "after": "f8f31344fafecbc7b97f904ec15e0798c99d0be5134ac13d18991e1759a2ac07",
+      "injected": "f8f31344fafecbc7b97f904ec15e0798c99d0be5134ac13d18991e1759a2ac07",
+      "diagnostic": "f8f31344fafecbc7b97f904ec15e0798c99d0be5134ac13d18991e1759a2ac07",
+      "primary": "939d88371a0a28ea7f12dc7b8bb834b91149eda2efa9321efafdde62b5ed8690",
+      "stripped": "939d88371a0a28ea7f12dc7b8bb834b91149eda2efa9321efafdde62b5ed8690",
+      "primaryDps": 934.0869373434526,
+      "nativeDps": 695.2256311055095,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 276742,
+      "slot": "waist",
+      "item": "02405318aa4b6598f8ea6bca60ad07cbb78e28e316ed57ffa0603f0ee75f725d",
+      "sources": [
+        [
+          "alcaz-prison",
+          256236
+        ]
+      ],
+      "effects": [
+        1308777
+      ],
+      "row": "966899d566b818f06a625759a1dbbac51c6acf57f8fa95cf091595ca25aaebad",
+      "trial": "f8be9c65cea2edb32749f1a4d434d08b2b1c6d7423a7dafd57ff181e525ad908",
+      "after": "2c518a3bdaa0b588070d3c2dc6ba8b8dfcf9448807d0577eb4f486bff6def500",
+      "injected": "2c518a3bdaa0b588070d3c2dc6ba8b8dfcf9448807d0577eb4f486bff6def500",
+      "diagnostic": "2c518a3bdaa0b588070d3c2dc6ba8b8dfcf9448807d0577eb4f486bff6def500",
+      "primary": "8be6ff46e2d3ec9ce093cc3a6e947889affa4d86410c89dea9d260c0f22e066b",
+      "stripped": "8be6ff46e2d3ec9ce093cc3a6e947889affa4d86410c89dea9d260c0f22e066b",
+      "primaryDps": 947.489475862343,
+      "nativeDps": 697.7911431820983,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 274651,
+      "slot": "chest",
+      "item": "a81ca6e33b9bee4f1e711be1cec1208c493c1d0d49392d56377f28014ae91757",
+      "sources": [
+        [
+          "zul-farrak",
+          7795
+        ]
+      ],
+      "effects": [
+        1294666
+      ],
+      "row": "06f78f7283e34a281a917afc1cfdd6e8b029c5b64e5329949d29427a8f3d07ac",
+      "trial": "4b2fec4b47770485d306bd78e5d5c612efcb5c15239f830868e373a61dddbeb0",
+      "after": "c17448383b439720347a024aadd988c0686df0779d140cb7f7c42a592422550e",
+      "injected": "c17448383b439720347a024aadd988c0686df0779d140cb7f7c42a592422550e",
+      "diagnostic": "c17448383b439720347a024aadd988c0686df0779d140cb7f7c42a592422550e",
+      "primary": "7e64f21d4930dc762fb743118dfba9cef6cf5b29555bfb5ba561a9f5ea5cd49a",
+      "stripped": "7e64f21d4930dc762fb743118dfba9cef6cf5b29555bfb5ba561a9f5ea5cd49a",
+      "primaryDps": 928.6648768336331,
+      "nativeDps": 688.4718447468152,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 0,
+      "attempts": 0
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276742,
+      "slot": "waist",
+      "item": "02405318aa4b6598f8ea6bca60ad07cbb78e28e316ed57ffa0603f0ee75f725d",
+      "sources": [
+        [
+          "alcaz-prison",
+          256236
+        ]
+      ],
+      "effects": [
+        1308777
+      ],
+      "row": "fb6716b47f806656448d6efb26471d2b0f551ec7177857b6f0a2c6c554d1938c",
+      "trial": "9951c645458ab396d34afeabf4cd11fb9c589d0c261f0ee4bdfb3743ae416225",
+      "after": "08a85e76976ba7af2a83cf3464a6ac0a441d210f90fe02bbf731f53d9a80d858",
+      "injected": "08a85e76976ba7af2a83cf3464a6ac0a441d210f90fe02bbf731f53d9a80d858",
+      "diagnostic": "08a85e76976ba7af2a83cf3464a6ac0a441d210f90fe02bbf731f53d9a80d858",
+      "primary": "36cdc30d54aa62bbfff1d2b9584a1c3b5745addb512a4d901df2169866340ac6",
+      "stripped": "36cdc30d54aa62bbfff1d2b9584a1c3b5745addb512a4d901df2169866340ac6",
+      "primaryDps": 419.821686530925,
+      "nativeDps": 291.17384227836544,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 119160
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 274651,
+      "slot": "chest",
+      "item": "a81ca6e33b9bee4f1e711be1cec1208c493c1d0d49392d56377f28014ae91757",
+      "sources": [
+        [
+          "zul-farrak",
+          7795
+        ]
+      ],
+      "effects": [
+        1294666
+      ],
+      "row": "1e4214576853d7e1488b972182361950ef559706d3b87b5e09944b740737aa6b",
+      "trial": "3035d8e3ff82b716a235085781fa77588747e923f0d9c6b20fcc39ed5473cbd5",
+      "after": "bdd0931efc54fcc4e102dcc469fbdf2fa5a95ed3f0543764116951cf63dc7874",
+      "injected": "bdd0931efc54fcc4e102dcc469fbdf2fa5a95ed3f0543764116951cf63dc7874",
+      "diagnostic": "bdd0931efc54fcc4e102dcc469fbdf2fa5a95ed3f0543764116951cf63dc7874",
+      "primary": "eb03abc3dc2d360d1c8185908eade5af3dac0ebc0f745f436b909a566fe54097",
+      "stripped": "eb03abc3dc2d360d1c8185908eade5af3dac0ebc0f745f436b909a566fe54097",
+      "primaryDps": 405.4650925082649,
+      "nativeDps": 282.26523012161664,
+      "samples": 750,
+      "nativeSamples": 750,
+      "starts": 750,
+      "attempts": 118298
+    }
+  ],
+  "skipped": [
+    [
+      "warrior-fury",
+      18326,
+      "hands",
+      "Unverified set definition or equipment"
+    ]
+  ]
+}

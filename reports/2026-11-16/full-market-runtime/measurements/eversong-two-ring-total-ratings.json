@@ -1,0 +1,329 @@
+{
+  "scope": "Two real Eversong ring lots, 10,000 gold, one gem and two enchant scrolls plus bare choices. Two ring slots initially empty. Control already includes independent per-ring rating classes. Timings use different CPU pairs on a shared host. All branches below use the actual price ladders.",
+  "fixedLots": [
+    1206492474,
+    1207977460
+  ],
+  "seeds": {
+    "31459": {
+      "standaloneAgainstPhysicalControl": 3,
+      "before": {
+        "seconds": 265.730820091,
+        "affinity": "6-7",
+        "nativeCounts": {
+          "auction-candidate": 46,
+          "auction-finalist": 71
+        },
+        "winners": {
+          "dps": {
+            "key": "09a56ed7a4309eb2046d162b136636dbdaeda44669b79c819c6938259fcb035d",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                115804
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 33278800,
+            "mean": 170711.12891592737,
+            "se": 231.02116556981326
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162914.76570977073,
+            "se": 214.88306231337057
+          }
+        }
+      },
+      "after": {
+        "seconds": 200.70839426499998,
+        "affinity": "0-1",
+        "nativeCounts": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "winners": {
+          "dps": {
+            "key": "09a56ed7a4309eb2046d162b136636dbdaeda44669b79c819c6938259fcb035d",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                115804
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 33278800,
+            "mean": 170711.12891592737,
+            "se": 231.02116556981326
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162914.76570977073,
+            "se": 214.88306231337057
+          }
+        }
+      },
+      "affordablePhysicalReceipts": 97,
+      "controlMeasurements": 71,
+      "standaloneSimC": 26,
+      "independentStandaloneInputsReobserved": 0,
+      "peak": {
+        "gear": [
+          [
+            "finger1",
+            258909,
+            8020,
+            115804
+          ],
+          [
+            "finger2",
+            258910,
+            8021,
+            115804
+          ]
+        ],
+        "cost": 33329400,
+        "mean": 171254.98398341666,
+        "se": 215.22701956441225,
+        "captured": true
+      }
+    },
+    "4862137": {
+      "standaloneAgainstPhysicalControl": 27,
+      "before": {
+        "seconds": 389.984833384,
+        "affinity": "0-1",
+        "nativeCounts": {
+          "auction-candidate": 46,
+          "auction-finalist": 71
+        },
+        "winners": {
+          "dps": {
+            "key": "767268bbebc8ff3f55cc7dceaa25a8385451c3002bfcd9baa46ef8e8ade41345",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                0
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                0
+              ]
+            ],
+            "cost": 33248800,
+            "mean": 170466.5429460475,
+            "se": 226.5819787128762
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162960.43432112067,
+            "se": 212.58887140194764
+          }
+        }
+      },
+      "after": {
+        "seconds": 272.49190956,
+        "affinity": "6-7",
+        "nativeCounts": {
+          "auction-candidate": 45,
+          "auction-finalist": 45
+        },
+        "winners": {
+          "dps": {
+            "key": "767268bbebc8ff3f55cc7dceaa25a8385451c3002bfcd9baa46ef8e8ade41345",
+            "lots": [
+              1206492474,
+              1207977460
+            ],
+            "gear": [
+              [
+                "finger1",
+                258909,
+                8020,
+                0
+              ],
+              [
+                "finger2",
+                258910,
+                8020,
+                0
+              ]
+            ],
+            "cost": 33248800,
+            "mean": 170466.5429460475,
+            "se": 226.5819787128762
+          },
+          "value": {
+            "key": "0ae4df779fbd1e6bf9b734285ba1328b01814314f7eee99d6ea7ffbff0e9a91b",
+            "lots": [
+              1206492474
+            ],
+            "gear": [
+              [
+                "finger2",
+                258909,
+                8020,
+                115804
+              ]
+            ],
+            "cost": 3259400,
+            "mean": 162960.43432112067,
+            "se": 212.58887140194764
+          }
+        }
+      },
+      "affordablePhysicalReceipts": 97,
+      "controlMeasurements": 44,
+      "standaloneSimC": 53,
+      "independentStandaloneInputsReobserved": 14,
+      "peak": {
+        "gear": [
+          [
+            "finger1",
+            258909,
+            8020,
+            115804
+          ],
+          [
+            "finger2",
+            258910,
+            8021,
+            115804
+          ]
+        ],
+        "cost": 33329400,
+        "mean": 171021.9160582159,
+        "se": 204.86992400299596,
+        "captured": true
+      }
+    }
+  },
+  "expandedDomain": {
+    "scope": "Combinatorial count for two Eversong lots and all 56 qualifying commodities on the real ladders, with a 10,000 gold budget. Runtime for the two-lot 56-commodity search was not measured.",
+    "lotIds": [
+      1206492474,
+      1207977460
+    ],
+    "itemCostsCopper": 33240000,
+    "budgetCopper": 100000000,
+    "affordable": 483497,
+    "perHostRatings": 73441,
+    "summedRatings": 13509,
+    "minCostAcrossGroupsCopper": 33240000
+  },
+  "commit": "6e87cf3b1f",
+  "nativeObserverChecks": {
+    "equalAcrossSpecializations": 18,
+    "profiles": [
+      "Eversong Fury",
+      "MID2 Fire Mage",
+      "MID2 Frost Death Knight"
+    ],
+    "observables": [
+      "mean DPS",
+      "standard error",
+      "event count"
+    ]
+  },
+  "regressionSuite": {
+    "total": 578,
+    "passed": 576,
+    "optionalBenchmarksSkipped": 2,
+    "failed": 0,
+    "typescript": "passed"
+  },
+  "deadline": {
+    "equipment": {
+      "wallSeconds": 120.180672803,
+      "market": "Eversong",
+      "slots": 16,
+      "budgetGold": 10000,
+      "affinity": "0-1",
+      "atDeadline": "running",
+      "phase": "catalog",
+      "nativeRowsStarted": {
+        "auction-candidate": 280
+      },
+      "assignments": "6578145756"
+    },
+    "enhanced": {
+      "wallSeconds": 120.09956044599998,
+      "market": "Eversong",
+      "slots": 16,
+      "budgetGold": 10000,
+      "affinity": "6-7",
+      "atDeadline": "running",
+      "phase": "enhancements",
+      "nativeRowsStarted": {
+        "auction-candidate": 308
+      },
+      "assignments": "6578145756"
+    }
+  }
+}

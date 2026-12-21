@@ -1,0 +1,749 @@
+{
+  "runs": [
+    {
+      "name": "new",
+      "data": {
+        "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          2
+        ],
+        "locations": [
+          "shadowfang-keep"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 559.8100811980509,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Shoulder",
+              "item": {
+                "id": 3748
+              },
+              "name": "Feline Mantle",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "shadowfang-keep",
+                  "kind": "dungeon",
+                  "zone": "Shadowfang Keep",
+                  "zoneId": 209,
+                  "boss": "Wolf Master Nandos",
+                  "npcId": 3927,
+                  "evidence": "https://azeroth.wiki/forever/dungeons/shadowfang-keep"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 567.2613827542546,
+          "gain": 7.451301556203703,
+          "gainPerGold": null,
+          "gainStandardError": 0.8330028568710346
+        },
+        "native": {
+          "unmodeledUtilitySpell": 1292150,
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "mage-fire",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 240.86617160919147,
+          "dps": 245.16940880869507,
+          "gain": 4.303237199503594,
+          "standardError": 0.13660108657774853,
+          "changes": {
+            "shoulders": 3748
+          },
+          "controlLimitations": {
+            "effects": [
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": [
+            "shoulders"
+          ]
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "old",
+      "data": {
+        "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          1
+        ],
+        "locations": [
+          "scholomance"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 576.0061237164682,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Neck",
+              "item": {
+                "id": 13960
+              },
+              "name": "Heart of the Fiend",
+              "oldItem": {
+                "id": 273457
+              },
+              "oldName": "Sorcerer Collar",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "scholomance",
+                  "kind": "dungeon",
+                  "zone": "Scholomance",
+                  "zoneId": 2057,
+                  "boss": "Kirtonos the Herald",
+                  "npcId": 10506,
+                  "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 585.2158875437339,
+          "gain": 9.209763827265647,
+          "gainPerGold": null,
+          "gainStandardError": 0.44367845456486105
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "mage-fire",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 254.11711155819657,
+          "dps": 250.05511256928716,
+          "gain": -4.061998988909419,
+          "standardError": 0.029020814329023276,
+          "changes": {
+            "neck": 13960
+          },
+          "controlLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": []
+        },
+        "scored": 3,
+        "simulationFights": 2250,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "both",
+      "data": {
+        "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          0
+        ],
+        "locations": [
+          "gnomeregan"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 539.3952320891049,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Head",
+              "item": {
+                "id": 9492
+              },
+              "name": "Electromagnetic Gigaflux Reactivator",
+              "oldItem": {
+                "id": 273645
+              },
+              "oldName": "Blindwatcher's Sight",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "gnomeregan",
+                  "kind": "dungeon",
+                  "zone": "Gnomeregan",
+                  "zoneId": 721,
+                  "boss": "Mekgineer Thermaplugg",
+                  "npcId": 7800,
+                  "evidence": "https://azeroth.wiki/forever/dungeons/gnomeregan"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 557.1002867817006,
+          "gain": 17.705054692595695,
+          "gainPerGold": null,
+          "gainStandardError": 0.8925116431864544
+        },
+        "native": {
+          "unsupported": true
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "outside",
+      "data": {
+        "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          1
+        ],
+        "locations": [
+          "scholomance"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 572.915511132548,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Neck",
+              "item": {
+                "id": 13960
+              },
+              "name": "Heart of the Fiend",
+              "oldItem": {
+                "id": 6723
+              },
+              "oldName": "Medal of Courage",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "scholomance",
+                  "kind": "dungeon",
+                  "zone": "Scholomance",
+                  "zoneId": 2057,
+                  "boss": "Kirtonos the Herald",
+                  "npcId": 10506,
+                  "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 585.2158875437339,
+          "gain": 12.30037641118588,
+          "gainPerGold": null,
+          "gainStandardError": 0.6141546358027408
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "mage-fire",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 254.11711155819657,
+          "dps": 250.05511256928716,
+          "gain": -4.061998988909419,
+          "standardError": 0.029020814329023276,
+          "changes": {
+            "neck": 13960
+          },
+          "controlLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": []
+        },
+        "scored": 3,
+        "simulationFights": 2250,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "clean",
+      "data": {
+        "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          1
+        ],
+        "locations": [
+          "scholomance"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 572.915511132548,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Neck",
+              "item": {
+                "id": 13960
+              },
+              "name": "Heart of the Fiend",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "scholomance",
+                  "kind": "dungeon",
+                  "zone": "Scholomance",
+                  "zoneId": 2057,
+                  "boss": "Kirtonos the Herald",
+                  "npcId": 10506,
+                  "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 585.2158875437339,
+          "gain": 12.30037641118588,
+          "gainPerGold": null,
+          "gainStandardError": 0.6141546358027408
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "mage-fire",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 247.41331098114094,
+          "dps": 250.05511256928716,
+          "gain": 2.6418015881462193,
+          "standardError": 0.051348278468801155,
+          "changes": {
+            "neck": 13960
+          },
+          "controlLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": [
+            "neck"
+          ]
+        },
+        "scored": 3,
+        "simulationFights": 2250,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    }
+  ],
+  "shots": [
+    {
+      "name": "new",
+      "lang": "ru",
+      "width": 390,
+      "scope": "next",
+      "text": "В расчёте DPS мог не учитываться эффект новой вещи.",
+      "saved": 1,
+      "labels": [
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "new",
+      "lang": "ru",
+      "width": 1440,
+      "scope": "next",
+      "text": "В расчёте DPS мог не учитываться эффект новой вещи.",
+      "saved": 1,
+      "labels": [
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "new",
+      "lang": "en",
+      "width": 390,
+      "scope": "next",
+      "text": "The DPS calculation may miss an effect on the new item.",
+      "saved": 1,
+      "labels": [
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "new",
+      "lang": "en",
+      "width": 1440,
+      "scope": "next",
+      "text": "The DPS calculation may miss an effect on the new item.",
+      "saved": 1,
+      "labels": [
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "ru",
+      "width": 390,
+      "scope": "old",
+      "text": "В расчёте DPS мог не учитываться эффект надетой вещи.",
+      "saved": 2,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "ru",
+      "width": 1440,
+      "scope": "old",
+      "text": "В расчёте DPS мог не учитываться эффект надетой вещи.",
+      "saved": 2,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "en",
+      "width": 390,
+      "scope": "old",
+      "text": "The DPS calculation may miss an effect on your equipped item.",
+      "saved": 2,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "en",
+      "width": 1440,
+      "scope": "old",
+      "text": "The DPS calculation may miss an effect on your equipped item.",
+      "saved": 2,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "ru",
+      "width": 390,
+      "scope": "both",
+      "text": "В расчёте DPS могли не учитываться эффекты обеих вещей.",
+      "saved": 3,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "ru",
+      "width": 1440,
+      "scope": "both",
+      "text": "В расчёте DPS могли не учитываться эффекты обеих вещей.",
+      "saved": 3,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "en",
+      "width": 390,
+      "scope": "both",
+      "text": "The DPS calculation may miss effects on both items.",
+      "saved": 3,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "en",
+      "width": 1440,
+      "scope": "both",
+      "text": "The DPS calculation may miss effects on both items.",
+      "saved": 3,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "outside",
+      "lang": "ru",
+      "width": 390,
+      "scope": "old",
+      "text": "В расчёте DPS мог не учитываться эффект надетой вещи.",
+      "saved": 4,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "outside",
+      "lang": "ru",
+      "width": 1440,
+      "scope": "old",
+      "text": "В расчёте DPS мог не учитываться эффект надетой вещи.",
+      "saved": 4,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "outside",
+      "lang": "en",
+      "width": 390,
+      "scope": "old",
+      "text": "The DPS calculation may miss an effect on your equipped item.",
+      "saved": 4,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "outside",
+      "lang": "en",
+      "width": 1440,
+      "scope": "old",
+      "text": "The DPS calculation may miss an effect on your equipped item.",
+      "saved": 4,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 4,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 4,
+      "labels": [
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен",
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 4,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 4,
+      "labels": [
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect",
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}

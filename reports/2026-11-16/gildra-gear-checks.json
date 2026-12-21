@@ -1,0 +1,40 @@
+{
+  "auction": {
+    "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/gear-planner-result-shopping/result-shopping-final.json",
+    "status": "verified",
+    "stats": null,
+    "cases": 32
+  },
+  "repricing": {
+    "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/gear-planner-result-shopping/result-price-context.json",
+    "status": "verified",
+    "stats": null,
+    "cases": 4
+  },
+  "farm": {
+    "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/farm-upgrades/1794844855190/report.json",
+    "status": null,
+    "stats": {
+      "startTime": "2026-11-16T16:01:10.331Z",
+      "duration": 51856.735,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": 0
+  },
+  "farm_visual": {
+    "path": "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/.artifacts/farm-upgrades/1794844967656/report.json",
+    "status": null,
+    "stats": {
+      "startTime": "2026-11-16T16:03:02.104Z",
+      "duration": 18149.145,
+      "expected": 8,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": 0
+  }
+}

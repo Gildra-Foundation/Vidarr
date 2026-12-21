@@ -1,0 +1,27 @@
+{
+  "id": 6469,
+  "spec": "rogue-combat",
+  "index": 16,
+  "slot": "ranged",
+  "item": "029487dcd0fa6801a56e75bc6365982c59c77629de803a64777302d05d545bb4",
+  "request": "60cb69c8e079ca1d27bc5832354b1f1c4e0c43410b8f6ebdebfddc55795f99a3",
+  "sources": [
+    [
+      "wailing-caverns",
+      3673
+    ]
+  ],
+  "effects": [
+    29653
+  ],
+  "samples": 750,
+  "primary": "27a13d47d7f815a430f693e89bb4e08c9cb97b2c900573f2d13ecb2b9a0dee9f",
+  "stripped": "27a13d47d7f815a430f693e89bb4e08c9cb97b2c900573f2d13ecb2b9a0dee9f",
+  "primaryDps": 332.621339952549,
+  "hits": 189983,
+  "main": 89829,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

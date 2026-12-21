@@ -1,0 +1,23 @@
+{
+  "readCondition": "Local cached snapshot; not network download timing",
+  "rows": [
+    {
+      "name": "auctions",
+      "gzipBytes": 477996,
+      "jsonBytes": 3773353,
+      "auctions": 21221,
+      "readMs": 0.5852280000000007,
+      "decompressMs": 21.721534000000005,
+      "parseMs": 74.138411
+    },
+    {
+      "name": "commodities",
+      "gzipBytes": 3189615,
+      "jsonBytes": 21489452,
+      "auctions": 227799,
+      "readMs": 1.0376489999999876,
+      "decompressMs": 83.889407,
+      "parseMs": 319.15196000000003
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+910ceb3f6 Player Isolate Trueaim physical damage and ranged hit on all four eligible class presets
+77883acfc Player Enumerate all Blackrock Spire glove options on four eligible classes
+9aa9abc41 Player Verify Trueaim ranged hit and damage with independent controls for hunter and shaman
+38b6bf3b9 Player Exercise hunter and shaman glove selection in both languages on DEV
+0ec7fc705 Player Require correct glove winners and reject unverified melee projections
+52c90b972 Player Audit Trueaim samples, melee exclusions, four rankings and guest UI evidence
+e3086bd92 Player Validate all seventeen archived Forever coverage steps
+3c8756ffe Player Record Trueaim coverage and the two outstanding melee profiles

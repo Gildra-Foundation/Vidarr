@@ -1,0 +1,377 @@
+[
+  {
+    "index": 129,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {},
+    "counts": {
+      "unchanged_expiry_times": 100
+    },
+    "firstPrediction": null,
+    "firstVerified": null
+  },
+  {
+    "index": 130,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 95,
+      "unconfirmed_prediction": 1,
+      "correct_first_and_direction": 2
+    },
+    "firstPrediction": [
+      5,
+      6,
+      "later"
+    ],
+    "firstVerified": [
+      12,
+      3,
+      "later"
+    ]
+  },
+  {
+    "index": 131,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 91,
+      "correct_first_and_direction": 6,
+      "unconfirmed_prediction": 1
+    },
+    "firstPrediction": [
+      1,
+      2,
+      "later"
+    ],
+    "firstVerified": [
+      1,
+      2,
+      "later"
+    ]
+  },
+  {
+    "index": 132,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "correct_first_and_direction": 5,
+      "unchanged_expiry_times": 64,
+      "missed_divergence": 26,
+      "unconfirmed_prediction": 3
+    },
+    "firstPrediction": [
+      0,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      0,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 133,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "correct_first_and_direction": 5,
+      "unchanged_expiry_times": 64,
+      "missed_divergence": 26,
+      "unconfirmed_prediction": 3
+    },
+    "firstPrediction": [
+      0,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      0,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 134,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "correct_first_and_direction": 5,
+      "unchanged_expiry_times": 64,
+      "missed_divergence": 26,
+      "unconfirmed_prediction": 3
+    },
+    "firstPrediction": [
+      0,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      0,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 135,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "correct_first_and_direction": 7,
+      "unchanged_expiry_times": 85,
+      "missed_divergence": 6
+    },
+    "firstPrediction": [
+      0,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      0,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 136,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 95,
+      "unconfirmed_prediction": 1,
+      "correct_first_and_direction": 2
+    },
+    "firstPrediction": [
+      5,
+      6,
+      "later"
+    ],
+    "firstVerified": [
+      12,
+      3,
+      "later"
+    ]
+  },
+  {
+    "index": 137,
+    "anchor": 129,
+    "group": 18,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 87,
+      "correct_first_and_direction": 5,
+      "missed_divergence": 6
+    },
+    "firstPrediction": [
+      5,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      5,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 139,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {},
+    "counts": {
+      "unchanged_expiry_times": 100
+    },
+    "firstPrediction": null,
+    "firstVerified": null
+  },
+  {
+    "index": 140,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 4
+    },
+    "counts": {
+      "unchanged_expiry_times": 55,
+      "correct_first_and_direction": 5,
+      "missed_divergence": 33,
+      "unconfirmed_prediction": 3
+    },
+    "firstPrediction": [
+      39,
+      0,
+      "earlier"
+    ],
+    "firstVerified": [
+      39,
+      0,
+      "earlier"
+    ]
+  },
+  {
+    "index": 141,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 3
+    },
+    "counts": {
+      "unchanged_expiry_times": 76,
+      "correct_first_and_direction": 3,
+      "missed_divergence": 18
+    },
+    "firstPrediction": [
+      8,
+      0,
+      "later"
+    ],
+    "firstVerified": [
+      8,
+      0,
+      "later"
+    ]
+  },
+  {
+    "index": 142,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 4
+    },
+    "counts": {
+      "unchanged_expiry_times": 86,
+      "correct_first_and_direction": 7,
+      "missed_divergence": 3
+    },
+    "firstPrediction": [
+      39,
+      0,
+      "earlier"
+    ],
+    "firstVerified": [
+      39,
+      0,
+      "earlier"
+    ]
+  },
+  {
+    "index": 143,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 8,
+      "correct_first_and_direction": 4,
+      "missed_divergence": 62,
+      "unconfirmed_prediction": 24
+    },
+    "firstPrediction": [
+      7,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      7,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 144,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 8,
+      "correct_first_and_direction": 4,
+      "unconfirmed_prediction": 25,
+      "missed_divergence": 61
+    },
+    "firstPrediction": [
+      7,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      7,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 145,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 2
+    },
+    "counts": {
+      "unchanged_expiry_times": 8,
+      "correct_first_and_direction": 4,
+      "unconfirmed_prediction": 25,
+      "missed_divergence": 61
+    },
+    "firstPrediction": [
+      7,
+      1,
+      "earlier"
+    ],
+    "firstVerified": [
+      7,
+      1,
+      "earlier"
+    ]
+  },
+  {
+    "index": 146,
+    "anchor": 139,
+    "group": 19,
+    "skipped": {
+      "unresolved_hit": 3
+    },
+    "counts": {
+      "unchanged_expiry_times": 9,
+      "correct_first_and_direction": 4,
+      "missed_divergence": 71,
+      "unconfirmed_prediction": 13
+    },
+    "firstPrediction": [
+      11,
+      0,
+      "earlier"
+    ],
+    "firstVerified": [
+      11,
+      0,
+      "earlier"
+    ]
+  }
+]

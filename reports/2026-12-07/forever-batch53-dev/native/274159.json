@@ -1,0 +1,15 @@
+{
+  "spec": "shaman-elemental",
+  "id": 274159,
+  "slot": "hands",
+  "item": "353c88e01e7375dd858aa36cb6e18074589eb8eb789d9b59111421de027037c3",
+  "row": "0f9cd0c42e285d12575f57a7f8a19efa41ffefe9ed9a02e2e31f445139a015c6",
+  "trial": "ec169668a3e5fcb4fcc6bb6748e3727d46a6adf83d0e39c07e9866dc03368e5d",
+  "after": "a784c598a265d6e069c31a6e9c7aa0466c52f9b61fe349732935cd43e8ab25ec",
+  "restored": "a784c598a265d6e069c31a6e9c7aa0466c52f9b61fe349732935cd43e8ab25ec",
+  "observed": "a784c598a265d6e069c31a6e9c7aa0466c52f9b61fe349732935cd43e8ab25ec",
+  "weak": null,
+  "starts": 750,
+  "attempts": 0,
+  "dps": 207.58965157673566
+}

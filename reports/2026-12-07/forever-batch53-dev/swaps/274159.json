@@ -1,0 +1,42 @@
+{
+  "unmodeledUtilitySpells": [
+    1293333
+  ],
+  "noMeleeAttacks": true,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "shaman-elemental",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 207.58965157673566,
+  "dps": 207.58965157673566,
+  "gain": 0.0,
+  "standardError": 0.0,
+  "changes": {
+    "hands": 274159
+  },
+  "controlLimitations": {
+    "effects": [
+      {
+        "item": "Weakness Analyzer",
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [
+      {
+        "item": "Weakness Analyzer",
+        "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "hands"
+  ]
+}

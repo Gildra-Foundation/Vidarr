@@ -1,0 +1,167 @@
+{
+  "scope": "Saved Fury. Same 1100g trinket, opposite hand either two-handed 1205410276 or one-handed 1206747242. Census covers two-handed only. Margins in DPS. Common-baseline significance slack uses 1.96 times positive error difference (triangle inequality). No claim over other continuations or winner identity.",
+  "windows": {
+    "joint-margin-100": {
+      "profiles": 30,
+      "testedPairs": 32,
+      "reversals": 0,
+      "worstGap": [
+        344.65555629582377,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "slackFailures": 0,
+      "worstSlack": [
+        309.86180520162696,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "reversed": [],
+      "inputHash": "3294c57c01caba38d155e49e3ae0bbca9b224604931d887ed5fd8894548278f3"
+    },
+    "joint-margin-750": {
+      "profiles": 30,
+      "testedPairs": 32,
+      "reversals": 0,
+      "worstGap": [
+        688.795444307776,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "slackFailures": 0,
+      "worstSlack": [
+        674.0778024950274,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "reversed": [],
+      "inputHash": "b332a5cf7377311820c17a9edd558ed573852d0285662b7ebd6fc8d7bccef30f"
+    },
+    "joint-margin-onehand-100": {
+      "profiles": 30,
+      "testedPairs": 32,
+      "reversals": 1,
+      "worstGap": [
+        -22.90185324837512,
+        [
+          "MAIN_HAND",
+          1206812940
+        ],
+        [
+          "MAIN_HAND",
+          1204277122
+        ]
+      ],
+      "slackFailures": 1,
+      "worstSlack": [
+        -104.91549919075327,
+        [
+          "MAIN_HAND",
+          1206812940
+        ],
+        [
+          "MAIN_HAND",
+          1204277122
+        ]
+      ],
+      "reversed": [
+        [
+          [
+            "MAIN_HAND",
+            1206812940
+          ],
+          [
+            "MAIN_HAND",
+            1204277122
+          ],
+          -22.90185324837512
+        ]
+      ],
+      "inputHash": "282f982dca6f68768fbba5b013d92852461dff34347cc632cf155553b5d1e3b9"
+    },
+    "joint-margin-onehand-750": {
+      "profiles": 30,
+      "testedPairs": 32,
+      "reversals": 0,
+      "worstGap": [
+        128.05676423378463,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "slackFailures": 0,
+      "worstSlack": [
+        125.71698509905107,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "reversed": [],
+      "inputHash": "7f4dba5b1d3e25ea25e88ffe88c0067e0f23f031e2164916db9dc4c5ded1f05a"
+    },
+    "joint-margin-all-100": {
+      "profiles": 689,
+      "testedPairs": 36041,
+      "reversals": 0,
+      "worstGap": [
+        344.65555629582377,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "slackFailures": 0,
+      "worstSlack": [
+        309.86180520162696,
+        [
+          "MAIN_HAND",
+          1208581429
+        ],
+        [
+          "MAIN_HAND",
+          1208290784
+        ]
+      ],
+      "reversed": [],
+      "inputHash": "dbe10d6633cfcda0bb359e7d3eb105e63320553983740da7a348e689c611086e"
+    }
+  }
+}

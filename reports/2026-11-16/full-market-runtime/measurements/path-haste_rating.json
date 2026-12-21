@@ -1,0 +1,422 @@
+[
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 0,
+    "mean": 18677.585023343494,
+    "se": 74.64526854830198,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 1,
+    "mean": 18701.41298558644,
+    "se": 73.91396947130393,
+    "events": 261115,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "c32725db8edcf39fe2bd9c2853d773f873be29b2d68e5d58fd0de4405d7ba831"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 2,
+    "mean": 18717.02104240873,
+    "se": 79.05856271786571,
+    "events": 261913,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "77f90b21f0b46e32982c4af2c62f2f5157bf059517418893dfa2fb67d27d9076"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 3,
+    "mean": 18706.211091173398,
+    "se": 69.0702365080029,
+    "events": 262317,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "d601cb9b39308e60c98f3f81875033981cdfd843b8bfdc621e6e44ac5f7c68d8"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 4,
+    "mean": 18723.33746504925,
+    "se": 72.71788028555609,
+    "events": 262020,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "c6fdf138d3e35f2c5e1ecc160b6048e746b7d76100491b109c292e67836400f8"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 5,
+    "mean": 18722.50017133071,
+    "se": 74.43071529684454,
+    "events": 261897,
+    "sampleActionCount": 115,
+    "sampleActionDigest": "f3b671f82ef9b69ed408f498f22fbb6c0f3d521ed20906d2d414cb253f3949e5"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 6,
+    "mean": 18764.38996873878,
+    "se": 75.87242349302284,
+    "events": 262005,
+    "sampleActionCount": 109,
+    "sampleActionDigest": "6bf01059ce040380a0f31c40d3f5a248f9723b6c1d92fc762ff30ff0137b12f3"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 7,
+    "mean": 18964.48307541886,
+    "se": 71.76311574919055,
+    "events": 261807,
+    "sampleActionCount": 117,
+    "sampleActionDigest": "b1ade85194be094cfbbec1224de14cdda49d44b377e73e22337eb2e7c970cafa"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 8,
+    "mean": 18838.365889639474,
+    "se": 78.59992501941824,
+    "events": 262100,
+    "sampleActionCount": 114,
+    "sampleActionDigest": "1f3472b2c5ad7ea175780852b033821e6b0cb80461d149c483d060235529c26f"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 9,
+    "mean": 18946.080714473257,
+    "se": 78.77019311833958,
+    "events": 261691,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "d091b98784aecaaf1e39fa36283e731e05ad61772ba717e5fd1fcc1aa0e30c68"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 10,
+    "mean": 18834.480457982685,
+    "se": 61.74764749977241,
+    "events": 262083,
+    "sampleActionCount": 110,
+    "sampleActionDigest": "658a08fdc94d840d3cc275d82006962f93c7776c34afa1fec8abb69426101dee"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 11,
+    "mean": 18931.846127159188,
+    "se": 72.57379127276253,
+    "events": 262968,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "d3523d123f0fdab0227f2bf6994df4240d09fea7b1f04cdc1843af3828364368"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 12,
+    "mean": 19055.258028302305,
+    "se": 68.72581043730473,
+    "events": 262742,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "55f9a5ea034c290487aa2f74f18a43ffa8e42ff609f2ed64f50f74ff61802b94"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 13,
+    "mean": 18820.609097524928,
+    "se": 79.15674035901861,
+    "events": 262607,
+    "sampleActionCount": 114,
+    "sampleActionDigest": "f6408efbe614c9b0676c5cee9af7af5591163e55044b14e2315e0aebbc4edc34"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 14,
+    "mean": 19065.29093309067,
+    "se": 72.55815244694327,
+    "events": 262192,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "38fcabae38acfc1a3a4c5006fbbfad2f7b67d0f0c5494785ae6010785486c9fe"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 15,
+    "mean": 18954.837683493668,
+    "se": 83.83252713817676,
+    "events": 262680,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "e83a13e8cf27ebcadaadf238e0e259f2a86035ca42a10c03df9920cc07d2499d"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 16,
+    "mean": 19015.72318436104,
+    "se": 78.62630563800388,
+    "events": 262464,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "c10a035674f65b9a2c50d06b7913370d5897920941992d563f5fd2d455a88454"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 32,
+    "mean": 19068.291286511663,
+    "se": 86.36604911382695,
+    "events": 264268,
+    "sampleActionCount": 116,
+    "sampleActionDigest": "fe9678c730777186c186ce7d52bdd449766fef824c420952a61b0d3e9518daaa"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 64,
+    "mean": 19556.497137921924,
+    "se": 68.31083244495225,
+    "events": 265986,
+    "sampleActionCount": 116,
+    "sampleActionDigest": "4634e47ca203c1541c59c9d76729519fca1b80476c69b6a41fc802b2dc321368"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 128,
+    "mean": 20393.45108321274,
+    "se": 71.5883628615211,
+    "events": 269420,
+    "sampleActionCount": 120,
+    "sampleActionDigest": "b4189b9ceb14ca64ab49e7ac3eda1fe05cfd6c9ef092b4e8c1912dfa7323fe25"
+  },
+  {
+    "seed": 31459,
+    "stat": "haste_rating",
+    "extraRating": 256,
+    "mean": 21909.432970154612,
+    "se": 79.07209117244932,
+    "events": 276762,
+    "sampleActionCount": 127,
+    "sampleActionDigest": "6ba705790cfcd9f843df1d4d955f2771f8f768232c3caff3478af1e87f46685c"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 0,
+    "mean": 18769.960946656465,
+    "se": 84.10942418786647,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 1,
+    "mean": 18519.876651725568,
+    "se": 70.80974342126564,
+    "events": 261180,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "0c939023a491e581371c0acf0f0a72b758e8954010a2db694f801f796cc5f1f1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 2,
+    "mean": 18732.318884378237,
+    "se": 68.74438596193406,
+    "events": 261998,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "5ddd44cc7845be220c7d35c15a334cf25a4a0ddf8050bd59f8876fcde1bbde1b"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 3,
+    "mean": 18598.70157519894,
+    "se": 74.37638833211442,
+    "events": 261725,
+    "sampleActionCount": 114,
+    "sampleActionDigest": "17f7ae62b1e13b9ac6d8937179b21b056bc23018e9a55be0e2eed694abbc78b3"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 4,
+    "mean": 18762.945063251576,
+    "se": 74.70650917595918,
+    "events": 261014,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "c4bbe263698cbe7139818381498e4db4e552b393ae40e6aaf3f0389ac74bb3e4"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 5,
+    "mean": 18698.84996250173,
+    "se": 79.1018098087662,
+    "events": 261874,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "78d09fae597fdf82484a3bfc1a56b7ee414986dd8f66cc754a1dba6b9640904d"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 6,
+    "mean": 18892.32594892479,
+    "se": 77.43425906731693,
+    "events": 261730,
+    "sampleActionCount": 110,
+    "sampleActionDigest": "26a07324d24f52fa56ba37107594d93c154bc1fcb363fc94570e56869fd288ee"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 7,
+    "mean": 18765.40786711123,
+    "se": 69.13409560536054,
+    "events": 261746,
+    "sampleActionCount": 114,
+    "sampleActionDigest": "eb7c8e50987dcdd7632dbb66c98b248ab8ae5458ada28632ba618781a7ed8f07"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 8,
+    "mean": 18895.83719577265,
+    "se": 78.40384457934509,
+    "events": 262349,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "c0e838676d3172f29e8a8d148d57cc37a187538a75b039b738453be2f8b359b8"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 9,
+    "mean": 18815.54506272226,
+    "se": 72.85291137439371,
+    "events": 262102,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "073f5c4fdf7b1bcb920878d7c720bb56a18e75e5e0e6c6022805f4fed988f043"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 10,
+    "mean": 18948.598251122614,
+    "se": 69.05372056058475,
+    "events": 261820,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "a083a9d7faf7d8586869d010914b246511d91fe444eae65ed0b5b4744c6d19d5"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 11,
+    "mean": 18878.6451374541,
+    "se": 78.7882697032819,
+    "events": 262163,
+    "sampleActionCount": 109,
+    "sampleActionDigest": "840ae1a87a3314474c964861bd0a153d3781d7ea9c9f16879713f0c347e66c4b"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 12,
+    "mean": 18892.528662551325,
+    "se": 75.5116299566161,
+    "events": 262060,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "2c8695b9098dc2602ea19dd9e696207db9cd45fa7e15fbd71c790e3867fb9103"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 13,
+    "mean": 18925.058680054706,
+    "se": 82.19740774080744,
+    "events": 262373,
+    "sampleActionCount": 114,
+    "sampleActionDigest": "8001e4b9c7a1024222ccd488d79f2abeec532b58e2c79782d6d2f1045a1e3b4e"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 14,
+    "mean": 19010.15492900959,
+    "se": 89.90207319294872,
+    "events": 262499,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "c6f8fc7ddfe21bd1b81c971a58b0a8c05c517826f22caa87bf993f134fdf5b84"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 15,
+    "mean": 18883.529782829864,
+    "se": 66.5128968806803,
+    "events": 262100,
+    "sampleActionCount": 112,
+    "sampleActionDigest": "05f19132035a112db9aa1be9243f0c1916987a47fb64258689783cb37a742c55"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 16,
+    "mean": 18905.098465026753,
+    "se": 81.07653662394019,
+    "events": 263222,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "8f4a5ef28324351917815f322ca6b303837645f25deffa48b80853b3cbbb0b64"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 32,
+    "mean": 19174.38892998665,
+    "se": 68.78388053498972,
+    "events": 263700,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f250bb5ff1e8e2ec2145e4acf8228f97ff31c7ddc99737215399fa2c49609ad6"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 64,
+    "mean": 19577.863543066745,
+    "se": 83.10945523765072,
+    "events": 266361,
+    "sampleActionCount": 115,
+    "sampleActionDigest": "4575131b80f04c014ece311cbcaf35eee03507e29ec0708ec68b012a48556790"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 128,
+    "mean": 20322.344508625138,
+    "se": 69.66344709703532,
+    "events": 269099,
+    "sampleActionCount": 120,
+    "sampleActionDigest": "75941d5f7796c2da9c5d45a4ad515ecb8d3e5ed9b4356fc6e949e98e05fe3c1a"
+  },
+  {
+    "seed": 19791119,
+    "stat": "haste_rating",
+    "extraRating": 256,
+    "mean": 22034.61915399518,
+    "se": 73.56235629573145,
+    "events": 276493,
+    "sampleActionCount": 127,
+    "sampleActionDigest": "91ca4854a39721a6dcb85d0bca597bac39c6a8d5001533383f472adc2393d8be"
+  }
+]

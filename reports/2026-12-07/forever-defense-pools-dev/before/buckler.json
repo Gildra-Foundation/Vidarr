@@ -1,0 +1,83 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "bc4365fded4aa282423a407aa5895557b7c314a8",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 294.9611830010065,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 5192
+        },
+        "name": "Thief's Blade",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "the-deadmines",
+            "kind": "dungeon",
+            "zone": "The Deadmines",
+            "zoneId": 1581,
+            "boss": "Mr. Smite",
+            "npcId": 646,
+            "evidence": "https://azeroth.wiki/forever/dungeons/the-deadmines"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 390.7830463156018,
+    "gain": 95.8218633145953,
+    "gainPerGold": null,
+    "gainStandardError": 1.2519436552158394
+  },
+  "native": {
+    "unmodeledUtilitySpell": 1291987,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 206.36652910220906,
+    "dps": 264.89139259368227,
+    "gain": 58.52486349147322,
+    "standardError": 0.9843418087000572,
+    "changes": {
+      "off_hand": 5192
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "scored": 7,
+  "simulationFights": 5250,
+  "locations": [
+    "the-deadmines"
+  ],
+  "domainExhausted": true,
+  "visited": 8,
+  "domainSize": "8",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

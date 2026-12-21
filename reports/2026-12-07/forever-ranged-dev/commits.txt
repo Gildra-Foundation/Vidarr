@@ -1,0 +1,7 @@
+9c9800968 Player Count ranged actions in an offline ForeverSims diagnostic build
+f69318b5b Player Verify passive slot 17 on five ForeverSims presets and guard 40 exact placements
+894c576ec Player Check eight slot 17 DEV searches, including zero gains and a refused armor conversion
+fbdfeaf38 Player Check the WoWSims spell piercing threshold across 19 real dungeon drops and nine classes
+f0df28ac9 Player Keep small nonzero DPS gains and uncertainty visible in both Forever locales
+944c44d5c Player Replay all 40 verified passive ranged placements through the standard evaluator
+613b5b0d7 Player Audit passive slot evidence across both DEV releases and reject 25 altered reports

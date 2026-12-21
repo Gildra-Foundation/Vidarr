@@ -1,0 +1,548 @@
+{
+  "commit": "e50ba5f79bccb46e55204f93e5838761e8aa8a85",
+  "parent": "770194718",
+  "deployedControl": "3183dbd325",
+  "market": "EU Eversong, frozen 2026-11-18T21:23:38Z, 16 slots, 10000 gold, 2 cores per run",
+  "certificate": "265 singleton DBC bonus lists add just two ratings and one of six suffix names. On verified effectless socketless jewelry, keep identical item ID, suffix name, resolved level, integer native stats, serialized tuning modifiers and equip constraints. Require exact pinned local engine and verified gear metadata. Maintain inventory, prices and physical receipt priority. Enhanced search retains paid enchant alternatives. Versioned old assembly checkpoints retain their group keys.",
+  "census": {
+    "pool": "Options admitted by discovery at the frozen checkpoint. Unknown catalog eligibility is outside this census. Counts represent feasible full-equipment continuations, not the number of native calls or seconds.",
+    "eligibleBefore": 459448420,
+    "eligibleAfter": 449005017,
+    "eligibleRemoved": 10443403,
+    "grossBefore": "6148724400",
+    "grossAfter": "6025749912",
+    "neckChoicesBefore": 100,
+    "neckChoicesAfter": 98,
+    "otherComponentsUnchanged": true,
+    "proofs": [
+      {
+        "lot": 1207422159,
+        "item": 115991,
+        "feasible": 5243102,
+        "replacementLot": 1207422156,
+        "samePriceCopper": 200000
+      },
+      {
+        "lot": 1207743241,
+        "item": 83794,
+        "feasible": 5200301,
+        "replacementLot": 1205790024,
+        "samePriceCopper": 1079800
+      }
+    ]
+  },
+  "finiteScope": {
+    "equipment": "4 frozen neck lots plus empty owned slot, 2 native seeds, 3 code versions.",
+    "enhanced": "Same four physical lots, restricted scroll prices including Breath of Critical Strike and Mark of the Claw. Both objective receipts, native mean and uncertainty matched the deployed control and parent.",
+    "timing": "Local concurrent arms on shared host. Use physical profiles for stable comparisons."
+  },
+  "finite": {
+    "equipment": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 12.17450778,
+            "physicalProfiles": 11,
+            "nativeCombatProcesses": 8,
+            "procurementDomain": "5"
+          },
+          "parent": {
+            "seconds": 12.673743282,
+            "physicalProfiles": 11,
+            "nativeCombatProcesses": 8,
+            "procurementDomain": "5"
+          },
+          "candidate": {
+            "seconds": 9.51485074,
+            "physicalProfiles": 7,
+            "nativeCombatProcesses": 6,
+            "procurementDomain": "3"
+          }
+        },
+        "winners": {
+          "confirmed": [
+            null,
+            null
+          ],
+          "lots": [
+            [
+              1205790024,
+              "NECK"
+            ]
+          ],
+          "cost": 1079800,
+          "comparison": {
+            "baselineDps": 169984.3389169454,
+            "candidateDps": 170398.94684037837,
+            "deltaDps": 414.6079234329809,
+            "deltaPercent": 0.24390948370576596,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 624,
+              "marginPercent": 0.36669631897468613,
+              "significant": false
+            }
+          }
+        }
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 12.958454777,
+            "physicalProfiles": 11,
+            "nativeCombatProcesses": 8,
+            "procurementDomain": "5"
+          },
+          "parent": {
+            "seconds": 13.448441166,
+            "physicalProfiles": 11,
+            "nativeCombatProcesses": 8,
+            "procurementDomain": "5"
+          },
+          "candidate": {
+            "seconds": 9.654077276,
+            "physicalProfiles": 7,
+            "nativeCombatProcesses": 6,
+            "procurementDomain": "3"
+          }
+        },
+        "winners": {
+          "confirmed": [
+            null,
+            null
+          ],
+          "lots": [
+            [
+              1207422156,
+              "NECK"
+            ]
+          ],
+          "cost": 200000,
+          "comparison": {
+            "baselineDps": 170045.7541644218,
+            "candidateDps": 170121.11187908208,
+            "deltaDps": 75.35771466026199,
+            "deltaPercent": 0.0443161401062661,
+            "confidence": 95,
+            "uncertainty": {
+              "marginDps": 611,
+              "marginPercent": 0.3589132317511585,
+              "significant": false
+            }
+          }
+        }
+      }
+    },
+    "enhanced": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "seconds": 39.32876863,
+            "physicalProfiles": 19,
+            "nativeCombatProcesses": 14,
+            "procurementDomain": "5"
+          },
+          "parent": {
+            "seconds": 62.672569713,
+            "physicalProfiles": 19,
+            "nativeCombatProcesses": 14,
+            "procurementDomain": "5"
+          },
+          "candidate": {
+            "seconds": 60.431955159,
+            "physicalProfiles": 17,
+            "nativeCombatProcesses": 13,
+            "procurementDomain": "5"
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              "1207743241:NECK:auction:469b4fe661ced8e9d6c1e29b6a733fd7"
+            ],
+            "key": "09d9d69979b196f94558318c968ec2d2b14dc0f29568e463ff62beadba4181e3",
+            "cost": 3907000,
+            "combat": {
+              "dps": 170700.24503509275,
+              "dpsError": 220.96472643859502,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          },
+          {
+            "lots": [
+              "1207743241:NECK:auction:469b4fe661ced8e9d6c1e29b6a733fd7"
+            ],
+            "key": "09d9d69979b196f94558318c968ec2d2b14dc0f29568e463ff62beadba4181e3",
+            "cost": 3907000,
+            "combat": {
+              "dps": 170700.24503509275,
+              "dpsError": 220.96472643859502,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "seconds": 34.37495342,
+            "physicalProfiles": 19,
+            "nativeCombatProcesses": 14,
+            "procurementDomain": "5"
+          },
+          "parent": {
+            "seconds": 69.564140845,
+            "physicalProfiles": 19,
+            "nativeCombatProcesses": 14,
+            "procurementDomain": "5"
+          },
+          "candidate": {
+            "seconds": 67.619753442,
+            "physicalProfiles": 17,
+            "nativeCombatProcesses": 13,
+            "procurementDomain": "5"
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              "1207422156:NECK:auction:db561568877a659bedfe87995ac5d25f"
+            ],
+            "key": "452dc52b93c96519de3b77e2f1e7a6c16e9d0c1c32f839889cf51f1566bb8c2f",
+            "cost": 478000,
+            "combat": {
+              "dps": 170698.85876736345,
+              "dpsError": 222.56524988471307,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          },
+          {
+            "lots": [
+              "1207422156:NECK:auction:db561568877a659bedfe87995ac5d25f"
+            ],
+            "key": "452dc52b93c96519de3b77e2f1e7a6c16e9d0c1c32f839889cf51f1566bb8c2f",
+            "cost": 478000,
+            "combat": {
+              "dps": 170698.85876736345,
+              "dpsError": 222.56524988471307,
+              "confidence": 95,
+              "iterations": 750,
+              "engine": "SimulationCraft 1210-01 · 18428cd"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "physicalOracle": {
+    "bareEversongPairs": 8,
+    "differentNegativeControls": 8,
+    "bareEversongPhysicalProfiles": 24,
+    "matchedFields": [
+      "mean DPS",
+      "DPS standard error",
+      "simulated events"
+    ],
+    "independentMarkets": {
+      "physicalProfiles": 130,
+      "matchedClasses": 16,
+      "matchedReceipts": 34,
+      "byRealm": {
+        "draenor": [
+          1,
+          2
+        ],
+        "silvermoon": [
+          15,
+          32
+        ]
+      }
+    },
+    "iterations": [
+      100,
+      750
+    ],
+    "crossMarketNote": "Real Draenor Fury and Silvermoon Fire Mage native runs. Counts by realm list matched classes and receipts, with 2 precision passes per receipt."
+  },
+  "fullMarketDeadlines": {
+    "equipment": {
+      "statusAtCutoff": "running",
+      "seconds": 180.04838273500002,
+      "progress": {
+        "phase": "simulating",
+        "completed": 1,
+        "total": 393
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 48
+      },
+      "coverageAtCutoff": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "stageWallSeconds": {
+        "ownership": 0.003496630999997251,
+        "armory": 0.0006550429999924745,
+        "market": 0.17805844599999363,
+        "equippedPresentation": 0.0017091960000002473,
+        "equippedCatalog": 0.0015521929999999884,
+        "catalog": 0.002288535000000593,
+        "details": 0.2976472199999944,
+        "references": 0.05658751000000802,
+        "search": 3.2459031620000007,
+        "checkpoint": 3.038910628000008,
+        "variants": 19.43875145299999,
+        "assembly": 150.48279612299999
+      }
+    },
+    "enhanced": {
+      "statusAtCutoff": "running",
+      "seconds": 180.115714565,
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "profilesInStartedBatchRequests": {
+        "auction-candidate": 2,
+        "auction-finalist": 45
+      },
+      "coverageAtCutoff": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "stageWallSeconds": {
+        "ownership": 0.002404384000000846,
+        "armory": 0.0006120379999988472,
+        "market": 0.16475847400000065,
+        "equippedPresentation": 0.0029539740000000163,
+        "equippedCatalog": 0.002678965999999946,
+        "catalog": 0.002304575999998178,
+        "details": 0.2491876200000047,
+        "references": 0.058712886000001165,
+        "search": 3.4528263540000026,
+        "checkpoint": 4.339448852000011,
+        "variants": 19.224693319000007,
+        "assembly": 1.1159680420000149,
+        "enhancements": 147.838260672
+      }
+    }
+  },
+  "fullMarketAccepted": false,
+  "researchOnly": {
+    "enabled": false,
+    "scope": "Exploratory hypothetical removal within joint paid neck + two rings only. Counts overlap between rows, and must not be added to certified savings.",
+    "hypothetical": {
+      "same-host-exact": {
+        "removedWhole": 89881,
+        "strictlyMoreMasteryOrVersatility": 0,
+        "remainingWhole": 345157017,
+        "removedTriples": 213
+      },
+      "same-host-ordered-ratings": {
+        "removedWhole": 6026031,
+        "strictlyMoreMasteryOrVersatility": 5936942,
+        "remainingWhole": 339220867,
+        "removedTriples": 10692
+      },
+      "any-host-exact": {
+        "removedWhole": 31599382,
+        "strictlyMoreMasteryOrVersatility": 0,
+        "remainingWhole": 313647516,
+        "removedTriples": 70306
+      },
+      "any-host-ordered-ratings": {
+        "removedWhole": 50239911,
+        "strictlyMoreMasteryOrVersatility": 30847836,
+        "remainingWhole": 295006987,
+        "removedTriples": 113798
+      },
+      "any-host-no-level-exact": {
+        "removedWhole": 92776041,
+        "strictlyMoreMasteryOrVersatility": 0,
+        "remainingWhole": 252470857,
+        "removedTriples": 193867
+      },
+      "any-host-no-level-ordered-ratings": {
+        "removedWhole": 135506160,
+        "strictlyMoreMasteryOrVersatility": 81591911,
+        "remainingWhole": 209740738,
+        "removedTriples": 283140
+      },
+      "any-host-no-health-no-level-ordered-ratings": {
+        "removedWhole": 239454911,
+        "strictlyMoreMasteryOrVersatility": 197104100,
+        "remainingWhole": 105791987,
+        "removedTriples": 479200
+      }
+    },
+    "oneNativeWitness": [
+      {
+        "spec": "Fury",
+        "n": 100,
+        "seed": 31459,
+        "mastery": 190,
+        "versatility": 69,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207441943:FINGER_2:auction:2e65e74d68679870fe1abcccd8e095d6"
+        ],
+        "cost": 2620000,
+        "dps": 159858.57193646164,
+        "se": 507.70461411116474,
+        "events": 419452
+      },
+      {
+        "spec": "Fury",
+        "n": 100,
+        "seed": 31459,
+        "mastery": 190,
+        "versatility": 68,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+        ],
+        "cost": 2620000,
+        "dps": 159831.18951578048,
+        "se": 507.6176486068635,
+        "events": 419452
+      },
+      {
+        "spec": "Fury",
+        "n": 750,
+        "seed": 4862137,
+        "mastery": 190,
+        "versatility": 69,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207441943:FINGER_2:auction:2e65e74d68679870fe1abcccd8e095d6"
+        ],
+        "cost": 2620000,
+        "dps": 159864.57760638365,
+        "se": 217.18971795588453,
+        "events": 3144531
+      },
+      {
+        "spec": "Fury",
+        "n": 750,
+        "seed": 4862137,
+        "mastery": 190,
+        "versatility": 68,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+        ],
+        "cost": 2620000,
+        "dps": 159837.1941569822,
+        "se": 217.15251519501513,
+        "events": 3144531
+      },
+      {
+        "spec": "Fire",
+        "n": 100,
+        "seed": 31459,
+        "mastery": 190,
+        "versatility": 69,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207441943:FINGER_2:auction:2e65e74d68679870fe1abcccd8e095d6"
+        ],
+        "cost": 2620000,
+        "dps": 209435.90540790794,
+        "se": 1047.953992678913,
+        "events": 524165
+      },
+      {
+        "spec": "Fire",
+        "n": 100,
+        "seed": 31459,
+        "mastery": 190,
+        "versatility": 68,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+        ],
+        "cost": 2620000,
+        "dps": 209402.60632902215,
+        "se": 1047.7925292424836,
+        "events": 524165
+      },
+      {
+        "spec": "Fire",
+        "n": 750,
+        "seed": 4862137,
+        "mastery": 190,
+        "versatility": 69,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207441943:FINGER_2:auction:2e65e74d68679870fe1abcccd8e095d6"
+        ],
+        "cost": 2620000,
+        "dps": 207803.7176649188,
+        "se": 393.82194472279184,
+        "events": 3908008
+      },
+      {
+        "spec": "Fire",
+        "n": 750,
+        "seed": 4862137,
+        "mastery": 190,
+        "versatility": 68,
+        "lotKeys": [
+          "1205563257:FINGER_1:auction:b3ea2c259f1d23bab76e5459a98aa560",
+          "1206866517:NECK:auction:915ab196f99b62a1f13af77a675b98a9",
+          "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+        ],
+        "cost": 2620000,
+        "dps": 207770.81429006098,
+        "se": 393.7625049702649,
+        "events": 3908008
+      }
+    ]
+  },
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/jewelry-suffix.ijMxXg"
+}

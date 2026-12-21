@@ -1,0 +1,35 @@
+{
+  "13937": {
+    "start": 18873,
+    "name": "Grand Marshal's Stave",
+    "baseline": 828.3378770361227,
+    "dps": 842.9363878781654,
+    "before": "35b564946109f520bd7e456b95a668485b4364cc867611a803cdeeaa4056cf50",
+    "after": "34bf4dfa344b30c5b49c720a65ec7b7169df3b0848fff7a7107b7327b28b3691",
+    "dpsPerUnit": 14.598510842042712,
+    "standardError": 0.7921643583989485,
+    "identicalFights": 0
+  },
+  "11750": {
+    "start": 18873,
+    "name": "Grand Marshal's Stave",
+    "baseline": 828.3378770361227,
+    "dps": 828.8781334746785,
+    "before": "35b564946109f520bd7e456b95a668485b4364cc867611a803cdeeaa4056cf50",
+    "after": "f1092e022e6911fe17e6429104cb96b5e52c6253464b2ef29f1210cbdee0429b",
+    "dpsPerUnit": 0.5402564385558838,
+    "standardError": 1.2943384829658928,
+    "identicalFights": 0
+  },
+  "17780": {
+    "start": 22383,
+    "name": "Sageblade",
+    "baseline": 545.8038862480256,
+    "dps": 534.2409200734105,
+    "before": "91b00f2a111ebe5137b0505fc1b28ce74260b930c913ab374c33a00d4d6b804a",
+    "after": "479d2c605875b98c051641383da23220042819a732f7e202f71247c528652a8f",
+    "dpsPerUnit": -11.562966174615116,
+    "standardError": 1.435032550844252,
+    "identicalFights": 0
+  }
+}

@@ -1,0 +1,48 @@
+7fbb7dc3b Player Keep an inactive Shado-Pan grant out of verified Mistweaver talent selections
+dbb18e15a Player Independently replay ten pinned historical Retail encounters and reject mismatched builds
+2a98d31ac Player Read anonymized Retail healer and tank event totals offline with strict build separation
+b15ad82df Player Check the image element type before decoding tank comparison media
+6f802c6f8 Player Recheck variant and effective health before routing saved Retail tank results
+f0ead16a4 Player Verify both tank comparison icons against captured DEV media
+1df44ee7d Player Check tank recommendations and damage readings on mobile and desktop in both locales
+cdfc8f3ea Player Check tank alternatives against every eligible SimC control and correct the footwear label
+169490165 Player Try the next tank replacement when a higher ranked item fails either encounter
+PASS 28 direct encounters, 16 DEV runs, 4 winning replacements
+Ran 162 tests in 20.436s
+Ran 3 tests in 0.002s
+TEST scripts/test-farm-archive.mjs
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+TEST scripts/test-farm-drops.mjs
+TEST scripts/test-farm-editions.mjs
+TEST scripts/test-farm-effects.mjs
+TEST scripts/test-farm-frequency.mjs
+TEST scripts/test-farm-healing.mjs
+TEST scripts/test-farm-import.mjs
+TEST scripts/test-farm-library.mjs
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-measurements.mjs
+TEST scripts/test-farm-next.mjs
+TEST scripts/test-farm-npc.mjs
+TEST scripts/test-farm-owned-ranking.mjs
+TEST scripts/test-farm-picker-media.mjs
+TEST scripts/test-farm-progress.mjs
+TEST scripts/test-farm-queue.mjs
+TEST scripts/test-farm-routes.mjs
+TEST scripts/test-farm-season.mjs
+TEST scripts/test-farm-storage.mjs
+TEST scripts/test-farm-tank.mjs
+TEST scripts/test-farm-tier.mjs
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+TEST scripts/test-gear-farm-settings.mjs
+TEST scripts/test-gear-farm-upgrades.mjs
+TEST scripts/test-gear-farm.mjs
+# tests 130
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+  8 passed (26.0s)

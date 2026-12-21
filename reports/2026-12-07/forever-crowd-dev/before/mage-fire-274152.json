@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "5ac40ab45336d71ce57c5ff5d2ed7bda5dbf7865",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 580.6565158007173,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 274152
+        },
+        "name": "Roogug's Severed Head",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "razorfen-kraul",
+            "kind": "dungeon",
+            "zone": "Razorfen Kraul",
+            "zoneId": 491,
+            "boss": "Roogug",
+            "npcId": 6168,
+            "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-kraul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 585.4397915782149,
+    "gain": 4.783275777497579,
+    "gainPerGold": null,
+    "gainStandardError": 0.5087184796434068
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "razorfen-kraul"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

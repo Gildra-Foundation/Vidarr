@@ -1,0 +1,26 @@
+{
+  "1": {
+    "patterns": 1,
+    "surviving": 884906048,
+    "pruned": 56679720,
+    "seconds": 0.7085156620014459
+  },
+  "2": {
+    "patterns": 1,
+    "surviving": 884906048,
+    "pruned": 56679720,
+    "seconds": 0.6712739809881896
+  },
+  "3": {
+    "patterns": 1,
+    "surviving": 884906048,
+    "pruned": 56679720,
+    "seconds": 0.6593882089946419
+  },
+  "4": {
+    "patterns": 1,
+    "surviving": 884906048,
+    "pruned": 56679720,
+    "seconds": 0.6684317900799215
+  }
+}

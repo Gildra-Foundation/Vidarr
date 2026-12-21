@@ -1,0 +1,32 @@
+{
+  "actual": {
+    "ms": 90345.657995,
+    "usage": {
+      "user": 5074412,
+      "system": 175075
+    },
+    "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+    "checked": 646,
+    "valid": 500,
+    "starting": 26436,
+    "options": 1783,
+    "union": 88073.93106600002,
+    "iterations": [
+      100
+    ],
+    "httpCount": 500
+  },
+  "replay": {
+    "ms": 1476.1014759999998,
+    "usage": {
+      "user": 1957163,
+      "system": 78946
+    },
+    "digest": "9a7497c653459579b854afb294a207c74ab20c87865e9ffc6a64d51601c7bb7b",
+    "checked": 646,
+    "valid": 500,
+    "httpCount": 0
+  },
+  "nativeProcesses": 50,
+  "nativeCpuSeconds": 155.80732899999998
+}

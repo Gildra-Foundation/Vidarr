@@ -1,0 +1,23 @@
+﻿ID;Предмет;Специализация;Слот;Изменено WoWSims / 750;Изменено ForeverSims / 750;Движок;Пар;Средняя разница DPS;Стандартная ошибка;Интервал включает 0
+9449;Manual Crowd Pummeler;paladin-retribution;main_hand;750;0;primary;750;47.66204257190597;0.8879319954100163;0
+9477;The Chief's Enforcer;warrior-fury;main_hand;744;0;primary;750;12.501371316283453;1.0220326994448208;0
+10844;Spire of Hakkar;druid-balance;main_hand;0;750;native;750;8.250825331059914;0.017145882387033157;0
+10847;Dragon's Call;paladin-retribution;main_hand;750;0;primary;750;15.950395927106722;0.7770748463074367;0
+11086;Jang'thraze the Protector;paladin-retribution;main_hand;750;0;primary;3000;-0.011898566590522592;0.02776782900431077;1
+11808;Circle of Flame;druid-balance;head;0;750;native;750;21.231864273503604;0.30008752619579676;0
+11816;Angerforge's Battle Axe;paladin-retribution;main_hand;750;0;primary;750;12.833882282886465;0.9057321057611313;0
+12243;Smoldering Claw;warrior-fury;main_hand;0;750;native;750;3.5640403942774066;0.9136139345716974;0
+12592;Blackblade of Shahram;paladin-retribution;main_hand;745;0;primary;750;20.670007537620105;0.8127170106438258;0
+13213;Smolderweb's Eye;druid-balance;trinket1;0;750;native;750;2.4113056676398603;0.6927542637221723;0
+13353;Book of the Dead;rogue-combat;off_hand;750;0;primary;750;13.365370521598637;0.270335554717322;0
+13408;Soul Breaker;warrior-fury;main_hand;0;750;native;3000;1.5832952019906483;0.405998245369003;0
+13515;Ramstein's Lightning Bolts;druid-balance;trinket1;0;750;native;750;2.4113056676398603;0.6927542637221723;0
+13937;Headmaster's Charge;druid-balance;main_hand;740;0;primary;750;2.424113214260494;0.8391172366265037;0
+14576;Ebon Hilt of Marduk;rogue-combat;main_hand;0;750;native;750;3.875018086266606;0.7233793674827168;0
+17780;Blade of Eternal Darkness;shaman-elemental;main_hand;730;0;primary;750;5.288670191444077;1.12769648786419;0
+17943;Fist of Stone;paladin-retribution;main_hand;668;0;primary;3000;0.04109325878059606;0.024109694220095835;1
+18324;Waveslicer;paladin-retribution;main_hand;750;0;primary;750;9.014200821529517;0.23915764084323674;0
+18371;Mindtap Talisman;druid-balance;trinket1;748;0;primary;750;-7.904497095897077;1.1161530742197834;0
+18383;Force Imbued Gauntlets;paladin-retribution;hands;750;0;primary;750;4.512322948767665;0.29895927935455224;0
+18388;Stoneshatter;hunter-marksmanship;ranged;750;0;primary;750;5.931248525307298;0.909626999135524;0
+22321;Heart of Wyrmthalak;hunter-marksmanship;trinket2;750;0;primary;750;16.555695854949082;0.35263667712884605;0

@@ -1,0 +1,32 @@
+{
+  "source": {
+    "revision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "path": "sim/common/forever/stat_bonus_procs_auto_gen.go",
+    "sha256": "09cccf34f30a186c69a13c7127d360e6a78528072adcabfd25939dea59f9c4fe",
+    "item": 14576,
+    "registered": 1298501,
+    "unmodeled": 18656
+  },
+  "rows": [
+    {
+      "old": 14576,
+      "base": "f8a8b837db972b89d637fea0cc5ebb419e3439e58e89228ed032c4977027767e",
+      "trial": "ae3c237de7b117253cbe0d787e1c30b8c4f03adfac0ef0e710bf30b832e9a0d5",
+      "delta": {
+        "dpsPerUnit": 9.242329380610496,
+        "standardError": 0.4098288881071968,
+        "identicalFights": 0
+      }
+    },
+    {
+      "old": 0,
+      "base": "641e06bfb7e779de3dedd4fbaed5c109b76c4a0a750200466ad2d5601534a4bf",
+      "trial": "ae3c237de7b117253cbe0d787e1c30b8c4f03adfac0ef0e710bf30b832e9a0d5",
+      "delta": {
+        "dpsPerUnit": 125.29817902503018,
+        "standardError": 0.4811900642858981,
+        "identicalFights": 0
+      }
+    }
+  ]
+}

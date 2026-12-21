@@ -1,0 +1,70 @@
+{
+  "scope": "Both ring slots initially empty. Other slots worn. Conditional model assumes the same combat event path and native per-hit damage dependencies. No general admission certificate.",
+  "baseline": [
+    157509.31239401727,
+    550.3555447614217
+  ],
+  "seed": 31459,
+  "screenIterations": 100,
+  "receipts": 788,
+  "nativeStatLanes": 174,
+  "combinedCornerAndLeafLanes": 211,
+  "nativeContenderSimulations": 1,
+  "anchorNativeSimulations": 1,
+  "wornBaselineSimulations": 1,
+  "screenSeconds": 11.658576239133254,
+  "groupCuts": 32,
+  "individualSkips": 58,
+  "fullMarketSimulationsSaved": 0,
+  "prototypeAvoidedIndividualSimulations": 786,
+  "maxMeanError": 4.0745362639427185e-10,
+  "maxSeError": 9.890754881780595e-12,
+  "worstBoundShortfall": 0.0,
+  "conditional": {
+    "best": [
+      1206253357,
+      1205788365
+    ],
+    "confirmedDps": [
+      1206253357,
+      1205788365
+    ],
+    "confirmedValue": [
+      1206253357,
+      1205788365
+    ]
+  },
+  "stock": {
+    "best": [
+      1206253357,
+      1205788365
+    ],
+    "confirmedDps": [
+      1206253357,
+      1205788365
+    ],
+    "confirmedValue": [
+      1206253357,
+      1205788365
+    ]
+  },
+  "freshPrecision": [
+    {
+      "lots": [],
+      "cost": 0,
+      "gold": 157387.24398567207,
+      "se": 203.41910988037964
+    },
+    {
+      "lots": [
+        1206253357,
+        1205788365
+      ],
+      "cost": 13015300,
+      "gold": 159535.5287605225,
+      "se": 206.0825911665081
+    }
+  ],
+  "precisionMatches": true,
+  "screenAndPrecisionSeconds": 14.832081347936764
+}

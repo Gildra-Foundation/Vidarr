@@ -1,0 +1,1847 @@
+[
+  {
+    "zone": "blackfathom-deeps",
+    "npc": 4829,
+    "boss": "Aku'mai",
+    "item": 252514,
+    "name": "Stormrider's Leather Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/4829/aku-mai",
+      "sha256": "c6c546f3de24c9ffaf381a24ca1abc7d2568de7caa0432a88f04520ed2abfa11",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/4829/akumai",
+      "status": "unavailable"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/4829",
+      "sha256": "b6a0a1a434a92abd5a0d84e6bfb683bfe8272c784ce293d7cecb0b8800faf31a",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/4829",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "blackfathom-deeps",
+    "npc": 4832,
+    "boss": "Twilight Lord Kelris",
+    "item": 252515,
+    "name": "Wisdom's Leather Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/4832/twilight-lord-kelris",
+      "sha256": "e1fceee62359f9f5b5383bf98e7c7b3fdd9fa169d39abdf8d27656cddeb6e2fa",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/4832/twilight-lord-kelris",
+      "sha256": "e16e8eec997ea8aa090662643167661fcf06a8edfc5db9df2e6e47adf7a59695",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/4832",
+      "sha256": "a09440bcbd305cebde188384a45038b731aacd2cd7f85c8eb3a701b6377eab29",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/4832",
+      "status": "not in displayed drops",
+      "corpses": 12
+    }
+  },
+  {
+    "zone": "blackrock-depths",
+    "npc": 9033,
+    "boss": "General Angerforge",
+    "item": 11841,
+    "name": "Senior Designer's Pantaloons",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/9033/general-angerforge",
+      "sha256": "0555ad4c1bd0d41c3445434fb980307855bf531a0be6eb1adbb9d964bebc2e57",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/9033/general-angerforge",
+      "sha256": "6e3fa37a9550a62f10713b65809e6ab1cd9a7974589478da7269f3baa7b2d205",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/9033",
+      "sha256": "a3fc2def98bcbca7269624f4ebf383f4971ca8146a0f06f36cb9ab4ff485136f",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/9033",
+      "status": "not in displayed drops",
+      "corpses": 6
+    }
+  },
+  {
+    "zone": "blackrock-depths",
+    "npc": 9476,
+    "boss": "Watchman Doomgrip",
+    "item": 22205,
+    "name": "Black Steel Bindings",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/9476/watchman-doomgrip",
+      "sha256": "b01073a893a7e5a3b6c0d0b8def93664e113519bc16a3ecf114e0b46592f6042",
+      "status": "no observed count",
+      "percent": 1.8
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/9476/watchman-doomgrip",
+      "sha256": "90fadce98eb8c49e0f39255d160ce70316a356234e81bcb86f11455d14eefb18",
+      "status": "Classic estimate",
+      "percent": 1.8
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/9476",
+      "sha256": "c38085c7c9d26575c7acce05cfb2e940dd77b547580b34308cf9d3a5e5368487",
+      "status": "Classic estimate",
+      "percent": 1.8
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/9476",
+      "status": "not in displayed drops",
+      "corpses": 1
+    }
+  },
+  {
+    "zone": "blackrock-depths",
+    "npc": 9476,
+    "boss": "Watchman Doomgrip",
+    "item": 22254,
+    "name": "Wand of Eternal Light",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/9476/watchman-doomgrip",
+      "sha256": "b01073a893a7e5a3b6c0d0b8def93664e113519bc16a3ecf114e0b46592f6042",
+      "status": "no observed count",
+      "percent": 0.75
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/9476/watchman-doomgrip",
+      "sha256": "90fadce98eb8c49e0f39255d160ce70316a356234e81bcb86f11455d14eefb18",
+      "status": "Classic estimate",
+      "percent": 0.75
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/9476",
+      "sha256": "c38085c7c9d26575c7acce05cfb2e940dd77b547580b34308cf9d3a5e5368487",
+      "status": "Classic estimate",
+      "percent": 0.75
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/9476",
+      "status": "not in displayed drops",
+      "corpses": 1
+    }
+  },
+  {
+    "zone": "blackrock-depths",
+    "npc": 9476,
+    "boss": "Watchman Doomgrip",
+    "item": 22255,
+    "name": "Magma Forged Band",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/9476/watchman-doomgrip",
+      "sha256": "b01073a893a7e5a3b6c0d0b8def93664e113519bc16a3ecf114e0b46592f6042",
+      "status": "no observed count",
+      "percent": 0.22
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/9476/watchman-doomgrip",
+      "sha256": "90fadce98eb8c49e0f39255d160ce70316a356234e81bcb86f11455d14eefb18",
+      "status": "Classic estimate",
+      "percent": 0.22
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/9476",
+      "sha256": "c38085c7c9d26575c7acce05cfb2e940dd77b547580b34308cf9d3a5e5368487",
+      "status": "Classic estimate",
+      "percent": 0.22
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/9476",
+      "status": "not in displayed drops",
+      "corpses": 1
+    }
+  },
+  {
+    "zone": "blackrock-depths",
+    "npc": 9476,
+    "boss": "Watchman Doomgrip",
+    "item": 22256,
+    "name": "Mana Shaping Handwraps",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/9476/watchman-doomgrip",
+      "sha256": "b01073a893a7e5a3b6c0d0b8def93664e113519bc16a3ecf114e0b46592f6042",
+      "status": "no observed count",
+      "percent": 1.9
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/9476/watchman-doomgrip",
+      "sha256": "90fadce98eb8c49e0f39255d160ce70316a356234e81bcb86f11455d14eefb18",
+      "status": "Classic estimate",
+      "percent": 1.9
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/9476",
+      "sha256": "c38085c7c9d26575c7acce05cfb2e940dd77b547580b34308cf9d3a5e5368487",
+      "status": "Classic estimate",
+      "percent": 1.9
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/9476",
+      "status": "not in displayed drops",
+      "corpses": 1
+    }
+  },
+  {
+    "zone": "gnomeregan",
+    "npc": 7361,
+    "boss": "Grubbis",
+    "item": 252514,
+    "name": "Stormrider's Leather Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7361/grubbis",
+      "sha256": "c93a071133bb030e731e336c5c240f7be16a341b95dd55668bb854dbfb90587e",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7361/grubbis",
+      "sha256": "908c1cc80e50cbdf29378bbfa8f2f4941bb6f876f595b609cd28a524527013d1",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7361",
+      "sha256": "2b220a13276ecd2694bfb9635269f6b86d8b715ad588e25845d97053ab6fa87e",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7361",
+      "status": "not in displayed drops",
+      "corpses": 8
+    }
+  },
+  {
+    "zone": "gnomeregan",
+    "npc": 7361,
+    "boss": "Grubbis",
+    "item": 252515,
+    "name": "Wisdom's Leather Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7361/grubbis",
+      "sha256": "c93a071133bb030e731e336c5c240f7be16a341b95dd55668bb854dbfb90587e",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7361/grubbis",
+      "sha256": "908c1cc80e50cbdf29378bbfa8f2f4941bb6f876f595b609cd28a524527013d1",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7361",
+      "sha256": "2b220a13276ecd2694bfb9635269f6b86d8b715ad588e25845d97053ab6fa87e",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7361",
+      "status": "not in displayed drops",
+      "corpses": 8
+    }
+  },
+  {
+    "zone": "maraudon",
+    "npc": 12203,
+    "boss": "Landslide",
+    "item": 14666,
+    "name": "Keeper's Gloves",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/12203/landslide",
+      "sha256": "3540237044c39748e78e3bf28b5df92342d1df95861beffe4e6c767af0963cd0",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/12203/landslide",
+      "sha256": "b6700424de9a5135d77eac6601ced8d08c5eeed3fa5f35bfcbc9eec6eeca2602",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/12203",
+      "sha256": "3c6c5ad5797d22b1ed8c9547491bbb45aef597f64f99a014510a2f64d4683971",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/12203",
+      "status": "not in displayed drops",
+      "corpses": 9
+    }
+  },
+  {
+    "zone": "maraudon",
+    "npc": 12203,
+    "boss": "Landslide",
+    "item": 14794,
+    "name": "Protector Ankleguards",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/12203/landslide",
+      "sha256": "3540237044c39748e78e3bf28b5df92342d1df95861beffe4e6c767af0963cd0",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/12203/landslide",
+      "sha256": "b6700424de9a5135d77eac6601ced8d08c5eeed3fa5f35bfcbc9eec6eeca2602",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/12203",
+      "sha256": "3c6c5ad5797d22b1ed8c9547491bbb45aef597f64f99a014510a2f64d4683971",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/12203",
+      "status": "not in displayed drops",
+      "corpses": 9
+    }
+  },
+  {
+    "zone": "maraudon",
+    "npc": 12225,
+    "boss": "Celebras the Cursed",
+    "item": 14448,
+    "name": "Highborne Bracelets",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/12225/celebras-the-cursed",
+      "sha256": "dec2a407f64734239f633802aacb39a665977633b6d459f11cc1540ccbc5b3cf",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/12225/celebras-the-cursed",
+      "sha256": "d981bf3ab9368f75a507c59186b936b55af59b603faf9e52a3d362fa616253d4",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/12225",
+      "sha256": "f2df809d231e20f9edb964dd212de4f395f861dee2c8f4cd64faf2683fde8eb4",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/12225",
+      "status": "not in displayed drops",
+      "corpses": 9
+    }
+  },
+  {
+    "zone": "razorfen-kraul",
+    "npc": 4428,
+    "boss": "Death Speaker Jargba",
+    "item": 252514,
+    "name": "Stormrider's Leather Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/4428/death-speaker-jargba",
+      "sha256": "e880ac20c01ca6c7e73969b9ae5589f95854a0b94ff232fd66786186dc5e9f7a",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/4428/death-speaker-jargba",
+      "sha256": "3f220b71873b35a6e0101b08cfeb2cf67c7ec4ebaabcdfee9b1518a314a1d403",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/4428",
+      "sha256": "7f16260fd372317642f3f984c11357702709dc77a7841b60bac9b767fa67caa9",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/4428",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "scarlet-monastery",
+    "npc": 3977,
+    "boss": "High Inquisitor Whitemane",
+    "item": 8157,
+    "name": "Jouster's Chestplate",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/3977/high-inquisitor-whitemane",
+      "sha256": "ee4285691efd8264db7d00a18eaeb92442648a5884da4b69a0908bee45f8c4e2",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/3977/high-inquisitor-whitemane",
+      "sha256": "c58b1a5936f40cd6d78fa4cabaa8aa15fda74a0626ac5897c79a1d7dafbacfb6",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/3977",
+      "sha256": "ba7704938654435bdf868cf84683e17ade6ff39cbedc3f51de29b2801e2130fa",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/3977",
+      "status": "not in displayed drops",
+      "corpses": 3
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 12103,
+    "name": "Star of Mystaria",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 13348,
+    "name": "Demonshear",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 13353,
+    "name": "Book of the Dead",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 13358,
+    "name": "Wyrmtongue Shoulders",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 13359,
+    "name": "Crown of Tyranny",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 13360,
+    "name": "Gift of the Elven Magi",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 13369,
+    "name": "Fire Striders",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 16725,
+    "name": "Lightforge Boots",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 18717,
+    "name": "Hammer of the Grand Crusader",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 18718,
+    "name": "Grand Crusader's Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "stratholme",
+    "npc": 10812,
+    "boss": "Balnazzar",
+    "item": 18720,
+    "name": "Shroud of the Nathrezim",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/10812/grand-crusader-dathrohan",
+      "sha256": "c82a3476d5d48fcc4d4a00880b87a1d94cf5cd67e010e74bc47ebbd8aea3a63d",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/10812/grand-crusader-dathrohan",
+      "sha256": "a58a8e78b1e770ba4a037e8c9eab2e0a326c4f007f51311c17a38653e708d11b",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/10812",
+      "sha256": "e22489188fe66e926cf0e8630acc4076a137a9f989fb621478c60fe0c0039adc",
+      "status": "different NPC name",
+      "actual": "Grand Crusader Dathrohan"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/10812",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5719,
+    "boss": "Morphaz",
+    "item": 10797,
+    "name": "Firebreather",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5719/morphaz",
+      "sha256": "2afb1ddae56ec53138a91e1eafed7448549f86a4f7dbb99cd2ec7206b16e1159",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5719/morphaz",
+      "sha256": "f1923fd144696a8f388fb886f2da78a8dfbb0f54bca4e7883b8c9f6293c2689e",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5719",
+      "sha256": "a6c64c5b73ed1f06de87e5b4b7500744263a46c475d53a2a5d557f3ac715169f",
+      "status": "Classic estimate",
+      "percent": 5.0
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5719",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5719,
+    "boss": "Morphaz",
+    "item": 12243,
+    "name": "Smoldering Claw",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5719/morphaz",
+      "sha256": "2afb1ddae56ec53138a91e1eafed7448549f86a4f7dbb99cd2ec7206b16e1159",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5719/morphaz",
+      "sha256": "f1923fd144696a8f388fb886f2da78a8dfbb0f54bca4e7883b8c9f6293c2689e",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5719",
+      "sha256": "a6c64c5b73ed1f06de87e5b4b7500744263a46c475d53a2a5d557f3ac715169f",
+      "status": "Classic estimate",
+      "percent": 5.0
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5719",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5719,
+    "boss": "Morphaz",
+    "item": 12463,
+    "name": "Drakefang Butcher",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5719/morphaz",
+      "sha256": "2afb1ddae56ec53138a91e1eafed7448549f86a4f7dbb99cd2ec7206b16e1159",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5719/morphaz",
+      "sha256": "f1923fd144696a8f388fb886f2da78a8dfbb0f54bca4e7883b8c9f6293c2689e",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5719",
+      "sha256": "a6c64c5b73ed1f06de87e5b4b7500744263a46c475d53a2a5d557f3ac715169f",
+      "status": "Classic estimate",
+      "percent": 5.0
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5719",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5719,
+    "boss": "Morphaz",
+    "item": 12464,
+    "name": "Bloodfire Talons",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5719/morphaz",
+      "sha256": "2afb1ddae56ec53138a91e1eafed7448549f86a4f7dbb99cd2ec7206b16e1159",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5719/morphaz",
+      "sha256": "f1923fd144696a8f388fb886f2da78a8dfbb0f54bca4e7883b8c9f6293c2689e",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5719",
+      "sha256": "a6c64c5b73ed1f06de87e5b4b7500744263a46c475d53a2a5d557f3ac715169f",
+      "status": "Classic estimate",
+      "percent": 5.0
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5719",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5719,
+    "boss": "Morphaz",
+    "item": 12465,
+    "name": "Nightfall Drape",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5719/morphaz",
+      "sha256": "2afb1ddae56ec53138a91e1eafed7448549f86a4f7dbb99cd2ec7206b16e1159",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5719/morphaz",
+      "sha256": "f1923fd144696a8f388fb886f2da78a8dfbb0f54bca4e7883b8c9f6293c2689e",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5719",
+      "sha256": "a6c64c5b73ed1f06de87e5b4b7500744263a46c475d53a2a5d557f3ac715169f",
+      "status": "Classic estimate",
+      "percent": 5.0
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5719",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5719,
+    "boss": "Morphaz",
+    "item": 12466,
+    "name": "Dawnspire Cord",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5719/morphaz",
+      "sha256": "2afb1ddae56ec53138a91e1eafed7448549f86a4f7dbb99cd2ec7206b16e1159",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5719/morphaz",
+      "sha256": "f1923fd144696a8f388fb886f2da78a8dfbb0f54bca4e7883b8c9f6293c2689e",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5719",
+      "sha256": "a6c64c5b73ed1f06de87e5b4b7500744263a46c475d53a2a5d557f3ac715169f",
+      "status": "Classic estimate",
+      "percent": 5.0
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5719",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5720,
+    "boss": "Weaver",
+    "item": 10797,
+    "name": "Firebreather",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5720/weaver",
+      "sha256": "5993bcb8785082cd7161fc78cd51f0d8e5375331fdaed2aed21447bb814a8097",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5720/weaver",
+      "sha256": "75e1164519c94664a6392efbb4e0ad0c8a8d59f00f89c205a2ea9cf40dd462f9",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5720",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5720",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5720,
+    "boss": "Weaver",
+    "item": 12243,
+    "name": "Smoldering Claw",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5720/weaver",
+      "sha256": "5993bcb8785082cd7161fc78cd51f0d8e5375331fdaed2aed21447bb814a8097",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5720/weaver",
+      "sha256": "75e1164519c94664a6392efbb4e0ad0c8a8d59f00f89c205a2ea9cf40dd462f9",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5720",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5720",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5720,
+    "boss": "Weaver",
+    "item": 12463,
+    "name": "Drakefang Butcher",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5720/weaver",
+      "sha256": "5993bcb8785082cd7161fc78cd51f0d8e5375331fdaed2aed21447bb814a8097",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5720/weaver",
+      "sha256": "75e1164519c94664a6392efbb4e0ad0c8a8d59f00f89c205a2ea9cf40dd462f9",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5720",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5720",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5720,
+    "boss": "Weaver",
+    "item": 12464,
+    "name": "Bloodfire Talons",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5720/weaver",
+      "sha256": "5993bcb8785082cd7161fc78cd51f0d8e5375331fdaed2aed21447bb814a8097",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5720/weaver",
+      "sha256": "75e1164519c94664a6392efbb4e0ad0c8a8d59f00f89c205a2ea9cf40dd462f9",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5720",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5720",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5720,
+    "boss": "Weaver",
+    "item": 12465,
+    "name": "Nightfall Drape",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5720/weaver",
+      "sha256": "5993bcb8785082cd7161fc78cd51f0d8e5375331fdaed2aed21447bb814a8097",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5720/weaver",
+      "sha256": "75e1164519c94664a6392efbb4e0ad0c8a8d59f00f89c205a2ea9cf40dd462f9",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5720",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5720",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5720,
+    "boss": "Weaver",
+    "item": 12466,
+    "name": "Dawnspire Cord",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5720/weaver",
+      "sha256": "5993bcb8785082cd7161fc78cd51f0d8e5375331fdaed2aed21447bb814a8097",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5720/weaver",
+      "sha256": "75e1164519c94664a6392efbb4e0ad0c8a8d59f00f89c205a2ea9cf40dd462f9",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5720",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5720",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5721,
+    "boss": "Dreamscythe",
+    "item": 10797,
+    "name": "Firebreather",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5721/dreamscythe",
+      "sha256": "0e99b01b02cd4cd05e9d1b9da5299225ee6e333de3ebf93e062dc4220c4f16c1",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5721/dreamscythe",
+      "sha256": "38a0145a9ce658f6a07b9260306794a3ee39498319320e90b5865600f5e9a27c",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5721",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5721",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5721,
+    "boss": "Dreamscythe",
+    "item": 12243,
+    "name": "Smoldering Claw",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5721/dreamscythe",
+      "sha256": "0e99b01b02cd4cd05e9d1b9da5299225ee6e333de3ebf93e062dc4220c4f16c1",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5721/dreamscythe",
+      "sha256": "38a0145a9ce658f6a07b9260306794a3ee39498319320e90b5865600f5e9a27c",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5721",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5721",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5721,
+    "boss": "Dreamscythe",
+    "item": 12463,
+    "name": "Drakefang Butcher",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5721/dreamscythe",
+      "sha256": "0e99b01b02cd4cd05e9d1b9da5299225ee6e333de3ebf93e062dc4220c4f16c1",
+      "status": "observed",
+      "percent": 50.0,
+      "seen": 1,
+      "total": 2
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5721/dreamscythe",
+      "sha256": "38a0145a9ce658f6a07b9260306794a3ee39498319320e90b5865600f5e9a27c",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5721",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5721",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5721,
+    "boss": "Dreamscythe",
+    "item": 12464,
+    "name": "Bloodfire Talons",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5721/dreamscythe",
+      "sha256": "0e99b01b02cd4cd05e9d1b9da5299225ee6e333de3ebf93e062dc4220c4f16c1",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5721/dreamscythe",
+      "sha256": "38a0145a9ce658f6a07b9260306794a3ee39498319320e90b5865600f5e9a27c",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5721",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5721",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5721,
+    "boss": "Dreamscythe",
+    "item": 12465,
+    "name": "Nightfall Drape",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5721/dreamscythe",
+      "sha256": "0e99b01b02cd4cd05e9d1b9da5299225ee6e333de3ebf93e062dc4220c4f16c1",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5721/dreamscythe",
+      "sha256": "38a0145a9ce658f6a07b9260306794a3ee39498319320e90b5865600f5e9a27c",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5721",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5721",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5721,
+    "boss": "Dreamscythe",
+    "item": 12466,
+    "name": "Dawnspire Cord",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5721/dreamscythe",
+      "sha256": "0e99b01b02cd4cd05e9d1b9da5299225ee6e333de3ebf93e062dc4220c4f16c1",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5721/dreamscythe",
+      "sha256": "38a0145a9ce658f6a07b9260306794a3ee39498319320e90b5865600f5e9a27c",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5721",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5721",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5722,
+    "boss": "Hazzas",
+    "item": 10797,
+    "name": "Firebreather",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5722/hazzas",
+      "sha256": "e4dad61b8cc20e3bbbaaf019a485b3ed8ff2b072546d34551c9bb23ea916ed6e",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5722/hazzas",
+      "sha256": "670a676eda02449bfbfb9beff188977d2a5bc59c9ba3340b4a434e927830b84f",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5722",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5722",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5722,
+    "boss": "Hazzas",
+    "item": 12243,
+    "name": "Smoldering Claw",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5722/hazzas",
+      "sha256": "e4dad61b8cc20e3bbbaaf019a485b3ed8ff2b072546d34551c9bb23ea916ed6e",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5722/hazzas",
+      "sha256": "670a676eda02449bfbfb9beff188977d2a5bc59c9ba3340b4a434e927830b84f",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5722",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5722",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5722,
+    "boss": "Hazzas",
+    "item": 12463,
+    "name": "Drakefang Butcher",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5722/hazzas",
+      "sha256": "e4dad61b8cc20e3bbbaaf019a485b3ed8ff2b072546d34551c9bb23ea916ed6e",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5722/hazzas",
+      "sha256": "670a676eda02449bfbfb9beff188977d2a5bc59c9ba3340b4a434e927830b84f",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5722",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5722",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5722,
+    "boss": "Hazzas",
+    "item": 12464,
+    "name": "Bloodfire Talons",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5722/hazzas",
+      "sha256": "e4dad61b8cc20e3bbbaaf019a485b3ed8ff2b072546d34551c9bb23ea916ed6e",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5722/hazzas",
+      "sha256": "670a676eda02449bfbfb9beff188977d2a5bc59c9ba3340b4a434e927830b84f",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5722",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5722",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5722,
+    "boss": "Hazzas",
+    "item": 12465,
+    "name": "Nightfall Drape",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5722/hazzas",
+      "sha256": "e4dad61b8cc20e3bbbaaf019a485b3ed8ff2b072546d34551c9bb23ea916ed6e",
+      "status": "observed",
+      "percent": 100.0,
+      "seen": 1,
+      "total": 1
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5722/hazzas",
+      "sha256": "670a676eda02449bfbfb9beff188977d2a5bc59c9ba3340b4a434e927830b84f",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5722",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5722",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 5722,
+    "boss": "Hazzas",
+    "item": 12466,
+    "name": "Dawnspire Cord",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/5722/hazzas",
+      "sha256": "e4dad61b8cc20e3bbbaaf019a485b3ed8ff2b072546d34551c9bb23ea916ed6e",
+      "status": "no observed count",
+      "percent": 6.3
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/5722/hazzas",
+      "sha256": "670a676eda02449bfbfb9beff188977d2a5bc59c9ba3340b4a434e927830b84f",
+      "status": "Classic estimate",
+      "percent": 6.2
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/5722",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/5722",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 8443,
+    "boss": "Avatar of Hakkar",
+    "item": 10838,
+    "name": "Might of Hakkar",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8443/avatar-of-hakkar",
+      "sha256": "ca8d564a864e41a63eeb4a07b6aad86a90ac90581acfd521548c1feeb6551b53",
+      "status": "no observed count",
+      "percent": 20.0
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8443/avatar-of-hakkar",
+      "sha256": "0fe0daac7df70105df24ea37cc24506b6f7f0198c13e1b24da47f2a3838fe622",
+      "status": "Classic estimate",
+      "percent": 20.0
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8443",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8443",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 8443,
+    "boss": "Avatar of Hakkar",
+    "item": 10842,
+    "name": "Windscale Sarong",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8443/avatar-of-hakkar",
+      "sha256": "ca8d564a864e41a63eeb4a07b6aad86a90ac90581acfd521548c1feeb6551b53",
+      "status": "no observed count",
+      "percent": 40.0
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8443/avatar-of-hakkar",
+      "sha256": "0fe0daac7df70105df24ea37cc24506b6f7f0198c13e1b24da47f2a3838fe622",
+      "status": "Classic estimate",
+      "percent": 40.0
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8443",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8443",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 8443,
+    "boss": "Avatar of Hakkar",
+    "item": 10843,
+    "name": "Featherskin Cape",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8443/avatar-of-hakkar",
+      "sha256": "ca8d564a864e41a63eeb4a07b6aad86a90ac90581acfd521548c1feeb6551b53",
+      "status": "no observed count",
+      "percent": 40.0
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8443/avatar-of-hakkar",
+      "sha256": "0fe0daac7df70105df24ea37cc24506b6f7f0198c13e1b24da47f2a3838fe622",
+      "status": "Classic estimate",
+      "percent": 40.0
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8443",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8443",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 8443,
+    "boss": "Avatar of Hakkar",
+    "item": 10844,
+    "name": "Spire of Hakkar",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8443/avatar-of-hakkar",
+      "sha256": "ca8d564a864e41a63eeb4a07b6aad86a90ac90581acfd521548c1feeb6551b53",
+      "status": "no observed count",
+      "percent": 20.0
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8443/avatar-of-hakkar",
+      "sha256": "0fe0daac7df70105df24ea37cc24506b6f7f0198c13e1b24da47f2a3838fe622",
+      "status": "Classic estimate",
+      "percent": 20.0
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8443",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8443",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 8443,
+    "boss": "Avatar of Hakkar",
+    "item": 10845,
+    "name": "Warrior's Embrace",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8443/avatar-of-hakkar",
+      "sha256": "ca8d564a864e41a63eeb4a07b6aad86a90ac90581acfd521548c1feeb6551b53",
+      "status": "no observed count",
+      "percent": 39.8
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8443/avatar-of-hakkar",
+      "sha256": "0fe0daac7df70105df24ea37cc24506b6f7f0198c13e1b24da47f2a3838fe622",
+      "status": "Classic estimate",
+      "percent": 40.0
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8443",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8443",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "sunken-temple",
+    "npc": 8443,
+    "boss": "Avatar of Hakkar",
+    "item": 10846,
+    "name": "Bloodshot Greaves",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8443/avatar-of-hakkar",
+      "sha256": "ca8d564a864e41a63eeb4a07b6aad86a90ac90581acfd521548c1feeb6551b53",
+      "status": "no observed count",
+      "percent": 39.8
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8443/avatar-of-hakkar",
+      "sha256": "0fe0daac7df70105df24ea37cc24506b6f7f0198c13e1b24da47f2a3838fe622",
+      "status": "Classic estimate",
+      "percent": 40.0
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8443",
+      "status": "unavailable"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8443",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "the-stockade",
+    "npc": 1716,
+    "boss": "Bazil Thredd",
+    "item": 252514,
+    "name": "Stormrider's Leather Helm",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/1716/bazil-thredd",
+      "sha256": "363b2302df66991c2629914d7afd5b4b2032855f6fba066665c4da600cf83213",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/1716/bazil-thredd",
+      "sha256": "db1c4879425a8ff93ce99c684847387e31b48336c0007679d0e2505a61b6c202",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/1716",
+      "sha256": "9e297cae3152552c58f48c1dac4747519c8ea84d2943717717db186ef43b1014",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/1716",
+      "status": "not in displayed drops",
+      "corpses": 1
+    }
+  },
+  {
+    "zone": "uldaman",
+    "npc": 4854,
+    "boss": "Grimlok",
+    "item": 8144,
+    "name": "Chromite Pauldrons",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/4854/grimlok",
+      "sha256": "1efc2cf9101089dd039ca30bbcf6cc09aaa26a9c5b1a29919660b50832cdc5e9",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/4854/grimlok",
+      "sha256": "57f7c8d01e2a834f2a8d857aa26c3b78360278e39bb4fbad042b2a7b22f0ddba",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/4854",
+      "sha256": "d4eba224df8806e96a582023e12d005c3f33d74b2344743a6abe442ad58bab26",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/4854",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "uldaman",
+    "npc": 7291,
+    "boss": "Galgann Firehammer",
+    "item": 4062,
+    "name": "Imperial Leather Pants",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7291/galgann-firehammer",
+      "sha256": "641cbfb0400a3522dc2ae44e97cb9805c306d6ca73011f3355e34b070686dceb",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7291/galgann-firehammer",
+      "sha256": "57ea8915ec5260fa405732e12aa1cc3dac7fa26164d561e1f447a111c63921b9",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7291",
+      "sha256": "9d380b74281a56515cde2bd30c6d1dbfdebeb75412aa64bc5db5e6ba43b718a6",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7291",
+      "status": "not in displayed drops",
+      "corpses": 11
+    }
+  },
+  {
+    "zone": "wailing-caverns",
+    "npc": 3670,
+    "boss": "Lord Pythas",
+    "item": 12978,
+    "name": "Stormbringer Belt",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/3670/lord-pythas",
+      "sha256": "a41cc6af79667dc574f21c02a4b68dca9e889d34a19c6a501b0d3d3a00dc6956",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/3670/lord-pythas",
+      "sha256": "ec979206355bda015bc8ba629955a3112ebfa89d78de9e97a7036568c9ac9fed",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/3670",
+      "sha256": "7527fd5c73fdf49edd995f5c8ab4d409dd277e97d1130624880cfec40ec10e51",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/3670",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "wailing-caverns",
+    "npc": 3671,
+    "boss": "Lady Anacondra",
+    "item": 12992,
+    "name": "Searing Blade",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/3671/lady-anacondra",
+      "sha256": "a6dd8d3e4a12e46b8b30fc61c5106f3f318ccc500bcbc35d1729b1cc619b54bd",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/3671/lady-anacondra",
+      "sha256": "9a5c7f9a4dfc45228631c92fa04d05768960417fac18dd70660a466d56fa65d1",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/3671",
+      "sha256": "17e46f47705e56b54de4aee8962a99482eaf7aa1c6c5e2921a173148772a3d0b",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/3671",
+      "status": "not in displayed drops",
+      "corpses": 19
+    }
+  },
+  {
+    "zone": "zul-farrak",
+    "npc": 7272,
+    "boss": "Theka the Martyr",
+    "item": 14660,
+    "name": "Scorpashi Shoulder Pads",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7272/theka-the-martyr",
+      "sha256": "89d59b60f7e595daa72294eb500424b7eb5e963c9e24a8963ea973d610bf73d3",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7272/theka-the-martyr",
+      "sha256": "25faad9572a4c8c0ee99f583d759cf40ee654295377570f4c390f75708b596eb",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7272",
+      "sha256": "25153c82347def693ab1d59be93330eeda31fc64ea292e6b8aa65f001795636d",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7272",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "zul-farrak",
+    "npc": 7272,
+    "boss": "Theka the Martyr",
+    "item": 15964,
+    "name": "Silksand Star",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7272/theka-the-martyr",
+      "sha256": "89d59b60f7e595daa72294eb500424b7eb5e963c9e24a8963ea973d610bf73d3",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7272/theka-the-martyr",
+      "sha256": "25faad9572a4c8c0ee99f583d759cf40ee654295377570f4c390f75708b596eb",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7272",
+      "sha256": "25153c82347def693ab1d59be93330eeda31fc64ea292e6b8aa65f001795636d",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7272",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "zul-farrak",
+    "npc": 7273,
+    "boss": "Gahz'rilla",
+    "item": 14787,
+    "name": "Khan's Mantle",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7273/gahz-rilla",
+      "sha256": "bcf0a0defe3fd91f33e17b820f2697a6c7f032ca859727a031c7aaa76d37b136",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7273/gahzrilla",
+      "sha256": "1f890d9c831165bebc58353870df834c0a5159cfaddbec5b50426ace5e21a4d4",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7273",
+      "sha256": "ee2aa4cd1492f9cc69a0832e3d9fb59cc7824d80e723dcb9f2d631794aad6f39",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7273",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "zul-farrak",
+    "npc": 7795,
+    "boss": "Hydromancer Velratha",
+    "item": 1447,
+    "name": "Ring of Saviors",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/7795/hydromancer-velratha",
+      "sha256": "7eceea75438978bc10b4ed731653496acbff06c71b3c2b7305948ec537b6a7ad",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/7795/hydromancer-velratha",
+      "sha256": "78e4f2a9f1684640cfeda09be72488d6291748a433579644f87e6b81fe334e5f",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/7795",
+      "sha256": "c1cbd2afc9f7e2a259866d956380fcdbd25997c4f159ee81155f2057a9b2a1a7",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/7795",
+      "status": "not accessible",
+      "corpses": null
+    }
+  },
+  {
+    "zone": "zul-farrak",
+    "npc": 8127,
+    "boss": "Antu'sul",
+    "item": 14840,
+    "name": "Tyrant's Legplates",
+    "foreverdb": {
+      "url": "https://www.foreverdb.app/en/forever/npcs/8127/antu-sul",
+      "sha256": "01475e308c8bec167fb23df09bf3be17b3947fd030acce841c3914688efbaf77",
+      "status": "no matching row"
+    },
+    "everlook": {
+      "url": "https://everlookdb.com/npc/8127/antusul",
+      "sha256": "24b0abf061e559816145bf7248f1afa3b40c0feeed4fcd08f2cdd44b2c1b6a2e",
+      "status": "no matching row"
+    },
+    "bindon": {
+      "url": "https://bindonforever.com/npc/8127",
+      "sha256": "d9f4c478a67adeb319d4a5074143806eeda79558df29703391c2b15f57fddd84",
+      "status": "no matching row"
+    },
+    "foreverdroprate": {
+      "url": "https://www.foreverdroprate.com/mobs/8127",
+      "status": "not in displayed drops",
+      "corpses": 7
+    }
+  }
+]

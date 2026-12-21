@@ -1,0 +1,15 @@
+{
+  "uniqueBrowserCases": 204,
+  "allFinalOutcomesPassed": true,
+  "initialRuns": [
+    "Mobile overlap caught by screenshot after first functional run; scoped CSS fixed and geometry checked on final run.",
+    "28 legacy automatic-assembly fixture failures fixed by echoing accepted goal; all36 automatic-assembly cases then passed."
+  ],
+  "sourceReports": [
+    "build-modes-main.json",
+    "build-modes-final.json",
+    "build-modes-auto-final.json",
+    "build-modes-shopping.json"
+  ],
+  "backend": "All68 reliability suites covered:60 passed initial full run;8 failing VM fixture suites passed after real-validator imports were added. See backend-harness-retest.md."
+}

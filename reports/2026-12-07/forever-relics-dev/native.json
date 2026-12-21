@@ -1,0 +1,62 @@
+[
+  {
+    "id": 22397,
+    "spec": "druid-balance",
+    "trial": "0ce0b4e7bbbb8921e53fe25ba0bde85e7f85097be27b3be6269dd69767c64915",
+    "row": "fad48fd7a9d7b38910f5363127f71575ae3faf41fca4a7775a4e0c6afe0a7b53",
+    "full": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+    "empty": "1c946750eb49f16e34ab5abfea82766319ad53c3a568243774b4dcc426b06a5c",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "id": 23198,
+    "spec": "druid-balance",
+    "trial": "016c977ed772c7be44df92fc8c422cd3255235026fc644fee8b4a50c16593c40",
+    "row": "9557802579fe3a91030459a9d7cd710e30fa65c6d973f1e30f32ef63691355e8",
+    "full": "711a8b5889be8d1f6679645cce8397e64add02bc6a5236854c7d7f25a3f7aab6",
+    "empty": "1c946750eb49f16e34ab5abfea82766319ad53c3a568243774b4dcc426b06a5c",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "id": 22400,
+    "spec": "paladin-retribution",
+    "trial": "2d24fd2c8e307d1118b5ff26b66052eaedb0df188c06f2bc09e63ed5ecd6ed59",
+    "row": "20eb78ac4a0053312052d57cae293f5c4398a222bfe37dadf57f718249a97bc1",
+    "full": "b61754fab70833eb0d6e79be0df41e4a812c62693f35df29ae9b5f8f3c5359b9",
+    "empty": "6f44052e4d3a5bc95b064812c8017b4d4cdde104f564d7c2ebc9c8f9c5ea9b6c",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "id": 23201,
+    "spec": "paladin-retribution",
+    "trial": "e52ca7bd2b6ee7818a442941f463ca7cda92424d9e9870e020ec9bc3f5833379",
+    "row": "6af6ab2ce0923f66dbfa96beffea8b4780528bdc1d68af2bf53ad70970eaf60e",
+    "full": "b61754fab70833eb0d6e79be0df41e4a812c62693f35df29ae9b5f8f3c5359b9",
+    "empty": "6f44052e4d3a5bc95b064812c8017b4d4cdde104f564d7c2ebc9c8f9c5ea9b6c",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "id": 22395,
+    "spec": "shaman-elemental",
+    "trial": "31788e56eca588471d81dcfe38e40756290fd684dc377d299ce88be4e3334973",
+    "row": "7e432f22123ce92031bba50667944c0a9de33c299860fa651305888032400511",
+    "full": "6e6337cbf879eaed5e6f6fb53bf825a5a61b2cb0c2749337310da60698432cc6",
+    "empty": "b33318d3edd6637eb5f115a4fdfd8b96f2300782cad781bee0d69aa76391e973",
+    "dpsPerUnit": 0.4862538847768412,
+    "standardError": 0.001737847279800403,
+    "identicalFights": 0,
+    "shockDps": [
+      0.0,
+      24.31269423884166,
+      0.0
+    ]
+  }
+]

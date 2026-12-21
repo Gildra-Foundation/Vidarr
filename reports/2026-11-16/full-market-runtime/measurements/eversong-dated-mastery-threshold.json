@@ -1,0 +1,496 @@
+[
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 0,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 157667.6058273169,
+    "se": 550.9374267956391,
+    "events": 419753,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 32,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 158724.5181310416,
+    "se": 554.4608945564256,
+    "events": 419753,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 33,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 158757.54664053308,
+    "se": 554.5710668921965,
+    "events": 419753,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 34,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "d69d117cb4c0c17234144db58476b453f429cd7c637e41c4a7a206ccae620356",
+    "mean": 158790.5751500245,
+    "se": 554.6812430786564,
+    "events": 419753,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 35,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 158363.48869793297,
+    "se": 541.0797649584629,
+    "events": 420297,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 36,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 158396.52952921262,
+    "se": 541.1915250495495,
+    "events": 420297,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 70,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 159519.91779271926,
+    "se": 544.9935808843175,
+    "events": 420297,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 141,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "c86e4ffdda2286b915aba1b6d5944599004721a8dbd049e7cef9135ddbf53bfb",
+    "mean": 161865.81681357155,
+    "se": 552.946732885721,
+    "events": 420297,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 99.0,
+        "count": 99,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 0,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "24856b990de65ba23244fc209d48628320f90dfc43e0cc3b06efc8eb50856790",
+    "mean": 157545.4197940316,
+    "se": 203.63290497199864,
+    "events": 3156615,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 749.0,
+        "count": 749,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 33,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "24856b990de65ba23244fc209d48628320f90dfc43e0cc3b06efc8eb50856790",
+    "mean": 158634.98810042493,
+    "se": 204.92173689786537,
+    "events": 3156615,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 749.0,
+        "count": 749,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 34,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "24856b990de65ba23244fc209d48628320f90dfc43e0cc3b06efc8eb50856790",
+    "mean": 158668.0053218307,
+    "se": 204.96081597669922,
+    "events": 3156615,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 749.0,
+        "count": 749,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 35,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "8bf3e4c285291497c3e771a948f5619f337c7e2bf1ecbeb861ffe566c7c9bb66",
+    "mean": 158519.85180535063,
+    "se": 206.97875746912206,
+    "events": 3154139,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 749.0,
+        "count": 749,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": false,
+    "additionalMastery": 141,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "8bf3e4c285291497c3e771a948f5619f337c7e2bf1ecbeb861ffe566c7c9bb66",
+    "mean": 162018.0227818747,
+    "se": 211.27777875433512,
+    "events": 3154139,
+    "buffs": [],
+    "casts": [
+      {
+        "sum": 749.0,
+        "count": 749,
+        "mean": 1.0
+      }
+    ]
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 0,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 157960.52361326665,
+    "se": 544.1448517725713,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 32,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 159021.87299417797,
+    "se": 547.3699897768773,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 33,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 159055.04016233154,
+    "se": 547.4708304896701,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 34,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 159088.207330485,
+    "se": 547.571674523973,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 35,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 159121.37449863847,
+    "se": 547.6725218779519,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 36,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 159154.54166679198,
+    "se": 547.7733725497744,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 70,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 160282.22538401032,
+    "se": 551.2042565015166,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 141,
+    "iterations": 100,
+    "seed": 31459,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "11e51f1712ca018b9f8b981303a279d7401c0d0875fdff2dab1e6f4f70a5ffc8",
+    "mean": 162637.09432290762,
+    "se": 558.3807997561582,
+    "events": 421705,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 0,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "ae9af3709a82ecce7d1fe776180d2a9bcf586955e2168ee671875f6f2343a309",
+    "mean": 156882.97483293238,
+    "se": 207.27862422378826,
+    "events": 3157388,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 33,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "ae9af3709a82ecce7d1fe776180d2a9bcf586955e2168ee671875f6f2343a309",
+    "mean": 157973.19929272478,
+    "se": 208.59091730785968,
+    "events": 3157388,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 34,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "ae9af3709a82ecce7d1fe776180d2a9bcf586955e2168ee671875f6f2343a309",
+    "mean": 158006.23639756706,
+    "se": 208.63070242763882,
+    "events": 3157388,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 35,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "ae9af3709a82ecce7d1fe776180d2a9bcf586955e2168ee671875f6f2343a309",
+    "mean": 158039.27350240908,
+    "se": 208.67048863789864,
+    "events": 3157388,
+    "buffs": [],
+    "casts": []
+  },
+  {
+    "disabledAncestralCall": true,
+    "additionalMastery": 141,
+    "iterations": 750,
+    "seed": 4862137,
+    "lots": [
+      1205779143,
+      1209034327
+    ],
+    "trace": "ae9af3709a82ecce7d1fe776180d2a9bcf586955e2168ee671875f6f2343a309",
+    "mean": 161541.20661568132,
+    "se": 212.89388613677954,
+    "events": 3157388,
+    "buffs": [],
+    "casts": []
+  }
+]

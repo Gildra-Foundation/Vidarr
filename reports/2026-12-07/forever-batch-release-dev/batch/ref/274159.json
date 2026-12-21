@@ -1,0 +1,27 @@
+{
+  "id": 274159,
+  "spec": "shaman-elemental",
+  "index": 6,
+  "slot": "hands",
+  "item": "353c88e01e7375dd858aa36cb6e18074589eb8eb789d9b59111421de027037c3",
+  "request": "6356bd2bc7fbb3077e81a90cc6d569f63bef390ba0065d5fec4254828ff9a7a3",
+  "sources": [
+    [
+      "razorfen-kraul",
+      4424
+    ]
+  ],
+  "effects": [
+    1293333
+  ],
+  "samples": 750,
+  "primary": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+  "stripped": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+  "primaryDps": 802.7421217338751,
+  "hits": 94252,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

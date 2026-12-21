@@ -1,0 +1,8 @@
+6868ff94a Player Measure the Dal Rend two-piece aura and class-specific armor with independent WoWSims probes
+1f1a43b3d Player Keep unselected off-hand equipment locked in quick previews and exhaustive Forever searches
+aa6f69d76 Player Verify ten Dal Rend transitions with independent native item and aura probes
+9e22a47a2 Player Check Dal Rend swaps and the two-piece bonus against the measured ForeverSims preset
+db1ba8b07 Player Verify retained Dal Rend companion and two-piece contribution in both DEV locales
+b974a5bf8 Player Reproduce unselected off-hand removal on DEV and verify quick and exhaustive fixes
+604d3d659 Player Enumerate all legal Blackrock Spire hand combinations independently of the picker
+52d3d1caf Player Audit locked slots, Dal Rend set gains and localized DEV results against the exhaustive reference

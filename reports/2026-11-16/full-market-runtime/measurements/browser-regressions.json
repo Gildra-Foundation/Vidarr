@@ -1,0 +1,142 @@
+{
+  "status": "verified",
+  "phase": "green",
+  "sourceRevision": "9bd1709f88446818f9d3862bc715f3ba3e4d39d6",
+  "startedAt": "2026-11-19T23:27:56.657Z",
+  "harnessReactStrictMode": true,
+  "actualFontBundle": {
+    "fonts": [
+      {
+        "file": "pt-serif-regular-cyrillic.woff2",
+        "css": "@font-face {font-family:'PT Serif';src:url('/audit-fonts/pt-serif-regular-cyrillic.woff2') format('woff2')}",
+        "sha256": "050aee25e3462f72c4d357ee964b8df1801e701bae8af275b697581a87c04a48"
+      },
+      {
+        "file": "pt-serif-regular-latin.woff2",
+        "css": "@font-face {font-family:'PT Serif';src:url('/audit-fonts/pt-serif-regular-latin.woff2') format('woff2')}",
+        "sha256": "4271064a37f3ffc0aac5f3806db8a72acc23e19447d1804e4e80d8796cbf6330"
+      }
+    ]
+  },
+  "scope": "Versioned Playwright tests of actual current UI in a generated private loopback harness. All market/item/DPS/job facts are synthetic. No auth, upstream/native, or production jobs.",
+  "sourceFilesSHA256AtStart": {
+    "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "c041a052bfbedd32abaed50901573c8469f176cddd8e3e1709138d56a98df855",
+    "apps/web/components/wow/audit/AuctionGearResult.tsx": "ed35ac132179b01e9b3665dd040cc74cab878b68c22726e45b70e311d5368333",
+    "apps/web/components/wow/audit/AuctionShoppingList.tsx": "adb8cd35725a0e564e9dbcef0c26d5ca845035d70d52e5ea42ef8f2954d93f38",
+    "apps/web/lib/wow/auctionGearResult.ts": "9c272e331703e214bf7e3d2f6313bb24f58440c05a1770ffb6ee8f0f1b9f700f",
+    "apps/web/lib/wow/auctionShoppingList.ts": "dd3d138c6d1e2c1cfad6df67a2b0aa8b71c95b4133ec2621a15c2ff7f11e17fe",
+    "apps/web/lib/wow/auctionShoppingProgress.ts": "1b39109be055618f12f230fca544467e3be30f2a77d7c684c0a3c5324e96fa6a",
+    "apps/web/components/wow/audit/AuctionGearSuggestions.tsx": "a6127d0c8fbb3ff1cce7dcb318d1c595cc87b9661b332bdb28f99d12de03ca77",
+    "apps/web/components/wow/audit/GearPlannerItem.tsx": "5feb65304939750e30ac127d33dd51903f178014dd3a24d1e5cbeca3514d7ee5",
+    "apps/web/components/wow/audit/auctionGearOptimizer.module.css": "ec93422619a56a4945e62edc7333d9570717eee3adc2c961c78361ab58b1486c",
+    "apps/web/lib/wow/auctionGearRecommendations.ts": "a25556df06b6dafd37bd2a77208de9e1a7d7f5e0f70d23b96624595ba4a31719",
+    "apps/web/lib/wow/auctionGearCoverage.ts": "70f8b15f1be61251b0753e48c4e77041c124ae6544d126ee3628d5b135a4ce43",
+    "apps/web/lib/wow/auctionGearCoverageCopy.ts": "b5209389b23a4e2149ea4b5e0547cdd718a1a46ba95f47b1f8c519a6805ea874",
+    "apps/web/lib/wow/auctionGearClient.ts": "deaa59c50b7da1ac9a43030786fa7faba13131c94a188b423116a31a35ef7602",
+    "apps/web/lib/wow/auctionGearRunPolicy.ts": "4136492b88b0c9f6b55789b0bb4c000ab646065be8a3819820fbaa17ccc7fb6c",
+    "apps/web/lib/wow/auctionGearEnhancementMode.ts": "719189679eb1ace953bc919c2b825b902cafe3093e04243bc68d3ba9a9596c57",
+    "apps/web/lib/wow/auctionGearFreshness.ts": "648d4876e81bc0bb4f68dacffebaaae58a1972f0f7f42a3350d302d882ef4bc3",
+    "apps/web/lib/wow/auctionGearBudget.ts": "d27e0cdefaa5c91b306d32d946889cb570a6be1cea92f5bf407709c15e1bd82d",
+    "apps/web/lib/wow/auctionGearCopy.ts": "346173b7246fb16eb3f01770bee68780b643ed2a7f2b73b5fd07e5f39a15637f",
+    "apps/web/lib/wow/auctionGearSelectionTransport.ts": "d6d4a804fef25f643205df0acc0ac261326ef32297febae93bc2b453f7245877",
+    "apps/web/app/globals.css": "feddcc0eea390ffda97e482a2b0a46cba4293e04daea4a672f90a24dc848ee3d",
+    "apps/web/app/styles/site-theme.css": "807ba1e2f2c843bc2facc62dfe5c746ba689a45eb7a5943f7e662df5cbaf8b0e",
+    "apps/web/components/wow/audit/WarcraftTooltip.tsx": "7074cd37693d4797dc39e354b0d20df9a089fdeacd94797e1baa8f9a0e539d33",
+    "apps/web/components/wow/audit/gearPlannerItem.module.css": "d1908ec17c7c04435bbc68a1ea720bcacf8c392adf24b9c6ffd9a27d0711d47d"
+  },
+  "cases": [
+    {
+      "title": "build modes: full equipment starts directly and continues assembly until complete",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 36
+      }
+    },
+    {
+      "title": "build modes: enhanced waits beyond finished equipment and returns gems and enchants",
+      "project": "ru-1440",
+      "expectedStatus": "passed",
+      "status": "passed",
+      "errors": [],
+      "attachments": [
+        {
+          "name": "synthetic-quick-full-http",
+          "contentType": "application/json",
+          "body": "[redacted]"
+        }
+      ],
+      "source": {
+        "file": "ui-build-modes.spec.ts",
+        "line": 45
+      }
+    }
+  ],
+  "browserErrors": [],
+  "unresolvedFailures": [],
+  "listener": "LISTEN 0      511    127.0.0.1:49325 0.0.0.0:* users:((\"next-server (v1\",pid=1039543,fd=22))",
+  "server": {
+    "pid": 1039525,
+    "cwd": "~/Documents/Codex/2026-11-16/new-chat/work/gildra-market-runtime/.artifacts/auction-completion-20261016/ui/goal-native-modes-run-1795130876611/harness",
+    "argv": [
+      "~/.local/bin/node",
+      "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/node_modules/next/dist/bin/next",
+      "dev",
+      "--webpack",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "49325"
+    ],
+    "baseURL": "http://127.0.0.1:49325"
+  },
+  "testExecution": {
+    "code": 0,
+    "signal": null
+  },
+  "runnerErrors": [],
+  "allRegressionsRed": false,
+  "allRegressionsGreen": true,
+  "cleanup": {
+    "status": "verified",
+    "ownProcessGroup": 1039525,
+    "privatePortClosed": true
+  },
+  "sourceFilesSHA256AtEnd": {
+    "apps/web/components/wow/audit/AuctionGearOptimizer.tsx": "c041a052bfbedd32abaed50901573c8469f176cddd8e3e1709138d56a98df855",
+    "apps/web/components/wow/audit/AuctionGearResult.tsx": "ed35ac132179b01e9b3665dd040cc74cab878b68c22726e45b70e311d5368333",
+    "apps/web/components/wow/audit/AuctionShoppingList.tsx": "adb8cd35725a0e564e9dbcef0c26d5ca845035d70d52e5ea42ef8f2954d93f38",
+    "apps/web/lib/wow/auctionGearResult.ts": "9c272e331703e214bf7e3d2f6313bb24f58440c05a1770ffb6ee8f0f1b9f700f",
+    "apps/web/lib/wow/auctionShoppingList.ts": "dd3d138c6d1e2c1cfad6df67a2b0aa8b71c95b4133ec2621a15c2ff7f11e17fe",
+    "apps/web/lib/wow/auctionShoppingProgress.ts": "1b39109be055618f12f230fca544467e3be30f2a77d7c684c0a3c5324e96fa6a",
+    "apps/web/components/wow/audit/AuctionGearSuggestions.tsx": "a6127d0c8fbb3ff1cce7dcb318d1c595cc87b9661b332bdb28f99d12de03ca77",
+    "apps/web/components/wow/audit/GearPlannerItem.tsx": "5feb65304939750e30ac127d33dd51903f178014dd3a24d1e5cbeca3514d7ee5",
+    "apps/web/components/wow/audit/auctionGearOptimizer.module.css": "ec93422619a56a4945e62edc7333d9570717eee3adc2c961c78361ab58b1486c",
+    "apps/web/lib/wow/auctionGearRecommendations.ts": "a25556df06b6dafd37bd2a77208de9e1a7d7f5e0f70d23b96624595ba4a31719",
+    "apps/web/lib/wow/auctionGearCoverage.ts": "70f8b15f1be61251b0753e48c4e77041c124ae6544d126ee3628d5b135a4ce43",
+    "apps/web/lib/wow/auctionGearCoverageCopy.ts": "b5209389b23a4e2149ea4b5e0547cdd718a1a46ba95f47b1f8c519a6805ea874",
+    "apps/web/lib/wow/auctionGearClient.ts": "deaa59c50b7da1ac9a43030786fa7faba13131c94a188b423116a31a35ef7602",
+    "apps/web/lib/wow/auctionGearRunPolicy.ts": "4136492b88b0c9f6b55789b0bb4c000ab646065be8a3819820fbaa17ccc7fb6c",
+    "apps/web/lib/wow/auctionGearEnhancementMode.ts": "719189679eb1ace953bc919c2b825b902cafe3093e04243bc68d3ba9a9596c57",
+    "apps/web/lib/wow/auctionGearFreshness.ts": "648d4876e81bc0bb4f68dacffebaaae58a1972f0f7f42a3350d302d882ef4bc3",
+    "apps/web/lib/wow/auctionGearBudget.ts": "d27e0cdefaa5c91b306d32d946889cb570a6be1cea92f5bf407709c15e1bd82d",
+    "apps/web/lib/wow/auctionGearCopy.ts": "346173b7246fb16eb3f01770bee68780b643ed2a7f2b73b5fd07e5f39a15637f",
+    "apps/web/lib/wow/auctionGearSelectionTransport.ts": "d6d4a804fef25f643205df0acc0ac261326ef32297febae93bc2b453f7245877",
+    "apps/web/app/globals.css": "feddcc0eea390ffda97e482a2b0a46cba4293e04daea4a672f90a24dc848ee3d",
+    "apps/web/app/styles/site-theme.css": "807ba1e2f2c843bc2facc62dfe5c746ba689a45eb7a5943f7e662df5cbaf8b0e",
+    "apps/web/components/wow/audit/WarcraftTooltip.tsx": "7074cd37693d4797dc39e354b0d20df9a089fdeacd94797e1baa8f9a0e539d33",
+    "apps/web/components/wow/audit/gearPlannerItem.module.css": "d1908ec17c7c04435bbc68a1ea720bcacf8c392adf24b9c6ffd9a27d0711d47d"
+  },
+  "productUnchangedDuringRun": true,
+  "finishedAt": "2026-11-19T23:28:52.168Z"
+}

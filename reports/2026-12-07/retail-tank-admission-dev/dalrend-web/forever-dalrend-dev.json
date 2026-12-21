@@ -1,0 +1,277 @@
+[
+  {
+    "setEffects": {
+      "bestDps": {
+        "gained": [
+          {
+            "id": 41,
+            "name": "Dal'Rend's Arms",
+            "count": 2
+          }
+        ],
+        "lost": [],
+        "gain": 9.275755527896147,
+        "standardError": 0.023403593296195478,
+        "withoutGain": 48.32955188794153,
+        "iterations": 750,
+        "controlFights": 750
+      }
+    },
+    "spec": "warrior-fury",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "280,38 → 266,52 DPS · Δ -13,86 ± 0,83",
+        "primaryError": "± 0,73",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Вождь Ренд Чернорук"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "382,12",
+            "396,93"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +9,28 DPS",
+          "Получено · Dal'Rend's Arms ×2",
+          "Без изменения бонусов · +48,33 DPS",
+          "Вклад бонусов уже в итоге · +9,28 ± 0,02 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "280,38 → 266,52 DPS · Δ -13,86 ± 0,83",
+        "primaryError": "± 0,73",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Вождь Ренд Чернорук"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "382,12",
+            "396,93"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +9,28 DPS",
+          "Получено · Dal'Rend's Arms ×2",
+          "Без изменения бонусов · +48,33 DPS",
+          "Вклад бонусов уже в итоге · +9,28 ± 0,02 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "280.38 → 266.52 DPS · Δ -13.86 ± 0.83",
+        "primaryError": "± 0.73",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Warchief Rend Blackhand"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "382.12",
+            "396.93"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +9.28 DPS",
+          "Gained · Dal'Rend's Arms ×2",
+          "Item change alone · +48.33 DPS",
+          "Bonus effect included in total · +9.28 ± 0.02 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "280.38 → 266.52 DPS · Δ -13.86 ± 0.83",
+        "primaryError": "± 0.73",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Warchief Rend Blackhand"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "382.12",
+            "396.93"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +9.28 DPS",
+          "Gained · Dal'Rend's Arms ×2",
+          "Item change alone · +48.33 DPS",
+          "Bonus effect included in total · +9.28 ± 0.02 DPS",
+          "WoWSims · 750 fights"
+        ]
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "604d3d6595367fec8f2c4763d1a6faa69c569249",
+    "mode": "full",
+    "slots": [
+      14
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 339.3268951247451,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 12940
+          },
+          "name": "Dal'Rend's Sacred Charge",
+          "oldItem": {
+            "id": 5191
+          },
+          "oldName": "Cruel Barb",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Warchief Rend Blackhand",
+              "npcId": 10429,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 396.93220254058275,
+      "gain": 57.60530741583767,
+      "gainPerGold": null,
+      "gainStandardError": 0.7345418000442815
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 280.3836492604606,
+      "dps": 266.51907318420575,
+      "gain": -13.864576076254822,
+      "standardError": 0.83475226449276,
+      "changes": {
+        "main_hand": 12940
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 6,
+    "simulationFights": 4500,
+    "locations": [
+      "blackrock-spire"
+    ],
+    "domainExhausted": true
+  }
+]

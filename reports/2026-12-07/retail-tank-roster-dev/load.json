@@ -1,0 +1,45 @@
+[
+  {
+    "spec": 268,
+    "options": 34,
+    "slots": 11,
+    "attempted": 14,
+    "accepted": {
+      "WAIST": 251235,
+      "LEGS": 251198,
+      "CHEST": 193764,
+      "SHOULDER": 251146,
+      "FINGER_1": 162544,
+      "HANDS": 159337,
+      "WRIST": 251135,
+      "FEET": 251153,
+      "BACK": 268253
+    },
+    "executions": 105,
+    "elapsedMs": 304058,
+    "peak": 2,
+    "saved": 0,
+    "optimized": 105,
+    "optimizedMs": 252803
+  },
+  {
+    "spec": 581,
+    "options": 58,
+    "slots": 13,
+    "attempted": 36,
+    "accepted": {
+      "HEAD": 193751,
+      "LEGS": 251198,
+      "WRIST": 251135,
+      "WAIST": 251235,
+      "HANDS": 159337,
+      "MAIN_HAND": 158714
+    },
+    "executions": 259,
+    "elapsedMs": 552739,
+    "peak": 2,
+    "saved": 65,
+    "optimized": 194,
+    "optimizedMs": 407182
+  }
+]

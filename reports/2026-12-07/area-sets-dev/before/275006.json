@@ -1,0 +1,53 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+  "mode": "full",
+  "slots": [
+    0
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 399.0357795463074,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Head",
+        "item": {
+          "id": 275006
+        },
+        "name": "Krol'dok Warplate Helmet",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "kroldok-stronghold",
+            "kind": "dungeon",
+            "zone": "Krol'dok Stronghold",
+            "zoneId": 16842,
+            "boss": "Nar'gurk",
+            "npcId": 258964,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 405.97424202918677,
+    "gain": 6.938462482879345,
+    "gainPerGold": null,
+    "gainStandardError": 0.017743454640740765
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "kroldok-stronghold"
+  ],
+  "domainExhausted": true
+}

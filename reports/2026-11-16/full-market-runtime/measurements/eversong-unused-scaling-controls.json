@@ -1,0 +1,259 @@
+{
+  "stockProfiles": 503,
+  "unique": 397,
+  "duplicateGroups": 99,
+  "finalistControls": [
+    {
+      "group": 0,
+      "seed": 31459,
+      "leftDps": 17119.46785385028,
+      "rightDps": 17119.46785385028,
+      "leftError": 25.197608648939383,
+      "rightError": 25.197608648939383,
+      "equal": true
+    },
+    {
+      "group": 0,
+      "seed": 4862137,
+      "leftDps": 17138.828465446582,
+      "rightDps": 17138.828465446582,
+      "leftError": 24.361547181952428,
+      "rightError": 24.361547181952428,
+      "equal": true
+    },
+    {
+      "group": 1,
+      "seed": 31459,
+      "leftDps": 19200.412252201844,
+      "rightDps": 19200.412252201844,
+      "leftError": 27.918103598298433,
+      "rightError": 27.918103598298433,
+      "equal": true
+    },
+    {
+      "group": 1,
+      "seed": 4862137,
+      "leftDps": 19224.72231843295,
+      "rightDps": 19224.72231843295,
+      "leftError": 27.36718159656014,
+      "rightError": 27.36718159656014,
+      "equal": true
+    },
+    {
+      "group": 2,
+      "seed": 31459,
+      "leftDps": 17508.050285137826,
+      "rightDps": 17508.050285137826,
+      "leftError": 26.64566547297481,
+      "rightError": 26.64566547297481,
+      "equal": true
+    },
+    {
+      "group": 2,
+      "seed": 4862137,
+      "leftDps": 17452.82790208825,
+      "rightDps": 17452.82790208825,
+      "leftError": 24.38930527081832,
+      "rightError": 24.38930527081832,
+      "equal": true
+    },
+    {
+      "group": 3,
+      "seed": 31459,
+      "leftDps": 15876.845545894383,
+      "rightDps": 15876.845545894383,
+      "leftError": 24.306277657306225,
+      "rightError": 24.306277657306225,
+      "equal": true
+    },
+    {
+      "group": 3,
+      "seed": 4862137,
+      "leftDps": 15883.033398301857,
+      "rightDps": 15883.033398301857,
+      "leftError": 23.02096405712106,
+      "rightError": 23.02096405712106,
+      "equal": true
+    },
+    {
+      "group": 4,
+      "seed": 31459,
+      "leftDps": 15620.027185083958,
+      "rightDps": 15620.027185083958,
+      "leftError": 22.940708410522095,
+      "rightError": 22.940708410522095,
+      "equal": true
+    },
+    {
+      "group": 4,
+      "seed": 4862137,
+      "leftDps": 15565.033164404713,
+      "rightDps": 15565.033164404713,
+      "leftError": 23.625147779652963,
+      "rightError": 23.625147779652963,
+      "equal": true
+    },
+    {
+      "group": 5,
+      "seed": 31459,
+      "leftDps": 16597.313509140087,
+      "rightDps": 16597.313509140087,
+      "leftError": 25.33321551912276,
+      "rightError": 25.33321551912276,
+      "equal": true
+    },
+    {
+      "group": 5,
+      "seed": 4862137,
+      "leftDps": 16496.12135573382,
+      "rightDps": 16496.12135573382,
+      "leftError": 24.15244539585339,
+      "rightError": 24.15244539585339,
+      "equal": true
+    },
+    {
+      "group": 6,
+      "seed": 31459,
+      "leftDps": 14960.136367413284,
+      "rightDps": 14960.136367413284,
+      "leftError": 22.080897946534865,
+      "rightError": 22.080897946534865,
+      "equal": true
+    },
+    {
+      "group": 6,
+      "seed": 4862137,
+      "leftDps": 14941.65144995045,
+      "rightDps": 14941.65144995045,
+      "leftError": 23.136779425651305,
+      "rightError": 23.136779425651305,
+      "equal": true
+    },
+    {
+      "group": 7,
+      "seed": 31459,
+      "leftDps": 16580.496034377487,
+      "rightDps": 16580.496034377487,
+      "leftError": 25.636503253616006,
+      "rightError": 25.636503253616006,
+      "equal": true
+    },
+    {
+      "group": 7,
+      "seed": 4862137,
+      "leftDps": 16630.897817390694,
+      "rightDps": 16630.897817390694,
+      "leftError": 23.828431088210145,
+      "rightError": 23.828431088210145,
+      "equal": true
+    },
+    {
+      "group": 8,
+      "seed": 31459,
+      "leftDps": 14528.5979524128,
+      "rightDps": 14528.5979524128,
+      "leftError": 22.21942120586085,
+      "rightError": 22.21942120586085,
+      "equal": true
+    },
+    {
+      "group": 8,
+      "seed": 4862137,
+      "leftDps": 14550.083628043423,
+      "rightDps": 14550.083628043423,
+      "leftError": 20.947572260002843,
+      "rightError": 20.947572260002843,
+      "equal": true
+    },
+    {
+      "group": 9,
+      "seed": 31459,
+      "leftDps": 16025.121914547603,
+      "rightDps": 16025.121914547603,
+      "leftError": 23.42271333338632,
+      "rightError": 23.42271333338632,
+      "equal": true
+    },
+    {
+      "group": 9,
+      "seed": 4862137,
+      "leftDps": 16011.73482935609,
+      "rightDps": 16011.73482935609,
+      "leftError": 23.78040600197737,
+      "rightError": 23.78040600197737,
+      "equal": true
+    },
+    {
+      "group": 10,
+      "seed": 31459,
+      "leftDps": 18136.667594153343,
+      "rightDps": 18136.667594153343,
+      "leftError": 26.464865802750392,
+      "rightError": 26.464865802750392,
+      "equal": true
+    },
+    {
+      "group": 10,
+      "seed": 4862137,
+      "leftDps": 18147.788510635768,
+      "rightDps": 18147.788510635768,
+      "leftError": 26.940321941703754,
+      "rightError": 26.940321941703754,
+      "equal": true
+    },
+    {
+      "group": 11,
+      "seed": 31459,
+      "leftDps": 16032.90764378496,
+      "rightDps": 16032.90764378496,
+      "leftError": 23.095293312932636,
+      "rightError": 23.095293312932636,
+      "equal": true
+    },
+    {
+      "group": 11,
+      "seed": 4862137,
+      "leftDps": 16017.047831251897,
+      "rightDps": 16017.047831251897,
+      "leftError": 24.620840994371957,
+      "rightError": 24.620840994371957,
+      "equal": true
+    },
+    {
+      "group": 12,
+      "seed": 31459,
+      "leftDps": 14807.190492305184,
+      "rightDps": 14807.190492305184,
+      "leftError": 21.792135478782814,
+      "rightError": 21.792135478782814,
+      "equal": true
+    },
+    {
+      "group": 12,
+      "seed": 4862137,
+      "leftDps": 14755.354056782437,
+      "rightDps": 14755.354056782437,
+      "leftError": 22.435096859808645,
+      "rightError": 22.435096859808645,
+      "equal": true
+    },
+    {
+      "group": 13,
+      "seed": 31459,
+      "leftDps": 15053.019510241125,
+      "rightDps": 15053.019510241125,
+      "leftError": 22.25290111237212,
+      "rightError": 22.25290111237212,
+      "equal": true
+    },
+    {
+      "group": 13,
+      "seed": 4862137,
+      "leftDps": 15047.335675346081,
+      "rightDps": 15047.335675346081,
+      "leftError": 22.66079452808146,
+      "rightError": 22.66079452808146,
+      "equal": true
+    }
+  ]
+}

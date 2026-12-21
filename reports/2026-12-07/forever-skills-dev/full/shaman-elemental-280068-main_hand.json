@@ -1,0 +1,29 @@
+{
+  "spec": "shaman-elemental",
+  "id": 280068,
+  "slot": "main_hand",
+  "item": "41b843a4ed4c1883d8311ecbb1976d828f3c5f40614d040532f1b7878bc21811",
+  "trial": "ee5e53bad3a7caf9a20ec3335c26b3673b7069b922be5a2cd1ae3c0a69476140",
+  "row": "0a71575965b2569d35c0662851cfb8a3cd7c16da0dc7c9668525a24ee3316942",
+  "direct": "27bed27f0f1e2d9ce3c5fbd9d98167f4bc89d4645047c5f9f5b532659946b0df",
+  "restored": "27bed27f0f1e2d9ce3c5fbd9d98167f4bc89d4645047c5f9f5b532659946b0df",
+  "removed": "27bed27f0f1e2d9ce3c5fbd9d98167f4bc89d4645047c5f9f5b532659946b0df",
+  "skill": {
+    "bonuses": {
+      "Fist Weapon": 1
+    },
+    "main": 301.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

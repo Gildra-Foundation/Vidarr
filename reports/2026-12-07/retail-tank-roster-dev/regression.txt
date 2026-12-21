@@ -1,0 +1,59 @@
+Ran 183 tests in 9.535s
+OK
+Ran 8 tests in 0.008s
+OK
+TEST scripts/test-farm-archive.mjs
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+TEST scripts/test-farm-dps-format.mjs
+TEST scripts/test-farm-drops.mjs
+TEST scripts/test-farm-editions.mjs
+TEST scripts/test-farm-effects.mjs
+TEST scripts/test-farm-frequency.mjs
+TEST scripts/test-farm-healing.mjs
+TEST scripts/test-farm-import.mjs
+TEST scripts/test-farm-library.mjs
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-measurements.mjs
+TEST scripts/test-farm-next.mjs
+TEST scripts/test-farm-npc.mjs
+TEST scripts/test-farm-owned-ranking.mjs
+TEST scripts/test-farm-picker-media.mjs
+TEST scripts/test-farm-progress.mjs
+TEST scripts/test-farm-queue.mjs
+TEST scripts/test-farm-routes.mjs
+TEST scripts/test-farm-season.mjs
+TEST scripts/test-farm-storage.mjs
+TEST scripts/test-farm-tank.mjs
+PASS reject incompatible duration, sample count, profile, engine and tank measurements
+PASS route excludes incomplete tank comparisons, deaths and adverse results in any encounter
+PASS tank alternatives, three baselines, slot order, fallback, cancellation and no stale trials
+PASS bounded tank concurrency, serial parity, out-of-order streams, degraded health and cancellation
+TEST scripts/test-farm-tier.mjs
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+TEST scripts/test-gear-farm-settings.mjs
+TEST scripts/test-gear-farm-upgrades.mjs
+TEST scripts/test-gear-farm.mjs
+# tests 130
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+PASS 66 serial 21 [ 193728, 159425 ] 1
+PASS 73 serial 21 [ 193728, 159425 ] 0
+PASS 104 serial 21 [ 251135, 159327 ] 1
+PASS 250 serial 21 [ 193728, 159425 ] 1
+PASS 66 parallel 21 [ 193728, 159425 ] 33530
+PASS 73 parallel 21 [ 193728, 159425 ] 33066
+PASS 104 parallel 21 [ 251135, 159327 ] 40055
+PASS 250 parallel 21 [ 193728, 159425 ] 50719
+PASS 105 9 304058
+PASS 259 6 552739
+PASS 105 9 252803
+PASS 194 6 407182
+QUALITY
+REGRESSION
+BUILT

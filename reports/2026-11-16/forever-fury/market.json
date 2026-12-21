@@ -1,0 +1,1681 @@
+{
+  "market": "EU Normal 110",
+  "updated": "Sat, 28 Nov 2026 10:22:01 GMT",
+  "rows": 140447,
+  "lots": [
+    {
+      "id": 301520930,
+      "itemId": 6660,
+      "buyout": 75000
+    },
+    {
+      "id": 301974423,
+      "itemId": 13036,
+      "buyout": 159900
+    },
+    {
+      "id": 302338883,
+      "itemId": 274517,
+      "buyout": 98998
+    },
+    {
+      "id": 302339803,
+      "itemId": 274517,
+      "buyout": 98998
+    },
+    {
+      "id": 302718865,
+      "itemId": 8190,
+      "buyout": 120090
+    },
+    {
+      "id": 304049825,
+      "itemId": 1721,
+      "buyout": 47598
+    },
+    {
+      "id": 304221618,
+      "itemId": 809,
+      "buyout": 498000
+    },
+    {
+      "id": 306834651,
+      "itemId": 811,
+      "buyout": 1008587
+    },
+    {
+      "id": 307095382,
+      "itemId": 24222,
+      "buyout": 199000
+    },
+    {
+      "id": 307145261,
+      "itemId": 13036,
+      "buyout": 137399
+    },
+    {
+      "id": 307155312,
+      "itemId": 2163,
+      "buyout": 959595
+    },
+    {
+      "id": 310857990,
+      "itemId": 6660,
+      "buyout": 54236
+    },
+    {
+      "id": 312340476,
+      "itemId": 810,
+      "buyout": 245599
+    },
+    {
+      "id": 312773586,
+      "itemId": 2163,
+      "buyout": 899999
+    },
+    {
+      "id": 314938311,
+      "itemId": 2163,
+      "buyout": 899800
+    },
+    {
+      "id": 315079917,
+      "itemId": 2163,
+      "buyout": 899800
+    },
+    {
+      "id": 315174774,
+      "itemId": 274517,
+      "buyout": 94085
+    },
+    {
+      "id": 315338178,
+      "itemId": 810,
+      "buyout": 1999999
+    },
+    {
+      "id": 315391484,
+      "itemId": 8190,
+      "buyout": 109900
+    },
+    {
+      "id": 315843863,
+      "itemId": 12777,
+      "buyout": 270000
+    },
+    {
+      "id": 315851844,
+      "itemId": 810,
+      "buyout": 245599
+    },
+    {
+      "id": 315859922,
+      "itemId": 810,
+      "buyout": 215599
+    },
+    {
+      "id": 315899673,
+      "itemId": 6660,
+      "buyout": 49985
+    },
+    {
+      "id": 315942784,
+      "itemId": 13036,
+      "buyout": 134800
+    },
+    {
+      "id": 316021791,
+      "itemId": 8190,
+      "buyout": 80000
+    },
+    {
+      "id": 316051177,
+      "itemId": 6660,
+      "buyout": 49985
+    },
+    {
+      "id": 316078608,
+      "itemId": 12777,
+      "buyout": 269999
+    },
+    {
+      "id": 316114255,
+      "itemId": 14555,
+      "buyout": 5500000
+    },
+    {
+      "id": 316139631,
+      "itemId": 811,
+      "buyout": 688585
+    },
+    {
+      "id": 316249850,
+      "itemId": 274517,
+      "buyout": 80099
+    },
+    {
+      "id": 316285800,
+      "itemId": 810,
+      "buyout": 215599
+    },
+    {
+      "id": 316293851,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 316295207,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 316295238,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 316295266,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 316295300,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 316302020,
+      "itemId": 810,
+      "buyout": 235599
+    },
+    {
+      "id": 316339221,
+      "itemId": 810,
+      "buyout": 215599
+    },
+    {
+      "id": 316342619,
+      "itemId": 809,
+      "buyout": 477900
+    },
+    {
+      "id": 316594707,
+      "itemId": 274517,
+      "buyout": 80099
+    },
+    {
+      "id": 316614325,
+      "itemId": 811,
+      "buyout": 666006
+    },
+    {
+      "id": 316663599,
+      "itemId": 274517,
+      "buyout": 80099
+    },
+    {
+      "id": 316773222,
+      "itemId": 811,
+      "buyout": 650005
+    },
+    {
+      "id": 316788628,
+      "itemId": 8190,
+      "buyout": 75000
+    },
+    {
+      "id": 316881191,
+      "itemId": 274517,
+      "buyout": 80099
+    },
+    {
+      "id": 316957164,
+      "itemId": 8190,
+      "buyout": 69900
+    },
+    {
+      "id": 316972604,
+      "itemId": 17055,
+      "buyout": 144639
+    },
+    {
+      "id": 317041535,
+      "itemId": 8190,
+      "buyout": 69900
+    },
+    {
+      "id": 317053256,
+      "itemId": 22384,
+      "buyout": 7509995
+    },
+    {
+      "id": 317080741,
+      "itemId": 13014,
+      "buyout": 164500
+    },
+    {
+      "id": 317087747,
+      "itemId": 810,
+      "buyout": 215599
+    },
+    {
+      "id": 317218038,
+      "itemId": 2244,
+      "buyout": 1799900
+    },
+    {
+      "id": 317269799,
+      "itemId": 2244,
+      "buyout": 1799900
+    },
+    {
+      "id": 317391625,
+      "itemId": 13015,
+      "buyout": 109799
+    },
+    {
+      "id": 317436484,
+      "itemId": 13006,
+      "buyout": 499988
+    },
+    {
+      "id": 317503623,
+      "itemId": 13014,
+      "buyout": 150000
+    },
+    {
+      "id": 317676779,
+      "itemId": 2244,
+      "buyout": 1499900
+    },
+    {
+      "id": 317698696,
+      "itemId": 810,
+      "buyout": 205599
+    },
+    {
+      "id": 317707208,
+      "itemId": 13014,
+      "buyout": 150000
+    },
+    {
+      "id": 317712308,
+      "itemId": 12794,
+      "buyout": 800000
+    },
+    {
+      "id": 317719868,
+      "itemId": 1721,
+      "buyout": 47597
+    },
+    {
+      "id": 317726345,
+      "itemId": 13036,
+      "buyout": 134000
+    },
+    {
+      "id": 317746600,
+      "itemId": 13014,
+      "buyout": 150000
+    },
+    {
+      "id": 317753240,
+      "itemId": 1721,
+      "buyout": 47597
+    },
+    {
+      "id": 317840995,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317841136,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317854257,
+      "itemId": 274517,
+      "buyout": 80099
+    },
+    {
+      "id": 317855752,
+      "itemId": 2163,
+      "buyout": 849899
+    },
+    {
+      "id": 317869788,
+      "itemId": 13036,
+      "buyout": 134000
+    },
+    {
+      "id": 317897322,
+      "itemId": 13036,
+      "buyout": 134000
+    },
+    {
+      "id": 317958967,
+      "itemId": 2163,
+      "buyout": 849898
+    },
+    {
+      "id": 317960128,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317960242,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317960357,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317960435,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317960520,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317960618,
+      "itemId": 12777,
+      "buyout": 222222
+    },
+    {
+      "id": 317997315,
+      "itemId": 13006,
+      "buyout": 459988
+    },
+    {
+      "id": 318024013,
+      "itemId": 2244,
+      "buyout": 1499900
+    },
+    {
+      "id": 318037818,
+      "itemId": 274517,
+      "buyout": 80000
+    },
+    {
+      "id": 318040203,
+      "itemId": 2163,
+      "buyout": 849898
+    },
+    {
+      "id": 318088046,
+      "itemId": 13027,
+      "buyout": 59000
+    },
+    {
+      "id": 318144350,
+      "itemId": 2244,
+      "buyout": 1499900
+    },
+    {
+      "id": 318150145,
+      "itemId": 13014,
+      "buyout": 124400
+    },
+    {
+      "id": 318151457,
+      "itemId": 13027,
+      "buyout": 56900
+    },
+    {
+      "id": 318166268,
+      "itemId": 2244,
+      "buyout": 1499900
+    },
+    {
+      "id": 318188403,
+      "itemId": 12783,
+      "buyout": 4590000
+    },
+    {
+      "id": 318192467,
+      "itemId": 274517,
+      "buyout": 80000
+    },
+    {
+      "id": 318230628,
+      "itemId": 1721,
+      "buyout": 47597
+    },
+    {
+      "id": 318234668,
+      "itemId": 12794,
+      "buyout": 700000
+    },
+    {
+      "id": 318236999,
+      "itemId": 1721,
+      "buyout": 37597
+    },
+    {
+      "id": 318268206,
+      "itemId": 274517,
+      "buyout": 80000
+    },
+    {
+      "id": 318288039,
+      "itemId": 810,
+      "buyout": 185599
+    },
+    {
+      "id": 318294729,
+      "itemId": 13014,
+      "buyout": 114400
+    },
+    {
+      "id": 318330519,
+      "itemId": 22383,
+      "buyout": 6999999
+    },
+    {
+      "id": 318342877,
+      "itemId": 13036,
+      "buyout": 130000
+    },
+    {
+      "id": 318347982,
+      "itemId": 13036,
+      "buyout": 120000
+    },
+    {
+      "id": 318362486,
+      "itemId": 13014,
+      "buyout": 109999
+    },
+    {
+      "id": 318382774,
+      "itemId": 811,
+      "buyout": 650005
+    },
+    {
+      "id": 318384646,
+      "itemId": 12794,
+      "buyout": 700000
+    },
+    {
+      "id": 318422248,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 318465450,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 318497482,
+      "itemId": 6660,
+      "buyout": 49000
+    },
+    {
+      "id": 318542316,
+      "itemId": 2244,
+      "buyout": 1459800
+    },
+    {
+      "id": 318569497,
+      "itemId": 6660,
+      "buyout": 49000
+    },
+    {
+      "id": 318580947,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 318590553,
+      "itemId": 2163,
+      "buyout": 989898
+    },
+    {
+      "id": 318600672,
+      "itemId": 274517,
+      "buyout": 79000
+    },
+    {
+      "id": 318621350,
+      "itemId": 12777,
+      "buyout": 200000
+    },
+    {
+      "id": 318622999,
+      "itemId": 22383,
+      "buyout": 7309999
+    },
+    {
+      "id": 318623771,
+      "itemId": 809,
+      "buyout": 459999
+    },
+    {
+      "id": 318640679,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 318664668,
+      "itemId": 810,
+      "buyout": 185599
+    },
+    {
+      "id": 318669317,
+      "itemId": 22383,
+      "buyout": 6999999
+    },
+    {
+      "id": 318688755,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 318690001,
+      "itemId": 274517,
+      "buyout": 79000
+    },
+    {
+      "id": 318748851,
+      "itemId": 13036,
+      "buyout": 120000
+    },
+    {
+      "id": 318754761,
+      "itemId": 810,
+      "buyout": 185599
+    },
+    {
+      "id": 318757957,
+      "itemId": 810,
+      "buyout": 742300
+    },
+    {
+      "id": 318770377,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 318779015,
+      "itemId": 12794,
+      "buyout": 1000000
+    },
+    {
+      "id": 318779210,
+      "itemId": 12794,
+      "buyout": 1000000
+    },
+    {
+      "id": 318795740,
+      "itemId": 5267,
+      "buyout": 799999
+    },
+    {
+      "id": 318825577,
+      "itemId": 6660,
+      "buyout": 48900
+    },
+    {
+      "id": 318825690,
+      "itemId": 6660,
+      "buyout": 48900
+    },
+    {
+      "id": 318825819,
+      "itemId": 6660,
+      "buyout": 48900
+    },
+    {
+      "id": 318825937,
+      "itemId": 6660,
+      "buyout": 48900
+    },
+    {
+      "id": 318828995,
+      "itemId": 22384,
+      "buyout": 7199994
+    },
+    {
+      "id": 318833044,
+      "itemId": 12794,
+      "buyout": 700000
+    },
+    {
+      "id": 318833483,
+      "itemId": 274517,
+      "buyout": 79000
+    },
+    {
+      "id": 318858082,
+      "itemId": 6660,
+      "buyout": 48900
+    },
+    {
+      "id": 318871166,
+      "itemId": 12794,
+      "buyout": 700000
+    },
+    {
+      "id": 318896026,
+      "itemId": 2163,
+      "buyout": 829898
+    },
+    {
+      "id": 318909531,
+      "itemId": 12794,
+      "buyout": 630000
+    },
+    {
+      "id": 318911410,
+      "itemId": 12777,
+      "buyout": 200000
+    },
+    {
+      "id": 318917286,
+      "itemId": 22384,
+      "buyout": 7009994
+    },
+    {
+      "id": 318922038,
+      "itemId": 12794,
+      "buyout": 800000
+    },
+    {
+      "id": 318933522,
+      "itemId": 22384,
+      "buyout": 6509994
+    },
+    {
+      "id": 318953087,
+      "itemId": 13036,
+      "buyout": 119000
+    },
+    {
+      "id": 318956030,
+      "itemId": 6660,
+      "buyout": 48800
+    },
+    {
+      "id": 318975493,
+      "itemId": 810,
+      "buyout": 185599
+    },
+    {
+      "id": 319002824,
+      "itemId": 13014,
+      "buyout": 109899
+    },
+    {
+      "id": 319006193,
+      "itemId": 811,
+      "buyout": 600000
+    },
+    {
+      "id": 319045957,
+      "itemId": 22383,
+      "buyout": 6999999
+    }
+  ],
+  "items": {
+    "810": {
+      "_links": {
+        "self": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/810?namespace=static-1.60.1_70399-forever-eu"
+        }
+      },
+      "id": 810,
+      "name": "Hammer of the Northern Wind",
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "level": 54,
+      "required_level": 49,
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/810?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 810
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/4?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Mace",
+        "id": 4
+      },
+      "inventory_type": {
+        "type": "WEAPONMAINHAND",
+        "name": "Main Hand"
+      },
+      "purchase_price": 226335,
+      "sell_price": 45267,
+      "max_count": 0,
+      "is_equippable": true,
+      "is_stackable": false,
+      "preview_item": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/810?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 810
+        },
+        "quality": {
+          "type": "EPIC",
+          "name": "Epic"
+        },
+        "name": "Hammer of the Northern Wind",
+        "media": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/item/810?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 810
+        },
+        "item_class": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Weapon",
+          "id": 2
+        },
+        "item_subclass": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/4?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Mace",
+          "id": 4
+        },
+        "inventory_type": {
+          "type": "WEAPONMAINHAND",
+          "name": "Main Hand"
+        },
+        "binding": {
+          "type": "ON_EQUIP",
+          "name": "Binds when equipped"
+        },
+        "weapon": {
+          "damage": {
+            "min_value": 58,
+            "max_value": 108,
+            "display_string": "58 - 108 Damage",
+            "damage_class": {
+              "type": "PHYSICAL",
+              "name": "Physical"
+            }
+          },
+          "attack_speed": {
+            "value": 2100,
+            "display_string": "Speed 2.10"
+          },
+          "dps": {
+            "value": 39.523808,
+            "display_string": "(39.5 damage per second)"
+          }
+        },
+        "spells": [
+          {
+            "spell": {
+              "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/spell/13439?namespace=static-1.60.1_70399-forever-eu"
+              },
+              "name": "Frostbolt",
+              "id": 13439
+            },
+            "description": "Chance on hit: Launches a bolt of frost at the enemy causing 40 to 60 Frost damage and slowing movement speed by 50% for 5 sec."
+          }
+        ],
+        "sell_price": {
+          "value": 47649,
+          "display_strings": {
+            "header": "Sell Price:",
+            "gold": "4",
+            "silver": "76",
+            "copper": "49"
+          }
+        },
+        "requirements": {
+          "level": {
+            "value": 49,
+            "display_string": "Requires Level 49"
+          }
+        },
+        "durability": {
+          "value": 105,
+          "display_string": "Durability 105 / 105"
+        }
+      },
+      "purchase_quantity": 1,
+      "appearances": [
+        {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-appearance/63307?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 63307
+        }
+      ]
+    },
+    "12777": {
+      "_links": {
+        "self": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/12777?namespace=static-1.60.1_70399-forever-eu"
+        }
+      },
+      "id": 12777,
+      "name": "Blazing Rapier",
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "level": 56,
+      "required_level": 51,
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/12777?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 12777
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/7?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Sword",
+        "id": 7
+      },
+      "inventory_type": {
+        "type": "WEAPON",
+        "name": "One-Hand"
+      },
+      "purchase_price": 193242,
+      "sell_price": 38648,
+      "max_count": 0,
+      "is_equippable": true,
+      "is_stackable": false,
+      "preview_item": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/12777?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 12777
+        },
+        "quality": {
+          "type": "RARE",
+          "name": "Rare"
+        },
+        "name": "Blazing Rapier",
+        "media": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/item/12777?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 12777
+        },
+        "item_class": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Weapon",
+          "id": 2
+        },
+        "item_subclass": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/7?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Sword",
+          "id": 7
+        },
+        "inventory_type": {
+          "type": "WEAPON",
+          "name": "One-Hand"
+        },
+        "binding": {
+          "type": "ON_EQUIP",
+          "name": "Binds when equipped"
+        },
+        "weapon": {
+          "damage": {
+            "min_value": 62,
+            "max_value": 116,
+            "display_string": "62 - 116 Damage",
+            "damage_class": {
+              "type": "PHYSICAL",
+              "name": "Physical"
+            }
+          },
+          "attack_speed": {
+            "value": 2400,
+            "display_string": "Speed 2.40"
+          },
+          "dps": {
+            "value": 37.083332,
+            "display_string": "(37.1 damage per second)"
+          }
+        },
+        "spells": [
+          {
+            "spell": {
+              "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/spell/16898?namespace=static-1.60.1_70399-forever-eu"
+              },
+              "name": "Blaze",
+              "id": 16898
+            },
+            "description": "Chance on hit: Burns the enemy for 200 damage over 30 sec."
+          }
+        ],
+        "sell_price": {
+          "value": 38648,
+          "display_strings": {
+            "header": "Sell Price:",
+            "gold": "3",
+            "silver": "86",
+            "copper": "48"
+          }
+        },
+        "requirements": {
+          "level": {
+            "value": 51,
+            "display_string": "Requires Level 51"
+          }
+        },
+        "durability": {
+          "value": 90,
+          "display_string": "Durability 90 / 90"
+        }
+      },
+      "purchase_quantity": 1,
+      "appearances": [
+        {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-appearance/66758?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 66758
+        }
+      ]
+    },
+    "12783": {
+      "_links": {
+        "self": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/12783?namespace=static-1.60.1_70399-forever-eu"
+        }
+      },
+      "id": 12783,
+      "name": "Heartseeker",
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "level": 63,
+      "required_level": 58,
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/12783?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 12783
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/15?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Dagger",
+        "id": 15
+      },
+      "inventory_type": {
+        "type": "WEAPON",
+        "name": "One-Hand"
+      },
+      "purchase_price": 291079,
+      "sell_price": 58215,
+      "max_count": 0,
+      "is_equippable": true,
+      "is_stackable": false,
+      "preview_item": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/12783?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 12783
+        },
+        "quality": {
+          "type": "RARE",
+          "name": "Rare"
+        },
+        "name": "Heartseeker",
+        "media": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/item/12783?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 12783
+        },
+        "item_class": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Weapon",
+          "id": 2
+        },
+        "item_subclass": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/15?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Dagger",
+          "id": 15
+        },
+        "inventory_type": {
+          "type": "WEAPON",
+          "name": "One-Hand"
+        },
+        "binding": {
+          "type": "ON_EQUIP",
+          "name": "Binds when equipped"
+        },
+        "unique_equipped": "Unique-Equipped",
+        "weapon": {
+          "damage": {
+            "min_value": 55,
+            "max_value": 102,
+            "display_string": "55 - 102 Damage",
+            "damage_class": {
+              "type": "PHYSICAL",
+              "name": "Physical"
+            }
+          },
+          "attack_speed": {
+            "value": 1900,
+            "display_string": "Speed 1.90"
+          },
+          "dps": {
+            "value": 41.31579,
+            "display_string": "(41.3 damage per second)"
+          }
+        },
+        "stats": [
+          {
+            "type": {
+              "type": "AGILITY",
+              "name": "Agility"
+            },
+            "value": 4,
+            "display": {
+              "display_string": "+4 Agility",
+              "color": {
+                "r": 255,
+                "g": 255,
+                "b": 255,
+                "a": 1
+              }
+            }
+          },
+          {
+            "type": {
+              "type": "CRIT_RATING",
+              "name": "Critical Strike"
+            },
+            "value": 14,
+            "is_equip_bonus": true,
+            "display": {
+              "display_string": "+14 Critical Strike",
+              "color": {
+                "r": 0,
+                "g": 255,
+                "b": 0,
+                "a": 1
+              }
+            }
+          }
+        ],
+        "sell_price": {
+          "value": 58215,
+          "display_strings": {
+            "header": "Sell Price:",
+            "gold": "5",
+            "silver": "82",
+            "copper": "15"
+          }
+        },
+        "requirements": {
+          "level": {
+            "value": 58,
+            "display_string": "Requires Level 58"
+          }
+        },
+        "durability": {
+          "value": 65,
+          "display_string": "Durability 65 / 65"
+        }
+      },
+      "purchase_quantity": 1,
+      "appearances": [
+        {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-appearance/66760?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 66760
+        }
+      ]
+    },
+    "12794": {
+      "_links": {
+        "self": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/12794?namespace=static-1.60.1_70399-forever-eu"
+        }
+      },
+      "id": 12794,
+      "name": "Masterwork Stormhammer",
+      "quality": {
+        "type": "RARE",
+        "name": "Rare"
+      },
+      "level": 63,
+      "required_level": 57,
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/12794?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 12794
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/4?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Mace",
+        "id": 4
+      },
+      "inventory_type": {
+        "type": "WEAPON",
+        "name": "One-Hand"
+      },
+      "purchase_price": 281520,
+      "sell_price": 56304,
+      "max_count": 0,
+      "is_equippable": true,
+      "is_stackable": false,
+      "preview_item": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/12794?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 12794
+        },
+        "quality": {
+          "type": "RARE",
+          "name": "Rare"
+        },
+        "name": "Masterwork Stormhammer",
+        "media": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/item/12794?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 12794
+        },
+        "item_class": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Weapon",
+          "id": 2
+        },
+        "item_subclass": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/4?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Mace",
+          "id": 4
+        },
+        "inventory_type": {
+          "type": "WEAPON",
+          "name": "One-Hand"
+        },
+        "binding": {
+          "type": "ON_EQUIP",
+          "name": "Binds when equipped"
+        },
+        "weapon": {
+          "damage": {
+            "min_value": 46,
+            "max_value": 86,
+            "display_string": "46 - 86 Damage",
+            "damage_class": {
+              "type": "PHYSICAL",
+              "name": "Physical"
+            }
+          },
+          "attack_speed": {
+            "value": 1600,
+            "display_string": "Speed 1.60"
+          },
+          "dps": {
+            "value": 41.25,
+            "display_string": "(41.3 damage per second)"
+          }
+        },
+        "spells": [
+          {
+            "spell": {
+              "key": {
+                "href": "https://eu.api.blizzard.com/data/wow/spell/16921?namespace=static-1.60.1_70399-forever-eu"
+              },
+              "name": "Chain Lightning",
+              "id": 16921
+            },
+            "description": "Chance on hit: Blasts up to 3 targets for 105 to 145 Nature damage."
+          }
+        ],
+        "sell_price": {
+          "value": 56304,
+          "display_strings": {
+            "header": "Sell Price:",
+            "gold": "5",
+            "silver": "63",
+            "copper": "4"
+          }
+        },
+        "requirements": {
+          "level": {
+            "value": 57,
+            "display_string": "Requires Level 57"
+          }
+        },
+        "durability": {
+          "value": 90,
+          "display_string": "Durability 90 / 90"
+        }
+      },
+      "purchase_quantity": 1,
+      "appearances": [
+        {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-appearance/63796?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 63796
+        }
+      ]
+    },
+    "22383": {
+      "_links": {
+        "self": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/22383?namespace=static-1.60.1_70399-forever-eu"
+        }
+      },
+      "id": 22383,
+      "name": "Sageblade",
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "level": 64,
+      "required_level": 59,
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/22383?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 22383
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/7?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Sword",
+        "id": 7
+      },
+      "inventory_type": {
+        "type": "WEAPONMAINHAND",
+        "name": "Main Hand"
+      },
+      "purchase_price": 421458,
+      "sell_price": 84291,
+      "max_count": 0,
+      "is_equippable": true,
+      "is_stackable": false,
+      "preview_item": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/22383?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 22383
+        },
+        "quality": {
+          "type": "EPIC",
+          "name": "Epic"
+        },
+        "name": "Sageblade",
+        "media": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/item/22383?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 22383
+        },
+        "item_class": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Weapon",
+          "id": 2
+        },
+        "item_subclass": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/7?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Sword",
+          "id": 7
+        },
+        "inventory_type": {
+          "type": "WEAPONMAINHAND",
+          "name": "Main Hand"
+        },
+        "binding": {
+          "type": "ON_EQUIP",
+          "name": "Binds when equipped"
+        },
+        "weapon": {
+          "damage": {
+            "min_value": 39,
+            "max_value": 73,
+            "display_string": "39 - 73 Damage",
+            "damage_class": {
+              "type": "PHYSICAL",
+              "name": "Physical"
+            }
+          },
+          "attack_speed": {
+            "value": 1800,
+            "display_string": "Speed 1.80"
+          },
+          "dps": {
+            "value": 31.11111,
+            "display_string": "(31.1 damage per second)"
+          }
+        },
+        "stats": [
+          {
+            "type": {
+              "type": "INTELLECT",
+              "name": "Intellect"
+            },
+            "value": 6,
+            "display": {
+              "display_string": "+6 Intellect",
+              "color": {
+                "r": 255,
+                "g": 255,
+                "b": 255,
+                "a": 1
+              }
+            }
+          },
+          {
+            "type": {
+              "type": "STAMINA",
+              "name": "Stamina"
+            },
+            "value": 14,
+            "display": {
+              "display_string": "+14 Stamina",
+              "color": {
+                "r": 255,
+                "g": 255,
+                "b": 255,
+                "a": 1
+              }
+            }
+          },
+          {
+            "type": {
+              "type": "HIT_RATING",
+              "name": "Hit"
+            },
+            "value": 10,
+            "is_equip_bonus": true,
+            "display": {
+              "display_string": "+10 Hit",
+              "color": {
+                "r": 0,
+                "g": 255,
+                "b": 0,
+                "a": 1
+              }
+            }
+          }
+        ],
+        "sell_price": {
+          "value": 84291,
+          "display_strings": {
+            "header": "Sell Price:",
+            "gold": "8",
+            "silver": "42",
+            "copper": "91"
+          }
+        },
+        "requirements": {
+          "level": {
+            "value": 59,
+            "display_string": "Requires Level 59"
+          }
+        },
+        "durability": {
+          "value": 105,
+          "display_string": "Durability 105 / 105"
+        }
+      },
+      "purchase_quantity": 1,
+      "appearances": [
+        {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-appearance/69152?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 69152
+        }
+      ]
+    },
+    "22384": {
+      "_links": {
+        "self": {
+          "href": "https://eu.api.blizzard.com/data/wow/item/22384?namespace=static-1.60.1_70399-forever-eu"
+        }
+      },
+      "id": 22384,
+      "name": "Persuader",
+      "quality": {
+        "type": "EPIC",
+        "name": "Epic"
+      },
+      "level": 63,
+      "required_level": 58,
+      "media": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/media/item/22384?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "id": 22384
+      },
+      "item_class": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Weapon",
+        "id": 2
+      },
+      "item_subclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/4?namespace=static-1.60.1_70399-forever-eu"
+        },
+        "name": "Mace",
+        "id": 4
+      },
+      "inventory_type": {
+        "type": "WEAPON",
+        "name": "One-Hand"
+      },
+      "purchase_price": 402771,
+      "sell_price": 80554,
+      "max_count": 0,
+      "is_equippable": true,
+      "is_stackable": false,
+      "preview_item": {
+        "item": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item/22384?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 22384
+        },
+        "quality": {
+          "type": "EPIC",
+          "name": "Epic"
+        },
+        "name": "Persuader",
+        "media": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/media/item/22384?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 22384
+        },
+        "item_class": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Weapon",
+          "id": 2
+        },
+        "item_subclass": {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-class/2/item-subclass/4?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "name": "Mace",
+          "id": 4
+        },
+        "inventory_type": {
+          "type": "WEAPON",
+          "name": "One-Hand"
+        },
+        "binding": {
+          "type": "ON_EQUIP",
+          "name": "Binds when equipped"
+        },
+        "unique_equipped": "Unique-Equipped",
+        "weapon": {
+          "damage": {
+            "min_value": 89,
+            "max_value": 167,
+            "display_string": "89 - 167 Damage",
+            "damage_class": {
+              "type": "PHYSICAL",
+              "name": "Physical"
+            }
+          },
+          "attack_speed": {
+            "value": 2800,
+            "display_string": "Speed 2.80"
+          },
+          "dps": {
+            "value": 45.714283,
+            "display_string": "(45.7 damage per second)"
+          }
+        },
+        "stats": [
+          {
+            "type": {
+              "type": "HIT_RATING",
+              "name": "Hit"
+            },
+            "value": 10,
+            "is_equip_bonus": true,
+            "display": {
+              "display_string": "+10 Hit",
+              "color": {
+                "r": 0,
+                "g": 255,
+                "b": 0,
+                "a": 1
+              }
+            }
+          },
+          {
+            "type": {
+              "type": "CRIT_RATING",
+              "name": "Critical Strike"
+            },
+            "value": 14,
+            "is_equip_bonus": true,
+            "display": {
+              "display_string": "+14 Critical Strike",
+              "color": {
+                "r": 0,
+                "g": 255,
+                "b": 0,
+                "a": 1
+              }
+            }
+          }
+        ],
+        "sell_price": {
+          "value": 80554,
+          "display_strings": {
+            "header": "Sell Price:",
+            "gold": "8",
+            "silver": "5",
+            "copper": "54"
+          }
+        },
+        "requirements": {
+          "level": {
+            "value": 58,
+            "display_string": "Requires Level 58"
+          }
+        },
+        "durability": {
+          "value": 105,
+          "display_string": "Durability 105 / 105"
+        }
+      },
+      "purchase_quantity": 1,
+      "appearances": [
+        {
+          "key": {
+            "href": "https://eu.api.blizzard.com/data/wow/item-appearance/69153?namespace=static-1.60.1_70399-forever-eu"
+          },
+          "id": 69153
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,757 @@
+{
+  "snapshot": "Eversong, сохранённый аукцион игрока",
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "market": {
+    "before": {
+      "options": 1783,
+      "effects": 1165,
+      "assignments": "3554639985504742834117017599"
+    },
+    "after": {
+      "options": 1621,
+      "effects": 1157,
+      "assignments": "3026995055900753867883233279"
+    },
+    "bySlot": [
+      {
+        "slot": "BACK",
+        "beforeEffects": 65,
+        "afterEffects": 65
+      },
+      {
+        "slot": "CHEST",
+        "beforeEffects": 78,
+        "afterEffects": 76
+      },
+      {
+        "slot": "FEET",
+        "beforeEffects": 51,
+        "afterEffects": 51
+      },
+      {
+        "slot": "FINGER_1",
+        "beforeEffects": 36,
+        "afterEffects": 36
+      },
+      {
+        "slot": "FINGER_2",
+        "beforeEffects": 36,
+        "afterEffects": 36
+      },
+      {
+        "slot": "HANDS",
+        "beforeEffects": 45,
+        "afterEffects": 43
+      },
+      {
+        "slot": "HEAD",
+        "beforeEffects": 38,
+        "afterEffects": 38
+      },
+      {
+        "slot": "LEGS",
+        "beforeEffects": 36,
+        "afterEffects": 36
+      },
+      {
+        "slot": "MAIN_HAND",
+        "beforeEffects": 286,
+        "afterEffects": 286
+      },
+      {
+        "slot": "NECK",
+        "beforeEffects": 41,
+        "afterEffects": 41
+      },
+      {
+        "slot": "OFF_HAND",
+        "beforeEffects": 275,
+        "afterEffects": 275
+      },
+      {
+        "slot": "SHOULDER",
+        "beforeEffects": 34,
+        "afterEffects": 32
+      },
+      {
+        "slot": "TRINKET_1",
+        "beforeEffects": 21,
+        "afterEffects": 21
+      },
+      {
+        "slot": "TRINKET_2",
+        "beforeEffects": 21,
+        "afterEffects": 21
+      },
+      {
+        "slot": "WAIST",
+        "beforeEffects": 39,
+        "afterEffects": 39
+      },
+      {
+        "slot": "WRIST",
+        "beforeEffects": 63,
+        "afterEffects": 61
+      }
+    ],
+    "domainDefinition": "Число непустых сочетаний до бюджета и проверок совместимости, произведение (число вариантов в слоте + 1) минус 1.",
+    "nativeArmorVariants": 449,
+    "scalingCertificates": 414,
+    "suffixCertificates": 34
+  },
+  "selectionOf500": {
+    "scope": "Original 500 valid receipts only; a dry filtering pass, not an enumeration of full theoretical market product",
+    "dominatedRows": 20,
+    "representativesAlreadyInWindow": 18,
+    "representativesOutsideWindow": 2,
+    "runsRequiredForAllOriginal500WithoutExternalCache": 482,
+    "dryPruning": {
+      "visitedOriginalRows": 500,
+      "survivingRows": 480,
+      "uniqueSimCRequests": 480,
+      "skippedRows": 20
+    },
+    "storedNativeScoresComparisons": [
+      {
+        "seed": 19791119,
+        "checks": 18,
+        "missing": 0,
+        "differences": 0
+      },
+      {
+        "seed": 4862137,
+        "checks": 18,
+        "missing": 0,
+        "differences": 0
+      }
+    ]
+  },
+  "pairedValidation": {
+    "previouslyMeasured": 36,
+    "newComparisons": 4,
+    "dpsOrErrorMismatches": 0,
+    "seeds": [
+      19791119,
+      4862137
+    ],
+    "pairMapping": [
+      {
+        "row": 9,
+        "representative": null
+      },
+      {
+        "row": 10,
+        "representative": null
+      },
+      {
+        "row": 64,
+        "representative": 37
+      },
+      {
+        "row": 65,
+        "representative": 45
+      },
+      {
+        "row": 119,
+        "representative": 92
+      },
+      {
+        "row": 120,
+        "representative": 100
+      },
+      {
+        "row": 174,
+        "representative": 147
+      },
+      {
+        "row": 175,
+        "representative": 155
+      },
+      {
+        "row": 218,
+        "representative": 198
+      },
+      {
+        "row": 219,
+        "representative": 204
+      },
+      {
+        "row": 256,
+        "representative": 238
+      },
+      {
+        "row": 257,
+        "representative": 243
+      },
+      {
+        "row": 307,
+        "representative": 280
+      },
+      {
+        "row": 308,
+        "representative": 288
+      },
+      {
+        "row": 351,
+        "representative": 331
+      },
+      {
+        "row": 352,
+        "representative": 337
+      },
+      {
+        "row": 403,
+        "representative": 376
+      },
+      {
+        "row": 404,
+        "representative": 384
+      },
+      {
+        "row": 453,
+        "representative": 429
+      },
+      {
+        "row": 454,
+        "representative": 437
+      }
+    ],
+    "outsideWindow": {
+      "sourceWindow": "Original saved Eversong 500 valid receipts",
+      "nativeRuns": 8,
+      "pairComparisons": 4,
+      "allEqual": true,
+      "comparisons": [
+        {
+          "seed": 19791119,
+          "originalIndex": 9,
+          "profileSHA256": "fab3f21ff27f3f209a6e88763aed68701d1d6fe7b44de31555b7fae764735e45",
+          "settings": {
+            "spec": "fury-warrior",
+            "scenario": "single-target",
+            "seconds": 120,
+            "targets": 1,
+            "precision": "auction-candidate",
+            "actionListMode": "native",
+            "fixedTime": true,
+            "varyCombatLength": 0,
+            "threads": 1
+          },
+          "measurements": [
+            {
+              "role": "original",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1209331668:WRIST:auction:6dc665ea4a9db41f0a31afb488f59eaf"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 55033,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1410
+                    }
+                  ]
+                }
+              ],
+              "requestSHA256": "f7b1ded7aa82539fbc88dd0fb74b38e778a3d2cceb0e2e30314a01052cea86e7",
+              "result": {
+                "dpsMean": 18205.043485767717,
+                "dpsError": 69.3628347550798,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            },
+            {
+              "role": "representative",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1208111231:WRIST:auction:16de14507e1a5ae0f409cf4488beaa92"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 55033,
+                  "bonusIds": [],
+                  "contextId": 1,
+                  "modifiers": []
+                }
+              ],
+              "requestSHA256": "084fe77719680a356a900118ddb9e5d263231f8a22a55fe00197ea6af84087f4",
+              "result": {
+                "dpsMean": 18205.043485767717,
+                "dpsError": 69.3628347550798,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            }
+          ],
+          "equal": true
+        },
+        {
+          "seed": 19791119,
+          "originalIndex": 10,
+          "profileSHA256": "fab3f21ff27f3f209a6e88763aed68701d1d6fe7b44de31555b7fae764735e45",
+          "settings": {
+            "spec": "fury-warrior",
+            "scenario": "single-target",
+            "seconds": 120,
+            "targets": 1,
+            "precision": "auction-candidate",
+            "actionListMode": "native",
+            "fixedTime": true,
+            "varyCombatLength": 0,
+            "threads": 1
+          },
+          "measurements": [
+            {
+              "role": "original",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1209332395:WRIST:auction:9f8748f2824f51d40c0a72eb9f8e56bc"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 41116,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1734
+                    }
+                  ]
+                }
+              ],
+              "requestSHA256": "f0a91a41fa6ff5bd791bc5291549a65fc7aa9890238975acdb67a2f8e7992ca5",
+              "result": {
+                "dpsMean": 18161.037737924955,
+                "dpsError": 69.44810315201661,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            },
+            {
+              "role": "representative",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1208139729:WRIST:auction:27e965f699f0d31022676a5dbaccf10c"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 41116,
+                  "bonusIds": [],
+                  "contextId": 0,
+                  "modifiers": []
+                }
+              ],
+              "requestSHA256": "902a10b10de721dd58e5968468c2ed466604218a33feb83a29c79a62fec45fc6",
+              "result": {
+                "dpsMean": 18161.037737924955,
+                "dpsError": 69.44810315201661,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            }
+          ],
+          "equal": true
+        },
+        {
+          "seed": 4862137,
+          "originalIndex": 9,
+          "profileSHA256": "fab3f21ff27f3f209a6e88763aed68701d1d6fe7b44de31555b7fae764735e45",
+          "settings": {
+            "spec": "fury-warrior",
+            "scenario": "single-target",
+            "seconds": 120,
+            "targets": 1,
+            "precision": "auction-candidate",
+            "actionListMode": "native",
+            "fixedTime": true,
+            "varyCombatLength": 0,
+            "threads": 1
+          },
+          "measurements": [
+            {
+              "role": "original",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1209331668:WRIST:auction:6dc665ea4a9db41f0a31afb488f59eaf"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 55033,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1410
+                    }
+                  ]
+                }
+              ],
+              "requestSHA256": "f7b1ded7aa82539fbc88dd0fb74b38e778a3d2cceb0e2e30314a01052cea86e7",
+              "result": {
+                "dpsMean": 18309.511425358374,
+                "dpsError": 78.79379817359533,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            },
+            {
+              "role": "representative",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1208111231:WRIST:auction:16de14507e1a5ae0f409cf4488beaa92"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 55033,
+                  "bonusIds": [],
+                  "contextId": 1,
+                  "modifiers": []
+                }
+              ],
+              "requestSHA256": "084fe77719680a356a900118ddb9e5d263231f8a22a55fe00197ea6af84087f4",
+              "result": {
+                "dpsMean": 18309.511425358374,
+                "dpsError": 78.79379817359533,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            }
+          ],
+          "equal": true
+        },
+        {
+          "seed": 4862137,
+          "originalIndex": 10,
+          "profileSHA256": "fab3f21ff27f3f209a6e88763aed68701d1d6fe7b44de31555b7fae764735e45",
+          "settings": {
+            "spec": "fury-warrior",
+            "scenario": "single-target",
+            "seconds": 120,
+            "targets": 1,
+            "precision": "auction-candidate",
+            "actionListMode": "native",
+            "fixedTime": true,
+            "varyCombatLength": 0,
+            "threads": 1
+          },
+          "measurements": [
+            {
+              "role": "original",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1209332395:WRIST:auction:9f8748f2824f51d40c0a72eb9f8e56bc"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 41116,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1734
+                    }
+                  ]
+                }
+              ],
+              "requestSHA256": "f0a91a41fa6ff5bd791bc5291549a65fc7aa9890238975acdb67a2f8e7992ca5",
+              "result": {
+                "dpsMean": 18269.8814052481,
+                "dpsError": 78.46079579853632,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            },
+            {
+              "role": "representative",
+              "optionIds": [
+                "1209610665:TRINKET_2:auction:1ff69a90079d3ad9720a3942d15dbdb4",
+                "1208151161:WAIST:auction:4b7c23df53e4881bfcf6298a991f9c3b",
+                "1208139729:WRIST:auction:27e965f699f0d31022676a5dbaccf10c"
+              ],
+              "gearChanges": [
+                {
+                  "slot": "trinket2",
+                  "itemId": 222680,
+                  "bonusIds": [
+                    13670
+                  ]
+                },
+                {
+                  "slot": "waist",
+                  "itemId": 12424,
+                  "bonusIds": [],
+                  "modifiers": [
+                    {
+                      "type": 28,
+                      "value": 1418
+                    }
+                  ]
+                },
+                {
+                  "slot": "wrist",
+                  "itemId": 41116,
+                  "bonusIds": [],
+                  "contextId": 0,
+                  "modifiers": []
+                }
+              ],
+              "requestSHA256": "902a10b10de721dd58e5968468c2ed466604218a33feb83a29c79a62fec45fc6",
+              "result": {
+                "dpsMean": 18269.8814052481,
+                "dpsError": 78.46079579853632,
+                "iterations": 100,
+                "confidence": 95,
+                "engine": "SimulationCraft 1210-01 · 18428cd"
+              }
+            }
+          ],
+          "equal": true
+        }
+      ]
+    },
+    "independentShoulderTest": [
+      {
+        "seed": 19791119,
+        "options": [
+          "1208120732:SHOULDER:auction:2b45c379cdd2eaa3c68c2743e071e091",
+          "1208120752:SHOULDER:auction:89f88dea61af440ca0ac49875e41e177"
+        ],
+        "results": [
+          {
+            "dps": 18059.430217778987,
+            "dpsError": 76.88623494644666,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          {
+            "dps": 18059.430217778987,
+            "dpsError": 76.88623494644666,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        ],
+        "equal": true
+      },
+      {
+        "seed": 4862137,
+        "options": [
+          "1208120732:SHOULDER:auction:2b45c379cdd2eaa3c68c2743e071e091",
+          "1208120752:SHOULDER:auction:89f88dea61af440ca0ac49875e41e177"
+        ],
+        "results": [
+          {
+            "dps": 18152.533336765497,
+            "dpsError": 83.99208391886101,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          {
+            "dps": 18152.533336765497,
+            "dpsError": 83.99208391886101,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        ],
+        "equal": true
+      }
+    ],
+    "independentChestTest": [
+      {
+        "seed": 19791119,
+        "options": [
+          "1207329933:CHEST:auction:609265718029b8f890f0a81adfaef794",
+          "1207329944:CHEST:auction:8dc6eb0928dd34f6cace77dc3174102c"
+        ],
+        "results": [
+          {
+            "dps": 17523.48912635364,
+            "dpsError": 71.27546477172513,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          {
+            "dps": 17523.48912635364,
+            "dpsError": 71.27546477172513,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        ],
+        "equal": true
+      },
+      {
+        "seed": 4862137,
+        "options": [
+          "1207329933:CHEST:auction:609265718029b8f890f0a81adfaef794",
+          "1207329944:CHEST:auction:8dc6eb0928dd34f6cace77dc3174102c"
+        ],
+        "results": [
+          {
+            "dps": 17572.923096233357,
+            "dpsError": 70.77563403652832,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          {
+            "dps": 17572.923096233357,
+            "dpsError": 70.77563403652832,
+            "iterations": 100,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          }
+        ],
+        "equal": true
+      }
+    ]
+  },
+  "runtime": "Проверка на сохранённых и новых боях. Время полного запуска рынка после изменения не измерялось."
+}

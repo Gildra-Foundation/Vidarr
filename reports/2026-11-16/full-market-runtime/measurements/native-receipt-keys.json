@@ -1,0 +1,27 @@
+{
+  "profiles": 461,
+  "launches": 69,
+  "parserAuditSeconds": 17.965674205916002,
+  "totals": {
+    "raw": {
+      "distinct": 461,
+      "duplicates": 0,
+      "differentResults": 0
+    },
+    "parsed": {
+      "distinct": 461,
+      "duplicates": 0,
+      "differentResults": 0
+    },
+    "withColor": {
+      "distinct": 376,
+      "duplicates": 85,
+      "differentResults": 4
+    },
+    "onlyStatsEffects": {
+      "distinct": 373,
+      "duplicates": 88,
+      "differentResults": 4
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "spec": "hunter-marksmanship",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "823f673d1573e9e3edb74c525a05c7d3f6e13a9ee611830dfc7b3808652aebb8",
+  "before": "7c758f102c4091f394a9d85b20f8a37560167159018fac5a1c062aff0ea44bbc",
+  "after": "62bebe983d0970d271456a2618652b25035757ba996bdbc171cf0d60eadb13c4",
+  "baseline": 1081.084276336205,
+  "dps": 1083.25914050721,
+  "observed": {
+    "casts": 8904,
+    "damage": 25319.447999999968,
+    "crits": 2044,
+    "misses": 792
+  },
+  "humanoid": {
+    "casts": 8904,
+    "damage": 25319.447999999968,
+    "crits": 2044,
+    "misses": 792
+  },
+  "murloc": {
+    "casts": 8904,
+    "damage": 101277.79199999987,
+    "crits": 2044,
+    "misses": 792
+  },
+  "dpsPerUnit": 2.174864171005074,
+  "standardError": 0.25474371025794745,
+  "identicalFights": 0
+}

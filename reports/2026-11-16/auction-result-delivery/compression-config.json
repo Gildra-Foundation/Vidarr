@@ -1,0 +1,7 @@
+{
+  "source": "Read-only docker exec in actual gildra-web-1",
+  "file": ".next/required-server-files.json",
+  "compress": true,
+  "runtimeRevision": "b0a977b96dac1f005a5bcd2ee0fb48b8fe4c8463",
+  "scope": "Configuration and installed Next middleware checked; no authenticated response captured."
+}

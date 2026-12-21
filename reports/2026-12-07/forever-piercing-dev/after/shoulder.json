@@ -1,0 +1,88 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3093776f26362b3c4070acb68b0adb6a781af419",
+  "mode": "full",
+  "slots": [
+    2
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 559.8100811980509,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Shoulder",
+        "item": {
+          "id": 273051
+        },
+        "name": "Violet Sorcerer's Mantle",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "city-of-dalaran",
+            "kind": "dungeon",
+            "zone": "City of Dalaran",
+            "zoneId": 16544,
+            "boss": "Shade of the Archmage",
+            "npcId": 246020,
+            "evidence": "https://azeroth.wiki/forever/dungeons/city-of-dalaran"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 569.4389360909515,
+    "gain": 9.628854892900677,
+    "gainPerGold": null,
+    "gainStandardError": 0.8451415345217059
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 240.86617160919147,
+    "dps": 244.41380052188148,
+    "gain": 3.547628912690025,
+    "standardError": 0.13712158522568185,
+    "changes": {
+      "shoulders": 273051
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "shoulders"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "city-of-dalaran"
+  ],
+  "domainExhausted": true
+}

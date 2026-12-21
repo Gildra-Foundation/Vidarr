@@ -1,0 +1,45 @@
+[
+  {
+    "name": "frontier-radiance-individual-750-stock",
+    "seed": 4862137,
+    "matchedGroups": 2,
+    "receipts": 297,
+    "pruned": 281,
+    "dominancePairs": 10269,
+    "reversals": 11,
+    "equalVectorReversals": 0,
+    "losingBudgetBreakpoints": 102,
+    "maxDpsLost": 0.6692654559738003,
+    "worstPair": {
+      "group": [
+        53,
+        62
+      ],
+      "lower": [
+        201,
+        91773400,
+        [
+          138,
+          85,
+          49,
+          394
+        ],
+        94439.32949534865,
+        137.25493859382144
+      ],
+      "higher": [
+        208,
+        87600000,
+        [
+          140,
+          85,
+          49,
+          394
+        ],
+        94261.09815496758,
+        126.07692449423783
+      ],
+      "delta": 178.23134038106946
+    }
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "runs": [
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.201903387904167,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 6.324458080809563,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 6.039885057136416,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 6.915960364043713,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 5.4092676572036,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 6.0403707379009575,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 6.5436258828267455,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 5.909516546875238,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.390318999066949,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 5.806856249924749,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.61700790701434,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 7.626035057939589,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 7.57415709993802,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 7.555079631041735,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 9.71962908306159,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 7.391197710996494,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    }
+  ],
+  "summary": [
+    {
+      "iterations": 100,
+      "median": {
+        "reference": 6.729793123435229,
+        "profiled": 5.974700802005827
+      },
+      "percentLess": 11.22014165338806
+    },
+    {
+      "iterations": 750,
+      "median": {
+        "reference": 7.590557344490662,
+        "profiled": 7.004102809005417
+      },
+      "percentLess": 7.726106382832388
+    }
+  ]
+}

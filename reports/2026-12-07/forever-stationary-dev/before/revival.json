@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+  "mode": "full",
+  "slots": [
+    0
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 539.3952320891049,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Head",
+        "item": {
+          "id": 7720
+        },
+        "name": "Whitemane's Chapeau",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scarlet-monastery",
+            "kind": "dungeon",
+            "zone": "Scarlet Monastery",
+            "zoneId": 796,
+            "boss": "High Inquisitor Whitemane",
+            "npcId": 3977,
+            "evidence": "https://azeroth.wiki/forever/dungeons/scarlet-monastery"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 559.5025768845968,
+    "gain": 20.10734479549194,
+    "gainPerGold": null,
+    "gainStandardError": 0.9807268709598955
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "scarlet-monastery"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

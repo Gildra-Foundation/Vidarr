@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "equipment",
+    "cache": "cold",
+    "seconds": 6.197595003,
+    "nativeProfiles": 16,
+    "verdict": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1"
+  },
+  {
+    "mode": "equipment",
+    "cache": "warm",
+    "seconds": 0.45106625500000064,
+    "nativeProfiles": 0,
+    "verdict": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1"
+  },
+  {
+    "mode": "enhanced",
+    "cache": "cold",
+    "seconds": 122.13811089500001,
+    "nativeProfiles": 461,
+    "verdict": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "mode": "enhanced",
+    "cache": "warm",
+    "seconds": 2.5525963619999965,
+    "nativeProfiles": 0,
+    "verdict": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  }
+]

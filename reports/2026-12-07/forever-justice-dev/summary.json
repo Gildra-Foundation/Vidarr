@@ -1,0 +1,102 @@
+{
+  "druid-balance": {
+    "trials": 1,
+    "oldDps": 310.40491939476277,
+    "newDps": 310.40491939476277,
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0
+  },
+  "hunter-marksmanship": {
+    "trials": 1,
+    "oldDps": 284.80606369073564,
+    "newDps": 284.80606369073564,
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0
+  },
+  "mage-fire": {
+    "trials": 1,
+    "oldDps": 254.11711155819657,
+    "newDps": 254.11711155819657,
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0
+  },
+  "paladin-retribution": {
+    "trials": 63,
+    "oldDps": 712.820040297942,
+    "newDps": 706.7693819917521,
+    "rolls": 1592732,
+    "hits": 17089,
+    "blocked": 940,
+    "attackPower": {
+      "previous": 1725.5800000000002,
+      "current": 1717.5800000000002,
+      "removed": 1705.5800000000002
+    }
+  },
+  "priest-shadow": {
+    "trials": 1,
+    "oldDps": 412.04316155083444,
+    "newDps": 412.04316155083444,
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0
+  },
+  "rogue-combat": {
+    "trials": 55,
+    "oldDps": 333.3706918527144,
+    "newDps": 329.20371565394646,
+    "rolls": 6711289,
+    "hits": 67819,
+    "blocked": 164516,
+    "attackPower": {
+      "previous": 671.0,
+      "current": 663.0,
+      "removed": 651.0
+    }
+  },
+  "shaman-elemental": {
+    "trials": 1,
+    "oldDps": 219.92309118087732,
+    "newDps": 219.92309118087732,
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0
+  },
+  "warlock-destruction": {
+    "trials": 1,
+    "oldDps": 294.6647723832931,
+    "newDps": 294.6647723832931,
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0
+  },
+  "warrior-fury": {
+    "trials": 73,
+    "oldDps": 301.73311678113805,
+    "newDps": 298.33144554753784,
+    "rolls": 5707785,
+    "hits": 57903,
+    "blocked": 77372,
+    "attackPower": {
+      "previous": 880.0,
+      "current": 872.0,
+      "removed": 860.0
+    }
+  },
+  "warrior-fury-orc-control": {
+    "trials": 2,
+    "oldDps": 261.4518096119097,
+    "newDps": 258.82669236207124,
+    "rolls": 78692,
+    "hits": 816,
+    "blocked": 1057,
+    "attackPower": {
+      "previous": 730.0,
+      "current": 722.0,
+      "removed": 710.0
+    }
+  }
+}

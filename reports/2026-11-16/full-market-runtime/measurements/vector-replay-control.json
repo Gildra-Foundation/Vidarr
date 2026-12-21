@@ -1,0 +1,14 @@
+[
+  {
+    "seed": 31459,
+    "profiles": 392,
+    "seconds": 91.95781758800149,
+    "batchSize": 25
+  },
+  {
+    "seed": 4862137,
+    "profiles": 392,
+    "seconds": 117.73939613299444,
+    "batchSize": 1
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "recordedUTC": "2026-11-18T22:40:50Z",
+  "gitHead": "df63a1fcd2b9fbdccab9a7fcdc2426cb1cd782f5",
+  "workerExecutable": "~/Documents/Codex/2026-11-16/new-chat/outputs/auction-live-enhanced-performance/native/rotation-sim-worker-v3",
+  "workerBinarySha256": "f9a6b0153e035cd2b41b9e2bafb72a417c77284168aab1b38599cdfa63d417e8",
+  "workerThreadsAffinity": {
+    "2713041": [
+      3,
+      4
+    ],
+    "2713042": [
+      3,
+      4
+    ],
+    "2713043": [
+      3,
+      4
+    ],
+    "2713044": [
+      3,
+      4
+    ],
+    "2713045": [
+      3,
+      4
+    ],
+    "2713046": [
+      3,
+      4
+    ],
+    "2713047": [
+      3,
+      4
+    ],
+    "2713048": [
+      3,
+      4
+    ]
+  },
+  "sameBinaryAsParallel": true,
+  "capability": 1
+}

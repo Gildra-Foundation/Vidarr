@@ -1,0 +1,39 @@
+{
+  "id": 12243,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "670bf7a3d582eafb847371b581403bdfaf972b27d045c47375df966a14bc5341",
+  "request": "da784a380a800dfaeaa7b9fa4085ebfef02a05c069705dc348eb61d7de8392ef",
+  "sources": [
+    [
+      "sunken-temple",
+      5719
+    ],
+    [
+      "sunken-temple",
+      5720
+    ],
+    [
+      "sunken-temple",
+      5721
+    ],
+    [
+      "sunken-temple",
+      5722
+    ]
+  ],
+  "effects": [
+    15662
+  ],
+  "samples": 750,
+  "primary": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "stripped": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "primaryDps": 770.5116809008446,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

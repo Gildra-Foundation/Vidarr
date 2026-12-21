@@ -1,0 +1,4233 @@
+{
+  "scope": "Frozen Eversong 2026-11-18. All 399 individually legal bare purchases from the actual 16-slot search entry on this Fury character, 10000 gold. Cross-slot study below is a separate fixed sample. Shared host, two CPUs per measured run.",
+  "engine": "18428cd3902412abc8ee274d19567d603e674e66",
+  "slotCounts": {
+    "NECK": 99,
+    "SHOULDER": 12,
+    "WAIST": 6,
+    "FINGER_1": 138,
+    "FINGER_2": 138,
+    "TRINKET_1": 1,
+    "TRINKET_2": 1,
+    "MAIN_HAND": 2,
+    "OFF_HAND": 2
+  },
+  "method": "Stock profilesets independently simulated every single purchase. Share one native combat timeline among no-effect non-set purchases in the same supported slot with identical crit and haste. Replay strength, armor, mastery, versatility. When direct flat AP varies within the group, evaluate it as a fifth coordinate. Unshared rows use stock native simulation. Four-axis timings precede the fix. Corrected end-to-end sharing time unmeasured.",
+  "cornerMethod": "Take the componentwise maximum of the five coordinates and evaluate that vector on a native representative timeline. Only covers a single replacement with fixed other equipment. Missing proof of branch and event trajectory invariance, directed roundoff, and all legal future purchases.",
+  "tiers": [
+    {
+      "iterations": 100,
+      "seed": 31459,
+      "wornNative": 180478.89036971674,
+      "bestSingleNative": 179453.61970719096,
+      "ordinaryNativeTimes": {
+        "wall": 111.38180462783203,
+        "cpu": 209.257891,
+        "rows": 399,
+        "tasks": 34
+      },
+      "originalFourAxisTimes": {
+        "wall": 90.59543891996145,
+        "cpu": 164.872161,
+        "rows": 399,
+        "tasks": 67
+      },
+      "repairGroupSeconds": 2.0813564867712557,
+      "fourAxisMiss": {
+        "row": 66,
+        "item": 43245,
+        "lot": 1205657938,
+        "signedDpsErrorNativeMinusEstimated": 37.757924341305625
+      },
+      "correctedMaxDpsError": 6.402842700481415e-10,
+      "correctedMaxStandardErrorDifference": 6.59383658785373e-12,
+      "nativeTiedPairs": 476,
+      "splitTies": 200,
+      "tiesFavoringMoreExpensive": 58,
+      "priceExample": {
+        "cheaperRow": 97,
+        "expensiveRow": 68,
+        "nativeDps": 170015.42249873528,
+        "expensiveApproxAdvantage": 5.820766091346741e-11,
+        "sameSlot": true
+      },
+      "reversedNonTies": 0,
+      "falseTies": 0,
+      "cornerReplaySeconds": 75.9543915069662,
+      "minWornMinusCorner": 2244.3336155550496,
+      "minCornerMinusIndependent": -4.94765117764473e-10,
+      "groups": [
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 0,
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8,
+            11,
+            17,
+            30,
+            33,
+            40,
+            46,
+            58,
+            65,
+            68,
+            69,
+            70,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            84,
+            90,
+            96,
+            98
+          ],
+          "upper": 177539.2339083732,
+          "highestNative": 177372.87908536015
+        },
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 99,
+          "members": [
+            5,
+            7
+          ],
+          "upper": 178152.95591283575,
+          "highestNative": 175198.66066402965
+        },
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 16,
+          "members": [
+            13,
+            14
+          ],
+          "upper": 170513.6501572792,
+          "highestNative": 170339.56781919082
+        },
+        {
+          "slot": "NECK",
+          "crit": 2,
+          "haste": 0,
+          "members": [
+            32,
+            42,
+            44,
+            55,
+            56,
+            59,
+            60
+          ],
+          "upper": 169994.76390577285,
+          "highestNative": 169897.82219706735
+        },
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 2,
+          "members": [
+            34,
+            36,
+            37,
+            43,
+            45,
+            48,
+            49,
+            50,
+            54,
+            57,
+            62,
+            63
+          ],
+          "upper": 169433.31485694452,
+          "highestNative": 169336.8379028823
+        },
+        {
+          "slot": "NECK",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            38,
+            39,
+            47,
+            51,
+            52,
+            64,
+            66
+          ],
+          "upper": 170751.44977242564,
+          "highestNative": 170628.2334126522
+        },
+        {
+          "slot": "NECK",
+          "crit": 25,
+          "haste": 25,
+          "members": [
+            85,
+            88
+          ],
+          "upper": 171899.23054345607,
+          "highestNative": 171899.23054345604
+        },
+        {
+          "slot": "NECK",
+          "crit": 75,
+          "haste": 0,
+          "members": [
+            89,
+            91
+          ],
+          "upper": 177192.32779063622,
+          "highestNative": 174957.30851981608
+        },
+        {
+          "slot": "SHOULDER",
+          "crit": 36,
+          "haste": 0,
+          "members": [
+            100,
+            102
+          ],
+          "upper": 176460.48036850858,
+          "highestNative": 175385.04828906653
+        },
+        {
+          "slot": "SHOULDER",
+          "crit": 37,
+          "haste": 0,
+          "members": [
+            101,
+            103
+          ],
+          "upper": 176647.88817214672,
+          "highestNative": 175541.59638772393
+        },
+        {
+          "slot": "SHOULDER",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            107,
+            110
+          ],
+          "upper": 170683.28027321916,
+          "highestNative": 170683.28027321934
+        },
+        {
+          "slot": "WAIST",
+          "crit": 55,
+          "haste": 51,
+          "members": [
+            113,
+            114
+          ],
+          "upper": 177833.97108698395,
+          "highestNative": 177833.97108698415
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 125,
+          "members": [
+            123,
+            125
+          ],
+          "upper": 174550.68340902147,
+          "highestNative": 174550.68340902135
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 57,
+          "members": [
+            127,
+            128
+          ],
+          "upper": 170727.64771287743,
+          "highestNative": 170727.6477128773
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 0,
+          "members": [
+            131,
+            133,
+            135,
+            137,
+            142,
+            145,
+            147,
+            154,
+            160,
+            166,
+            168,
+            171,
+            186,
+            195,
+            197,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            212,
+            213,
+            214,
+            215,
+            216,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            230,
+            231,
+            233,
+            236,
+            237,
+            238,
+            239,
+            240,
+            243,
+            249,
+            251
+          ],
+          "upper": 173168.84183240845,
+          "highestNative": 173007.01773240662
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 6,
+          "haste": 0,
+          "members": [
+            134,
+            136,
+            146
+          ],
+          "upper": 169070.6117586919,
+          "highestNative": 168611.10270685938
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 3,
+          "haste": 2,
+          "members": [
+            161,
+            181
+          ],
+          "upper": 168723.33350540858,
+          "highestNative": 168723.3335054085
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 2,
+          "members": [
+            162,
+            163,
+            175,
+            180,
+            182,
+            183,
+            192,
+            229
+          ],
+          "upper": 166957.97651410257,
+          "highestNative": 166829.2385135181
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            164,
+            169,
+            235
+          ],
+          "upper": 167752.83102522613,
+          "highestNative": 167752.83102522622
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 2,
+          "haste": 0,
+          "members": [
+            165,
+            170,
+            176,
+            177,
+            178,
+            179,
+            184,
+            185,
+            187,
+            188,
+            190,
+            193,
+            194,
+            199,
+            210,
+            211
+          ],
+          "upper": 167523.25006795037,
+          "highestNative": 167356.23318615367
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 2,
+          "haste": 2,
+          "members": [
+            172,
+            174
+          ],
+          "upper": 168450.8841199663,
+          "highestNative": 168450.8841199665
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 5,
+          "haste": 0,
+          "members": [
+            217,
+            228,
+            234
+          ],
+          "upper": 168058.7005672891,
+          "highestNative": 168058.70056728934
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 26,
+          "members": [
+            241,
+            244
+          ],
+          "upper": 169857.99232407333,
+          "highestNative": 169109.08477779094
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 25,
+          "members": [
+            242,
+            246
+          ],
+          "upper": 170333.05395152597,
+          "highestNative": 169610.81406876008
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 75,
+          "members": [
+            248,
+            254
+          ],
+          "upper": 176225.3247517888,
+          "highestNative": 174002.50279477864
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 75,
+          "haste": 75,
+          "members": [
+            250,
+            252
+          ],
+          "upper": 172402.9004163642,
+          "highestNative": 172402.90041636443
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 125,
+          "members": [
+            261,
+            263
+          ],
+          "upper": 177565.9662017245,
+          "highestNative": 177565.9662017244
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 57,
+          "members": [
+            265,
+            266
+          ],
+          "upper": 173203.9268091791,
+          "highestNative": 173203.926809179
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 0,
+          "members": [
+            269,
+            271,
+            273,
+            275,
+            280,
+            283,
+            285,
+            292,
+            298,
+            304,
+            306,
+            309,
+            324,
+            333,
+            335,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            350,
+            351,
+            352,
+            353,
+            354,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            368,
+            369,
+            371,
+            374,
+            375,
+            376,
+            377,
+            378,
+            381,
+            387,
+            389
+          ],
+          "upper": 176779.2261093485,
+          "highestNative": 176612.4923453385
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 6,
+          "haste": 0,
+          "members": [
+            272,
+            274,
+            284
+          ],
+          "upper": 171212.4004197813,
+          "highestNative": 170738.86569087583
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 3,
+          "haste": 2,
+          "members": [
+            299,
+            319
+          ],
+          "upper": 170333.26155947032,
+          "highestNative": 170333.26155947082
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 2,
+          "members": [
+            300,
+            301,
+            313,
+            318,
+            320,
+            321,
+            330,
+            367
+          ],
+          "upper": 169781.86069212542,
+          "highestNative": 169650.76565935242
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            302,
+            307,
+            373
+          ],
+          "upper": 170376.20829280946,
+          "highestNative": 170376.20829280955
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 2,
+          "haste": 0,
+          "members": [
+            303,
+            308,
+            314,
+            315,
+            316,
+            317,
+            322,
+            323,
+            325,
+            326,
+            328,
+            331,
+            332,
+            337,
+            348,
+            349
+          ],
+          "upper": 170016.2788884884,
+          "highestNative": 169847.0530635062
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 2,
+          "haste": 2,
+          "members": [
+            310,
+            312
+          ],
+          "upper": 170184.87119986644,
+          "highestNative": 170184.8711998667
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 5,
+          "haste": 0,
+          "members": [
+            355,
+            366,
+            372
+          ],
+          "upper": 170172.28138714205,
+          "highestNative": 170172.28138714243
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 26,
+          "members": [
+            379,
+            382
+          ],
+          "upper": 173140.2970074054,
+          "highestNative": 172363.48117958955
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 25,
+          "members": [
+            380,
+            384
+          ],
+          "upper": 172185.65860411862,
+          "highestNative": 171442.71047413925
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 75,
+          "members": [
+            386,
+            392
+          ],
+          "upper": 178234.5567541617,
+          "highestNative": 175947.15227836417
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 75,
+          "haste": 75,
+          "members": [
+            388,
+            390
+          ],
+          "upper": 175041.42677856368,
+          "highestNative": 175041.42677856408
+        }
+      ]
+    },
+    {
+      "iterations": 750,
+      "seed": 4862137,
+      "wornNative": 180373.08095612383,
+      "bestSingleNative": 178513.06372365018,
+      "ordinaryNativeTimes": {
+        "wall": 955.61095929984,
+        "cpu": 1582.7024580000002,
+        "rows": 399,
+        "tasks": 34
+      },
+      "originalFourAxisTimes": {
+        "wall": 653.0251217526384,
+        "cpu": 940.4677280000001,
+        "rows": 399,
+        "tasks": 67
+      },
+      "repairGroupSeconds": 14.353123049251735,
+      "fourAxisMiss": {
+        "row": 66,
+        "item": 43245,
+        "lot": 1205657938,
+        "signedDpsErrorNativeMinusEstimated": 37.77251192292897
+      },
+      "correctedMaxDpsError": 6.402842700481415e-10,
+      "correctedMaxStandardErrorDifference": 2.2737367544323206e-12,
+      "nativeTiedPairs": 476,
+      "splitTies": 132,
+      "tiesFavoringMoreExpensive": 37,
+      "priceExample": {
+        "cheaperRow": 68,
+        "expensiveRow": 73,
+        "nativeDps": 170045.7541644218,
+        "expensiveApproxAdvantage": 1.7462298274040222e-10,
+        "sameSlot": true
+      },
+      "reversedNonTies": 0,
+      "falseTies": 0,
+      "cornerReplaySeconds": 268.57861187309027,
+      "minWornMinusCorner": 1212.4169193426787,
+      "minCornerMinusIndependent": -6.402842700481415e-10,
+      "groups": [
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 0,
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            8,
+            11,
+            17,
+            30,
+            33,
+            40,
+            46,
+            58,
+            65,
+            68,
+            69,
+            70,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            84,
+            90,
+            96,
+            98
+          ],
+          "upper": 177562.30972556112,
+          "highestNative": 177395.90136408273
+        },
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 99,
+          "members": [
+            5,
+            7
+          ],
+          "upper": 179160.66403678115,
+          "highestNative": 176189.65805024136
+        },
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 16,
+          "members": [
+            13,
+            14
+          ],
+          "upper": 171257.94092837948,
+          "highestNative": 171083.0987222248
+        },
+        {
+          "slot": "NECK",
+          "crit": 2,
+          "haste": 0,
+          "members": [
+            32,
+            42,
+            44,
+            55,
+            56,
+            59,
+            60
+          ],
+          "upper": 170351.0868369284,
+          "highestNative": 170253.88912737207
+        },
+        {
+          "slot": "NECK",
+          "crit": 0,
+          "haste": 2,
+          "members": [
+            34,
+            36,
+            37,
+            43,
+            45,
+            48,
+            49,
+            50,
+            54,
+            57,
+            62,
+            63
+          ],
+          "upper": 170291.1937128869,
+          "highestNative": 170194.1471120903
+        },
+        {
+          "slot": "NECK",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            38,
+            39,
+            47,
+            51,
+            52,
+            64,
+            66
+          ],
+          "upper": 170339.97118064752,
+          "highestNative": 170216.98426312863
+        },
+        {
+          "slot": "NECK",
+          "crit": 25,
+          "haste": 25,
+          "members": [
+            85,
+            88
+          ],
+          "upper": 171686.5012604186,
+          "highestNative": 171686.50126041853
+        },
+        {
+          "slot": "NECK",
+          "crit": 75,
+          "haste": 0,
+          "members": [
+            89,
+            91
+          ],
+          "upper": 176834.21065081903,
+          "highestNative": 174603.70849831155
+        },
+        {
+          "slot": "SHOULDER",
+          "crit": 36,
+          "haste": 0,
+          "members": [
+            100,
+            102
+          ],
+          "upper": 176378.8054173095,
+          "highestNative": 175303.8711029332
+        },
+        {
+          "slot": "SHOULDER",
+          "crit": 37,
+          "haste": 0,
+          "members": [
+            101,
+            103
+          ],
+          "upper": 176254.9357997346,
+          "highestNative": 175151.10495603277
+        },
+        {
+          "slot": "SHOULDER",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            107,
+            110
+          ],
+          "upper": 171218.97515241243,
+          "highestNative": 171218.9751524128
+        },
+        {
+          "slot": "WAIST",
+          "crit": 55,
+          "haste": 51,
+          "members": [
+            113,
+            114
+          ],
+          "upper": 177971.53911355764,
+          "highestNative": 177971.5391135578
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 125,
+          "members": [
+            123,
+            125
+          ],
+          "upper": 174755.4489880794,
+          "highestNative": 174755.44898807927
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 57,
+          "members": [
+            127,
+            128
+          ],
+          "upper": 171300.17949917843,
+          "highestNative": 171300.17949917828
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 0,
+          "members": [
+            131,
+            133,
+            135,
+            137,
+            142,
+            145,
+            147,
+            154,
+            160,
+            166,
+            168,
+            171,
+            186,
+            195,
+            197,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            212,
+            213,
+            214,
+            215,
+            216,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            230,
+            231,
+            233,
+            236,
+            237,
+            238,
+            239,
+            240,
+            243,
+            249,
+            251
+          ],
+          "upper": 173319.7955630946,
+          "highestNative": 173157.59414752873
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 6,
+          "haste": 0,
+          "members": [
+            134,
+            136,
+            146
+          ],
+          "upper": 168382.86858058776,
+          "highestNative": 167925.22871354382
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 3,
+          "haste": 2,
+          "members": [
+            161,
+            181
+          ],
+          "upper": 167611.18063673304,
+          "highestNative": 167611.18063673304
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 2,
+          "members": [
+            162,
+            163,
+            175,
+            180,
+            182,
+            183,
+            192,
+            229
+          ],
+          "upper": 167721.4780987167,
+          "highestNative": 167591.95473596558
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            164,
+            169,
+            235
+          ],
+          "upper": 167215.77018366446,
+          "highestNative": 167215.77018366454
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 2,
+          "haste": 0,
+          "members": [
+            165,
+            170,
+            176,
+            177,
+            178,
+            179,
+            184,
+            185,
+            187,
+            188,
+            190,
+            193,
+            194,
+            199,
+            210,
+            211
+          ],
+          "upper": 167842.1220605721,
+          "highestNative": 167675.0604026204
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 2,
+          "haste": 2,
+          "members": [
+            172,
+            174
+          ],
+          "upper": 167803.28393229938,
+          "highestNative": 167803.28393229976
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 5,
+          "haste": 0,
+          "members": [
+            217,
+            228,
+            234
+          ],
+          "upper": 167588.0032720618,
+          "highestNative": 167588.00327206202
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 26,
+          "members": [
+            241,
+            244
+          ],
+          "upper": 170294.4944496794,
+          "highestNative": 169543.66235612432
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 25,
+          "members": [
+            242,
+            246
+          ],
+          "upper": 169789.0547630062,
+          "highestNative": 169069.12152537494
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 0,
+          "haste": 75,
+          "members": [
+            248,
+            254
+          ],
+          "upper": 174398.43536662922,
+          "highestNative": 172198.65691851365
+        },
+        {
+          "slot": "FINGER_1",
+          "crit": 75,
+          "haste": 75,
+          "members": [
+            250,
+            252
+          ],
+          "upper": 172071.47693382206,
+          "highestNative": 172071.47693382215
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 125,
+          "members": [
+            261,
+            263
+          ],
+          "upper": 177665.9743230551,
+          "highestNative": 177665.97432305478
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 57,
+          "members": [
+            265,
+            266
+          ],
+          "upper": 173705.1159049003,
+          "highestNative": 173705.11590490027
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 0,
+          "members": [
+            269,
+            271,
+            273,
+            275,
+            280,
+            283,
+            285,
+            292,
+            298,
+            304,
+            306,
+            309,
+            324,
+            333,
+            335,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            350,
+            351,
+            352,
+            353,
+            354,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            368,
+            369,
+            371,
+            374,
+            375,
+            376,
+            377,
+            378,
+            381,
+            387,
+            389
+          ],
+          "upper": 176677.03535428492,
+          "highestNative": 176510.68970368855
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 6,
+          "haste": 0,
+          "members": [
+            272,
+            274,
+            284
+          ],
+          "upper": 171246.77534764138,
+          "highestNative": 170773.14554546968
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 3,
+          "haste": 2,
+          "members": [
+            299,
+            319
+          ],
+          "upper": 170407.05275471663,
+          "highestNative": 170407.05275471712
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 2,
+          "members": [
+            300,
+            301,
+            313,
+            318,
+            320,
+            321,
+            330,
+            367
+          ],
+          "upper": 170502.91661605786,
+          "highestNative": 170371.2152391466
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 3,
+          "haste": 0,
+          "members": [
+            302,
+            307,
+            373
+          ],
+          "upper": 170458.96770277803,
+          "highestNative": 170458.96770277832
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 2,
+          "haste": 0,
+          "members": [
+            303,
+            308,
+            314,
+            315,
+            316,
+            317,
+            322,
+            323,
+            325,
+            326,
+            328,
+            331,
+            332,
+            337,
+            348,
+            349
+          ],
+          "upper": 170649.2711497489,
+          "highestNative": 170479.54096096408
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 2,
+          "haste": 2,
+          "members": [
+            310,
+            312
+          ],
+          "upper": 170246.32974679687,
+          "highestNative": 170246.3297467975
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 5,
+          "haste": 0,
+          "members": [
+            355,
+            366,
+            372
+          ],
+          "upper": 169906.51142916572,
+          "highestNative": 169906.5114291661
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 26,
+          "members": [
+            379,
+            382
+          ],
+          "upper": 172352.7025052403,
+          "highestNative": 171579.42031971176
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 25,
+          "members": [
+            380,
+            384
+          ],
+          "upper": 172816.8270137834,
+          "highestNative": 172071.15551303397
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 0,
+          "haste": 75,
+          "members": [
+            386,
+            392
+          ],
+          "upper": 177766.8903003803,
+          "highestNative": 175485.48770412282
+        },
+        {
+          "slot": "FINGER_2",
+          "crit": 75,
+          "haste": 75,
+          "members": [
+            388,
+            390
+          ],
+          "upper": 174474.92638256575,
+          "highestNative": 174474.92638256596
+        }
+      ]
+    }
+  ],
+  "marketSinglePurchaseGroups": {
+    "multiMemberGroups": 40,
+    "members": 267,
+    "outside": 132,
+    "hypotheticalEliminatedCombats": 227
+  },
+  "raceGuard": {
+    "iterations": 100,
+    "seed": 31459,
+    "groups": 40,
+    "ambiguousCasts": 0,
+    "casts": 4000
+  },
+  "crossSlotChallenge": [
+    {
+      "fixedRowIndices": [
+        395
+      ],
+      "tested": 7,
+      "iterations": 100,
+      "seed": 31459,
+      "maxDpsError": 1.4551915228366852e-10,
+      "maxSEError": 2.6147972675971687e-12,
+      "cornerMinusIndependent": 102.69150953314966
+    },
+    {
+      "fixedRowIndices": [
+        397
+      ],
+      "tested": 7,
+      "iterations": 100,
+      "seed": 31459,
+      "maxDpsError": 2.3283064365386963e-10,
+      "maxSEError": 2.3874235921539366e-12,
+      "cornerMinusIndependent": 109.47261908365181
+    },
+    {
+      "fixedRowIndices": [
+        99,
+        111
+      ],
+      "tested": 7,
+      "iterations": 100,
+      "seed": 31459,
+      "maxDpsError": 2.6193447411060333e-10,
+      "maxSEError": 5.6843418860808015e-12,
+      "cornerMinusIndependent": 122.74937416324974
+    },
+    {
+      "fixedRowIndices": [
+        99,
+        111,
+        396
+      ],
+      "tested": 7,
+      "iterations": 100,
+      "seed": 31459,
+      "maxDpsError": 1.6007106751203537e-10,
+      "maxSEError": 2.8421709430404007e-12,
+      "cornerMinusIndependent": 103.73177488119109
+    },
+    {
+      "fixedRowIndices": [
+        396,
+        397
+      ],
+      "tested": 7,
+      "iterations": 100,
+      "seed": 31459,
+      "maxDpsError": 1.4551915228366852e-10,
+      "maxSEError": 1.5916157281026244e-12,
+      "cornerMinusIndependent": 88.93450157012558
+    }
+  ],
+  "evidence": "Raw result and experiment scripts in ~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/attribute-reads.HbC3Sl",
+  "rowMap": [
+    {
+      "row": 0,
+      "slot": "NECK",
+      "item": 258911,
+      "lot": 1208907838,
+      "copper": 13990000
+    },
+    {
+      "row": 1,
+      "slot": "NECK",
+      "item": 258911,
+      "lot": 1206836535,
+      "copper": 30000000
+    },
+    {
+      "row": 2,
+      "slot": "NECK",
+      "item": 258911,
+      "lot": 1206866517,
+      "copper": 500000
+    },
+    {
+      "row": 3,
+      "slot": "NECK",
+      "item": 258911,
+      "lot": 1208818615,
+      "copper": 1000000
+    },
+    {
+      "row": 4,
+      "slot": "NECK",
+      "item": 240952,
+      "lot": 1204439272,
+      "copper": 14989900
+    },
+    {
+      "row": 5,
+      "slot": "NECK",
+      "item": 240952,
+      "lot": 1204439288,
+      "copper": 14989900
+    },
+    {
+      "row": 6,
+      "slot": "NECK",
+      "item": 240952,
+      "lot": 1205606959,
+      "copper": 14989900
+    },
+    {
+      "row": 7,
+      "slot": "NECK",
+      "item": 240952,
+      "lot": 1204439304,
+      "copper": 14989900
+    },
+    {
+      "row": 8,
+      "slot": "NECK",
+      "item": 173144,
+      "lot": 1205674632,
+      "copper": 1006300
+    },
+    {
+      "row": 9,
+      "slot": "NECK",
+      "item": 173144,
+      "lot": 1204561013,
+      "copper": 1006300
+    },
+    {
+      "row": 10,
+      "slot": "NECK",
+      "item": 173145,
+      "lot": 1204564719,
+      "copper": 1006400
+    },
+    {
+      "row": 11,
+      "slot": "NECK",
+      "item": 173145,
+      "lot": 1205800124,
+      "copper": 1006400
+    },
+    {
+      "row": 12,
+      "slot": "NECK",
+      "item": 173146,
+      "lot": 1204564949,
+      "copper": 1006400
+    },
+    {
+      "row": 13,
+      "slot": "NECK",
+      "item": 173146,
+      "lot": 1204564940,
+      "copper": 1006400
+    },
+    {
+      "row": 14,
+      "slot": "NECK",
+      "item": 173146,
+      "lot": 1205689047,
+      "copper": 1006400
+    },
+    {
+      "row": 15,
+      "slot": "NECK",
+      "item": 173147,
+      "lot": 1206251887,
+      "copper": 2500000
+    },
+    {
+      "row": 16,
+      "slot": "NECK",
+      "item": 173147,
+      "lot": 1205883571,
+      "copper": 3751600
+    },
+    {
+      "row": 17,
+      "slot": "NECK",
+      "item": 173140,
+      "lot": 1205726495,
+      "copper": 5319500
+    },
+    {
+      "row": 18,
+      "slot": "NECK",
+      "item": 173141,
+      "lot": 1206744509,
+      "copper": 5000000
+    },
+    {
+      "row": 19,
+      "slot": "NECK",
+      "item": 173141,
+      "lot": 1205663279,
+      "copper": 7050100
+    },
+    {
+      "row": 20,
+      "slot": "NECK",
+      "item": 173142,
+      "lot": 1205663401,
+      "copper": 3111300
+    },
+    {
+      "row": 21,
+      "slot": "NECK",
+      "item": 173143,
+      "lot": 1205688430,
+      "copper": 6692700
+    },
+    {
+      "row": 22,
+      "slot": "NECK",
+      "item": 130243,
+      "lot": 1205653984,
+      "copper": 62603800
+    },
+    {
+      "row": 23,
+      "slot": "NECK",
+      "item": 130227,
+      "lot": 1205653953,
+      "copper": 2137300
+    },
+    {
+      "row": 24,
+      "slot": "NECK",
+      "item": 130226,
+      "lot": 1205759068,
+      "copper": 4611600
+    },
+    {
+      "row": 25,
+      "slot": "NECK",
+      "item": 130228,
+      "lot": 1205757718,
+      "copper": 22779300
+    },
+    {
+      "row": 26,
+      "slot": "NECK",
+      "item": 130228,
+      "lot": 1205757774,
+      "copper": 22779300
+    },
+    {
+      "row": 27,
+      "slot": "NECK",
+      "item": 130228,
+      "lot": 1205808777,
+      "copper": 22779300
+    },
+    {
+      "row": 28,
+      "slot": "NECK",
+      "item": 136712,
+      "lot": 1205704173,
+      "copper": 4946000
+    },
+    {
+      "row": 29,
+      "slot": "NECK",
+      "item": 113865,
+      "lot": 1207190409,
+      "copper": 1505900
+    },
+    {
+      "row": 30,
+      "slot": "NECK",
+      "item": 113882,
+      "lot": 1207187158,
+      "copper": 1509200
+    },
+    {
+      "row": 31,
+      "slot": "NECK",
+      "item": 113959,
+      "lot": 1208716951,
+      "copper": 4006000
+    },
+    {
+      "row": 32,
+      "slot": "NECK",
+      "item": 115990,
+      "lot": 1205757118,
+      "copper": 2008500
+    },
+    {
+      "row": 33,
+      "slot": "NECK",
+      "item": 115990,
+      "lot": 1207421978,
+      "copper": 200000
+    },
+    {
+      "row": 34,
+      "slot": "NECK",
+      "item": 115991,
+      "lot": 1205724989,
+      "copper": 1656500
+    },
+    {
+      "row": 35,
+      "slot": "NECK",
+      "item": 115991,
+      "lot": 1207422149,
+      "copper": 200000
+    },
+    {
+      "row": 36,
+      "slot": "NECK",
+      "item": 115991,
+      "lot": 1207422156,
+      "copper": 200000
+    },
+    {
+      "row": 37,
+      "slot": "NECK",
+      "item": 115991,
+      "lot": 1207422159,
+      "copper": 200000
+    },
+    {
+      "row": 38,
+      "slot": "NECK",
+      "item": 115992,
+      "lot": 1205755856,
+      "copper": 1643900
+    },
+    {
+      "row": 39,
+      "slot": "NECK",
+      "item": 115799,
+      "lot": 1205705846,
+      "copper": 26250100
+    },
+    {
+      "row": 40,
+      "slot": "NECK",
+      "item": 115800,
+      "lot": 1205759207,
+      "copper": 22584600
+    },
+    {
+      "row": 41,
+      "slot": "NECK",
+      "item": 115801,
+      "lot": 1205678507,
+      "copper": 23053800
+    },
+    {
+      "row": 42,
+      "slot": "NECK",
+      "item": 83802,
+      "lot": 1205725329,
+      "copper": 49948400
+    },
+    {
+      "row": 43,
+      "slot": "NECK",
+      "item": 83803,
+      "lot": 1205688571,
+      "copper": 31796300
+    },
+    {
+      "row": 44,
+      "slot": "NECK",
+      "item": 83804,
+      "lot": 1205707310,
+      "copper": 26224200
+    },
+    {
+      "row": 45,
+      "slot": "NECK",
+      "item": 83805,
+      "lot": 1205681728,
+      "copper": 32707000
+    },
+    {
+      "row": 46,
+      "slot": "NECK",
+      "item": 83806,
+      "lot": 1205706005,
+      "copper": 34294300
+    },
+    {
+      "row": 47,
+      "slot": "NECK",
+      "item": 70929,
+      "lot": 1207933727,
+      "copper": 45000100
+    },
+    {
+      "row": 48,
+      "slot": "NECK",
+      "item": 75074,
+      "lot": 1205755662,
+      "copper": 14652400
+    },
+    {
+      "row": 49,
+      "slot": "NECK",
+      "item": 75075,
+      "lot": 1205666930,
+      "copper": 10832100
+    },
+    {
+      "row": 50,
+      "slot": "NECK",
+      "item": 75078,
+      "lot": 1205790103,
+      "copper": 52595800
+    },
+    {
+      "row": 51,
+      "slot": "NECK",
+      "item": 83794,
+      "lot": 1205790024,
+      "copper": 1079800
+    },
+    {
+      "row": 52,
+      "slot": "NECK",
+      "item": 83794,
+      "lot": 1207743241,
+      "copper": 1079800
+    },
+    {
+      "row": 53,
+      "slot": "NECK",
+      "item": 83794,
+      "lot": 1207743390,
+      "copper": 1079800
+    },
+    {
+      "row": 54,
+      "slot": "NECK",
+      "item": 83794,
+      "lot": 1207743546,
+      "copper": 1079800
+    },
+    {
+      "row": 55,
+      "slot": "NECK",
+      "item": 90905,
+      "lot": 1207743119,
+      "copper": 909800
+    },
+    {
+      "row": 56,
+      "slot": "NECK",
+      "item": 52309,
+      "lot": 1205677165,
+      "copper": 3830100
+    },
+    {
+      "row": 57,
+      "slot": "NECK",
+      "item": 52314,
+      "lot": 1206904384,
+      "copper": 2972200
+    },
+    {
+      "row": 58,
+      "slot": "NECK",
+      "item": 37646,
+      "lot": 1208655338,
+      "copper": 50000200
+    },
+    {
+      "row": 59,
+      "slot": "NECK",
+      "item": 45812,
+      "lot": 1205662048,
+      "copper": 13951100
+    },
+    {
+      "row": 60,
+      "slot": "NECK",
+      "item": 45813,
+      "lot": 1205779518,
+      "copper": 15802300
+    },
+    {
+      "row": 61,
+      "slot": "NECK",
+      "item": 50452,
+      "lot": 1208715517,
+      "copper": 4003500
+    },
+    {
+      "row": 62,
+      "slot": "NECK",
+      "item": 52307,
+      "lot": 1205662641,
+      "copper": 11788300
+    },
+    {
+      "row": 63,
+      "slot": "NECK",
+      "item": 42339,
+      "lot": 1205666906,
+      "copper": 53357900
+    },
+    {
+      "row": 64,
+      "slot": "NECK",
+      "item": 42338,
+      "lot": 1205724071,
+      "copper": 11595700
+    },
+    {
+      "row": 65,
+      "slot": "NECK",
+      "item": 43244,
+      "lot": 1205726337,
+      "copper": 1395200
+    },
+    {
+      "row": 66,
+      "slot": "NECK",
+      "item": 43245,
+      "lot": 1205657938,
+      "copper": 8788800
+    },
+    {
+      "row": 67,
+      "slot": "NECK",
+      "item": 32508,
+      "lot": 1205801972,
+      "copper": 72824000
+    },
+    {
+      "row": 68,
+      "slot": "NECK",
+      "item": 24077,
+      "lot": 1205757140,
+      "copper": 7156500
+    },
+    {
+      "row": 69,
+      "slot": "NECK",
+      "item": 21790,
+      "lot": 1205756941,
+      "copper": 17914400
+    },
+    {
+      "row": 70,
+      "slot": "NECK",
+      "item": 21764,
+      "lot": 1205688757,
+      "copper": 1056000
+    },
+    {
+      "row": 71,
+      "slot": "NECK",
+      "item": 21755,
+      "lot": 1205689119,
+      "copper": 2434800
+    },
+    {
+      "row": 72,
+      "slot": "NECK",
+      "item": 20831,
+      "lot": 1205800428,
+      "copper": 13494700
+    },
+    {
+      "row": 73,
+      "slot": "NECK",
+      "item": 20966,
+      "lot": 1205756757,
+      "copper": 16408500
+    },
+    {
+      "row": 74,
+      "slot": "NECK",
+      "item": 45627,
+      "lot": 1205663086,
+      "copper": 8812600
+    },
+    {
+      "row": 75,
+      "slot": "NECK",
+      "item": 20950,
+      "lot": 1209028055,
+      "copper": 78500
+    },
+    {
+      "row": 76,
+      "slot": "NECK",
+      "item": 20830,
+      "lot": 1205755331,
+      "copper": 7908500
+    },
+    {
+      "row": 77,
+      "slot": "NECK",
+      "item": 20909,
+      "lot": 1205696422,
+      "copper": 6054200
+    },
+    {
+      "row": 78,
+      "slot": "NECK",
+      "item": 30419,
+      "lot": 1205676514,
+      "copper": 724700
+    },
+    {
+      "row": 79,
+      "slot": "NECK",
+      "item": 31154,
+      "lot": 1207540039,
+      "copper": 551200
+    },
+    {
+      "row": 80,
+      "slot": "NECK",
+      "item": 21933,
+      "lot": 1209027262,
+      "copper": 71200
+    },
+    {
+      "row": 81,
+      "slot": "NECK",
+      "item": 21934,
+      "lot": 1209014567,
+      "copper": 37000
+    },
+    {
+      "row": 82,
+      "slot": "NECK",
+      "item": 25438,
+      "lot": 1209015606,
+      "copper": 12100
+    },
+    {
+      "row": 83,
+      "slot": "NECK",
+      "item": 215131,
+      "lot": 1205787805,
+      "copper": 7439100
+    },
+    {
+      "row": 84,
+      "slot": "NECK",
+      "item": 215131,
+      "lot": 1205677008,
+      "copper": 2958700
+    },
+    {
+      "row": 85,
+      "slot": "NECK",
+      "item": 215131,
+      "lot": 1205677035,
+      "copper": 2958700
+    },
+    {
+      "row": 86,
+      "slot": "NECK",
+      "item": 215131,
+      "lot": 1205787837,
+      "copper": 7439100
+    },
+    {
+      "row": 87,
+      "slot": "NECK",
+      "item": 215131,
+      "lot": 1205787766,
+      "copper": 35751500
+    },
+    {
+      "row": 88,
+      "slot": "NECK",
+      "item": 215131,
+      "lot": 1205787736,
+      "copper": 35751500
+    },
+    {
+      "row": 89,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1205722942,
+      "copper": 9999900
+    },
+    {
+      "row": 90,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1208370563,
+      "copper": 9999800
+    },
+    {
+      "row": 91,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1205664903,
+      "copper": 2481900
+    },
+    {
+      "row": 92,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1208295754,
+      "copper": 770000
+    },
+    {
+      "row": 93,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1208692066,
+      "copper": 660000
+    },
+    {
+      "row": 94,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1208736576,
+      "copper": 4546100
+    },
+    {
+      "row": 95,
+      "slot": "NECK",
+      "item": 240948,
+      "lot": 1208791157,
+      "copper": 9999800
+    },
+    {
+      "row": 96,
+      "slot": "NECK",
+      "item": 141322,
+      "lot": 1204061754,
+      "copper": 15000100
+    },
+    {
+      "row": 97,
+      "slot": "NECK",
+      "item": 27944,
+      "lot": 1207764597,
+      "copper": 1550000
+    },
+    {
+      "row": 98,
+      "slot": "NECK",
+      "item": 34249,
+      "lot": 1206899907,
+      "copper": 47730000
+    },
+    {
+      "row": 99,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1204329542,
+      "copper": 1500000
+    },
+    {
+      "row": 100,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208089523,
+      "copper": 5456200
+    },
+    {
+      "row": 101,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208121751,
+      "copper": 6178500
+    },
+    {
+      "row": 102,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208167536,
+      "copper": 5456200
+    },
+    {
+      "row": 103,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208167573,
+      "copper": 6178500
+    },
+    {
+      "row": 104,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208185020,
+      "copper": 5839900
+    },
+    {
+      "row": 105,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208185058,
+      "copper": 5839900
+    },
+    {
+      "row": 106,
+      "slot": "SHOULDER",
+      "item": 237924,
+      "lot": 1208291369,
+      "copper": 5839800
+    },
+    {
+      "row": 107,
+      "slot": "SHOULDER",
+      "item": 82904,
+      "lot": 1208152808,
+      "copper": 2837200
+    },
+    {
+      "row": 108,
+      "slot": "SHOULDER",
+      "item": 43865,
+      "lot": 1208100802,
+      "copper": 4572800
+    },
+    {
+      "row": 109,
+      "slot": "SHOULDER",
+      "item": 40950,
+      "lot": 1208617865,
+      "copper": 1357300
+    },
+    {
+      "row": 110,
+      "slot": "SHOULDER",
+      "item": 7918,
+      "lot": 1208111272,
+      "copper": 2002400
+    },
+    {
+      "row": 111,
+      "slot": "WAIST",
+      "item": 258942,
+      "lot": 1206511849,
+      "copper": 3309900
+    },
+    {
+      "row": 112,
+      "slot": "WAIST",
+      "item": 258942,
+      "lot": 1206393778,
+      "copper": 3309900
+    },
+    {
+      "row": 113,
+      "slot": "WAIST",
+      "item": 258942,
+      "lot": 1205287729,
+      "copper": 60000000
+    },
+    {
+      "row": 114,
+      "slot": "WAIST",
+      "item": 258942,
+      "lot": 1206824117,
+      "copper": 60000000
+    },
+    {
+      "row": 115,
+      "slot": "WAIST",
+      "item": 258942,
+      "lot": 1207305048,
+      "copper": 85000000
+    },
+    {
+      "row": 116,
+      "slot": "WAIST",
+      "item": 258942,
+      "lot": 1208960532,
+      "copper": 55559900
+    },
+    {
+      "row": 117,
+      "slot": "FINGER_1",
+      "item": 258908,
+      "lot": 1205563257,
+      "copper": 2000000
+    },
+    {
+      "row": 118,
+      "slot": "FINGER_1",
+      "item": 258909,
+      "lot": 1208315938,
+      "copper": 2220000
+    },
+    {
+      "row": 119,
+      "slot": "FINGER_1",
+      "item": 258909,
+      "lot": 1206492474,
+      "copper": 3240000
+    },
+    {
+      "row": 120,
+      "slot": "FINGER_1",
+      "item": 258909,
+      "lot": 1207465524,
+      "copper": 50000000
+    },
+    {
+      "row": 121,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1205410963,
+      "copper": 3220000
+    },
+    {
+      "row": 122,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1206492522,
+      "copper": 2009900
+    },
+    {
+      "row": 123,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1204211828,
+      "copper": 30000000
+    },
+    {
+      "row": 124,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1206325407,
+      "copper": 2009900
+    },
+    {
+      "row": 125,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1206812541,
+      "copper": 30000000
+    },
+    {
+      "row": 126,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1207258652,
+      "copper": 100000000
+    },
+    {
+      "row": 127,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1208562878,
+      "copper": 60000000
+    },
+    {
+      "row": 128,
+      "slot": "FINGER_1",
+      "item": 258910,
+      "lot": 1208968175,
+      "copper": 60000000
+    },
+    {
+      "row": 129,
+      "slot": "FINGER_1",
+      "item": 215137,
+      "lot": 1204743808,
+      "copper": 35001500
+    },
+    {
+      "row": 130,
+      "slot": "FINGER_1",
+      "item": 233483,
+      "lot": 1208586289,
+      "copper": 10008200
+    },
+    {
+      "row": 131,
+      "slot": "FINGER_1",
+      "item": 244473,
+      "lot": 1206425365,
+      "copper": 30005800
+    },
+    {
+      "row": 132,
+      "slot": "FINGER_1",
+      "item": 240951,
+      "lot": 1204439595,
+      "copper": 24999900
+    },
+    {
+      "row": 133,
+      "slot": "FINGER_1",
+      "item": 240951,
+      "lot": 1204439591,
+      "copper": 24999900
+    },
+    {
+      "row": 134,
+      "slot": "FINGER_1",
+      "item": 173131,
+      "lot": 1205651720,
+      "copper": 91632900
+    },
+    {
+      "row": 135,
+      "slot": "FINGER_1",
+      "item": 173131,
+      "lot": 1206253357,
+      "copper": 2500000
+    },
+    {
+      "row": 136,
+      "slot": "FINGER_1",
+      "item": 173132,
+      "lot": 1206252494,
+      "copper": 2500000
+    },
+    {
+      "row": 137,
+      "slot": "FINGER_1",
+      "item": 173132,
+      "lot": 1206252479,
+      "copper": 2500000
+    },
+    {
+      "row": 138,
+      "slot": "FINGER_1",
+      "item": 173133,
+      "lot": 1206252956,
+      "copper": 2500000
+    },
+    {
+      "row": 139,
+      "slot": "FINGER_1",
+      "item": 173133,
+      "lot": 1205689184,
+      "copper": 98564800
+    },
+    {
+      "row": 140,
+      "slot": "FINGER_1",
+      "item": 173134,
+      "lot": 1206253654,
+      "copper": 2500000
+    },
+    {
+      "row": 141,
+      "slot": "FINGER_1",
+      "item": 173135,
+      "lot": 1205681764,
+      "copper": 11390800
+    },
+    {
+      "row": 142,
+      "slot": "FINGER_1",
+      "item": 173136,
+      "lot": 1205758805,
+      "copper": 2624900
+    },
+    {
+      "row": 143,
+      "slot": "FINGER_1",
+      "item": 173137,
+      "lot": 1205678387,
+      "copper": 9812600
+    },
+    {
+      "row": 144,
+      "slot": "FINGER_1",
+      "item": 173138,
+      "lot": 1205790391,
+      "copper": 3395500
+    },
+    {
+      "row": 145,
+      "slot": "FINGER_1",
+      "item": 153683,
+      "lot": 1205664954,
+      "copper": 4463000
+    },
+    {
+      "row": 146,
+      "slot": "FINGER_1",
+      "item": 153683,
+      "lot": 1205811032,
+      "copper": 4463000
+    },
+    {
+      "row": 147,
+      "slot": "FINGER_1",
+      "item": 153684,
+      "lot": 1205755754,
+      "copper": 4955000
+    },
+    {
+      "row": 148,
+      "slot": "FINGER_1",
+      "item": 153685,
+      "lot": 1205707519,
+      "copper": 21578100
+    },
+    {
+      "row": 149,
+      "slot": "FINGER_1",
+      "item": 153686,
+      "lot": 1205724243,
+      "copper": 8890700
+    },
+    {
+      "row": 150,
+      "slot": "FINGER_1",
+      "item": 153687,
+      "lot": 1205726467,
+      "copper": 25835800
+    },
+    {
+      "row": 151,
+      "slot": "FINGER_1",
+      "item": 153688,
+      "lot": 1205776037,
+      "copper": 23965400
+    },
+    {
+      "row": 152,
+      "slot": "FINGER_1",
+      "item": 153689,
+      "lot": 1205758301,
+      "copper": 34062500
+    },
+    {
+      "row": 153,
+      "slot": "FINGER_1",
+      "item": 153690,
+      "lot": 1205778356,
+      "copper": 16665800
+    },
+    {
+      "row": 154,
+      "slot": "FINGER_1",
+      "item": 136713,
+      "lot": 1205677724,
+      "copper": 28985100
+    },
+    {
+      "row": 155,
+      "slot": "FINGER_1",
+      "item": 130223,
+      "lot": 1205664835,
+      "copper": 16971100
+    },
+    {
+      "row": 156,
+      "slot": "FINGER_1",
+      "item": 130224,
+      "lot": 1205706030,
+      "copper": 27482700
+    },
+    {
+      "row": 157,
+      "slot": "FINGER_1",
+      "item": 130225,
+      "lot": 1205654061,
+      "copper": 3247000
+    },
+    {
+      "row": 158,
+      "slot": "FINGER_1",
+      "item": 136711,
+      "lot": 1205673838,
+      "copper": 15002300
+    },
+    {
+      "row": 159,
+      "slot": "FINGER_1",
+      "item": 136711,
+      "lot": 1208631002,
+      "copper": 15002300
+    },
+    {
+      "row": 160,
+      "slot": "FINGER_1",
+      "item": 115993,
+      "lot": 1205790262,
+      "copper": 2008500
+    },
+    {
+      "row": 161,
+      "slot": "FINGER_1",
+      "item": 115993,
+      "lot": 1207329392,
+      "copper": 200000
+    },
+    {
+      "row": 162,
+      "slot": "FINGER_1",
+      "item": 115994,
+      "lot": 1205679869,
+      "copper": 1656400
+    },
+    {
+      "row": 163,
+      "slot": "FINGER_1",
+      "item": 115995,
+      "lot": 1205659194,
+      "copper": 4623200
+    },
+    {
+      "row": 164,
+      "slot": "FINGER_1",
+      "item": 115987,
+      "lot": 1205652733,
+      "copper": 2008500
+    },
+    {
+      "row": 165,
+      "slot": "FINGER_1",
+      "item": 115988,
+      "lot": 1205689141,
+      "copper": 1656500
+    },
+    {
+      "row": 166,
+      "slot": "FINGER_1",
+      "item": 115988,
+      "lot": 1207329577,
+      "copper": 200000
+    },
+    {
+      "row": 167,
+      "slot": "FINGER_1",
+      "item": 115989,
+      "lot": 1205755841,
+      "copper": 1622700
+    },
+    {
+      "row": 168,
+      "slot": "FINGER_1",
+      "item": 115794,
+      "lot": 1205674821,
+      "copper": 39455600
+    },
+    {
+      "row": 169,
+      "slot": "FINGER_1",
+      "item": 115796,
+      "lot": 1205707658,
+      "copper": 32294900
+    },
+    {
+      "row": 170,
+      "slot": "FINGER_1",
+      "item": 115798,
+      "lot": 1205758832,
+      "copper": 27628500
+    },
+    {
+      "row": 171,
+      "slot": "FINGER_1",
+      "item": 83796,
+      "lot": 1205677223,
+      "copper": 60007700
+    },
+    {
+      "row": 172,
+      "slot": "FINGER_1",
+      "item": 83798,
+      "lot": 1205697959,
+      "copper": 13996100
+    },
+    {
+      "row": 173,
+      "slot": "FINGER_1",
+      "item": 83799,
+      "lot": 1205790793,
+      "copper": 48054700
+    },
+    {
+      "row": 174,
+      "slot": "FINGER_1",
+      "item": 83800,
+      "lot": 1205674802,
+      "copper": 74078800
+    },
+    {
+      "row": 175,
+      "slot": "FINGER_1",
+      "item": 83801,
+      "lot": 1205680504,
+      "copper": 41306300
+    },
+    {
+      "row": 176,
+      "slot": "FINGER_1",
+      "item": 75067,
+      "lot": 1205722842,
+      "copper": 9705700
+    },
+    {
+      "row": 177,
+      "slot": "FINGER_1",
+      "item": 75071,
+      "lot": 1205661610,
+      "copper": 10986900
+    },
+    {
+      "row": 178,
+      "slot": "FINGER_1",
+      "item": 83793,
+      "lot": 1205800092,
+      "copper": 1308300
+    },
+    {
+      "row": 179,
+      "slot": "FINGER_1",
+      "item": 83793,
+      "lot": 1207742138,
+      "copper": 1308300
+    },
+    {
+      "row": 180,
+      "slot": "FINGER_1",
+      "item": 83793,
+      "lot": 1207742237,
+      "copper": 1308300
+    },
+    {
+      "row": 181,
+      "slot": "FINGER_1",
+      "item": 83793,
+      "lot": 1207742323,
+      "copper": 1308300
+    },
+    {
+      "row": 182,
+      "slot": "FINGER_1",
+      "item": 52308,
+      "lot": 1205666236,
+      "copper": 4602800
+    },
+    {
+      "row": 183,
+      "slot": "FINGER_1",
+      "item": 52316,
+      "lot": 1207441870,
+      "copper": 120000
+    },
+    {
+      "row": 184,
+      "slot": "FINGER_1",
+      "item": 52316,
+      "lot": 1207441943,
+      "copper": 120000
+    },
+    {
+      "row": 185,
+      "slot": "FINGER_1",
+      "item": 52316,
+      "lot": 1207442834,
+      "copper": 120000
+    },
+    {
+      "row": 186,
+      "slot": "FINGER_1",
+      "item": 45247,
+      "lot": 1208717115,
+      "copper": 3503500
+    },
+    {
+      "row": 187,
+      "slot": "FINGER_1",
+      "item": 45808,
+      "lot": 1205688451,
+      "copper": 26942100
+    },
+    {
+      "row": 188,
+      "slot": "FINGER_1",
+      "item": 45809,
+      "lot": 1205800991,
+      "copper": 8410800
+    },
+    {
+      "row": 189,
+      "slot": "FINGER_1",
+      "item": 45874,
+      "lot": 1208713842,
+      "copper": 3003500
+    },
+    {
+      "row": 190,
+      "slot": "FINGER_1",
+      "item": 50447,
+      "lot": 1205865782,
+      "copper": 1193500
+    },
+    {
+      "row": 191,
+      "slot": "FINGER_1",
+      "item": 50453,
+      "lot": 1206719699,
+      "copper": 3003500
+    },
+    {
+      "row": 192,
+      "slot": "FINGER_1",
+      "item": 52306,
+      "lot": 1205778897,
+      "copper": 3680200
+    },
+    {
+      "row": 193,
+      "slot": "FINGER_1",
+      "item": 52306,
+      "lot": 1207744973,
+      "copper": 3680200
+    },
+    {
+      "row": 194,
+      "slot": "FINGER_1",
+      "item": 42340,
+      "lot": 1205758181,
+      "copper": 12735100
+    },
+    {
+      "row": 195,
+      "slot": "FINGER_1",
+      "item": 43248,
+      "lot": 1205661188,
+      "copper": 2940400
+    },
+    {
+      "row": 196,
+      "slot": "FINGER_1",
+      "item": 43249,
+      "lot": 1205779116,
+      "copper": 9121400
+    },
+    {
+      "row": 197,
+      "slot": "FINGER_1",
+      "item": 31399,
+      "lot": 1205775581,
+      "copper": 57247900
+    },
+    {
+      "row": 198,
+      "slot": "FINGER_1",
+      "item": 42336,
+      "lot": 1205723422,
+      "copper": 1912300
+    },
+    {
+      "row": 199,
+      "slot": "FINGER_1",
+      "item": 42337,
+      "lot": 1205680660,
+      "copper": 9203800
+    },
+    {
+      "row": 200,
+      "slot": "FINGER_1",
+      "item": 32772,
+      "lot": 1205779143,
+      "copper": 10750100
+    },
+    {
+      "row": 201,
+      "slot": "FINGER_1",
+      "item": 32774,
+      "lot": 1205697930,
+      "copper": 93869800
+    },
+    {
+      "row": 202,
+      "slot": "FINGER_1",
+      "item": 24078,
+      "lot": 1205724217,
+      "copper": 2898800
+    },
+    {
+      "row": 203,
+      "slot": "FINGER_1",
+      "item": 24074,
+      "lot": 1205808747,
+      "copper": 10332400
+    },
+    {
+      "row": 204,
+      "slot": "FINGER_1",
+      "item": 24075,
+      "lot": 1205789795,
+      "copper": 2064500
+    },
+    {
+      "row": 205,
+      "slot": "FINGER_1",
+      "item": 24076,
+      "lot": 1205791158,
+      "copper": 2503500
+    },
+    {
+      "row": 206,
+      "slot": "FINGER_1",
+      "item": 21779,
+      "lot": 1205757586,
+      "copper": 79384500
+    },
+    {
+      "row": 207,
+      "slot": "FINGER_1",
+      "item": 21775,
+      "lot": 1205758745,
+      "copper": 5133000
+    },
+    {
+      "row": 208,
+      "slot": "FINGER_1",
+      "item": 29159,
+      "lot": 1205667062,
+      "copper": 1324400
+    },
+    {
+      "row": 209,
+      "slot": "FINGER_1",
+      "item": 29160,
+      "lot": 1205787561,
+      "copper": 737500
+    },
+    {
+      "row": 210,
+      "slot": "FINGER_1",
+      "item": 21768,
+      "lot": 1205755873,
+      "copper": 8626500
+    },
+    {
+      "row": 211,
+      "slot": "FINGER_1",
+      "item": 21768,
+      "lot": 1205704671,
+      "copper": 8626500
+    },
+    {
+      "row": 212,
+      "slot": "FINGER_1",
+      "item": 30422,
+      "lot": 1205881297,
+      "copper": 612500
+    },
+    {
+      "row": 213,
+      "slot": "FINGER_1",
+      "item": 21753,
+      "lot": 1205674274,
+      "copper": 49616900
+    },
+    {
+      "row": 214,
+      "slot": "FINGER_1",
+      "item": 21767,
+      "lot": 1205788397,
+      "copper": 5711200
+    },
+    {
+      "row": 215,
+      "slot": "FINGER_1",
+      "item": 21754,
+      "lot": 1205790362,
+      "copper": 10168100
+    },
+    {
+      "row": 216,
+      "slot": "FINGER_1",
+      "item": 21765,
+      "lot": 1205389759,
+      "copper": 890000
+    },
+    {
+      "row": 217,
+      "slot": "FINGER_1",
+      "item": 30421,
+      "lot": 1205884000,
+      "copper": 4548000
+    },
+    {
+      "row": 218,
+      "slot": "FINGER_1",
+      "item": 20964,
+      "lot": 1205663230,
+      "copper": 172600
+    },
+    {
+      "row": 219,
+      "slot": "FINGER_1",
+      "item": 29158,
+      "lot": 1205778028,
+      "copper": 4541600
+    },
+    {
+      "row": 220,
+      "slot": "FINGER_1",
+      "item": 20959,
+      "lot": 1205705675,
+      "copper": 5795100
+    },
+    {
+      "row": 221,
+      "slot": "FINGER_1",
+      "item": 20960,
+      "lot": 1205665929,
+      "copper": 670500
+    },
+    {
+      "row": 222,
+      "slot": "FINGER_1",
+      "item": 20961,
+      "lot": 1205691398,
+      "copper": 388200
+    },
+    {
+      "row": 223,
+      "slot": "FINGER_1",
+      "item": 20958,
+      "lot": 1205666078,
+      "copper": 833000
+    },
+    {
+      "row": 224,
+      "slot": "FINGER_1",
+      "item": 29157,
+      "lot": 1205707236,
+      "copper": 15395400
+    },
+    {
+      "row": 225,
+      "slot": "FINGER_1",
+      "item": 20833,
+      "lot": 1205666183,
+      "copper": 46322000
+    },
+    {
+      "row": 226,
+      "slot": "FINGER_1",
+      "item": 20955,
+      "lot": 1205662125,
+      "copper": 1039900
+    },
+    {
+      "row": 227,
+      "slot": "FINGER_1",
+      "item": 20828,
+      "lot": 1209025262,
+      "copper": 11500
+    },
+    {
+      "row": 228,
+      "slot": "FINGER_1",
+      "item": 30420,
+      "lot": 1205651592,
+      "copper": 2381700
+    },
+    {
+      "row": 229,
+      "slot": "FINGER_1",
+      "item": 20826,
+      "lot": 1205668318,
+      "copper": 9846900
+    },
+    {
+      "row": 230,
+      "slot": "FINGER_1",
+      "item": 20827,
+      "lot": 1205674743,
+      "copper": 683300
+    },
+    {
+      "row": 231,
+      "slot": "FINGER_1",
+      "item": 20823,
+      "lot": 1205666114,
+      "copper": 365300
+    },
+    {
+      "row": 232,
+      "slot": "FINGER_1",
+      "item": 30804,
+      "lot": 1205682885,
+      "copper": 1685600
+    },
+    {
+      "row": 233,
+      "slot": "FINGER_1",
+      "item": 20818,
+      "lot": 1209013363,
+      "copper": 9900
+    },
+    {
+      "row": 234,
+      "slot": "FINGER_1",
+      "item": 20820,
+      "lot": 1207454887,
+      "copper": 250600
+    },
+    {
+      "row": 235,
+      "slot": "FINGER_1",
+      "item": 20907,
+      "lot": 1209026443,
+      "copper": 40500
+    },
+    {
+      "row": 236,
+      "slot": "FINGER_1",
+      "item": 20821,
+      "lot": 1209015198,
+      "copper": 19300
+    },
+    {
+      "row": 237,
+      "slot": "FINGER_1",
+      "item": 21932,
+      "lot": 1205674477,
+      "copper": 379000
+    },
+    {
+      "row": 238,
+      "slot": "FINGER_1",
+      "item": 25439,
+      "lot": 1209034327,
+      "copper": 18500
+    },
+    {
+      "row": 239,
+      "slot": "FINGER_1",
+      "item": 20906,
+      "lot": 1209012376,
+      "copper": 9500
+    },
+    {
+      "row": 240,
+      "slot": "FINGER_1",
+      "item": 21931,
+      "lot": 1209033406,
+      "copper": 10400
+    },
+    {
+      "row": 241,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1205687734,
+      "copper": 14999900
+    },
+    {
+      "row": 242,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1205722921,
+      "copper": 10515300
+    },
+    {
+      "row": 243,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1205788365,
+      "copper": 10515300
+    },
+    {
+      "row": 244,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1205722870,
+      "copper": 14999900
+    },
+    {
+      "row": 245,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1204270395,
+      "copper": 14999900
+    },
+    {
+      "row": 246,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1205722891,
+      "copper": 6768600
+    },
+    {
+      "row": 247,
+      "slot": "FINGER_1",
+      "item": 215130,
+      "lot": 1205755547,
+      "copper": 6768600
+    },
+    {
+      "row": 248,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1205881641,
+      "copper": 9999900
+    },
+    {
+      "row": 249,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1205787326,
+      "copper": 9999900
+    },
+    {
+      "row": 250,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1205881480,
+      "copper": 3050000
+    },
+    {
+      "row": 251,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1208295473,
+      "copper": 2000000
+    },
+    {
+      "row": 252,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1208370472,
+      "copper": 9999800
+    },
+    {
+      "row": 253,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1208735455,
+      "copper": 5556200
+    },
+    {
+      "row": 254,
+      "slot": "FINGER_1",
+      "item": 240947,
+      "lot": 1208735627,
+      "copper": 3813600
+    },
+    {
+      "row": 255,
+      "slot": "FINGER_2",
+      "item": 258908,
+      "lot": 1205563257,
+      "copper": 2000000
+    },
+    {
+      "row": 256,
+      "slot": "FINGER_2",
+      "item": 258909,
+      "lot": 1208315938,
+      "copper": 2220000
+    },
+    {
+      "row": 257,
+      "slot": "FINGER_2",
+      "item": 258909,
+      "lot": 1206492474,
+      "copper": 3240000
+    },
+    {
+      "row": 258,
+      "slot": "FINGER_2",
+      "item": 258909,
+      "lot": 1207465524,
+      "copper": 50000000
+    },
+    {
+      "row": 259,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1205410963,
+      "copper": 3220000
+    },
+    {
+      "row": 260,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1206492522,
+      "copper": 2009900
+    },
+    {
+      "row": 261,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1204211828,
+      "copper": 30000000
+    },
+    {
+      "row": 262,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1206325407,
+      "copper": 2009900
+    },
+    {
+      "row": 263,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1206812541,
+      "copper": 30000000
+    },
+    {
+      "row": 264,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1207258652,
+      "copper": 100000000
+    },
+    {
+      "row": 265,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1208562878,
+      "copper": 60000000
+    },
+    {
+      "row": 266,
+      "slot": "FINGER_2",
+      "item": 258910,
+      "lot": 1208968175,
+      "copper": 60000000
+    },
+    {
+      "row": 267,
+      "slot": "FINGER_2",
+      "item": 215137,
+      "lot": 1204743808,
+      "copper": 35001500
+    },
+    {
+      "row": 268,
+      "slot": "FINGER_2",
+      "item": 233483,
+      "lot": 1208586289,
+      "copper": 10008200
+    },
+    {
+      "row": 269,
+      "slot": "FINGER_2",
+      "item": 244473,
+      "lot": 1206425365,
+      "copper": 30005800
+    },
+    {
+      "row": 270,
+      "slot": "FINGER_2",
+      "item": 240951,
+      "lot": 1204439595,
+      "copper": 24999900
+    },
+    {
+      "row": 271,
+      "slot": "FINGER_2",
+      "item": 240951,
+      "lot": 1204439591,
+      "copper": 24999900
+    },
+    {
+      "row": 272,
+      "slot": "FINGER_2",
+      "item": 173131,
+      "lot": 1205651720,
+      "copper": 91632900
+    },
+    {
+      "row": 273,
+      "slot": "FINGER_2",
+      "item": 173131,
+      "lot": 1206253357,
+      "copper": 2500000
+    },
+    {
+      "row": 274,
+      "slot": "FINGER_2",
+      "item": 173132,
+      "lot": 1206252494,
+      "copper": 2500000
+    },
+    {
+      "row": 275,
+      "slot": "FINGER_2",
+      "item": 173132,
+      "lot": 1206252479,
+      "copper": 2500000
+    },
+    {
+      "row": 276,
+      "slot": "FINGER_2",
+      "item": 173133,
+      "lot": 1206252956,
+      "copper": 2500000
+    },
+    {
+      "row": 277,
+      "slot": "FINGER_2",
+      "item": 173133,
+      "lot": 1205689184,
+      "copper": 98564800
+    },
+    {
+      "row": 278,
+      "slot": "FINGER_2",
+      "item": 173134,
+      "lot": 1206253654,
+      "copper": 2500000
+    },
+    {
+      "row": 279,
+      "slot": "FINGER_2",
+      "item": 173135,
+      "lot": 1205681764,
+      "copper": 11390800
+    },
+    {
+      "row": 280,
+      "slot": "FINGER_2",
+      "item": 173136,
+      "lot": 1205758805,
+      "copper": 2624900
+    },
+    {
+      "row": 281,
+      "slot": "FINGER_2",
+      "item": 173137,
+      "lot": 1205678387,
+      "copper": 9812600
+    },
+    {
+      "row": 282,
+      "slot": "FINGER_2",
+      "item": 173138,
+      "lot": 1205790391,
+      "copper": 3395500
+    },
+    {
+      "row": 283,
+      "slot": "FINGER_2",
+      "item": 153683,
+      "lot": 1205664954,
+      "copper": 4463000
+    },
+    {
+      "row": 284,
+      "slot": "FINGER_2",
+      "item": 153683,
+      "lot": 1205811032,
+      "copper": 4463000
+    },
+    {
+      "row": 285,
+      "slot": "FINGER_2",
+      "item": 153684,
+      "lot": 1205755754,
+      "copper": 4955000
+    },
+    {
+      "row": 286,
+      "slot": "FINGER_2",
+      "item": 153685,
+      "lot": 1205707519,
+      "copper": 21578100
+    },
+    {
+      "row": 287,
+      "slot": "FINGER_2",
+      "item": 153686,
+      "lot": 1205724243,
+      "copper": 8890700
+    },
+    {
+      "row": 288,
+      "slot": "FINGER_2",
+      "item": 153687,
+      "lot": 1205726467,
+      "copper": 25835800
+    },
+    {
+      "row": 289,
+      "slot": "FINGER_2",
+      "item": 153688,
+      "lot": 1205776037,
+      "copper": 23965400
+    },
+    {
+      "row": 290,
+      "slot": "FINGER_2",
+      "item": 153689,
+      "lot": 1205758301,
+      "copper": 34062500
+    },
+    {
+      "row": 291,
+      "slot": "FINGER_2",
+      "item": 153690,
+      "lot": 1205778356,
+      "copper": 16665800
+    },
+    {
+      "row": 292,
+      "slot": "FINGER_2",
+      "item": 136713,
+      "lot": 1205677724,
+      "copper": 28985100
+    },
+    {
+      "row": 293,
+      "slot": "FINGER_2",
+      "item": 130223,
+      "lot": 1205664835,
+      "copper": 16971100
+    },
+    {
+      "row": 294,
+      "slot": "FINGER_2",
+      "item": 130224,
+      "lot": 1205706030,
+      "copper": 27482700
+    },
+    {
+      "row": 295,
+      "slot": "FINGER_2",
+      "item": 130225,
+      "lot": 1205654061,
+      "copper": 3247000
+    },
+    {
+      "row": 296,
+      "slot": "FINGER_2",
+      "item": 136711,
+      "lot": 1205673838,
+      "copper": 15002300
+    },
+    {
+      "row": 297,
+      "slot": "FINGER_2",
+      "item": 136711,
+      "lot": 1208631002,
+      "copper": 15002300
+    },
+    {
+      "row": 298,
+      "slot": "FINGER_2",
+      "item": 115993,
+      "lot": 1205790262,
+      "copper": 2008500
+    },
+    {
+      "row": 299,
+      "slot": "FINGER_2",
+      "item": 115993,
+      "lot": 1207329392,
+      "copper": 200000
+    },
+    {
+      "row": 300,
+      "slot": "FINGER_2",
+      "item": 115994,
+      "lot": 1205679869,
+      "copper": 1656400
+    },
+    {
+      "row": 301,
+      "slot": "FINGER_2",
+      "item": 115995,
+      "lot": 1205659194,
+      "copper": 4623200
+    },
+    {
+      "row": 302,
+      "slot": "FINGER_2",
+      "item": 115987,
+      "lot": 1205652733,
+      "copper": 2008500
+    },
+    {
+      "row": 303,
+      "slot": "FINGER_2",
+      "item": 115988,
+      "lot": 1205689141,
+      "copper": 1656500
+    },
+    {
+      "row": 304,
+      "slot": "FINGER_2",
+      "item": 115988,
+      "lot": 1207329577,
+      "copper": 200000
+    },
+    {
+      "row": 305,
+      "slot": "FINGER_2",
+      "item": 115989,
+      "lot": 1205755841,
+      "copper": 1622700
+    },
+    {
+      "row": 306,
+      "slot": "FINGER_2",
+      "item": 115794,
+      "lot": 1205674821,
+      "copper": 39455600
+    },
+    {
+      "row": 307,
+      "slot": "FINGER_2",
+      "item": 115796,
+      "lot": 1205707658,
+      "copper": 32294900
+    },
+    {
+      "row": 308,
+      "slot": "FINGER_2",
+      "item": 115798,
+      "lot": 1205758832,
+      "copper": 27628500
+    },
+    {
+      "row": 309,
+      "slot": "FINGER_2",
+      "item": 83796,
+      "lot": 1205677223,
+      "copper": 60007700
+    },
+    {
+      "row": 310,
+      "slot": "FINGER_2",
+      "item": 83798,
+      "lot": 1205697959,
+      "copper": 13996100
+    },
+    {
+      "row": 311,
+      "slot": "FINGER_2",
+      "item": 83799,
+      "lot": 1205790793,
+      "copper": 48054700
+    },
+    {
+      "row": 312,
+      "slot": "FINGER_2",
+      "item": 83800,
+      "lot": 1205674802,
+      "copper": 74078800
+    },
+    {
+      "row": 313,
+      "slot": "FINGER_2",
+      "item": 83801,
+      "lot": 1205680504,
+      "copper": 41306300
+    },
+    {
+      "row": 314,
+      "slot": "FINGER_2",
+      "item": 75067,
+      "lot": 1205722842,
+      "copper": 9705700
+    },
+    {
+      "row": 315,
+      "slot": "FINGER_2",
+      "item": 75071,
+      "lot": 1205661610,
+      "copper": 10986900
+    },
+    {
+      "row": 316,
+      "slot": "FINGER_2",
+      "item": 83793,
+      "lot": 1205800092,
+      "copper": 1308300
+    },
+    {
+      "row": 317,
+      "slot": "FINGER_2",
+      "item": 83793,
+      "lot": 1207742138,
+      "copper": 1308300
+    },
+    {
+      "row": 318,
+      "slot": "FINGER_2",
+      "item": 83793,
+      "lot": 1207742237,
+      "copper": 1308300
+    },
+    {
+      "row": 319,
+      "slot": "FINGER_2",
+      "item": 83793,
+      "lot": 1207742323,
+      "copper": 1308300
+    },
+    {
+      "row": 320,
+      "slot": "FINGER_2",
+      "item": 52308,
+      "lot": 1205666236,
+      "copper": 4602800
+    },
+    {
+      "row": 321,
+      "slot": "FINGER_2",
+      "item": 52316,
+      "lot": 1207441870,
+      "copper": 120000
+    },
+    {
+      "row": 322,
+      "slot": "FINGER_2",
+      "item": 52316,
+      "lot": 1207441943,
+      "copper": 120000
+    },
+    {
+      "row": 323,
+      "slot": "FINGER_2",
+      "item": 52316,
+      "lot": 1207442834,
+      "copper": 120000
+    },
+    {
+      "row": 324,
+      "slot": "FINGER_2",
+      "item": 45247,
+      "lot": 1208717115,
+      "copper": 3503500
+    },
+    {
+      "row": 325,
+      "slot": "FINGER_2",
+      "item": 45808,
+      "lot": 1205688451,
+      "copper": 26942100
+    },
+    {
+      "row": 326,
+      "slot": "FINGER_2",
+      "item": 45809,
+      "lot": 1205800991,
+      "copper": 8410800
+    },
+    {
+      "row": 327,
+      "slot": "FINGER_2",
+      "item": 45874,
+      "lot": 1208713842,
+      "copper": 3003500
+    },
+    {
+      "row": 328,
+      "slot": "FINGER_2",
+      "item": 50447,
+      "lot": 1205865782,
+      "copper": 1193500
+    },
+    {
+      "row": 329,
+      "slot": "FINGER_2",
+      "item": 50453,
+      "lot": 1206719699,
+      "copper": 3003500
+    },
+    {
+      "row": 330,
+      "slot": "FINGER_2",
+      "item": 52306,
+      "lot": 1205778897,
+      "copper": 3680200
+    },
+    {
+      "row": 331,
+      "slot": "FINGER_2",
+      "item": 52306,
+      "lot": 1207744973,
+      "copper": 3680200
+    },
+    {
+      "row": 332,
+      "slot": "FINGER_2",
+      "item": 42340,
+      "lot": 1205758181,
+      "copper": 12735100
+    },
+    {
+      "row": 333,
+      "slot": "FINGER_2",
+      "item": 43248,
+      "lot": 1205661188,
+      "copper": 2940400
+    },
+    {
+      "row": 334,
+      "slot": "FINGER_2",
+      "item": 43249,
+      "lot": 1205779116,
+      "copper": 9121400
+    },
+    {
+      "row": 335,
+      "slot": "FINGER_2",
+      "item": 31399,
+      "lot": 1205775581,
+      "copper": 57247900
+    },
+    {
+      "row": 336,
+      "slot": "FINGER_2",
+      "item": 42336,
+      "lot": 1205723422,
+      "copper": 1912300
+    },
+    {
+      "row": 337,
+      "slot": "FINGER_2",
+      "item": 42337,
+      "lot": 1205680660,
+      "copper": 9203800
+    },
+    {
+      "row": 338,
+      "slot": "FINGER_2",
+      "item": 32772,
+      "lot": 1205779143,
+      "copper": 10750100
+    },
+    {
+      "row": 339,
+      "slot": "FINGER_2",
+      "item": 32774,
+      "lot": 1205697930,
+      "copper": 93869800
+    },
+    {
+      "row": 340,
+      "slot": "FINGER_2",
+      "item": 24078,
+      "lot": 1205724217,
+      "copper": 2898800
+    },
+    {
+      "row": 341,
+      "slot": "FINGER_2",
+      "item": 24074,
+      "lot": 1205808747,
+      "copper": 10332400
+    },
+    {
+      "row": 342,
+      "slot": "FINGER_2",
+      "item": 24075,
+      "lot": 1205789795,
+      "copper": 2064500
+    },
+    {
+      "row": 343,
+      "slot": "FINGER_2",
+      "item": 24076,
+      "lot": 1205791158,
+      "copper": 2503500
+    },
+    {
+      "row": 344,
+      "slot": "FINGER_2",
+      "item": 21779,
+      "lot": 1205757586,
+      "copper": 79384500
+    },
+    {
+      "row": 345,
+      "slot": "FINGER_2",
+      "item": 21775,
+      "lot": 1205758745,
+      "copper": 5133000
+    },
+    {
+      "row": 346,
+      "slot": "FINGER_2",
+      "item": 29159,
+      "lot": 1205667062,
+      "copper": 1324400
+    },
+    {
+      "row": 347,
+      "slot": "FINGER_2",
+      "item": 29160,
+      "lot": 1205787561,
+      "copper": 737500
+    },
+    {
+      "row": 348,
+      "slot": "FINGER_2",
+      "item": 21768,
+      "lot": 1205755873,
+      "copper": 8626500
+    },
+    {
+      "row": 349,
+      "slot": "FINGER_2",
+      "item": 21768,
+      "lot": 1205704671,
+      "copper": 8626500
+    },
+    {
+      "row": 350,
+      "slot": "FINGER_2",
+      "item": 30422,
+      "lot": 1205881297,
+      "copper": 612500
+    },
+    {
+      "row": 351,
+      "slot": "FINGER_2",
+      "item": 21753,
+      "lot": 1205674274,
+      "copper": 49616900
+    },
+    {
+      "row": 352,
+      "slot": "FINGER_2",
+      "item": 21767,
+      "lot": 1205788397,
+      "copper": 5711200
+    },
+    {
+      "row": 353,
+      "slot": "FINGER_2",
+      "item": 21754,
+      "lot": 1205790362,
+      "copper": 10168100
+    },
+    {
+      "row": 354,
+      "slot": "FINGER_2",
+      "item": 21765,
+      "lot": 1205389759,
+      "copper": 890000
+    },
+    {
+      "row": 355,
+      "slot": "FINGER_2",
+      "item": 30421,
+      "lot": 1205884000,
+      "copper": 4548000
+    },
+    {
+      "row": 356,
+      "slot": "FINGER_2",
+      "item": 20964,
+      "lot": 1205663230,
+      "copper": 172600
+    },
+    {
+      "row": 357,
+      "slot": "FINGER_2",
+      "item": 29158,
+      "lot": 1205778028,
+      "copper": 4541600
+    },
+    {
+      "row": 358,
+      "slot": "FINGER_2",
+      "item": 20959,
+      "lot": 1205705675,
+      "copper": 5795100
+    },
+    {
+      "row": 359,
+      "slot": "FINGER_2",
+      "item": 20960,
+      "lot": 1205665929,
+      "copper": 670500
+    },
+    {
+      "row": 360,
+      "slot": "FINGER_2",
+      "item": 20961,
+      "lot": 1205691398,
+      "copper": 388200
+    },
+    {
+      "row": 361,
+      "slot": "FINGER_2",
+      "item": 20958,
+      "lot": 1205666078,
+      "copper": 833000
+    },
+    {
+      "row": 362,
+      "slot": "FINGER_2",
+      "item": 29157,
+      "lot": 1205707236,
+      "copper": 15395400
+    },
+    {
+      "row": 363,
+      "slot": "FINGER_2",
+      "item": 20833,
+      "lot": 1205666183,
+      "copper": 46322000
+    },
+    {
+      "row": 364,
+      "slot": "FINGER_2",
+      "item": 20955,
+      "lot": 1205662125,
+      "copper": 1039900
+    },
+    {
+      "row": 365,
+      "slot": "FINGER_2",
+      "item": 20828,
+      "lot": 1209025262,
+      "copper": 11500
+    },
+    {
+      "row": 366,
+      "slot": "FINGER_2",
+      "item": 30420,
+      "lot": 1205651592,
+      "copper": 2381700
+    },
+    {
+      "row": 367,
+      "slot": "FINGER_2",
+      "item": 20826,
+      "lot": 1205668318,
+      "copper": 9846900
+    },
+    {
+      "row": 368,
+      "slot": "FINGER_2",
+      "item": 20827,
+      "lot": 1205674743,
+      "copper": 683300
+    },
+    {
+      "row": 369,
+      "slot": "FINGER_2",
+      "item": 20823,
+      "lot": 1205666114,
+      "copper": 365300
+    },
+    {
+      "row": 370,
+      "slot": "FINGER_2",
+      "item": 30804,
+      "lot": 1205682885,
+      "copper": 1685600
+    },
+    {
+      "row": 371,
+      "slot": "FINGER_2",
+      "item": 20818,
+      "lot": 1209013363,
+      "copper": 9900
+    },
+    {
+      "row": 372,
+      "slot": "FINGER_2",
+      "item": 20820,
+      "lot": 1207454887,
+      "copper": 250600
+    },
+    {
+      "row": 373,
+      "slot": "FINGER_2",
+      "item": 20907,
+      "lot": 1209026443,
+      "copper": 40500
+    },
+    {
+      "row": 374,
+      "slot": "FINGER_2",
+      "item": 20821,
+      "lot": 1209015198,
+      "copper": 19300
+    },
+    {
+      "row": 375,
+      "slot": "FINGER_2",
+      "item": 21932,
+      "lot": 1205674477,
+      "copper": 379000
+    },
+    {
+      "row": 376,
+      "slot": "FINGER_2",
+      "item": 25439,
+      "lot": 1209034327,
+      "copper": 18500
+    },
+    {
+      "row": 377,
+      "slot": "FINGER_2",
+      "item": 20906,
+      "lot": 1209012376,
+      "copper": 9500
+    },
+    {
+      "row": 378,
+      "slot": "FINGER_2",
+      "item": 21931,
+      "lot": 1209033406,
+      "copper": 10400
+    },
+    {
+      "row": 379,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1205687734,
+      "copper": 14999900
+    },
+    {
+      "row": 380,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1205722921,
+      "copper": 10515300
+    },
+    {
+      "row": 381,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1205788365,
+      "copper": 10515300
+    },
+    {
+      "row": 382,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1205722870,
+      "copper": 14999900
+    },
+    {
+      "row": 383,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1204270395,
+      "copper": 14999900
+    },
+    {
+      "row": 384,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1205722891,
+      "copper": 6768600
+    },
+    {
+      "row": 385,
+      "slot": "FINGER_2",
+      "item": 215130,
+      "lot": 1205755547,
+      "copper": 6768600
+    },
+    {
+      "row": 386,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1205881641,
+      "copper": 9999900
+    },
+    {
+      "row": 387,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1205787326,
+      "copper": 9999900
+    },
+    {
+      "row": 388,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1205881480,
+      "copper": 3050000
+    },
+    {
+      "row": 389,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1208295473,
+      "copper": 2000000
+    },
+    {
+      "row": 390,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1208370472,
+      "copper": 9999800
+    },
+    {
+      "row": 391,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1208735455,
+      "copper": 5556200
+    },
+    {
+      "row": 392,
+      "slot": "FINGER_2",
+      "item": 240947,
+      "lot": 1208735627,
+      "copper": 3813600
+    },
+    {
+      "row": 393,
+      "slot": "TRINKET_1",
+      "item": 141586,
+      "lot": 1208429638,
+      "copper": 100000000
+    },
+    {
+      "row": 394,
+      "slot": "TRINKET_2",
+      "item": 141586,
+      "lot": 1208429638,
+      "copper": 100000000
+    },
+    {
+      "row": 395,
+      "slot": "MAIN_HAND",
+      "item": 260901,
+      "lot": 1207623636,
+      "copper": 50000
+    },
+    {
+      "row": 396,
+      "slot": "MAIN_HAND",
+      "item": 260902,
+      "lot": 1204433755,
+      "copper": 50000
+    },
+    {
+      "row": 397,
+      "slot": "OFF_HAND",
+      "item": 260901,
+      "lot": 1207623636,
+      "copper": 50000
+    },
+    {
+      "row": 398,
+      "slot": "OFF_HAND",
+      "item": 260902,
+      "lot": 1204433755,
+      "copper": 50000
+    }
+  ],
+  "released": false,
+  "reason": "Exact ties split under reconstructed floating point. The best-path guard and rounding envelope are unproved; unknown combinations, enhancements and later continuations are not covered. No change to scoring or full search."
+}

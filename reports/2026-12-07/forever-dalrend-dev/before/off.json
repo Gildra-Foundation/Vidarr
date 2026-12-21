@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "e255bfea7b0121d3943b1a35573c6733a78dc43e",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 366.961167170103,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 12590
+        },
+        "name": "Felstriker",
+        "oldItem": {
+          "id": 5192
+        },
+        "oldName": "Thief's Blade",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 399.6004274124738,
+    "gain": 32.63926024237077,
+    "gainPerGold": null,
+    "gainStandardError": 0.8337421710447482
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 9,
+  "simulationFights": 6750,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true
+}

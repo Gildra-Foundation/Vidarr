@@ -1,0 +1,1179 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "referenceIterations": 64,
+  "nativeIterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "18a7de6c149aeda382b7cd476d8721b0a9821a3e1df8418a12e0e53bf4862f1f"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "18a7de6c149aeda382b7cd476d8721b0a9821a3e1df8418a12e0e53bf4862f1f"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "18a7de6c149aeda382b7cd476d8721b0a9821a3e1df8418a12e0e53bf4862f1f"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "18a7de6c149aeda382b7cd476d8721b0a9821a3e1df8418a12e0e53bf4862f1f"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "18a7de6c149aeda382b7cd476d8721b0a9821a3e1df8418a12e0e53bf4862f1f"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "27435ed52098cfbeafb3d523eaf546d89b62547e28681020ebf3cf9cb48df0c7",
+      "probe": "27435ed52098cfbeafb3d523eaf546d89b62547e28681020ebf3cf9cb48df0c7"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "660976703b7aef34acbac086bc7f4467d79813f864a8327ac225b972115da67c"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "660976703b7aef34acbac086bc7f4467d79813f864a8327ac225b972115da67c"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "660976703b7aef34acbac086bc7f4467d79813f864a8327ac225b972115da67c"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "660976703b7aef34acbac086bc7f4467d79813f864a8327ac225b972115da67c"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "660976703b7aef34acbac086bc7f4467d79813f864a8327ac225b972115da67c"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "a7e3513fd7917930ff89c4f39b47c7afa205415d4b844993561abab14ca58d64",
+      "probe": "a7e3513fd7917930ff89c4f39b47c7afa205415d4b844993561abab14ca58d64"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 276741,
+      "slot": "shoulders",
+      "setId": 2136,
+      "item": "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "af9863d423df66fc7dd07adb644adf6f82cb439f15edba86d70513a5be7f7310"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "af9863d423df66fc7dd07adb644adf6f82cb439f15edba86d70513a5be7f7310"
+        },
+        {
+          "areas": [
+            5
+          ],
+          "scores": "af9863d423df66fc7dd07adb644adf6f82cb439f15edba86d70513a5be7f7310"
+        }
+      ],
+      "stats": {
+        "stamina": 13,
+        "attackPower": 28,
+        "meleeCrit": 0.5,
+        "spellCrit": 0.5,
+        "armor": 115,
+        "rangedCrit": 0.5
+      },
+      "direct": "df2c6e0d092cc04b39752ed633fc12ce21eee76557ebc0a2805270a7d7d62c6c",
+      "probe": "df2c6e0d092cc04b39752ed633fc12ce21eee76557ebc0a2805270a7d7d62c6c"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "0348076784ba46a785d6d1345b07590f199e45df2e14cae07e0e292d464ecb66"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "0348076784ba46a785d6d1345b07590f199e45df2e14cae07e0e292d464ecb66"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "0348076784ba46a785d6d1345b07590f199e45df2e14cae07e0e292d464ecb66"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "0348076784ba46a785d6d1345b07590f199e45df2e14cae07e0e292d464ecb66"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "0348076784ba46a785d6d1345b07590f199e45df2e14cae07e0e292d464ecb66"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "db06faade490b8954a6c141627227ee49995e86ef1baaa5686e6d733450547a9",
+      "probe": "db06faade490b8954a6c141627227ee49995e86ef1baaa5686e6d733450547a9"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "a16865048a7d01aada93dfc59bfb39664fb77a98225cc80406593b15a71d74f4"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "a16865048a7d01aada93dfc59bfb39664fb77a98225cc80406593b15a71d74f4"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "a16865048a7d01aada93dfc59bfb39664fb77a98225cc80406593b15a71d74f4"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "a16865048a7d01aada93dfc59bfb39664fb77a98225cc80406593b15a71d74f4"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "a16865048a7d01aada93dfc59bfb39664fb77a98225cc80406593b15a71d74f4"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "c4b83933b03cb6edeeabcbede4f321141356744c6eb794beab7dbef5667fc505",
+      "probe": "c4b83933b03cb6edeeabcbede4f321141356744c6eb794beab7dbef5667fc505"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 276741,
+      "slot": "shoulders",
+      "setId": 2136,
+      "item": "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "c8df8c73dd6b4e33fa3e77a8b33984b7d1b498502c7df3f4679c293b2bf53a15"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "c8df8c73dd6b4e33fa3e77a8b33984b7d1b498502c7df3f4679c293b2bf53a15"
+        },
+        {
+          "areas": [
+            5
+          ],
+          "scores": "c8df8c73dd6b4e33fa3e77a8b33984b7d1b498502c7df3f4679c293b2bf53a15"
+        }
+      ],
+      "stats": {
+        "stamina": 13,
+        "attackPower": 28,
+        "meleeCrit": 0.5,
+        "spellCrit": 0.5,
+        "armor": 115,
+        "rangedCrit": 0.5
+      },
+      "direct": "bacfe1568333116f1a77c49f4280075fe4839e64735a5a10e76f5422cf347011",
+      "probe": "bacfe1568333116f1a77c49f4280075fe4839e64735a5a10e76f5422cf347011"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "79103a81d6edaa30e52f30f09d6f821fbcbb615835786d5ae2aac32b797b416c"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "79103a81d6edaa30e52f30f09d6f821fbcbb615835786d5ae2aac32b797b416c"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "79103a81d6edaa30e52f30f09d6f821fbcbb615835786d5ae2aac32b797b416c"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "79103a81d6edaa30e52f30f09d6f821fbcbb615835786d5ae2aac32b797b416c"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "79103a81d6edaa30e52f30f09d6f821fbcbb615835786d5ae2aac32b797b416c"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "c2a7ddac6cc82bb1a8220f8fbecf8f6707c28f5654f962428ca5825a56818b0a",
+      "probe": "c2a7ddac6cc82bb1a8220f8fbecf8f6707c28f5654f962428ca5825a56818b0a"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "e3e2def60f78e20a0dbbf6152148b735cc0fd490bcd3253bb62232d471df8cfd"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "e3e2def60f78e20a0dbbf6152148b735cc0fd490bcd3253bb62232d471df8cfd"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "e3e2def60f78e20a0dbbf6152148b735cc0fd490bcd3253bb62232d471df8cfd"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "e3e2def60f78e20a0dbbf6152148b735cc0fd490bcd3253bb62232d471df8cfd"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "e3e2def60f78e20a0dbbf6152148b735cc0fd490bcd3253bb62232d471df8cfd"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "76bb639061adfc5f548a37d97a498ed84fdfd9c5626e8ded8dc9bcdcd5a16e1f",
+      "probe": "76bb639061adfc5f548a37d97a498ed84fdfd9c5626e8ded8dc9bcdcd5a16e1f"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "b6e8a4ace2fcd5313eb682ac96713f75a6f4af6cd49f6353a9c074946708095b"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "b6e8a4ace2fcd5313eb682ac96713f75a6f4af6cd49f6353a9c074946708095b"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "b6e8a4ace2fcd5313eb682ac96713f75a6f4af6cd49f6353a9c074946708095b"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "b6e8a4ace2fcd5313eb682ac96713f75a6f4af6cd49f6353a9c074946708095b"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "b6e8a4ace2fcd5313eb682ac96713f75a6f4af6cd49f6353a9c074946708095b"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "3a4bebec8a6c97a1c89c88b6ff530219e3efb510699ea5b4f1112269011fcbba",
+      "probe": "3a4bebec8a6c97a1c89c88b6ff530219e3efb510699ea5b4f1112269011fcbba"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "5cecd6baa241fd7172e48bd9096eb5f48d68837a59db0cd62d498c0b64f397d3"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "5cecd6baa241fd7172e48bd9096eb5f48d68837a59db0cd62d498c0b64f397d3"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "5cecd6baa241fd7172e48bd9096eb5f48d68837a59db0cd62d498c0b64f397d3"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "5cecd6baa241fd7172e48bd9096eb5f48d68837a59db0cd62d498c0b64f397d3"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "5cecd6baa241fd7172e48bd9096eb5f48d68837a59db0cd62d498c0b64f397d3"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29
+      },
+      "direct": "016e7591bb1d88506e0b2b9b21473726b86b8008f69c56ce9566d7f66d6b7224",
+      "probe": "016e7591bb1d88506e0b2b9b21473726b86b8008f69c56ce9566d7f66d6b7224"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 275005,
+      "slot": "chest",
+      "setId": 2135,
+      "item": "e2c5dcf30fa3ae19d55be9f50f3dfa591ede22653ab394bf5b4dbf56f6d2d0b8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "f9217724204e4753804e4e2b60360126f40b4341e1b789e87af7b818e99afc5c"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "f9217724204e4753804e4e2b60360126f40b4341e1b789e87af7b818e99afc5c"
+        },
+        {
+          "areas": [
+            10
+          ],
+          "scores": "f9217724204e4753804e4e2b60360126f40b4341e1b789e87af7b818e99afc5c"
+        }
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 10,
+        "defense": 13,
+        "armor": 490
+      },
+      "direct": "502025114d4b3d168dea6d7bfe541d16191a6e5de40e9338ff1868339fbfdeef",
+      "probe": "502025114d4b3d168dea6d7bfe541d16191a6e5de40e9338ff1868339fbfdeef"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 275006,
+      "slot": "head",
+      "setId": 2135,
+      "item": "e6da5dae06bd81d32dbf1152a72c629d86242d33ff3c82c41fe490c631817b6a",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "c96ec107efa89704a645d1a6d37806119a3ef50b0115864b0c1a58cba9aaf624"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "c96ec107efa89704a645d1a6d37806119a3ef50b0115864b0c1a58cba9aaf624"
+        },
+        {
+          "areas": [
+            10
+          ],
+          "scores": "c96ec107efa89704a645d1a6d37806119a3ef50b0115864b0c1a58cba9aaf624"
+        }
+      ],
+      "stats": {
+        "strength": 19,
+        "stamina": 10,
+        "spirit": 10,
+        "armor": 398
+      },
+      "direct": "ce45971136c9a4a1653487e1511c2e86d1d7049c353e5aaf2b335b821797803e",
+      "probe": "ce45971136c9a4a1653487e1511c2e86d1d7049c353e5aaf2b335b821797803e"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 276741,
+      "slot": "shoulders",
+      "setId": 2136,
+      "item": "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "3386b87bb83ce6d1b552550873f1786238e7719349c1b5901b93c15b4cde7537"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "3386b87bb83ce6d1b552550873f1786238e7719349c1b5901b93c15b4cde7537"
+        },
+        {
+          "areas": [
+            5
+          ],
+          "scores": "3386b87bb83ce6d1b552550873f1786238e7719349c1b5901b93c15b4cde7537"
+        }
+      ],
+      "stats": {
+        "stamina": 13,
+        "attackPower": 28,
+        "meleeCrit": 0.5,
+        "spellCrit": 0.5,
+        "armor": 115,
+        "rangedAttackPower": 28
+      },
+      "direct": "b6648d517b0766afa108cbc07fb3e905c8ae574337d43d9a12f49309043fd8d7",
+      "probe": "b6648d517b0766afa108cbc07fb3e905c8ae574337d43d9a12f49309043fd8d7"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "e9883cf0264a4d28bac4500e278c1ca4b53710f069fa132d061f96bc9548b88e"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "e9883cf0264a4d28bac4500e278c1ca4b53710f069fa132d061f96bc9548b88e"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "e9883cf0264a4d28bac4500e278c1ca4b53710f069fa132d061f96bc9548b88e"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "e9883cf0264a4d28bac4500e278c1ca4b53710f069fa132d061f96bc9548b88e"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "e9883cf0264a4d28bac4500e278c1ca4b53710f069fa132d061f96bc9548b88e"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "9316c78ae38c6ee710b355b1b15f68c87369c8cdbdd53ef0b8d7ad0a9e6425d5",
+      "probe": "9316c78ae38c6ee710b355b1b15f68c87369c8cdbdd53ef0b8d7ad0a9e6425d5"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "6a2a16bf6514fe139f44277427cf8b69aae7e7cc9a97cf3bd548787fc29c7bbc"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "6a2a16bf6514fe139f44277427cf8b69aae7e7cc9a97cf3bd548787fc29c7bbc"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "6a2a16bf6514fe139f44277427cf8b69aae7e7cc9a97cf3bd548787fc29c7bbc"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "6a2a16bf6514fe139f44277427cf8b69aae7e7cc9a97cf3bd548787fc29c7bbc"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "6a2a16bf6514fe139f44277427cf8b69aae7e7cc9a97cf3bd548787fc29c7bbc"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "3c2e08f4bd7e74b4cf7c6be84ca7472ff59f57c1669380166071e3f5f9cbf965",
+      "probe": "3c2e08f4bd7e74b4cf7c6be84ca7472ff59f57c1669380166071e3f5f9cbf965"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "98d10302d89db510b067e6f0b5aecd52ff80f1d53b86e694843af3e8bc784121"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "98d10302d89db510b067e6f0b5aecd52ff80f1d53b86e694843af3e8bc784121"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "98d10302d89db510b067e6f0b5aecd52ff80f1d53b86e694843af3e8bc784121"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "98d10302d89db510b067e6f0b5aecd52ff80f1d53b86e694843af3e8bc784121"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "98d10302d89db510b067e6f0b5aecd52ff80f1d53b86e694843af3e8bc784121"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "b3c5ddf3a2ae487d1c9a46d1abb81c763f33accbd12dc6b0a4dc98a864613c2a",
+      "probe": "b3c5ddf3a2ae487d1c9a46d1abb81c763f33accbd12dc6b0a4dc98a864613c2a"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "ce1fac552bed1b831a2cead64f5db91a1179884f6ca0edac7e9301881bbdd37e"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "ce1fac552bed1b831a2cead64f5db91a1179884f6ca0edac7e9301881bbdd37e"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "ce1fac552bed1b831a2cead64f5db91a1179884f6ca0edac7e9301881bbdd37e"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "ce1fac552bed1b831a2cead64f5db91a1179884f6ca0edac7e9301881bbdd37e"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "ce1fac552bed1b831a2cead64f5db91a1179884f6ca0edac7e9301881bbdd37e"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "306e548ab8f26615a7ed3c3d04c7972c1864b0d4bac969925048582448ed8ac1",
+      "probe": "306e548ab8f26615a7ed3c3d04c7972c1864b0d4bac969925048582448ed8ac1"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276741,
+      "slot": "shoulders",
+      "setId": 2136,
+      "item": "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "bb067e8389fd59a12beda8ec73f522cc1f1429ea1372d495ebec10553c0ea013"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "bb067e8389fd59a12beda8ec73f522cc1f1429ea1372d495ebec10553c0ea013"
+        },
+        {
+          "areas": [
+            5
+          ],
+          "scores": "bb067e8389fd59a12beda8ec73f522cc1f1429ea1372d495ebec10553c0ea013"
+        }
+      ],
+      "stats": {
+        "stamina": 13,
+        "attackPower": 28,
+        "meleeCrit": 0.5,
+        "spellCrit": 0.5,
+        "armor": 115,
+        "rangedCrit": 0.5
+      },
+      "direct": "ed450b050d004e638c4865b107c740ddf4a7b72fa86d500fa59fc78a49fc9636",
+      "probe": "ed450b050d004e638c4865b107c740ddf4a7b72fa86d500fa59fc78a49fc9636"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "f72d1a7b8f532dab0091fde30022e6035e6877acd700f7ddd9ae1cc9c4011c9d"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "f72d1a7b8f532dab0091fde30022e6035e6877acd700f7ddd9ae1cc9c4011c9d"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "f72d1a7b8f532dab0091fde30022e6035e6877acd700f7ddd9ae1cc9c4011c9d"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "f72d1a7b8f532dab0091fde30022e6035e6877acd700f7ddd9ae1cc9c4011c9d"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "f72d1a7b8f532dab0091fde30022e6035e6877acd700f7ddd9ae1cc9c4011c9d"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "4d99a6cd1297a35ef6964a0ef93201776b52c7cbeb1945ba5d22aa7dacc0b0ea",
+      "probe": "4d99a6cd1297a35ef6964a0ef93201776b52c7cbeb1945ba5d22aa7dacc0b0ea"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "c09b36478050866a2280bfbea477fcf9bcf6f666c65f6df3f538f956a97bb749"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "c09b36478050866a2280bfbea477fcf9bcf6f666c65f6df3f538f956a97bb749"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "c09b36478050866a2280bfbea477fcf9bcf6f666c65f6df3f538f956a97bb749"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "c09b36478050866a2280bfbea477fcf9bcf6f666c65f6df3f538f956a97bb749"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "c09b36478050866a2280bfbea477fcf9bcf6f666c65f6df3f538f956a97bb749"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "387bd7299c424b4b975d983c561f14c1d2899a22ae76e517e9746a4776001890",
+      "probe": "387bd7299c424b4b975d983c561f14c1d2899a22ae76e517e9746a4776001890"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 276741,
+      "slot": "shoulders",
+      "setId": 2136,
+      "item": "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "cbec7e92cb4c740aafc0cf457a7e159ac442b31836520840e81c40a4042dfeab"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "cbec7e92cb4c740aafc0cf457a7e159ac442b31836520840e81c40a4042dfeab"
+        },
+        {
+          "areas": [
+            5
+          ],
+          "scores": "cbec7e92cb4c740aafc0cf457a7e159ac442b31836520840e81c40a4042dfeab"
+        }
+      ],
+      "stats": {
+        "stamina": 13,
+        "attackPower": 28,
+        "meleeCrit": 0.5,
+        "spellCrit": 0.5,
+        "armor": 115,
+        "rangedCrit": 0.5
+      },
+      "direct": "86d62456712a3d54d138dbe4ab24ad021c147b0678e5fe56bfdd3808fe7f919f",
+      "probe": "86d62456712a3d54d138dbe4ab24ad021c147b0678e5fe56bfdd3808fe7f919f"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "964f25404dc80c5d531f7f4ae0cc9171050274da54cfdecd8fe0da5ca96229bd"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "964f25404dc80c5d531f7f4ae0cc9171050274da54cfdecd8fe0da5ca96229bd"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "964f25404dc80c5d531f7f4ae0cc9171050274da54cfdecd8fe0da5ca96229bd"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "964f25404dc80c5d531f7f4ae0cc9171050274da54cfdecd8fe0da5ca96229bd"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "964f25404dc80c5d531f7f4ae0cc9171050274da54cfdecd8fe0da5ca96229bd"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "f2443c176a969263f7383849d52579eb7d623e9c3164db3d8ad084bf9a569275",
+      "probe": "f2443c176a969263f7383849d52579eb7d623e9c3164db3d8ad084bf9a569275"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "da7fb14c1fb862bc7109a0370b970ca9c11b29e8b8b08d40fd64bf903a30060b"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "da7fb14c1fb862bc7109a0370b970ca9c11b29e8b8b08d40fd64bf903a30060b"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "da7fb14c1fb862bc7109a0370b970ca9c11b29e8b8b08d40fd64bf903a30060b"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "da7fb14c1fb862bc7109a0370b970ca9c11b29e8b8b08d40fd64bf903a30060b"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "da7fb14c1fb862bc7109a0370b970ca9c11b29e8b8b08d40fd64bf903a30060b"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "ebacf214e58fd60906a60e2bac8771aa91dd5602f0714f2ef5b35aada1109e0c",
+      "probe": "ebacf214e58fd60906a60e2bac8771aa91dd5602f0714f2ef5b35aada1109e0c"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 271207,
+      "slot": "legs",
+      "setId": 2133,
+      "item": "c5dcbbf2b2fd28a0d2f6a9750626b2a9d640cdc36eae830281c5f8d9c47b31a8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "0e91ccee3ca34232a6e86b873014694e494eceb787c14219c1fa0cf12cf7240c"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "0e91ccee3ca34232a6e86b873014694e494eceb787c14219c1fa0cf12cf7240c"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "0e91ccee3ca34232a6e86b873014694e494eceb787c14219c1fa0cf12cf7240c"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "0e91ccee3ca34232a6e86b873014694e494eceb787c14219c1fa0cf12cf7240c"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "0e91ccee3ca34232a6e86b873014694e494eceb787c14219c1fa0cf12cf7240c"
+        }
+      ],
+      "stats": {
+        "stamina": 5,
+        "armor": 35,
+        "mp5": 4
+      },
+      "direct": "4f0389bdfea2f17defcf7e8b7879c1f0c4815899b5123e272caee7095c3ca040",
+      "probe": "4f0389bdfea2f17defcf7e8b7879c1f0c4815899b5123e272caee7095c3ca040"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 271214,
+      "slot": "feet",
+      "setId": 2133,
+      "item": "9ecdbc8a3f6188db81c0f027fef436c1b582f78355fb24848c639c9142694639",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "b4ced4895abccf5d1aea329c4aef8ca24741c61ebf78b0458d388f04b86b14e3"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "b4ced4895abccf5d1aea329c4aef8ca24741c61ebf78b0458d388f04b86b14e3"
+        },
+        {
+          "areas": [
+            6
+          ],
+          "scores": "b4ced4895abccf5d1aea329c4aef8ca24741c61ebf78b0458d388f04b86b14e3"
+        },
+        {
+          "areas": [
+            7
+          ],
+          "scores": "b4ced4895abccf5d1aea329c4aef8ca24741c61ebf78b0458d388f04b86b14e3"
+        },
+        {
+          "areas": [
+            6,
+            7
+          ],
+          "scores": "b4ced4895abccf5d1aea329c4aef8ca24741c61ebf78b0458d388f04b86b14e3"
+        }
+      ],
+      "stats": {
+        "stamina": 7,
+        "healingPower": 15,
+        "spellPower": 5,
+        "armor": 29,
+        "spellDamageOnly": 5
+      },
+      "direct": "9f1929c93f312a1a461b2114cbe40ebbb7acd3e24602eafad01548bf163fb7ce",
+      "probe": "9f1929c93f312a1a461b2114cbe40ebbb7acd3e24602eafad01548bf163fb7ce"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 275005,
+      "slot": "chest",
+      "setId": 2135,
+      "item": "e2c5dcf30fa3ae19d55be9f50f3dfa591ede22653ab394bf5b4dbf56f6d2d0b8",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "32ac5568ff2f6bd3c1ec8aea5038adfed67ae244e7dcc7f09ad369519d8d0076"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "32ac5568ff2f6bd3c1ec8aea5038adfed67ae244e7dcc7f09ad369519d8d0076"
+        },
+        {
+          "areas": [
+            10
+          ],
+          "scores": "32ac5568ff2f6bd3c1ec8aea5038adfed67ae244e7dcc7f09ad369519d8d0076"
+        }
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 10,
+        "defense": 13,
+        "armor": 490
+      },
+      "direct": "51ea35da0287b53f4d81f5f1613cdc1706b1099ac209ef7407c3305abe3a93c6",
+      "probe": "51ea35da0287b53f4d81f5f1613cdc1706b1099ac209ef7407c3305abe3a93c6"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 275006,
+      "slot": "head",
+      "setId": 2135,
+      "item": "e6da5dae06bd81d32dbf1152a72c629d86242d33ff3c82c41fe490c631817b6a",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "7da2e2687293d0c0674a20899295c1924c29a0ff6df39ff7089de25117db8691"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "7da2e2687293d0c0674a20899295c1924c29a0ff6df39ff7089de25117db8691"
+        },
+        {
+          "areas": [
+            10
+          ],
+          "scores": "7da2e2687293d0c0674a20899295c1924c29a0ff6df39ff7089de25117db8691"
+        }
+      ],
+      "stats": {
+        "strength": 19,
+        "stamina": 10,
+        "spirit": 10,
+        "armor": 398
+      },
+      "direct": "85a43a8a51d756363290f02988bcc53c4e49f138d97596a99b1e85ae31fa7dd3",
+      "probe": "85a43a8a51d756363290f02988bcc53c4e49f138d97596a99b1e85ae31fa7dd3"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 276741,
+      "slot": "shoulders",
+      "setId": 2136,
+      "item": "7c181d2888cc5827e58ff56972e50e0ab641d37ea83081a0fabb9824717a5dfb",
+      "areas": [
+        {
+          "areas": [],
+          "scores": "3a5c7a901d8e7bf4f1c15e8f847ff6eff32190752cb32e5ae2a9657206ba76b1"
+        },
+        {
+          "areas": [
+            1
+          ],
+          "scores": "3a5c7a901d8e7bf4f1c15e8f847ff6eff32190752cb32e5ae2a9657206ba76b1"
+        },
+        {
+          "areas": [
+            5
+          ],
+          "scores": "3a5c7a901d8e7bf4f1c15e8f847ff6eff32190752cb32e5ae2a9657206ba76b1"
+        }
+      ],
+      "stats": {
+        "stamina": 13,
+        "attackPower": 28,
+        "meleeCrit": 0.5,
+        "spellCrit": 0.5,
+        "armor": 115,
+        "rangedCrit": 0.5
+      },
+      "direct": "8a4b0959c92041bb59fbe0dd4dc308dc2e09ef1e9e10801326cd79a000676b4c",
+      "probe": "8a4b0959c92041bb59fbe0dd4dc308dc2e09ef1e9e10801326cd79a000676b4c"
+    }
+  ]
+}

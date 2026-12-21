@@ -1,0 +1,31 @@
+{
+  "spec": "rogue-combat",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "97800edaa341ab13bf393eff34263935d7562ef472d3690cae5e3a731dc1e4a0",
+  "before": "a4f15128ee592ec8b6185f0e44b451d65d1db118eb911e0805122acf2c5ff2a8",
+  "after": "f6d7dcf32574e3b63383d0736ed2b604dfcf1f911b157d1d88dbf5bbb1f9cf3b",
+  "baseline": 319.776920329202,
+  "dps": 323.3383786625354,
+  "observed": {
+    "casts": 19789,
+    "damage": 41028,
+    "crits": 2468,
+    "misses": 509
+  },
+  "humanoid": {
+    "casts": 19789,
+    "damage": 41028,
+    "crits": 2468,
+    "misses": 509
+  },
+  "murloc": {
+    "casts": 19789,
+    "damage": 164112,
+    "crits": 2468,
+    "misses": 509
+  },
+  "dpsPerUnit": 3.561458333333331,
+  "standardError": 0.01234013883874304,
+  "identicalFights": 0
+}

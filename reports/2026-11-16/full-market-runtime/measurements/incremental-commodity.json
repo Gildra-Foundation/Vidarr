@@ -1,0 +1,146 @@
+[
+  {
+    "version": 0,
+    "scenario": "tiers",
+    "calls": 13520,
+    "milliseconds": 135.21950300000003,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 1,
+    "scenario": "tiers",
+    "calls": 3031,
+    "milliseconds": 73.09183000000007,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 1,
+    "scenario": "tiers",
+    "calls": 3031,
+    "milliseconds": 69.5389889999999,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 0,
+    "scenario": "tiers",
+    "calls": 13520,
+    "milliseconds": 127.39227299999993,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 0,
+    "scenario": "tiers",
+    "calls": 13520,
+    "milliseconds": 135.7667570000001,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 1,
+    "scenario": "tiers",
+    "calls": 3031,
+    "milliseconds": 95.09707900000012,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 1,
+    "scenario": "tiers",
+    "calls": 3031,
+    "milliseconds": 95.45612400000005,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 0,
+    "scenario": "tiers",
+    "calls": 13520,
+    "milliseconds": 78.56023400000004,
+    "configurations": 266,
+    "steps": 6,
+    "hash": "ba0e73348d06e2f1c0240863083fe19f586b86d2f2765d9781a9f7a564c68d7b"
+  },
+  {
+    "version": 0,
+    "scenario": "archive",
+    "calls": 20863,
+    "milliseconds": 163.60724300000038,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 1,
+    "scenario": "archive",
+    "calls": 4650,
+    "milliseconds": 139.01684799999975,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 1,
+    "scenario": "archive",
+    "calls": 4650,
+    "milliseconds": 131.58790199999976,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 0,
+    "scenario": "archive",
+    "calls": 20863,
+    "milliseconds": 185.39627099999962,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 0,
+    "scenario": "archive",
+    "calls": 20863,
+    "milliseconds": 157.91168199999993,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 1,
+    "scenario": "archive",
+    "calls": 4650,
+    "milliseconds": 121.63381300000037,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 1,
+    "scenario": "archive",
+    "calls": 4650,
+    "milliseconds": 119.95378100000016,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  },
+  {
+    "version": 0,
+    "scenario": "archive",
+    "calls": 20863,
+    "milliseconds": 139.43183199999976,
+    "configurations": 512,
+    "steps": 11,
+    "hash": "9086a29ee5a9154792b15ec4cd214d616c4c616d94d3654990b9017775d859da"
+  }
+]

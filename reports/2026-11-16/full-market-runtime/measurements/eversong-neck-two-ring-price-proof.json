@@ -1,0 +1,1210 @@
+{
+  "scope": "Frozen Eversong, 16 slots, 10000 gold, authenticated level 90. Three price audits fix all other gear and enhancements and start after both prior ring rules. Purchased=both rings bought, mixed=first ring bought, owned=both worn. All three keep the owned neck.",
+  "engine": "18428cd3902412abc8ee274d19567d603e674e66",
+  "parent": "d80605122",
+  "code": "0126fa048e5c00787b8ccbf23045489ad7ba20ef",
+  "raw": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/agility-guard.PKufw2",
+  "pricing": "Strictly cheaper replacement, identical additive ratings, minimum source cost and upper marginal replacement cost at maximum shared demand. All skipped affordable five-purchase layouts have an actual cheaper surviving layout at the same rating. No purchased, unknown, multi-socket, enchanted or retained necklace eligibility.",
+  "layouts": {
+    "owned": {
+      "actualCuts": 269850,
+      "survivingReceipts": 422798,
+      "distinctRatingVectors": 44535,
+      "verifiedSurvivorsForAll": true,
+      "eligibleNeckGems": 17,
+      "affordableFollowingBothRingRules": 692648,
+      "additionalStrictPriceCuts": 269850,
+      "example": {
+        "sourceSkus": [
+          153710,
+          244017,
+          153710,
+          244017,
+          130219
+        ],
+        "sourceMin": 4971800,
+        "replacementMax": 1144400,
+        "minSaving": 3827400,
+        "control": [
+          8027,
+          153710,
+          8027,
+          153710,
+          130219
+        ],
+        "replacement": [
+          8026,
+          154128,
+          8026,
+          168639,
+          168639
+        ]
+      }
+    },
+    "mixed": {
+      "actualCuts": 289241,
+      "survivingReceipts": 461292,
+      "distinctRatingVectors": 52592,
+      "verifiedSurvivorsForAll": true,
+      "eligibleNeckGems": 17,
+      "affordableFollowingBothRingRules": 750533,
+      "additionalStrictPriceCuts": 289241,
+      "example": {
+        "sourceSkus": [
+          153710,
+          244017,
+          153710,
+          244017,
+          130219
+        ],
+        "sourceMin": 4971800,
+        "replacementMax": 1144400,
+        "minSaving": 3827400,
+        "control": [
+          8027,
+          153710,
+          8027,
+          153710,
+          130219
+        ],
+        "replacement": [
+          8026,
+          154128,
+          8026,
+          168639,
+          168639
+        ]
+      }
+    },
+    "purchased": {
+      "actualCuts": 311579,
+      "survivingReceipts": 506682,
+      "distinctRatingVectors": 53414,
+      "verifiedSurvivorsForAll": true,
+      "eligibleNeckGems": 17,
+      "affordableFollowingBothRingRules": 818261,
+      "additionalStrictPriceCuts": 311579,
+      "example": {
+        "sourceSkus": [
+          153710,
+          244017,
+          153710,
+          244017,
+          130219
+        ],
+        "sourceMin": 4971800,
+        "replacementMax": 1144400,
+        "minSaving": 3827400,
+        "control": [
+          8027,
+          153710,
+          8027,
+          153710,
+          130219
+        ],
+        "replacement": [
+          8026,
+          154128,
+          8026,
+          168639,
+          168639
+        ]
+      }
+    }
+  },
+  "physicalFights": [
+    {
+      "spec": "Eversong",
+      "layout": "purchased",
+      "seed": 31459,
+      "iterations": 100,
+      "measurements": {
+        "control": [
+          171092.4832462342,
+          646.7125014701011,
+          430750
+        ],
+        "replacement": [
+          171092.4832462342,
+          646.7125014701011,
+          430750
+        ],
+        "negative": [
+          171233.53919371072,
+          611.042669839289,
+          430641
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "purchased",
+      "seed": 4862137,
+      "iterations": 750,
+      "measurements": {
+        "control": [
+          170847.58825773548,
+          227.6704158850137,
+          3223522
+        ],
+        "replacement": [
+          170847.58825773548,
+          227.6704158850137,
+          3223522
+        ],
+        "negative": [
+          171180.89272137254,
+          226.9997343392072,
+          3229812
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "owned",
+      "seed": 31459,
+      "iterations": 100,
+      "measurements": {
+        "control": [
+          182505.74865966,
+          673.7253783522017,
+          427533
+        ],
+        "replacement": [
+          182505.74865966,
+          673.7253783522017,
+          427533
+        ],
+        "negative": [
+          182438.91558139227,
+          613.3153345594836,
+          427749
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "owned",
+      "seed": 4862137,
+      "iterations": 750,
+      "measurements": {
+        "control": [
+          182022.71230580274,
+          233.71021012741596,
+          3203819
+        ],
+        "replacement": [
+          182022.71230580274,
+          233.71021012741596,
+          3203819
+        ],
+        "negative": [
+          182292.4719299813,
+          240.76501265398647,
+          3202261
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "mixed",
+      "seed": 31459,
+      "iterations": 100,
+      "measurements": {
+        "control": [
+          174030.13497933594,
+          506.79584009005924,
+          424692
+        ],
+        "replacement": [
+          174030.13497933594,
+          506.79584009005924,
+          424692
+        ],
+        "negative": [
+          174410.19130680826,
+          587.6555558426443,
+          424378
+        ]
+      }
+    },
+    {
+      "spec": "Eversong",
+      "layout": "mixed",
+      "seed": 4862137,
+      "iterations": 750,
+      "measurements": {
+        "control": [
+          174215.02871008014,
+          226.4796170336068,
+          3182828
+        ],
+        "replacement": [
+          174215.02871008014,
+          226.4796170336068,
+          3182828
+        ],
+        "negative": [
+          174302.25036356828,
+          230.05572292795088,
+          3183211
+        ]
+      }
+    },
+    {
+      "spec": "Mage_Fire",
+      "layout": "purchased",
+      "seed": 31459,
+      "iterations": 100,
+      "measurements": {
+        "control": [
+          217553.30479983316,
+          1015.814279668114,
+          539372
+        ],
+        "replacement": [
+          217553.30479983316,
+          1015.814279668114,
+          539372
+        ],
+        "negative": [
+          216907.02941525704,
+          1038.2730468696536,
+          540683
+        ]
+      }
+    },
+    {
+      "spec": "Mage_Fire",
+      "layout": "purchased",
+      "seed": 4862137,
+      "iterations": 750,
+      "measurements": {
+        "control": [
+          217734.09630649717,
+          381.95417618366287,
+          4045547
+        ],
+        "replacement": [
+          217734.09630649717,
+          381.95417618366287,
+          4045547
+        ],
+        "negative": [
+          218536.59691765907,
+          388.5457397948591,
+          4061332
+        ]
+      }
+    },
+    {
+      "spec": "Priest_Shadow",
+      "layout": "purchased",
+      "seed": 31459,
+      "iterations": 100,
+      "measurements": {
+        "control": [
+          198934.64425474717,
+          534.0631490741708,
+          398194
+        ],
+        "replacement": [
+          198934.64425474717,
+          534.0631490741708,
+          398194
+        ],
+        "negative": [
+          198325.7712453922,
+          455.4383264858579,
+          397420
+        ]
+      }
+    },
+    {
+      "spec": "Priest_Shadow",
+      "layout": "purchased",
+      "seed": 4862137,
+      "iterations": 750,
+      "measurements": {
+        "control": [
+          198205.48300206577,
+          176.729616665604,
+          2981106
+        ],
+        "replacement": [
+          198205.48300206577,
+          176.729616665604,
+          2981106
+        ],
+        "negative": [
+          198553.84457970763,
+          185.76195252023683,
+          2985047
+        ]
+      }
+    }
+  ],
+  "chestProbe": {
+    "production": false,
+    "readBits": {
+      "speed": 1,
+      "leech": 2,
+      "avoidance": 4,
+      "agility": 8
+    },
+    "pairs": [
+      {
+        "observer": true,
+        "mode": "default",
+        "readMask": 0,
+        "chestEnchant": 7984,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": null,
+        "dps": 182010.70376202237,
+        "error": 692.951908472777,
+        "events": 427926,
+        "agility": 457.0
+      },
+      {
+        "observer": true,
+        "mode": "default",
+        "readMask": 0,
+        "chestEnchant": 7985,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": null,
+        "dps": 182010.70376202237,
+        "error": 692.951908472777,
+        "events": 427926,
+        "agility": 465.0
+      },
+      {
+        "observer": true,
+        "mode": "APL",
+        "readMask": 8,
+        "chestEnchant": 7984,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": 461,
+        "dps": 10855.986413230026,
+        "error": 146.69681493127646,
+        "events": 311462,
+        "agility": 457.0
+      },
+      {
+        "observer": true,
+        "mode": "APL",
+        "readMask": 8,
+        "chestEnchant": 7985,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": 461,
+        "dps": 29037.99665368552,
+        "error": 258.899065585565,
+        "events": 248574,
+        "agility": 465.0
+      },
+      {
+        "observer": true,
+        "mode": "scroll",
+        "readMask": 1,
+        "chestEnchant": 7984,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": null,
+        "dps": 169384.45035918758,
+        "error": 646.3757478867724,
+        "events": 412945,
+        "agility": 588.0
+      },
+      {
+        "observer": true,
+        "mode": "scroll",
+        "readMask": 1,
+        "chestEnchant": 7985,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": null,
+        "dps": 169384.52567117003,
+        "error": 646.3757955961496,
+        "events": 412945,
+        "agility": 596.0
+      },
+      {
+        "observer": true,
+        "mode": "greatness",
+        "readMask": 8,
+        "chestEnchant": 7984,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": null,
+        "dps": 170033.87822882878,
+        "error": 606.9957556064347,
+        "events": 403602,
+        "agility": 457.0
+      },
+      {
+        "observer": true,
+        "mode": "greatness",
+        "readMask": 8,
+        "chestEnchant": 7985,
+        "iterations": 100,
+        "seed": 31459,
+        "aplAgilityThreshold": null,
+        "dps": 170033.87822882878,
+        "error": 606.9957556064347,
+        "events": 403602,
+        "agility": 465.0
+      },
+      {
+        "observer": true,
+        "mode": "default",
+        "readMask": 0,
+        "chestEnchant": 7984,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": null,
+        "dps": 182109.99939806288,
+        "error": 235.85761344961608,
+        "events": 3207060,
+        "agility": 457.0
+      },
+      {
+        "observer": true,
+        "mode": "default",
+        "readMask": 0,
+        "chestEnchant": 7985,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": null,
+        "dps": 182109.99939806288,
+        "error": 235.85761344961608,
+        "events": 3207060,
+        "agility": 465.0
+      },
+      {
+        "observer": true,
+        "mode": "APL",
+        "readMask": 8,
+        "chestEnchant": 7984,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": 461,
+        "dps": 11191.710145812362,
+        "error": 63.84870619905299,
+        "events": 2342414,
+        "agility": 457.0
+      },
+      {
+        "observer": true,
+        "mode": "APL",
+        "readMask": 8,
+        "chestEnchant": 7985,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": 461,
+        "dps": 29031.355242495956,
+        "error": 88.71093724802702,
+        "events": 1863243,
+        "agility": 465.0
+      },
+      {
+        "observer": true,
+        "mode": "scroll",
+        "readMask": 1,
+        "chestEnchant": 7984,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": null,
+        "dps": 169738.0977153706,
+        "error": 217.3723376028321,
+        "events": 3102349,
+        "agility": 588.0
+      },
+      {
+        "observer": true,
+        "mode": "scroll",
+        "readMask": 1,
+        "chestEnchant": 7985,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": null,
+        "dps": 169738.17246370055,
+        "error": 217.37240026331187,
+        "events": 3102349,
+        "agility": 596.0
+      },
+      {
+        "observer": true,
+        "mode": "greatness",
+        "readMask": 8,
+        "chestEnchant": 7984,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": null,
+        "dps": 169317.9569054631,
+        "error": 220.00794992006203,
+        "events": 3022422,
+        "agility": 457.0
+      },
+      {
+        "observer": true,
+        "mode": "greatness",
+        "readMask": 8,
+        "chestEnchant": 7985,
+        "iterations": 750,
+        "seed": 4862137,
+        "aplAgilityThreshold": null,
+        "dps": 169317.9569054631,
+        "error": 220.00794992006203,
+        "events": 3022422,
+        "agility": 465.0
+      }
+    ],
+    "ordinaryExactComparisonAcross32Runs": true,
+    "early": {
+      "older": {
+        "beforeLocal": 18,
+        "beforeGlobal": 18,
+        "measured": 49,
+        "perBatchDistinct": 18,
+        "acrossBatchDistinct": 16,
+        "furtherMeasuredInputRedundancy": 2,
+        "conflictingResults": 0,
+        "observedPacketReadMasks": {
+          "0": 6
+        }
+      },
+      "previous": {
+        "beforeLocal": 6,
+        "beforeGlobal": 6,
+        "measured": 16,
+        "perBatchDistinct": 6,
+        "acrossBatchDistinct": 6,
+        "furtherMeasuredInputRedundancy": 0,
+        "conflictingResults": 0,
+        "observedPacketReadMasks": {
+          "0": 3
+        }
+      },
+      "candidate": {
+        "beforeLocal": 9,
+        "beforeGlobal": 9,
+        "measured": 24,
+        "perBatchDistinct": 9,
+        "acrossBatchDistinct": 8,
+        "furtherMeasuredInputRedundancy": 1,
+        "conflictingResults": 0,
+        "observedPacketReadMasks": {
+          "0": 4
+        }
+      },
+      "committed": {
+        "beforeLocal": 47,
+        "beforeGlobal": 44,
+        "measured": 97,
+        "perBatchDistinct": 44,
+        "acrossBatchDistinct": 39,
+        "furtherMeasuredInputRedundancy": 5,
+        "conflictingResults": 0,
+        "observedPacketReadMasks": {
+          "0": 7
+        }
+      }
+    }
+  },
+  "firstPackets": [
+    {
+      "stream": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/single-lanes.RcwXFm/whole-enhanced/native.cpu.started-profiles",
+      "submitted": 79,
+      "explicitNecks": 79,
+      "admittedBothExplicitRings": 79,
+      "wouldSkipBeforeSimC": 0,
+      "originalUniqueInputs": 79,
+      "distinctRingRatingKeys": 79,
+      "afterCutKeys": 79
+    },
+    {
+      "stream": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/attribute-reads.HbC3Sl/marker-enhanced/native.cpu.started-profiles",
+      "submitted": 39,
+      "explicitNecks": 39,
+      "admittedBothExplicitRings": 39,
+      "wouldSkipBeforeSimC": 0,
+      "originalUniqueInputs": 39,
+      "distinctRingRatingKeys": 39,
+      "afterCutKeys": 39
+    },
+    {
+      "stream": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/two-ring-cost.wSDee2/deadline-enhanced/native.cpu.started-profiles",
+      "submitted": 49,
+      "explicitNecks": 49,
+      "admittedBothExplicitRings": 49,
+      "wouldSkipBeforeSimC": 0,
+      "originalUniqueInputs": 49,
+      "distinctRingRatingKeys": 49,
+      "afterCutKeys": 49
+    },
+    {
+      "stream": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/two-ring-cost.wSDee2/committed-enhanced/native.cpu.started-profiles",
+      "submitted": 126,
+      "explicitNecks": 126,
+      "admittedBothExplicitRings": 126,
+      "wouldSkipBeforeSimC": 0,
+      "originalUniqueInputs": 126,
+      "distinctRingRatingKeys": 126,
+      "afterCutKeys": 126
+    },
+    {
+      "stream": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/agility-guard.PKufw2/deadline-enhanced/native.cpu.started-profiles",
+      "submitted": 87,
+      "explicitNecks": 87,
+      "admittedBothExplicitRings": 87,
+      "wouldSkipBeforeSimC": 0,
+      "originalUniqueInputs": 87,
+      "distinctRingRatingKeys": 87,
+      "afterCutKeys": 87
+    }
+  ],
+  "fullCold": {
+    "equipment": {
+      "observation": {
+        "status": "running",
+        "progress": {
+          "phase": "simulating",
+          "completed": 51,
+          "total": 399
+        },
+        "elapsedMs": 180058.27441,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "nativeSubmitted": 56,
+      "nativeRequests": 9,
+      "stages": {
+        "ownership": {
+          "calls": 10,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3.710627000007662,
+          "wallMs": 3.710627000007662
+        },
+        "armory": {
+          "calls": 10,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 0.7673659999718438,
+          "wallMs": 0.7673659999718438
+        },
+        "market": {
+          "calls": 10,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 738.6230339999947,
+          "wallMs": 738.6230339999947
+        },
+        "equippedPresentation": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 10.596240999999281,
+          "wallMs": 10.596240999999281
+        },
+        "equippedCatalog": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 10.324553999999807,
+          "wallMs": 10.324553999999807
+        },
+        "catalog": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 4.30454099997587,
+          "wallMs": 4.30454099997587
+        },
+        "details": {
+          "calls": 29,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 491.9796509999942,
+          "wallMs": 491.9796509999942
+        },
+        "references": {
+          "calls": 43,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 147.05344099999274,
+          "wallMs": 147.05344099999274
+        },
+        "search": {
+          "calls": 9,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 5314.717196000003,
+          "wallMs": 5314.717196000003
+        },
+        "checkpoint": {
+          "calls": 21,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 6349.692155999954,
+          "wallMs": 6349.692155999954
+        },
+        "variants": {
+          "calls": 45,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 27113.016493999996,
+          "wallMs": 27113.016493999996
+        },
+        "assembly": {
+          "calls": 2,
+          "errors": 0,
+          "active": 1,
+          "operationMs": 134270.125559,
+          "wallMs": 134270.125559
+        }
+      }
+    },
+    "enhanced": {
+      "observation": {
+        "status": "running",
+        "progress": {
+          "phase": "enhancements",
+          "completed": 0,
+          "total": 0
+        },
+        "elapsedMs": 180062.42888999998,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "nativeSubmitted": 62,
+      "nativeRequests": 12,
+      "stages": {
+        "ownership": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 2.448269000002256,
+          "wallMs": 2.448269000002256
+        },
+        "armory": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 0.7328230000039184,
+          "wallMs": 0.7328230000039184
+        },
+        "market": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 139.17825199999788,
+          "wallMs": 139.17825199999788
+        },
+        "equippedPresentation": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 2.2381709999999657,
+          "wallMs": 2.2381709999999657
+        },
+        "equippedCatalog": {
+          "calls": 1,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 1.995991000000231,
+          "wallMs": 1.995991000000231
+        },
+        "catalog": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 2.4745779999984734,
+          "wallMs": 2.4745779999984734
+        },
+        "details": {
+          "calls": 29,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 281.47520299999314,
+          "wallMs": 281.47520299999314
+        },
+        "references": {
+          "calls": 43,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 50.97320599999148,
+          "wallMs": 50.97320599999148
+        },
+        "search": {
+          "calls": 8,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 2915.1894390000043,
+          "wallMs": 2915.1894390000043
+        },
+        "checkpoint": {
+          "calls": 18,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 3362.699583999988,
+          "wallMs": 3362.699583999988
+        },
+        "variants": {
+          "calls": 45,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 17711.24433000001,
+          "wallMs": 17711.24433000001
+        },
+        "assembly": {
+          "calls": 2,
+          "errors": 0,
+          "active": 0,
+          "operationMs": 787.5608319999992,
+          "wallMs": 787.5608319999992
+        },
+        "enhancements": {
+          "calls": 2,
+          "errors": 0,
+          "active": 1,
+          "operationMs": 151452.69994000002,
+          "wallMs": 151452.69994000002
+        }
+      }
+    }
+  },
+  "finite": {
+    "candidate-small-enhanced-31459": {
+      "status": "completed",
+      "atDeadline": null,
+      "elapsedMs": 669529.219195,
+      "error": null,
+      "nativeRequests": 68,
+      "profileSubmissions": 243,
+      "verifiedObjectives": {
+        "dps": "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+        "value": "19b12b1a93efc7aacbae2f9ca183630075e096a5242f6f4e695ed317c861a2b2"
+      }
+    },
+    "control-small-enhanced-4862137": {
+      "status": "completed",
+      "atDeadline": null,
+      "elapsedMs": 758260.05639,
+      "error": null,
+      "nativeRequests": 68,
+      "profileSubmissions": 249,
+      "verifiedObjectives": {
+        "dps": "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+        "value": "881786d164ad6d8d218adf7466896eafa8293ec5225bcc214f24918963dacfd7"
+      }
+    },
+    "control-small-enhanced-31459": {
+      "status": "completed",
+      "atDeadline": null,
+      "elapsedMs": 467984.512748,
+      "error": null,
+      "nativeRequests": 68,
+      "profileSubmissions": 249,
+      "verifiedObjectives": {
+        "dps": "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+        "value": "19b12b1a93efc7aacbae2f9ca183630075e096a5242f6f4e695ed317c861a2b2"
+      }
+    },
+    "candidate-owned-enhanced-31459": {
+      "status": "cancelled",
+      "atDeadline": "running",
+      "elapsedMs": 600090.59247,
+      "error": "cancelled",
+      "nativeRequests": 29,
+      "profileSubmissions": 215,
+      "verifiedObjectives": null
+    },
+    "candidate-small-enhanced-4862137": {
+      "status": "completed",
+      "atDeadline": null,
+      "elapsedMs": 732576.858083,
+      "error": null,
+      "nativeRequests": 68,
+      "profileSubmissions": 243,
+      "verifiedObjectives": {
+        "dps": "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+        "value": "881786d164ad6d8d218adf7466896eafa8293ec5225bcc214f24918963dacfd7"
+      }
+    },
+    "control-owned-enhanced-31459": {
+      "status": "failed",
+      "atDeadline": null,
+      "elapsedMs": 296351.274649,
+      "error": "simulation_unavailable",
+      "nativeRequests": 12,
+      "profileSubmissions": 102,
+      "verifiedObjectives": null
+    },
+    "standaloneReplayOfControl503": {
+      "status": 201,
+      "results": 25,
+      "seconds": 109.34870344772935
+    }
+  },
+  "syntheticCoverage": "148 enhancement regression cases pass; full arithmetic/actual-price witness and both recommendations tested, including multi-tier stock, ties, uncertified inputs and old-cursor resume.",
+  "wallTiming": "Cold worker+site endpoints on assigned pairs of logical CPUs. Other processes including SMT siblings used this machine. Full endpoint benchmarks stop at 180s. Finite checks use real archived prices and a restricted three-slot catalog.",
+  "goalReached": false,
+  "completedFiniteReference": [
+    {
+      "seed": 31459,
+      "objectives": {
+        "dps": [
+          "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+          23800,
+          [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 8800,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ]
+            }
+          ],
+          182127.76238731376,
+          249.27632006499707
+        ],
+        "value": [
+          "19b12b1a93efc7aacbae2f9ca183630075e096a5242f6f4e695ed317c861a2b2",
+          4400,
+          [
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 4400,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          [
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            }
+          ],
+          181391.89133296482,
+          230.97322412936896
+        ]
+      },
+      "timings": {
+        "control": {
+          "wallSeconds": 467.984512748,
+          "workerCpuSeconds": 844.0330909999999,
+          "requests": 68,
+          "totalRows": 249
+        },
+        "candidate": {
+          "wallSeconds": 669.529219195,
+          "workerCpuSeconds": 942.7169979999999,
+          "requests": 68,
+          "totalRows": 243
+        }
+      }
+    },
+    {
+      "seed": 4862137,
+      "objectives": {
+        "dps": [
+          "72c755e60a717a03d82ba547dc479e893290b7ba805e6d21c571a094d23ff638",
+          23800,
+          [
+            {
+              "itemId": 115804,
+              "kind": "gem",
+              "quantity": 1,
+              "quotedCopper": 15000,
+              "levels": [
+                {
+                  "unitCopper": 15000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            },
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 8800,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "NECK",
+              "itemId": 273781,
+              "gems": [
+                {
+                  "index": 0,
+                  "itemId": 115804
+                }
+              ]
+            }
+          ],
+          182128.75915335698,
+          222.8861314585133
+        ],
+        "value": [
+          "881786d164ad6d8d218adf7466896eafa8293ec5225bcc214f24918963dacfd7",
+          8800,
+          [
+            {
+              "itemId": 244010,
+              "kind": "enchant",
+              "quantity": 2,
+              "quotedCopper": 8800,
+              "levels": [
+                {
+                  "unitCopper": 4400,
+                  "quantity": 2
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ],
+          [
+            {
+              "slotType": "FINGER_1",
+              "itemId": 272150,
+              "gems": [],
+              "enchantId": 8020
+            },
+            {
+              "slotType": "FINGER_2",
+              "itemId": 251194,
+              "gems": [],
+              "enchantId": 8020
+            }
+          ],
+          181313.42674678008,
+          234.30214117814793
+        ]
+      },
+      "timings": {
+        "control": {
+          "wallSeconds": 758.26005639,
+          "workerCpuSeconds": 1078.3299330000002,
+          "requests": 68,
+          "totalRows": 249
+        },
+        "candidate": {
+          "wallSeconds": 732.576858083,
+          "workerCpuSeconds": 1127.6308119999999,
+          "requests": 68,
+          "totalRows": 243
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "revision": "23531295509a45365c45538c209a764583879d9b",
+  "files": {
+    "dbc/generated/sc_scale_data.inc": "a18a3063057ad141311e35abd88a026a4a32041e5fbac29d2c0aed6f8ee92237",
+    "player/player.cpp": "7e11098cb404a1490a85af0963064c60fe09b72ffa305f93b0d78c4428df7d69",
+    "class_modules/priest/sc_priest.hpp": "d9f52b4ff5be758ff788b25f7291d8aa4abc67e9f96d924f8a7f0a1d0329f865",
+    "action/residual_action.hpp": "c75aec801c0cf9c4e51cccad55323dc2261570b9d00e7be245c0a58a123ebb3a",
+    "action/action.cpp": "9575275778488418093ee8ab1e96007e07a27488328577fd435d96f3730081b1"
+  },
+  "binarySha256": "969645547806ef7b24d28b339eeaa2d17e3aa2c03972f3da5d28d53676b9304f",
+  "holy": {
+    "build": "12.1.7.71319",
+    "engine": "2353129",
+    "spells": {
+      "17": {
+        "coefficient": 4.638,
+        "mana": 3.1,
+        "cooldown": 7.5,
+        "duration": 15.0
+      },
+      "2060": {
+        "coefficient": 9.72861,
+        "mana": 2.28,
+        "cast": 2.5
+      },
+      "2061": {
+        "coefficient": 6.82,
+        "mana": 2.61,
+        "cast": 1.5
+      },
+      "2050": {
+        "coefficient": 21.4493,
+        "mana": 2.375,
+        "reduction": 6.0,
+        "cooldown": 60.0,
+        "charges": 1.0
+      },
+      "1250581": {
+        "coefficient": 3.2174,
+        "others": 4.0
+      },
+      "596": {
+        "coefficient": 5.78742,
+        "mana": 4.347,
+        "cast": 2.5,
+        "targets": 5.0
+      },
+      "393870": {
+        "flashBonus": 15.0
+      },
+      "1246517": {
+        "serenityBonus": 10.0,
+        "splashPercent": 15.0
+      },
+      "1247131": {
+        "prayerCost": -15.0
+      },
+      "1247166": {
+        "flashCost": -15.0
+      },
+      "1250562": {
+        "serenityCrit": 10.0
+      },
+      "1250565": {
+        "criticalIncrease": 20.0,
+        "criticalBase": 200.0
+      }
+    }
+  },
+  "echo": {
+    "passive": 77485,
+    "effect": 77489,
+    "coefficient": 0.908437,
+    "level90Divisor": 46,
+    "base": 8,
+    "period": 2,
+    "duration": 4,
+    "rolling": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "fbd9347aac0a118bf143a9ecd675a4d6a44c11de",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 828.3076922868908,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 22395
+        },
+        "name": "Totem of Rage",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Magmus",
+            "npcId": 9938,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 830.2414182303382,
+    "gain": 1.9337259434474845,
+    "gainPerGold": null,
+    "gainStandardError": 0.004717436920580041
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

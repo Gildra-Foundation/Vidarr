@@ -1,0 +1,27 @@
+{
+  "id": 9419,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "b755659b2588f84515d77eff71ad9e211c5ad542b7036217b1371e8150e2211d",
+  "request": "21ad0bf64d5cfdb6c70b3f7ee945e8e9a0571b6d1924baec2909c98257a8420b",
+  "sources": [
+    [
+      "uldaman",
+      7291
+    ]
+  ],
+  "effects": [
+    18083
+  ],
+  "samples": 750,
+  "primary": "5cd8e5f49d63a84c1375650d4f564b6cf3a71d5f181901562cecf3d0ef8b3feb",
+  "stripped": "5cd8e5f49d63a84c1375650d4f564b6cf3a71d5f181901562cecf3d0ef8b3feb",
+  "primaryDps": 812.4576988308055,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

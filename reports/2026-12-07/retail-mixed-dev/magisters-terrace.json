@@ -1,0 +1,83 @@
+{
+  "calibration": false,
+  "client": "12.0.5",
+  "encounters": [
+    {
+      "amount": 8083825,
+      "durationMs": 172868,
+      "encounter": 3071,
+      "hits": 129,
+      "magic": 4481998,
+      "physical": 3601827,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 3732145,
+      "durationMs": 76504,
+      "encounter": 3071,
+      "hits": 30,
+      "magic": 1736306,
+      "physical": 1995839,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 3091848,
+      "durationMs": 88098,
+      "encounter": 3071,
+      "hits": 23,
+      "magic": 1355943,
+      "physical": 1735905,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 4422467,
+      "durationMs": 150618,
+      "encounter": 3071,
+      "hits": 51,
+      "magic": 1944185,
+      "physical": 2478282,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 2466539,
+      "durationMs": 121215,
+      "encounter": 3072,
+      "hits": 50,
+      "magic": 764118,
+      "physical": 1702421,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 3253550,
+      "durationMs": 167202,
+      "encounter": 3073,
+      "hits": 58,
+      "magic": 949652,
+      "physical": 2303898,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 4416610,
+      "durationMs": 142557,
+      "encounter": 3074,
+      "hits": 90,
+      "magic": 2503173,
+      "physical": 1913437,
+      "specs": [
+        581
+      ]
+    }
+  ]
+}

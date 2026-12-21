@@ -1,0 +1,2897 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "spec": "druid-balance",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 301.8926746918725,
+      "direct": "39a6d80198a3380d5f693b568309a73cac317bc0a385093733ecbf2049e4c2e5",
+      "probe": "39a6d80198a3380d5f693b568309a73cac317bc0a385093733ecbf2049e4c2e5"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 301.8926746918725,
+      "direct": "827627bc6cbde38bf70314b319ddbd3a6a27c0dc43a1821f1c368dfa3aecedcf",
+      "probe": "827627bc6cbde38bf70314b319ddbd3a6a27c0dc43a1821f1c368dfa3aecedcf"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 301.8926746918725,
+      "direct": "803b5411d81bffc723d74d0fd374f662ece777d40df5f49e46b3b629e570be68",
+      "probe": "803b5411d81bffc723d74d0fd374f662ece777d40df5f49e46b3b629e570be68"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 301.8926746918725,
+      "direct": "257dbdec9bacfec3fc0157f7fd70a2489d294f76aaad554d4d6918025c672fda",
+      "probe": "257dbdec9bacfec3fc0157f7fd70a2489d294f76aaad554d4d6918025c672fda"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 24,
+        "armor": 71
+      },
+      "dps": 294.91149609310537,
+      "direct": "48f93d9486304f3adb6a5889c48d9e92af6e82465c3b864080bf91922dcbdb8f",
+      "probe": "48f93d9486304f3adb6a5889c48d9e92af6e82465c3b864080bf91922dcbdb8f"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 45,
+        "armor": 71
+      },
+      "dps": 294.91149609310537,
+      "direct": "aaba3b4f9abd3221de84f3ac73c7fba02cf59f39e858eacb113251b66f72901b",
+      "probe": "aaba3b4f9abd3221de84f3ac73c7fba02cf59f39e858eacb113251b66f72901b"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 12,
+        "spellDamageOnly": 12,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 298.903591798018,
+      "direct": "adc5cc204c9f61c5c4c16004fcf48bd60a42f6b5182ce14b393942d357669496",
+      "probe": "adc5cc204c9f61c5c4c16004fcf48bd60a42f6b5182ce14b393942d357669496"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 33,
+        "spellDamageOnly": 33,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 308.55198790761585,
+      "direct": "5ff2116e3554481614c3d4cfc57781130212509bc5dac1b6f2f20054d7a32852",
+      "probe": "5ff2116e3554481614c3d4cfc57781130212509bc5dac1b6f2f20054d7a32852"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107
+      },
+      "dps": 297.45528641388154,
+      "direct": "07f36d43ee24af342c50f5213f06346184dc8e5bffe996a6c9ece85b0db39979",
+      "probe": "07f36d43ee24af342c50f5213f06346184dc8e5bffe996a6c9ece85b0db39979"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107,
+        "attackPower": 18
+      },
+      "dps": 297.45528641388154,
+      "direct": "76cbd9414791d8529fc92115352592cea0815de0afb8bb459e78b0563d3647c4",
+      "probe": "76cbd9414791d8529fc92115352592cea0815de0afb8bb459e78b0563d3647c4"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 293.1102358652453,
+      "direct": "4ec5d531c9685cc718ca47043151b657effeff00b7090d9030ef1a5a92e09706",
+      "probe": "4ec5d531c9685cc718ca47043151b657effeff00b7090d9030ef1a5a92e09706"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 303.4497551843172,
+      "direct": "78015db2b7129c05f25f60e45fde3ead6cd6a6651db0372fd023f773db179e50",
+      "probe": "78015db2b7129c05f25f60e45fde3ead6cd6a6651db0372fd023f773db179e50"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 298.24247708278426,
+      "direct": "a28f362057618a498d9ad0ae53c85ed377ce42650bfb7f8536e0a3bea51f2b8e",
+      "probe": "a28f362057618a498d9ad0ae53c85ed377ce42650bfb7f8536e0a3bea51f2b8e"
+    },
+    {
+      "spec": "druid-balance",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 298.24247708278426,
+      "direct": "19924a5e04d174def643db8ea33e6931960621ca0ff9253fd5e1c9051a88e87e",
+      "probe": "19924a5e04d174def643db8ea33e6931960621ca0ff9253fd5e1c9051a88e87e"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 280.35323662722874,
+      "direct": "4eb2350607f6c74a5554eb90b9d4bff4bcf208ecf4cfc4d3e5af647afcef4ef9",
+      "probe": "4eb2350607f6c74a5554eb90b9d4bff4bcf208ecf4cfc4d3e5af647afcef4ef9"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 280.92583837606077,
+      "direct": "e804f4b1bc6325aa495d60bd90982dd53ce4a3cf30e3f2d7e133eea2bbd46808",
+      "probe": "e804f4b1bc6325aa495d60bd90982dd53ce4a3cf30e3f2d7e133eea2bbd46808"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 280.92583837606077,
+      "direct": "87f598631214e9dbb86c07981b6393198c543d07119eb6c601e56d181ea89256",
+      "probe": "87f598631214e9dbb86c07981b6393198c543d07119eb6c601e56d181ea89256"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 281.78474099930946,
+      "direct": "4055433f5488f5bd26ecf8964f2b0d2ad8c05bed09d36dea937bf7e331bf8788",
+      "probe": "4055433f5488f5bd26ecf8964f2b0d2ad8c05bed09d36dea937bf7e331bf8788"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 24,
+        "armor": 71
+      },
+      "dps": 281.8728005839992,
+      "direct": "b614c18e1f2aa5fc6a48a250bece0c2bc738aa5a6b53c6ebddadf8071452fc53",
+      "probe": "b614c18e1f2aa5fc6a48a250bece0c2bc738aa5a6b53c6ebddadf8071452fc53"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 45,
+        "armor": 71
+      },
+      "dps": 283.8437302547152,
+      "direct": "a14931e079e7e650574f5cd02cca4acb8c927d91ba3bcab436b9376fd0369c23",
+      "probe": "a14931e079e7e650574f5cd02cca4acb8c927d91ba3bcab436b9376fd0369c23"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 12,
+        "spellDamageOnly": 12,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 271.6790520272484,
+      "direct": "265e3118f2f99c246079d31d4a38fd9c822ae150904f7a14a116275a897ea25e",
+      "probe": "265e3118f2f99c246079d31d4a38fd9c822ae150904f7a14a116275a897ea25e"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 33,
+        "spellDamageOnly": 33,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 271.6790520272484,
+      "direct": "563bee9050178b9843e176a6aaf791547aba584a031c78d05eeb429ba800a586",
+      "probe": "563bee9050178b9843e176a6aaf791547aba584a031c78d05eeb429ba800a586"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107
+      },
+      "dps": 281.5963687971908,
+      "direct": "a451758603ffe5cfccc80f64b268d4d7746190c8ff73cc090928fc44e0ab44bf",
+      "probe": "a451758603ffe5cfccc80f64b268d4d7746190c8ff73cc090928fc44e0ab44bf"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107,
+        "attackPower": 18
+      },
+      "dps": 283.3002956381661,
+      "direct": "9ba06ba131e8382c4aafd260a35af5f25e94741d2abc947126ad509fc1ca8c6d",
+      "probe": "9ba06ba131e8382c4aafd260a35af5f25e94741d2abc947126ad509fc1ca8c6d"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 270.9174603944114,
+      "direct": "0de1b27cd4e25f443f87b431fca57e926ed53655678937cff471cd18e0095120",
+      "probe": "0de1b27cd4e25f443f87b431fca57e926ed53655678937cff471cd18e0095120"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 270.9174603944114,
+      "direct": "f4bb9489d24393979c5c144b786680a8f969448c1a139b8e43db314ebc7d7a87",
+      "probe": "f4bb9489d24393979c5c144b786680a8f969448c1a139b8e43db314ebc7d7a87"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 10,
+        "armor": 160
+      },
+      "dps": 277.18849253578423,
+      "direct": "480991db0996ca0b57c7b5e0283442236f908e142a60ae6a6e1b13efde56aaf4",
+      "probe": "480991db0996ca0b57c7b5e0283442236f908e142a60ae6a6e1b13efde56aaf4"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 2,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 22,
+        "armor": 160
+      },
+      "dps": 278.33141664688577,
+      "direct": "f9b5be4155b0dc5e1b64569fdccbc783cd05138148d38352597bf6c36f9b0008",
+      "probe": "f9b5be4155b0dc5e1b64569fdccbc783cd05138148d38352597bf6c36f9b0008"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 14,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 271.1503423021846,
+      "direct": "6d7e6aa56f21b673b294be08047f3fe9ee306d6b20a7a9f10cd937fca65ce9a7",
+      "probe": "6d7e6aa56f21b673b294be08047f3fe9ee306d6b20a7a9f10cd937fca65ce9a7"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 32,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 272.8358443300556,
+      "direct": "a7c6611ff5825347966ccb5782636f66ed0d7cad41b89d443efff4870f6db991",
+      "probe": "a7c6611ff5825347966ccb5782636f66ed0d7cad41b89d443efff4870f6db991"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 279.0494556149771,
+      "direct": "39e1e10ec1ec0e3b55040fec793670be10d5d67b10ecd3b71ee0a2d2c97404fe",
+      "probe": "39e1e10ec1ec0e3b55040fec793670be10d5d67b10ecd3b71ee0a2d2c97404fe"
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 279.62202097492667,
+      "direct": "66171593035d69bb24211e78f4124ed6ed839b2ba5d08e31ef0f87258e5112d7",
+      "probe": "66171593035d69bb24211e78f4124ed6ed839b2ba5d08e31ef0f87258e5112d7"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 243.90457736383547,
+      "direct": "b02446b6a4512ccd73e48ba1ea051545ccc3a30bc9f9d4f93f2eed31a39e547e",
+      "probe": "b02446b6a4512ccd73e48ba1ea051545ccc3a30bc9f9d4f93f2eed31a39e547e"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 243.90457736383547,
+      "direct": "1f2f88be087c4c1008cc6d5579d3f00b732822d44ef51a3bcbf65121bb3a700a",
+      "probe": "1f2f88be087c4c1008cc6d5579d3f00b732822d44ef51a3bcbf65121bb3a700a"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 243.90457736383547,
+      "direct": "02156e2970cbf7773e59580b7593ffffc52a5e13141d1fc09183550e7bfbe066",
+      "probe": "02156e2970cbf7773e59580b7593ffffc52a5e13141d1fc09183550e7bfbe066"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 243.90457736383547,
+      "direct": "4e81218453d876c7b7db0025e10735f89a090d3790ed14568f0a1ff9badf1693",
+      "probe": "4e81218453d876c7b7db0025e10735f89a090d3790ed14568f0a1ff9badf1693"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 245.14636633359555,
+      "direct": "8c28e28e48475cae70cb2429302887e6386e200080d801ad4a1eb5e1eb887a8a",
+      "probe": "8c28e28e48475cae70cb2429302887e6386e200080d801ad4a1eb5e1eb887a8a"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 251.4652778700398,
+      "direct": "85ad0331d56303cbf458f65d0bac74512f3c0162bee48ef0ae494dba53fb2af2",
+      "probe": "85ad0331d56303cbf458f65d0bac74512f3c0162bee48ef0ae494dba53fb2af2"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 247.41331098114094,
+      "direct": "37c5501b69ea3f8fa5af820f7d07c99e75656eea1f0decbe4d2d90a5c6358181",
+      "probe": "37c5501b69ea3f8fa5af820f7d07c99e75656eea1f0decbe4d2d90a5c6358181"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 247.41331098114094,
+      "direct": "f6c5c862e2f4c30a2dbbf1a4b9c3ce7d8f541fefae1bca1a3b9277dd282aa19b",
+      "probe": "f6c5c862e2f4c30a2dbbf1a4b9c3ce7d8f541fefae1bca1a3b9277dd282aa19b"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "rangedAttackPower": 4,
+        "armor": 20
+      },
+      "dps": 701.8027098869077,
+      "direct": "f6fb4d1c8c2707191bf08d5968266482fb680ca903666dafce97b96bcf26cda4",
+      "probe": "f6fb4d1c8c2707191bf08d5968266482fb680ca903666dafce97b96bcf26cda4"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "rangedAttackPower": 10,
+        "armor": 20
+      },
+      "dps": 702.7466445413871,
+      "direct": "8a0bece4495a13f40daa7971e11a9a787d62644f2ba8dfde084106e1ec556565",
+      "probe": "8a0bece4495a13f40daa7971e11a9a787d62644f2ba8dfde084106e1ec556565"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "rangedAttackPower": 10,
+        "armor": 22
+      },
+      "dps": 702.7466445413871,
+      "direct": "f26ff01e4d1f646cff60ae5eb9a11591949c2a97f47f4ba10ffd95d4690a7cb8",
+      "probe": "f26ff01e4d1f646cff60ae5eb9a11591949c2a97f47f4ba10ffd95d4690a7cb8"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "rangedAttackPower": 19,
+        "armor": 22
+      },
+      "dps": 704.1625465231062,
+      "direct": "5798679d05b8e3f6ea2eba203930c85fd0701f43e67ce406317524aba1d920e3",
+      "probe": "5798679d05b8e3f6ea2eba203930c85fd0701f43e67ce406317524aba1d920e3"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 24,
+        "rangedAttackPower": 24,
+        "armor": 71
+      },
+      "dps": 701.7144382715402,
+      "direct": "7bdd995b19c7bbec83e860c3b1bc50d87ce40b8a1c6ccc5e419464093d215252",
+      "probe": "7bdd995b19c7bbec83e860c3b1bc50d87ce40b8a1c6ccc5e419464093d215252"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 45,
+        "rangedAttackPower": 45,
+        "armor": 71
+      },
+      "dps": 705.0286115242587,
+      "direct": "f41b75de4cd7209e8c3e5927f30029d4c3080baef6c4fc8535f956820cfa76f9",
+      "probe": "f41b75de4cd7209e8c3e5927f30029d4c3080baef6c4fc8535f956820cfa76f9"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 11745,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "blackrock-depths",
+          9502
+        ]
+      ],
+      "stats": {
+        "strength": 20,
+        "stamina": 9,
+        "attackPower": 4,
+        "rangedAttackPower": 4,
+        "armor": 367
+      },
+      "dps": 706.1964630514072,
+      "direct": "797d6ddfb0bd538f8d6bdf5ccb7c12ba3d78a234fcb4d0fb625ce59202105b31",
+      "probe": "797d6ddfb0bd538f8d6bdf5ccb7c12ba3d78a234fcb4d0fb625ce59202105b31"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 11745,
+      "slot": "hands",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "blackrock-depths",
+          9502
+        ]
+      ],
+      "stats": {
+        "strength": 20,
+        "stamina": 9,
+        "attackPower": 10,
+        "rangedAttackPower": 10,
+        "armor": 367
+      },
+      "dps": 707.1433696950411,
+      "direct": "cf2e575a99619781ebb7abe667d360de32f1033dca24bf630f575e0ec79d57a8",
+      "probe": "cf2e575a99619781ebb7abe667d360de32f1033dca24bf630f575e0ec79d57a8"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 12,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 703.6394589092688,
+      "direct": "65ccc2f5cc043269645c0558fd1a13304b6662656e26f42289a7382b7944acd6",
+      "probe": "65ccc2f5cc043269645c0558fd1a13304b6662656e26f42289a7382b7944acd6"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 33,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 735.8150539946625,
+      "direct": "f179f6aa2146c78306e540e07a0903a490a98bb44dfe49e4baf5d448e309f990",
+      "probe": "f179f6aa2146c78306e540e07a0903a490a98bb44dfe49e4baf5d448e309f990"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "armor": 107
+      },
+      "dps": 706.3870926473528,
+      "direct": "7f98919a725aa030628034fc8e7c00821a540feeee36df5802cfbba3fedcaab9",
+      "probe": "7f98919a725aa030628034fc8e7c00821a540feeee36df5802cfbba3fedcaab9"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "armor": 107,
+        "attackPower": 18,
+        "rangedAttackPower": 18
+      },
+      "dps": 733.3146419083979,
+      "direct": "fa8c065059bb46f88667d4b2e87e810ac1720c5aa3d07a0894ceb9cbd9414b79",
+      "probe": "fa8c065059bb46f88667d4b2e87e810ac1720c5aa3d07a0894ceb9cbd9414b79"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 14537,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          11622
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 14,
+        "rangedAttackPower": 14,
+        "armor": 445,
+        "shadowResistance": 10
+      },
+      "dps": 702.4080805087896,
+      "direct": "65644f4ea423189cd110284b0b8934cb232f5f4066d18c5d27783d6e020c4dd2",
+      "probe": "65644f4ea423189cd110284b0b8934cb232f5f4066d18c5d27783d6e020c4dd2"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 14537,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          11622
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 32,
+        "rangedAttackPower": 32,
+        "armor": 445,
+        "shadowResistance": 10
+      },
+      "dps": 727.913670863523,
+      "direct": "c77ce9926075e1aa57b54b0956045b1c81df9c90e40744f8b6478a3df7219af6",
+      "probe": "c77ce9926075e1aa57b54b0956045b1c81df9c90e40744f8b6478a3df7219af6"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "armor": 75
+      },
+      "dps": 692.620443453886,
+      "direct": "4eef6e1baa864286921476698486c9330070acee007613b981882c6f84604b3f",
+      "probe": "4eef6e1baa864286921476698486c9330070acee007613b981882c6f84604b3f"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "armor": 75
+      },
+      "dps": 728.7702391399903,
+      "direct": "c4c4ed12cbb9bac200a886382aff5b12445b49b0ebfaa54869ce630527aeae54",
+      "probe": "c4c4ed12cbb9bac200a886382aff5b12445b49b0ebfaa54869ce630527aeae54"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 10,
+        "rangedAttackPower": 10,
+        "armor": 160
+      },
+      "dps": 705.1483021816705,
+      "direct": "2c32f856e770415c1aeb19d4f2992bfff2bba3e1df0e3928204f29de1a442429",
+      "probe": "2c32f856e770415c1aeb19d4f2992bfff2bba3e1df0e3928204f29de1a442429"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 2,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 22,
+        "rangedAttackPower": 22,
+        "armor": 160
+      },
+      "dps": 738.1893270010881,
+      "direct": "a07b3a84e77fbd44f12c4c436d2bb222965f354c6d3f331bc11a4341a1e0aea5",
+      "probe": "a07b3a84e77fbd44f12c4c436d2bb222965f354c6d3f331bc11a4341a1e0aea5"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 14,
+        "rangedAttackPower": 14,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 702.4080805087896,
+      "direct": "005786cfb20ea637dd2362b57db8e7d2e9a51a8b4c3b6d9cf0d45de6a9b948bd",
+      "probe": "005786cfb20ea637dd2362b57db8e7d2e9a51a8b4c3b6d9cf0d45de6a9b948bd"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 32,
+        "rangedAttackPower": 32,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 705.2361936678993,
+      "direct": "4fb6852e10d7a40a50a092f0428cb5c8442c4f3414c12ba790235ea090d5270e",
+      "probe": "4fb6852e10d7a40a50a092f0428cb5c8442c4f3414c12ba790235ea090d5270e"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "rangedAttackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 699.442225502645,
+      "direct": "551ec110e925c1404229e9b0c20922fb540c93e318fc967bdd2b7787109c7563",
+      "probe": "551ec110e925c1404229e9b0c20922fb540c93e318fc967bdd2b7787109c7563"
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "rangedAttackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 700.3741744543343,
+      "direct": "41d6f536f247b2d12f1228fcbee1e9615d1d545d73bee95e656fc1de2f4ca23d",
+      "probe": "41d6f536f247b2d12f1228fcbee1e9615d1d545d73bee95e656fc1de2f4ca23d"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 399.86348237520923,
+      "direct": "305bd059d02864ddf8c2b8fbbeabc950a73022c1b8e958f7094d64a3024b7199",
+      "probe": "305bd059d02864ddf8c2b8fbbeabc950a73022c1b8e958f7094d64a3024b7199"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 399.86348237520923,
+      "direct": "34914b1a34e9869de36641cdbadcba9954850f54a7d28971c8d7ee069c726377",
+      "probe": "34914b1a34e9869de36641cdbadcba9954850f54a7d28971c8d7ee069c726377"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 399.86348237520923,
+      "direct": "c756b173033daf744d77211bbf97b176ef99910028fd60a4cac2e13ba03ab77c",
+      "probe": "c756b173033daf744d77211bbf97b176ef99910028fd60a4cac2e13ba03ab77c"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 399.86348237520923,
+      "direct": "7f7ad428ddb8daffb5ecea0f9dabde88a2e40e163218c434258a78b8f02804d1",
+      "probe": "7f7ad428ddb8daffb5ecea0f9dabde88a2e40e163218c434258a78b8f02804d1"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 393.9603922278053,
+      "direct": "1a276add79b304925281b588b02a6043f8420602e18fca0976282ba23e7b9a46",
+      "probe": "1a276add79b304925281b588b02a6043f8420602e18fca0976282ba23e7b9a46"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 401.80060819667654,
+      "direct": "3a721e10ab7d232cce49acc6431c0c98734c7b9cc683fd3851380f3ad2ea9075",
+      "probe": "3a721e10ab7d232cce49acc6431c0c98734c7b9cc683fd3851380f3ad2ea9075"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 403.6605887650106,
+      "direct": "d2bcb89277fa9a0d003f05d7933f6889cc50a6bf3c1fdc6c744ece6780763760",
+      "probe": "d2bcb89277fa9a0d003f05d7933f6889cc50a6bf3c1fdc6c744ece6780763760"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 403.6605887650106,
+      "direct": "ecae104151b28a63bc546aa082acf6a27834baa69d899b6bb82440735fdf7e54",
+      "probe": "ecae104151b28a63bc546aa082acf6a27834baa69d899b6bb82440735fdf7e54"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 327.212810805438,
+      "direct": "570023d96654ef91c3a029bff7e07c4645ca88ba3f4bb14ac55651b685e05ed4",
+      "probe": "570023d96654ef91c3a029bff7e07c4645ca88ba3f4bb14ac55651b685e05ed4"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 328.20665690347056,
+      "direct": "d43aa3ba59a36d9fced4813d472004e3d90af129643ae5d64dac2afc1f39aec8",
+      "probe": "d43aa3ba59a36d9fced4813d472004e3d90af129643ae5d64dac2afc1f39aec8"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 328.20665690347056,
+      "direct": "d6f0119c3dce9e2cff94031c8124697d1e97291b924880b7560d8a4ee2ca70d0",
+      "probe": "d6f0119c3dce9e2cff94031c8124697d1e97291b924880b7560d8a4ee2ca70d0"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 329.6974260505194,
+      "direct": "22790941b6665392ae532ac80f87a2adb6b73eabb2a614ad7fce4af5fa7cd085",
+      "probe": "22790941b6665392ae532ac80f87a2adb6b73eabb2a614ad7fce4af5fa7cd085"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 24,
+        "armor": 71
+      },
+      "dps": 331.16974739448733,
+      "direct": "10cb360025e13f73bd29e078b062626e0ed14c97e0c262cf1905bc8bce8d26b0",
+      "probe": "10cb360025e13f73bd29e078b062626e0ed14c97e0c262cf1905bc8bce8d26b0"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 45,
+        "armor": 71
+      },
+      "dps": 334.6004735486449,
+      "direct": "5fd30f6b88a85ef842c5033800d7a3cc52023fa92de24930e84e0846bd81f07e",
+      "probe": "5fd30f6b88a85ef842c5033800d7a3cc52023fa92de24930e84e0846bd81f07e"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 12,
+        "spellDamageOnly": 12,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 327.33451448829015,
+      "direct": "7792647dcc2eef47a7506200d5b029a08ea4a35f928b6553180f69c3a569e999",
+      "probe": "7792647dcc2eef47a7506200d5b029a08ea4a35f928b6553180f69c3a569e999"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 33,
+        "spellDamageOnly": 33,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 327.33451448829015,
+      "direct": "4bca304300c741eed245172c7fa3a55bfebc43530d2ac5c011ffa47862be21dc",
+      "probe": "4bca304300c741eed245172c7fa3a55bfebc43530d2ac5c011ffa47862be21dc"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107
+      },
+      "dps": 332.1973238993529,
+      "direct": "27c20cfd9209dbfd823f243928ebc598be68f8335dfb17148cf6780048ea4ec4",
+      "probe": "27c20cfd9209dbfd823f243928ebc598be68f8335dfb17148cf6780048ea4ec4"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107,
+        "attackPower": 18
+      },
+      "dps": 335.16820777409293,
+      "direct": "c8e8313add8028a3a0c508a392c839233870ba595aacdad3fbcc0a0430df2503",
+      "probe": "c8e8313add8028a3a0c508a392c839233870ba595aacdad3fbcc0a0430df2503"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 319.4283067577029,
+      "direct": "9509a1e9903a01158c120a173831af998a32b0b4c50f3c4cdde69774e42f51f1",
+      "probe": "9509a1e9903a01158c120a173831af998a32b0b4c50f3c4cdde69774e42f51f1"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 319.4283067577029,
+      "direct": "74082689c9b669978eb9907fba9efe93c87a11ee44e4591397c658457a04033a",
+      "probe": "74082689c9b669978eb9907fba9efe93c87a11ee44e4591397c658457a04033a"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 326.43617554311436,
+      "direct": "e4cb8703323b7fa302c95acb14c4d0e7cb3401f0f9a13aab9d894c90005727be",
+      "probe": "e4cb8703323b7fa302c95acb14c4d0e7cb3401f0f9a13aab9d894c90005727be"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 327.4122547588669,
+      "direct": "95c663fac22c94f23cfd5a0dea6a680e350eed8d839176815ad5384f06c9fe45",
+      "probe": "95c663fac22c94f23cfd5a0dea6a680e350eed8d839176815ad5384f06c9fe45"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 213.7642947334848,
+      "direct": "6121d1c92c32f4749b82dfff66fb38d6ef3b83ee3a5ec5fc2b64375ab39ac94b",
+      "probe": "6121d1c92c32f4749b82dfff66fb38d6ef3b83ee3a5ec5fc2b64375ab39ac94b"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 213.7642947334848,
+      "direct": "cf49f8f2456ce6453c477138fcedb9cfb0b28a0b2bfad075d18927e67254cde5",
+      "probe": "cf49f8f2456ce6453c477138fcedb9cfb0b28a0b2bfad075d18927e67254cde5"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 213.7642947334848,
+      "direct": "5f3a3317cd4b13e012a50add56a76daf4f28739e8fa5b46a51327092a9475e6b",
+      "probe": "5f3a3317cd4b13e012a50add56a76daf4f28739e8fa5b46a51327092a9475e6b"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 224.45250947015901,
+      "direct": "cf77795a1af730d5c13b539239fcd42400cce28f56dab2a3ffbb8ad70e4e78c8",
+      "probe": "cf77795a1af730d5c13b539239fcd42400cce28f56dab2a3ffbb8ad70e4e78c8"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 24,
+        "armor": 71
+      },
+      "dps": 207.58965157673566,
+      "direct": "dfa789e7e8bf844690d65142bc9d7f4fea511acbcf42d169c9c5ae75e6ee702a",
+      "probe": "dfa789e7e8bf844690d65142bc9d7f4fea511acbcf42d169c9c5ae75e6ee702a"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 45,
+        "armor": 71
+      },
+      "dps": 217.96913415557253,
+      "direct": "2c7595e3e3c8fc3c612333a3cb660300d80bd5e8bd6d690fe27da33d459edfec",
+      "probe": "2c7595e3e3c8fc3c612333a3cb660300d80bd5e8bd6d690fe27da33d459edfec"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 12,
+        "spellDamageOnly": 12,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 208.67432180100525,
+      "direct": "40ca8a86cfb7c70428e9bd240938a6e0400b1429c78db8e85145e7cf3654768b",
+      "probe": "40ca8a86cfb7c70428e9bd240938a6e0400b1429c78db8e85145e7cf3654768b"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 33,
+        "spellDamageOnly": 33,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 213.71883896450473,
+      "direct": "ac9aea12c48e756bad9e768fefa667f4450fff56653bcd5db342568fa9d2a22e",
+      "probe": "ac9aea12c48e756bad9e768fefa667f4450fff56653bcd5db342568fa9d2a22e"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107
+      },
+      "dps": 209.48133404375125,
+      "direct": "e87fe2aaf2333d43b04dfe2279c34f8507f70c9290d896bea047efd20108a377",
+      "probe": "e87fe2aaf2333d43b04dfe2279c34f8507f70c9290d896bea047efd20108a377"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107,
+        "attackPower": 18
+      },
+      "dps": 209.48133404375125,
+      "direct": "7579681b96fd09328e707586ec655088836f8157d2093bd023317ff60ceab239",
+      "probe": "7579681b96fd09328e707586ec655088836f8157d2093bd023317ff60ceab239"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 209.220538251549,
+      "direct": "8134ab3787e7d580865d71a2d99273d67bdde56fffac1b0fb0818be0f21bd09b",
+      "probe": "8134ab3787e7d580865d71a2d99273d67bdde56fffac1b0fb0818be0f21bd09b"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 214.79925408365975,
+      "direct": "9cd1765ff364d09efda929edac1051d0daba32378a4ff76b49dab44682d9a8ce",
+      "probe": "9cd1765ff364d09efda929edac1051d0daba32378a4ff76b49dab44682d9a8ce"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 10,
+        "armor": 160
+      },
+      "dps": 217.2874407762531,
+      "direct": "3f032295127a21af7852d23bdf13c13fef561369e85bd21c75d125b78b1d21c6",
+      "probe": "3f032295127a21af7852d23bdf13c13fef561369e85bd21c75d125b78b1d21c6"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 2,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 22,
+        "armor": 160
+      },
+      "dps": 217.2874407762531,
+      "direct": "1d35c88111d97eee49c4c8b23f5fe910abda3122490f52898f22a95d4faf8dda",
+      "probe": "1d35c88111d97eee49c4c8b23f5fe910abda3122490f52898f22a95d4faf8dda"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 14,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 204.35226704987465,
+      "direct": "2a60ce648fff7c1b12535d32b44b891afe10ad502d81f8839d99bed7f2ce1040",
+      "probe": "2a60ce648fff7c1b12535d32b44b891afe10ad502d81f8839d99bed7f2ce1040"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 32,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 204.35226704987465,
+      "direct": "4caa709bf92b1d80f0c1e448efe9f9240713f70f4f566679ddebbf29642d1e33",
+      "probe": "4caa709bf92b1d80f0c1e448efe9f9240713f70f4f566679ddebbf29642d1e33"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 213.84298311277334,
+      "direct": "10eaf8dd0c2fa609ecc3c320ac29daf5622d78fdd3215b56e85d9ce202b8fb14",
+      "probe": "10eaf8dd0c2fa609ecc3c320ac29daf5622d78fdd3215b56e85d9ce202b8fb14"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 213.84298311277334,
+      "direct": "00f6f96977bd5378fea65289e2ba4868bf1a462847c6bd0861b8bb9af3b03a9e",
+      "probe": "00f6f96977bd5378fea65289e2ba4868bf1a462847c6bd0861b8bb9af3b03a9e"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 280.9976350432629,
+      "direct": "05124af17d8114e0f1359ed3f22fa7a678e836097bdf263d0670777526b39451",
+      "probe": "05124af17d8114e0f1359ed3f22fa7a678e836097bdf263d0670777526b39451"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 280.9976350432629,
+      "direct": "d74a5a6a76bb37c3f4b0cd06e983867055fdc17acce92ef7dba4cbcac48a9c4b",
+      "probe": "d74a5a6a76bb37c3f4b0cd06e983867055fdc17acce92ef7dba4cbcac48a9c4b"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 280.9976350432629,
+      "direct": "9e62f3421237c49965f719a832921b91a7120f33fc21de75160f47a429fd5554",
+      "probe": "9e62f3421237c49965f719a832921b91a7120f33fc21de75160f47a429fd5554"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 280.9976350432629,
+      "direct": "922d07b2823f3978958dfa05bcef6755f287b13c64260b6387cefc59b7b42128",
+      "probe": "922d07b2823f3978958dfa05bcef6755f287b13c64260b6387cefc59b7b42128"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 277.81198064613017,
+      "direct": "134688973f12df88146a13a3fac73af873ceb15d5db3293aa996ab88973a4a8b",
+      "probe": "134688973f12df88146a13a3fac73af873ceb15d5db3293aa996ab88973a4a8b"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 290.68151368627724,
+      "direct": "9efb8bd8d521c9c5fd458dd24a3b1dfe25fb1c28f53b0d6a57624e8cdb11db1b",
+      "probe": "9efb8bd8d521c9c5fd458dd24a3b1dfe25fb1c28f53b0d6a57624e8cdb11db1b"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 282.60303543611917,
+      "direct": "36ca4d8ee5cd6342b02bbcf36cf7b3aac00a8b5f18047a74712c258febdbb74f",
+      "probe": "36ca4d8ee5cd6342b02bbcf36cf7b3aac00a8b5f18047a74712c258febdbb74f"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 282.60303543611917,
+      "direct": "dd06d7ffc92fa39d6f0747aba4d60cdabc0556805f942588abc598f2a79b38be",
+      "probe": "dd06d7ffc92fa39d6f0747aba4d60cdabc0556805f942588abc598f2a79b38be"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 5444,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 4,
+        "armor": 20
+      },
+      "dps": 296.0345699690671,
+      "direct": "ae358dc674d21f0c4f1fede4c913ddf1975a453cba5330e047d66ca4e3c0a570",
+      "probe": "ae358dc674d21f0c4f1fede4c913ddf1975a453cba5330e047d66ca4e3c0a570"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 5444,
+      "slot": "back",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "the-deadmines",
+          3586
+        ]
+      ],
+      "stats": {
+        "stamina": 5,
+        "attackPower": 10,
+        "armor": 20
+      },
+      "dps": 296.9036355085803,
+      "direct": "d2445aedf06a4b6c965194e95e39d3cbf0b2838d520a3d6a16258840f8d2486e",
+      "probe": "d2445aedf06a4b6c965194e95e39d3cbf0b2838d520a3d6a16258840f8d2486e"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 6314,
+      "slot": "back",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 10,
+        "armor": 22
+      },
+      "dps": 296.9036355085803,
+      "direct": "7fddf2312486bf857efec68e76ae57e47910f489b51a5871ce9f0b98fbf9cae8",
+      "probe": "7fddf2312486bf857efec68e76ae57e47910f489b51a5871ce9f0b98fbf9cae8"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 6314,
+      "slot": "back",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "shadowfang-keep",
+          3927
+        ]
+      ],
+      "stats": {
+        "stamina": 3,
+        "attackPower": 19,
+        "armor": 22
+      },
+      "dps": 298.2072338178501,
+      "direct": "b503fa96b439868ab2d4c78e042464b0c144dd22c4892d5a5e589cea0126be40",
+      "probe": "b503fa96b439868ab2d4c78e042464b0c144dd22c4892d5a5e589cea0126be40"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 24,
+        "armor": 71
+      },
+      "dps": 296.8630213135273,
+      "direct": "ccd2ad20ba6adab24b4abc779c85c591891ed3bc22cd0254b469763e88b293e7",
+      "probe": "ccd2ad20ba6adab24b4abc779c85c591891ed3bc22cd0254b469763e88b293e7"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 7756,
+      "slot": "hands",
+      "creature": 1,
+      "active": true,
+      "routes": [
+        [
+          "scarlet-monastery",
+          3974
+        ]
+      ],
+      "stats": {
+        "attackPower": 45,
+        "armor": 71
+      },
+      "dps": 299.8359847471191,
+      "direct": "5122ff011fd14b4ae7140a25c31903e2c9147acd5859c1033e014312accad2ba",
+      "probe": "5122ff011fd14b4ae7140a25c31903e2c9147acd5859c1033e014312accad2ba"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 11745,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "blackrock-depths",
+          9502
+        ]
+      ],
+      "stats": {
+        "strength": 20,
+        "stamina": 9,
+        "attackPower": 4,
+        "armor": 367
+      },
+      "dps": 299.69441505980524,
+      "direct": "8c3193e81206abfc084fba04055ced7666d468b96892513b28cdddf2c76cf502",
+      "probe": "8c3193e81206abfc084fba04055ced7666d468b96892513b28cdddf2c76cf502"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 11745,
+      "slot": "hands",
+      "creature": 4,
+      "active": true,
+      "routes": [
+        [
+          "blackrock-depths",
+          9502
+        ]
+      ],
+      "stats": {
+        "strength": 20,
+        "stamina": 9,
+        "attackPower": 10,
+        "armor": 367
+      },
+      "dps": 300.54383318368843,
+      "direct": "594dd741c742b2270c59a44078c23027b60fdbe8349ff2d0b9eb56ed48cc3790",
+      "probe": "594dd741c742b2270c59a44078c23027b60fdbe8349ff2d0b9eb56ed48cc3790"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 12,
+        "spellDamageOnly": 12,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 290.90785332299504,
+      "direct": "70085430e8b3387dea414e923a021579ed2e9408e60ba3f4121fb6bd1d3d82cd",
+      "probe": "70085430e8b3387dea414e923a021579ed2e9408e60ba3f4121fb6bd1d3d82cd"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13954,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "stratholme",
+          10809
+        ]
+      ],
+      "stats": {
+        "healingPower": 38,
+        "spellPower": 33,
+        "spellDamageOnly": 33,
+        "armor": 120,
+        "mp5": 5
+      },
+      "dps": 290.90785332299504,
+      "direct": "df423cffacccb59c6756dffea680e4f28a46516db7672c3abc17672e07f78f17",
+      "probe": "df423cffacccb59c6756dffea680e4f28a46516db7672c3abc17672e07f78f17"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107
+      },
+      "dps": 301.98046722402387,
+      "direct": "ab25947ba0a4212adb06e5646eed95f7fd4cfe372f0dc93d32289184c8f63c9f",
+      "probe": "ab25947ba0a4212adb06e5646eed95f7fd4cfe372f0dc93d32289184c8f63c9f"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13957,
+      "slot": "hands",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10506
+        ]
+      ],
+      "stats": {
+        "strength": 10,
+        "stamina": 12,
+        "meleeCrit": 1.0,
+        "spellCrit": 1.0,
+        "rangedCrit": 1.0,
+        "armor": 107,
+        "attackPower": 18
+      },
+      "dps": 304.57345364638434,
+      "direct": "7c461565078620e07c83ccb81a8cc4c02acd4088a08102b66257af38710b3344",
+      "probe": "7c461565078620e07c83ccb81a8cc4c02acd4088a08102b66257af38710b3344"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 14537,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          11622
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 14,
+        "armor": 445,
+        "shadowResistance": 10
+      },
+      "dps": 292.90637443336,
+      "direct": "287cfc215be246889c0b716d345970762a3717d0eaeda39f2689acbadbb619aa",
+      "probe": "287cfc215be246889c0b716d345970762a3717d0eaeda39f2689acbadbb619aa"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 14537,
+      "slot": "feet",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          11622
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 32,
+        "armor": 445,
+        "shadowResistance": 10
+      },
+      "dps": 295.4759015752581,
+      "direct": "daead6e7fd110d4e96dd4963991d807381ee2db20e320f7e75ebc2a04577911e",
+      "probe": "daead6e7fd110d4e96dd4963991d807381ee2db20e320f7e75ebc2a04577911e"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 23,
+        "spellDamageOnly": 23,
+        "armor": 75
+      },
+      "dps": 282.9214718459173,
+      "direct": "a29f819213708efcb0366596c3ca9a04b491f799eea3d01e327abc834954de30",
+      "probe": "a29f819213708efcb0366596c3ca9a04b491f799eea3d01e327abc834954de30"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18346,
+      "slot": "legs",
+      "creature": 8,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11467
+        ]
+      ],
+      "stats": {
+        "stamina": 18,
+        "healingPower": 23,
+        "spellPower": 46,
+        "spellDamageOnly": 46,
+        "armor": 75
+      },
+      "dps": 282.9214718459173,
+      "direct": "789d7c110657ebc608ba3478dbeb560df1128e6a5e512fa8783fce41fd36925f",
+      "probe": "789d7c110657ebc608ba3478dbeb560df1128e6a5e512fa8783fce41fd36925f"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 10,
+        "armor": 160
+      },
+      "dps": 295.09106550880506,
+      "direct": "ec3aeef7575a58a1868582f2d5b8c399c6d66d52d376fabfef02141315e92b16",
+      "probe": "ec3aeef7575a58a1868582f2d5b8c399c6d66d52d376fabfef02141315e92b16"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18394,
+      "slot": "wrist",
+      "creature": 2,
+      "active": true,
+      "routes": [
+        [
+          "dire-maul",
+          11496
+        ]
+      ],
+      "stats": {
+        "stamina": 17,
+        "attackPower": 22,
+        "armor": 160
+      },
+      "dps": 296.82283086710595,
+      "direct": "4f6e3a88eadb7fa70fba20a15a2d14d25341d71b199a35ef9ee5346858e4aa4b",
+      "probe": "4f6e3a88eadb7fa70fba20a15a2d14d25341d71b199a35ef9ee5346858e4aa4b"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 14,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 292.90637443336,
+      "direct": "350de8f347beef8b22a3b058f1861489b11dff6becd197369afc2e3b97a8cd9a",
+      "probe": "350de8f347beef8b22a3b058f1861489b11dff6becd197369afc2e3b97a8cd9a"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 18694,
+      "slot": "feet",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "scholomance",
+          10508
+        ]
+      ],
+      "stats": {
+        "stamina": 20,
+        "attackPower": 32,
+        "armor": 251,
+        "shadowResistance": 10
+      },
+      "dps": 295.4759015752581,
+      "direct": "46648af120f0900ef8c68d8d2945db96325f72d11aba337e23ea657a7f8cb4ed",
+      "probe": "46648af120f0900ef8c68d8d2945db96325f72d11aba337e23ea657a7f8cb4ed"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 3,
+      "active": false,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 6,
+        "defense": 3.0
+      },
+      "dps": 292.3298470333467,
+      "direct": "ee8635ed0026c164f4072e1b9ecc4562b20523a70bd7a6b096e2191900605927",
+      "probe": "ee8635ed0026c164f4072e1b9ecc4562b20523a70bd7a6b096e2191900605927"
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 274385,
+      "slot": "neck",
+      "creature": 6,
+      "active": true,
+      "routes": [
+        [
+          "razorfen-downs",
+          8567
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 12,
+        "defense": 3.0
+      },
+      "dps": 293.1732774178208,
+      "direct": "9049b174b8bfba7d1e632d588bdfa99337b3b7589bb9bbaa8d08d52495c0f83b",
+      "probe": "9049b174b8bfba7d1e632d588bdfa99337b3b7589bb9bbaa8d08d52495c0f83b"
+    }
+  ]
+}

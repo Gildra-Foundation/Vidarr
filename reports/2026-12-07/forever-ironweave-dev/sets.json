@@ -1,0 +1,173 @@
+[
+  {
+    "left": 1,
+    "right": 2,
+    "observed": [
+      2
+    ],
+    "missing": [],
+    "before": "2290db24dc79656a3b320c9e4495f82f6ef2491d3cac4687397908c7d63823f7",
+    "after": "97fc158e82678a4e1e4445e8a66ef3c458e1e79116ee4276e3e0e8a6c7753567",
+    "gain": 6.598377903516166,
+    "rawComparison": {
+      "gained": [
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 2
+        }
+      ],
+      "lost": [],
+      "gain": 0.0,
+      "standardError": 0.0,
+      "withoutGain": 6.598377903516209,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  },
+  {
+    "left": 2,
+    "right": 3,
+    "observed": [
+      3
+    ],
+    "missing": [],
+    "before": "97fc158e82678a4e1e4445e8a66ef3c458e1e79116ee4276e3e0e8a6c7753567",
+    "after": "fd08135b07264643f5bab751c22c3d6d2082cf9f6b76d8b52af74d435e4eb5bb",
+    "gain": 12.840350825213022,
+    "rawComparison": {
+      "gained": [
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 3
+        }
+      ],
+      "lost": [],
+      "gain": 3.2015664814501155,
+      "standardError": 0.05657159901359359,
+      "withoutGain": 9.638784343762874,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  },
+  {
+    "left": 3,
+    "right": 4,
+    "observed": [],
+    "missing": [
+      4
+    ],
+    "before": "fd08135b07264643f5bab751c22c3d6d2082cf9f6b76d8b52af74d435e4eb5bb",
+    "after": "63a813e1366637899118168c8eaa34ceb9d56f1027f0ecdf58af5d9bf004693e",
+    "gain": 12.282774227642847,
+    "rawComparison": null
+  },
+  {
+    "left": 4,
+    "right": 5,
+    "observed": [
+      5
+    ],
+    "missing": [],
+    "before": "63a813e1366637899118168c8eaa34ceb9d56f1027f0ecdf58af5d9bf004693e",
+    "after": "955977eba063b4d46f24291a5583ac1d0c78569a804fee522924f63eabd76da8",
+    "gain": 20.497188898505215,
+    "rawComparison": {
+      "gained": [
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 5
+        }
+      ],
+      "lost": [],
+      "gain": 10.17566859643624,
+      "standardError": 0.03498908105670254,
+      "withoutGain": 10.321520302068972,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  },
+  {
+    "left": 5,
+    "right": 6,
+    "observed": [],
+    "missing": [
+      6
+    ],
+    "before": "955977eba063b4d46f24291a5583ac1d0c78569a804fee522924f63eabd76da8",
+    "after": "7e7ab600ffcf51fc38f6878d0a2b1688d7f51e26cf11e51eba1bdeaf46a0ad9b",
+    "gain": 8.703154976602718,
+    "rawComparison": null
+  },
+  {
+    "left": 1,
+    "right": 4,
+    "observed": [
+      2,
+      3
+    ],
+    "missing": [
+      4
+    ],
+    "before": "2290db24dc79656a3b320c9e4495f82f6ef2491d3cac4687397908c7d63823f7",
+    "after": "63a813e1366637899118168c8eaa34ceb9d56f1027f0ecdf58af5d9bf004693e",
+    "gain": 31.721502956372035,
+    "rawComparison": {
+      "gained": [
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 2
+        },
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 3
+        }
+      ],
+      "lost": [],
+      "gain": 3.3011126443182177,
+      "standardError": 0.05892989637389319,
+      "withoutGain": 28.420390312053833,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  },
+  {
+    "left": 6,
+    "right": 2,
+    "observed": [
+      3,
+      5
+    ],
+    "missing": [
+      4,
+      6
+    ],
+    "before": "7e7ab600ffcf51fc38f6878d0a2b1688d7f51e26cf11e51eba1bdeaf46a0ad9b",
+    "after": "97fc158e82678a4e1e4445e8a66ef3c458e1e79116ee4276e3e0e8a6c7753567",
+    "gain": -54.3234689279638,
+    "rawComparison": {
+      "gained": [],
+      "lost": [
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 3
+        },
+        {
+          "id": 520,
+          "name": "Ironweave Battlesuit",
+          "count": 5
+        }
+      ],
+      "gain": -13.698292514412424,
+      "standardError": 0.07706477114461054,
+      "withoutGain": -40.62517641355137,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  }
+]

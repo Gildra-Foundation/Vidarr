@@ -1,0 +1,38 @@
+{
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "budgetCopper": 100000000,
+  "reports": [
+    {
+      "slots": [
+        "BACK",
+        "CHEST",
+        "WRIST"
+      ],
+      "allThreePurchased": 233938,
+      "distinctSummedStatVectors": 113691,
+      "distinctCritHaste": 1715,
+      "noEffectsNoSetNoSocketsNonunique": 189603,
+      "redistributedTotals": 1984,
+      "sameItemAndLevelRedistributions": 277,
+      "sameItemAndLevelVectors": 137603,
+      "subsetVectors": 90268,
+      "subsetCritHaste": 1708
+    },
+    {
+      "slots": [
+        "NECK",
+        "SHOULDER",
+        "LEGS"
+      ],
+      "allThreePurchased": 30875,
+      "distinctSummedStatVectors": 25955,
+      "distinctCritHaste": 1528,
+      "noEffectsNoSetNoSocketsNonunique": 7344,
+      "redistributedTotals": 18,
+      "sameItemAndLevelRedistributions": 0,
+      "sameItemAndLevelVectors": 6717,
+      "subsetVectors": 6130,
+      "subsetCritHaste": 468
+    }
+  ]
+}

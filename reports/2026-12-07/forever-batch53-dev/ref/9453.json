@@ -1,0 +1,27 @@
+{
+  "id": 9453,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "e9442f857da01dfae7db08c1e011d3abc132bac3c4b3e4a5394753814132e315",
+  "request": "b2bc5a8236204ecca410979c45dc0a8e12c9c389d5936d5460ac4fe2595358d5",
+  "sources": [
+    [
+      "gnomeregan",
+      7079
+    ]
+  ],
+  "effects": [
+    11790
+  ],
+  "samples": 750,
+  "primary": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "stripped": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "primaryDps": 486.60633012901343,
+  "hits": 56523,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

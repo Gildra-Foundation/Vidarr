@@ -1,0 +1,14 @@
+{
+  "iterations": 100,
+  "groups": 43,
+  "seeds": [
+    31459,
+    4862137
+  ],
+  "profiles": 212,
+  "comparisons": 86,
+  "differentGroups": [],
+  "differentSetsAtSeed": 0,
+  "largestMeanSpread": 0,
+  "examples": []
+}

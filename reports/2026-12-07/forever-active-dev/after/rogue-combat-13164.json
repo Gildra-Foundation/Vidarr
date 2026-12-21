@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "d78a4ee174d194c1bb23bed54fc46c964e3ecf43",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 317.9544312737055,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 22321
+        },
+        "name": "Heart of Wyrmthalak",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Overlord Wyrmthalak",
+            "npcId": 9568,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 335.4502823696835,
+    "gain": 17.495851095978026,
+    "gainPerGold": null,
+    "gainStandardError": 0.17081796519111378
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

@@ -1,0 +1,709 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "rogue-combat",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 229.75635377850531,
+      "direct": "2cef9384b754a4c5f34efccd07c5369b3415d3142701a0d1de53c87ed225a529",
+      "probe": "2cef9384b754a4c5f34efccd07c5369b3415d3142701a0d1de53c87ed225a529",
+      "observed": "2cef9384b754a4c5f34efccd07c5369b3415d3142701a0d1de53c87ed225a529"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 255.51727493397738,
+      "direct": "82cc4bd5826bcd39a196f5a52d0ee70234b30dbae3ed0692f1982ea9dc613283",
+      "probe": "82cc4bd5826bcd39a196f5a52d0ee70234b30dbae3ed0692f1982ea9dc613283",
+      "observed": "82cc4bd5826bcd39a196f5a52d0ee70234b30dbae3ed0692f1982ea9dc613283"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7683,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 298.0982592000156,
+      "direct": "03ad58d9748051c8c550966bf3605c4275df8b8532da08f9ae556d81fab23845",
+      "probe": "03ad58d9748051c8c550966bf3605c4275df8b8532da08f9ae556d81fab23845",
+      "observed": "03ad58d9748051c8c550966bf3605c4275df8b8532da08f9ae556d81fab23845"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11628,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "931f7072668214c92cf2be3bdb724acb4e975b08dfcf80a74230a5dba777d59d",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 12
+      },
+      "dps": 335.8584926940603,
+      "direct": "6eb1836414c55cde1c46051173dfa9e468d9f32818025ac68ebed76d44446813",
+      "probe": "6eb1836414c55cde1c46051173dfa9e468d9f32818025ac68ebed76d44446813",
+      "observed": "6eb1836414c55cde1c46051173dfa9e468d9f32818025ac68ebed76d44446813"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11629,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "02e48eb0fe75c28b937ebb61992a92c9f56d2fc600d6328aff1f2b3ee624902c",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "agility": 3,
+        "attackPower": 12
+      },
+      "dps": 336.20012192618964,
+      "direct": "ad0c9e0a7b302d136c918961449200990a41a17270f51f66c65ec30556570262",
+      "probe": "ad0c9e0a7b302d136c918961449200990a41a17270f51f66c65ec30556570262",
+      "observed": "ad0c9e0a7b302d136c918961449200990a41a17270f51f66c65ec30556570262"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 270.29872826192417,
+      "direct": "15a9997ef1f26d81dcdd030950bd4610c9e64183ebff6dbbfffa64f2d453abc2",
+      "probe": "15a9997ef1f26d81dcdd030950bd4610c9e64183ebff6dbbfffa64f2d453abc2",
+      "observed": "15a9997ef1f26d81dcdd030950bd4610c9e64183ebff6dbbfffa64f2d453abc2"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 289.0707925579341,
+      "direct": "85db32754b3565de2f849bb66b510b30a81f48fb5b246ac971ff65e99b8ecc87",
+      "probe": "85db32754b3565de2f849bb66b510b30a81f48fb5b246ac971ff65e99b8ecc87",
+      "observed": "85db32754b3565de2f849bb66b510b30a81f48fb5b246ac971ff65e99b8ecc87"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18310,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "8889f9ca151f63022123d518874e16047c1c0ce76bee7448a2a524531644831d",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 18
+      },
+      "dps": 312.9487211427644,
+      "direct": "d6afe217f4d701b699c538b975f7e48eca81aecda0da2fae390a50ddaa277c68",
+      "probe": "d6afe217f4d701b699c538b975f7e48eca81aecda0da2fae390a50ddaa277c68",
+      "observed": "d6afe217f4d701b699c538b975f7e48eca81aecda0da2fae390a50ddaa277c68"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18323,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "a30af56fdf35b69d0b63a298a21fad8e28fa204a3d821586f7040f543328c50d",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "stats": {
+        "attackPower": 4,
+        "meleeHit": 1.0,
+        "spellHit": 1.0
+      },
+      "dps": 336.4201917918521,
+      "direct": "367add40a125feb77baccaa4becaedb569b501e853fc294062d91785bbf52a87",
+      "probe": "367add40a125feb77baccaa4becaedb569b501e853fc294062d91785bbf52a87",
+      "observed": "367add40a125feb77baccaa4becaedb569b501e853fc294062d91785bbf52a87"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "6cb094302b708f36a0852e818adf3a51703d7cbc63c79f715d09a3e4eb959a5e",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 6
+      },
+      "dps": 242.85437418207198,
+      "direct": "86e92fd1649c8fbe9b9f478da4f72e8db23021ad55501e3e4b64306eb7bfcdd0",
+      "probe": "86e92fd1649c8fbe9b9f478da4f72e8db23021ad55501e3e4b64306eb7bfcdd0",
+      "observed": "86e92fd1649c8fbe9b9f478da4f72e8db23021ad55501e3e4b64306eb7bfcdd0"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273033,
+      "slot": "ranged",
+      "creature": 3,
+      "active": false,
+      "record": "d4d32be0b5d535e85e57141943b5097d6e796db719a21e342282e3ff5c929ed2",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "stats": {
+        "attackPower": 8
+      },
+      "dps": 334.6975189680989,
+      "direct": "33c16da709bb6e00b066948de4645eaef534e4a2879d22960a17da3e585328fb",
+      "probe": "33c16da709bb6e00b066948de4645eaef534e4a2879d22960a17da3e585328fb",
+      "observed": "33c16da709bb6e00b066948de4645eaef534e4a2879d22960a17da3e585328fb"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "27c2aa32e98af6b5c222853e2a27ec7b81d5d9cc596343cb47ca561d75a2c2e6",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 6
+      },
+      "dps": 247.14894748804412,
+      "direct": "55bc51f5b83468b220c86e3874b542eb594e4e4f8cda34eb2dca8f8b17b87301",
+      "probe": "55bc51f5b83468b220c86e3874b542eb594e4e4f8cda34eb2dca8f8b17b87301",
+      "observed": "55bc51f5b83468b220c86e3874b542eb594e4e4f8cda34eb2dca8f8b17b87301"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 299.4859976956309,
+      "direct": "4f77c43966b8c21b4c9c2b54a65c24bb352cf0ea39de907a616c9bb675a9cc46",
+      "probe": "4f77c43966b8c21b4c9c2b54a65c24bb352cf0ea39de907a616c9bb675a9cc46",
+      "observed": "4f77c43966b8c21b4c9c2b54a65c24bb352cf0ea39de907a616c9bb675a9cc46"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276398,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 307.47716023563993,
+      "direct": "ac3df7765f4f245f63c4ad782f612bd31a63879b20d2cf17e60adc6fde57860b",
+      "probe": "ac3df7765f4f245f63c4ad782f612bd31a63879b20d2cf17e60adc6fde57860b",
+      "observed": "ac3df7765f4f245f63c4ad782f612bd31a63879b20d2cf17e60adc6fde57860b"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 263.13961673483044,
+      "direct": "4aebbd25beabab72872090c4d54dc02771ac6d7ab6d28d54a65e3275b4d43fd3",
+      "probe": "4aebbd25beabab72872090c4d54dc02771ac6d7ab6d28d54a65e3275b4d43fd3",
+      "observed": "4aebbd25beabab72872090c4d54dc02771ac6d7ab6d28d54a65e3275b4d43fd3"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276738,
+      "slot": "off_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 304.20264271987014,
+      "direct": "0740ecd9781b7ad349d349f2439501f740503789d279d167ed4076c901f09808",
+      "probe": "0740ecd9781b7ad349d349f2439501f740503789d279d167ed4076c901f09808",
+      "observed": "0740ecd9781b7ad349d349f2439501f740503789d279d167ed4076c901f09808"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 229.75635377850531,
+      "direct": "b374f0496960719326766a3acef6396748de38ba80f62847c3abc02be4488ba0",
+      "probe": "b374f0496960719326766a3acef6396748de38ba80f62847c3abc02be4488ba0",
+      "observed": "b374f0496960719326766a3acef6396748de38ba80f62847c3abc02be4488ba0"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 257.88874200333527,
+      "direct": "a2ef72ceb8cc2af80b00d3ce0f9a12071e55d9bf6beb4a3640517f786e8ba944",
+      "probe": "a2ef72ceb8cc2af80b00d3ce0f9a12071e55d9bf6beb4a3640517f786e8ba944",
+      "observed": "a2ef72ceb8cc2af80b00d3ce0f9a12071e55d9bf6beb4a3640517f786e8ba944"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 7683,
+      "slot": "off_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 300.4961893251395,
+      "direct": "0921552f5e171e7b997762c299dfc4ad67d45e853cfcfd44a0b00280133d75cd",
+      "probe": "0921552f5e171e7b997762c299dfc4ad67d45e853cfcfd44a0b00280133d75cd",
+      "observed": "0921552f5e171e7b997762c299dfc4ad67d45e853cfcfd44a0b00280133d75cd"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11628,
+      "slot": "ranged",
+      "creature": 1,
+      "active": true,
+      "record": "60cc4e78247e0b98122e4dcabab9f6101db07da856099a155a9c1f86ef0bd0d2",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "strength": 3,
+        "attackPower": 24
+      },
+      "dps": 337.848733367137,
+      "direct": "b5cae2d51cd4afeff54c54dfacd15aa6d679711742aa2ed72df45d5aaaa94092",
+      "probe": "b5cae2d51cd4afeff54c54dfacd15aa6d679711742aa2ed72df45d5aaaa94092",
+      "observed": "b5cae2d51cd4afeff54c54dfacd15aa6d679711742aa2ed72df45d5aaaa94092"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 11629,
+      "slot": "ranged",
+      "creature": 1,
+      "active": true,
+      "record": "5b081c8e2afca620d04bb7b837656a8d42e106ea7e565a419655b28c69975942",
+      "routes": [
+        [
+          "blackrock-depths",
+          9319
+        ]
+      ],
+      "stats": {
+        "agility": 3,
+        "attackPower": 24
+      },
+      "dps": 338.1924554371966,
+      "direct": "bd549bad538a6870d064d3e6565ffce8696cace7fa6b784af5503aa4e0a16246",
+      "probe": "bd549bad538a6870d064d3e6565ffce8696cace7fa6b784af5503aa4e0a16246",
+      "observed": "bd549bad538a6870d064d3e6565ffce8696cace7fa6b784af5503aa4e0a16246"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 274.61938504947835,
+      "direct": "e3ab329a1717268d68ea9e4c7f002e49b34801575d044b40015085d2d4c2b948",
+      "probe": "e3ab329a1717268d68ea9e4c7f002e49b34801575d044b40015085d2d4c2b948",
+      "observed": "e3ab329a1717268d68ea9e4c7f002e49b34801575d044b40015085d2d4c2b948"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18310,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 292.00558150635914,
+      "direct": "8ec98e843d912813f6babf69f4fbddf6c8dc1f5329824a38ce7f1ae8ef298cec",
+      "probe": "8ec98e843d912813f6babf69f4fbddf6c8dc1f5329824a38ce7f1ae8ef298cec",
+      "observed": "8ec98e843d912813f6babf69f4fbddf6c8dc1f5329824a38ce7f1ae8ef298cec"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18310,
+      "slot": "off_hand",
+      "creature": 4,
+      "active": true,
+      "record": "b7c822e7e5816e72ce29c96c18bff5940763b36addc2ad0210b497e6281db446",
+      "routes": [
+        [
+          "dire-maul",
+          11492
+        ]
+      ],
+      "stats": {
+        "agility": 5,
+        "attackPower": 36
+      },
+      "dps": 315.9028533995072,
+      "direct": "db41a00673ae8b7f96921173472efb12e8d2665002b49a3258e651f585cf2718",
+      "probe": "db41a00673ae8b7f96921173472efb12e8d2665002b49a3258e651f585cf2718",
+      "observed": "db41a00673ae8b7f96921173472efb12e8d2665002b49a3258e651f585cf2718"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 18323,
+      "slot": "ranged",
+      "creature": 4,
+      "active": true,
+      "record": "ffd181f4861ec3854b0e641d2d50846ff5603656216e71b235ca0921c6a88066",
+      "routes": [
+        [
+          "dire-maul",
+          11490
+        ]
+      ],
+      "stats": {
+        "attackPower": 10,
+        "meleeHit": 1.0,
+        "spellHit": 1.0
+      },
+      "dps": 337.4243622245617,
+      "direct": "01323c8cbf96b625471f97192e964a3289fbb87645c40f64e89fc78703bd1ff3",
+      "probe": "01323c8cbf96b625471f97192e964a3289fbb87645c40f64e89fc78703bd1ff3",
+      "observed": "01323c8cbf96b625471f97192e964a3289fbb87645c40f64e89fc78703bd1ff3"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "071e08de268d53f9f80032b0ec440b09e4e1cf6b0cbf573beae53c9fe7bb7fb8",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 243.8100213273204,
+      "direct": "4aec998fc1293bea9bd2e8d80c93ba99cfd31b62fd7e0ca599775d632726bfb9",
+      "probe": "4aec998fc1293bea9bd2e8d80c93ba99cfd31b62fd7e0ca599775d632726bfb9",
+      "observed": "4aec998fc1293bea9bd2e8d80c93ba99cfd31b62fd7e0ca599775d632726bfb9"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273033,
+      "slot": "ranged",
+      "creature": 6,
+      "active": true,
+      "record": "ac1189fc47680c5d32520c25360ab9e3204ad7dbf9a6dec6a218d5014bec66f7",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "stats": {
+        "attackPower": 17
+      },
+      "dps": 336.19019947290644,
+      "direct": "869258d393f8472b6316ddaa4c630cdeb721d5ff5b118695f0faed95e69c6d5e",
+      "probe": "869258d393f8472b6316ddaa4c630cdeb721d5ff5b118695f0faed95e69c6d5e",
+      "observed": "869258d393f8472b6316ddaa4c630cdeb721d5ff5b118695f0faed95e69c6d5e"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "62e0ae154f2f15cf1fb1f50de73313317ab1583ea3b30f78e8958511c6137b50",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 12
+      },
+      "dps": 248.10781156393278,
+      "direct": "9679b152a9e5c6b0340f1f756db771feafdba83c5c667f699c673bc88d860d16",
+      "probe": "9679b152a9e5c6b0340f1f756db771feafdba83c5c667f699c673bc88d860d16",
+      "observed": "9679b152a9e5c6b0340f1f756db771feafdba83c5c667f699c673bc88d860d16"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 302.0268532687936,
+      "direct": "53ec94e906c34c130a2accf91b8622cda7e983b88b11c3b3d9897893dcbc1bdf",
+      "probe": "53ec94e906c34c130a2accf91b8622cda7e983b88b11c3b3d9897893dcbc1bdf",
+      "observed": "53ec94e906c34c130a2accf91b8622cda7e983b88b11c3b3d9897893dcbc1bdf"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276398,
+      "slot": "off_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 309.8870112733099,
+      "direct": "1459564da855878a130c9dfdd7b0bbe7e06b1b89712dec8a66ab1df79e97e12a",
+      "probe": "1459564da855878a130c9dfdd7b0bbe7e06b1b89712dec8a66ab1df79e97e12a",
+      "observed": "1459564da855878a130c9dfdd7b0bbe7e06b1b89712dec8a66ab1df79e97e12a"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 266.1812422441007,
+      "direct": "902e0b2f15e68df8da8f4f252f52c1823b04cb7f1d90adddcd1814ffda62a899",
+      "probe": "902e0b2f15e68df8da8f4f252f52c1823b04cb7f1d90adddcd1814ffda62a899",
+      "observed": "902e0b2f15e68df8da8f4f252f52c1823b04cb7f1d90adddcd1814ffda62a899"
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 276738,
+      "slot": "off_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 307.55016081843416,
+      "direct": "486f637ac8aaebabb216b21f1738eea1ff7e1d595f295df4c5c4f65998e902a2",
+      "probe": "486f637ac8aaebabb216b21f1738eea1ff7e1d595f295df4c5c4f65998e902a2",
+      "observed": "486f637ac8aaebabb216b21f1738eea1ff7e1d595f295df4c5c4f65998e902a2"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    [
+      "druid-balance",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "dec4c93b067752d42e38aa66cbb095d968320ad4bbf1d966a5786182220d4420",
+      "b12400377e8f4f391eb8217fb95813a69edf2c983e24fed8e88a297e14f1fcbb"
+    ],
+    [
+      "hunter-marksmanship",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "f21404e2aff040f7c7297f35870a111c4d9357b7dd02c24b6171e0dc3269f0a7",
+      "1320bff0b953440294f99a8039a38d2ad30a625eef6b4375eb80d6abb13fa27e"
+    ],
+    [
+      "mage-fire",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "5e2edbe2d0c030e458241a2e2969c22d62059aa80be558ce1f5c72ee1ed2e1a0",
+      "2e0cc6808489964f1b38917fe6afd9dce4f529d988eddf436208d40468b620de"
+    ],
+    [
+      "paladin-retribution",
+      273044,
+      "chest",
+      "e5cfdb50da1064e62312afbd9d68a0208daa0107f1ff6f67385492bdc73ad664",
+      "a59622b7c686ee285568ca1bd485a3581956210a483711ec396e6fe37add7a9f",
+      "b11265059888d86b9d2111b9092c0dde7e6400bf970f7cdc408fe13c3c8ea51f"
+    ],
+    [
+      "priest-shadow",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "3ee65e286f41f5ee08526bc396f54e536cb2441642480fb81855bde8bbcc6c02",
+      "18513038ff886d7af979bd80dd877cfd843fedd78554c1ce93ab6fa69e08d3ab"
+    ],
+    [
+      "rogue-combat",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "b48bfd4f14b8b407a6bb8ada17ec8b50999612d4ee9abdaabe53f04742f0bc59",
+      "8a1df989151a9b377eefaf17547b39e7a2aa1ac0b7d53138634cd8b1ba3dac97"
+    ],
+    [
+      "shaman-elemental",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "52506dd78a6de23d9ce51cade137b97d373815ecb662061b68d30ab5833a4d53",
+      "ed1f7035382e6d3eb3e4d850df62f293dc58153d2684b64ecb89761fcc37996b"
+    ],
+    [
+      "warlock-destruction",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "2cca007dcbe9cd7f00cedde2b79bd6c5d96626ef4dfd0dbca332ac068b969ce4",
+      "b258f5422fe68cc72a213571f66dfdcf1593091a7e5a04cf64637e712ddb1af4"
+    ],
+    [
+      "warrior-fury",
+      273044,
+      "chest",
+      "153a750a05c8ac3fd26ab56e1d0df94ef174fa304af782cab719d352dc5dba2a",
+      "99a15161d53b2bb686456ecdc7bf5609f541691b6566351654fc1ca50ce13ca5",
+      "16f5554fb083a88cd661412a72351a2eeecc5e69ab331a6d3bfa0325780cbd29"
+    ],
+    [
+      "warrior-fury-orc-control",
+      9394,
+      "head",
+      "5eea84e2d17070c731e6de361a852cf554f1b340af69155f491e620241fad6bb",
+      "e410d8eafe71517bdf78cf957d13f80f83b7c291284962c0efbe30ec7437ea58",
+      "f19e3320add6676be2166d82e7b678f847d2a46770e80dff18b7b69cf1fc0a70"
+    ]
+  ]
+}

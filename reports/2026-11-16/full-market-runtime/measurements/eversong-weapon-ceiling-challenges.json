@@ -1,0 +1,1153 @@
+{
+  "scope": "Diagnostic attacks on all nine weapon branches. Each candidate keeps other worn item effects and adds the nonnegative marginal maximum per stat for each slot from priced gear vectors. The separately maximized stats and forced-critical hit amounts are synthetic. A measured event schedule does not bound all schedules. Enhancement stat additions were not included.",
+  "baseline": {
+    "mean": 180478.89036971674,
+    "allLandedCrit": 257812.12099618622
+  },
+  "rows": [
+    {
+      "main": 0,
+      "off": 0,
+      "cost": 0,
+      "actual": {
+        "mean": 180478.89036971674,
+        "allLandedCrit": 257812.12099618622
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 222,
+        "mastery_rating": 122,
+        "versatility_rating": 286
+      },
+      "withBoost": {
+        "mean": 215378.14138472942,
+        "allLandedCrit": 291240.8447092335
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          141586,
+          "TRINKET_1"
+        ],
+        [
+          141586,
+          "TRINKET_2"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2",
+        "TRINKET_1",
+        "TRINKET_2"
+      ]
+    },
+    {
+      "main": 0,
+      "off": 260901,
+      "cost": 50000,
+      "actual": {
+        "mean": 156267.2521887468,
+        "allLandedCrit": 224376.98397694205
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 184856.17490735214,
+        "allLandedCrit": 251180.62697228734
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 0,
+      "off": 260902,
+      "cost": 50000,
+      "actual": {
+        "mean": 156259.13172371694,
+        "allLandedCrit": 224365.6056226528
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 184846.61654153047,
+        "allLandedCrit": 251167.96880187467
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 260901,
+      "off": 0,
+      "cost": 50000,
+      "actual": {
+        "mean": 139318.26483126925,
+        "allLandedCrit": 204425.63050844468
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 165660.04688402583,
+        "allLandedCrit": 229024.8284150738
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "cost": 100000,
+      "actual": {
+        "mean": 117898.33883640001,
+        "allLandedCrit": 172888.31980644562
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 138910.8222560453,
+        "allLandedCrit": 192794.89962309375
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "cost": 100000,
+      "actual": {
+        "mean": 117889.97082238957,
+        "allLandedCrit": 172876.3040186527
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 138900.08677973572,
+        "allLandedCrit": 192780.34712001146
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 260902,
+      "off": 0,
+      "cost": 50000,
+      "actual": {
+        "mean": 139293.8787947932,
+        "allLandedCrit": 204390.48170911035
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 165629.6237497171,
+        "allLandedCrit": 228983.30771903013
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "cost": 100000,
+      "actual": {
+        "mean": 117874.90020830481,
+        "allLandedCrit": 172854.49092388965
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 138881.5432002119,
+        "allLandedCrit": 192754.8247024293
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "cost": 100000,
+      "actual": {
+        "mean": 117866.5321942944,
+        "allLandedCrit": 172842.47513609676
+      },
+      "independentlyMaximizedStats": {
+        "strength": 12,
+        "armor": 0,
+        "crit_rating": 343,
+        "haste_rating": 215,
+        "mastery_rating": 122,
+        "versatility_rating": 274
+      },
+      "withBoost": {
+        "mean": 138870.80772390246,
+        "allLandedCrit": 192740.272199347
+      },
+      "unknownOrEffectful": [
+        [
+          20830,
+          "NECK"
+        ],
+        [
+          20831,
+          "NECK"
+        ],
+        [
+          20950,
+          "NECK"
+        ],
+        [
+          20966,
+          "NECK"
+        ],
+        [
+          21755,
+          "NECK"
+        ],
+        [
+          27944,
+          "NECK"
+        ],
+        [
+          30804,
+          "FINGER_1"
+        ],
+        [
+          30804,
+          "FINGER_2"
+        ],
+        [
+          130223,
+          "FINGER_1"
+        ],
+        [
+          130223,
+          "FINGER_2"
+        ],
+        [
+          130224,
+          "FINGER_1"
+        ],
+        [
+          130224,
+          "FINGER_2"
+        ],
+        [
+          130225,
+          "FINGER_1"
+        ],
+        [
+          130225,
+          "FINGER_2"
+        ],
+        [
+          130226,
+          "NECK"
+        ],
+        [
+          130227,
+          "NECK"
+        ],
+        [
+          130228,
+          "NECK"
+        ],
+        [
+          130243,
+          "NECK"
+        ],
+        [
+          136711,
+          "FINGER_1"
+        ],
+        [
+          136711,
+          "FINGER_2"
+        ],
+        [
+          136712,
+          "NECK"
+        ],
+        [
+          173144,
+          "NECK"
+        ],
+        [
+          173145,
+          "NECK"
+        ],
+        [
+          173146,
+          "NECK"
+        ]
+      ],
+      "slots": [
+        "SHOULDER",
+        "NECK",
+        "WAIST",
+        "FINGER_1",
+        "FINGER_2"
+      ]
+    }
+  ]
+}

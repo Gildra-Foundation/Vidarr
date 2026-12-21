@@ -1,0 +1,69 @@
+{
+  "market": "Eversong",
+  "scope": "Retrospective ranking by maximum recorded 100-iteration DPS for one level-81 Fury Warrior, single scenario. Every build in this interval uses the same trinket. Tested on all 480 rows left by the prior exact rule; no new fights. No runtime benchmark, finalist rechecks or enhancement search.",
+  "sourceRows": 500,
+  "afterExactPruning": 480,
+  "eligibleOrdinaryArmorRows": 383,
+  "bypassRows": 97,
+  "distinctEligibleFiveStatTotals": 303,
+  "referenceBestRecordedDps": 20042.958277384565,
+  "numberWithin1PercentOfReference": 6,
+  "method": "Least squares on summed strength, crit, haste, mastery, versatility for purchased waist and wrist. 32 distinct randomly sampled stat totals fitted, 32 other stat totals for calibration. All bypass cases measured. One unmeasured challenger with the highest predicted DPS is measured. Outside the coordinate ranges of fit+calibration always simulate. Else prune only if predicted DPS plus the maximum positive calibration residual (observed DPS + 1.96 SE minus prediction) is below the best lower estimate (observed DPS minus 1.96 SE) among the already measured candidates. The margin is empirical. There is no simultaneous confidence guarantee. All counts include pilots and calibration.",
+  "resamplingSameWindow": {
+    "sims_min_median_max": [
+      169.0,
+      183.0,
+      218.0
+    ],
+    "runs": 100,
+    "topLost": 0,
+    "runsLosingAnyWithin1pct": 0,
+    "medianAbsolutePredictionErrorMean": 53.26821985025447,
+    "worstUnderprediction": 347.540657970967
+  },
+  "oneWaistIdExcludedFromFittingAndCalibration_9x10": {
+    "sims_min_median_max": [
+      171.0,
+      188.0,
+      230.0
+    ],
+    "runs": 90,
+    "topLost": 0,
+    "runsLosingAnyWithin1pct": 0,
+    "medianAbsolutePredictionErrorMean": 53.359770713995324,
+    "worstUnderprediction": 264.2520351514031
+  },
+  "aggressiveAlternativeSame32Plus32And97BypassesTopPredictedK": {
+    "1": {
+      "simulated": 162,
+      "topLost": 9,
+      "runsLosingAnyWithin1pct": 100,
+      "worstDpsRegret": 177.75044538758448
+    },
+    "5": {
+      "simulated": 166,
+      "topLost": 0,
+      "runsLosingAnyWithin1pct": 42,
+      "worstDpsRegret": 0.0
+    },
+    "10": {
+      "simulated": 171,
+      "topLost": 0,
+      "runsLosingAnyWithin1pct": 0,
+      "worstDpsRegret": 0.0
+    }
+  },
+  "unchangedProduction": true,
+  "equippedBaselineFromSameCheckpoint": {
+    "dps": 20123.453199082265,
+    "standardError": 79.15012579080317,
+    "iterations": 100
+  },
+  "medianFittedDpsPerPointRounded": {
+    "strength": 31.7,
+    "crit": 7.6,
+    "haste": 16.6,
+    "mastery": 9.2,
+    "versatility": 8.6
+  }
+}

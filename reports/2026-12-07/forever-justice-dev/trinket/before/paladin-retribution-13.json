@@ -1,0 +1,53 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "50b18ebb1abeb6088267780977bef2bb0f72dd84",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 952.8294027745768,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 11815
+        },
+        "name": "Hand of Justice",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Emperor Dagran Thaurissan",
+            "npcId": 9019,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 964.2456825105082,
+    "gain": 11.416279735931425,
+    "gainPerGold": null,
+    "gainStandardError": 0.8276917810439756
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true
+}

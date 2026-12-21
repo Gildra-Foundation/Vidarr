@@ -1,0 +1,243 @@
+[
+  {
+    "state": "rogue-combat-16-Humanoid",
+    "native": {
+      "targetType": 6,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 336.19019947290644,
+      "gain": 2.8195076201920117,
+      "standardError": 0.005209305653623226,
+      "changes": {
+        "ranged": 273033
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "state": "rogue-combat-16-Dragonkin",
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 334.6975189680989,
+      "gain": 1.326827115384482,
+      "standardError": 0.002451437954646202,
+      "changes": {
+        "ranged": 273033
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "ranged"
+      ]
+    }
+  },
+  {
+    "state": "hunter-marksmanship-16-Humanoid",
+    "native": {
+      "unsupported": true
+    }
+  },
+  {
+    "state": "hunter-marksmanship-16-Dragonkin",
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 252.80665470426268,
+      "gain": -31.99940898647295,
+      "standardError": 0.5523092936409533,
+      "changes": {
+        "ranged": 273033
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "state": "warrior-fury-15-Humanoid",
+    "native": {
+      "targetType": 6,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 207.53818953553818,
+      "dps": 282.4972928552512,
+      "gain": 74.95910331971301,
+      "standardError": 0.9769908482353294,
+      "changes": {
+        "off_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    }
+  },
+  {
+    "state": "warrior-fury-15-Dragonkin",
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 207.53818953553818,
+      "dps": 279.48998495037165,
+      "gain": 71.95179541483348,
+      "standardError": 0.9721734474364343,
+      "changes": {
+        "off_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    }
+  },
+  {
+    "state": "rogue-combat-14-Humanoid",
+    "native": {
+      "targetType": 6,
+      "bonusActive": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 266.1812422441007,
+      "gain": -67.18944960861373,
+      "standardError": 0.7114530806615946,
+      "changes": {
+        "main_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  },
+  {
+    "state": "rogue-combat-14-Dragonkin",
+    "native": {
+      "targetType": 3,
+      "bonusActive": false,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 333.3706918527144,
+      "dps": 263.13961673483044,
+      "gain": -70.23107511788399,
+      "standardError": 0.7094698864453216,
+      "changes": {
+        "main_hand": 276738
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    }
+  }
+]

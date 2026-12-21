@@ -1,0 +1,641 @@
+{
+  "mode": "before",
+  "slot": "SHOULDER",
+  "budgetCopper": 5000000,
+  "character": {
+    "classId": 1,
+    "specId": 72,
+    "level": 90
+  },
+  "sourceHash": "fccfa49a5e6cdacf26358e5211123bbf38ff18cee8973481a3a8216de042d4ab",
+  "marketHash": "16a54978b3f56784bb571b768bfe4bcdbf63b045c89cb47b37bb50a77ec1dc9d",
+  "allMarketLots": 18480,
+  "turns": 21,
+  "counts": {
+    "catalogBatches": 19,
+    "catalogIds": 1876,
+    "detailRequests": 1850,
+    "savedDetails": 1850,
+    "publicDetailGets": 0,
+    "publicSummaryGets": 0,
+    "referenceBatches": 12,
+    "referenceIds": 13,
+    "nativeBatches": 12,
+    "nativeVariants": 29
+  },
+  "timings": {
+    "catalog": 24.109440000000063,
+    "details": 619.7616309999992,
+    "references": 14.463786999999911,
+    "variants": 1653.5936219999996
+  },
+  "elapsedMs": 2850.41205,
+  "coverage": {
+    "affordableLots": 6658,
+    "matchedLots": 6,
+    "itemsTotal": 1876,
+    "itemsScanned": 1876,
+    "itemsDetailed": 1850,
+    "supportedModifierLots": 6589,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 5,
+    "variantsRejected": 11,
+    "referenceItemsVerified": 5,
+    "referenceItemsRejected": 8,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 9,
+    "eligibilityUnverifiedItems": 16,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "optionCount": 6,
+  "optionIds": [
+    "1204329542:SHOULDER:auction:0b804c41cd36da16ef6cb796bf3a0be7",
+    "1208100802:SHOULDER:auction:5b64e4124ad0603d030d619e25f8f5e6",
+    "1208111272:SHOULDER:auction:90cdf611918094925efdd4848269f013",
+    "1208152808:SHOULDER:auction:41304802516ec2d7c4995d54b97b3b8a",
+    "1208617865:SHOULDER:auction:969076c93a90d83ab985708fe9298860",
+    "1208618119:SHOULDER:auction:969076c93a90d83ab985708fe9298860"
+  ],
+  "verifiedReferenceIds": [
+    7918,
+    40950,
+    43865,
+    82904,
+    237924
+  ],
+  "rejectedReferenceIds": [
+    10170,
+    14841,
+    14909,
+    24948,
+    25396,
+    55546,
+    82292,
+    171379
+  ],
+  "missingReferences": [],
+  "missingEntities": [],
+  "options": [
+    {
+      "id": "1204329542:SHOULDER:auction:0b804c41cd36da16ef6cb796bf3a0be7",
+      "auctionId": 1204329542,
+      "quantity": 1,
+      "costCopper": 1500000,
+      "candidate": {
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "itemId": 237924,
+        "name": "Blood-Tempered Pauldrons",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "itemLevel": 204,
+        "quality": 3,
+        "slotType": "SHOULDER",
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "season": {
+          "id": "midnight-season-2",
+          "patch": "12.1",
+          "status": "unknown",
+          "evidence": "auction + expansion"
+        },
+        "source": {
+          "type": "auction",
+          "evidence": "auction"
+        },
+        "constraints": {
+          "uniqueEquipped": false,
+          "crafted": false,
+          "allowableClassMask": "-1",
+          "requiredLevel": 90
+        },
+        "compatibility": {
+          "specId": 72,
+          "method": "specialization",
+          "itemClassId": 4,
+          "itemSubclassId": 4
+        },
+        "provenance": {
+          "buildId": 92,
+          "build": "12.1.0.69587",
+          "buildNumber": 69587,
+          "sourceUrl": "https://wago.tools/db2/ItemSparse/csv?build=12.1.0.69587&locale=enUS",
+          "updatedAt": "2026-11-15T06:37:25.756569+00:00"
+        },
+        "variants": [
+          {
+            "key": "auction:0b804c41cd36da16ef6cb796bf3a0be7",
+            "itemLevel": 204,
+            "contextId": 13,
+            "bonusIds": [
+              12246,
+              12247,
+              12494
+            ],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 3615
+              },
+              {
+                "type": 29,
+                "value": 36
+              },
+              {
+                "type": 30,
+                "value": 49
+              },
+              {
+                "type": 38,
+                "value": 5
+              },
+              {
+                "type": 39,
+                "value": 52357
+              },
+              {
+                "type": 40,
+                "value": 2711
+              },
+              {
+                "type": 42,
+                "value": 64
+              }
+            ],
+            "resolution": {
+              "engine": "SimulationCraft 1210-01 · 18428cd",
+              "requiredLevel": 90,
+              "stats": {
+                "haste_rating": 35,
+                "mastery_rating": 35,
+                "stamina": 611,
+                "strint": 42
+              },
+              "metadataVersion": 2,
+              "enhancements": {
+                "status": "verified",
+                "socketColors": [
+                  0,
+                  0,
+                  0
+                ],
+                "socketCount": 0,
+                "socketBonusId": 0,
+                "requiredProfessionId": 0,
+                "requiredProfessionRank": 0
+              },
+              "effectsVerified": false,
+              "effects": []
+            }
+          }
+        ],
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "variantKey": "auction:0b804c41cd36da16ef6cb796bf3a0be7"
+    },
+    {
+      "id": "1208152808:SHOULDER:auction:41304802516ec2d7c4995d54b97b3b8a",
+      "auctionId": 1208152808,
+      "quantity": 1,
+      "costCopper": 2837200,
+      "candidate": {
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "itemId": 82904,
+        "name": "Ghost-Forged Shoulders",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "itemLevel": 15,
+        "quality": 2,
+        "slotType": "SHOULDER",
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "season": {
+          "id": "midnight-season-2",
+          "patch": "12.1",
+          "status": "unknown",
+          "evidence": "auction + expansion"
+        },
+        "source": {
+          "type": "auction",
+          "evidence": "auction"
+        },
+        "constraints": {
+          "uniqueEquipped": false,
+          "crafted": false,
+          "allowableClassMask": "-1",
+          "requiredLevel": 32
+        },
+        "compatibility": {
+          "specId": 72,
+          "method": "specialization",
+          "itemClassId": 4,
+          "itemSubclassId": 4
+        },
+        "provenance": {
+          "buildId": 92,
+          "build": "12.1.0.69587",
+          "buildNumber": 69587,
+          "sourceUrl": "https://wago.tools/db2/ItemSparse/csv?build=12.1.0.69587&locale=enUS",
+          "updatedAt": "2026-11-15T06:37:25.756569+00:00"
+        },
+        "variants": [
+          {
+            "key": "auction:41304802516ec2d7c4995d54b97b3b8a",
+            "itemLevel": 15,
+            "contextId": 0,
+            "bonusIds": [
+              1686
+            ],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 860
+              }
+            ],
+            "resolution": {
+              "engine": "SimulationCraft 1210-01 · 18428cd",
+              "requiredLevel": 32,
+              "stats": {
+                "crit_rating": 3,
+                "mastery_rating": 3,
+                "stamina": 5,
+                "strint": 3
+              },
+              "metadataVersion": 2,
+              "enhancements": {
+                "status": "verified",
+                "socketColors": [
+                  0,
+                  0,
+                  0
+                ],
+                "socketCount": 0,
+                "socketBonusId": 0,
+                "requiredProfessionId": 0,
+                "requiredProfessionRank": 0
+              },
+              "effectsVerified": false,
+              "effects": []
+            }
+          }
+        ],
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "variantKey": "auction:41304802516ec2d7c4995d54b97b3b8a"
+    },
+    {
+      "id": "1208100802:SHOULDER:auction:5b64e4124ad0603d030d619e25f8f5e6",
+      "auctionId": 1208100802,
+      "quantity": 1,
+      "costCopper": 4572800,
+      "candidate": {
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "itemId": 43865,
+        "name": "Brilliant Saronite Pauldrons",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "itemLevel": 14,
+        "quality": 3,
+        "slotType": "SHOULDER",
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "season": {
+          "id": "midnight-season-2",
+          "patch": "12.1",
+          "status": "unknown",
+          "evidence": "auction + expansion"
+        },
+        "source": {
+          "type": "auction",
+          "evidence": "auction"
+        },
+        "constraints": {
+          "uniqueEquipped": false,
+          "crafted": false,
+          "allowableClassMask": "-1",
+          "requiredLevel": 29
+        },
+        "compatibility": {
+          "specId": 72,
+          "method": "specialization",
+          "itemClassId": 4,
+          "itemSubclassId": 4
+        },
+        "provenance": {
+          "buildId": 92,
+          "build": "12.1.0.69587",
+          "buildNumber": 69587,
+          "sourceUrl": "https://wago.tools/db2/ItemSparse/csv?build=12.1.0.69587&locale=enUS",
+          "updatedAt": "2026-11-15T06:37:25.756569+00:00"
+        },
+        "variants": [
+          {
+            "key": "auction:5b64e4124ad0603d030d619e25f8f5e6",
+            "itemLevel": 14,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1734
+              }
+            ],
+            "resolution": {
+              "engine": "SimulationCraft 1210-01 · 18428cd",
+              "requiredLevel": 29,
+              "stats": {
+                "stamina": 4,
+                "strint": 4,
+                "versatility_rating": 3
+              },
+              "metadataVersion": 2,
+              "enhancements": {
+                "status": "verified",
+                "socketColors": [
+                  0,
+                  0,
+                  0
+                ],
+                "socketCount": 0,
+                "socketBonusId": 0,
+                "requiredProfessionId": 0,
+                "requiredProfessionRank": 0
+              },
+              "effectsVerified": false,
+              "effects": []
+            }
+          }
+        ],
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "variantKey": "auction:5b64e4124ad0603d030d619e25f8f5e6"
+    },
+    {
+      "id": "1208617865:SHOULDER:auction:969076c93a90d83ab985708fe9298860",
+      "auctionId": 1208617865,
+      "quantity": 1,
+      "costCopper": 1357300,
+      "candidate": {
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "itemId": 40950,
+        "name": "Spiked Cobalt Shoulders",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "itemLevel": 14,
+        "quality": 2,
+        "slotType": "SHOULDER",
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "season": {
+          "id": "midnight-season-2",
+          "patch": "12.1",
+          "status": "unknown",
+          "evidence": "auction + expansion"
+        },
+        "source": {
+          "type": "auction",
+          "evidence": "auction"
+        },
+        "constraints": {
+          "uniqueEquipped": false,
+          "crafted": false,
+          "allowableClassMask": "-1",
+          "requiredLevel": 28
+        },
+        "compatibility": {
+          "specId": 72,
+          "method": "specialization",
+          "itemClassId": 4,
+          "itemSubclassId": 4
+        },
+        "provenance": {
+          "buildId": 92,
+          "build": "12.1.0.69587",
+          "buildNumber": 69587,
+          "sourceUrl": "https://wago.tools/db2/ItemSparse/csv?build=12.1.0.69587&locale=enUS",
+          "updatedAt": "2026-11-15T06:37:25.756569+00:00"
+        },
+        "variants": [
+          {
+            "key": "auction:969076c93a90d83ab985708fe9298860",
+            "itemLevel": 14,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1701
+              }
+            ],
+            "resolution": {
+              "engine": "SimulationCraft 1210-01 · 18428cd",
+              "requiredLevel": 28,
+              "stats": {
+                "crit_rating": 5,
+                "haste_rating": 2,
+                "strint": 4
+              },
+              "metadataVersion": 2,
+              "enhancements": {
+                "status": "verified",
+                "socketColors": [
+                  0,
+                  0,
+                  0
+                ],
+                "socketCount": 0,
+                "socketBonusId": 0,
+                "requiredProfessionId": 0,
+                "requiredProfessionRank": 0
+              },
+              "effectsVerified": false,
+              "effects": []
+            }
+          }
+        ],
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "variantKey": "auction:969076c93a90d83ab985708fe9298860"
+    },
+    {
+      "id": "1208618119:SHOULDER:auction:969076c93a90d83ab985708fe9298860",
+      "auctionId": 1208618119,
+      "quantity": 1,
+      "costCopper": 1357300,
+      "candidate": {
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "itemId": 40950,
+        "name": "Spiked Cobalt Shoulders",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "itemLevel": 14,
+        "quality": 2,
+        "slotType": "SHOULDER",
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "season": {
+          "id": "midnight-season-2",
+          "patch": "12.1",
+          "status": "unknown",
+          "evidence": "auction + expansion"
+        },
+        "source": {
+          "type": "auction",
+          "evidence": "auction"
+        },
+        "constraints": {
+          "uniqueEquipped": false,
+          "crafted": false,
+          "allowableClassMask": "-1",
+          "requiredLevel": 28
+        },
+        "compatibility": {
+          "specId": 72,
+          "method": "specialization",
+          "itemClassId": 4,
+          "itemSubclassId": 4
+        },
+        "provenance": {
+          "buildId": 92,
+          "build": "12.1.0.69587",
+          "buildNumber": 69587,
+          "sourceUrl": "https://wago.tools/db2/ItemSparse/csv?build=12.1.0.69587&locale=enUS",
+          "updatedAt": "2026-11-15T06:37:25.756569+00:00"
+        },
+        "variants": [
+          {
+            "key": "auction:969076c93a90d83ab985708fe9298860",
+            "itemLevel": 14,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1701
+              }
+            ],
+            "resolution": {
+              "engine": "SimulationCraft 1210-01 · 18428cd",
+              "requiredLevel": 28,
+              "stats": {
+                "crit_rating": 5,
+                "haste_rating": 2,
+                "strint": 4
+              },
+              "metadataVersion": 2,
+              "enhancements": {
+                "status": "verified",
+                "socketColors": [
+                  0,
+                  0,
+                  0
+                ],
+                "socketCount": 0,
+                "socketBonusId": 0,
+                "requiredProfessionId": 0,
+                "requiredProfessionRank": 0
+              },
+              "effectsVerified": false,
+              "effects": []
+            }
+          }
+        ],
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "variantKey": "auction:969076c93a90d83ab985708fe9298860"
+    },
+    {
+      "id": "1208111272:SHOULDER:auction:90cdf611918094925efdd4848269f013",
+      "auctionId": 1208111272,
+      "quantity": 1,
+      "costCopper": 2002400,
+      "candidate": {
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "itemId": 7918,
+        "name": "Heavy Mithril Shoulder",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "itemLevel": 13,
+        "quality": 2,
+        "slotType": "SHOULDER",
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "season": {
+          "id": "midnight-season-2",
+          "patch": "12.1",
+          "status": "unknown",
+          "evidence": "auction + expansion"
+        },
+        "source": {
+          "type": "auction",
+          "evidence": "auction"
+        },
+        "constraints": {
+          "uniqueEquipped": false,
+          "crafted": false,
+          "allowableClassMask": "-1",
+          "requiredLevel": 17
+        },
+        "compatibility": {
+          "specId": 72,
+          "method": "specialization",
+          "itemClassId": 4,
+          "itemSubclassId": 4
+        },
+        "provenance": {
+          "buildId": 92,
+          "build": "12.1.0.69587",
+          "buildNumber": 69587,
+          "sourceUrl": "https://wago.tools/db2/ItemSparse/csv?build=12.1.0.69587&locale=enUS",
+          "updatedAt": "2026-11-15T06:37:25.756569+00:00"
+        },
+        "variants": [
+          {
+            "key": "auction:90cdf611918094925efdd4848269f013",
+            "itemLevel": 13,
+            "contextId": 0,
+            "bonusIds": [],
+            "modifiers": [
+              {
+                "type": 28,
+                "value": 1418
+              }
+            ],
+            "resolution": {
+              "engine": "SimulationCraft 1210-01 · 18428cd",
+              "requiredLevel": 17,
+              "stats": {
+                "crit_rating": 3,
+                "stamina": 4
+              },
+              "metadataVersion": 2,
+              "enhancements": {
+                "status": "verified",
+                "socketColors": [
+                  0,
+                  0,
+                  0
+                ],
+                "socketCount": 0,
+                "socketBonusId": 0,
+                "requiredProfessionId": 0,
+                "requiredProfessionRank": 0
+              },
+              "effectsVerified": false,
+              "effects": []
+            }
+          }
+        ],
+        "eligible": true,
+        "rejectionReasons": []
+      },
+      "variantKey": "auction:90cdf611918094925efdd4848269f013"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "method": "Matched each action subtotal at the native stats_t::datacollection_end addition in order, then the normal per-iteration player DPS division and ordered sample variance. Thirteen legal weapon controls per seed. Ambiguous action contributions fail closed. Comparison against every recorded independent native fight in the published staff domain.",
+  "engine": "18428cd",
+  "evidence": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-factor-domain.2bP9COtG",
+  "limits": "Validated with a fixed actor and other gear. A positive proof of native effect, identity, time and damage-read invariance across family is still needed before a general product rule.",
+  "precision": {
+    "100": {
+      "anchors": 13,
+      "subtotals": 68,
+      "dependentOnMain": 22,
+      "dependentOnOff": 10,
+      "changingOnBothAcrossProbes": [],
+      "changingOnBothInSameIteration": 0,
+      "nativeBitsInEveryAnchor": true,
+      "ambiguousReceipts": 0,
+      "verifiedRawSamples": 28116,
+      "wrongSamples": 0,
+      "wrongMeans": 0,
+      "wrongSE": 0,
+      "exactReceipts": 284,
+      "examples": []
+    },
+    "750": {
+      "anchors": 13,
+      "subtotals": 68,
+      "dependentOnMain": 22,
+      "dependentOnOff": 10,
+      "changingOnBothAcrossProbes": [],
+      "changingOnBothInSameIteration": 0,
+      "nativeBitsInEveryAnchor": true,
+      "ambiguousReceipts": 0,
+      "verifiedRawSamples": 46438,
+      "wrongSamples": 0,
+      "wrongMeans": 0,
+      "wrongSE": 0,
+      "exactReceipts": 62,
+      "examples": []
+    }
+  },
+  "independentStockMid2Fury": {
+    "seed": 19791119,
+    "raw": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-factor-domain.2bP9COtG/stock",
+    "results": {
+      "100": {
+        "anchors": 13,
+        "subtotals": 71,
+        "dependentOnMain": 22,
+        "dependentOnOff": 10,
+        "changingOnBothAcrossProbes": [],
+        "changingOnBothInSameIteration": 0,
+        "nativeBitsInEveryAnchor": true,
+        "ambiguousReceipts": 0,
+        "verifiedRawSamples": 4851,
+        "wrongSamples": 0,
+        "wrongMeans": 0,
+        "wrongSE": 0,
+        "exactReceipts": 49,
+        "examples": []
+      },
+      "750": {
+        "anchors": 5,
+        "subtotals": 71,
+        "dependentOnMain": 22,
+        "dependentOnOff": 10,
+        "changingOnBothAcrossProbes": [],
+        "changingOnBothInSameIteration": 0,
+        "nativeBitsInEveryAnchor": true,
+        "ambiguousReceipts": 0,
+        "verifiedRawSamples": 6741,
+        "wrongSamples": 0,
+        "wrongMeans": 0,
+        "wrongSE": 0,
+        "exactReceipts": 9,
+        "examples": []
+      }
+    }
+  },
+  "explicitInteractionControl": {
+    "experiment": "Stock Fury native APL with one extra wait conditional on simultaneously equipping the two designated real weapon IDs during the first five seconds. All four receipts legal. Tests the soundness of assuming a mixed cell follows row/column controls. It is a diagnostic control, not the site default.",
+    "raw": "full-market-runtime/private-replay/requested-slot-product/weapon-factor-domain.2bP9COtG/selector-control",
+    "outcomes": [
+      {
+        "n": 100,
+        "anchorTracesIdentical": true,
+        "combinedTraceMatches": false,
+        "expectedMean": 185752.2619127192,
+        "actualMean": 177707.08781318757,
+        "maxSampleError": 28343.43926226275,
+        "differentSamples": 99
+      },
+      {
+        "n": 750,
+        "anchorTracesIdentical": true,
+        "combinedTraceMatches": false,
+        "expectedMean": 184848.3720004409,
+        "actualMean": 177785.2369902151,
+        "maxSampleError": 34843.60968106595,
+        "differentSamples": 749
+      }
+    ]
+  },
+  "definednessControl": {
+    "setup": "Pinned native item decode first, then Valgrind Memcheck taint on one hand at a time (weapon DPS, damage and min/max). Fixed current Fury profile, seed 31459, three iterations including native warm-up. Both actual research marking code and raw results are in the evidence directory.",
+    "groups": {
+      "control": {
+        "memcheckContexts": 0,
+        "loopContexts": 0,
+        "loopReaders": {},
+        "scoredActionsWithDefinednessPropagation": [],
+        "logDigests": {
+          "branches.xml": "97ae3ea51f6aca0f01a1aa121be686501181aa604cb0e17b5c656da0c93b2c14",
+          "influence": "96945d0e095383860e797dc7b9de7a5c455f34d07cab663714e59125f7f2b9dd",
+          "events": "bb4d3d2762fc8c1f093fbb808a8b7545578d754fc83867950e375c1f1faeebb4",
+          "result.json": "026d7e3f77fcea88a558753a8f18cab5bf2d09ab4364cc5bb7984587d15c6b11"
+        }
+      },
+      "mainHand": {
+        "memcheckContexts": 964,
+        "loopContexts": 67,
+        "loopReaders": {
+          "action_t::calculate_direct_amount(action_state_t*) const": 20,
+          "action_t::assess_damage(result_amount_type, action_state_t*)": 14,
+          "(anonymous namespace)::enemy_t::health_percentage() const": 10,
+          "round": 9,
+          "player_t::do_damage(action_state_t*)": 4,
+          "std::_Function_handler<assessor::command (result_amount_type, action_state_t*), player_t::init_assessors()::{lambda(result_amount_type, action_state_t*)#5}>::_M_invoke(std::_Any_data const&, result_amount_type&&, action_state_t*&&)": 4,
+          "player_t::time_to_percent(double) const": 4,
+          "player_t::assess_damage(school_e, result_amount_type, action_state_t*)": 2
+        },
+        "scoredActionsWithDefinednessPropagation": [
+          "auto_attack_mh",
+          "bladestorm_mh",
+          "bloodbath",
+          "bloodbath_bladestorm_unhinged",
+          "bloodbath_dot",
+          "bloodthirst",
+          "bloodthirst_bladestorm_unhinged",
+          "charge_impact",
+          "crushing_blow_mh",
+          "deep_wounds",
+          "execute_mainhand",
+          "gushing_wound",
+          "odyns_fury_mh",
+          "raging_blow_mh",
+          "rampage2",
+          "rampage4",
+          "reap_the_storm_execute",
+          "rend_dot",
+          "slayers_strike",
+          "storm_bolt",
+          "whirlwind_mh_first",
+          "whirlwind_mh_others"
+        ],
+        "logDigests": {
+          "branches.xml": "7edaff67aa1664cc4004497f7533bd67c7cb83a7fe2c37ed216db926a64e8137",
+          "influence": "b08887956e7aea46b3cc7a56a7b931ef1cd37e25f04a5d26b805ee7cc1575502",
+          "events": "bb4d3d2762fc8c1f093fbb808a8b7545578d754fc83867950e375c1f1faeebb4",
+          "result.json": "577c813d1e0155cbd588da871beb9850234e79a2b94370a43ba56373a1d0be0a"
+        }
+      },
+      "offHand": {
+        "memcheckContexts": 881,
+        "loopContexts": 43,
+        "loopReaders": {
+          "action_t::calculate_direct_amount(action_state_t*) const": 15,
+          "(anonymous namespace)::enemy_t::health_percentage() const": 10,
+          "round": 6,
+          "action_t::assess_damage(result_amount_type, action_state_t*)": 3,
+          "player_t::do_damage(action_state_t*)": 2,
+          "player_t::resource_loss(resource_e, double, gain_t*, action_t*)": 2,
+          "player_t::time_to_percent(double) const": 2,
+          "player_t::assess_damage(school_e, result_amount_type, action_state_t*)": 1,
+          "player_t::target_mitigation(school_e, result_amount_type, action_state_t*)": 1,
+          "std::_Function_handler<assessor::command (result_amount_type, action_state_t*), player_t::init_assessors()::{lambda(result_amount_type, action_state_t*)#5}>::_M_invoke(std::_Any_data const&, result_amount_type&&, action_state_t*&&)": 1
+        },
+        "scoredActionsWithDefinednessPropagation": [
+          "auto_attack_oh",
+          "bladestorm_oh",
+          "crushing_blow_oh",
+          "execute_offhand",
+          "odyns_fury_oh",
+          "raging_blow_oh",
+          "rampage1",
+          "rampage3",
+          "whirlwind_oh_first",
+          "whirlwind_oh_others"
+        ],
+        "logDigests": {
+          "branches.xml": "5b983733c1216c083ba40c2b1a25d40c9465b276efad80b55b6192422f368dba",
+          "influence": "1f7f126cbe653daf6aaeb28b20c7e868689601602e6c527b9449f50a18085139",
+          "events": "bb4d3d2762fc8c1f093fbb808a8b7545578d754fc83867950e375c1f1faeebb4",
+          "result.json": "7b7f9b1fc8a124a0a675f3e330dc39b0c617d6266e189fa666070bb28eb1b119"
+        }
+      }
+    },
+    "interpretation": "Disjoint propagated subtotal names confirm the two numerical dependency lists for the exercised run. Conditional jumps, rounding and time-to-percent reads remain in the fight loop; a numerical replay is insufficient to prove that unobserved weapon pairs follow the same decisions."
+  }
+}

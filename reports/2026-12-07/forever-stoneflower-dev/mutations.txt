@@ -1,0 +1,21 @@
+REJECT complete ('cases', 'druid', 'winner') Changed evidence: complete.json
+REJECT primary ('rows', 0, 'scores') Changed evidence: primary.json
+REJECT table ('rows', 0, 'losses') Changed evidence: table.json
+REJECT preview ('hunter', 'native', 'iterations') Changed evidence: preview.json
+REJECT primary ('rows', 2, 'bonusDelta') Changed evidence: primary.json
+REJECT table ('rows', 0, 'starts') Changed evidence: table.json
+REJECT table ('rows', 1, 'armor') Changed evidence: table.json
+REJECT before/druid ('revision',) Changed evidence: druid.json
+REJECT preview ('priest', 'gain') Changed evidence: preview.json
+REJECT replay ('druid', 'native', 'gain') Different replay
+REJECT after/druid ('bestDps', 'changes', 0, 'oldItem', 'id') Different search domain or ranking
+REJECT after/druid ('native', 'unmodeledHealthPer5') Different search domain or ranking
+REJECT after/priest ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Different search domain or ranking
+REJECT after/hunter ('scored',) Different search domain or ranking
+REJECT after/shaman ('slots', 0) Different search domain or ranking
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-stoneflower-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-stoneflower-dev (0, 'rows', 1, 'overflow') Bad UI evidence
+REJECT ui/forever-stoneflower-dev (0, 'rows', 0, 'utilityNote') Missing health warning
+REJECT ui/forever-stoneflower-dev (1, 'rows', 2, 'clipped') Bad UI evidence
+REJECT ui/forever-stoneflower-dev (1, 'rows', 1, 'profileCaveat') Missing health warning

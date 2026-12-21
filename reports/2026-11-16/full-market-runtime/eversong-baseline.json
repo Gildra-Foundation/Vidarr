@@ -1,0 +1,116 @@
+{
+  "coverage": [
+    {
+      "file": "market-v2-equipment/equipment.cold.json",
+      "directlyIdentifiedReceipts": 42,
+      "own": 1,
+      "explicitSingles": 41,
+      "displayedComparedLots": 615,
+      "fractionOfDefinedSubset": 1.5470775704693833e-08
+    },
+    {
+      "file": "market-v2-enhanced/enhanced.cold.json",
+      "directlyIdentifiedReceipts": 30,
+      "own": 1,
+      "explicitSingles": 29,
+      "displayedComparedLots": 556,
+      "fractionOfDefinedSubset": 1.1050554074781309e-08
+    }
+  ],
+  "checkpointSha256": "68fd1e6279fbfd9d92669c44991c9bf3ae13c027ad587f01c6d3025e35292f56",
+  "poolSha256": "6b230b8fb5d83c7db043d7f60638904e7ab7c3c3b1dc05e33be1595a7d8ad99d",
+  "realm": "eversong",
+  "spec": 72,
+  "level": 81,
+  "loadoutSha256": "3d32a1b253c3a5577e6fef31a7e5dfa026fc3a64a1ecf65ba76bef6edd3a3334",
+  "talentsSha256": "ea0e0091ffee293b1bcdcb1021b475222368fcd9441df1b91300ff10f5e5b311",
+  "encounter": {
+    "fightLengthSeconds": 120,
+    "targets": 1
+  },
+  "scenario": "single-target",
+  "budget": 100000000,
+  "selectedSlots": [
+    "HEAD",
+    "NECK",
+    "SHOULDER",
+    "BACK",
+    "CHEST",
+    "WRIST",
+    "HANDS",
+    "WAIST",
+    "LEGS",
+    "FEET",
+    "FINGER_1",
+    "FINGER_2",
+    "TRINKET_1",
+    "TRINKET_2",
+    "MAIN_HAND",
+    "OFF_HAND"
+  ],
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "options": 1783,
+  "axes": [
+    {
+      "slot": "HEAD",
+      "distinctItemIds": 9,
+      "highestCostCopper": 9002600
+    },
+    {
+      "slot": "SHOULDER",
+      "distinctItemIds": 6,
+      "highestCostCopper": 6579800
+    },
+    {
+      "slot": "BACK",
+      "distinctItemIds": 17,
+      "highestCostCopper": 10354800
+    },
+    {
+      "slot": "CHEST",
+      "distinctItemIds": 14,
+      "highestCostCopper": 9387700
+    },
+    {
+      "slot": "WRIST",
+      "distinctItemIds": 18,
+      "highestCostCopper": 10518400
+    },
+    {
+      "slot": "HANDS",
+      "distinctItemIds": 11,
+      "highestCostCopper": 10535800
+    },
+    {
+      "slot": "WAIST",
+      "distinctItemIds": 8,
+      "highestCostCopper": 10451200
+    },
+    {
+      "slot": "LEGS",
+      "distinctItemIds": 9,
+      "highestCostCopper": 8768300
+    },
+    {
+      "slot": "FEET",
+      "distinctItemIds": 6,
+      "highestCostCopper": 6121900
+    }
+  ],
+  "maximumCost": 81720500,
+  "affordableDistinctArmorLoadouts": "2714796000",
+  "distinctNativeStatTotalsLowerBound": {
+    "slots": [
+      "HEAD",
+      "SHOULDER",
+      "BACK",
+      "CHEST",
+      "WRIST",
+      "HANDS"
+    ],
+    "minimum": 2044468,
+    "minimumDifferentStrengthCritHasteMasteryVersatilityTotals": 664091,
+    "counts": "Different projected native stat sums across six affordable equipment slots. Distinct sums do not prove distinct DPS or a universal minimum number of battles."
+  },
+  "method": "Independent ordinary armor slots, one lot per distinct non-equipped item ID per slot, or keep current gear. Each lot costs at most one ninth of the budget; all other slots remain equipped. Cardinality is a feasible subset, not measured battles or a universal algorithmic lower bound."
+}

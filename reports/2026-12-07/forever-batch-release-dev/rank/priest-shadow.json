@@ -1,0 +1,17 @@
+{
+  "spec": "priest-shadow",
+  "base": "dc019e6e4c394b82537ee297343b0759567fedd60ea1bcdd1748e9eaa7298482",
+  "baseline": 810.2928646503314,
+  "rows": [
+    {
+      "id": 273044,
+      "dps": 816.680943044332,
+      "sha": "f477abf11f7d3e0725a7beee7b67b34e3f8dfa1e817719915a96dec6bafdff55",
+      "dpsPerUnit": 6.388078394000662,
+      "standardError": 0.11217246126782082,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [],
+  "winner": 273044
+}

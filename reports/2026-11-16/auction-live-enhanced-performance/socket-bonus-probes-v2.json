@@ -1,0 +1,1405 @@
+{
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "rows": [
+    {
+      "offer": {
+        "auctionId": 1206745522,
+        "itemId": 121006,
+        "buyoutCopper": 35005800,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          1682,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 45
+          },
+          {
+            "type": 28,
+            "value": 498
+          }
+        ]
+      },
+      "publicName": "Rhut'van Pauldrons",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/4?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Plate",
+        "id": 4
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121006,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 9
+          },
+          {
+            "type": "STRENGTH",
+            "value": 9
+          },
+          {
+            "type": "STAMINA",
+            "value": 14
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:8907c11b2e1ad0e77af46bb0ec8950eb",
+        "itemId": 121006,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:691b533d360285cb148647daf699468f",
+        "itemId": 121006,
+        "itemLevel": 40,
+        "requiredLevel": 40,
+        "inventoryType": 3,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "crit_rating": 4,
+          "stamina": 10,
+          "strint": 6,
+          "versatility_rating": 9
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1206737746,
+        "itemId": 121184,
+        "buyoutCopper": 4006000,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          43,
+          1690,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 45
+          },
+          {
+            "type": 28,
+            "value": 332
+          }
+        ]
+      },
+      "publicName": "Smolderhide Britches",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121184,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 12
+          },
+          {
+            "type": "AGILITY",
+            "value": 12
+          },
+          {
+            "type": "STAMINA",
+            "value": 18
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:60dd3ed277ddf4d9b90339a58f400767",
+        "itemId": 121184,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 7,
+        "itemClassId": 4,
+        "itemSubclassId": 2,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:b003eeb3923e83bf174fc1fe628f1559",
+        "itemId": 121184,
+        "itemLevel": 40,
+        "requiredLevel": 40,
+        "inventoryType": 7,
+        "itemClassId": 4,
+        "itemSubclassId": 2,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 8,
+          "crit_rating": 12,
+          "haste_rating": 5,
+          "stamina": 13
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1206824117,
+        "itemId": 258942,
+        "buyoutCopper": 60000000,
+        "quantity": 1,
+        "contextId": 134,
+        "bonusIds": [
+          6652,
+          13663,
+          13695,
+          13901
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 3321
+          }
+        ]
+      },
+      "publicName": "Tarnished Dawnlit Commander's Greatbelt",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/4?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Plate",
+        "id": 4
+      },
+      "referenceVerified": true,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 258942,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            13663
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 7
+          },
+          {
+            "type": "STRENGTH",
+            "value": 7
+          },
+          {
+            "type": "STAMINA",
+            "value": 10
+          },
+          {
+            "type": "CRIT_RATING",
+            "value": 7
+          },
+          {
+            "type": "HASTE_RATING",
+            "value": 6
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:6014625e3386134f753ef8048090a513",
+        "itemId": 258942,
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "crit_rating": 7,
+          "haste_rating": 6,
+          "stamina": 10,
+          "strint": 7
+        }
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:f8eaa06290c916b9bb383aca3f62db99",
+        "itemId": 258942,
+        "itemLevel": 260,
+        "requiredLevel": 90,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "quality": 3,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "crit_rating": 55,
+          "haste_rating": 51,
+          "stamina": 1226,
+          "strint": 71
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1206840886,
+        "itemId": 258934,
+        "buyoutCopper": 9800000,
+        "quantity": 1,
+        "contextId": 134,
+        "bonusIds": [
+          6652,
+          13663,
+          13695,
+          13901
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 3321
+          }
+        ]
+      },
+      "publicName": "Tarnished Dawnlit Sentinel's Girdle",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Mail",
+        "id": 3
+      },
+      "referenceVerified": true,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 258934,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            13663
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 7
+          },
+          {
+            "type": "AGILITY",
+            "value": 7
+          },
+          {
+            "type": "STAMINA",
+            "value": 10
+          },
+          {
+            "type": "CRIT_RATING",
+            "value": 6
+          },
+          {
+            "type": "HASTE_RATING",
+            "value": 7
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:ee9053f6b01a51a8c37bf318394ffea6",
+        "itemId": 258934,
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 7,
+          "crit_rating": 6,
+          "haste_rating": 7,
+          "stamina": 10
+        }
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:19ab093a6e277539cfe621ecbddef105",
+        "itemId": 258934,
+        "itemLevel": 260,
+        "requiredLevel": 90,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 3,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 71,
+          "crit_rating": 51,
+          "haste_rating": 55,
+          "stamina": 1226
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1207694540,
+        "itemId": 258931,
+        "buyoutCopper": 11100000,
+        "quantity": 1,
+        "contextId": 134,
+        "bonusIds": [
+          6652,
+          13663,
+          13695,
+          13901
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 6257
+          }
+        ]
+      },
+      "publicName": "Tarnished Dawnlit Sentinel's Cover",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Mail",
+        "id": 3
+      },
+      "referenceVerified": true,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 258931,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            13663
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 9
+          },
+          {
+            "type": "AGILITY",
+            "value": 9
+          },
+          {
+            "type": "STAMINA",
+            "value": 14
+          },
+          {
+            "type": "HASTE_RATING",
+            "value": 10
+          },
+          {
+            "type": "VERSATILITY",
+            "value": 8
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:cbbcdf808df40917211ef1a7a2d4ea15",
+        "itemId": 258931,
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "inventoryType": 1,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 9,
+          "haste_rating": 10,
+          "stamina": 14,
+          "versatility_rating": 8
+        }
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:66b5f95920df057d32c9b407780a5850",
+        "itemId": 258931,
+        "itemLevel": 260,
+        "requiredLevel": 90,
+        "inventoryType": 1,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 3,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 95,
+          "haste_rating": 80,
+          "stamina": 1634,
+          "versatility_rating": 61
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1207931400,
+        "itemId": 121043,
+        "buyoutCopper": 2287400,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          1699,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 2949
+          }
+        ]
+      },
+      "publicName": "Faronaar Chain Greaves",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Mail",
+        "id": 3
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121043,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 9
+          },
+          {
+            "type": "AGILITY",
+            "value": 9
+          },
+          {
+            "type": "STAMINA",
+            "value": 14
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:496f29c87e2f0bfda93615579426fac8",
+        "itemId": 121043,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 8,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:3c89dedc783a145375736ef776e53f77",
+        "itemId": 121043,
+        "itemLevel": 74,
+        "requiredLevel": 40,
+        "inventoryType": 8,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 13,
+          "haste_rating": 14,
+          "mastery_rating": 11,
+          "stamina": 19
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1208213803,
+        "itemId": 121221,
+        "buyoutCopper": 1004900,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          1706,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 621
+          }
+        ]
+      },
+      "publicName": "Jandvik Breastplate",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/4?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Plate",
+        "id": 4
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121221,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 12
+          },
+          {
+            "type": "STRENGTH",
+            "value": 12
+          },
+          {
+            "type": "STAMINA",
+            "value": 18
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:81ef48327d6bbc9d3fb1c6f71befc49d",
+        "itemId": 121221,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 5,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:bf1d3bfd7496e0e9ab9687a3d4e4e6df",
+        "itemId": 121221,
+        "itemLevel": 40,
+        "requiredLevel": 40,
+        "inventoryType": 5,
+        "itemClassId": 4,
+        "itemSubclassId": 4,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "haste_rating": 10,
+          "stamina": 13,
+          "strint": 8,
+          "versatility_rating": 7
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1208379058,
+        "itemId": 258934,
+        "buyoutCopper": 20406500,
+        "quantity": 1,
+        "contextId": 25,
+        "bonusIds": [
+          6652,
+          12817,
+          13663,
+          13695
+        ],
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 5381
+          }
+        ]
+      },
+      "publicName": "Tarnished Dawnlit Sentinel's Girdle",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Mail",
+        "id": 3
+      },
+      "referenceVerified": true,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 258934,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            13663
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 7
+          },
+          {
+            "type": "AGILITY",
+            "value": 7
+          },
+          {
+            "type": "STAMINA",
+            "value": 10
+          },
+          {
+            "type": "CRIT_RATING",
+            "value": 6
+          },
+          {
+            "type": "HASTE_RATING",
+            "value": 7
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:ee9053f6b01a51a8c37bf318394ffea6",
+        "itemId": 258934,
+        "itemLevel": 44,
+        "requiredLevel": 90,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 7,
+          "crit_rating": 6,
+          "haste_rating": 7,
+          "stamina": 10
+        }
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:ef9a48dd1284dd212415d4ba7f247684",
+        "itemId": 258934,
+        "itemLevel": 266,
+        "requiredLevel": 90,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 3,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 75,
+          "crit_rating": 52,
+          "haste_rating": 57,
+          "stamina": 1325
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1208381228,
+        "itemId": 121152,
+        "buyoutCopper": 40000600,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          1686,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 485
+          }
+        ]
+      },
+      "publicName": "Valdisdall Gauntlets",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Mail",
+        "id": 3
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121152,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 9
+          },
+          {
+            "type": "AGILITY",
+            "value": 9
+          },
+          {
+            "type": "STAMINA",
+            "value": 14
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:7e04834d1319c6c878df56b9f1cbdbde",
+        "itemId": 121152,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 10,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:c458eb8851c6e9ecf31f1afb7eae1f66",
+        "itemId": 121152,
+        "itemLevel": 40,
+        "requiredLevel": 40,
+        "inventoryType": 10,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 6,
+          "crit_rating": 6,
+          "mastery_rating": 6,
+          "stamina": 10
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1208429638,
+        "itemId": 141586,
+        "buyoutCopper": 100000000,
+        "quantity": 1,
+        "contextId": 26,
+        "bonusIds": [
+          1472,
+          1808,
+          3336,
+          3431,
+          5855
+        ],
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 2949
+          }
+        ]
+      },
+      "publicName": "Marfisi's Giant Censer",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/0?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Miscellaneous",
+        "id": 0
+      },
+      "referenceVerified": true,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 141586,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [],
+          "modifiers": []
+        },
+        "itemLevel": 17,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "STRENGTH",
+            "value": 5
+          }
+        ],
+        "effects": [
+          "Equip: Your attacks have a chance to increase your critical strike damage by 1.0% for 10 sec."
+        ],
+        "effectsVerified": true
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:c75c182a85756d85ce467df47f7296ab",
+        "itemId": 141586,
+        "itemLevel": 17,
+        "requiredLevel": 40,
+        "inventoryType": 12,
+        "itemClassId": 4,
+        "itemSubclassId": 0,
+        "quality": 4,
+        "uniqueEquipped": true,
+        "setId": 0,
+        "stats": {
+          "strength": 5
+        }
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:058fc8638f423ec58bb0c7e2976efef6",
+        "itemId": 141586,
+        "itemLevel": 19,
+        "requiredLevel": 40,
+        "inventoryType": 12,
+        "itemClassId": 4,
+        "itemSubclassId": 0,
+        "quality": 4,
+        "uniqueEquipped": true,
+        "setId": 0,
+        "stats": {
+          "strength": 6
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1208817907,
+        "itemId": 121024,
+        "buyoutCopper": 153400,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          43,
+          1713,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 29
+          },
+          {
+            "type": 28,
+            "value": 2949
+          }
+        ]
+      },
+      "publicName": "Llothien Waistband",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/2?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Leather",
+        "id": 2
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121024,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 9
+          },
+          {
+            "type": "AGILITY",
+            "value": 9
+          },
+          {
+            "type": "STAMINA",
+            "value": 14
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:6c27b8427e0f8290ab57c8c81d951559",
+        "itemId": 121024,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 2,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:24570712cdb94b782c795863900a6114",
+        "itemId": 121024,
+        "itemLevel": 24,
+        "requiredLevel": 40,
+        "inventoryType": 6,
+        "itemClassId": 4,
+        "itemSubclassId": 2,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 5,
+          "mastery_rating": 6,
+          "stamina": 8,
+          "versatility_rating": 4
+        },
+        "error": "item_variant_unverified"
+      }
+    },
+    {
+      "offer": {
+        "auctionId": 1209044302,
+        "itemId": 121045,
+        "buyoutCopper": 2094100,
+        "quantity": 1,
+        "contextId": 0,
+        "bonusIds": [
+          43,
+          1694,
+          1808,
+          6654
+        ],
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 2949
+          }
+        ]
+      },
+      "publicName": "Faronaar Chain Legguards",
+      "publicSubclass": {
+        "key": {
+          "href": "https://eu.api.blizzard.com/data/wow/item-class/4/item-subclass/3?namespace=static-12.1.5_70077-eu"
+        },
+        "name": "Mail",
+        "id": 3
+      },
+      "referenceVerified": false,
+      "reference": {
+        "offer": {
+          "auctionId": 0,
+          "itemId": 121045,
+          "buyoutCopper": 0,
+          "quantity": 1,
+          "contextId": 0,
+          "bonusIds": [
+            6654
+          ],
+          "modifiers": []
+        },
+        "itemLevel": 59,
+        "requiredLevel": 40,
+        "stats": [
+          {
+            "type": "INTELLECT",
+            "value": 12
+          },
+          {
+            "type": "AGILITY",
+            "value": 12
+          },
+          {
+            "type": "STAMINA",
+            "value": 18
+          }
+        ],
+        "effects": [],
+        "effectsVerified": false
+      },
+      "referenceNative": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "verified",
+          "socketColors": [
+            0,
+            0,
+            0
+          ],
+          "socketCount": 0,
+          "socketBonusId": 0,
+          "requiredProfessionId": 0,
+          "requiredProfessionRank": 0
+        },
+        "key": "auction:9b89b9b4b578a2cb3113a8e16c7dde0b",
+        "itemId": 121045,
+        "itemLevel": 1,
+        "requiredLevel": 40,
+        "inventoryType": 7,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {}
+      },
+      "native": {
+        "metadataVersion": 2,
+        "enhancements": {
+          "status": "unknown"
+        },
+        "key": "auction:6898fec90b7d4ce0c90f5b52bdb4c37c",
+        "itemId": 121045,
+        "itemLevel": 74,
+        "requiredLevel": 40,
+        "inventoryType": 7,
+        "itemClassId": 4,
+        "itemSubclassId": 3,
+        "quality": 2,
+        "uniqueEquipped": false,
+        "setId": 0,
+        "stats": {
+          "agiint": 17,
+          "crit_rating": 14,
+          "haste_rating": 19,
+          "stamina": 25
+        },
+        "error": "item_variant_unverified"
+      }
+    }
+  ]
+}

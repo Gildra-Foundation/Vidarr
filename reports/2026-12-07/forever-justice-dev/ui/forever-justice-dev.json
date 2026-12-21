@@ -1,0 +1,1237 @@
+[
+  {
+    "spec": "warrior-fury",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "291,84 → 298,33 DPS · Δ 6,49 ± 1,07",
+        "primaryError": "± 0,9",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421,75",
+            "421,75"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "291,84 → 298,33 DPS · Δ 6,49 ± 1,07",
+        "primaryError": "± 0,9",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421,75",
+            "421,75"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "291.84 → 298.33 DPS · Δ 6.49 ± 1.07",
+        "primaryError": "± 0.9",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421.75",
+            "421.75"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "291.84 → 298.33 DPS · Δ 6.49 ± 1.07",
+        "primaryError": "± 0.9",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421.75",
+            "421.75"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+    "mode": "full",
+    "slots": [
+      12
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 415.73800920324766,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket1",
+          "item": {
+            "id": 11815
+          },
+          "name": "Hand of Justice",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 421.75318990284364,
+      "gain": 6.015180699595987,
+      "gainPerGold": null,
+      "gainStandardError": 0.8985036126515932
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 291.83821381595686,
+      "dps": 298.33144554753784,
+      "gain": 6.493231731580965,
+      "standardError": 1.070164519895015,
+      "changes": {
+        "trinket1": 11815
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket1"
+      ]
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "326,07 → 329,2 DPS · Δ 3,13 ± 0,81",
+        "primaryError": "± 0,34",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "335,45",
+            "335,45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "326,07 → 329,2 DPS · Δ 3,13 ± 0,81",
+        "primaryError": "± 0,34",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Разбойник, бой · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "335,45",
+            "335,45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "326.07 → 329.2 DPS · Δ 3.13 ± 0.81",
+        "primaryError": "± 0.34",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "335.45",
+            "335.45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "326.07 → 329.2 DPS · Δ 3.13 ± 0.81",
+        "primaryError": "± 0.34",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Combat rogue · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "335.45",
+            "335.45"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+    "mode": "full",
+    "slots": [
+      12
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 330.8148096519731,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket1",
+          "item": {
+            "id": 11815
+          },
+          "name": "Hand of Justice",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 335.4502823696835,
+      "gain": 4.6354727177104,
+      "gainPerGold": null,
+      "gainStandardError": 0.34493396559796624
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "rogue-combat",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 326.071971321382,
+      "dps": 329.20371565394646,
+      "gain": 3.1317443325644083,
+      "standardError": 0.8054086700354288,
+      "changes": {
+        "trinket1": 11815
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "trinket1"
+      ]
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "paladin-retribution",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "706,5 → 706,77 DPS · Δ 0,27 ± 2,6",
+        "primaryError": "± 0,83",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Паладин, воздаяние · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "964,25",
+            "964,25"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "706,5 → 706,77 DPS · Δ 0,27 ± 2,6",
+        "primaryError": "± 0,83",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Паладин, воздаяние · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "964,25",
+            "964,25"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "706.5 → 706.77 DPS · Δ 0.27 ± 2.6",
+        "primaryError": "± 0.83",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Retribution paladin · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "964.25",
+            "964.25"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "706.5 → 706.77 DPS · Δ 0.27 ± 2.6",
+        "primaryError": "± 0.83",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Retribution paladin · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "964.25",
+            "964.25"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+    "mode": "full",
+    "slots": [
+      13
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 952.8294027745768,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket2",
+          "item": {
+            "id": 11815
+          },
+          "name": "Hand of Justice",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 964.2456825105082,
+      "gain": 11.416279735931425,
+      "gainPerGold": null,
+      "gainStandardError": 0.8276917810439756
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 706.4993811062193,
+      "dps": 706.7693819917521,
+      "gain": 0.2700008855327848,
+      "standardError": 2.603197273639511,
+      "changes": {
+        "trinket2": 11815
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40,
+          "rangedCrit": 6,
+          "rangedAttackPower": 100
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40,
+          "rangedCrit": 6,
+          "rangedAttackPower": 100
+        }
+      },
+      "emptySlots": [
+        "trinket2"
+      ]
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "warrior-fury",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "291,84 → 298,33 DPS · Δ 6,49 ± 1,07",
+        "primaryError": "± 0,84",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421,58",
+            "421,58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "291,84 → 298,33 DPS · Δ 6,49 ± 1,07",
+        "primaryError": "± 0,84",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421,58",
+            "421,58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "291.84 → 298.33 DPS · Δ 6.49 ± 1.07",
+        "primaryError": "± 0.84",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421.58",
+            "421.58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "291.84 → 298.33 DPS · Δ 6.49 ± 1.07",
+        "primaryError": "± 0.84",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "421.58",
+            "421.58"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+    "mode": "full",
+    "slots": [
+      13
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 415.14469479542953,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket2",
+          "item": {
+            "id": 11815
+          },
+          "name": "Hand of Justice",
+          "oldItem": {
+            "id": 273298
+          },
+          "oldName": "Lookie's Spyglass",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 421.58175257734325,
+      "gain": 6.4370577819137225,
+      "gainPerGold": null,
+      "gainStandardError": 0.8431359218212491
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 291.83821381595686,
+      "dps": 298.33144554753784,
+      "gain": 6.493231731580965,
+      "standardError": 1.070164519895015,
+      "changes": {
+        "trinket2": 11815
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "paladin-retribution",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "706,5 → 706,77 DPS · Δ 0,27 ± 2,6",
+        "primaryError": "± 0,87",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Паладин, воздаяние · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "960,35",
+            "960,35"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "706,5 → 706,77 DPS · Δ 0,27 ± 2,6",
+        "primaryError": "± 0,87",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Паладин, воздаяние · 120 с · 750 боёв",
+        "bosses": [
+          "Император Дагран Тауриссан"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "960,35",
+            "960,35"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "706.5 → 706.77 DPS · Δ 0.27 ± 2.6",
+        "primaryError": "± 0.87",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Retribution paladin · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "960.35",
+            "960.35"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "706.5 → 706.77 DPS · Δ 0.27 ± 2.6",
+        "primaryError": "± 0.87",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Retribution paladin · 120 s · 750 fights",
+        "bosses": [
+          "Emperor Dagran Thaurissan"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "960.35",
+            "960.35"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "6f0030e3ecb6dde84c4107c6cbc6ebc8079ab179",
+    "mode": "full",
+    "slots": [
+      12
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 948.3443999766699,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket1",
+          "item": {
+            "id": 11815
+          },
+          "name": "Hand of Justice",
+          "oldItem": {
+            "id": 274615
+          },
+          "oldName": "Heart of the Primeval",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Emperor Dagran Thaurissan",
+              "npcId": 9019,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 960.3544267221299,
+      "gain": 12.010026745459982,
+      "gainPerGold": null,
+      "gainStandardError": 0.8697819425221764
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 706.4993811062193,
+      "dps": 706.7693819917521,
+      "gain": 0.2700008855327848,
+      "standardError": 2.603197273639511,
+      "changes": {
+        "trinket1": 11815
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40,
+          "frostResistance": 18,
+          "rangedCrit": 6,
+          "rangedAttackPower": 100
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40,
+          "rangedCrit": 6,
+          "rangedAttackPower": 100
+        }
+      },
+      "emptySlots": []
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  }
+]

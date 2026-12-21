@@ -1,0 +1,16 @@
+{
+  "group": "tankAlternatives",
+  "passedOriginal": true,
+  "rejected": [
+    "changed direct DTPS",
+    "changed ranking",
+    "wrong slot",
+    "unsafe swap recommended",
+    "missing magic check",
+    "lost alternative",
+    "wrong engine",
+    "concealed deaths",
+    "altered margin",
+    "extra run"
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "rows": [
+    {
+      "spec": "mage-fire",
+      "id": 10766,
+      "race": "Human",
+      "item": "b6d8bb0cb4f1a0db46a6f9ff6dd4cbbb4b13cfef3ab3004ec687c45c57507530",
+      "row": "0f71f572c49714a591c16c77abf789aa803ded87fee56238423a565ecd516616",
+      "trial": "5f7807e968213b3a9ff63c6261726afede42d77e76c85efd1f4c53c80d208ab9",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "fcef31fc21303325dc924bba2cc709cc222acf1ee7a0a275d11b2207ba6697dd"
+      },
+      "direct": "b6d13ddd4caf5eb6af923f5f7b4084093e93b5b7302af6a742c807243f3da0cc",
+      "probe": "b6d13ddd4caf5eb6af923f5f7b4084093e93b5b7302af6a742c807243f3da0cc",
+      "passive": "b6d13ddd4caf5eb6af923f5f7b4084093e93b5b7302af6a742c807243f3da0cc"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 10836,
+      "race": "Human",
+      "item": "f23c99200488413b7cdd73552d77b88909904e395fce9924ee8c6781fc0e6257",
+      "row": "fe73017911a36b60a97f0dd00233c2f03c097a2a7a589e3113e813d935573e57",
+      "trial": "1800c2522e88adeb8b8cfe97a94b428546611957548e14810cf7533c51282e53",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "b64053fb5722e0e0bc398a5f3b17255a72fdd39e0bebcaf81e7db976514a442b"
+      },
+      "direct": "990f8957ab10d6a589da2ee0b4ccc7c5f9d7b1cb166735db75f7fce86be4f2fb",
+      "probe": "990f8957ab10d6a589da2ee0b4ccc7c5f9d7b1cb166735db75f7fce86be4f2fb",
+      "passive": "990f8957ab10d6a589da2ee0b4ccc7c5f9d7b1cb166735db75f7fce86be4f2fb"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 11748,
+      "race": "Human",
+      "item": "6e8e62668a1d1321daba99b166eaf08d93e6e6c0a8ce56d3379f80369452f2b9",
+      "row": "8e0442f0c1ffee594e692609c61929b0c242145f881c1b69bb18f4056a9ceef0",
+      "trial": "1927079468ff1bb89c871c31f94186d7db3ff8df58bf8b3428a696a9301f2214",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "3f8da634e8bdaade1f08ebc2b514e0d1815ca843ee7c438269ee64024daa4f07"
+      },
+      "direct": "4b8160b38043bf1c19e13ea074067b7ba3b40a3ade88057e84b615d6b8f8f16f",
+      "probe": "4b8160b38043bf1c19e13ea074067b7ba3b40a3ade88057e84b615d6b8f8f16f",
+      "passive": "4b8160b38043bf1c19e13ea074067b7ba3b40a3ade88057e84b615d6b8f8f16f"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 13938,
+      "race": "Human",
+      "item": "f98a6ae1290e942262b44856ccd96a37d349a5ab5ad2ac0f12f6a20097de90fa",
+      "row": "aaddc0b36ffa18069ecd407ce359e59870a6d8a06385e66538768e85895965d7",
+      "trial": "ad5e003f4fef1aa76fd690493529b71abea927b281a3dfaa42235b491a48adc9",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "c9ea79cb8e9b82f3009bb4213b46e538887309a51bcfe3be67d532508544c333"
+      },
+      "direct": "bdd56f17b32c45993c454e9ea64a29014fe6e6429f77eb9a891710d54dee57f4",
+      "probe": "bdd56f17b32c45993c454e9ea64a29014fe6e6429f77eb9a891710d54dee57f4",
+      "passive": "bdd56f17b32c45993c454e9ea64a29014fe6e6429f77eb9a891710d54dee57f4"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 17745,
+      "race": "Human",
+      "item": "b42c77b89d542de228cd59267a7e25311be2c8ebe63ebbf82fadafec16b41f7f",
+      "row": "9406dbc3c7033eebcff292a1c68698576e89d1bbfb981f0e69ea5c30a1787dc6",
+      "trial": "68ac9d236d7521e82e995950c60414e66947c4ff87ca56daac7f666701785a03",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "0ef471034b3dbc40386918f2747808cca05d15181d9be550d7f207e2210f2acd"
+      },
+      "direct": "d50233775f56f35f8207d036eac6ecec5de950c411219669a0f93eb7c6dc472a",
+      "probe": "d50233775f56f35f8207d036eac6ecec5de950c411219669a0f93eb7c6dc472a",
+      "passive": "d50233775f56f35f8207d036eac6ecec5de950c411219669a0f93eb7c6dc472a"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 18301,
+      "race": "Human",
+      "item": "64ab93347ab294094a9168e65f5086a68a2caa45a162edd413ad83719e400a47",
+      "row": "66fbc5d45767104a16c4250122ee7dbc50a5495332029c0485b423b14e7ffb74",
+      "trial": "8f68efdff14f077995ca7aa4396a3dacd873a1b6b6f90af473443a569e34dfc5",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "b8f3e4c6b6f34bdd6770b63ace2569273b7c5b498e8dd26714518ac23ed6659f"
+      },
+      "direct": "dea5205603b17c8cc6c12d3cbf56b5a94f6501a81eb5f5cf20105e91d3f65bf7",
+      "probe": "dea5205603b17c8cc6c12d3cbf56b5a94f6501a81eb5f5cf20105e91d3f65bf7",
+      "passive": "dea5205603b17c8cc6c12d3cbf56b5a94f6501a81eb5f5cf20105e91d3f65bf7"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 22254,
+      "race": "Human",
+      "item": "564c4265a801d423b3cdf8584428b12b14658582a13578145506b5c84bd303c3",
+      "row": "4cd162cdc96b7999dc71cd0a1a1a0a2b81c4c7f5434489b057977afb8a9c4da7",
+      "trial": "5f4a0618a6913e3f60014671d633d1c6b7d490c6064f55f417c838be5e36ab93",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "e7e5bf6b00e52175098bdc1cf38f933241e9cde3e577da2bcac73d0b2471ba25"
+      },
+      "direct": "07239c2e22c15799ce5d5a1e95fbe4fc7abafd8cfc4cdc65518450fa41c9705a",
+      "probe": "07239c2e22c15799ce5d5a1e95fbe4fc7abafd8cfc4cdc65518450fa41c9705a",
+      "passive": "07239c2e22c15799ce5d5a1e95fbe4fc7abafd8cfc4cdc65518450fa41c9705a"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 22408,
+      "race": "Human",
+      "item": "803714da6145142e94f7c65d441b0f7046ddccdc2d04840f9d8aa0e53e5db046",
+      "row": "774806f29aa0ce4dbd71dd02fba4313d0c15d72934e06b0c2542cdf63f68b36d",
+      "trial": "9a2c4c38e27076fa8c4a114ad430dce08c0b7f0dad931841f99e82f7bc8cf890",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "3f481ddbca66fd5400315d9e9d28a44c6938fc0f76f30fe7e761d0c1aac19873"
+      },
+      "direct": "787501d0b25295c5ae959b9a35deb054a9cfd3189dcf1423b21ac052a18be5c4",
+      "probe": "787501d0b25295c5ae959b9a35deb054a9cfd3189dcf1423b21ac052a18be5c4",
+      "passive": "787501d0b25295c5ae959b9a35deb054a9cfd3189dcf1423b21ac052a18be5c4"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 273043,
+      "race": "Human",
+      "item": "7487722e09f5da650a2ea3465b60d029b8f819ae8a91881551bde138b2e6755f",
+      "row": "c540985c05d70317a682145d022da1e5653b8a92949dc799cb181fff4b975fd5",
+      "trial": "53df6574f046b2dadba5f63c433c75bad1e962ba5a4147587c637ab246795df7",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "cebaf61c602ec73ebbea307e15e88730f2b7a74d2f1338b6ff04830a28e57c96"
+      },
+      "direct": "407822cb0932849e9d6396ae5d7205a8325d84acb05aecca910dd23abca0200a",
+      "probe": "407822cb0932849e9d6396ae5d7205a8325d84acb05aecca910dd23abca0200a",
+      "passive": "407822cb0932849e9d6396ae5d7205a8325d84acb05aecca910dd23abca0200a"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 276735,
+      "race": "Human",
+      "item": "b03ce7e6e1cbe1bdafee761996333604fcbaff43c8e598ffa2fbe7dc4a1ebb9f",
+      "row": "a68d397a727197544ce7716c4126755f66bacd6652385ec9a460afb01a2c41e3",
+      "trial": "7854a4bf0421b493be7c391f9c172f82f96eb3775326deb588b9eca92ff539d0",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "592090c576a83b7994b5637999c09a38fe77c720191b1b4020101f901dc9e7ea"
+      },
+      "direct": "725d75182e761ddc5178ce22dadbeb51eef8e826038a3586e687f160455606c9",
+      "probe": "725d75182e761ddc5178ce22dadbeb51eef8e826038a3586e687f160455606c9",
+      "passive": "725d75182e761ddc5178ce22dadbeb51eef8e826038a3586e687f160455606c9"
+    },
+    {
+      "spec": "mage-fire",
+      "id": 280031,
+      "race": "Human",
+      "item": "1228cf5c09dc228e22e6f8f3dd0e8402b39921737b51eae668b8693468cf00d3",
+      "row": "11834ba08120127aad15da6aa606da3dcfd55aecea8005c647f40a93bfb18f08",
+      "trial": "9e3502f02458eb3de44dae9f17041ec85d6382e67a69aad8c8f87ec94f346d33",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "14b15a1edcfa288e65bc05992a08a3aec6fd0953d19152b51b932cf09678c4ba"
+      },
+      "direct": "2a7c29351ae1dc92f7ca6922f15a32366cfa2707c31e676f72ef71c42875830a",
+      "probe": "2a7c29351ae1dc92f7ca6922f15a32366cfa2707c31e676f72ef71c42875830a",
+      "passive": "2a7c29351ae1dc92f7ca6922f15a32366cfa2707c31e676f72ef71c42875830a"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 10766,
+      "race": "Human",
+      "item": "b6d8bb0cb4f1a0db46a6f9ff6dd4cbbb4b13cfef3ab3004ec687c45c57507530",
+      "row": "0f71f572c49714a591c16c77abf789aa803ded87fee56238423a565ecd516616",
+      "trial": "cff614807c8a8b675959dcddcf0e75a20ef44222da06728b6dc91b0f19360191",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "e27fdd3f2f6ae251b2809beddfef73579d9aa541816adaf1b63240ec26ff5a9a"
+      },
+      "direct": "869fc7a1be501c125adcbe1253e78cb5bca66c57b341b538db90845d1b640085",
+      "probe": "869fc7a1be501c125adcbe1253e78cb5bca66c57b341b538db90845d1b640085",
+      "passive": "869fc7a1be501c125adcbe1253e78cb5bca66c57b341b538db90845d1b640085"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 10836,
+      "race": "Human",
+      "item": "f23c99200488413b7cdd73552d77b88909904e395fce9924ee8c6781fc0e6257",
+      "row": "fe73017911a36b60a97f0dd00233c2f03c097a2a7a589e3113e813d935573e57",
+      "trial": "ce1c3f4d0fea50ff563e1ae73c81478026a1dd66fe815d51c9edeae0ee0e753b",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "aa65804777063a1450b0740020e0f12b1c97223428aa9bfaea39818115b95b89"
+      },
+      "direct": "5190df5514bd89abb210ea90561db8e119a94fda008cc6b71fa2cbcec5f80fbb",
+      "probe": "5190df5514bd89abb210ea90561db8e119a94fda008cc6b71fa2cbcec5f80fbb",
+      "passive": "5190df5514bd89abb210ea90561db8e119a94fda008cc6b71fa2cbcec5f80fbb"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 11748,
+      "race": "Human",
+      "item": "6e8e62668a1d1321daba99b166eaf08d93e6e6c0a8ce56d3379f80369452f2b9",
+      "row": "8e0442f0c1ffee594e692609c61929b0c242145f881c1b69bb18f4056a9ceef0",
+      "trial": "696ca1b3869ca6724f0155d0ea4da0dcbc3685d5881c0c24d3781e33d617ffc0",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "57f0847ede9f6cbabe37b0f57977ab764186d337fe53a4417b91209250e12987"
+      },
+      "direct": "d2eaf4124af4aa58d61591b685efe0c445904c1b03fe3d47a66c5dc5c175ebbe",
+      "probe": "d2eaf4124af4aa58d61591b685efe0c445904c1b03fe3d47a66c5dc5c175ebbe",
+      "passive": "d2eaf4124af4aa58d61591b685efe0c445904c1b03fe3d47a66c5dc5c175ebbe"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 13938,
+      "race": "Human",
+      "item": "f98a6ae1290e942262b44856ccd96a37d349a5ab5ad2ac0f12f6a20097de90fa",
+      "row": "aaddc0b36ffa18069ecd407ce359e59870a6d8a06385e66538768e85895965d7",
+      "trial": "33cf8056eec0dcf15d18d5855daa5ef31d5d9f24d27570d887caeaae5b48fedb",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "587b4f424494d78a2b40aaaeed23eb7daa79a0b5a2e193ccff3e9de031e98488"
+      },
+      "direct": "6922a71d70e0977bd2a89ec3f0912bae27e88ed86233d9e068f68034b915c0b1",
+      "probe": "6922a71d70e0977bd2a89ec3f0912bae27e88ed86233d9e068f68034b915c0b1",
+      "passive": "6922a71d70e0977bd2a89ec3f0912bae27e88ed86233d9e068f68034b915c0b1"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 17745,
+      "race": "Human",
+      "item": "b42c77b89d542de228cd59267a7e25311be2c8ebe63ebbf82fadafec16b41f7f",
+      "row": "9406dbc3c7033eebcff292a1c68698576e89d1bbfb981f0e69ea5c30a1787dc6",
+      "trial": "8f04c346f5c75081ecdef019bf2234fcf3d51f3386f6284fd595b1c0627e1238",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "a8de10e607021102c816a599f1078fd996e8ec97c02c9111f02030a2f9830b64"
+      },
+      "direct": "31d298bebba018ea01c557cb6d71fdb6b3511fdf60bd10c33c8f8b38e7b98612",
+      "probe": "31d298bebba018ea01c557cb6d71fdb6b3511fdf60bd10c33c8f8b38e7b98612",
+      "passive": "31d298bebba018ea01c557cb6d71fdb6b3511fdf60bd10c33c8f8b38e7b98612"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 18301,
+      "race": "Human",
+      "item": "64ab93347ab294094a9168e65f5086a68a2caa45a162edd413ad83719e400a47",
+      "row": "66fbc5d45767104a16c4250122ee7dbc50a5495332029c0485b423b14e7ffb74",
+      "trial": "fd7bbefcd461669e9bbed94fc9f608dff768e00f4134fca88018fd6af5d0a17f",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "0cfe32bde80cf8d2b50470aa425e83ba9e066196739d720c7ecfd5a61396a6f5"
+      },
+      "direct": "190125df33c4633e375a4c12ce10d2d623fb1bd89955e82b4dd878ca73f540c6",
+      "probe": "190125df33c4633e375a4c12ce10d2d623fb1bd89955e82b4dd878ca73f540c6",
+      "passive": "190125df33c4633e375a4c12ce10d2d623fb1bd89955e82b4dd878ca73f540c6"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 22254,
+      "race": "Human",
+      "item": "564c4265a801d423b3cdf8584428b12b14658582a13578145506b5c84bd303c3",
+      "row": "4cd162cdc96b7999dc71cd0a1a1a0a2b81c4c7f5434489b057977afb8a9c4da7",
+      "trial": "8e6e61c40ef5b9258dfb6111a7e247e219867f68e243cb7de442f8507b53bbb7",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "a46917c908f140ba0dac4b8f97eb77a383ce5b08a3dc952aa76e70054a711aec"
+      },
+      "direct": "6eea06c6679bb74be97b17b1b02a5ef6ae3c909432c6b8f2b829247135deb45f",
+      "probe": "6eea06c6679bb74be97b17b1b02a5ef6ae3c909432c6b8f2b829247135deb45f",
+      "passive": "6eea06c6679bb74be97b17b1b02a5ef6ae3c909432c6b8f2b829247135deb45f"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 22408,
+      "race": "Human",
+      "item": "803714da6145142e94f7c65d441b0f7046ddccdc2d04840f9d8aa0e53e5db046",
+      "row": "774806f29aa0ce4dbd71dd02fba4313d0c15d72934e06b0c2542cdf63f68b36d",
+      "trial": "2861f3b7c4c8f46a6400bd9448e17e5004538d57fd320663917caecd873b53f9",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "3ebf12fe86ece51d2d2fac379e89bfb18b87b40966da9545f3d8a6237bbadbc2"
+      },
+      "direct": "8c0e0ddb518fbc4a777a7d2515ad8abaf37fa875815a1dc702b809c972f5308a",
+      "probe": "8c0e0ddb518fbc4a777a7d2515ad8abaf37fa875815a1dc702b809c972f5308a",
+      "passive": "8c0e0ddb518fbc4a777a7d2515ad8abaf37fa875815a1dc702b809c972f5308a"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 273043,
+      "race": "Human",
+      "item": "7487722e09f5da650a2ea3465b60d029b8f819ae8a91881551bde138b2e6755f",
+      "row": "c540985c05d70317a682145d022da1e5653b8a92949dc799cb181fff4b975fd5",
+      "trial": "02eaaa7aa36288e450b9e9b4203e46c51f8c27c02f182858acf82aea0e80b0fc",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "462858dbc9249dd1c0188c898fe92fe7c7aba8418ea2a02ac2b20c916a338eef"
+      },
+      "direct": "fee6379b08492afe31fd26d58b1cf0ce7b756c770d9f59b43edce340100a402e",
+      "probe": "fee6379b08492afe31fd26d58b1cf0ce7b756c770d9f59b43edce340100a402e",
+      "passive": "fee6379b08492afe31fd26d58b1cf0ce7b756c770d9f59b43edce340100a402e"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 276735,
+      "race": "Human",
+      "item": "b03ce7e6e1cbe1bdafee761996333604fcbaff43c8e598ffa2fbe7dc4a1ebb9f",
+      "row": "a68d397a727197544ce7716c4126755f66bacd6652385ec9a460afb01a2c41e3",
+      "trial": "8be430ebdd89c8e810c977ac157a70e5845ad0d097f6068f5c780503da1b4414",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "01666c09a81619218ff7baf8642a780f810c429e994a350119ac70c979b5e65e"
+      },
+      "direct": "51b41fdb02456a5370f447b2a8fa58b3e1d008a3fa872b92ce32ccb7110e42d0",
+      "probe": "51b41fdb02456a5370f447b2a8fa58b3e1d008a3fa872b92ce32ccb7110e42d0",
+      "passive": "51b41fdb02456a5370f447b2a8fa58b3e1d008a3fa872b92ce32ccb7110e42d0"
+    },
+    {
+      "spec": "priest-shadow",
+      "id": 280031,
+      "race": "Human",
+      "item": "1228cf5c09dc228e22e6f8f3dd0e8402b39921737b51eae668b8693468cf00d3",
+      "row": "11834ba08120127aad15da6aa606da3dcfd55aecea8005c647f40a93bfb18f08",
+      "trial": "bd7404ec24b7e1c51d6333ce9b7a73f4ad9ab1adc3b24e04d815b90baa74c002",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "06ef8e9a56ef5429fa7fa7b87a654f608bd116199f2bf841ce295f8c1612f33b"
+      },
+      "direct": "60c688f1e32c474c1c333f2a865e1926e9b57d58ba047f33256fc9d3e8f8c4e4",
+      "probe": "60c688f1e32c474c1c333f2a865e1926e9b57d58ba047f33256fc9d3e8f8c4e4",
+      "passive": "60c688f1e32c474c1c333f2a865e1926e9b57d58ba047f33256fc9d3e8f8c4e4"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 10766,
+      "race": "Human",
+      "item": "b6d8bb0cb4f1a0db46a6f9ff6dd4cbbb4b13cfef3ab3004ec687c45c57507530",
+      "row": "0f71f572c49714a591c16c77abf789aa803ded87fee56238423a565ecd516616",
+      "trial": "6ffd51ee3ec3f6329c86148e3aac1e6603d83cb33d232bf9e532075eaf7c1a51",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "5114d9ac45a7e377eff5066bbb2a091955405c33e4e56eaa22ff1d9abf754281"
+      },
+      "direct": "bbb2dff46533cff29fb7f8fdc3f0612a94f22521bb0546d16ee2dcb66ca0ab0f",
+      "probe": "bbb2dff46533cff29fb7f8fdc3f0612a94f22521bb0546d16ee2dcb66ca0ab0f",
+      "passive": "bbb2dff46533cff29fb7f8fdc3f0612a94f22521bb0546d16ee2dcb66ca0ab0f"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 10836,
+      "race": "Human",
+      "item": "f23c99200488413b7cdd73552d77b88909904e395fce9924ee8c6781fc0e6257",
+      "row": "fe73017911a36b60a97f0dd00233c2f03c097a2a7a589e3113e813d935573e57",
+      "trial": "6af3c24e6baa43a60e72ef7ee0467d617b7a251648f80c429631a2c693c2245e",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "e2aec9bbc4b79d2287272ec76a334b25c417c0180b10b8fe0c0609e260c94d9c"
+      },
+      "direct": "5487f60621e87b29e1fe742dfd43545c7524643e383d9bc9092252773f7f4dcd",
+      "probe": "5487f60621e87b29e1fe742dfd43545c7524643e383d9bc9092252773f7f4dcd",
+      "passive": "5487f60621e87b29e1fe742dfd43545c7524643e383d9bc9092252773f7f4dcd"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 11748,
+      "race": "Human",
+      "item": "6e8e62668a1d1321daba99b166eaf08d93e6e6c0a8ce56d3379f80369452f2b9",
+      "row": "8e0442f0c1ffee594e692609c61929b0c242145f881c1b69bb18f4056a9ceef0",
+      "trial": "d1d117d600409cf18c386f795a97e3f00c3443474e45bd3da47d831e05df9dca",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "7530491f1d0762f8d0bb706866d8d0e0eabf0a888929e7c6a012f67472c18831"
+      },
+      "direct": "225148b06ea36bd71499b7233d7994b9d1cb4bfaa2a7fd71d29875c5b654c8e9",
+      "probe": "225148b06ea36bd71499b7233d7994b9d1cb4bfaa2a7fd71d29875c5b654c8e9",
+      "passive": "225148b06ea36bd71499b7233d7994b9d1cb4bfaa2a7fd71d29875c5b654c8e9"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 13938,
+      "race": "Human",
+      "item": "f98a6ae1290e942262b44856ccd96a37d349a5ab5ad2ac0f12f6a20097de90fa",
+      "row": "aaddc0b36ffa18069ecd407ce359e59870a6d8a06385e66538768e85895965d7",
+      "trial": "77142a39e5913af38e67600da52998d9ab13f1c8d3383e285c61c1b97abad9f1",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "d20e9da4cf75f6133ef2c7424b236576d2953f3d47a29eacbc6b16d232134565"
+      },
+      "direct": "4b3cfaf6dd45a2f7cbb5757a42a3da48767a8b6246a33b86a7f4eea66e1c0df2",
+      "probe": "4b3cfaf6dd45a2f7cbb5757a42a3da48767a8b6246a33b86a7f4eea66e1c0df2",
+      "passive": "4b3cfaf6dd45a2f7cbb5757a42a3da48767a8b6246a33b86a7f4eea66e1c0df2"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 17745,
+      "race": "Human",
+      "item": "b42c77b89d542de228cd59267a7e25311be2c8ebe63ebbf82fadafec16b41f7f",
+      "row": "9406dbc3c7033eebcff292a1c68698576e89d1bbfb981f0e69ea5c30a1787dc6",
+      "trial": "88259e014b6e9dcda5c69f10429eefd9064b4b41f1459ea32c79d7bd98d0c190",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "7c51c3262be7e095de1fe68ca987e2cb18ec3b1e2b5269fede03a752a8c51eb0"
+      },
+      "direct": "be838a323482599b49866dd3d78079716d47ad7bf9a0aad51f6408f1947980aa",
+      "probe": "be838a323482599b49866dd3d78079716d47ad7bf9a0aad51f6408f1947980aa",
+      "passive": "be838a323482599b49866dd3d78079716d47ad7bf9a0aad51f6408f1947980aa"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 18301,
+      "race": "Human",
+      "item": "64ab93347ab294094a9168e65f5086a68a2caa45a162edd413ad83719e400a47",
+      "row": "66fbc5d45767104a16c4250122ee7dbc50a5495332029c0485b423b14e7ffb74",
+      "trial": "c0190738b853d14c282e9f5c8185f293733a2ca907035149765055859612f3f1",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "ebef8a432e9e64f81b07d97ae8dbdd9c6c8e34a1afb0e1387f5066b5004cfd6c"
+      },
+      "direct": "8c6a7b5a4e345a5edbaae3a1890547607a81a92e5923a9f642b3637f09b5ce19",
+      "probe": "8c6a7b5a4e345a5edbaae3a1890547607a81a92e5923a9f642b3637f09b5ce19",
+      "passive": "8c6a7b5a4e345a5edbaae3a1890547607a81a92e5923a9f642b3637f09b5ce19"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 22254,
+      "race": "Human",
+      "item": "564c4265a801d423b3cdf8584428b12b14658582a13578145506b5c84bd303c3",
+      "row": "4cd162cdc96b7999dc71cd0a1a1a0a2b81c4c7f5434489b057977afb8a9c4da7",
+      "trial": "0de5bf00c4b1f42fb4c43d01b45721f0100d5932f27f96c2fb3f86ba0aef13e1",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "c9da90d5ff46fdf1f6a88be88767451e77014abc486e42bb322462c96228d9de"
+      },
+      "direct": "d68f8d38994ae4a8ea9e4ce80feea9077b89835f0fc99ad5686448bd19568071",
+      "probe": "d68f8d38994ae4a8ea9e4ce80feea9077b89835f0fc99ad5686448bd19568071",
+      "passive": "d68f8d38994ae4a8ea9e4ce80feea9077b89835f0fc99ad5686448bd19568071"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 22408,
+      "race": "Human",
+      "item": "803714da6145142e94f7c65d441b0f7046ddccdc2d04840f9d8aa0e53e5db046",
+      "row": "774806f29aa0ce4dbd71dd02fba4313d0c15d72934e06b0c2542cdf63f68b36d",
+      "trial": "e957959f481b9aea4a5e6f19869e4a308233aa4dd40835e4019118d73dc78481",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "8b1f4b1832b5faae5e0c0ab7998f7df614cb06bae6f79362cb6776a40e0d8499"
+      },
+      "direct": "36ce275114547ff97564b6d0a5f7f74f6e037999741cb3d588e47d9fe5fdb4d2",
+      "probe": "36ce275114547ff97564b6d0a5f7f74f6e037999741cb3d588e47d9fe5fdb4d2",
+      "passive": "36ce275114547ff97564b6d0a5f7f74f6e037999741cb3d588e47d9fe5fdb4d2"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 273043,
+      "race": "Human",
+      "item": "7487722e09f5da650a2ea3465b60d029b8f819ae8a91881551bde138b2e6755f",
+      "row": "c540985c05d70317a682145d022da1e5653b8a92949dc799cb181fff4b975fd5",
+      "trial": "ebf568734879e7086a1c4a51b8765fa74b386ca61ea451dea3d1b7dbfe7072a9",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "e379fbbd709c0c59e9d81f7939beccb43b5a4fe3009a5fbfdc84cd55dfc52acf"
+      },
+      "direct": "ba74c70b050a4736ea0689da7e8f68a48c82035ceafc14855aa8a7f43576068c",
+      "probe": "ba74c70b050a4736ea0689da7e8f68a48c82035ceafc14855aa8a7f43576068c",
+      "passive": "ba74c70b050a4736ea0689da7e8f68a48c82035ceafc14855aa8a7f43576068c"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 276735,
+      "race": "Human",
+      "item": "b03ce7e6e1cbe1bdafee761996333604fcbaff43c8e598ffa2fbe7dc4a1ebb9f",
+      "row": "a68d397a727197544ce7716c4126755f66bacd6652385ec9a460afb01a2c41e3",
+      "trial": "6cbb043517d9a477f65ceb4a392670e4258d475f36659229effaaed873fe20c5",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "ed4547bbc2bcb095ee269d19d3ae421f07d543290cc357b57ecac88dac69c314"
+      },
+      "direct": "2a725e0495143712877fff81a1ca60419ee4e534599c48311b166227a4e745ca",
+      "probe": "2a725e0495143712877fff81a1ca60419ee4e534599c48311b166227a4e745ca",
+      "passive": "2a725e0495143712877fff81a1ca60419ee4e534599c48311b166227a4e745ca"
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 280031,
+      "race": "Human",
+      "item": "1228cf5c09dc228e22e6f8f3dd0e8402b39921737b51eae668b8693468cf00d3",
+      "row": "11834ba08120127aad15da6aa606da3dcfd55aecea8005c647f40a93bfb18f08",
+      "trial": "13c1c9390eb10e9388253afc2e9ed4d8e0397e42f992d42cd68a40c9c6514d19",
+      "starts": 750,
+      "attempts": 0,
+      "reference": {
+        "fullScores": "629c5d6f535c68f467c0fb0f31a0bdad0106bda346f0e7dd09babfe18b2f604b"
+      },
+      "direct": "9ffa1cf50b0796d35ff0b8bd35f732a08896cb44872440949503ce9354c6eb7a",
+      "probe": "9ffa1cf50b0796d35ff0b8bd35f732a08896cb44872440949503ce9354c6eb7a",
+      "passive": "9ffa1cf50b0796d35ff0b8bd35f732a08896cb44872440949503ce9354c6eb7a"
+    }
+  ],
+  "hunter": null,
+  "refused": {
+    "5198": "Unsupported passive ranged item",
+    "274292": "Unsupported passive ranged item",
+    "274425": "Unsupported passive ranged item",
+    "13534": "StatSpellPiercing has no verified market conversion for spec"
+  }
+}

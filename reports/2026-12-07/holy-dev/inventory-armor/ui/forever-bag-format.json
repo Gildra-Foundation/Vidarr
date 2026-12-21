@@ -1,0 +1,33 @@
+{
+  "exporter": "v3.2.22",
+  "modules": {
+    "Flavors/Forever/Flavor.lua": "95f699130d21a991e10d0e4a74a19734f48653ebd6b929bb3fba3ea9c851ee57",
+    "Core/Json.lua": "91fc3b37f60764d2dee23129ee1fa434231c34144227d1c69a499b0862f1b8da",
+    "ExportStructures/ItemSpec.lua": "c9f5e9d7472acbe20d225b392a84384479dbbe0ffae4f8e973749afc22b3ee5e",
+    "ExportStructures/EquipmentSpec.lua": "5f723e6c2ef600abc1ad9c0b162e5915e858fbd894c82f3d3f5a5b18a2847b7e"
+  },
+  "controlledContainers": true,
+  "personalExport": false,
+  "export": {
+    "items": [
+      {
+        "enchant": 0,
+        "id": 11118,
+        "random_suffix": 13093
+      },
+      {
+        "enchant": 0,
+        "id": 11118,
+        "random_suffix": 13089
+      },
+      {
+        "id": 18397
+      },
+      {
+        "enchant": 0,
+        "id": 18397,
+        "random_suffix": 0
+      }
+    ]
+  }
+}

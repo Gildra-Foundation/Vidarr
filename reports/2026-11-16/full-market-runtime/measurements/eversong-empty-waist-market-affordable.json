@@ -1,0 +1,15 @@
+{
+  "acceptedOptions": 812,
+  "before": "12575266704",
+  "afterDominance": "6859236384",
+  "afterLocalRules": 4807119798,
+  "affordable": {
+    "1": 5,
+    "2": 18,
+    "5": 103,
+    "100": 40378,
+    "1000": 34273759,
+    "10000": 1113981865
+  },
+  "notes": "Bare equipment assignments of verified options on the synchronized 18 Nov archive. Prices in copper with lot quantities, exact allocation by connected components and unique/hand checks; counts are not distinct DPS results."
+}

@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0a206cf1597e211b25ceb94dc75ff3b18b5a0fb4",
+  "mode": "full",
+  "slots": [
+    6
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 403.57315181652314,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Hands",
+        "item": {
+          "id": 10760
+        },
+        "name": "Swine Fists",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "razorfen-downs",
+            "kind": "dungeon",
+            "zone": "Razorfen Downs",
+            "zoneId": 722,
+            "boss": "Plaguemaw the Rotting",
+            "npcId": 7356,
+            "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-downs"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 409.4610277989128,
+    "gain": 5.887875982389687,
+    "gainPerGold": null,
+    "gainStandardError": 0.6208503083235052
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "razorfen-downs"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

@@ -1,0 +1,66 @@
+{
+  "buckler": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      1291908
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 206.36652910220906,
+    "dps": 206.8447264572445,
+    "gain": 0.47819735503541283,
+    "standardError": 0.13159629324054925,
+    "changes": {
+      "off_hand": 5443
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "olaf": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      12438
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury-orc-control",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 180.4359344653547,
+    "dps": 180.4359344653547,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "off_hand": 9404
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  }
+}

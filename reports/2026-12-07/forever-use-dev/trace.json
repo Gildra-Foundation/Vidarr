@@ -1,0 +1,118 @@
+{
+  "profile": "[redacted]",
+  "iterations": 750,
+  "rows": [
+    {
+      "item": 3456,
+      "auto": false,
+      "request": "0342364b3440c1ddc05fdeed90ded826f4d86f80183e83c570f485274d283d59",
+      "full": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "stripped": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "actual": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "metrics": {
+        "complete": 67251,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 3456,
+      "auto": true,
+      "request": "3696bd65f2bcb5478ec6139651038dc9356118c7dba7ac6c5500c080e87d09c6",
+      "full": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "stripped": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "actual": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "metrics": {
+        "complete": 67251,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 9492,
+      "auto": false,
+      "request": "09dedc41e444492a29f4c1fc76ac8ac11693f7a9721cc49fb62e4f47ff7fc5bf",
+      "full": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "stripped": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "actual": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "metrics": {
+        "complete": 66182,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 9492,
+      "auto": true,
+      "request": "620fa662093d69ec4fffb14f821967ece30612f746ab41741a7afc8abec63acc",
+      "full": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "stripped": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "actual": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "metrics": {
+        "complete": 66182,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 11808,
+      "auto": false,
+      "request": "62a7b0029f6618017ee0d21d0cbcb41a89d2f2f28182ff9c387c9d80bd30bc98",
+      "full": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "stripped": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "actual": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "metrics": {
+        "complete": 66182,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 11808,
+      "auto": true,
+      "request": "a6b0bec1207fcef25b9372893b6955c9f9abb94c39040a05f677cb03713afe97",
+      "full": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "stripped": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "actual": "450ebfa79d5a00cce54cb1a6a43c97a43cd737d793cfef96ecbdbce5f5ef22cb",
+      "metrics": {
+        "complete": 66182,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 13382,
+      "auto": false,
+      "request": "ec8a9d58d57fbeef0768e9207976d61840daa5f399a7159c32a3084067728490",
+      "full": "c9daa8bbe383e699f0d1395c1ca805fab490a3c33da05d6bfc23b489ccceb995",
+      "stripped": "c9daa8bbe383e699f0d1395c1ca805fab490a3c33da05d6bfc23b489ccceb995",
+      "actual": "c9daa8bbe383e699f0d1395c1ca805fab490a3c33da05d6bfc23b489ccceb995",
+      "metrics": {
+        "complete": 67337,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    },
+    {
+      "item": 13382,
+      "auto": true,
+      "request": "1b5b8c87e1bdfa1142c60a9f0c77b21c22a4b97f578582678474c97cc78e92a3",
+      "full": "c9daa8bbe383e699f0d1395c1ca805fab490a3c33da05d6bfc23b489ccceb995",
+      "stripped": "c9daa8bbe383e699f0d1395c1ca805fab490a3c33da05d6bfc23b489ccceb995",
+      "actual": "c9daa8bbe383e699f0d1395c1ca805fab490a3c33da05d6bfc23b489ccceb995",
+      "metrics": {
+        "complete": 67337,
+        "harmful": 0,
+        "pets": null,
+        "taken": 0
+      }
+    }
+  ]
+}

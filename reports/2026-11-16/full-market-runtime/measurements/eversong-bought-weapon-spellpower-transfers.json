@@ -1,0 +1,219 @@
+{
+  "candidate": "53cafc0186c7c6ebc81523923610a01aba7e1cbd",
+  "parent": "05b10966c8376716283f384a1bdc364fd8aaec11",
+  "scope": "Pinned native SimC 18428cd; two purchased pure socketless non-set weapons ilvl 10..120, native player level 90. Share only 750-iteration scores at identical summed contributions for eight pure integer spell-power enchants. Both exact weapons and all other gear, edit and baseline fields are fixed. Each differently ranked purchase competes independently.",
+  "marketCensus": {
+    "namedLayouts": {
+      "all": 488314,
+      "perHandFirst": 281490,
+      "extraSameCombat": 206824,
+      "strictlyCheaper": 71138
+    },
+    "withTwelveOtherComponentsAtExactPrices": {
+      "all": "3662476375014979957677142170",
+      "perHandFirst": "2178054990922912110627425863",
+      "extraSameCombat": "1484421384092067847049716307",
+      "strictlyCheaper": "424480084285731065719148511"
+    },
+    "examples": {},
+    "equipmentMenuClasses": 4,
+    "budgetCopper": 100000000,
+    "meaning": "Complete set of eligible two-purchase hands in the frozen enhanced v5 iterator; both socketless, non-set, pinned pure class-2 weapons, level 10..120. Per hand select no scroll or one of the eight pinned spell-power scrolls for which the host is eligible and stock exists. Count within each equipment assignment after existing single-scroll strict-price pruning. Other equipment may vary inside its remaining budget; no outside consumables counted. These are mathematical counts of per-equipment receipts and scores, not actual whole-market SimC invocations. Equal-price layouts remain distinct for ranking. Three-cheaper is a separate economic census, not a released rule."
+  },
+  "eligibleOrderedHandPairs": 28097,
+  "bothBoughtAtMostIlvl71SubsetFurtherThan250BelowBothWorn": 19849,
+  "duplicateKeyShare": 0.423547143845968,
+  "nativeProfiles": [
+    {
+      "actor": "Fury",
+      "n": 100,
+      "seed": 31459,
+      "physicals": 81,
+      "fullStatAndFightClasses": 17
+    },
+    {
+      "actor": "Shaman",
+      "n": 100,
+      "seed": 19791119,
+      "physicals": 49,
+      "fullStatAndFightClasses": 9
+    },
+    {
+      "actor": "Fury",
+      "n": 750,
+      "seed": 4862137,
+      "physicals": 36,
+      "fullStatAndFightClasses": 17
+    },
+    {
+      "actor": "Shaman",
+      "n": 750,
+      "seed": 91703,
+      "physicals": 16,
+      "fullStatAndFightClasses": 9
+    }
+  ],
+  "nativeFightDataSha256": "742262ec7c492d7c35e195e4351a5ffa5961d5d13b607a38f80413ee6f5faabf",
+  "nativeVerification": "Summed applied gear-stat vector, seed, per-fight sample array digest, mean, SE and event count matched in each total. Different spell-power amounts are not equated.",
+  "closedMarket": {
+    "hosts": [
+      {
+        "lot": 1204373781,
+        "id": 2029,
+        "price": 2500000,
+        "slot": "MAIN_HAND",
+        "qty": 1,
+        "level": 10,
+        "scrolls": [
+          [
+            3846,
+            35454
+          ],
+          [
+            2669,
+            35456
+          ],
+          [
+            2504,
+            38877
+          ],
+          [
+            2505,
+            38878
+          ],
+          [
+            2669,
+            38921
+          ],
+          [
+            3846,
+            38946
+          ],
+          [
+            3830,
+            38991
+          ],
+          [
+            3834,
+            44467
+          ]
+        ]
+      },
+      {
+        "lot": 1208132711,
+        "id": 2848,
+        "price": 2000000,
+        "slot": "OFF_HAND",
+        "qty": 1,
+        "level": 11,
+        "scrolls": [
+          [
+            3846,
+            35454
+          ],
+          [
+            2669,
+            35456
+          ],
+          [
+            2504,
+            38877
+          ],
+          [
+            2505,
+            38878
+          ],
+          [
+            2669,
+            38921
+          ],
+          [
+            3846,
+            38946
+          ],
+          [
+            3830,
+            38991
+          ],
+          [
+            3834,
+            44467
+          ]
+        ]
+      }
+    ],
+    "scrollMarginalUnitPricesCopper": {
+      "38878": [
+        5447500,
+        5447500
+      ],
+      "38991": [
+        182000,
+        182000
+      ]
+    },
+    "runs": {
+      "before": {
+        "wallSeconds": 56.335,
+        "workerCpuSeconds": 88.076447,
+        "requestedProfilesReturnedByPrecision": {
+          "auction-candidate": 6,
+          "auction-finalist": 31
+        },
+        "nativeProcesses": 21,
+        "nativeRowsIncludingPacketAnchors": 39,
+        "reportSha256": "28dac2c69eedaee8cf68bc3af5ff7eed7e36f6a10b347b34bccfcfb08f50a466"
+      },
+      "after": {
+        "wallSeconds": 47.023,
+        "workerCpuSeconds": 68.256492,
+        "requestedProfilesReturnedByPrecision": {
+          "auction-candidate": 6,
+          "auction-finalist": 23
+        },
+        "nativeProcesses": 21,
+        "nativeRowsIncludingPacketAnchors": 31,
+        "reportSha256": "8a165abd5e5a1cec7766bdf6566d5df3c5827b56a968e8a736309267f2d424a6"
+      },
+      "final": {
+        "wallSeconds": 57.273,
+        "workerCpuSeconds": 77.987993,
+        "requestedProfilesReturnedByPrecision": {
+          "auction-candidate": 6,
+          "auction-finalist": 23
+        },
+        "nativeProcesses": 21,
+        "nativeRowsIncludingPacketAnchors": 31,
+        "reportSha256": "81cec4fef8aa3a4af3e63f45fdf990d40349cc7adb7dbf256ae4c47dc231a9f0"
+      }
+    },
+    "commonResult": {
+      "equipmentReceipts": 7,
+      "verifiedObjectives": {
+        "dps": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+        "value": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98"
+      },
+      "bestConfirmed": null,
+      "wholeResultSha256WithoutUUIDAndWorkCount": "30e8b7ac19ffa579b09e5f11b8b400d3376caea655737ad7fe835b243cd89fe2"
+    },
+    "method": "Real Go and native SimC, two selected slots, original lot quantities and real archived commodity price ladders. Two physical cores, cold site HTTP operations. Candidate was measured twice, final run from verified typed source. Competing local work affects elapsed times. Wins remain worn gear here."
+  },
+  "checks": {
+    "focusedTests": 142,
+    "fullAuctionSuite": true,
+    "typescript": true,
+    "dbc": [
+      "Verified both bare ring suffix programs",
+      "Verified 265 socketless jewelry suffix programs",
+      "Verified 223 pure secondary-rating suffix programs",
+      "Verified 53 direct chest enchants",
+      "Verified 13 direct neck enchants",
+      "Verified 5 equal-stat weapon groups and 8 additive spell-power scrolls",
+      "Verified 4 neck scroll pairs with identical native ratings",
+      "Verified 92 two-ring scroll contributions and 16 legacy substitution groups",
+      "Verified 10 level-90 cross-slot armor exchanges"
+    ]
+  },
+  "rawEvidence": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-scroll-transfer.hpuFCi1b",
+  "wholeMarketDeadline": "eversong-recovered-http-3183dbd325-53cafc018.json"
+}

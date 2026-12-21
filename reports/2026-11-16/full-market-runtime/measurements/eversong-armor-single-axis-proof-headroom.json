@@ -1,0 +1,244 @@
+{
+  "scope": "Exact count over archived all.json representative listings for nine armor slots (not all auction placements). Hypothetical economic dominance under unproven native monotonicity and identity assumptions, not skipped SimC profiles. All non-listed native stat coordinates must be equal.",
+  "axes": {
+    "strengthOnly": {
+      "HEAD": {
+        "candidates": 40,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "SHOULDER": {
+        "candidates": 39,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "BACK": {
+        "candidates": 46,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "CHEST": {
+        "candidates": 81,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "WRIST": {
+        "candidates": 65,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "HANDS": {
+        "candidates": 49,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "WAIST": {
+        "candidates": 43,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "LEGS": {
+        "candidates": 48,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "FEET": {
+        "candidates": 49,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      }
+    },
+    "strengthMasteryVersatility": {
+      "HEAD": {
+        "candidates": 40,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 1,
+        "sameItemAndLevel": 0,
+        "examplePairs": [
+          [
+            1208103653,
+            1208181867
+          ]
+        ]
+      },
+      "SHOULDER": {
+        "candidates": 39,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "BACK": {
+        "candidates": 46,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "CHEST": {
+        "candidates": 81,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 9,
+        "sameItemAndLevel": 7,
+        "examplePairs": [
+          [
+            1207330131,
+            1207330143
+          ],
+          [
+            1207330131,
+            1207429000
+          ],
+          [
+            1207330131,
+            1207429012
+          ]
+        ]
+      },
+      "WRIST": {
+        "candidates": 65,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 2,
+        "sameItemAndLevel": 0,
+        "examplePairs": [
+          [
+            1208140260,
+            1208162696
+          ],
+          [
+            1208140260,
+            1208111231
+          ]
+        ]
+      },
+      "HANDS": {
+        "candidates": 49,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "WAIST": {
+        "candidates": 43,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 1,
+        "sameItemAndLevel": 0,
+        "examplePairs": [
+          [
+            1204613376,
+            1208181834
+          ]
+        ]
+      },
+      "LEGS": {
+        "candidates": 48,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      },
+      "FEET": {
+        "candidates": 49,
+        "dominatedIfMonotoneIgnoringIdentityAndLevel": 0,
+        "sameItemAndLevel": 0,
+        "examplePairs": []
+      }
+    }
+  },
+  "wornComparison": {
+    "scope": "These are necessary numerical comparisons only; the owned item, set, effects, enchants, identity and semantics remain to be certified. No actual skips.",
+    "slots": {
+      "HEAD": {
+        "wornItem": 271456,
+        "wornHasNoNativeEffects": true,
+        "rows": 40,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 9,
+        "mainFourRatingsAndStrengthNoHigher": 12
+      },
+      "SHOULDER": {
+        "wornItem": 271454,
+        "wornHasNoNativeEffects": true,
+        "rows": 39,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 9,
+        "mainFourRatingsAndStrengthNoHigher": 12
+      },
+      "BACK": {
+        "wornItem": 193763,
+        "wornHasNoNativeEffects": true,
+        "rows": 46,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 8,
+        "mainFourRatingsAndStrengthNoHigher": 23
+      },
+      "CHEST": {
+        "wornItem": 271459,
+        "wornHasNoNativeEffects": true,
+        "rows": 81,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 21,
+        "mainFourRatingsAndStrengthNoHigher": 24
+      },
+      "WRIST": {
+        "wornItem": 272262,
+        "wornHasNoNativeEffects": true,
+        "rows": 65,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 15,
+        "mainFourRatingsAndStrengthNoHigher": 18
+      },
+      "HANDS": {
+        "wornItem": 271457,
+        "wornHasNoNativeEffects": true,
+        "rows": 49,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 10,
+        "mainFourRatingsAndStrengthNoHigher": 13
+      },
+      "WAIST": {
+        "wornItem": 159442,
+        "wornHasNoNativeEffects": true,
+        "rows": 43,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 5,
+        "mainFourRatingsAndStrengthNoHigher": 8
+      },
+      "LEGS": {
+        "wornItem": 271455,
+        "wornHasNoNativeEffects": true,
+        "rows": 48,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 12,
+        "mainFourRatingsAndStrengthNoHigher": 16
+      },
+      "FEET": {
+        "wornItem": 268260,
+        "wornHasNoNativeEffects": true,
+        "rows": 49,
+        "onlyStrengthDiffers": 0,
+        "onlyStrengthMasteryVersatilityDiffer": 0,
+        "all46NoHigher": 12,
+        "mainFourRatingsAndStrengthNoHigher": 16
+      }
+    },
+    "identityAndWornMechanicsOf101": {
+      "considered": 101,
+      "sameItemId": 0,
+      "sameIlvl": 0,
+      "wornHasSet": 61,
+      "wornHasEnchants": 0,
+      "wornHasSockets": 0,
+      "wornNoSetEnchantsOrSockets": 40
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "lang": "ru",
+    "width": 390,
+    "roll": 13093,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "journal": true,
+    "conditional": true,
+    "noRate": true
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "roll": 13093,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "journal": true,
+    "conditional": true,
+    "noRate": true
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "roll": 13093,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "journal": true,
+    "conditional": true,
+    "noRate": true
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "roll": 13093,
+    "overflow": 0,
+    "errors": [],
+    "icon": true,
+    "tooltip": true,
+    "journal": true,
+    "conditional": true,
+    "noRate": true
+  }
+]

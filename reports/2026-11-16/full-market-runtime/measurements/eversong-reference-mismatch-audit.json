@@ -1,0 +1,40 @@
+{
+  "rejected": 469,
+  "withBothSources": 465,
+  "acceptedOnLookup": 0,
+  "missing": 4,
+  "causes": {
+    "stats": 398,
+    "required-level": 8,
+    "item-level": 383,
+    "weapon": 62,
+    "native-error": 42
+  },
+  "groups": {
+    "stats": 32,
+    "required-level": 8,
+    "item-level+stats": 308,
+    "item-level": 13,
+    "item-level+weapon+stats": 58,
+    "native-error": 42,
+    "item-level+weapon": 4
+  },
+  "itemLevelDeltas": {
+    "2": 3,
+    "3": 6,
+    "6": 2,
+    "283": 3,
+    "-45": 8,
+    "-49": 18,
+    "-41": 9,
+    "-69": 23,
+    "-2": 3,
+    "-6": 2,
+    "-58": 301,
+    "-153": 4,
+    "-172": 1
+  },
+  "requiredLevelDeltas": {
+    "-2": 8
+  }
+}

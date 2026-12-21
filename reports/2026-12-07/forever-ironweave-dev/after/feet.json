@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "854530453240106e7df097669da7ef4bcb2775c1",
+  "mode": "full",
+  "slots": [
+    9
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 887.9084098462569,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Feet",
+        "item": {
+          "id": 18102
+        },
+        "name": "Dragonrider Boots",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 906.524329052648,
+    "gain": 18.61591920639114,
+    "gainPerGold": null,
+    "gainStandardError": 1.0027582835151085
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 276.35360215194004,
+    "dps": 288.0531183448921,
+    "gain": 11.699516192952007,
+    "standardError": 0.4090503430627435,
+    "changes": {
+      "feet": 18102
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "feet"
+    ]
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5"
+}

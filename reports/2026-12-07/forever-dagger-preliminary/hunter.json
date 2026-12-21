@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3eefaebe94b585674ae083ced4f8a3f109fd388c",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1031.034347715852,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 18310
+        },
+        "name": "Fiendish Machete",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "Alzzin the Wildshaper",
+            "npcId": 11492,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1040.9210584705152,
+    "gain": 9.886710754663227,
+    "gainPerGold": null,
+    "gainStandardError": 0.12258432741083332
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 6,
+  "simulationFights": 4500,
+  "locations": [
+    "dire-maul"
+  ],
+  "domainExhausted": true,
+  "visited": 7,
+  "domainSize": "7"
+}

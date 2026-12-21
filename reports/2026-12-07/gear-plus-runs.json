@@ -1,0 +1,926 @@
+{
+  "devBuild": "e9cd4b765",
+  "runs": [
+    {
+      "case": "plusCata",
+      "scenario": "Друид. Проверка превращения и повышения уровня",
+      "time": "2026-12-08T08:17:26.471Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "excludedSources": [
+          "tidebound-grotto",
+          "venomous-abyss"
+        ],
+        "hero": 20,
+        "charges": 1,
+        "mode": "full",
+        "selectedSlots": [
+          "CHEST",
+          "HANDS"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "cacheHits": 16,
+        "executions": 29,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 8,
+        "lootItemsChecked": 209,
+        "exactVariants": 18,
+        "simulations": 45,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 0,
+      "topModel": null,
+      "default": {
+        "slots": [
+          "HANDS"
+        ],
+        "deltaDps": 2836.55,
+        "stops": 1,
+        "gold": 0.0,
+        "used": {
+          "hero": 20
+        },
+        "comparisons": null
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "HANDS"
+          ],
+          "deltaDps": 2836.55,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": null
+        },
+        "fast": {
+          "slots": [
+            "HANDS"
+          ],
+          "deltaDps": 2836.55,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": null
+        },
+        "dps": {
+          "slots": [
+            "HANDS"
+          ],
+          "deltaDps": 2836.55,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": null
+        }
+      }
+    },
+    {
+      "case": "plusBoth",
+      "scenario": "Друид. Быстрый подбор",
+      "time": "2026-12-08T08:17:41.937Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "hero": 20,
+        "charges": 1,
+        "selectedSlots": [
+          "NECK",
+          "CHEST",
+          "WRIST",
+          "HANDS",
+          "WAIST",
+          "FEET"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 43,
+        "cacheHits": 9,
+        "moreMarket": false,
+        "remaining": 43,
+        "weighted": 35,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 60,
+        "simulations": 52,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 0,
+      "topModel": null,
+      "default": {
+        "slots": [
+          "HANDS"
+        ],
+        "deltaDps": 4394.77,
+        "stops": 1,
+        "gold": 0.0,
+        "used": {
+          "hero": 20
+        },
+        "comparisons": {
+          "single-target": {
+            "deltaDps": 4394.771305484959,
+            "percent": 3.343822427471393,
+            "significant": true
+          },
+          "aoe": {
+            "deltaDps": 6543.764655607927,
+            "percent": 1.8451086422990017,
+            "significant": true
+          }
+        }
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "HANDS",
+            "WAIST",
+            "FEET"
+          ],
+          "deltaDps": 7919.93,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 7919.927992851066,
+              "percent": 6.025986565763183,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 11820.871903528809,
+              "percent": 3.3330649949366484,
+              "significant": true
+            }
+          }
+        },
+        "fast": {
+          "slots": [
+            "HANDS"
+          ],
+          "deltaDps": 4394.77,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 4394.771305484959,
+              "percent": 3.343822427471393,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 6543.764655607927,
+              "percent": 1.8451086422990017,
+              "significant": true
+            }
+          }
+        },
+        "dps": {
+          "slots": [
+            "HANDS",
+            "WAIST",
+            "FEET"
+          ],
+          "deltaDps": 7919.93,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 7919.927992851066,
+              "percent": 6.025986565763183,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 11820.871903528809,
+              "percent": 3.3330649949366484,
+              "significant": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "plusDepth5",
+      "scenario": "Друид. Продолжение с depth=5",
+      "time": "2026-12-08T08:23:11.203Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "depth": 5,
+        "hero": 20,
+        "charges": 1,
+        "selectedSlots": [
+          "NECK",
+          "CHEST",
+          "WRIST",
+          "HANDS",
+          "WAIST",
+          "FEET"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 68,
+        "cacheHits": 75,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 35,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 60,
+        "simulations": 143,
+        "sets": 64,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 0,
+      "topModel": null,
+      "default": {
+        "slots": [
+          "HANDS",
+          "FEET",
+          "WAIST"
+        ],
+        "deltaDps": 5988.09,
+        "stops": 1,
+        "gold": 0.0,
+        "used": {
+          "hero": 20
+        },
+        "comparisons": {
+          "single-target": {
+            "deltaDps": 5988.087751324172,
+            "percent": 4.556119244601961,
+            "significant": true
+          },
+          "aoe": {
+            "deltaDps": 12793.96513200202,
+            "percent": 3.607442638405209,
+            "significant": true
+          }
+        }
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "NECK",
+            "HANDS",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 9325.93,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 9325.92629294144,
+              "percent": 7.09575978535283,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 20420.32978495478,
+              "percent": 5.757805934008709,
+              "significant": true
+            }
+          }
+        },
+        "fast": {
+          "slots": [
+            "HANDS",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 5988.09,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 5988.087751324172,
+              "percent": 4.556119244601961,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 12793.96513200202,
+              "percent": 3.607442638405209,
+              "significant": true
+            }
+          }
+        },
+        "dps": {
+          "slots": [
+            "NECK",
+            "HANDS",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 9325.93,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 9325.92629294144,
+              "percent": 7.09575978535283,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 20420.32978495478,
+              "percent": 5.757805934008709,
+              "significant": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "plusDepth6",
+      "scenario": "Друид. Повтор с depth=6",
+      "time": "2026-12-08T08:23:36.427Z",
+      "spec": 102,
+      "level": 90,
+      "settings": {
+        "depth": 6,
+        "hero": 20,
+        "charges": 1,
+        "selectedSlots": [
+          "NECK",
+          "CHEST",
+          "WRIST",
+          "HANDS",
+          "WAIST",
+          "FEET"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 2,
+        "cacheHits": 141,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 35,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 60,
+        "simulations": 143,
+        "sets": 64,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 0,
+      "topModel": null,
+      "default": {
+        "slots": [
+          "HANDS",
+          "FEET",
+          "WAIST"
+        ],
+        "deltaDps": 5988.09,
+        "stops": 1,
+        "gold": 0.0,
+        "used": {
+          "hero": 20
+        },
+        "comparisons": {
+          "single-target": {
+            "deltaDps": 5988.087751324172,
+            "percent": 4.556119244601961,
+            "significant": true
+          },
+          "aoe": {
+            "deltaDps": 12793.96513200202,
+            "percent": 3.607442638405209,
+            "significant": true
+          }
+        }
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "NECK",
+            "HANDS",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 9325.93,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 9325.92629294144,
+              "percent": 7.09575978535283,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 20420.32978495478,
+              "percent": 5.757805934008709,
+              "significant": true
+            }
+          }
+        },
+        "fast": {
+          "slots": [
+            "HANDS",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 5988.09,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 5988.087751324172,
+              "percent": 4.556119244601961,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 12793.96513200202,
+              "percent": 3.607442638405209,
+              "significant": true
+            }
+          }
+        },
+        "dps": {
+          "slots": [
+            "NECK",
+            "HANDS",
+            "FEET",
+            "WAIST"
+          ],
+          "deltaDps": 9325.93,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {
+            "hero": 20
+          },
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 9325.92629294144,
+              "percent": 7.09575978535283,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 20420.32978495478,
+              "percent": 5.757805934008709,
+              "significant": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "plusRole0",
+      "scenario": "Пробудитель. Живое пламя",
+      "time": "2026-12-08T08:19:04.592Z",
+      "spec": 1468,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 0,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 68,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 68,
+      "topModel": {
+        "before": 15187.894169778458,
+        "after": 15864.81999798832,
+        "percent": 4.457009119518607,
+        "spell": 361509
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "plusMonk3",
+      "scenario": "Монах. Оживить",
+      "time": "2026-12-08T08:24:19.044Z",
+      "spec": 270,
+      "level": 90,
+      "settings": {
+        "selectedSlots": [
+          "HEAD",
+          "CHEST",
+          "HANDS",
+          "WAIST"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 0,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 22,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 23,
+      "topModel": {
+        "before": 5900.163887813694,
+        "after": 6084.085546166733,
+        "percent": 3.117229654127307,
+        "spell": 116670
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "plusRole9",
+      "scenario": "Паладин. Эффективное здоровье и история убийств",
+      "time": "2026-12-08T08:18:46.070Z",
+      "spec": 66,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 0,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 74,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "reset": "2026-12-09T04:00:00.000Z",
+      "killed": 2,
+      "models": 7,
+      "topModel": {
+        "before": 1438814.9250602464,
+        "after": 1457407.4986725892,
+        "percent": 1.292214397314817
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "plusRole19",
+      "scenario": "Друид. Эффективное здоровье",
+      "time": "2026-12-08T08:20:04.165Z",
+      "spec": 104,
+      "level": 90,
+      "settings": {
+        "thisWeek": true,
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "mythic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 0,
+        "cacheHits": 0,
+        "moreMarket": false,
+        "remaining": 0,
+        "weighted": 0,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 73,
+        "simulations": 0,
+        "sets": 0,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": null,
+      "market": null,
+      "enhancement": null,
+      "reset": null,
+      "killed": 0,
+      "models": 32,
+      "topModel": {
+        "before": 979244.0652362917,
+        "after": 1003137.8179748319,
+        "percent": 2.44002017339513
+      },
+      "default": null,
+      "alternatives": {}
+    },
+    {
+      "case": "plusMixed",
+      "scenario": "Разбойник. Подземелья, рейд, рынок и улучшения",
+      "time": "2026-12-08T08:29:35.237Z",
+      "spec": 261,
+      "level": 90,
+      "settings": {
+        "sources": "combined",
+        "enhancementMode": "enhanced",
+        "budgetGold": 250000,
+        "selectedSlots": [
+          "CHEST",
+          "LEGS",
+          "FEET",
+          "FINGER_1",
+          "FINGER_2"
+        ],
+        "dungeonDifficulty": "mythic-plus",
+        "raidDifficulty": "heroic",
+        "mythicKeyLevel": 10
+      },
+      "coverage": {
+        "executions": 4,
+        "cacheHits": 96,
+        "moreMarket": true,
+        "enhancedSets": 4,
+        "remaining": 47,
+        "weighted": 30,
+        "instancesChecked": 10,
+        "lootItemsChecked": 340,
+        "exactVariants": 22,
+        "simulations": 100,
+        "sets": 16,
+        "searchLimited": true,
+        "unsupportedSources": []
+      },
+      "engine": "SimulationCraft 1210-01 · 18428cd",
+      "market": {
+        "status": "available",
+        "updatedAt": "Tue, 8 Dec 2026 07:36:20 GMT",
+        "variants": 48,
+        "measured": 5
+      },
+      "enhancement": "no_gain",
+      "reset": null,
+      "killed": 0,
+      "models": 0,
+      "topModel": null,
+      "default": {
+        "slots": [
+          "FEET"
+        ],
+        "deltaDps": 2597.62,
+        "stops": 1,
+        "gold": 0.0,
+        "used": {},
+        "comparisons": {
+          "single-target": {
+            "deltaDps": 2597.61576562922,
+            "percent": 1.9266961414211965,
+            "significant": true
+          },
+          "aoe": {
+            "deltaDps": 4505.296307842073,
+            "percent": 1.1436919114518964,
+            "significant": true
+          }
+        }
+      },
+      "alternatives": {
+        "cheap": {
+          "slots": [
+            "FINGER_2",
+            "FEET",
+            "FINGER_1"
+          ],
+          "deltaDps": 5203.09,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {},
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 5203.09101792326,
+              "percent": 3.8592217988281776,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 34387.49561819108,
+              "percent": 8.729437068357921,
+              "significant": true
+            }
+          }
+        },
+        "fast": {
+          "slots": [
+            "FEET"
+          ],
+          "deltaDps": 2597.62,
+          "stops": 1,
+          "gold": 0.0,
+          "used": {},
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 2597.61576562922,
+              "percent": 1.9266961414211965,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 4505.296307842073,
+              "percent": 1.1436919114518964,
+              "significant": true
+            }
+          }
+        },
+        "dps": {
+          "slots": [
+            "FINGER_2",
+            "FEET",
+            "FINGER_1"
+          ],
+          "deltaDps": 5203.09,
+          "stops": 3,
+          "gold": 0.0,
+          "used": {},
+          "comparisons": {
+            "single-target": {
+              "deltaDps": 5203.09101792326,
+              "percent": 3.8592217988281776,
+              "significant": true
+            },
+            "aoe": {
+              "deltaDps": 34387.49561819108,
+              "percent": 8.729437068357921,
+              "significant": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "load": {
+    "peak": 2,
+    "elapsed": 54017,
+    "results": [
+      {
+        "wait": 5,
+        "end": 25152,
+        "status": "completed",
+        "error": null,
+        "coverage": {
+          "executions": 1,
+          "cacheHits": 7,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 5,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 6,
+          "simulations": 8,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "wait": 30,
+        "end": 28890,
+        "status": "completed",
+        "error": null,
+        "coverage": {
+          "executions": 7,
+          "cacheHits": 1,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 5,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 6,
+          "simulations": 8,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      },
+      {
+        "wait": 25152,
+        "end": 53984,
+        "status": "completed",
+        "error": null,
+        "coverage": {
+          "executions": 2,
+          "cacheHits": 6,
+          "moreMarket": false,
+          "remaining": 0,
+          "weighted": 0,
+          "instancesChecked": 10,
+          "lootItemsChecked": 340,
+          "exactVariants": 6,
+          "simulations": 8,
+          "sets": 0,
+          "searchLimited": true,
+          "unsupportedSources": []
+        }
+      }
+    ]
+  },
+  "synthetic": [
+    {
+      "concurrency": 1,
+      "peak": 1,
+      "tasks": 8,
+      "ms": 416,
+      "overflow": "rejected",
+      "cancelled": 1
+    },
+    {
+      "concurrency": 2,
+      "peak": 2,
+      "tasks": 8,
+      "ms": 204,
+      "overflow": "rejected",
+      "cancelled": 2
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "spec": "paladin-retribution",
+    "slot": "trinket1",
+    "old": 0,
+    "rolls": 24354,
+    "hits": 261,
+    "blocked": 0,
+    "before": 706.4993811062193,
+    "after": 706.7693819917521
+  },
+  {
+    "spec": "paladin-retribution",
+    "slot": "trinket1",
+    "old": 273298,
+    "rolls": 24354,
+    "hits": 261,
+    "blocked": 0,
+    "before": 706.5237354058233,
+    "after": 706.7693819917521
+  },
+  {
+    "spec": "paladin-retribution",
+    "slot": "trinket1",
+    "old": 274615,
+    "rolls": 24354,
+    "hits": 261,
+    "blocked": 0,
+    "before": 706.4993811062193,
+    "after": 706.7693819917521
+  },
+  {
+    "spec": "paladin-retribution",
+    "slot": "trinket2",
+    "old": 0,
+    "rolls": 24354,
+    "hits": 261,
+    "blocked": 0,
+    "before": 706.4993811062193,
+    "after": 706.7693819917521
+  },
+  {
+    "spec": "paladin-retribution",
+    "slot": "trinket2",
+    "old": 273298,
+    "rolls": 24354,
+    "hits": 261,
+    "blocked": 0,
+    "before": 706.5237354058233,
+    "after": 706.7693819917521
+  },
+  {
+    "spec": "paladin-retribution",
+    "slot": "trinket2",
+    "old": 274615,
+    "rolls": 24354,
+    "hits": 261,
+    "blocked": 0,
+    "before": 706.4993811062193,
+    "after": 706.7693819917521
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "trinket1",
+    "old": 0,
+    "rolls": 126957,
+    "hits": 1325,
+    "blocked": 3217,
+    "before": 326.071971321382,
+    "after": 329.20371565394646
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "trinket1",
+    "old": 273298,
+    "rolls": 126957,
+    "hits": 1325,
+    "blocked": 3217,
+    "before": 326.071971321382,
+    "after": 329.20371565394646
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "trinket1",
+    "old": 274615,
+    "rolls": 126957,
+    "hits": 1325,
+    "blocked": 3217,
+    "before": 326.071971321382,
+    "after": 329.20371565394646
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "trinket2",
+    "old": 0,
+    "rolls": 126957,
+    "hits": 1325,
+    "blocked": 3217,
+    "before": 326.071971321382,
+    "after": 329.20371565394646
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "trinket2",
+    "old": 273298,
+    "rolls": 126957,
+    "hits": 1325,
+    "blocked": 3217,
+    "before": 326.071971321382,
+    "after": 329.20371565394646
+  },
+  {
+    "spec": "rogue-combat",
+    "slot": "trinket2",
+    "old": 274615,
+    "rolls": 126957,
+    "hits": 1325,
+    "blocked": 3217,
+    "before": 326.071971321382,
+    "after": 329.20371565394646
+  },
+  {
+    "spec": "warrior-fury",
+    "slot": "trinket1",
+    "old": 0,
+    "rolls": 81396,
+    "hits": 839,
+    "blocked": 1109,
+    "before": 291.83821381595686,
+    "after": 298.33144554753784
+  },
+  {
+    "spec": "warrior-fury",
+    "slot": "trinket1",
+    "old": 273298,
+    "rolls": 81396,
+    "hits": 839,
+    "blocked": 1109,
+    "before": 291.83821381595686,
+    "after": 298.33144554753784
+  },
+  {
+    "spec": "warrior-fury",
+    "slot": "trinket1",
+    "old": 274615,
+    "rolls": 81396,
+    "hits": 839,
+    "blocked": 1109,
+    "before": 291.83821381595686,
+    "after": 298.33144554753784
+  },
+  {
+    "spec": "warrior-fury",
+    "slot": "trinket2",
+    "old": 0,
+    "rolls": 81396,
+    "hits": 839,
+    "blocked": 1109,
+    "before": 291.83821381595686,
+    "after": 298.33144554753784
+  },
+  {
+    "spec": "warrior-fury",
+    "slot": "trinket2",
+    "old": 273298,
+    "rolls": 81396,
+    "hits": 839,
+    "blocked": 1109,
+    "before": 291.83821381595686,
+    "after": 298.33144554753784
+  },
+  {
+    "spec": "warrior-fury",
+    "slot": "trinket2",
+    "old": 274615,
+    "rolls": 81396,
+    "hits": 839,
+    "blocked": 1109,
+    "before": 291.83821381595686,
+    "after": 298.33144554753784
+  }
+]

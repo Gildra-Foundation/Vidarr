@@ -1,0 +1,408 @@
+{
+  "snapshot": "Frozen Eversong, 10,000 gold, two pinned CPUs per endpoint run on a shared host. Small controls start with both rings removed. Timings include HTTP search through final publication.",
+  "equipment": {
+    "multi-31459": {
+      "rawAffordableReceipts": 16,
+      "nativeVerifiedWinners": [
+        {
+          "seed": 31459,
+          "lots": [
+            1205563257
+          ],
+          "copper": 2000000,
+          "mean": 164614.6729894561,
+          "se": 212.58978290978516
+        },
+        {
+          "seed": 31459,
+          "lots": [
+            1205563257
+          ],
+          "copper": 2000000,
+          "mean": 164614.6729894561,
+          "se": 212.58978290978516
+        }
+      ],
+      "endpoint": {
+        "control": {
+          "seconds": 35.929832725,
+          "cpuSeconds": 63.247061,
+          "native": {
+            "100": 16,
+            "750": 16
+          },
+          "affinity": "4-5"
+        },
+        "direct": {
+          "seconds": 34.086155286,
+          "cpuSeconds": 59.192945,
+          "native": {
+            "100": 6,
+            "750": 16
+          },
+          "affinity": "2-3"
+        }
+      }
+    },
+    "31459": {
+      "rawAffordableReceipts": 11,
+      "nativeVerifiedWinners": [
+        {
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "mean": 172336.26731993665,
+          "se": 225.35098980063734,
+          "copper": 60000000
+        },
+        {
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "mean": 172336.26731993665,
+          "se": 225.35098980063734,
+          "copper": 60000000
+        }
+      ],
+      "endpoint": {
+        "control": {
+          "seconds": 14.56433915,
+          "cpuSeconds": 20.423106999999998,
+          "native": {
+            "100": 6,
+            "750": 6
+          },
+          "affinity": "2-3"
+        },
+        "direct": {
+          "seconds": 23.04772152,
+          "cpuSeconds": 30.403446,
+          "native": {
+            "100": 6,
+            "750": 6
+          },
+          "affinity": "2-3"
+        }
+      }
+    },
+    "multi-4862137": {
+      "rawAffordableReceipts": 16,
+      "nativeVerifiedWinners": [
+        {
+          "seed": 4862137,
+          "lots": [
+            1205563257
+          ],
+          "copper": 2000000,
+          "mean": 164717.5028032932,
+          "se": 216.71273629191194
+        },
+        {
+          "seed": 4862137,
+          "lots": [
+            1205563257
+          ],
+          "copper": 2000000,
+          "mean": 164717.5028032932,
+          "se": 216.71273629191194
+        }
+      ],
+      "endpoint": {
+        "control": {
+          "seconds": 68.070483015,
+          "cpuSeconds": 87.989309,
+          "native": {
+            "100": 16,
+            "750": 16
+          },
+          "affinity": "6-7"
+        },
+        "direct": {
+          "seconds": 59.045351096,
+          "cpuSeconds": 81.593841,
+          "native": {
+            "100": 6,
+            "750": 16
+          },
+          "affinity": "6-7"
+        }
+      }
+    },
+    "4862137": {
+      "rawAffordableReceipts": 11,
+      "nativeVerifiedWinners": [
+        {
+          "lots": [
+            1204211828,
+            1207977460
+          ],
+          "mean": 171917.3695101903,
+          "se": 221.50571141570623,
+          "copper": 60000000
+        },
+        {
+          "lots": [
+            1204211828
+          ],
+          "mean": 165027.328760725,
+          "se": 202.37702574371013,
+          "copper": 30000000
+        }
+      ],
+      "endpoint": {
+        "control": {
+          "seconds": 22.825620091,
+          "cpuSeconds": 30.328432999999997,
+          "native": {
+            "100": 6,
+            "750": 6
+          },
+          "affinity": "6-7"
+        },
+        "direct": {
+          "seconds": 20.84540858,
+          "cpuSeconds": 27.294289,
+          "native": {
+            "100": 6,
+            "750": 6
+          },
+          "affinity": "4-5"
+        }
+      }
+    }
+  },
+  "enhanced": {
+    "enh-control": {
+      "physicalReceipts": 111,
+      "endpoint": {
+        "seconds": 342.36883561,
+        "cpuSeconds": 521.051505,
+        "native": {
+          "100": 111,
+          "750": 111
+        },
+        "affinity": "2-3"
+      },
+      "preferred": {
+        "enchantGem": [
+          7964,
+          115804
+        ],
+        "mean": 165726.5718242979,
+        "se": 217.66842979772682,
+        "cost": 30015500
+      },
+      "value": {
+        "enchantGem": [
+          7964,
+          115804
+        ],
+        "mean": 165726.5718242979,
+        "se": 217.66842979772682,
+        "cost": 30015500
+      }
+    },
+    "enh-bounded4862137": {
+      "physicalReceipts": 111,
+      "endpoint": {
+        "seconds": 347.952561942,
+        "cpuSeconds": 495.55570099999994,
+        "native": {
+          "100": 102,
+          "750": 111
+        },
+        "affinity": "4-5"
+      },
+      "preferred": {
+        "enchantGem": [
+          7964,
+          115807
+        ],
+        "mean": 165845.23443875558,
+        "se": 203.3131786449633,
+        "cost": 30015500
+      },
+      "value": {
+        "enchantGem": [
+          7964,
+          115807
+        ],
+        "mean": 165845.23443875558,
+        "se": 203.3131786449633,
+        "cost": 30015500
+      }
+    },
+    "enh-final31459": {
+      "physicalReceipts": 111,
+      "endpoint": {
+        "seconds": 390.47087883899997,
+        "cpuSeconds": 543.276434,
+        "native": {
+          "100": 66,
+          "750": 111
+        },
+        "affinity": "6-7"
+      },
+      "preferred": {
+        "enchantGem": [
+          7964,
+          115804
+        ],
+        "mean": 165726.5718242979,
+        "se": 217.66842979772682,
+        "cost": 30015500
+      },
+      "value": {
+        "enchantGem": [
+          7964,
+          115804
+        ],
+        "mean": 165726.5718242979,
+        "se": 217.66842979772682,
+        "cost": 30015500
+      }
+    },
+    "enh-final4862137": {
+      "physicalReceipts": 111,
+      "endpoint": {
+        "seconds": 261.693005621,
+        "cpuSeconds": 438.17415299999993,
+        "native": {
+          "100": 66,
+          "750": 111
+        },
+        "affinity": "2-3"
+      },
+      "preferred": {
+        "enchantGem": [
+          7964,
+          115807
+        ],
+        "mean": 165845.23443875558,
+        "se": 203.3131786449633,
+        "cost": 30015500
+      },
+      "value": {
+        "enchantGem": [
+          7964,
+          115807
+        ],
+        "mean": 165845.23443875558,
+        "se": 203.3131786449633,
+        "cost": 30015500
+      }
+    }
+  },
+  "deadlines": {
+    "equipment": {
+      "battles": 154,
+      "atDeadline": {
+        "status": "running",
+        "progress": {
+          "phase": "simulating",
+          "completed": 50,
+          "total": 50
+        },
+        "elapsedMs": 120116.40527,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "selectedSlots": 16,
+      "cpuAffinity": "6-7",
+      "nativeByPurchaseCount": {
+        "('auction-candidate', 0)": 1,
+        "('auction-candidate', 1)": 152,
+        "('auction-candidate', 6)": 1
+      },
+      "assembly": [
+        {
+          "seconds": 74.270589382,
+          "status": "running",
+          "kind": "assembly",
+          "phase": "simulating",
+          "battles": 54,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 493,
+          "discoveryComplete": true,
+          "fullSetAssignments": "6578145756",
+          "checked": 1
+        }
+      ]
+    },
+    "enhanced": {
+      "battles": 256,
+      "atDeadline": {
+        "status": "running",
+        "progress": {
+          "phase": "catalog",
+          "completed": 4729,
+          "total": 4729
+        },
+        "elapsedMs": 120057.844507,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "selectedSlots": 16,
+      "cpuAffinity": "6-7",
+      "nativeByPurchaseCount": {
+        "('auction-candidate', 0)": 1,
+        "('auction-candidate', 1)": 21,
+        "('auction-candidate', 6)": 1,
+        "('auction-candidate', 2)": 158,
+        "('auction-candidate', 3)": 75
+      },
+      "assembly": [
+        {
+          "seconds": 41.42298751799999,
+          "status": "running",
+          "kind": "assembly",
+          "phase": "enhancements",
+          "battles": 54,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "matchedLots": 493,
+          "discoveryComplete": true,
+          "fullSetAssignments": "6578145756",
+          "checked": 58
+        }
+      ]
+    }
+  }
+}

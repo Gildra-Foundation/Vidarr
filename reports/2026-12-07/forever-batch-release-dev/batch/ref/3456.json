@@ -1,0 +1,28 @@
+{
+  "id": 3456,
+  "spec": "mage-fire",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "b3bd8ffa36f65c4b33e6a2a9cf08841aa5fd5cabc2d4bfa23ee1a49085728ca9",
+  "request": "1794063f36efe20b9b8460a52181c86d4960d6ef1ee8eb6ce671840665ee092e",
+  "sources": [
+    [
+      "scarlet-monastery",
+      3974
+    ]
+  ],
+  "effects": [
+    9515,
+    1293501
+  ],
+  "samples": 750,
+  "primary": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "stripped": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "primaryDps": 580.6565158007173,
+  "hits": 57769,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

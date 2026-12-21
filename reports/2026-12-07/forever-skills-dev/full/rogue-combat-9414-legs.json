@@ -1,0 +1,27 @@
+{
+  "spec": "rogue-combat",
+  "id": 9414,
+  "slot": "legs",
+  "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+  "trial": "e80f852f205e789c9f0093fa8bf1af7ecc2f05e47cd1ea93b52c968ff7020738",
+  "row": "ed7dfed47e72f6de39d430aab5119921a7dad80d812a0123f028edb26b645f55",
+  "direct": "164455a720b031d16f2cc9e63e456d61fabaa4778be4d88f3fd95fc944c94f0c",
+  "restored": "164455a720b031d16f2cc9e63e456d61fabaa4778be4d88f3fd95fc944c94f0c",
+  "removed": "164455a720b031d16f2cc9e63e456d61fabaa4778be4d88f3fd95fc944c94f0c",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

@@ -1,0 +1,35 @@
+{
+  "control": {
+    "options": 1657,
+    "hash": "057bb9e266ab861af99b35165b3790460ce65b518fe847fba5677f55a63d7a45",
+    "unverified": 59,
+    "scheduledCatalogRetries": 59,
+    "statusAtDeadline": "running",
+    "ms": 120108.366885,
+    "battles": 355,
+    "recordedLookupMs": 2.413122999991174,
+    "recordedDetailsMs": 4.033771999995224
+  },
+  "equipment": {
+    "options": 1657,
+    "hash": "057bb9e266ab861af99b35165b3790460ce65b518fe847fba5677f55a63d7a45",
+    "unverified": 16,
+    "scheduledCatalogRetries": 10,
+    "statusAtDeadline": "running",
+    "ms": 120016.163917,
+    "battles": 251,
+    "recordedLookupMs": 1.657498000000487,
+    "recordedDetailsMs": 4.133943000008003
+  },
+  "enhanced": {
+    "options": 1657,
+    "hash": "057bb9e266ab861af99b35165b3790460ce65b518fe847fba5677f55a63d7a45",
+    "unverified": 16,
+    "scheduledCatalogRetries": 10,
+    "statusAtDeadline": "running",
+    "ms": 120026.498655,
+    "battles": 251,
+    "recordedLookupMs": 1.8614979999983916,
+    "recordedDetailsMs": 7.809712000002037
+  }
+}

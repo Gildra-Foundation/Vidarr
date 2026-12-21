@@ -1,0 +1,21 @@
+REJECT reference ('cases', 'pair', 'base') Changed evidence: reference.json
+REJECT bonus ('rows', 'warrior-fury', 'dpsPerUnit') Changed evidence: bonus.json
+REJECT table ('rows', 0, 'after') Changed evidence: table.json
+REJECT preview ('main', 'native', 'gain') Changed evidence: preview.json
+REJECT replay ('finish', 'native', 'gain') Different replay
+REJECT before/finish ('revision',) Unexpected domain or preset
+REJECT after/finish ('native', 'dps') Unexpected domain or preset
+REJECT after/finish ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Wrong source
+REJECT after/finish ('setEffects', 'bestDps', 'gain') Wrong set contribution
+REJECT after/main ('bestDps', 'gain') Different best drop
+REJECT after/pair ('scored',) Unexpected domain or preset
+REJECT after/off ('slots', 0) Unexpected domain or preset
+REJECT locked-after/quick-main ('bestDps', 'changes') Unselected off-hand changed
+REJECT locked-after/full-main ('visited',) Incomplete search
+REJECT locked-after/full-both ('bestDps', 'changes') Lost selected two-handed upgrade
+REJECT locked-before/quick-main ('bestDps', 'gain') Missing original removal
+REJECT smoke-final ('web',) Incorrect DEV release
+REJECT ui/forever-dalrend-dev (0, 'foreignGuestHTTP') Different UI result
+REJECT ui/forever-dalrend-dev (0, 'rows', 1, 'overflow') Invalid UI evidence
+REJECT ui/forever-dalrend-dev (0, 'rows', 0, 'bosses', 0) Invalid UI evidence
+REJECT ui/forever-dalrend-dev (0, 'rows', 2, 'setLines') Invalid UI evidence

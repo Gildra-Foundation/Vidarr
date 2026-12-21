@@ -1,0 +1,243 @@
+{
+  "parent": "a91c4d19b",
+  "revision": "93751eaca5dec5795a0e5bfe58d6bab626878933",
+  "dataset": "Frozen Eversong, 2237 admitted lots, 10000 gold, original 16-slot domain",
+  "evidence": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-domain.0a1V3ZoO",
+  "wholeMarketEconomics": {
+    "sourceLots": 2237,
+    "placements": 3463,
+    "rankKeysUnchanged": 3463,
+    "all16": {
+      "before": {
+        "BACK": 48,
+        "CHEST": 89,
+        "FEET": 60,
+        "FINGER_1": 136,
+        "FINGER_2": 136,
+        "HANDS": 56,
+        "HEAD": 50,
+        "LEGS": 54,
+        "MAIN_HAND": 380,
+        "NECK": 97,
+        "OFF_HAND": 369,
+        "SHOULDER": 48,
+        "TRINKET_1": 26,
+        "TRINKET_2": 26,
+        "WAIST": 55,
+        "WRIST": 72
+      },
+      "after": {
+        "BACK": 48,
+        "CHEST": 89,
+        "FEET": 60,
+        "FINGER_1": 136,
+        "FINGER_2": 136,
+        "HANDS": 56,
+        "HEAD": 50,
+        "LEGS": 54,
+        "MAIN_HAND": 378,
+        "NECK": 97,
+        "OFF_HAND": 367,
+        "SHOULDER": 47,
+        "TRINKET_1": 26,
+        "TRINKET_2": 26,
+        "WAIST": 55,
+        "WRIST": 72
+      },
+      "productBefore": "1628562952422590986509872472000",
+      "productAfter": "1578374432078270131781438054400"
+    },
+    "hands": {
+      "oldPhysicalKeys": 129860,
+      "newPhysicalKeys": 128405,
+      "allCheapestCanonicalReceiptsMatch": true,
+      "legalBefore": 129860,
+      "legalAfter": 128405,
+      "beforeByMask": {
+        "__": 1,
+        "_O": 369,
+        "M_": 380,
+        "MO": 129110
+      },
+      "afterByMask": {
+        "__": 1,
+        "_O": 367,
+        "M_": 378,
+        "MO": 127659
+      },
+      "purchaseRejects": [
+        11110,
+        11067
+      ],
+      "wearRejects": [
+        0,
+        0
+      ]
+    },
+    "fullSinglesPhysicalClasses": {
+      "before": 1815,
+      "after": 1810
+    }
+  },
+  "closedHttp": {
+    "equipment": {
+      "fixture": "Four original Eversong lots, both hands, archived Fury with off hand explicitly unequipped so buying an upgrade wins.",
+      "beforeAfterProfiles": [
+        30,
+        15
+      ],
+      "beforeAfterSeconds": [
+        34.381701222000004,
+        18.340997473999998
+      ],
+      "checkedBeforeAfter": [
+        25,
+        9
+      ],
+      "allPublicDifferences": [
+        ".combinationCount",
+        ".combinationsChecked",
+        ".pruningCounts.procurementAssignments",
+        ".pruningCounts.procurementBranches",
+        ".searchId",
+        ".simulations",
+        ".updatedSearch.searchId",
+        ".validCombinations"
+      ],
+      "winningReceipt": [
+        1205410276
+      ],
+      "valueReceipt": [
+        1205410276
+      ],
+      "pricedCommodityIds": 0,
+      "sha256": [
+        "afcf184be5dfac737fa7d22ca69d5bc1d555eb160725cc3521a4f27ea743e8a9",
+        "b7fbbf46612dd2032e6eaf9bb855de98747c12dbc24ad115da9fa8ed62d26878"
+      ]
+    },
+    "enhancedNoStock": {
+      "fixture": "Four original Eversong lots, both hands, archived Fury with off hand explicitly unequipped so buying an upgrade wins.",
+      "beforeAfterProfiles": [
+        31,
+        15
+      ],
+      "beforeAfterSeconds": [
+        67.88581399,
+        25.261706782999998
+      ],
+      "checkedBeforeAfter": [
+        25,
+        25
+      ],
+      "allPublicDifferences": [
+        ".searchId",
+        ".simulations",
+        ".updatedSearch.searchId"
+      ],
+      "winningReceipt": [
+        1205410276
+      ],
+      "valueReceipt": [
+        1205410276
+      ],
+      "pricedCommodityIds": 0,
+      "sha256": [
+        "024c539f0c0ec8cd50efd2b3cb16e2d7b01f01bfb0b2d76e46e5a5d3e6408d25",
+        "98062edff04ce1a69eb62205d1fe47d6f8cfca9da9b7a7d33710d4e11422af7a"
+      ]
+    },
+    "enhancedPriced": {
+      "fixture": "Four original Eversong lots, both hands, archived Fury with off hand explicitly unequipped so buying an upgrade wins.",
+      "beforeAfterProfiles": [
+        84,
+        36
+      ],
+      "beforeAfterSeconds": [
+        199.858176449,
+        102.739500462
+      ],
+      "checkedBeforeAfter": [
+        25,
+        25
+      ],
+      "allPublicDifferences": [
+        ".searchId",
+        ".simulations",
+        ".updatedSearch.searchId"
+      ],
+      "winningReceipt": [
+        1205410276
+      ],
+      "valueReceipt": [
+        1205410276
+      ],
+      "pricedCommodityIds": 2,
+      "sha256": [
+        "d0ce589c47d2eb00660ad000f2f06ea0165be9d751ac92ee2a58ff5d506e997a",
+        "9850093c36afd11204814ebdfda70dec4f3ccbaac704257cfcdf09c71507c1a4"
+      ]
+    },
+    "equipmentIndependentSeeds": {
+      "fixture": "Four original Eversong lots, both hands, archived Fury with off hand explicitly unequipped so buying an upgrade wins.",
+      "beforeAfterProfiles": [
+        30,
+        15
+      ],
+      "beforeAfterSeconds": [
+        83.957555146,
+        23.220055564000003
+      ],
+      "checkedBeforeAfter": [
+        25,
+        9
+      ],
+      "allPublicDifferences": [
+        ".combinationCount",
+        ".combinationsChecked",
+        ".pruningCounts.procurementAssignments",
+        ".pruningCounts.procurementBranches",
+        ".searchId",
+        ".simulations",
+        ".updatedSearch.searchId",
+        ".validCombinations"
+      ],
+      "winningReceipt": [
+        1205410276
+      ],
+      "valueReceipt": [
+        1205410276
+      ],
+      "pricedCommodityIds": 0,
+      "sha256": [
+        "350f04d0ab3251b155aeddf473a74bd5ee3213e9c4d10a1826b3be5779a3f266",
+        "291d9d68dad73c2b2cd98ef2b54faf70fd87af358cbe2cac7375d368e582295b"
+      ]
+    }
+  },
+  "nativeControls": {
+    "nativeProfiles": 68,
+    "matchedPairContexts": 30,
+    "negativePairContexts": 4,
+    "negativeControl": "Bonus 40, native stat 63 (avoidance), changes the stat vector.",
+    "comparison": [
+      "46 applied stats",
+      "unrounded DPS and mean standard error",
+      "per-fight DPS vector digest",
+      "event count"
+    ],
+    "actors": [
+      "Death_Knight_Frost",
+      "Warrior_Arms",
+      "archivedFury"
+    ],
+    "seeds": [
+      31459,
+      91703,
+      4862137,
+      19791119
+    ],
+    "raw": "d6483fa06b33003b6ef19aac791605f6ca95012e300db00fa7abf26b48d48c40",
+    "scope": "Includes the gloves at [43,13663,13901]. Their pre-existing bare armor curve requires separate positive evidence and this family is excluded from the production shortcut."
+  }
+}

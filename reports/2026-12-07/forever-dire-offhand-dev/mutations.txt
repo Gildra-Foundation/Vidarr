@@ -1,0 +1,21 @@
+REJECT complete ('cases', 'hunter', 'winner') Changed evidence: complete.json
+REJECT primary ('checks', 'withoutSkill') Changed evidence: primary.json
+REJECT table ('rows', 0, 'attempts') Changed evidence: table.json
+REJECT preview ('hunter', 'native', 'iterations') Changed evidence: preview.json
+REJECT primary ('checks', 'withoutBoth') Changed evidence: primary.json
+REJECT table ('rows', 0, 'starts') Changed evidence: table.json
+REJECT table ('rows', 2, 'stats', 'attackPower') Changed evidence: table.json
+REJECT before/hunter ('revision',) Changed evidence: hunter.json
+REJECT preview ('elemental', 'gain') Changed evidence: preview.json
+REJECT replay ('hunter', 'native', 'gain') Different replay
+REJECT after/hunter ('bestDps', 'changes', 0, 'item', 'id') Different search domain or ranking
+REJECT after/hunter ('native', 'bonusActive') Different search domain or ranking
+REJECT after/elemental ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Different search domain or ranking
+REJECT after/hunter ('scored',) Different search domain or ranking
+REJECT after/elemental ('slots', 0) Different search domain or ranking
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-dire-offhand-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-dire-offhand-dev (0, 'rows', 1, 'overflow') Bad UI evidence
+REJECT ui/forever-dire-offhand-dev (0, 'rows', 0, 'bonus') Missing target warning
+REJECT ui/forever-dire-offhand-dev (1, 'rows', 2, 'clipped') Bad UI evidence
+REJECT ui/forever-dire-offhand-dev (1, 'rows', 1, 'profileCaveat') Missing target warning

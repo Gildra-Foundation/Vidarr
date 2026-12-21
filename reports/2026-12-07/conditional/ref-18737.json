@@ -1,0 +1,153 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 18737,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "8e7b2b6862eccc608467e4db158ad3976f18095b1a846223ce889682002ba6e5",
+      "disabled": "8e7b2b6862eccc608467e4db158ad3976f18095b1a846223ce889682002ba6e5",
+      "active": "c35ce993310b804fe3a40983cd6f9041e370ce6857c21f395d1591620db55539",
+      "removed": "8e7b2b6862eccc608467e4db158ad3976f18095b1a846223ce889682002ba6e5",
+      "restored": "746e3b1f2032aa18143ae0b2cf2524cd23cb52464c49872b969e3c7ec3ebce88",
+      "gain": 2.567748641164761,
+      "error": 0.004398303134030678,
+      "different": 750
+    },
+    {
+      "id": 18737,
+      "slot": "main_hand",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 647
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "52129b4400327a8a9a0591b0524102c5b96c0b1300b1e6a85c475eaff07d4afe",
+      "disabled": "52129b4400327a8a9a0591b0524102c5b96c0b1300b1e6a85c475eaff07d4afe",
+      "active": "b9faac27d063f68df44c613ad6204200c012972d1f43f8f81a04557c9e801940",
+      "removed": "4bbc2b22ac3341683c5dd191ac21ed92c7c60d899aebbf1085abf3e55715725f",
+      "restored": "b9faac27d063f68df44c613ad6204200c012972d1f43f8f81a04557c9e801940",
+      "gain": 1.2729184347118097,
+      "error": 0.00339162331631589,
+      "different": 0
+    },
+    {
+      "id": 18737,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 18737,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "5ab903df87f103e5c7d25680a74d4f408152f858b23c69fdd5fa53259eac53ed",
+      "disabled": "5ab903df87f103e5c7d25680a74d4f408152f858b23c69fdd5fa53259eac53ed",
+      "active": "91d44d6305395181aff6001e907f9f5c4efce15d915986854f51c89483086471",
+      "removed": "5ab903df87f103e5c7d25680a74d4f408152f858b23c69fdd5fa53259eac53ed",
+      "restored": "91d44d6305395181aff6001e907f9f5c4efce15d915986854f51c89483086471",
+      "gain": 1.7146152982268819,
+      "error": 0.003634255232395702,
+      "different": 0
+    },
+    {
+      "id": 18737,
+      "slot": "off_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "e08d129c74d2a14e625967ee0f92cdf65de90ada46e1a86b6b15b9302f2695bc",
+      "disabled": "e08d129c74d2a14e625967ee0f92cdf65de90ada46e1a86b6b15b9302f2695bc",
+      "active": "0bd18a135486819e16cffb6c54016f94fc6fd75bdd45d142240e6a0419a909a3",
+      "removed": "e08d129c74d2a14e625967ee0f92cdf65de90ada46e1a86b6b15b9302f2695bc",
+      "restored": "0bd18a135486819e16cffb6c54016f94fc6fd75bdd45d142240e6a0419a909a3",
+      "gain": 1.6976323660726234,
+      "error": 0.004124400464318737,
+      "different": 0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": 274609,
+  "spec": "hunter-marksmanship",
+  "index": 0,
+  "slot": "head",
+  "item": "1b52818f6f4af6dee45be964b32cf66f6ca9aa4020b1ba9d161f1fdd0d99d086",
+  "request": "6903f901184a612bda1d310a6abc4dd6036d5dcb71b83820aa303869d9a77588",
+  "sources": [
+    [
+      "the-drowned-city",
+      260243
+    ]
+  ],
+  "effects": [
+    1295039
+  ],
+  "samples": 750,
+  "primary": "29196fd057446ec7ad1e66c331db4a85ac84fb64f8c4c162e3de8c231e88354f",
+  "stripped": "b9274b92eb02791760acdd759e200d519f3d0e6eda74f5fc9dc6590e5b0c0790",
+  "primaryDps": 1017.9567507710406,
+  "hits": 83582,
+  "main": 0,
+  "ranged": 73389,
+  "dpsPerUnit": -3.616654553126576,
+  "standardError": 1.0509155124544196,
+  "identicalFights": 0
+}

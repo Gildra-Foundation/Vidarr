@@ -1,0 +1,7 @@
+7d16ddd89 Player Audit independent armor measurements and inventory results with sixteen corruption checks
+ab80d20f4 Player Verify effect regressions against the deployed worker while pinning every search result
+8d13275a3 Player Exercise a bag upgrade and keyboard access to the second estimate on four DEV views
+f3208a0a3 Player Reproduce five inventory controls against both engines and compare DEV releases
+5deafa42a Player Scope ForeverSims bonus armor translation to the measured item and preset
+4758c438e Player Measure 26 bonus armor placements twice and pin the 17 matching controls
+c701273f1 Player Rebuild imported stock once for independent ForeverSims receipt verification

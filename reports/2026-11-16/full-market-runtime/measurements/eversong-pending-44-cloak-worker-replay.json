@@ -1,0 +1,82 @@
+{
+  "revision": "f4609cabe",
+  "scope": "Isolated local two-CPU replay of the 44 unfinished equipment profiles from the 180s frozen Eversong site job; same Go worker, SimC, actor, 120s fight, native APL, 750 iterations and seed, independent cold workers. Does not time a complete market.",
+  "archiveMatchedFinalistBaseDigest": "0b6699bc1a1e426249dad902e01b3194cafa93b6aab4a29bfa0239f1ca06f999",
+  "physicalProfiles": 44,
+  "equalMeanStandardErrorAndIterations": true,
+  "siteAt180Seconds": {
+    "equipment": {
+      "auction-candidate": {
+        "submitted": 4,
+        "returned": 4
+      },
+      "auction-finalist": {
+        "submitted": 45,
+        "returned": 1
+      }
+    },
+    "enhanced": {
+      "auction-candidate": {
+        "submitted": 4,
+        "returned": 4
+      },
+      "auction-finalist": {
+        "submitted": 49,
+        "returned": 27
+      }
+    }
+  },
+  "batchReplay": {
+    "recorded": {
+      "sizes": [
+        25,
+        19
+      ],
+      "firstSeconds": 89.242,
+      "halfSeconds": 106.778,
+      "allSeconds": 106.78
+    },
+    "small": {
+      "sizes": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2
+      ],
+      "firstSeconds": 28.833,
+      "halfSeconds": 57.319,
+      "allSeconds": 103.67
+    }
+  },
+  "evidenceSha256": "56deffbda3cf528f79a147b8deac280698a3d09baf5076f1dcce232c709b1c08",
+  "secondTrial": [
+    {
+      "strategy": "recorded",
+      "sizes": [
+        25,
+        19
+      ],
+      "firstSeconds": 73.652,
+      "totalSeconds": 89.38
+    },
+    {
+      "strategy": "balanced",
+      "sizes": [
+        22,
+        22
+      ],
+      "firstSeconds": 84.092,
+      "totalSeconds": 84.58
+    }
+  ],
+  "sameScoresAcrossAllFourRuns": true,
+  "exactlyReplayedBaseline": 180267.23038177157,
+  "topSingleDPS": 177084.66124178315,
+  "distinctScoreAndErrorPairs": 31,
+  "upgradesWhenEquippedAlone": 0,
+  "note": "Screening these items out of arbitrary builds based on their observed solo loss would not be safe. Cross-trial absolute timings vary with shared host load."
+}

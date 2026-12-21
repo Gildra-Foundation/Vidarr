@@ -1,0 +1,27 @@
+{
+  "id": 18396,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "db54230bc5d8dd16887e57561b83149ef447220835c6905009abbf113b485f18",
+  "request": "12ed37522260d4000b13848cfc1a155b1f2718b1d461903ab3e0c0da0fad45a2",
+  "sources": [
+    [
+      "dire-maul",
+      11486
+    ]
+  ],
+  "effects": [
+    1302342
+  ],
+  "samples": 750,
+  "primary": "36fbe080263f9cd7e85cf1f3bdee657e06c40dd1239957ffef2b9ebb0e0d2930",
+  "stripped": "36fbe080263f9cd7e85cf1f3bdee657e06c40dd1239957ffef2b9ebb0e0d2930",
+  "primaryDps": 524.2483298414462,
+  "hits": 56523,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

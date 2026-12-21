@@ -1,0 +1,5 @@
+{
+  "Replace": {
+    "~/.codex/worktrees/gear-planner-improvements/Gildra-atlas/backend/cmd/rotation-sim-worker/main.go": "~/Documents/Codex/2026-11-16/new-chat/outputs/planner-worker-isolated/worker.go"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "c2e78d9dcd97424443ccc92b050ac49f34a88181",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 820.1531883615056,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 11819
+        },
+        "name": "Second Wind",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Golem Lord Argelmach",
+            "npcId": 8983,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 822.7694660076563,
+    "gain": 2.6162776461507065,
+    "gainPerGold": null,
+    "gainStandardError": 0.302608753770242
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6"
+}

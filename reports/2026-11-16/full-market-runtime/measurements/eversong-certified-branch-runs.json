@@ -1,0 +1,125 @@
+{
+  "scrollsAndConcurrentFights": {
+    "control": {
+      "nativeFights": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "seconds": [
+        35.575415999,
+        38.307087788,
+        34.423847433999995,
+        36.099998577
+      ],
+      "medianSeconds": 35.837707288000004,
+      "peakFinalistConcurrency": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "finalistMedianSeconds": 15.324999304999999
+    },
+    "changed": {
+      "nativeFights": [
+        65,
+        65,
+        65,
+        65
+      ],
+      "seconds": [
+        42.55046296100001,
+        28.695155416000002,
+        28.861997989,
+        38.551371769000006
+      ],
+      "medianSeconds": 33.706684879,
+      "peakFinalistConcurrency": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "finalistMedianSeconds": 11.083940499499999
+    },
+    "independentFinalistChecks": 10
+  },
+  "gemPermutations": {
+    "control": {
+      "nativeFights": [
+        76,
+        76
+      ],
+      "seconds": [
+        61.357474491,
+        31.394065449000003
+      ],
+      "medianSeconds": 46.37576997,
+      "peakFinalistConcurrency": [
+        2,
+        2
+      ],
+      "finalistMedianSeconds": 17.771701566500003
+    },
+    "changed": {
+      "nativeFights": [
+        64,
+        64
+      ],
+      "seconds": [
+        39.800831561,
+        25.091959081
+      ],
+      "medianSeconds": 32.446395321,
+      "peakFinalistConcurrency": [
+        2,
+        2
+      ],
+      "finalistMedianSeconds": 8.522253826499998
+    },
+    "independentFinalistChecks": 10
+  },
+  "fullMarket": {
+    "equipment": {
+      "cores": "0-1",
+      "elapsedSeconds": 120.159063878,
+      "observedStatus": "running",
+      "nativeFights": 213,
+      "progress": {
+        "seconds": 120.063382413,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 213,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      },
+      "budgetCopper": 100000000,
+      "source": "2026-11-18T21:23:38Z"
+    },
+    "enhanced": {
+      "cores": "2-3",
+      "elapsedSeconds": 120.179894527,
+      "observedStatus": "running",
+      "nativeFights": 213,
+      "progress": {
+        "seconds": 120.11503049000001,
+        "status": "running",
+        "kind": "search",
+        "phase": "enhancements",
+        "battles": 213,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": false
+      },
+      "budgetCopper": 100000000,
+      "source": "2026-11-18T21:23:38Z"
+    }
+  },
+  "scope": "Local cold runs on pinned pairs of cores, under variable host load. 16-slot 10,000-gold full-market jobs observed for 120 seconds; observed status precedes deliberate cancellation. Small chest control used the next archive for an item reference; commodity prices and gear lots are synchronized in both small markets. Chest starts unequipped, ring fixture starts with both ring slots empty."
+}

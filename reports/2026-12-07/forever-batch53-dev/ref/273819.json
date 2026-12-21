@@ -1,0 +1,27 @@
+{
+  "id": 273819,
+  "spec": "hunter-marksmanship",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "d73d21d83d09d26e190902eb1c5fad03f677b9ba64dd183e53ffb23647c2a554",
+  "request": "e604dc31b506701ef04a3f50d4552792a2cfa6a9cad7fe496cf8fa46c4ed651f",
+  "sources": [
+    [
+      "the-stockade",
+      1663
+    ]
+  ],
+  "effects": [
+    1292573
+  ],
+  "samples": 750,
+  "primary": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+  "stripped": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+  "primaryDps": 1031.034347715852,
+  "hits": 84866,
+  "main": 0,
+  "ranged": 75315,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

@@ -1,0 +1,49 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "patch": "5258af9c579fa3b6370d666b79b6b5756593746f88a078c8fbcf3405986566a1",
+  "encounter": "3e1c39e34ca8ec4364757f050732fecd6b6576cdead5643a1b585c8715fb9105",
+  "rows": [
+    [
+      "paladin-retribution",
+      18326,
+      "hands",
+      "ee6c38f87309a7228483ccb122c88d672230f2837ee0f10163c22b3e7c5660d7",
+      "72fca393bae97200fee0645effa78ccb9827dfef5b0c8d4352695eea22216ac9",
+      "f8f31344fafecbc7b97f904ec15e0798c99d0be5134ac13d18991e1759a2ac07"
+    ],
+    [
+      "paladin-retribution",
+      274651,
+      "chest",
+      "06f78f7283e34a281a917afc1cfdd6e8b029c5b64e5329949d29427a8f3d07ac",
+      "4b2fec4b47770485d306bd78e5d5c612efcb5c15239f830868e373a61dddbeb0",
+      "c17448383b439720347a024aadd988c0686df0779d140cb7f7c42a592422550e"
+    ],
+    [
+      "paladin-retribution",
+      276742,
+      "waist",
+      "966899d566b818f06a625759a1dbbac51c6acf57f8fa95cf091595ca25aaebad",
+      "f8be9c65cea2edb32749f1a4d434d08b2b1c6d7423a7dafd57ff181e525ad908",
+      "2c518a3bdaa0b588070d3c2dc6ba8b8dfcf9448807d0577eb4f486bff6def500"
+    ],
+    [
+      "warrior-fury",
+      274651,
+      "chest",
+      "1e4214576853d7e1488b972182361950ef559706d3b87b5e09944b740737aa6b",
+      "3035d8e3ff82b716a235085781fa77588747e923f0d9c6b20fcc39ed5473cbd5",
+      "bdd0931efc54fcc4e102dcc469fbdf2fa5a95ed3f0543764116951cf63dc7874"
+    ],
+    [
+      "warrior-fury",
+      276742,
+      "waist",
+      "fb6716b47f806656448d6efb26471d2b0f551ec7177857b6f0a2c6c554d1938c",
+      "9951c645458ab396d34afeabf4cd11fb9c589d0c261f0ee4bdfb3743ae416225",
+      "08a85e76976ba7af2a83cf3464a6ac0a441d210f90fe02bbf731f53d9a80d858"
+    ]
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "stressMean": 40209.47044991066,
+  "fights": 99,
+  "channels": 23,
+  "observedFightMaximum": 42947.00882305637,
+  "independentHitMaximaAtObservedRates": 107039.15194237148,
+  "independentOutcomeCountMaxima": 171071.40935358885,
+  "channelsByContribution": [
+    {
+      "action": "bloodbath",
+      "kind": "direct_results",
+      "recordedHits": 1891.0,
+      "observedMaximum": 104404.38842934532,
+      "contribution": 16618.577316489223
+    },
+    {
+      "action": "bloodthirst",
+      "kind": "direct_results",
+      "recordedHits": 2075.0,
+      "observedMaximum": 94650.7438690461,
+      "contribution": 16532.01123975342
+    },
+    {
+      "action": "auto_attack_mh",
+      "kind": "direct_results",
+      "recordedHits": 6046.0,
+      "observedMaximum": 15431.941317177938,
+      "contribution": 7853.6630642809605
+    },
+    {
+      "action": "crushing_blow_mh",
+      "kind": "direct_results",
+      "recordedHits": 1348.0,
+      "observedMaximum": 66678.72528225427,
+      "contribution": 7565.902498356797
+    },
+    {
+      "action": "rampage4",
+      "kind": "direct_results",
+      "recordedHits": 3364.0,
+      "observedMaximum": 25766.139149140214,
+      "contribution": 7296.068358392902
+    },
+    {
+      "action": "rampage3",
+      "kind": "direct_results",
+      "recordedHits": 3364.0,
+      "observedMaximum": 22713.30227646758,
+      "contribution": 6431.611856737116
+    },
+    {
+      "action": "raging_blow_mh",
+      "kind": "direct_results",
+      "recordedHits": 1571.0,
+      "observedMaximum": 45512.76638188806,
+      "contribution": 6018.565318682336
+    },
+    {
+      "action": "rampage2",
+      "kind": "direct_results",
+      "recordedHits": 3384.0,
+      "observedMaximum": 20040.236460350654,
+      "contribution": 5708.430991736246
+    },
+    {
+      "action": "rampage1",
+      "kind": "direct_results",
+      "recordedHits": 3390.0,
+      "observedMaximum": 16642.99942028073,
+      "contribution": 4749.138723463945
+    },
+    {
+      "action": "bloodbath_dot",
+      "kind": "tick_results",
+      "recordedHits": 3235.0,
+      "observedMaximum": 16135.463609020144,
+      "contribution": 4393.789964240755
+    },
+    {
+      "action": "execute_mainhand",
+      "kind": "direct_results",
+      "recordedHits": 984.0,
+      "observedMaximum": 50009.84772885056,
+      "contribution": 4142.229811884592
+    },
+    {
+      "action": "crushing_blow_oh",
+      "kind": "direct_results",
+      "recordedHits": 1348.0,
+      "observedMaximum": 33062.83086183317,
+      "contribution": 3751.573737521138
+    },
+    {
+      "action": "auto_attack_oh",
+      "kind": "direct_results",
+      "recordedHits": 5874.0,
+      "observedMaximum": 7474.176648818747,
+      "contribution": 3695.565120804825
+    },
+    {
+      "action": "raging_blow_oh",
+      "kind": "direct_results",
+      "recordedHits": 1571.0,
+      "observedMaximum": 23133.273603586735,
+      "contribution": 3059.122292191478
+    },
+    {
+      "action": "deep_wounds",
+      "kind": "tick_results",
+      "recordedHits": 4293.0,
+      "observedMaximum": 6496.692692992504,
+      "contribution": 2347.6684958768365
+    },
+    {
+      "action": "execute_offhand",
+      "kind": "direct_results",
+      "recordedHits": 984.0,
+      "observedMaximum": 24785.196941187798,
+      "contribution": 2052.9153021993934
+    },
+    {
+      "action": "lightning_strike_raging_blow",
+      "kind": "direct_results",
+      "recordedHits": 409.0,
+      "observedMaximum": 36530.16374616156,
+      "contribution": 1257.6462097794679
+    },
+    {
+      "action": "odyns_fury_mh",
+      "kind": "tick_results",
+      "recordedHits": 657.0,
+      "observedMaximum": 20841.156214302886,
+      "contribution": 1152.5790936697808
+    },
+    {
+      "action": "lightning_strike_crushing_blow",
+      "kind": "direct_results",
+      "recordedHits": 333.0,
+      "observedMaximum": 33564.37212373363,
+      "contribution": 940.8195216501092
+    },
+    {
+      "action": "lightning_strike_execute",
+      "kind": "direct_results",
+      "recordedHits": 233.0,
+      "observedMaximum": 35612.21559948474,
+      "contribution": 698.4550702592546
+    },
+    {
+      "action": "odyns_fury_mh",
+      "kind": "direct_results",
+      "recordedHits": 330.0,
+      "observedMaximum": 18539.755226635676,
+      "contribution": 514.9932007398799
+    },
+    {
+      "action": "odyns_fury_oh",
+      "kind": "direct_results",
+      "recordedHits": 330.0,
+      "observedMaximum": 9182.807962937874,
+      "contribution": 255.07799897049648
+    },
+    {
+      "action": "charge_impact",
+      "kind": "direct_results",
+      "recordedHits": 99.0,
+      "observedMaximum": 329.6105628589087,
+      "contribution": 2.746754690490906
+    }
+  ]
+}

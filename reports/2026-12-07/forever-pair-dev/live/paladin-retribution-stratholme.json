@@ -1,0 +1,59 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "fbd9347aac0a118bf143a9ecd675a4d6a44c11de",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 705.9584509847606,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 13393
+        },
+        "name": "Malown's Slam",
+        "oldItem": {
+          "id": 7687
+        },
+        "oldName": "Ironspine's Fist",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "stratholme",
+            "kind": "dungeon",
+            "zone": "Stratholme",
+            "zoneId": 2017,
+            "boss": "Postmaster Malown",
+            "npcId": 11143,
+            "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 914.1640482027976,
+    "gain": 208.20559721803704,
+    "gainPerGold": null,
+    "gainStandardError": 1.6638709312886089
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 13,
+  "simulationFights": 9750,
+  "locations": [
+    "stratholme"
+  ],
+  "domainExhausted": true,
+  "visited": 13,
+  "domainSize": "13",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

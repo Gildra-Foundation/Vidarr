@@ -1,0 +1,28 @@
+{
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "rogue-combat",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 323.3185173041618,
+  "dps": 339.3420654358211,
+  "gain": 16.023548131659286,
+  "standardError": 0.8224275094513908,
+  "changes": {
+    "trinket2": 22321
+  },
+  "controlLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": [
+    "trinket2"
+  ]
+}

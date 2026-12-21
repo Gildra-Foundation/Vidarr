@@ -1,0 +1,27 @@
+{
+  "id": 280071,
+  "spec": "hunter-marksmanship",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "8378a2fa2a11eac5949d8fcacc8160dec711a3a782e8dfa29d6c8e63a716ad5f",
+  "request": "66ead982653f0e18bcccc47ec76893d818a2d4d8da0293790aacba9990011a8b",
+  "sources": [
+    [
+      "blackmaw-hold",
+      247231
+    ]
+  ],
+  "effects": [
+    1315878
+  ],
+  "samples": 750,
+  "primary": "807dca1392682dd6b060278ce31a3971fa481ffe83e9412af4f86475e64886b3",
+  "stripped": "223e938351ecd1e1944513e7b2b096a918ae2cdb42203e7019a58d07520d970d",
+  "primaryDps": 1082.9572475942653,
+  "hits": 77582,
+  "main": 0,
+  "ranged": 75332,
+  "dpsPerUnit": 6.601596652237682,
+  "standardError": 0.1378647716880665,
+  "identicalFights": 0
+}

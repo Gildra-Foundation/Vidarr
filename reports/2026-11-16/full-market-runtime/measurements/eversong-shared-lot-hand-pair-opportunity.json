@@ -1,0 +1,8 @@
+{
+  "scope": "All Main/Off-hand effect-group pairs in frozen Eversong options, before budget, compatibility, dominance and warmup. Counts calls required by allocation policy when extending a selected main hand by an off hand; not SimC calls.",
+  "mainGroups": 380,
+  "offGroups": 369,
+  "pairs": 140220,
+  "oldNeedsJointPrice": 140220,
+  "newNeedsJointPrice": 369
+}

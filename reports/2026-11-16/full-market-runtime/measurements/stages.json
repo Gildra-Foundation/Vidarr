@@ -1,0 +1,440 @@
+{
+  "small-equipment": {
+    "stages": {
+      "ownership": {
+        "calls": 11,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 2.3785919999991165,
+        "wallMs": 2.3785919999991165
+      },
+      "armory": {
+        "calls": 11,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.657322999999451,
+        "wallMs": 0.657322999999451
+      },
+      "market": {
+        "calls": 11,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 111.86956600000076,
+        "wallMs": 111.86956600000076
+      },
+      "equippedPresentation": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 8.224500000000035,
+        "wallMs": 8.224500000000035
+      },
+      "equippedCatalog": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 8.041363000000047,
+        "wallMs": 8.041363000000047
+      },
+      "catalog": {
+        "calls": 2,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.38220400000000154,
+        "wallMs": 0.38220400000000154
+      },
+      "details": {
+        "calls": 29,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 23.563980000003767,
+        "wallMs": 23.563980000003767
+      },
+      "references": {
+        "calls": 8,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 6.057090999998763,
+        "wallMs": 6.057090999998763
+      },
+      "variants": {
+        "calls": 7,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1475.7387260000014,
+        "wallMs": 1475.7387260000014
+      },
+      "search": {
+        "calls": 11,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 5468.911175999999,
+        "wallMs": 5468.911175999999
+      },
+      "checkpoint": {
+        "calls": 32,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 485.84221599999637,
+        "wallMs": 485.84221599999637
+      },
+      "assembly": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 8.81561899999906,
+        "wallMs": 8.81561899999906
+      }
+    },
+    "transportOperationMs": {
+      "auth": 0.9861430000019027,
+      "getBattleNetCharacterBySlug": 1.9478679999992892,
+      "getBattleNetSimulationSnapshot": 0.39770299999690906,
+      "getCharacterAuctionMarket": 111.65556399999878,
+      "getAuctionEquippedPresentation": 8.042290000000094,
+      "lookupGearEntities": 7.88757899999996,
+      "schedulePlannerItemIcons": 7.932425000000876,
+      "lookupGearRecords": 0.27775499999984277,
+      "gearEntityDetails": 23.20540599999549,
+      "getAuctionItemReferences": 5.809135999998034,
+      "/v1/wow/gear/variants": 1467.8934790000003,
+      "/healthz": 30.305076000000554,
+      "/v1/wow/rotation/simulations": 5478.175876999999,
+      "/v1/wow/rotation/simulations/batch": 3657.1784880000005
+    },
+    "workerQueueMs": 0.040999999999999995,
+    "nativeElapsedSumMs": 8924.629,
+    "nativeChildCpuSeconds": 9.394418999999997,
+    "cacheHits": 105,
+    "nativeRequests": 12,
+    "nativeProfiles": 16,
+    "elapsedMs": 8151.886772
+  },
+  "small-enhanced": {
+    "stages": {
+      "ownership": {
+        "calls": 22,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 2.4025809999743615,
+        "wallMs": 2.4025809999743615
+      },
+      "armory": {
+        "calls": 22,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.9612670000562957,
+        "wallMs": 0.9612670000562957
+      },
+      "market": {
+        "calls": 22,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 103.39755799998647,
+        "wallMs": 103.39755799998647
+      },
+      "equippedPresentation": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 2.148708999999826,
+        "wallMs": 2.148708999999826
+      },
+      "equippedCatalog": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.9731319999998504,
+        "wallMs": 1.9731319999998504
+      },
+      "catalog": {
+        "calls": 4,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.7139750000030745,
+        "wallMs": 0.7139750000030745
+      },
+      "details": {
+        "calls": 29,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 23.26092799999742,
+        "wallMs": 23.26092799999742
+      },
+      "references": {
+        "calls": 10,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 5.87458900001252,
+        "wallMs": 5.87458900001252
+      },
+      "variants": {
+        "calls": 7,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1633.297943999999,
+        "wallMs": 1633.297943999999
+      },
+      "search": {
+        "calls": 22,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 5356.105551000028,
+        "wallMs": 5356.105551000028
+      },
+      "checkpoint": {
+        "calls": 89,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 2307.9785709999933,
+        "wallMs": 2307.9785709999933
+      },
+      "assembly": {
+        "calls": 12,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 50.24500800004898,
+        "wallMs": 50.24500800004898
+      },
+      "enhancements": {
+        "calls": 12,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 139536.63549700004,
+        "wallMs": 139536.63549700004
+      }
+    },
+    "transportOperationMs": {
+      "auth": 14.274620999465697,
+      "getBattleNetCharacterBySlug": 2.0313240000396036,
+      "getBattleNetSimulationSnapshot": 0.650627999973949,
+      "getCharacterAuctionMarket": 103.02524100002483,
+      "getAuctionEquippedPresentation": 1.9846800000000258,
+      "lookupGearEntities": 1.8070759999998245,
+      "schedulePlannerItemIcons": 16.707591000042157,
+      "lookupGearRecords": 0.40057399999932386,
+      "gearEntityDetails": 22.941373000006934,
+      "getAuctionItemReferences": 5.508996999982628,
+      "/v1/wow/gear/variants": 1625.6575669999993,
+      "/healthz": 88.29502800002228,
+      "/v1/wow/rotation/simulations": 29776.08817900007,
+      "/v1/wow/rotation/simulations/batch": 235765.295967,
+      "exactCommodityPrices": 524.6690830000007
+    },
+    "workerQueueMs": 0.23900000000000016,
+    "nativeElapsedSumMs": 263965.58499999996,
+    "nativeChildCpuSeconds": 248.48312999999996,
+    "cacheHits": 401,
+    "nativeRequests": 68,
+    "nativeProfiles": 461,
+    "elapsedMs": 149395.723315
+  },
+  "full-equipment-120s": {
+    "stages": {
+      "ownership": {
+        "calls": 36,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 4.382346000046255,
+        "wallMs": 4.382346000046255
+      },
+      "armory": {
+        "calls": 36,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.9889250000132961,
+        "wallMs": 0.9889250000132961
+      },
+      "market": {
+        "calls": 36,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 8.694949999994606,
+        "wallMs": 8.694949999994606
+      },
+      "equippedPresentation": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 6.55212500000016,
+        "wallMs": 6.55212500000016
+      },
+      "equippedCatalog": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 6.329939000000195,
+        "wallMs": 6.329939000000195
+      },
+      "catalog": {
+        "calls": 7,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.3907669999998689,
+        "wallMs": 1.3907669999998689
+      },
+      "details": {
+        "calls": 55,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.322214000017084,
+        "wallMs": 1.322214000017084
+      },
+      "references": {
+        "calls": 84,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 3.2679689999322363,
+        "wallMs": 3.2679689999322363
+      },
+      "variants": {
+        "calls": 87,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 25512.991763000035,
+        "wallMs": 25512.991763000035
+      },
+      "search": {
+        "calls": 36,
+        "errors": 0,
+        "active": 1,
+        "operationMs": 72001.25376399998,
+        "wallMs": 72001.25376399998
+      },
+      "checkpoint": {
+        "calls": 105,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 13637.314731000039,
+        "wallMs": 13637.314731000039
+      }
+    },
+    "transportOperationMs": {
+      "auth": 8.835022999963257,
+      "getBattleNetCharacterBySlug": 3.701665000000503,
+      "getBattleNetSimulationSnapshot": 0.6369219999905908,
+      "getCharacterAuctionMarket": 8.298399999956018,
+      "getAuctionEquippedPresentation": 6.331252000000404,
+      "lookupGearEntities": 6.142812000000049,
+      "schedulePlannerItemIcons": 176.97444000001997,
+      "lookupGearRecords": 1.15094100000033,
+      "gearEntityDetails": 0.5938330000644783,
+      "getAuctionItemReferences": 2.0591910000512144,
+      "/v1/wow/gear/variants": 25433.376528999914,
+      "/healthz": 664.2323539999925,
+      "/v1/wow/rotation/simulations": 41328.38210200002,
+      "/v1/wow/rotation/simulations/batch": 91521.672491
+    },
+    "workerQueueMs": 0.3930000000000003,
+    "nativeElapsedSumMs": 130939.10799999993,
+    "nativeChildCpuSeconds": 130.35019400000002,
+    "cacheHits": 9751,
+    "nativeRequests": 144,
+    "nativeProfiles": 349,
+    "elapsedMs": 120179.084765
+  },
+  "full-enhanced-120s": {
+    "stages": {
+      "ownership": {
+        "calls": 34,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 2.8488969999693836,
+        "wallMs": 2.8488969999693836
+      },
+      "armory": {
+        "calls": 34,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.8941870000357994,
+        "wallMs": 0.8941870000357994
+      },
+      "market": {
+        "calls": 34,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 3.3581410000169853,
+        "wallMs": 3.3581410000169853
+      },
+      "equippedPresentation": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.713551999999936,
+        "wallMs": 1.713551999999936
+      },
+      "equippedCatalog": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.621033000000125,
+        "wallMs": 1.621033000000125
+      },
+      "catalog": {
+        "calls": 7,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.3420000000003256,
+        "wallMs": 1.3420000000003256
+      },
+      "details": {
+        "calls": 52,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.326495000076875,
+        "wallMs": 1.326495000076875
+      },
+      "references": {
+        "calls": 79,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 2.9417129999369536,
+        "wallMs": 2.9417129999369536
+      },
+      "variants": {
+        "calls": 82,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 26027.991937000013,
+        "wallMs": 26027.991937000013
+      },
+      "search": {
+        "calls": 34,
+        "errors": 0,
+        "active": 1,
+        "operationMs": 70161.541337,
+        "wallMs": 70161.541337
+      },
+      "checkpoint": {
+        "calls": 99,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 15161.228833999998,
+        "wallMs": 15161.228833999998
+      }
+    },
+    "transportOperationMs": {
+      "auth": 8.670981000177562,
+      "getBattleNetCharacterBySlug": 2.2761499999905936,
+      "getBattleNetSimulationSnapshot": 0.6292909999901894,
+      "getCharacterAuctionMarket": 3.0512410000228556,
+      "getAuctionEquippedPresentation": 1.6243600000000242,
+      "lookupGearEntities": 1.5280010000001312,
+      "schedulePlannerItemIcons": 189.97422700001334,
+      "lookupGearRecords": 1.142407000000503,
+      "gearEntityDetails": 0.6010979999846313,
+      "getAuctionItemReferences": 1.8150040000036824,
+      "/v1/wow/gear/variants": 25957.58286999994,
+      "/healthz": 487.0905489999859,
+      "/v1/wow/rotation/simulations": 41599.76073599998,
+      "/v1/wow/rotation/simulations/batch": 86475.69253800002
+    },
+    "workerQueueMs": 0.3710000000000003,
+    "nativeElapsedSumMs": 126303.53600000007,
+    "nativeChildCpuSeconds": 124.328021,
+    "cacheHits": 8506,
+    "nativeRequests": 132,
+    "nativeProfiles": 329,
+    "elapsedMs": 120140.591638
+  }
+}

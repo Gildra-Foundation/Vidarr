@@ -1,0 +1,225 @@
+{
+  "normalFirstStage": {
+    "builds": 605,
+    "valid": 595,
+    "seed": 42,
+    "fightsPerBuild": 64,
+    "fightsBefore": 38720,
+    "fightsAfter": 38144,
+    "secondsBefore": 94.47907036310062,
+    "secondsAfter": 98.63640182139352,
+    "exactFightParity": true,
+    "power": {
+      "gear": [
+        12640,
+        18404,
+        12927,
+        18541,
+        11726,
+        19146,
+        14551,
+        19137,
+        14554,
+        14616,
+        19325,
+        18821,
+        11815,
+        13965,
+        811,
+        13036,
+        17069
+      ],
+      "dps": 288.75949881524076,
+      "gain": 22.75998003068588,
+      "ci": 5.653678067277157,
+      "cost": 71.9,
+      "ratio": 0.31655048721399,
+      "changes": [
+        {
+          "slot": "Main Hand",
+          "item": "Axe of the Deep Woods",
+          "baseId": 811,
+          "suffix": 0
+        },
+        {
+          "slot": "Off Hand",
+          "item": "Assassination Blade",
+          "baseId": 13036,
+          "suffix": 0
+        }
+      ],
+      "lots": [
+        {
+          "lot": 319006193,
+          "cost": 600000,
+          "base": 811,
+          "suffix": 0
+        },
+        {
+          "lot": 318953087,
+          "cost": 119000,
+          "base": 13036,
+          "suffix": 0
+        }
+      ]
+    },
+    "value": {
+      "gear": [
+        12640,
+        18404,
+        12927,
+        18541,
+        11726,
+        19146,
+        14551,
+        19137,
+        14554,
+        14616,
+        19325,
+        18821,
+        11815,
+        13965,
+        2163,
+        13015,
+        17069
+      ],
+      "dps": 273.4502039752469,
+      "gain": 7.450685190692004,
+      "ci": 4.7095659616370025,
+      "cost": 7.0,
+      "ratio": 1.0643835986702863,
+      "changes": [
+        {
+          "slot": "Main Hand",
+          "item": "Shadowblade",
+          "baseId": 2163,
+          "suffix": 0
+        },
+        {
+          "slot": "Off Hand",
+          "item": "Serathil",
+          "baseId": 13015,
+          "suffix": 0
+        }
+      ],
+      "lots": [
+        {
+          "lot": 318530749,
+          "cost": 70000,
+          "base": 13015,
+          "suffix": 0
+        }
+      ]
+    }
+  },
+  "wholeFinger1Market": {
+    "builds": 925,
+    "valid": 924,
+    "seed": 61500,
+    "fightsPerBuild": 64,
+    "fightsBefore": 59200,
+    "fightsAfter": 18560,
+    "secondsBefore": 156.7075175321661,
+    "secondsAfter": 58.35449365526438,
+    "exactFightParity": true,
+    "power": {
+      "gear": [
+        12640,
+        18404,
+        12927,
+        18541,
+        11726,
+        19146,
+        14551,
+        19137,
+        14554,
+        14616,
+        19325,
+        18821,
+        11815,
+        13965,
+        6660,
+        2163,
+        17069
+      ],
+      "dps": 264.3147626583709,
+      "gain": 0.0,
+      "ci": 0.0,
+      "cost": 0.0,
+      "ratio": 0,
+      "changes": [],
+      "lots": []
+    },
+    "value": null
+  },
+  "singleSlotCensus": {
+    "Head": {
+      "builds": 1466,
+      "reusable": 241
+    },
+    "Neck": {
+      "builds": 449,
+      "reusable": 235
+    },
+    "Shoulders": {
+      "builds": 1557,
+      "reusable": 207
+    },
+    "Back": {
+      "builds": 1848,
+      "reusable": 1056
+    },
+    "Chest": {
+      "builds": 2162,
+      "reusable": 423
+    },
+    "Wrist": {
+      "builds": 1845,
+      "reusable": 360
+    },
+    "Hands": {
+      "builds": 2048,
+      "reusable": 309
+    },
+    "Waist": {
+      "builds": 1990,
+      "reusable": 357
+    },
+    "Legs": {
+      "builds": 1923,
+      "reusable": 286
+    },
+    "Feet": {
+      "builds": 1742,
+      "reusable": 280
+    },
+    "Finger 1": {
+      "builds": 925,
+      "reusable": 635
+    },
+    "Finger 2": {
+      "builds": 925,
+      "reusable": 635
+    },
+    "Trinket 1": {
+      "builds": 6,
+      "reusable": 0
+    },
+    "Trinket 2": {
+      "builds": 6,
+      "reusable": 0
+    },
+    "Main Hand": {
+      "builds": 2743,
+      "reusable": 0
+    },
+    "Off Hand": {
+      "builds": 1761,
+      "reusable": 0
+    },
+    "Ranged / Relic": {
+      "builds": 232,
+      "reusable": 0
+    }
+  }
+}

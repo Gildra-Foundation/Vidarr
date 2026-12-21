@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "seconds": 14.048726561944932,
+    "groups": 31,
+    "calibrated": 2,
+    "members": 2154793,
+    "checks": 17,
+    "both": 2,
+    "undershoots": 0,
+    "worstDelta": -279.7915116860677
+  },
+  "groups": [
+    {
+      "group": 1,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 2,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 3,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 4,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 5,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 6,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 7,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 8,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 9,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 10,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 11,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 12,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 13,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 14,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 15,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 16,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 17,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 18,
+      "members": 477576,
+      "checks": 9,
+      "upper": 92845.18234926938,
+      "nativeCorner": 92955.45783531188,
+      "bestKnown": 92162.43779179532,
+      "minCost": 65951200,
+      "beatsNeither": true
+    },
+    {
+      "group": 19,
+      "members": 1677217,
+      "checks": 8,
+      "upper": 92423.47203465198,
+      "nativeCorner": 92871.5444542546,
+      "bestKnown": 92143.68052296591,
+      "minCost": 57569900,
+      "beatsNeither": true
+    },
+    {
+      "group": 20,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 22,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 23,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 24,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 25,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 26,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 27,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 28,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 29,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 30,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 31,
+      "reason": "calibration diverged"
+    },
+    {
+      "group": 32,
+      "reason": "calibration diverged"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "budgetGold": 5,
+  "slots": 16,
+  "oracleWinners": {
+    "31459": {
+      "lot": 1210360853,
+      "dps": 20943.064083369594,
+      "baseline": 20222.08300902952
+    },
+    "4862137": {
+      "lot": 1210360853,
+      "dps": 20897.92052913049,
+      "baseline": 20230.051580816213
+    }
+  },
+  "runs": {
+    "five": {
+      "ms": 2970.8207979999997,
+      "cpuAffinity": "6-7",
+      "battles": 11,
+      "comparison": {
+        "baselineDps": 20123.453199082265,
+        "candidateDps": 20976.76933017485,
+        "deltaDps": 853.3161310925861,
+        "deltaPercent": 4.240406070721012,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 223,
+          "marginPercent": 1.1047772159309366,
+          "significant": true
+        }
+      }
+    },
+    "verified": {
+      "ms": 5976.297134,
+      "cpuAffinity": "6-7",
+      "battles": 13,
+      "comparison": {
+        "baselineDps": 20222.08300902952,
+        "candidateDps": 20943.064083369594,
+        "deltaDps": 720.981074340074,
+        "deltaPercent": 3.565315571190876,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 83,
+          "marginPercent": 0.4079552310727424,
+          "significant": true
+        }
+      },
+      "iterations": {
+        "100": 11,
+        "750": 2
+      }
+    },
+    "repeat": {
+      "ms": 12624.692749999998,
+      "cpuAffinity": "6-7",
+      "battles": 13,
+      "comparison": {
+        "baselineDps": 20222.08300902952,
+        "candidateDps": 20943.064083369594,
+        "deltaDps": 720.981074340074,
+        "deltaPercent": 3.565315571190876,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 83,
+          "marginPercent": 0.4079552310727424,
+          "significant": true
+        }
+      },
+      "iterations": {
+        "100": 11,
+        "750": 2
+      }
+    }
+  }
+}

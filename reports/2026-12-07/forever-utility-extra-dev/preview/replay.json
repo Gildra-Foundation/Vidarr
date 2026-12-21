@@ -1,0 +1,299 @@
+[
+  {
+    "case": "seal",
+    "spec": "warrior-fury",
+    "id": 6321,
+    "npc": 3887,
+    "gain": 1.8955498731401454,
+    "error": 0.00460190124499607,
+    "native": {
+      "unmodeledUtilitySpell": 1292121,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 295.8192071792434,
+      "dps": 297.26613359903115,
+      "gain": 1.4469264197877747,
+      "standardError": 0.003933164074376532,
+      "changes": {
+        "finger1": 6321
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "finger1"
+      ]
+    }
+  },
+  {
+    "case": "seal-ret",
+    "spec": "paladin-retribution",
+    "id": 6321,
+    "npc": 3887,
+    "gain": 2.396565875882966,
+    "error": 0.008486396857725795,
+    "native": {
+      "unmodeledUtilitySpell": 1292121,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 700.8967429504905,
+      "dps": 702.8063776338971,
+      "gain": 1.9096346834066045,
+      "standardError": 0.006736410349385053,
+      "changes": {
+        "finger1": 6321
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": [
+        "finger1"
+      ]
+    }
+  },
+  {
+    "case": "spirit",
+    "spec": "priest-shadow",
+    "id": 6693,
+    "npc": 4421,
+    "gain": 0.21072409777971446,
+    "error": 0.06341208140562161,
+    "native": {
+      "unmodeledUtilitySpell": 1293199,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "priest-shadow",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 403.93402246437444,
+      "dps": 404.3219798290702,
+      "gain": 0.38795736469575703,
+      "standardError": 0.03680169128555307,
+      "changes": {
+        "finger1": 6693
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "finger1"
+      ]
+    }
+  },
+  {
+    "case": "gloves",
+    "spec": "druid-balance",
+    "id": 273824,
+    "npc": 1716,
+    "gain": 0.0,
+    "error": 0.0,
+    "native": null
+  },
+  {
+    "case": "treads",
+    "spec": "paladin-retribution",
+    "id": 273842,
+    "npc": 12902,
+    "gain": 2.4111150882577137,
+    "error": 0.008537002448050482,
+    "native": {
+      "unmodeledUtilitySpell": 1292683,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "paladin-retribution",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 700.208436940593,
+      "dps": 702.1095574531057,
+      "gain": 1.9011205125127448,
+      "standardError": 0.006615485315964301,
+      "changes": {
+        "feet": 273842
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+          },
+          {
+            "item": "Sulfuras, Hand of Ragnaros",
+            "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+          },
+          {
+            "item": "Marshal's Lamellar Gloves",
+            "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+          },
+          {
+            "item": "Libram of Fervor",
+            "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+          }
+        ],
+        "sets": null,
+        "stats": {
+          "fireResistance": 40.0,
+          "rangedCrit": 6.0,
+          "rangedAttackPower": 100.0
+        }
+      },
+      "emptySlots": [
+        "feet"
+      ]
+    }
+  },
+  {
+    "case": "treads-fury",
+    "spec": "warrior-fury",
+    "id": 273842,
+    "npc": 12902,
+    "gain": 1.9151848107380522,
+    "error": 0.00468461272371687,
+    "native": {
+      "unmodeledUtilitySpell": 1292683,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 290.90785332299504,
+      "dps": 292.33536840182734,
+      "gain": 1.4275150788322937,
+      "standardError": 0.003919846382541709,
+      "changes": {
+        "feet": 273842
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "feet"
+      ]
+    }
+  },
+  {
+    "case": "duration",
+    "spec": "warrior-fury",
+    "id": 6321,
+    "npc": 3887,
+    "gain": 1.89628841996204,
+    "error": 0.004523619953973893,
+    "native": null
+  }
+]

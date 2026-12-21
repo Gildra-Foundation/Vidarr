@@ -1,0 +1,122 @@
+[
+  {
+    "mode": "stock",
+    "iterations": 100,
+    "seed": 4862137,
+    "baseline": 20241.07408229432,
+    "receipts": 297,
+    "retained": 16,
+    "budgets": 294,
+    "positiveUpgrades": 297,
+    "dps": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 97367.77062039413,
+      "fullBudgetFiltered": 97367.77062039413
+    },
+    "gainPerGold": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 8.697984538184443,
+      "fullBudgetFiltered": 8.697984538184443
+    }
+  },
+  {
+    "mode": "stock",
+    "iterations": 750,
+    "seed": 4862137,
+    "baseline": 20230.051580816213,
+    "receipts": 297,
+    "retained": 16,
+    "budgets": 294,
+    "positiveUpgrades": 297,
+    "dps": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 97631.87879164139,
+      "fullBudgetFiltered": 97631.87879164139
+    },
+    "gainPerGold": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 8.689437202498459,
+      "fullBudgetFiltered": 8.689437202498459
+    }
+  },
+  {
+    "mode": "trial",
+    "iterations": 100,
+    "seed": 4862137,
+    "baseline": 20241.07408229432,
+    "receipts": 297,
+    "retained": 16,
+    "budgets": 294,
+    "positiveUpgrades": 0,
+    "dps": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 20241.07408229432,
+      "fullBudgetFiltered": 20241.07408229432
+    },
+    "gainPerGold": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0,
+      "fullBudgetOriginal": 0,
+      "fullBudgetFiltered": 0
+    }
+  },
+  {
+    "mode": "trial",
+    "iterations": 750,
+    "seed": 4862137,
+    "baseline": 20230.051580816213,
+    "receipts": 297,
+    "retained": 16,
+    "budgets": 294,
+    "positiveUpgrades": 0,
+    "dps": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 20230.051580816213,
+      "fullBudgetFiltered": 20230.051580816213
+    },
+    "gainPerGold": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0,
+      "fullBudgetOriginal": 0,
+      "fullBudgetFiltered": 0
+    }
+  },
+  {
+    "mode": "equipped",
+    "iterations": 100,
+    "seed": 4862137,
+    "baseline": 20241.07408229432,
+    "receipts": 313,
+    "retained": 16,
+    "budgets": 310,
+    "positiveUpgrades": 0,
+    "dps": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0.0,
+      "fullBudgetOriginal": 20241.07408229432,
+      "fullBudgetFiltered": 20241.07408229432
+    },
+    "gainPerGold": {
+      "losingBudgets": 0,
+      "worstLoss": 0,
+      "fullBudgetLoss": 0,
+      "fullBudgetOriginal": 0,
+      "fullBudgetFiltered": 0
+    }
+  }
+]

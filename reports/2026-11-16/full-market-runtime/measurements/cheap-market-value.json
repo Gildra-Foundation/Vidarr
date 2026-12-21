@@ -1,0 +1,221 @@
+{
+  "budgetCopper": 160000,
+  "options": 134,
+  "turns": 3,
+  "simulations": 230,
+  "checked": 1079,
+  "valid": 231,
+  "baseline": {
+    "dps": 20123.453199082265,
+    "dpsError": 79.15012579080317,
+    "confidence": 95,
+    "iterations": 100,
+    "engine": "SimulationCraft 1210-01 · 18428cd"
+  },
+  "cheapDps": {
+    "purchases": [
+      {
+        "auctionId": 1210360853,
+        "itemId": 237917,
+        "name": "Кровокаленые наголенники",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "quality": 3,
+        "itemClassId": 4,
+        "slotType": "FEET",
+        "variantKey": "auction:cab6f1a433afd496de2f6ab8555db6ea",
+        "itemLevel": 165,
+        "requiredLevel": 81,
+        "bonusIds": [
+          4785,
+          12248,
+          12249,
+          12493
+        ],
+        "contextId": 13,
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 3615
+          },
+          {
+            "type": 29,
+            "value": 40
+          },
+          {
+            "type": 30,
+            "value": 36
+          },
+          {
+            "type": 38,
+            "value": 4
+          },
+          {
+            "type": 39,
+            "value": 52364
+          },
+          {
+            "type": 40,
+            "value": 2718
+          },
+          {
+            "type": 42,
+            "value": 14
+          }
+        ],
+        "stats": {
+          "haste_rating": 26,
+          "stamina": 344,
+          "strint": 29,
+          "versatility_rating": 26
+        },
+        "effectsVerified": false,
+        "lotCostCopper": 50000,
+        "quantity": 1,
+        "costBreakdown": {
+          "itemsCopper": 50000,
+          "totalCopper": null,
+          "coverage": "enhancement_compatibility_unverified"
+        }
+      }
+    ],
+    "spentCopper": 50000,
+    "remainingCopper": 110000,
+    "removedSlots": [],
+    "comparison": {
+      "baselineDps": 20123.453199082265,
+      "candidateDps": 20976.76933017485,
+      "deltaDps": 853.3161310925861,
+      "deltaPercent": 4.240406070721012,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 223,
+        "marginPercent": 1.1047772159309366,
+        "significant": true
+      }
+    }
+  },
+  "cheapValue": {
+    "purchases": [
+      {
+        "auctionId": 1210360853,
+        "itemId": 237917,
+        "name": "Кровокаленые наголенники",
+        "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+        "quality": 3,
+        "itemClassId": 4,
+        "slotType": "FEET",
+        "variantKey": "auction:cab6f1a433afd496de2f6ab8555db6ea",
+        "itemLevel": 165,
+        "requiredLevel": 81,
+        "bonusIds": [
+          4785,
+          12248,
+          12249,
+          12493
+        ],
+        "contextId": 13,
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 3615
+          },
+          {
+            "type": 29,
+            "value": 40
+          },
+          {
+            "type": 30,
+            "value": 36
+          },
+          {
+            "type": 38,
+            "value": 4
+          },
+          {
+            "type": 39,
+            "value": 52364
+          },
+          {
+            "type": 40,
+            "value": 2718
+          },
+          {
+            "type": 42,
+            "value": 14
+          }
+        ],
+        "stats": {
+          "haste_rating": 26,
+          "stamina": 344,
+          "strint": 29,
+          "versatility_rating": 26
+        },
+        "effectsVerified": false,
+        "lotCostCopper": 50000,
+        "quantity": 1,
+        "costBreakdown": {
+          "itemsCopper": 50000,
+          "totalCopper": null,
+          "coverage": "enhancement_compatibility_unverified"
+        }
+      }
+    ],
+    "spentCopper": 50000,
+    "remainingCopper": 110000,
+    "removedSlots": [],
+    "comparison": {
+      "baselineDps": 20123.453199082265,
+      "candidateDps": 20976.76933017485,
+      "deltaDps": 853.3161310925861,
+      "deltaPercent": 4.240406070721012,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 223,
+        "marginPercent": 1.1047772159309366,
+        "significant": true
+      }
+    }
+  },
+  "independent": {
+    "baseline": {
+      "costCopper": 0,
+      "simulation": {
+        "dps": 20222.08300902952,
+        "dpsError": 29.439172671237706,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      }
+    },
+    "weapon": {
+      "costCopper": 636900,
+      "simulation": {
+        "dps": 101511.61594426334,
+        "dpsError": 126.76049711606436,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      }
+    },
+    "cheapDps": {
+      "costCopper": 50000,
+      "simulation": {
+        "dps": 20943.064083369594,
+        "dpsError": 30.08206998694493,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      }
+    },
+    "cheapValue": {
+      "costCopper": 50000,
+      "simulation": {
+        "dps": 20943.064083369594,
+        "dpsError": 30.08206998694493,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      }
+    }
+  }
+}

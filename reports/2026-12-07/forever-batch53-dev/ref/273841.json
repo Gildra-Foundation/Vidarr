@@ -1,0 +1,27 @@
+{
+  "id": 273841,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "eff11e172b313a64351a79ff74d23e2bf95a53716713bac9b8e2fe731accb79f",
+  "request": "a03116f582194b1e299843ba449d84c0970fab4c06a09b6d39d564471a674103",
+  "sources": [
+    [
+      "blackfathom-deeps",
+      12902
+    ]
+  ],
+  "effects": [
+    1292679
+  ],
+  "samples": 750,
+  "primary": "bb3ac50c2e9fb6dc9e18dc039b9a16b3b72945accefb87fa6d497fcafa5235e1",
+  "stripped": "bb3ac50c2e9fb6dc9e18dc039b9a16b3b72945accefb87fa6d497fcafa5235e1",
+  "primaryDps": 779.8330182186138,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

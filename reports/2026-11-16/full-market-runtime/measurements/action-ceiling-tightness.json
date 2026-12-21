@@ -1,0 +1,98 @@
+{
+  "owned": {
+    "positiveActions": 22,
+    "meanDps": 15924.057897341525,
+    "observedMaxFight": 17369.58582273751,
+    "sumOfObservedActionMaxima": 22753.439158502522,
+    "topActions": [
+      [
+        "bloodbath",
+        2477.1199041547457
+      ],
+      [
+        "bloodthirst",
+        1975.3023135506783
+      ],
+      [
+        "crushing_blow_mh",
+        1312.4321504061102
+      ],
+      [
+        "rampage4",
+        1175.1642350803725
+      ],
+      [
+        "auto_attack_mh",
+        1098.907067612061
+      ],
+      [
+        "rampage3",
+        1033.8462594122968
+      ]
+    ]
+  },
+  "weapon": {
+    "positiveActions": 22,
+    "meanDps": 88616.14206706372,
+    "observedMaxFight": 95585.63385072091,
+    "sumOfObservedActionMaxima": 122088.17223297835,
+    "topActions": [
+      [
+        "bloodbath",
+        16791.925351788122
+      ],
+      [
+        "bloodthirst",
+        13750.30548789746
+      ],
+      [
+        "crushing_blow_mh",
+        8461.316590494778
+      ],
+      [
+        "auto_attack_mh",
+        7920.351255318188
+      ],
+      [
+        "rampage4",
+        7867.530441438013
+      ],
+      [
+        "raging_blow_mh",
+        6674.835145205931
+      ]
+    ]
+  },
+  "radiance": {
+    "positiveActions": 22,
+    "meanDps": 89385.10188116405,
+    "observedMaxFight": 96888.97223456191,
+    "sumOfObservedActionMaxima": 121169.40747569114,
+    "topActions": [
+      [
+        "bloodbath",
+        16638.68806103325
+      ],
+      [
+        "bloodthirst",
+        14440.461463038788
+      ],
+      [
+        "crushing_blow_mh",
+        8695.347477283269
+      ],
+      [
+        "auto_attack_mh",
+        7951.559690949248
+      ],
+      [
+        "rampage4",
+        7872.465581529661
+      ],
+      [
+        "raging_blow_mh",
+        6504.350760308627
+      ]
+    ]
+  }
+}

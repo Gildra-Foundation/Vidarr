@@ -1,0 +1,17 @@
+{
+  "spec": "paladin-retribution",
+  "id": 280026,
+  "slot": "hands",
+  "item": "b2296903dd99476a1ffea0c20f8ca66b945f945780b5f96aea15cacc78d2e68b",
+  "trial": "74b87b98305a2d51b1aba1176114c1393d682e4be3d7dbf38aec8699ce16de5c",
+  "row": "d595c4285149df276c3b2dac720b1dd24fba6f7b55e77163c1aa9b189f8eeb35",
+  "direct": "83229587a633acadc1b7cb967c2823a003784067153888b9367bb64d4e0303ca",
+  "restored": "83229587a633acadc1b7cb967c2823a003784067153888b9367bb64d4e0303ca",
+  "removed": "83229587a633acadc1b7cb967c2823a003784067153888b9367bb64d4e0303ca",
+  "skill": null,
+  "withoutSkill": null,
+  "starts": 750,
+  "unresolved": 3,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

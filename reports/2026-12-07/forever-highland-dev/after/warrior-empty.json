@@ -1,0 +1,80 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "1324f5f260022ca40185e0b29c2f1c8a6ed0e8ee",
+  "mode": "full",
+  "slots": [
+    2
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 419.1156014135616,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Shoulder",
+        "item": {
+          "id": 14660
+        },
+        "name": "Scorpashi Shoulder Pads",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "zul-farrak",
+            "kind": "dungeon",
+            "zone": "Zul'Farrak",
+            "zoneId": 1176,
+            "boss": "Theka the Martyr",
+            "npcId": 7272,
+            "evidence": "https://azeroth.wiki/forever/dungeons/zul-farrak"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 423.91963013726155,
+    "gain": 4.8040287236999575,
+    "gainPerGold": null,
+    "gainStandardError": 0.5290251830353827
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 291.9329552923991,
+    "dps": 295.30487691186073,
+    "gain": 3.371921619461671,
+    "standardError": 0.4383637960204935,
+    "changes": {
+      "shoulders": 14660
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "shoulders"
+    ]
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "zul-farrak"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5"
+}

@@ -1,0 +1,14 @@
+{
+  "primaryOriginal": 6723,
+  "nativeOriginal": 19426,
+  "better": 18397,
+  "other": 13960,
+  "primaryDifference": 3.0849909328334206,
+  "primaryStandardErrorUpperBound": 1.5675545436193037,
+  "nativeDifference": 3.4893389798692787,
+  "nativePairedStandardError": 0.13696229168555932,
+  "reversedReplay": true,
+  "seed": 3241701,
+  "iterations": 750,
+  "seconds": 120
+}

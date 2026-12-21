@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+  "mode": "full",
+  "slots": [
+    8
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1040.8016124944293,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Legs",
+        "item": {
+          "id": 5199
+        },
+        "name": "Smelting Pants",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "the-deadmines",
+            "kind": "dungeon",
+            "zone": "The Deadmines",
+            "zoneId": 1581,
+            "boss": "Gilnid",
+            "npcId": 1763,
+            "evidence": "https://azeroth.wiki/forever/dungeons/the-deadmines"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1041.794651066865,
+    "gain": 0.9930385724358075,
+    "gainPerGold": null,
+    "gainStandardError": 0.15776290671992807
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "the-deadmines"
+  ],
+  "domainExhausted": true,
+  "visited": 3,
+  "domainSize": "3"
+}

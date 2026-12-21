@@ -1,0 +1,268 @@
+{
+  "scope": "First 180 seconds of a cold enhanced full-market HTTP job. Group completed native profiles only when precision, combat baseline, every other change and the boot instance are identical. Standalone counterexample uses 300s Patchwerk, one target, deterministic, 100 iterations for each physical boot enchant. No boot rule enabled.",
+  "fullJobSample": {
+    "finishedNativeTotal": 56,
+    "bootRows": 49,
+    "equivalenceCandidates": 9,
+    "observedDistinctBootMeansAndErrorsWithinEachGroup": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "distinctIfSameStaminaAndOnlyLeechAvoidanceUnobservable": 36
+  },
+  "directNativeChecks": [
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "nativeDistributions": 1,
+      "rangeDPS": 0.0,
+      "effectsTriggered": [
+        false
+      ],
+      "byEnchant": {
+        "7962": {
+          "mean": 169959.0036802776,
+          "se": 378.69000439344694,
+          "events": 1053720
+        },
+        "7963": {
+          "mean": 169959.0036802776,
+          "se": 378.69000439344694,
+          "events": 1053720
+        },
+        "7992": {
+          "mean": 169959.0036802776,
+          "se": 378.69000439344694,
+          "events": 1053720
+        },
+        "7993": {
+          "mean": 169959.0036802776,
+          "se": 378.69000439344694,
+          "events": 1053720
+        },
+        "8018": {
+          "mean": 169959.0036802776,
+          "se": 378.69000439344694,
+          "events": 1053720
+        },
+        "8019": {
+          "mean": 169959.0036802776,
+          "se": 378.69000439344694,
+          "events": 1053720
+        }
+      }
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "nativeDistributions": 1,
+      "rangeDPS": 0.0,
+      "effectsTriggered": [
+        false
+      ],
+      "byEnchant": {
+        "7962": {
+          "mean": 169459.52586806362,
+          "se": 408.28921930158475,
+          "events": 1053577
+        },
+        "7963": {
+          "mean": 169459.52586806362,
+          "se": 408.28921930158475,
+          "events": 1053577
+        },
+        "7992": {
+          "mean": 169459.52586806362,
+          "se": 408.28921930158475,
+          "events": 1053577
+        },
+        "7993": {
+          "mean": 169459.52586806362,
+          "se": 408.28921930158475,
+          "events": 1053577
+        },
+        "8018": {
+          "mean": 169459.52586806362,
+          "se": 408.28921930158475,
+          "events": 1053577
+        },
+        "8019": {
+          "mean": 169459.52586806362,
+          "se": 408.28921930158475,
+          "events": 1053577
+        }
+      }
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "nativeDistributions": 3,
+      "rangeDPS": 0.28982438557432033,
+      "effectsTriggered": [
+        true
+      ],
+      "byEnchant": {
+        "7962": {
+          "mean": 155886.7204934613,
+          "se": 362.08835912039643,
+          "events": 1013046
+        },
+        "7963": {
+          "mean": 155886.7204934613,
+          "se": 362.08835912039643,
+          "events": 1013046
+        },
+        "7992": {
+          "mean": 155886.7204934613,
+          "se": 362.08835912039643,
+          "events": 1013046
+        },
+        "7993": {
+          "mean": 155886.7204934613,
+          "se": 362.08835912039643,
+          "events": 1013046
+        },
+        "8018": {
+          "mean": 155886.95776482418,
+          "se": 362.08901203057735,
+          "events": 1013046
+        },
+        "8019": {
+          "mean": 155887.01031784687,
+          "se": 362.0891566459456,
+          "events": 1013046
+        }
+      }
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "nativeDistributions": 3,
+      "rangeDPS": 0.2868963521614205,
+      "effectsTriggered": [
+        true
+      ],
+      "byEnchant": {
+        "7962": {
+          "mean": 155204.85790449585,
+          "se": 320.5424784002804,
+          "events": 1012440
+        },
+        "7963": {
+          "mean": 155204.85790449585,
+          "se": 320.5424784002804,
+          "events": 1012440
+        },
+        "7992": {
+          "mean": 155204.85790449585,
+          "se": 320.5424784002804,
+          "events": 1012440
+        },
+        "7993": {
+          "mean": 155204.85790449585,
+          "se": 320.5424784002804,
+          "events": 1012440
+        },
+        "8018": {
+          "mean": 155205.0927787572,
+          "se": 320.5428314829468,
+          "events": 1012440
+        },
+        "8019": {
+          "mean": 155205.144800848,
+          "se": 320.5429096895272,
+          "events": 1012440
+        }
+      }
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "nativeDistributions": 1,
+      "rangeDPS": 0.0,
+      "effectsTriggered": [
+        false
+      ],
+      "byEnchant": {
+        "7962": {
+          "mean": 210586.95412874772,
+          "se": 673.3378961695502,
+          "events": 1318104
+        },
+        "7963": {
+          "mean": 210586.95412874772,
+          "se": 673.3378961695502,
+          "events": 1318104
+        },
+        "7992": {
+          "mean": 210586.95412874772,
+          "se": 673.3378961695502,
+          "events": 1318104
+        },
+        "7993": {
+          "mean": 210586.95412874772,
+          "se": 673.3378961695502,
+          "events": 1318104
+        },
+        "8018": {
+          "mean": 210586.95412874772,
+          "se": 673.3378961695502,
+          "events": 1318104
+        },
+        "8019": {
+          "mean": 210586.95412874772,
+          "se": 673.3378961695502,
+          "events": 1318104
+        }
+      }
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "nativeDistributions": 1,
+      "rangeDPS": 0.0,
+      "effectsTriggered": [
+        false
+      ],
+      "byEnchant": {
+        "7962": {
+          "mean": 210601.47344238014,
+          "se": 705.279483865947,
+          "events": 1319428
+        },
+        "7963": {
+          "mean": 210601.47344238014,
+          "se": 705.279483865947,
+          "events": 1319428
+        },
+        "7992": {
+          "mean": 210601.47344238014,
+          "se": 705.279483865947,
+          "events": 1319428
+        },
+        "7993": {
+          "mean": 210601.47344238014,
+          "se": 705.279483865947,
+          "events": 1319428
+        },
+        "8018": {
+          "mean": 210601.47344238014,
+          "se": 705.279483865947,
+          "events": 1319428
+        },
+        "8019": {
+          "mean": 210601.47344238014,
+          "se": 705.279483865947,
+          "events": 1319428
+        }
+      }
+    }
+  ]
+}

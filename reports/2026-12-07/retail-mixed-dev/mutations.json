@@ -1,0 +1,127 @@
+[
+  {
+    "file": "seeds",
+    "path": [
+      "rows",
+      0,
+      "seed"
+    ],
+    "reason": "Missing or duplicate seed"
+  },
+  {
+    "file": "magic",
+    "path": [
+      "rows",
+      2,
+      "base",
+      "samples"
+    ],
+    "reason": "Incomplete or fatal trial"
+  },
+  {
+    "file": "melee",
+    "path": [
+      "rows",
+      0,
+      "base",
+      "dtps"
+    ],
+    "reason": "Different default measurement"
+  },
+  {
+    "file": "seeds",
+    "path": [
+      "results",
+      0,
+      "delta"
+    ],
+    "reason": "Incorrect pooled summary"
+  },
+  {
+    "file": "expanded",
+    "path": [
+      "rows",
+      1,
+      "base",
+      "sources",
+      "spell_nuke",
+      "executions"
+    ],
+    "reason": "Unexpected incoming actions"
+  },
+  {
+    "file": "expanded",
+    "path": [
+      "rows",
+      2,
+      "tests",
+      "251135",
+      "sources",
+      "melee_main_hand",
+      "amount"
+    ],
+    "reason": "Unexpected incoming actions"
+  },
+  {
+    "file": "expanded",
+    "path": [
+      "rows",
+      3,
+      "tests",
+      "251153",
+      "deaths"
+    ],
+    "reason": "Incomplete or fatal trial"
+  },
+  {
+    "file": "first",
+    "path": [
+      "rows",
+      1,
+      "trials",
+      0,
+      "dtps"
+    ],
+    "reason": "Replay drift"
+  },
+  {
+    "file": "dev581",
+    "path": [
+      "executions"
+    ],
+    "reason": "Unexpected number of executions"
+  },
+  {
+    "file": "dev581",
+    "path": [
+      "rows",
+      0,
+      "tank",
+      2,
+      "after",
+      "samples"
+    ],
+    "reason": "Service and direct engine differ"
+  },
+  {
+    "file": "dev268",
+    "path": [
+      "rows",
+      0,
+      "tank",
+      2,
+      "after",
+      "dtps"
+    ],
+    "reason": "Service and direct engine differ"
+  },
+  {
+    "file": "dev581",
+    "path": [
+      "rows",
+      4,
+      "eligible"
+    ],
+    "reason": "Unsafe recommendation"
+  }
+]

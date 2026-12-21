@@ -1,0 +1,1539 @@
+{
+  "build": "12.1.7.71319",
+  "hash": "1ce5ffa6eabe07d391c72191f332e3fbd70c9a1d8185e9b62ff60e725b28f6d4",
+  "basis": "Actual season tracks, synthetic character thresholds; account discounts not applied",
+  "rows": [
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 279,
+      "target": 282,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 282,
+      "target": 282,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 279,
+      "target": 285,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 282,
+      "target": 285,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 285,
+      "target": 285,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 279,
+      "target": 289,
+      "cost": 60
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 282,
+      "target": 289,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 285,
+      "target": 289,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 289,
+      "target": 289,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 279,
+      "target": 292,
+      "cost": 80
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 282,
+      "target": 292,
+      "cost": 60
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 285,
+      "target": 292,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 289,
+      "target": 292,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 292,
+      "target": 292,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 279,
+      "target": 295,
+      "cost": 100
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 282,
+      "target": 295,
+      "cost": 80
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 285,
+      "target": 295,
+      "cost": 60
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 289,
+      "target": 295,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 292,
+      "target": 295,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 279,
+      "freeThrough": 295,
+      "target": 295,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 282,
+      "target": 285,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 285,
+      "target": 285,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 282,
+      "target": 289,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 285,
+      "target": 289,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 289,
+      "target": 289,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 282,
+      "target": 292,
+      "cost": 60
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 285,
+      "target": 292,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 289,
+      "target": 292,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 292,
+      "target": 292,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 282,
+      "target": 295,
+      "cost": 80
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 285,
+      "target": 295,
+      "cost": 60
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 289,
+      "target": 295,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 292,
+      "target": 295,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 282,
+      "freeThrough": 295,
+      "target": 295,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 285,
+      "target": 289,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 289,
+      "target": 289,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 285,
+      "target": 292,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 289,
+      "target": 292,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 292,
+      "target": 292,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 285,
+      "target": 295,
+      "cost": 60
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 289,
+      "target": 295,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 292,
+      "target": 295,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 285,
+      "freeThrough": 295,
+      "target": 295,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 289,
+      "freeThrough": 289,
+      "target": 292,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 289,
+      "freeThrough": 292,
+      "target": 292,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 289,
+      "freeThrough": 289,
+      "target": 295,
+      "cost": 40
+    },
+    {
+      "crest": "veteran",
+      "initial": 289,
+      "freeThrough": 292,
+      "target": 295,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 289,
+      "freeThrough": 295,
+      "target": 295,
+      "cost": 0
+    },
+    {
+      "crest": "veteran",
+      "initial": 292,
+      "freeThrough": 292,
+      "target": 295,
+      "cost": 20
+    },
+    {
+      "crest": "veteran",
+      "initial": 292,
+      "freeThrough": 295,
+      "target": 295,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 292,
+      "target": 295,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 295,
+      "target": 295,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 292,
+      "target": 298,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 295,
+      "target": 298,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 298,
+      "target": 298,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 292,
+      "target": 302,
+      "cost": 60
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 295,
+      "target": 302,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 298,
+      "target": 302,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 302,
+      "target": 302,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 292,
+      "target": 305,
+      "cost": 80
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 295,
+      "target": 305,
+      "cost": 60
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 298,
+      "target": 305,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 302,
+      "target": 305,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 305,
+      "target": 305,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 292,
+      "target": 308,
+      "cost": 100
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 295,
+      "target": 308,
+      "cost": 80
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 298,
+      "target": 308,
+      "cost": 60
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 302,
+      "target": 308,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 305,
+      "target": 308,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 292,
+      "freeThrough": 308,
+      "target": 308,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 295,
+      "target": 298,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 298,
+      "target": 298,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 295,
+      "target": 302,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 298,
+      "target": 302,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 302,
+      "target": 302,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 295,
+      "target": 305,
+      "cost": 60
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 298,
+      "target": 305,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 302,
+      "target": 305,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 305,
+      "target": 305,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 295,
+      "target": 308,
+      "cost": 80
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 298,
+      "target": 308,
+      "cost": 60
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 302,
+      "target": 308,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 305,
+      "target": 308,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 295,
+      "freeThrough": 308,
+      "target": 308,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 298,
+      "target": 302,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 302,
+      "target": 302,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 298,
+      "target": 305,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 302,
+      "target": 305,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 305,
+      "target": 305,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 298,
+      "target": 308,
+      "cost": 60
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 302,
+      "target": 308,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 305,
+      "target": 308,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 298,
+      "freeThrough": 308,
+      "target": 308,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 302,
+      "freeThrough": 302,
+      "target": 305,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 302,
+      "freeThrough": 305,
+      "target": 305,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 302,
+      "freeThrough": 302,
+      "target": 308,
+      "cost": 40
+    },
+    {
+      "crest": "champion",
+      "initial": 302,
+      "freeThrough": 305,
+      "target": 308,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 302,
+      "freeThrough": 308,
+      "target": 308,
+      "cost": 0
+    },
+    {
+      "crest": "champion",
+      "initial": 305,
+      "freeThrough": 305,
+      "target": 308,
+      "cost": 20
+    },
+    {
+      "crest": "champion",
+      "initial": 305,
+      "freeThrough": 308,
+      "target": 308,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 305,
+      "target": 308,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 308,
+      "target": 308,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 305,
+      "target": 311,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 308,
+      "target": 311,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 311,
+      "target": 311,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 305,
+      "target": 315,
+      "cost": 60
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 308,
+      "target": 315,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 311,
+      "target": 315,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 315,
+      "target": 315,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 305,
+      "target": 318,
+      "cost": 80
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 308,
+      "target": 318,
+      "cost": 60
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 311,
+      "target": 318,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 315,
+      "target": 318,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 318,
+      "target": 318,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 305,
+      "target": 321,
+      "cost": 100
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 308,
+      "target": 321,
+      "cost": 80
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 311,
+      "target": 321,
+      "cost": 60
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 315,
+      "target": 321,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 318,
+      "target": 321,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 305,
+      "freeThrough": 321,
+      "target": 321,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 308,
+      "target": 311,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 311,
+      "target": 311,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 308,
+      "target": 315,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 311,
+      "target": 315,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 315,
+      "target": 315,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 308,
+      "target": 318,
+      "cost": 60
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 311,
+      "target": 318,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 315,
+      "target": 318,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 318,
+      "target": 318,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 308,
+      "target": 321,
+      "cost": 80
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 311,
+      "target": 321,
+      "cost": 60
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 315,
+      "target": 321,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 318,
+      "target": 321,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 308,
+      "freeThrough": 321,
+      "target": 321,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 311,
+      "target": 315,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 315,
+      "target": 315,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 311,
+      "target": 318,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 315,
+      "target": 318,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 318,
+      "target": 318,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 311,
+      "target": 321,
+      "cost": 60
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 315,
+      "target": 321,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 318,
+      "target": 321,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 311,
+      "freeThrough": 321,
+      "target": 321,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 315,
+      "freeThrough": 315,
+      "target": 318,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 315,
+      "freeThrough": 318,
+      "target": 318,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 315,
+      "freeThrough": 315,
+      "target": 321,
+      "cost": 40
+    },
+    {
+      "crest": "hero",
+      "initial": 315,
+      "freeThrough": 318,
+      "target": 321,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 315,
+      "freeThrough": 321,
+      "target": 321,
+      "cost": 0
+    },
+    {
+      "crest": "hero",
+      "initial": 318,
+      "freeThrough": 318,
+      "target": 321,
+      "cost": 20
+    },
+    {
+      "crest": "hero",
+      "initial": 318,
+      "freeThrough": 321,
+      "target": 321,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 318,
+      "target": 321,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 321,
+      "target": 321,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 318,
+      "target": 324,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 321,
+      "target": 324,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 324,
+      "target": 324,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 318,
+      "target": 328,
+      "cost": 60
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 321,
+      "target": 328,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 324,
+      "target": 328,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 328,
+      "target": 328,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 318,
+      "target": 331,
+      "cost": 80
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 321,
+      "target": 331,
+      "cost": 60
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 324,
+      "target": 331,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 328,
+      "target": 331,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 331,
+      "target": 331,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 318,
+      "target": 334,
+      "cost": 100
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 321,
+      "target": 334,
+      "cost": 80
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 324,
+      "target": 334,
+      "cost": 60
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 328,
+      "target": 334,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 331,
+      "target": 334,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 318,
+      "freeThrough": 334,
+      "target": 334,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 321,
+      "target": 324,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 324,
+      "target": 324,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 321,
+      "target": 328,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 324,
+      "target": 328,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 328,
+      "target": 328,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 321,
+      "target": 331,
+      "cost": 60
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 324,
+      "target": 331,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 328,
+      "target": 331,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 331,
+      "target": 331,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 321,
+      "target": 334,
+      "cost": 80
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 324,
+      "target": 334,
+      "cost": 60
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 328,
+      "target": 334,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 331,
+      "target": 334,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 321,
+      "freeThrough": 334,
+      "target": 334,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 324,
+      "target": 328,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 328,
+      "target": 328,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 324,
+      "target": 331,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 328,
+      "target": 331,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 331,
+      "target": 331,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 324,
+      "target": 334,
+      "cost": 60
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 328,
+      "target": 334,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 331,
+      "target": 334,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 324,
+      "freeThrough": 334,
+      "target": 334,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 328,
+      "freeThrough": 328,
+      "target": 331,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 328,
+      "freeThrough": 331,
+      "target": 331,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 328,
+      "freeThrough": 328,
+      "target": 334,
+      "cost": 40
+    },
+    {
+      "crest": "myth",
+      "initial": 328,
+      "freeThrough": 331,
+      "target": 334,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 328,
+      "freeThrough": 334,
+      "target": 334,
+      "cost": 0
+    },
+    {
+      "crest": "myth",
+      "initial": 331,
+      "freeThrough": 331,
+      "target": 334,
+      "cost": 20
+    },
+    {
+      "crest": "myth",
+      "initial": 331,
+      "freeThrough": 334,
+      "target": 334,
+      "cost": 0
+    }
+  ],
+  "catalyst": [
+    {
+      "classId": 1,
+      "items": {
+        "SHOULDER": 271454,
+        "LEGS": 271455,
+        "HEAD": 271456,
+        "HANDS": 271457,
+        "CHEST": 271459
+      }
+    },
+    {
+      "classId": 2,
+      "items": {
+        "SHOULDER": 271463,
+        "LEGS": 271464,
+        "HEAD": 271465,
+        "HANDS": 271466,
+        "CHEST": 271468
+      }
+    },
+    {
+      "classId": 3,
+      "items": {
+        "SHOULDER": 271490,
+        "LEGS": 271491,
+        "HEAD": 271492,
+        "HANDS": 271493,
+        "CHEST": 271495
+      }
+    },
+    {
+      "classId": 4,
+      "items": {
+        "SHOULDER": 271508,
+        "LEGS": 271509,
+        "HEAD": 271510,
+        "HANDS": 271511,
+        "CHEST": 271513
+      }
+    },
+    {
+      "classId": 5,
+      "items": {
+        "SHOULDER": 271553,
+        "LEGS": 271554,
+        "HEAD": 271555,
+        "HANDS": 271556,
+        "CHEST": 271558
+      }
+    },
+    {
+      "classId": 6,
+      "items": {
+        "SHOULDER": 271472,
+        "LEGS": 271473,
+        "HEAD": 271474,
+        "HANDS": 271475,
+        "CHEST": 271477
+      }
+    },
+    {
+      "classId": 7,
+      "items": {
+        "SHOULDER": 271481,
+        "LEGS": 271482,
+        "HEAD": 271483,
+        "HANDS": 271484,
+        "CHEST": 271486
+      }
+    },
+    {
+      "classId": 8,
+      "items": {
+        "SHOULDER": 271562,
+        "LEGS": 271563,
+        "HEAD": 271564,
+        "HANDS": 271565,
+        "CHEST": 271567
+      }
+    },
+    {
+      "classId": 9,
+      "items": {
+        "SHOULDER": 271544,
+        "LEGS": 271545,
+        "HEAD": 271546,
+        "HANDS": 271547,
+        "CHEST": 271549
+      }
+    },
+    {
+      "classId": 10,
+      "items": {
+        "SHOULDER": 271517,
+        "LEGS": 271518,
+        "HEAD": 271519,
+        "HANDS": 271520,
+        "CHEST": 271522
+      }
+    },
+    {
+      "classId": 11,
+      "items": {
+        "SHOULDER": 271526,
+        "LEGS": 271527,
+        "HEAD": 271528,
+        "HANDS": 271529,
+        "CHEST": 271531
+      }
+    },
+    {
+      "classId": 12,
+      "items": {
+        "SHOULDER": 271535,
+        "LEGS": 271536,
+        "HEAD": 271537,
+        "HANDS": 271538,
+        "CHEST": 271540
+      }
+    },
+    {
+      "classId": 13,
+      "items": {
+        "SHOULDER": 271499,
+        "LEGS": 271500,
+        "HEAD": 271501,
+        "HANDS": 271502,
+        "CHEST": 271504
+      }
+    }
+  ]
+}

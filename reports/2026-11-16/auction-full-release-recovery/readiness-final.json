@@ -1,0 +1,127 @@
+{
+  "database_bytes": 129812969139,
+  "schema": 184,
+  "backup": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "schema": 184,
+    "restore_completed_at": "2026-11-16T20:00:03.704923+00:00",
+    "age_seconds": 160,
+    "byte_size": 14499341371,
+    "restore_mode": "light",
+    "restore_verified": "true",
+    "source_restore_match": "true"
+  },
+  "sessions": 12,
+  "long_transactions": 0,
+  "checkedAt": "2026-11-16T20:02:43.706041+00:00",
+  "freeBytes": 302871515136,
+  "requiredLightBytes": 21820699999,
+  "recoveryGateFresh": true,
+  "currentRelease": {
+    "SOURCE_REVISION": "f0ebcdcf35a0d2de5a846f6cb171feb78f5dac7e",
+    "RELEASE_ID": "43631198228-f0ebcdcf35a0d2de5a846f6cb171feb78f5dac7e",
+    "API_IMAGE": "ghcr.io/gildra-foundation/gildra-api@sha256:b406eb8b77ccee50714c2c8e381ac2d5702921c4366bf4948eeda6f4f54d433f",
+    "SCRAPER_IMAGE": "ghcr.io/gildra-foundation/gildra-scraper@sha256:47cb55090f43a15e77c82262d45e7c30674f4906bd84a2085eb59a661aa1eb2e",
+    "ROTATION_WORKER_IMAGE": "ghcr.io/gildra-foundation/gildra-rotation-sim-worker@sha256:54e83e97d409d6e5b5aafca66637e7a0a4e8a3e2f5ccc4d3e3413707f1415035",
+    "DEPLOYED_AT": "2026-11-14T21:35:54Z",
+    "WEB_IMAGE": "ghcr.io/gildra-foundation/gildra-web@sha256:73669bee96e19a7c7d5b7dbf511f976ded1ead24c1925413040c567a300d6c9d",
+    "WEB_SOURCE_REVISION": "b38b679f8bae9e60858490c8f0ba4a15d381265e"
+  },
+  "currentManifestSHA256": "9fb05e8b5988dc2a688db5ef9fbd8ea92649a5926450d0674329cd2f62cea129",
+  "rollbackImagesPresent": {
+    "WEB_IMAGE": true,
+    "API_IMAGE": true,
+    "SCRAPER_IMAGE": true,
+    "ROTATION_WORKER_IMAGE": true
+  },
+  "previous-release.envSHA256": "be0ae0681bf16513a69755305f224883d878b68c19b63550894274b2a05b378c",
+  "previous-web-release.envSHA256": "1db471d55ff541cbb8a07886eb6446b4e60e3bf3d18c5f764f0dac2b813e8f05",
+  "services": [
+    {
+      "name": "gildra-web-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-16T18:44:17.144221918Z"
+    },
+    {
+      "name": "gildra-api-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-14T21:19:28.628238708Z"
+    },
+    {
+      "name": "gildra-scraper-worker-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-14T21:19:22.886410273Z"
+    },
+    {
+      "name": "gildra-rotation-sim-worker-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-14T21:19:22.385612813Z"
+    },
+    {
+      "name": "gildra-nginx-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-14T18:40:26.056415567Z"
+    },
+    {
+      "name": "gildra-postgres-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-12T09:22:02.520804033Z"
+    },
+    {
+      "name": "gildra-redis-1",
+      "running": true,
+      "health": "healthy",
+      "restarts": 0,
+      "startedAt": "2026-11-12T09:22:02.521947839Z"
+    }
+  ],
+  "lastRun": {
+    "STATUS": "verified",
+    "STARTED_AT": "2026-11-16T19:01:01Z",
+    "FINISHED_AT": "2026-11-16T20:00:05Z",
+    "EXIT_CODE": "0"
+  },
+  "lastSuccess": {
+    "manifestId": "00000000-0000-0000-0000-000000000000",
+    "sha256": "9a036f85691bbbefc7f9727d79e9ea0bc328bcbff704d845e4e63b00d986b639",
+    "byteSize": 14499341371,
+    "databaseVersion": 184,
+    "restoreDurationMs": 544707,
+    "restoreMode": "light",
+    "restoreVerified": true,
+    "sourceRestoreMatch": true
+  },
+  "backupContainers": [],
+  "runner": {
+    "startedAt": "2026-11-16T19:01:01.007867+00:00",
+    "wrapperPid": 553512,
+    "processPid": 553538,
+    "script": "/opt/gildra/infra/backup/run-catalog-backup.sh",
+    "scriptSHA256": "db73936f3120404e5199030a5d3d7b85dcb59283daa39e3a1860bbd810629217",
+    "manifestBeforeSHA256": "9fb05e8b5988dc2a688db5ef9fbd8ea92649a5926450d0674329cd2f62cea129",
+    "mode": "standard default light",
+    "status": "runner_succeeded",
+    "exitCode": 0,
+    "finishedAt": "2026-11-16T20:00:05.611180+00:00",
+    "elapsedSeconds": 3545
+  },
+  "temporaryRestoreCleaned": true,
+  "releaseAndServiceStartsUnchanged": true,
+  "observation": {
+    "durationSecondsAfterCompletion": 158,
+    "allCheckedServicesHealthy": true,
+    "unchangedServiceStartsAndRestarts": true
+  }
+}

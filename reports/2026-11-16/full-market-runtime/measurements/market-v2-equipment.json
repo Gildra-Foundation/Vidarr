@@ -1,0 +1,1176 @@
+{
+  "cache": "cold",
+  "observation": {
+    "status": "running",
+    "progress": {
+      "phase": "variants",
+      "completed": 518,
+      "total": 518
+    },
+    "elapsedMs": 120146.86474,
+    "coverage": {
+      "affordableLots": 15864,
+      "matchedLots": 446,
+      "itemsTotal": 4578,
+      "itemsScanned": 4578,
+      "itemsDetailed": 424,
+      "supportedModifierLots": 15864,
+      "unsupportedModifierLots": 0,
+      "variantsPending": 1,
+      "variantsResolved": 235,
+      "variantsRejected": 274,
+      "referenceItemsVerified": 218,
+      "referenceItemsRejected": 203,
+      "catalogItemsMissing": 0,
+      "catalogUnmatchedItemIds": 3441,
+      "eligibilityUnverifiedItems": 0,
+      "discoveryComplete": false,
+      "dataComplete": false
+    }
+  },
+  "counts": {
+    "auth": 886,
+    "getBattleNetCharacterBySlug": 36,
+    "getBattleNetSimulationSnapshot": 36,
+    "getCharacterAuctionMarket": 36,
+    "getAuctionEquippedPresentation": 1,
+    "lookupGearEntities": 1,
+    "schedulePlannerItemIcons": 37,
+    "lookupGearRecords": 7,
+    "gearEntityDetails": 55,
+    "getAuctionItemReferences": 84
+  },
+  "diagnostics": {
+    "discovery": 27739.445455999958,
+    "queue": 0,
+    "compute": 130939.10799999993,
+    "workerQueue": 0.3930000000000003,
+    "simulation": 915182.4533490001,
+    "candidates": 633,
+    "simulations": 363,
+    "task": 0,
+    "aborts": 14,
+    "timeouts": 0,
+    "steps": 36,
+    "cacheHits": 9751,
+    "errors": 0,
+    "comparisons": 615,
+    "firstComparisonMs": 2702.984827,
+    "totalMs": 120155.033572,
+    "activeStepMs": 108136.01705100005,
+    "stepDurations": [
+      {
+        "kind": "search",
+        "durationMs": 2265.3701319999996
+      },
+      {
+        "kind": "search",
+        "durationMs": 3832.8974880000005
+      },
+      {
+        "kind": "search",
+        "durationMs": 4238.390171999999
+      },
+      {
+        "kind": "search",
+        "durationMs": 2823.5648029999993
+      },
+      {
+        "kind": "search",
+        "durationMs": 6378.798564999997
+      },
+      {
+        "kind": "search",
+        "durationMs": 3232.8521849999997
+      },
+      {
+        "kind": "search",
+        "durationMs": 5459.597530999999
+      },
+      {
+        "kind": "search",
+        "durationMs": 5420.7113640000025
+      },
+      {
+        "kind": "search",
+        "durationMs": 1672.5135279999959
+      },
+      {
+        "kind": "search",
+        "durationMs": 5121.822154000001
+      },
+      {
+        "kind": "search",
+        "durationMs": 8135.978663999995
+      },
+      {
+        "kind": "search",
+        "durationMs": 3679.0626520000005
+      },
+      {
+        "kind": "search",
+        "durationMs": 1371.7192210000067
+      },
+      {
+        "kind": "search",
+        "durationMs": 4355.088063000003
+      },
+      {
+        "kind": "search",
+        "durationMs": 4097.620123000001
+      },
+      {
+        "kind": "search",
+        "durationMs": 5004.575209999995
+      },
+      {
+        "kind": "search",
+        "durationMs": 1955.4563229999912
+      },
+      {
+        "kind": "search",
+        "durationMs": 829.9685109999991
+      },
+      {
+        "kind": "search",
+        "durationMs": 1573.5777340000059
+      },
+      {
+        "kind": "search",
+        "durationMs": 2031.2765170000057
+      },
+      {
+        "kind": "search",
+        "durationMs": 3896.2274079999916
+      },
+      {
+        "kind": "search",
+        "durationMs": 2968.684700999991
+      },
+      {
+        "kind": "search",
+        "durationMs": 4223.094404000003
+      },
+      {
+        "kind": "search",
+        "durationMs": 934.0347679999977
+      },
+      {
+        "kind": "search",
+        "durationMs": 980.5156800000113
+      },
+      {
+        "kind": "search",
+        "durationMs": 1033.0844130000041
+      },
+      {
+        "kind": "search",
+        "durationMs": 1005.8973890000052
+      },
+      {
+        "kind": "search",
+        "durationMs": 831.4559920000029
+      },
+      {
+        "kind": "search",
+        "durationMs": 1687.6379069999966
+      },
+      {
+        "kind": "search",
+        "durationMs": 3874.219749000011
+      },
+      {
+        "kind": "search",
+        "durationMs": 2189.408248000007
+      },
+      {
+        "kind": "search",
+        "durationMs": 913.9438620000001
+      },
+      {
+        "kind": "search",
+        "durationMs": 1542.0209969999996
+      },
+      {
+        "kind": "search",
+        "durationMs": 3948.508169000008
+      },
+      {
+        "kind": "search",
+        "durationMs": 3986.7803760000097
+      }
+    ],
+    "stages": {
+      "ownership": {
+        "calls": 36,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 4.382346000046255,
+        "wallMs": 4.382346000046255
+      },
+      "armory": {
+        "calls": 36,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 0.9889250000132961,
+        "wallMs": 0.9889250000132961
+      },
+      "market": {
+        "calls": 36,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 8.694949999994606,
+        "wallMs": 8.694949999994606
+      },
+      "equippedPresentation": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 6.55212500000016,
+        "wallMs": 6.55212500000016
+      },
+      "equippedCatalog": {
+        "calls": 1,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 6.329939000000195,
+        "wallMs": 6.329939000000195
+      },
+      "catalog": {
+        "calls": 7,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.3907669999998689,
+        "wallMs": 1.3907669999998689
+      },
+      "details": {
+        "calls": 55,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 1.322214000017084,
+        "wallMs": 1.322214000017084
+      },
+      "references": {
+        "calls": 84,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 3.2679689999322363,
+        "wallMs": 3.2679689999322363
+      },
+      "variants": {
+        "calls": 87,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 25512.991763000035,
+        "wallMs": 25512.991763000035
+      },
+      "search": {
+        "calls": 36,
+        "errors": 0,
+        "active": 1,
+        "operationMs": 72001.25376399998,
+        "wallMs": 72001.25376399998
+      },
+      "checkpoint": {
+        "calls": 105,
+        "errors": 0,
+        "active": 0,
+        "operationMs": 13637.314731000039,
+        "wallMs": 13637.314731000039
+      }
+    }
+  },
+  "nativeRows": [
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      9,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      10,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      9,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      8,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      5,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      4,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      13,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      17,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      5,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      6,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      9,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      8,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      10,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      9,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      5,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      4,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      5,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      10,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      10,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      5,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      5,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      4,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      4,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      4,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      4,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      3,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations",
+      "auction-candidate",
+      1,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ],
+    [
+      "/v1/wow/rotation/simulations/batch",
+      "auction-candidate",
+      2,
+      201
+    ]
+  ],
+  "workerCpuSeconds": 130.35019400000002,
+  "status": "cancelled",
+  "error": "cancelled",
+  "elapsedMs": 120179.084765,
+  "firstMs": 3012.2112250000005,
+  "battles": 349,
+  "phases": {
+    "catalog": 3,
+    "variants": 739,
+    "simulating": 141
+  },
+  "timings": {
+    "auth": 8.835022999963257,
+    "getBattleNetCharacterBySlug": 3.701665000000503,
+    "getBattleNetSimulationSnapshot": 0.6369219999905908,
+    "getCharacterAuctionMarket": 8.298399999956018,
+    "getAuctionEquippedPresentation": 6.331252000000404,
+    "lookupGearEntities": 6.142812000000049,
+    "schedulePlannerItemIcons": 176.97444000001997,
+    "lookupGearRecords": 1.15094100000033,
+    "gearEntityDetails": 0.5938330000644783,
+    "getAuctionItemReferences": 2.0591910000512144,
+    "/v1/wow/gear/variants": 25433.376528999914,
+    "/healthz": 664.2323539999925,
+    "/v1/wow/rotation/simulations": 41328.38210200002,
+    "/v1/wow/rotation/simulations/batch": 91521.672491
+  }
+}

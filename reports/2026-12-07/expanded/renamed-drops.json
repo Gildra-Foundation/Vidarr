@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "blackrock-spire",
+    "previous": "The Beast",
+    "id": 12709,
+    "npcId": 10430,
+    "boss": "The Beast",
+    "url": "https://azeroth.wiki/forever/items/pip-s-skinner",
+    "sha256": "1cd711d783a7bd29770fd809f7510d5b49dd4fc6b093a38a2a12b879f04fc648",
+    "observations": {
+      "neverff": [
+        297,
+        1478
+      ]
+    },
+    "name": "Pip's Skinner",
+    "previousName": "Finkle's Skinner",
+    "playfulls": "https://playfulls.com/loot-tables/dungeons/blackrock-spire",
+    "bossTableSHA256": "fb60a89705edb812247f773556a60a55111427fefb7537776def1c5b21894fe1"
+  },
+  {
+    "slug": "stratholme",
+    "previous": "Cannon Master Willey",
+    "id": 22403,
+    "npcId": 10997,
+    "boss": "Cannon Master Willey",
+    "url": "https://azeroth.wiki/forever/items/nacreous-shell-necklace",
+    "sha256": "a72a98ac3e1ad3179a188636a70eb613cf591773b0ff925a1a883f05b67111a1",
+    "observations": {
+      "neverff": [
+        187,
+        957
+      ]
+    },
+    "name": "Nacreous Shell Necklace",
+    "previousName": "Diana's Pearl Necklace",
+    "playfulls": "https://playfulls.com/loot-tables/dungeons/stratholme",
+    "bossTableSHA256": "5eb4c997e02854a0f2e1a58496e5b3e626c89b939739a54a0b035a09b5909af0"
+  }
+]

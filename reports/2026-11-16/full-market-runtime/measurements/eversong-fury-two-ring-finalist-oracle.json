@@ -1,0 +1,39 @@
+{
+  "scope": "One fixed Eversong loadout, two initially empty ring slots, one Fury profile, seed 4862137, 750 iterations, 788 two-ring purchases; conditional prototype outside production.",
+  "independentNativeReceipts": 788,
+  "independentNativeWallSeconds": 1239.5552328745835,
+  "fastProjectionWallSeconds": [
+    22.090197327081114,
+    24.999297440052032
+  ],
+  "projectionExcludesIndependentFinalistChecks": true,
+  "meanAndStandardErrorMaxAbsError": {
+    "mean": 5.820766091346741e-10,
+    "se": 2.5579538487363607e-12
+  },
+  "verifiedCutNodes": 20,
+  "conditionalOmittedIndividualRuns": 783,
+  "exactIndependentWinnerChecks": {
+    "dps": {
+      "index": 39,
+      "lots": [
+        1206253357,
+        1205788365
+      ],
+      "copper": 13015300,
+      "mean": 159535.5287605225,
+      "se": 206.0825911665081
+    },
+    "value": {
+      "index": 45,
+      "lots": [
+        1206252479,
+        1207329577
+      ],
+      "copper": 2700000,
+      "mean": 158233.04341576507,
+      "se": 204.4431859874588
+    }
+  },
+  "fullMarketComplete": false
+}

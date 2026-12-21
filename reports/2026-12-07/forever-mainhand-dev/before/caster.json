@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "eebca937d778bcfd9cf55eed2c35d3bfd7e6b173",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 747.3084222495082,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 18082
+        },
+        "name": "Zum'rah's Vexing Cane",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "zul-farrak",
+            "kind": "dungeon",
+            "zone": "Zul'Farrak",
+            "zoneId": 1176,
+            "boss": "Witch Doctor Zum'rah",
+            "npcId": 7271,
+            "evidence": "https://azeroth.wiki/forever/dungeons/zul-farrak"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 782.370906130303,
+    "gain": 35.06248388079473,
+    "gainPerGold": null,
+    "gainStandardError": 0.20568375755444193
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 6,
+  "simulationFights": 4500,
+  "locations": [
+    "zul-farrak"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6"
+}

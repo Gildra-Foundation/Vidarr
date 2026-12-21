@@ -1,0 +1,90 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "40fa3fad87541e79b6838d5c24258f8c28222cf6",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 1031.034347715852,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 22394
+        },
+        "name": "Staff of Metanoia",
+        "oldItem": {
+          "id": 6220
+        },
+        "oldName": "Meteor Shard",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scholomance",
+            "kind": "dungeon",
+            "zone": "Scholomance",
+            "zoneId": 2057,
+            "boss": "Jandice Barov",
+            "npcId": 10503,
+            "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 1042.1749471505507,
+    "gain": 11.140599434698743,
+    "gainPerGold": null,
+    "gainStandardError": 0.3529837662441541
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 283.2419423617135,
+    "gain": -1.564121329022143,
+    "standardError": 0.30292077155374736,
+    "changes": {
+      "main_hand": 22394
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 10,
+  "simulationFights": 7500,
+  "locations": [
+    "scholomance"
+  ],
+  "domainExhausted": true,
+  "visited": 10,
+  "domainSize": "10"
+}

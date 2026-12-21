@@ -1,0 +1,202 @@
+[
+  {
+    "spec": "druid-balance",
+    "item": 22403,
+    "name": "Nacreous Shell Necklace",
+    "views": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 133297
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 133297
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 133297
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 133297
+      }
+    ],
+    "mode": "full",
+    "domainSize": "5",
+    "visited": 5,
+    "scored": 5,
+    "simulationFights": 3750,
+    "domainExhausted": true,
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+    "slots": [
+      1
+    ],
+    "locations": [
+      "stratholme"
+    ],
+    "baselineDps": 871.5923065236069,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 22403
+          },
+          "name": "Nacreous Shell Necklace",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "stratholme",
+              "kind": "dungeon",
+              "zone": "Stratholme",
+              "zoneId": 2017,
+              "boss": "Cannon Master Willey",
+              "npcId": 10997,
+              "evidence": "https://azeroth.wiki/forever/items/nacreous-shell-necklace"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 888.9171817326257,
+      "gain": 17.324875209018842,
+      "gainPerGold": null,
+      "gainStandardError": 0.9148879354856545
+    },
+    "observedRates": {
+      "stratholme": {
+        "source": "stratholme",
+        "samples": {
+          "10997/22403": [
+            17.9,
+            2173,
+            4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "spec": "rogue-combat",
+    "item": 12709,
+    "name": "Pip's Skinner",
+    "views": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 135343
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 135343
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 135343
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "tooltip": true,
+        "icon": 135343
+      }
+    ],
+    "mode": "full",
+    "domainSize": "6",
+    "visited": 6,
+    "scored": 5,
+    "simulationFights": 3750,
+    "domainExhausted": true,
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+    "slots": [
+      14
+    ],
+    "locations": [
+      "blackrock-spire"
+    ],
+    "baselineDps": 271.37015018744404,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 12940
+          },
+          "name": "Dal'Rend's Sacred Charge",
+          "oldItem": {
+            "id": 12709
+          },
+          "oldName": "Pip's Skinner",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Warchief Rend Blackhand",
+              "npcId": 10429,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 307.60846967021394,
+      "gain": 36.238319482769896,
+      "gainPerGold": null,
+      "gainStandardError": 0.46012479756475744
+    },
+    "observedRates": {
+      "blackrock-spire": {
+        "source": "blackrock-spire",
+        "samples": {
+          "10429/12940": [
+            15.4,
+            4840,
+            11
+          ]
+        }
+      }
+    }
+  }
+]

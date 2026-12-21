@@ -1,0 +1,644 @@
+{
+  "commit": "db9949bcfdc8ab6bd75e44f64f118455270c61c9",
+  "engine": "Pinned SimulationCraft 1210-01 (18428cd)",
+  "fixture": "Eversong public-eu-1925-20261118 snapshot receipts. Fixed three socketed owned jewelry hosts on an external level-90 MID2 Fire mage and on the saved Fury character. Identical requested one-target 120-second deterministic Patchwerk settings with fixed time and original talents. No production behavior change.",
+  "marketSlice": "507 physical minimum-price receipts at +4 crit, +0 haste with varying mastery/versatility, within the existing 44,535-vector paid jewelry subset. All other equipment fixed.",
+  "eventComparison": "Native per-iteration hash of dispatched event IDs, names, schedule times, cancel/reschedule data, with event count and seed. First divergent iteration also compared strictly, in ordered native enqueue/dispatch logs, not just by hash. Subsequent iteration seeds can inherit RNG consumption.",
+  "origin": "Weapon enchant Rite of the Hashey, enchant_id=8689. Native priority on a tie follows secondary_ratings iteration order and strict greater. At first divergence mastery 1265 versus haste 1266 becomes a tie 1266/1266, switching 141 haste to 141 mastery, affecting cooldown rescheduling. Diagnostic control remove retains weapon, item level, bonuses; random retains enchant but sets its highest-stat branch probability to zero. Controls are not accepted optimization settings.",
+  "trajectories": [
+    {
+      "iterations": 100,
+      "seed": 31459,
+      "fireDiverged": 95,
+      "furyDiverged": 0,
+      "firstFireIterationZeroBased": 5,
+      "firstDivergenceCombatMilliseconds": 65967,
+      "identicalStartingSeedAtFirstDivergence": "16079302986189475745",
+      "firstDifferentRawSelection": [
+        "5 65967 max haste_rating versatility_rating=648 mastery_rating=1265 haste_rating=1266 crit_rating=247",
+        "5 65967 max mastery_rating versatility_rating=648 mastery_rating=1266 haste_rating=1266 crit_rating=247"
+      ],
+      "firstDifferentBuff": [
+        "65967 janalais_rite haste_rating 1 141",
+        "65967 akilzons_rite mastery_rating 1 141"
+      ],
+      "distinctTrajectoriesWithSameInitialSeed": 1,
+      "fireCounterfactualDivergences": {
+        "remove": 0,
+        "random": 0
+      }
+    },
+    {
+      "iterations": 750,
+      "seed": 19791119,
+      "fireDiverged": 736,
+      "furyDiverged": 0,
+      "firstFireIterationZeroBased": 14,
+      "firstDivergenceCombatMilliseconds": 51020,
+      "identicalStartingSeedAtFirstDivergence": "10877727224071275548",
+      "firstDifferentRawSelection": [
+        "14 51020 max haste_rating versatility_rating=671 mastery_rating=1265 haste_rating=1266 crit_rating=247",
+        "14 51020 max mastery_rating versatility_rating=671 mastery_rating=1266 haste_rating=1266 crit_rating=247"
+      ],
+      "firstDifferentBuff": [
+        "51020 janalais_rite haste_rating 1 141",
+        "51020 akilzons_rite mastery_rating 1 141"
+      ],
+      "distinctTrajectoriesWithSameInitialSeed": 1,
+      "fireCounterfactualDivergences": {
+        "remove": 0,
+        "random": 0
+      }
+    }
+  ],
+  "selectorPartition": {
+    "method": "Take one native member, log util highest/lowest calls including tie order, raw mastery/versatility, multipliers and scale state. Only handle integral inputs, exact unit multipliers, no scaling, and known four ratings. Intersect winner-versus-loser integer inequalities across all observed calls; greater or equal for later competitors, strict for earlier ones. Repeat on uncovered receipts. This implements the selector subproblem conditional on shared preceding state. Other decisions and numerical behavior need independent admission.",
+    "results": [
+      {
+        "n": 100,
+        "seed": 31459,
+        "disjointGroups": 8,
+        "members": [
+          11,
+          130,
+          137,
+          24,
+          125,
+          37,
+          28,
+          15
+        ],
+        "additionalSelectedNativeCrossChecks": 16,
+        "additionalCrossCheckMismatches": 0,
+        "anchorIds": [
+          8395395,
+          8392349,
+          8392860,
+          8389550,
+          8389430,
+          8396038,
+          8395780,
+          8396673
+        ],
+        "remaining": 0
+      },
+      {
+        "n": 750,
+        "seed": 19791119,
+        "disjointGroups": 13,
+        "members": [
+          7,
+          142,
+          46,
+          11,
+          68,
+          124,
+          28,
+          31,
+          4,
+          24,
+          15,
+          6,
+          1
+        ],
+        "additionalSelectedNativeCrossChecks": 24,
+        "additionalCrossCheckMismatches": 0,
+        "anchorIds": [
+          8395395,
+          8392351,
+          8391841,
+          8391717,
+          8394242,
+          8389553,
+          8395784,
+          8396037,
+          8395399,
+          8389937,
+          8396545,
+          8395906,
+          8388676
+        ],
+        "remaining": 0
+      }
+    ],
+    "exhaustive100": {
+      "compared": 507,
+      "classes": [
+        {
+          "reference": 8395395,
+          "compared": 11,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8395402,
+              8395392
+            ],
+            "maxAbsMeanDps": 0.011411944637075067,
+            "worst": {
+              "r": 8395398,
+              "native": 230151.82791686556,
+              "model": 230151.8393288102
+            },
+            "medianAbsMeanDps": 0.0023976950615178794,
+            "compared": 11
+          }
+        },
+        {
+          "reference": 8392349,
+          "compared": 130,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8392359,
+              8391702,
+              8392991,
+              8391463
+            ],
+            "maxAbsMeanDps": 0.4161959874618333,
+            "worst": {
+              "r": 8392088,
+              "native": 229821.773445074,
+              "model": 229821.35724908655
+            },
+            "medianAbsMeanDps": 0.14970697335957084,
+            "compared": 130
+          }
+        },
+        {
+          "reference": 8392860,
+          "compared": 137,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8395146,
+              8392990,
+              8391958,
+              8395264
+            ],
+            "maxAbsMeanDps": 0.27595990954432636,
+            "worst": {
+              "r": 8394241,
+              "native": 229519.78768306153,
+              "model": 229520.06364297107
+            },
+            "medianAbsMeanDps": 0.0686641858483199,
+            "compared": 137
+          }
+        },
+        {
+          "reference": 8389550,
+          "compared": 24,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8389939,
+              8389036,
+              8389932,
+              8389552
+            ],
+            "maxAbsMeanDps": 0.010552634834311903,
+            "worst": {
+              "r": 8389293,
+              "native": 227652.44594063156,
+              "model": 227652.4564932664
+            },
+            "medianAbsMeanDps": 0.0017555100639583543,
+            "compared": 24
+          }
+        },
+        {
+          "reference": 8389430,
+          "compared": 125,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8388676,
+              8388908,
+              8389946,
+              8389811
+            ],
+            "maxAbsMeanDps": 0.024782565800705925,
+            "worst": {
+              "r": 8388921,
+              "native": 227987.80869728338,
+              "model": 227987.78391471758
+            },
+            "medianAbsMeanDps": 0.009182101726764813,
+            "compared": 125
+          }
+        },
+        {
+          "reference": 8396038,
+          "compared": 37,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8396677,
+              8395904,
+              8396042,
+              8396418
+            ],
+            "maxAbsMeanDps": 0.011719347996404395,
+            "worst": {
+              "r": 8395909,
+              "native": 228744.15113361488,
+              "model": 228744.1394142669
+            },
+            "medianAbsMeanDps": 0.002346316585317254,
+            "compared": 37
+          }
+        },
+        {
+          "reference": 8395780,
+          "compared": 28,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8395786,
+              8395776,
+              8395530,
+              8395520
+            ],
+            "maxAbsMeanDps": 0.008717634540516883,
+            "worst": {
+              "r": 8395524,
+              "native": 228617.20085580338,
+              "model": 228617.20957343793
+            },
+            "medianAbsMeanDps": 0.0029141047853045166,
+            "compared": 28
+          }
+        },
+        {
+          "reference": 8396673,
+          "compared": 15,
+          "eventHashMismatches": 0,
+          "model": {
+            "trained": [
+              8397312,
+              8396288,
+              8396675,
+              8396417
+            ],
+            "maxAbsMeanDps": 0.01000899204518646,
+            "worst": {
+              "r": 8397184,
+              "native": 228869.3484172172,
+              "model": 228869.35842620925
+            },
+            "medianAbsMeanDps": 0.002552130667027086,
+            "compared": 15
+          }
+        }
+      ],
+      "acrossAll": {
+        "trained": [
+          8388676,
+          8397312,
+          8392994,
+          8394241
+        ],
+        "maxAbsMeanDps": 1776.3372255495924,
+        "worst": {
+          "r": 8389932,
+          "native": 227768.98244708197,
+          "model": 229545.31967263157
+        },
+        "medianAbsMeanDps": 325.13420730642974,
+        "compared": 507
+      }
+    },
+    "priceDominance100": {
+      "raw": {
+        "comparableCheaperPairs": 369,
+        "distinctWithCheaperStronger": 148,
+        "nativeMeanReversals": 25,
+        "distinctWithReversal": 11,
+        "largestMeanReversal": 1463.00088194813
+      },
+      "grouped": {
+        "comparableCheaperPairs": 297,
+        "distinctWithCheaperStronger": 127,
+        "nativeMeanReversals": 0,
+        "distinctWithReversal": 0,
+        "largestMeanReversal": 0
+      }
+    }
+  },
+  "health": {
+    "states": [
+      {
+        "job": [
+          "Fire",
+          100,
+          31459,
+          ""
+        ],
+        "states": [
+          1,
+          17,
+          65,
+          81,
+          260
+        ]
+      },
+      {
+        "job": [
+          "Fire",
+          750,
+          19791119,
+          ""
+        ],
+        "states": [
+          1,
+          17,
+          65,
+          81,
+          260
+        ]
+      },
+      {
+        "job": [
+          "Fury",
+          100,
+          31459,
+          ""
+        ],
+        "states": [
+          1,
+          17,
+          33,
+          49,
+          65,
+          81,
+          260
+        ]
+      },
+      {
+        "job": [
+          "Fury",
+          750,
+          19791119,
+          ""
+        ],
+        "states": [
+          1,
+          17,
+          33,
+          49,
+          65,
+          81,
+          260
+        ]
+      },
+      {
+        "job": [
+          "Fury",
+          8,
+          31459,
+          "fixed_time=0"
+        ],
+        "states": [
+          9,
+          25,
+          41,
+          57,
+          73,
+          89,
+          260
+        ]
+      }
+    ],
+    "encoding": "Offsets 0 = enemy health_percentage, 32 = time_to_percent, 64 = resource_loss. Mask bits = fixed_time 1, custom timeline 2, explicit fixed pct 4, decade callbacks 8, nonzero base health 16. Offset 256 = enemy player resource_loss, active health handler 1, general callback check 2, fixed_time 4.",
+    "interpretation": "The stock profiles exclusively used fixed-time health and had neither decade buffs nor live target health callbacks. The deliberate fixed_time=0 Fury control initializes decade buffs; Warrior later forces fixed time back on for combat. Admission should check actual callback lists and config at runtime."
+  },
+  "shadow": {
+    "n": 8,
+    "seed": 31459,
+    "cleanAndAllThreeShadowRunsMatchUninstrumentedMeanSEAndEventCount": true,
+    "tool": "Valgrind 3.19 shadow undefinedness; only instrumented origins and observed native branches, no complete implicit-control/dataflow coverage. Context counts are diagnostic; a data-dependent machine branch may merely compute/report a number.",
+    "results": [
+      {
+        "who": "Fury",
+        "mode": "clean",
+        "contexts": 0,
+        "markedCombatContextsWithNativeEventManagerFrame": 0,
+        "topCombatSites": []
+      },
+      {
+        "who": "Fury",
+        "mode": "outgoing amount/raw/total",
+        "contexts": 1212,
+        "markedCombatContextsWithNativeEventManagerFrame": 55,
+        "topCombatSites": [
+          [
+            "0x4EA227 action_t::assess_damage(result_amount_type, action_state_t*) action.cpp 2140",
+            21
+          ],
+          [
+            "0x84A0B0 (anonymous namespace)::enemy_t::health_percentage() const  ",
+            12
+          ],
+          [
+            "0xBD7DB7 impact_proc_type2 action_state.hpp 119",
+            9
+          ],
+          [
+            "0xBD7C6E player_t::time_to_percent(double) const player.cpp 7769",
+            3
+          ],
+          [
+            "0xC3ACD9 player_t::assess_damage(school_e, result_amount_type, action_state_t*) player.cpp 8369",
+            2
+          ]
+        ]
+      },
+      {
+        "who": "Fury",
+        "mode": "composite mastery",
+        "contexts": 1274,
+        "markedCombatContextsWithNativeEventManagerFrame": 72,
+        "topCombatSites": [
+          [
+            "0x4E8A36 action_t::calculate_direct_amount(action_state_t*) const action.cpp 1618",
+            28
+          ],
+          [
+            "0x4EA227 action_t::assess_damage(result_amount_type, action_state_t*) action.cpp 2140",
+            15
+          ],
+          [
+            "0x84A0B0 (anonymous namespace)::enemy_t::health_percentage() const  ",
+            12
+          ],
+          [
+            "0xBD7DB7 impact_proc_type2 action_state.hpp 119",
+            4
+          ],
+          [
+            "0xC3ACD9 player_t::assess_damage(school_e, result_amount_type, action_state_t*) player.cpp 8369",
+            2
+          ]
+        ]
+      },
+      {
+        "who": "Fury",
+        "mode": "composite damage versatility",
+        "contexts": 1275,
+        "markedCombatContextsWithNativeEventManagerFrame": 86,
+        "topCombatSites": [
+          [
+            "0x4E8A36 action_t::calculate_direct_amount(action_state_t*) const action.cpp 1618",
+            32
+          ],
+          [
+            "0x4EA227 action_t::assess_damage(result_amount_type, action_state_t*) action.cpp 2140",
+            19
+          ],
+          [
+            "0x84A0B0 (anonymous namespace)::enemy_t::health_percentage() const  ",
+            12
+          ],
+          [
+            "0xBD7DB7 impact_proc_type2 action_state.hpp 119",
+            8
+          ],
+          [
+            "0xBD7C6E player_t::time_to_percent(double) const player.cpp 7769",
+            3
+          ]
+        ]
+      },
+      {
+        "who": "Fire",
+        "mode": "clean",
+        "contexts": 0,
+        "markedCombatContextsWithNativeEventManagerFrame": 0,
+        "topCombatSites": []
+      },
+      {
+        "who": "Fire",
+        "mode": "outgoing amount/raw/total",
+        "contexts": 1239,
+        "markedCombatContextsWithNativeEventManagerFrame": 73,
+        "topCombatSites": [
+          [
+            "0x84A0B0 (anonymous namespace)::enemy_t::health_percentage() const  ",
+            17
+          ],
+          [
+            "0x91BAB6 (anonymous namespace)::actions::mage_spell_t::assess_damage(result_amount_type, action_state_t*)  ",
+            8
+          ],
+          [
+            "0x91BCAB (anonymous namespace)::actions::mage_spell_t::assess_damage(result_amount_type, action_state_t*)  ",
+            7
+          ],
+          [
+            "0x4EA227 action_t::assess_damage(result_amount_type, action_state_t*) action.cpp 2140",
+            7
+          ],
+          [
+            "0x9204A2 (anonymous namespace)::actions::mage_spell_t::impact(action_state_t*)  ",
+            5
+          ]
+        ]
+      },
+      {
+        "who": "Fire",
+        "mode": "composite mastery",
+        "contexts": 1125,
+        "markedCombatContextsWithNativeEventManagerFrame": 50,
+        "topCombatSites": [
+          [
+            "0x84A0B0 (anonymous namespace)::enemy_t::health_percentage() const  ",
+            17
+          ],
+          [
+            "0x91BCAB (anonymous namespace)::actions::mage_spell_t::assess_damage(result_amount_type, action_state_t*)  ",
+            7
+          ],
+          [
+            "0xC3ACD9 player_t::assess_damage(school_e, result_amount_type, action_state_t*) player.cpp 8369",
+            2
+          ],
+          [
+            "0xC16E36 player_t::do_damage(action_state_t*) player.cpp 8399",
+            2
+          ],
+          [
+            "0xC16F70 impact_proc_type2 action_state.hpp 119",
+            2
+          ]
+        ]
+      },
+      {
+        "who": "Fire",
+        "mode": "composite damage versatility",
+        "contexts": 1360,
+        "markedCombatContextsWithNativeEventManagerFrame": 92,
+        "topCombatSites": [
+          [
+            "0x84A0B0 (anonymous namespace)::enemy_t::health_percentage() const  ",
+            17
+          ],
+          [
+            "0x4EA227 action_t::assess_damage(result_amount_type, action_state_t*) action.cpp 2140",
+            12
+          ],
+          [
+            "0xBD7DB7 impact_proc_type2 action_state.hpp 119",
+            8
+          ],
+          [
+            "0x91BAB6 (anonymous namespace)::actions::mage_spell_t::assess_damage(result_amount_type, action_state_t*)  ",
+            7
+          ],
+          [
+            "0x91BCAB (anonymous namespace)::actions::mage_spell_t::assess_damage(result_amount_type, action_state_t*)  ",
+            7
+          ]
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Agreement of event sequences does not establish identical DPS or provide a bound on DPS or standard error. Even inside matching paths the four-term mastery/versatility prediction missed exact Fire means. No tolerance or measured max error is used for pruning.",
+    "Within-group price/dominance counts concern the observed native means at 100 only. Finite-sample significance, tie selection, runner-up receipts, costs, and future gear/stock continuations still require a separate proof.",
+    "At 750 all 507 receipts are classified by the selector; native cross-checks are sampled and distinct from exhaustive 100. No website runs or observed whole-market speedup from this offline experiment."
+  ],
+  "lastColdSiteMeasurementsOnSameCommit": {
+    "equipment": {
+      "statusAtDeadline": "running",
+      "observedSeconds": 180.12865918399999,
+      "affinity": "0-1",
+      "lastKnownRawAssignments": "6025749912"
+    },
+    "enhanced": {
+      "statusAtDeadline": "running",
+      "observedSeconds": 180.049186963,
+      "affinity": "2-3",
+      "lastKnownRawAssignments": "6025749912"
+    }
+  },
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/combat-decision-reads.gaCoDc",
+  "scripts": [
+    "event-build.py",
+    "event-study.py",
+    "buff-build.py",
+    "buff-run.py",
+    "counterfactual.py",
+    "interval-build.py",
+    "partition.py",
+    "full-oracle.py",
+    "validate.py",
+    "dominance.py",
+    "health-build.py",
+    "health-run.py",
+    "build.py",
+    "context-run.py",
+    "quick-stock.py",
+    "shadow.py",
+    "report.py"
+  ]
+}

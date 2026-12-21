@@ -1,0 +1,324 @@
+{
+  "summary": {
+    "seconds": 14.098130631959066,
+    "groups": 31,
+    "calibrated": 31,
+    "members": 8393819,
+    "checks": 186,
+    "both": 31,
+    "undershoots": 0,
+    "worstDelta": -9.975337889045477e-08
+  },
+  "groups": [
+    {
+      "group": 1,
+      "members": 2,
+      "checks": 2,
+      "upper": 90084.83821572532,
+      "nativeCorner": 90356.2441053455,
+      "bestKnown": 90084.83821562506,
+      "minCost": 96136700,
+      "beatsNeither": true
+    },
+    {
+      "group": 2,
+      "members": 37,
+      "checks": 6,
+      "upper": 92029.15534837863,
+      "nativeCorner": 92029.15534827871,
+      "bestKnown": 91643.18954885718,
+      "minCost": 89197000,
+      "beatsNeither": true
+    },
+    {
+      "group": 3,
+      "members": 143,
+      "checks": 8,
+      "upper": 93867.88769434216,
+      "nativeCorner": 93867.88769424181,
+      "bestKnown": 93867.88769424181,
+      "minCost": 81706100,
+      "beatsNeither": true
+    },
+    {
+      "group": 4,
+      "members": 415,
+      "checks": 6,
+      "upper": 95644.07031963306,
+      "nativeCorner": 95644.07031953275,
+      "bestKnown": 95644.07031953275,
+      "minCost": 81197500,
+      "beatsNeither": true
+    },
+    {
+      "group": 5,
+      "members": 1075,
+      "checks": 5,
+      "upper": 96207.33949166194,
+      "nativeCorner": 96349.2823186348,
+      "bestKnown": 94796.22621276944,
+      "minCost": 77726000,
+      "beatsNeither": true
+    },
+    {
+      "group": 6,
+      "members": 2807,
+      "checks": 8,
+      "upper": 92569.42041795717,
+      "nativeCorner": 92569.42041785725,
+      "bestKnown": 92115.18095181679,
+      "minCost": 75960000,
+      "beatsNeither": true
+    },
+    {
+      "group": 7,
+      "members": 5886,
+      "checks": 6,
+      "upper": 97138.18581685374,
+      "nativeCorner": 97138.18581675386,
+      "bestKnown": 96034.62939708114,
+      "minCost": 77380000,
+      "beatsNeither": true
+    },
+    {
+      "group": 8,
+      "members": 13676,
+      "checks": 8,
+      "upper": 95206.486975442,
+      "nativeCorner": 95206.48697534172,
+      "bestKnown": 94266.62763241638,
+      "minCost": 73751400,
+      "beatsNeither": true
+    },
+    {
+      "group": 9,
+      "members": 27572,
+      "checks": 7,
+      "upper": 97105.5920734781,
+      "nativeCorner": 97105.59207337798,
+      "bestKnown": 96989.09467889865,
+      "minCost": 70743500,
+      "beatsNeither": true
+    },
+    {
+      "group": 10,
+      "members": 51657,
+      "checks": 7,
+      "upper": 97818.72119193677,
+      "nativeCorner": 97818.72119183703,
+      "bestKnown": 97707.6635801419,
+      "minCost": 70436800,
+      "beatsNeither": true
+    },
+    {
+      "group": 11,
+      "members": 76808,
+      "checks": 7,
+      "upper": 96265.89481159701,
+      "nativeCorner": 96265.89481149665,
+      "bestKnown": 96091.30065400775,
+      "minCost": 63943500,
+      "beatsNeither": true
+    },
+    {
+      "group": 12,
+      "members": 124734,
+      "checks": 8,
+      "upper": 92422.09063729594,
+      "nativeCorner": 92422.09063719593,
+      "bestKnown": 91473.45791265601,
+      "minCost": 65968800,
+      "beatsNeither": true
+    },
+    {
+      "group": 13,
+      "members": 259779,
+      "checks": 7,
+      "upper": 95629.06602026545,
+      "nativeCorner": 95788.90715642844,
+      "bestKnown": 94257.55476042948,
+      "minCost": 64052800,
+      "beatsNeither": true
+    },
+    {
+      "group": 14,
+      "members": 734498,
+      "checks": 9,
+      "upper": 93310.62891534391,
+      "nativeCorner": 93310.62891524401,
+      "bestKnown": 91827.74061735912,
+      "minCost": 63740400,
+      "beatsNeither": true
+    },
+    {
+      "group": 15,
+      "members": 2543685,
+      "checks": 5,
+      "upper": 93436.71802500113,
+      "nativeCorner": 93436.71802490165,
+      "bestKnown": 91992.7536334419,
+      "minCost": 61454800,
+      "beatsNeither": true
+    },
+    {
+      "group": 16,
+      "members": 30384,
+      "checks": 6,
+      "upper": 99337.03167309356,
+      "nativeCorner": 99337.03167299372,
+      "bestKnown": 99337.03167299372,
+      "minCost": 70644700,
+      "beatsNeither": true
+    },
+    {
+      "group": 17,
+      "members": 45206,
+      "checks": 7,
+      "upper": 99244.53682434338,
+      "nativeCorner": 99361.8884194072,
+      "bestKnown": 98310.69445370133,
+      "minCost": 71875200,
+      "beatsNeither": true
+    },
+    {
+      "group": 18,
+      "members": 477572,
+      "checks": 9,
+      "upper": 92342.66966624251,
+      "nativeCorner": 92342.66966614236,
+      "bestKnown": 91554.71552230141,
+      "minCost": 65951700,
+      "beatsNeither": true
+    },
+    {
+      "group": 19,
+      "members": 1677200,
+      "checks": 8,
+      "upper": 93284.51630706927,
+      "nativeCorner": 93568.20929401767,
+      "bestKnown": 92834.94507230414,
+      "minCost": 57570400,
+      "beatsNeither": true
+    },
+    {
+      "group": 20,
+      "members": 2,
+      "checks": 2,
+      "upper": 89009.7714913518,
+      "nativeCorner": 89009.7714912518,
+      "bestKnown": 89009.7714912518,
+      "minCost": 95785900,
+      "beatsNeither": true
+    },
+    {
+      "group": 22,
+      "members": 7,
+      "checks": 4,
+      "upper": 92653.47744803375,
+      "nativeCorner": 92653.47744793366,
+      "bestKnown": 92653.47744793366,
+      "minCost": 92267300,
+      "beatsNeither": true
+    },
+    {
+      "group": 23,
+      "members": 1108,
+      "checks": 5,
+      "upper": 97372.76965656801,
+      "nativeCorner": 99567.26088798768,
+      "bestKnown": 93148.99698403201,
+      "minCost": 81251100,
+      "beatsNeither": true
+    },
+    {
+      "group": 24,
+      "members": 5,
+      "checks": 3,
+      "upper": 91976.48398163024,
+      "nativeCorner": 91983.57066131447,
+      "bestKnown": 91649.0903265151,
+      "minCost": 92293400,
+      "beatsNeither": true
+    },
+    {
+      "group": 25,
+      "members": 37,
+      "checks": 6,
+      "upper": 89554.96464606801,
+      "nativeCorner": 89554.96464596783,
+      "bestKnown": 89554.96464596783,
+      "minCost": 87677000,
+      "beatsNeither": true
+    },
+    {
+      "group": 26,
+      "members": 280311,
+      "checks": 6,
+      "upper": 95011.76149247911,
+      "nativeCorner": 95127.22571935605,
+      "bestKnown": 94376.70824400739,
+      "minCost": 66914200,
+      "beatsNeither": true
+    },
+    {
+      "group": 27,
+      "members": 434,
+      "checks": 6,
+      "upper": 92479.02851872718,
+      "nativeCorner": 92479.02851862735,
+      "bestKnown": 91557.29496458078,
+      "minCost": 85665700,
+      "beatsNeither": true
+    },
+    {
+      "group": 28,
+      "members": 9,
+      "checks": 3,
+      "upper": 95239.71654705274,
+      "nativeCorner": 95239.71654695297,
+      "bestKnown": 95239.71654695297,
+      "minCost": 94049200,
+      "beatsNeither": true
+    },
+    {
+      "group": 29,
+      "members": 122806,
+      "checks": 7,
+      "upper": 96516.29271340457,
+      "nativeCorner": 96516.29271330455,
+      "bestKnown": 95763.90164870693,
+      "minCost": 67505600,
+      "beatsNeither": true
+    },
+    {
+      "group": 30,
+      "members": 70,
+      "checks": 5,
+      "upper": 93707.86928987474,
+      "nativeCorner": 93707.86928977499,
+      "bestKnown": 93707.86928977499,
+      "minCost": 86932700,
+      "beatsNeither": true
+    },
+    {
+      "group": 31,
+      "members": 1912230,
+      "checks": 7,
+      "upper": 92948.1331709875,
+      "nativeCorner": 92948.13317088757,
+      "bestKnown": 92212.75070562691,
+      "minCost": 63753900,
+      "beatsNeither": true
+    },
+    {
+      "group": 32,
+      "members": 3664,
+      "checks": 3,
+      "upper": 91511.12185718343,
+      "nativeCorner": 91623.30154526753,
+      "bestKnown": 90725.86403979501,
+      "minCost": 76441500,
+      "beatsNeither": true
+    }
+  ]
+}

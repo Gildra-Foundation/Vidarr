@@ -1,0 +1,43 @@
+{
+  "spec": "hunter-marksmanship",
+  "base": "223e938351ecd1e1944513e7b2b096a918ae2cdb42203e7019a58d07520d970d",
+  "baseline": 1076.3556509420278,
+  "rows": [
+    {
+      "id": 280060,
+      "dps": 1078.4585134035506,
+      "sha": "8473080803a3e80078a7f801d99e464fedf51f81a9b6805aa232321efd733c00",
+      "dpsPerUnit": 2.1028624615228244,
+      "standardError": 0.20120049681148022,
+      "identicalFights": 501
+    },
+    {
+      "id": 280065,
+      "dps": 1086.35685149274,
+      "sha": "a7dd1deca67df724158199709b08c39157731dfb1ea39b574212cd9b8a96295c",
+      "dpsPerUnit": 10.001200550712305,
+      "standardError": 0.01638545976634843,
+      "identicalFights": 0
+    },
+    {
+      "id": 280071,
+      "dps": 1082.9572475942653,
+      "sha": "807dca1392682dd6b060278ce31a3971fa481ffe83e9412af4f86475e64886b3",
+      "dpsPerUnit": 6.601596652237682,
+      "standardError": 0.1378647716880665,
+      "identicalFights": 0
+    },
+    {
+      "id": 280074,
+      "dps": 1084.3017024768385,
+      "sha": "5ab11f62ec84a493945d4ce4a05cbb5c02e08314da39b1bf3773bdfca373120b",
+      "dpsPerUnit": 7.946051534810856,
+      "standardError": 0.24374925521207283,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [
+    13965
+  ],
+  "winner": 280065
+}

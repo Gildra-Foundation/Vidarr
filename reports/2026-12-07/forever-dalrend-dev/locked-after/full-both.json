@@ -1,0 +1,116 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "604d3d6595367fec8f2c4763d1a6faa69c569249",
+  "mode": "full",
+  "slots": [
+    14,
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 493.9805973199688,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 274432
+        },
+        "name": "Stone Keeper Spire",
+        "oldItem": {
+          "id": 5191
+        },
+        "oldName": "Cruel Barb",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "uldaman",
+            "kind": "dungeon",
+            "zone": "Uldaman",
+            "zoneId": 1337,
+            "boss": "Archaedas",
+            "npcId": 2748,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+          }
+        ]
+      },
+      {
+        "slot": "OffHand",
+        "item": {},
+        "name": null,
+        "oldItem": {
+          "id": 15964
+        },
+        "oldName": "Silksand Star",
+        "acquisition": "remove"
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 504.90452443366826,
+    "gain": 10.923927113699449,
+    "gainPerGold": null,
+    "gainStandardError": 0.5292890908613546
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "uldaman"
+  ],
+  "domainExhausted": true,
+  "visited": 8,
+  "domainSize": "8",
+  "quickComparison": {
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 274432
+          },
+          "name": "Stone Keeper Spire",
+          "oldItem": {
+            "id": 5191
+          },
+          "oldName": "Cruel Barb",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "uldaman",
+              "kind": "dungeon",
+              "zone": "Uldaman",
+              "zoneId": 1337,
+              "boss": "Archaedas",
+              "npcId": 2748,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/uldaman"
+            }
+          ]
+        },
+        {
+          "slot": "OffHand",
+          "item": {},
+          "name": null,
+          "oldItem": {
+            "id": 15964
+          },
+          "oldName": "Silksand Star",
+          "acquisition": "remove"
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 504.90452443366826,
+      "gain": 10.923927113699449,
+      "gainPerGold": null,
+      "gainStandardError": 0.5292890908613546
+    },
+    "bestValue": null,
+    "scored": 5
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "spec": "rogue-combat",
+  "base": "92bf822c17f782297e8c23fcb722551adc62b706474bd33a1acc26d1528fd400",
+  "baseline": 317.9544312737055,
+  "rows": [
+    {
+      "id": 280060,
+      "dps": 319.8812348076727,
+      "sha": "56ef40fcb9c73de990967dca1a8268956ede1475c2aab035d53c0924bd2d2ee4",
+      "dpsPerUnit": 1.9268035339671732,
+      "standardError": 0.0030683515644641776,
+      "identicalFights": 0
+    },
+    {
+      "id": 280065,
+      "dps": 323.9100058332404,
+      "sha": "554b440dfddc05bf8b8fb0bc3a01e6b350c1a433ae88d914e3f56d1d6d8275b3",
+      "dpsPerUnit": 5.955574559534899,
+      "standardError": 0.009483995744707268,
+      "identicalFights": 0
+    },
+    {
+      "id": 280071,
+      "dps": 320.6912512616685,
+      "sha": "1c7f3c4d19c35992a478d1ac7455a3d4fb425d74bd53eed7104217181142029a",
+      "dpsPerUnit": 2.7368199879630164,
+      "standardError": 0.05193733999687992,
+      "identicalFights": 0
+    },
+    {
+      "id": 280074,
+      "dps": 319.7513728207388,
+      "sha": "ffbdf205be8277c1cb312ae60cf10ba4d87a283b54eff071016b8355530c6f96",
+      "dpsPerUnit": 1.7969415470333319,
+      "standardError": 0.03406392810268767,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [
+    11815
+  ],
+  "winner": 280065
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "spec": "druid-balance",
+    "id": 11750,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "f1092e022e6911fe17e6429104cb96b5e52c6253464b2ef29f1210cbdee0429b",
+      "blocks": 0,
+      "damage": {
+        "1300782": 234045.53199581636
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.832289908104612
+    },
+    "clean": {
+      "scores": "7428213fed6da8bfaedf0737e460a839fc206dc4ab18ff277b2d3027636f7067",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.719253626881768
+    }
+  },
+  {
+    "spec": "druid-balance",
+    "id": 17780,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "77e0eaa926edc8c50eaac3aa5209068947e4eb286a0cd0cc8a0314f99674c0c5",
+      "blocks": 0,
+      "damage": {
+        "27860": 349709.3599999994
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.568615564156265
+    },
+    "clean": {
+      "scores": "fc5dc3c203ca55b25ea210dd842de5b30d49e84b7380eb7de8ee8543785962a4",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.6227448698609415
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 11750,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "71220212d309dfd7c35b6dd63ade33095e692b2cad3ad7fe76e24c3c2b0bda64",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.56917230581419
+    },
+    "clean": {
+      "scores": "71220212d309dfd7c35b6dd63ade33095e692b2cad3ad7fe76e24c3c2b0bda64",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.56917230581419
+    }
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "id": 17780,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.528943978795603
+    },
+    "clean": {
+      "scores": "2a574e4eed7fe37a42c040229f8c48ac7dcaccc6a659ac48e2138bd24b294b2e",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.528943978795603
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "id": 11750,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "c0d649eabad0c0f8bb60c4f4ce5deffb7eb705bbc068e5573cef9fd4c0af3f59",
+      "blocks": 0,
+      "damage": {
+        "1300782": 234578.1428889971
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    },
+    "clean": {
+      "scores": "06af01c84b15a5769c4959c8fceac5732bb4a5758805d50317fd66f99974d336",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "mage-fire",
+    "id": 17780,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "479d2c605875b98c051641383da23220042819a732f7e202f71247c528652a8f",
+      "blocks": 0,
+      "damage": {
+        "27860": 303800
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    },
+    "clean": {
+      "scores": "c2a9076f668ab97cbcb10cb308cd1a4a0d503214d96941dac56cbbf2555787c0",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 11750,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "b1ce920e888e5b59aef62bdfc6e4c1222e0269063b23f207decb35f607a9d253",
+      "blocks": 0,
+      "damage": {
+        "1300782": 133807.6531550867
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.249713893434343
+    },
+    "clean": {
+      "scores": "6aa1cae700f3353f00274cc5a160860c4bca122c5f0f922ec7c21d8617fef293",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.185594408468875
+    }
+  },
+  {
+    "spec": "priest-shadow",
+    "id": 17780,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "fb17c052772df2100b4679018a9663e6b213b4ea054c838ef72d897c675630b9",
+      "blocks": 0,
+      "damage": {
+        "27860": 269350.7432000012
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.15258838245328
+    },
+    "clean": {
+      "scores": "506c9c0ee8c290a0cfbe56efc25ad76464676f14ac97fd4584e57be7bdc6d97b",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.162051279423508
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 11750,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "8eb284ffd6cbe678e64fbd12441ddec82b3cfa1aa6ce0418696cab0fd83316ba",
+      "blocks": 0,
+      "damage": {
+        "1300782": 210575.86966797995
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.011291466866133
+    },
+    "clean": {
+      "scores": "b3b3e1c0c25f51a7985f24015c88d496fcf00bf605676bbbb814de7723ee67b0",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.029378816485597
+    }
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 17780,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "fb06e60cfdeac701c98ad07cfe4034251ff789e57e94fd90b6257ad79ce23c4f",
+      "blocks": 0,
+      "damage": {
+        "27860": 319149.6000000004
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 7.005259800592988
+    },
+    "clean": {
+      "scores": "98b87a587dc7f31f299bbad84e5cc95ee6ad26b7d12edfb20596d8437921ca6c",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 6.992721147583903
+    }
+  },
+  {
+    "spec": "warlock-destruction",
+    "id": 11750,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "b4d61228687bff64d7dbbdb55e2f022cf43abb0f9f70d22625b2b670647434ac",
+      "blocks": 0,
+      "damage": {
+        "1300782": 217481.75188934288
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.176791389619336
+    },
+    "clean": {
+      "scores": "771c6424ca629af645f6fd11850c000a4cd935aacbfc0a672e83d7d51512d578",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.231101889352903
+    }
+  },
+  {
+    "spec": "warlock-destruction",
+    "id": 17780,
+    "slot": 14,
+    "clear": false,
+    "full": {
+      "scores": "0c996c972d33dd7539995be66b7807c3c90d8ffca599c571b34e0183e91ac024",
+      "blocks": 0,
+      "damage": {
+        "27860": 330891.6799999999
+      },
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.045641482035643
+    },
+    "clean": {
+      "scores": "c16e405c04c4cd92beebc0ca47e617c774908aa5497e6cba418b392673820263",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 8.18026127918438
+    }
+  }
+]

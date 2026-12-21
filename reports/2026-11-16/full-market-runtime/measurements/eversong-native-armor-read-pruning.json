@@ -1,0 +1,535 @@
+{
+  "scope": "Saved Eversong archive, native 100 and independently seeded 750 iterations. Marking unused tertiary ratings is implemented in the worker for owned head/shoulder/boots in homogeneous native batches, Fury and Fire. The separate 315-receipt experiment can also group across batches and zero-edit choices, which the shipped worker does not do. Shared host, two pinned CPUs per measured job.",
+  "nativeGuard": {
+    "market": [
+      {
+        "iterations": 750,
+        "spec": "local",
+        "seed": 31459,
+        "physical": 49,
+        "anchors": 18,
+        "observedMasks": [
+          0
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "local",
+        "seed": 4862137,
+        "physical": 49,
+        "anchors": 18,
+        "observedMasks": [
+          0
+        ]
+      },
+      {
+        "iterations": 100,
+        "spec": "local",
+        "seed": 4862137,
+        "physical": 49,
+        "anchors": 18,
+        "observedMasks": [
+          0
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "iterations": 100,
+        "spec": "momentum",
+        "seed": 31459,
+        "physical": 6,
+        "anchors": 4,
+        "observedMasks": [
+          1
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "momentum",
+        "seed": 4862137,
+        "physical": 6,
+        "anchors": 4,
+        "observedMasks": [
+          1
+        ]
+      },
+      {
+        "iterations": 100,
+        "spec": "healing",
+        "seed": 31459,
+        "physical": 6,
+        "anchors": 4,
+        "observedMasks": [
+          2
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "healing",
+        "seed": 4862137,
+        "physical": 6,
+        "anchors": 4,
+        "observedMasks": [
+          2
+        ]
+      },
+      {
+        "iterations": 100,
+        "spec": "both",
+        "seed": 31459,
+        "physical": 6,
+        "anchors": 6,
+        "observedMasks": [
+          3
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "both",
+        "seed": 4862137,
+        "physical": 6,
+        "anchors": 6,
+        "observedMasks": [
+          3
+        ]
+      },
+      {
+        "iterations": 100,
+        "spec": "aoe",
+        "seed": 31459,
+        "physical": 6,
+        "anchors": 4,
+        "observedMasks": [
+          4
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "aoe",
+        "seed": 4862137,
+        "physical": 6,
+        "anchors": 4,
+        "observedMasks": [
+          4
+        ]
+      },
+      {
+        "iterations": 100,
+        "spec": "moving2",
+        "seed": 31459,
+        "physical": 6,
+        "anchors": 2,
+        "observedMasks": [
+          0
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "moving2",
+        "seed": 4862137,
+        "physical": 6,
+        "anchors": 2,
+        "observedMasks": [
+          0
+        ]
+      },
+      {
+        "iterations": 100,
+        "spec": "mage",
+        "seed": 31459,
+        "physical": 6,
+        "anchors": 2,
+        "observedMasks": [
+          0
+        ]
+      },
+      {
+        "iterations": 750,
+        "spec": "mage",
+        "seed": 4862137,
+        "physical": 6,
+        "anchors": 2,
+        "observedMasks": [
+          0
+        ]
+      }
+    ]
+  },
+  "fixedGearThreeSlots": [
+    {
+      "spec": "local",
+      "seed": 31459,
+      "n": 100,
+      "affordable": 315,
+      "anchors": 3,
+      "guardedSeconds": 2.602885136846453,
+      "independentFullSeconds": null
+    },
+    {
+      "spec": "local",
+      "seed": 4862137,
+      "n": 750,
+      "affordable": 315,
+      "anchors": 3,
+      "guardedSeconds": 11.264244976919144,
+      "independentFullSeconds": 857.833
+    },
+    {
+      "spec": "momentum",
+      "seed": 31459,
+      "n": 100,
+      "affordable": 315,
+      "anchors": 55,
+      "guardedSeconds": 50.853508790023625,
+      "independentFullSeconds": 135.861
+    }
+  ],
+  "workerActualThreePackets": {
+    "before": {
+      "seconds": 110.6382893580012,
+      "inputRowsPerPacket": [
+        5,
+        25,
+        19
+      ],
+      "runs": [
+        {
+          "profiles": 5,
+          "mask": null,
+          "seconds": 22.24095617700368,
+          "status": 0
+        },
+        {
+          "profiles": 19,
+          "mask": null,
+          "seconds": 82.63874631095678,
+          "status": 0
+        },
+        {
+          "profiles": 25,
+          "mask": null,
+          "seconds": 110.4598681521602,
+          "status": 0
+        }
+      ]
+    },
+    "after": {
+      "seconds": 78.88760444102809,
+      "inputRowsPerPacket": [
+        5,
+        25,
+        19
+      ],
+      "runs": [
+        {
+          "profiles": 2,
+          "mask": "0",
+          "seconds": 8.028511626180261,
+          "status": 0
+        },
+        {
+          "profiles": 16,
+          "mask": "0",
+          "seconds": 71.22876501176506,
+          "status": 0
+        },
+        {
+          "profiles": 16,
+          "mask": "0",
+          "seconds": 70.57947280211374,
+          "status": 0
+        }
+      ]
+    }
+  },
+  "workerChallenge": {
+    "before": {
+      "seconds": 46.19580861879513,
+      "inputRowsPerPacket": [
+        6,
+        6
+      ],
+      "runs": [
+        {
+          "profiles": 6,
+          "mask": null,
+          "seconds": 9.619848102331161,
+          "status": 0
+        },
+        {
+          "profiles": 6,
+          "mask": null,
+          "seconds": 45.9292983491905,
+          "status": 0
+        }
+      ]
+    },
+    "after": {
+      "seconds": 28.316585175227374,
+      "inputRowsPerPacket": [
+        6,
+        6
+      ],
+      "runs": [
+        {
+          "profiles": 2,
+          "mask": "1",
+          "seconds": 2.6190089653246105,
+          "status": 0
+        },
+        {
+          "profiles": 2,
+          "mask": null,
+          "seconds": 1.877538878004998,
+          "status": 0
+        },
+        {
+          "profiles": 2,
+          "mask": "1",
+          "seconds": 14.095176631119102,
+          "status": 0
+        },
+        {
+          "profiles": 2,
+          "mask": null,
+          "seconds": 13.831587560009211,
+          "status": 0
+        }
+      ]
+    },
+    "missing": {
+      "seconds": 41.267179437913,
+      "inputRowsPerPacket": [
+        6,
+        6
+      ],
+      "runs": [
+        {
+          "profiles": 2,
+          "mask": null,
+          "seconds": 3.0956519339233637,
+          "status": 0
+        },
+        {
+          "profiles": 4,
+          "mask": null,
+          "seconds": 6.271622559987009,
+          "status": 0
+        },
+        {
+          "profiles": 2,
+          "mask": null,
+          "seconds": 17.36137350462377,
+          "status": 0
+        },
+        {
+          "profiles": 4,
+          "mask": null,
+          "seconds": 23.501369464211166,
+          "status": 0
+        }
+      ]
+    }
+  },
+  "endpoint": {
+    "31459": {
+      "before": {
+        "seconds": 97.892971336,
+        "allNativeRowsIncludingVariantMetadata": 17,
+        "variantRequests": 1,
+        "nativeProcesses": 11,
+        "stagesWallMs": {
+          "ownership": 3.6006700000025376,
+          "armory": 7.760392999998658,
+          "market": 441.1351550000054,
+          "equippedPresentation": 5.0616909999998825,
+          "equippedCatalog": 4.8010770000000775,
+          "catalog": 0.30108000000018365,
+          "details": 0.632354000000305,
+          "references": 1.0052160000004733,
+          "variants": 756.7413620000007,
+          "search": 4202.023675000011,
+          "checkpoint": 444.94555700000456,
+          "assembly": 45.3410010000116,
+          "enhancements": 91839.94553299999
+        }
+      },
+      "after": {
+        "seconds": 56.475315785,
+        "allNativeRowsIncludingVariantMetadata": 14,
+        "variantRequests": 1,
+        "nativeProcesses": 11,
+        "stagesWallMs": {
+          "ownership": 3.5928870000034294,
+          "armory": 7.2131959999969695,
+          "market": 395.7323420000057,
+          "equippedPresentation": 5.535006000000067,
+          "equippedCatalog": 5.256048000000192,
+          "catalog": 0.3111140000000887,
+          "details": 0.6779370000003837,
+          "references": 1.602389000000585,
+          "variants": 963.088127,
+          "search": 2921.7678029999915,
+          "checkpoint": 257.6344190000091,
+          "assembly": 37.70448299999953,
+          "enhancements": 51657.73741
+        }
+      },
+      "winningKeys": {
+        "dps": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb",
+        "value": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb"
+      },
+      "winnerCopper": 30000000
+    },
+    "4862137": {
+      "before": {
+        "seconds": 95.954961211,
+        "allNativeRowsIncludingVariantMetadata": 17,
+        "variantRequests": 1,
+        "nativeProcesses": 11,
+        "stagesWallMs": {
+          "ownership": 3.9655219999958717,
+          "armory": 10.45859499999915,
+          "market": 436.8548200000032,
+          "equippedPresentation": 14.500226000000112,
+          "equippedCatalog": 14.188799999999901,
+          "catalog": 0.33265600000049744,
+          "details": 0.6162959999992381,
+          "references": 1.499127000000044,
+          "variants": 781.8091450000002,
+          "search": 4039.8042340000093,
+          "checkpoint": 316.70813200000157,
+          "assembly": 18.67304599998897,
+          "enhancements": 89967.55354200001
+        }
+      },
+      "after": {
+        "seconds": 60.48639115300001,
+        "allNativeRowsIncludingVariantMetadata": 14,
+        "variantRequests": 1,
+        "nativeProcesses": 11,
+        "stagesWallMs": {
+          "ownership": 3.86258999999518,
+          "armory": 15.390096000004633,
+          "market": 313.22873400000026,
+          "equippedPresentation": 5.5349859999996625,
+          "equippedCatalog": 5.265736000000288,
+          "catalog": 0.4396889999989071,
+          "details": 0.7066569999997228,
+          "references": 1.664162000000033,
+          "variants": 515.9985790000001,
+          "search": 2956.4959410000074,
+          "checkpoint": 340.37094599999364,
+          "assembly": 19.039034000004904,
+          "enhancements": 55953.104144
+        }
+      },
+      "winningKeys": {
+        "dps": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb",
+        "value": "9ded1b87c072b24d34468041c7bf63560c42fc476406c60a106a4121c863d3bb"
+      },
+      "winnerCopper": 30000000
+    }
+  },
+  "completeMarket": {
+    "equipment": {
+      "statusAtDeadline": "running",
+      "elapsedSeconds": 180.166528196,
+      "affinity": "2-3",
+      "phase": {
+        "phase": "simulating",
+        "completed": 13,
+        "total": 404
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      },
+      "lastObservedTraversal": null
+    },
+    "enhanced": {
+      "statusAtDeadline": "running",
+      "elapsedSeconds": 180.25042816399997,
+      "affinity": "2-3",
+      "phase": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      },
+      "lastObservedTraversal": {
+        "seconds": 150.12384144799998,
+        "checked": 1,
+        "fullSetAssignments": "6578145756"
+      }
+    }
+  },
+  "git": {
+    "candidate": "88a47d90f",
+    "predecessor": "fcdf91aea5",
+    "production": "3183dbd325"
+  },
+  "experimentalRegroupingOfPendingRows": {
+    "seconds": 33.0082103619352,
+    "inputRowsPerPacket": [
+      5,
+      25,
+      19
+    ],
+    "runs": [
+      {
+        "profiles": 2,
+        "mask": "0",
+        "seconds": 7.75523442029953,
+        "status": 0
+      },
+      {
+        "profiles": 9,
+        "mask": "0",
+        "seconds": 32.37059776857495,
+        "status": 0
+      },
+      {
+        "profiles": 7,
+        "mask": "0",
+        "seconds": 25.054985436145216,
+        "status": 0
+      }
+    ],
+    "scope": "First request dispatched immediately; next 44 already-known physical candidates sorted by owned boot rank and the unchanged physical changes before constructing two 25/19 packets. Reordering is research only; unchanged public worker scores compared individually to the original responses."
+  }
+}

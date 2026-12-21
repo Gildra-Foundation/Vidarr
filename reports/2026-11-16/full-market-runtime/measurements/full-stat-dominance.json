@@ -1,0 +1,44 @@
+{
+  "nine-owned-31459": {
+    "dominatingPairs": 257,
+    "noMoreExpensivePairs": 121,
+    "lowerDps": 0,
+    "lowerDpsNoMoreExpensive": 0,
+    "largestReversal": 0
+  },
+  "nine-weapon-31459": {
+    "dominatingPairs": 257,
+    "noMoreExpensivePairs": 121,
+    "lowerDps": 0,
+    "lowerDpsNoMoreExpensive": 0,
+    "largestReversal": 0
+  },
+  "nine-radiance-31459": {
+    "dominatingPairs": 186,
+    "noMoreExpensivePairs": 81,
+    "lowerDps": 0,
+    "lowerDpsNoMoreExpensive": 0,
+    "largestReversal": 0
+  },
+  "nine-symbiosis-31459": {
+    "dominatingPairs": 186,
+    "noMoreExpensivePairs": 81,
+    "lowerDps": 0,
+    "lowerDpsNoMoreExpensive": 0,
+    "largestReversal": 0
+  },
+  "exhaustive-envelope-weapon-31459": {
+    "dominatingPairs": 21142,
+    "noMoreExpensivePairs": 11269,
+    "lowerDps": 0,
+    "lowerDpsNoMoreExpensive": 0,
+    "largestReversal": 0
+  },
+  "exhaustive-envelope-weapon-4862137": {
+    "dominatingPairs": 21142,
+    "noMoreExpensivePairs": 11269,
+    "lowerDps": 0,
+    "lowerDpsNoMoreExpensive": 0,
+    "largestReversal": 0
+  }
+}

@@ -1,0 +1,301 @@
+a961d2832
+a961d2832 Player Resume combination scans past the old ceiling and retain verified finalists across pages
+142191f2f Player Stress farm admission through the route and client with isolated owners and CPU and memory measurements
+8d10e498e Player Report live FIFO positions and retry refused farm requests with cancellable backoff
+5e963b0d7 Player Keep the chosen farm loadout when prices or weekly resets replace the job
+
+ESLint on changed production TS/TSX passed
+Docker build including TypeScript passed
+
+TEST scripts/test-farm-archive.mjs
+PASS encrypted restart, ownership, expiry, scope and corruption
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+PASS balanced sources, slot coverage and stable rank
+PASS stale, sold, repriced and modified auctions and quantity tiers
+TEST scripts/test-farm-drops.mjs
+PASS dungeon, key bands, raid, rare, world, wrong season, source and access gates
+PASS off-spec primaries, explicit spec lists, hybrid stats and statless effects
+TEST scripts/test-farm-library.mjs
+PASS encrypted library, account/profile isolation, scope, limit, delete, fresh search after stale restore
+TEST scripts/test-farm-load.mjs
+QUEUE {"concurrency":1,"peak":1,"tasks":8,"ms":410,"overflow":"rejected","cancelled":1}
+QUEUE {"concurrency":2,"peak":2,"tasks":8,"ms":212,"overflow":"rejected","cancelled":2}
+TEST scripts/test-farm-measurements.mjs
+PASS cache, repeat baseline, concurrent deduplication, scenario isolation, cancellation
+TEST scripts/test-farm-next.mjs
+PASS missing catalog record, instance proof and grouped restrictions
+PASS restored auction and consumable rechecks and weekly cutoff
+PASS seasonal rank proof and shared crest/charge limits
+PASS direct spell throughput, magic EHP, rating penalties and missing spec
+PASS distinct useful drops, alternate sources and tracked actions
+TEST scripts/test-farm-queue.mjs
+PASS live queue position, immediate cancellation during admission retry
+TEST scripts/test-farm-season.mjs
+PASS season validation, pinned fetch, atomic refresh, retry, cache and abort
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+PASS real level condition and picker at 80
+PASS real level condition and picker at 81
+PASS real level condition and picker at 89
+PASS real level condition and picker at 90
+PASS unknown condition cannot silently select default Normal
+PASS quest restriction is unknown
+PASS new condition flag is unknown
+PASS new nonzero condition field is unknown
+PASS absent gender restriction field is unknown
+PASS unknown level scaling and conditional tuning remain unknown
+PASS missing actual picker fails
+PASS real current leveling helmet has source-generated bonuses
+PASS inventory masks keep armor bonuses off weapons and trinkets
+PASS old season helmet is a different variant
+PASS official default control distinguishes the seasonal branch
+PASS unknown seasonal phase cannot become current loot
+PASS missing context group cannot select an inverse branch
+PASS cycles and unsupported source flags fail
+PASS endgame sequences cannot reuse leveling proof
+PASS actual leveling source curve gives 139 at 81
+PASS unknown bonus, unsupported socket mutation and out-of-range reward fail
+PASS fresh default control excludes the old season even when its item level matches
+TEST scripts/test-gear-farm-settings.mjs
+PASS farm settings: defaults, invalid keys, separate scopes, verified contexts, exact roster, unsupported rank safety
+PASS modes, budgets, sources and recovery isolation
+TEST scripts/test-gear-farm-upgrades.mjs
+PASS confirmed sets, route efficiency, locked slots, budget and duplicate lot rejection
+PASS empty slot without a fabricated equipped item
+PASS interacting weak singles, one vault pick, cheap/fast/max loadouts
+PASS quick 19 pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool
+PASS full 5 pages, 289 pairs, late winner, carry-over, reordered inputs and changed pool
+TEST scripts/test-gear-farm.mjs
+ok 1 - equipment resolves missing and obsolete media links by ID without losing other slots
+ok 2 - upgrade plan
+ok 3 - gold per +1 DPS
+ok 4 - two independently priced configurations start together and apply in deterministic traversal order
+ok 5 - serial and concurrent JSON-restored traversal cover identical configurations, prices, uncertainty and independent leaders
+ok 6 - failed second simulation preserves validated first facts with the original cursor and retries only missing work
+ok 7 - failure aborts and drains a slow sibling and never caches its post-abort response
+ok 8 - external abort drains both waiting requests without caching aborted measurements; abort before work starts neither
+ok 9 - wrong engine and invalid precision are never persisted as completed siblings
+ok 10 - capacity one, legacy bounded mode and single native budget keep serial execution
+ok 11 - yield after a successful pair retains unconsumed measurement and resumes at capacity one without repetition
+ok 12 - failed first request retains a completed later sibling but never certifies it ahead of the durable cursor
+ok 13 - freshness expiry after a pair clears price-certified leaders and fresh retry reuses both exact measurements
+ok 14 - equivalent procurement variants share native work while later reuse retains serial cache-hit diagnostics
+ok 15 - a verified 25-profile worker fills a bounded window while the first native measurement is pending
+ok 16 - a cooperative deadline during lookahead keeps the first measurement and admits no further work
+ok 17 - interrupted profileset windows retain every validated sibling without ranking beyond the cursor
+ok 18 - a changed owned armory ends the profileset window and resumes at the next ordinal
+ok 19 - two distinct owned base armories occupy both lanes without accumulating more single requests
+ok 20 - abort during ordered ranking retains all completed native measurements and the processed prefix
+ok 21 - exact resumes past twelve calls to a winner excluded by the legacy cap
+ok 22 - a screen probe counts only affordable layouts and yields without consuming the exact cursor
+ok 23 - unpriced purchases leave bare and installed gems available; legacy ordinals still resume
+ok 24 - exact prices one unit against the remaining budget and preserves previous priced-axis cursors
+ok 25 - exact visits 101 compatible choices plus bare and the quick search accepts the same catalog
+ok 26 - exact passes 4096 traversal steps with bounded durable cache and pinned leaders
+ok 27 - decimal checkpoint cursor remains exact beyond Number.MAX_SAFE_INTEGER and rejects malformed/out-of-domain positions
+ok 28 - exact partial and bare configurations retain their true full cost and legacy still requires filled sockets
+ok 29 - same-price timestamp refresh keeps the cursor; changed ladders replay cached comparisons; stale quotes clear leaders
+ok 30 - exact yields before work and cooperatively cancels a cached traversal without mutating its checkpoint
+ok 31 - actual stage migrates capped legacy work and exposes measured/confirmed exact leaders past twelve configurations
+ok 32 - actual exact stage sends a positional empty socket and prices an affordable partial winner
+ok 33 - actual exact stage retains a successful sibling through failure and JSON-restored retry
+ok 34 - stage rejects ambiguous legacy nonzero sockets and retains valid v2 all-zero compatibility
+ok 35 - value mode retains the two highest measured configurations even when value leaders use different gems
+ok 36 - the three measured finalists retain the cheapest scroll for each distinct native enchant
+ok 37 - scroll substitution respects shared stock, marginal price, ties and equip restrictions
+ok 38 - the real enhancement stage uses the advertised profileset capacity for affordable gem choices
+ok 39 - owned-only stage admits queued gem edits when the native worker advertises that contract
+ok 40 - strictly cheaper certified ring gems prune whole branches only when substitution is affordable at every position
+ok 41 - whole ring upgrades use exact aggregate ratings and conservative shared commodity prices
+ok 42 - an owned ring can exchange two paid upgrades only when the whole replacement is affordable
+ok 43 - two rings retain every cheapest tied receipt at each rating and reject uncertified substitutions
+ok 44 - a purchased neck gem can exchange integer ratings with both rings at a strictly lower total price
+ok 45 - one certified ring and a worn neck can exchange ratings while the other ring keeps its own effects
+ok 46 - head and armor exchanges honor ties, stock, slot restrictions, and the restored traversal
+ok 47 - every skipped three-slot armor receipt has a cheaper measured receipt with identical stats
+ok 48 - two bare rings price scroll exchanges using exact stock while every socket stays fixed
+ok 49 - exact finalist tie pruning preserves the preferred physical receipt at every price and combat identity
+ok 50 - stat hints only permute the domain, including a stronger unknown proc and a cheap value winner
+ok 51 - enhanced preview prunes before simulation, admits verified partial receipts and leaves full coverage intact
+ok 52 - the shortlist checks an inexpensive standalone scroll alongside the peak gem and scroll pair
+ok 53 - complete set pays repeated consumables at actual quantity tiers and respects the inclusive total budget
+ok 54 - unknown prices and insufficient identical-gem stock never become a free or simulated full upgrade
+ok 55 - shared gem category is checked against retained equipment and owned gems are not credited as inventory
+ok 56 - unknown character professions do not authorize profession-restricted improvements
+ok 57 - real loadout preparation sends precisely the priced gem item IDs and enchant IDs to native input
+ok 58 - actual mechanical cache separates paid customization and encounter identity
+ok 59 - empty-bonus local candidates omit unused scaling inputs from the measurement key
+ok 60 - missives override only the crafting placeholders at each independent precision
+ok 61 - candidate cache reuses verified armor and jewelry gem fights while purchases and finalists keep their actual IDs
+ok 62 - owned neck candidate reuse preserves the edited socket, purchase and finalist identities
+ok 63 - swapped direct ring enchants share candidate scores and retain the actual socket changes
+ok 64 - candidate glove keys preserve combat enchant removal, gem edits and finalist identity
+ok 65 - serialized continuation retains priced finalists and never repeats already simulated configurations
+ok 66 - quote or rules changes invalidate continuation and stale markets cannot certify a full upgrade
+ok 67 - actual enhancement stage uses pinned catalog gems and resumes exact priced native configurations without duplication
+ok 68 - actual stage refreshes consumable quotes and invalidates affordability without rerunning cached DPS
+ok 69 - stage exposes both checked objectives and migrates legacy checkpoints by replaying existing measurements
+ok 70 - actual stage does not quote or certify legacy metadata without exact native socket verification
+ok 71 - many enhancement axes produce a useful full configuration in the first bounded slice
+ok 72 - actual stage prices a supported leg enchant and gem together and sends their mapped native IDs
+ok 73 - actual Runner continues priced finalists and scenario comparisons (winning bare set)
+ok 74 - actual Runner continues priced finalists and scenario comparisons (two unverified bare leaders must not hide third verified loser)
+ok 75 - actual Runner continues priced finalists and scenario comparisons (socket loser beats an existing bare winner only with a gem)
+ok 76 - actual Runner continues priced finalists and scenario comparisons (late two-slot synergy beats both initial bare leaders)
+ok 77 - actual Runner continues priced finalists and scenario comparisons (socket loser with live capacity two then downgrade)
+ok 78 - over-budget enhancement stage with preserved owned equipment reports no affordable configuration
+ok 79 - actual head and ring stage quotes all pinned consumables and resumes within the full equipment budget
+ok 80 - missing scroll mappings and unpriced low-level gems retain bare, socketed and other-slot purchases in exact mode
+ok 81 - exact completed equipment retains measured effects across restart and reopens gains from missing or unaffordable gems
+ok 82 - native v3 exact socket metadata survives validation and is isolated from caller mutations
+ok 83 - legacy metadata is unknown rather than certifying zero sockets
+ok 84 - malformed or incomplete v3 metadata cannot certify enhancements
+ok 85 - v2 all-zero sockets coexist but old nonzero masks and indices are never reinterpreted
+ok 86 - v3 requires known normalized masks and preserves nonprismatic identity
+ok 87 - mode validation and result identity preserve legacy enhanced semantics
+ok 88 - full equipment ignores irrelevant enhancements but waits for traversal and requested scenarios
+ok 89 - explicit enhanced waits for an actual terminal stage; unavailable is honest terminal, absent legacy is unchanged
+ok 90 - a complete joint stage needs bare coverage before publishing completion or starting scenarios
+ok 91 - actual Runner equipment mode skips all enhancement calls/state and keeps native equipment parameters
+ok 92 - actual Runner enhanced and legacy modes retain the stage, checkpoints, and pending scenario barrier
+ok 93 - actual Runner explicit enhanced without exact metadata publishes unavailable and terminates, legacy omission remains unchanged
+ok 94 - actual Runner abort and failed durable stage publication cannot acknowledge an enhanced result
+ok 95 - only full assembly enables equivalent bare armor measurements
+ok 96 - a filtered enhanced proposal resumes with the entire eligible market before certifying completion, weights: true
+ok 97 - a filtered enhanced proposal resumes with the entire eligible market before certifying completion, weights: false
+ok 98 - uncalibrated native sets start with a small exact wave, then resume full capacity
+ok 99 - scenario shortlist retains independent value, significant maximum, and noisy measured leader within three
+ok 100 - farm baseline and independent reward use native APL without an editor preset
+ok 101 - single-item baseline and exact replacement use native APL and reuse native cache entries
+ok 102 - native gear cache is versioned and cannot reuse a legacy custom-priority entry
+ok 103 - exact assembly upgrades selected equipped gear with commodity-only checkout and preserves its native instance
+ok 104 - bare worn gloves skip profession-only purchases and keep socket upgrades at exact pricing
+ok 105 - shoulder illusions cannot improve an unenchanted purchase or an unenchanted owned shoulder
+ok 106 - fixed Eyes of the Eagle distinguishes ranks and physical ring positions in the scoring input
+ok 107 - owned jewelry gem substitutions preserve scarce stock, installed gems, and receipt prices
+ok 108 - hearthstone scrolls can be omitted only when the unchanged wrist is available
+ok 109 - only a fresh full search with native Fury healing evidence removes pure helm leech
+ok 110 - Cradle can stay free on a bare weapon, but removing an installed combat enchant requires a purchase
+ok 111 - paid neck scrolls require an available strictly cheaper equivalent and keep the installed scroll free
+ok 112 - both ring positions retain equal-price scrolls and can use the last cheap copy plus a substitute
+ok 113 - owned armor exchanges require bare verified hosts and the exact native engine and level
+ok 114 - a ring scroll can be exchanged across bare socketless worn rings only at certified player level
+ok 115 - a bare owned ring can supply a gem to a cheaper equal-rating two-ring purchase
+ok 116 - legacy weapon scrolls need a strictly cheaper substitute available for every hand
+ok 117 - weapon scroll pruning preserves older exhaustive search cursors
+ok 118 - directional weights, cap, extrapolation, value, unsupported and missing data
+ok 119 - all 26 DPS specs net swaps before applying directional weights and pair corrections
+ok 120 - a joint haste/mastery gain moves a two-slot pair first and resumes with frozen order
+ok 121 - weighted seed resumes to the exact nonlinear winner, even with misleading weights
+ok 122 - four distinct warmup sets survive a yield and keep the joint alternative
+ok 123 - quick warmup checks a cheaper subset when a marginal fourth purchase hurts the set
+ok 124 - rating changes net against purchased socketed gear before the haste/mastery interaction
+ok 125 - direct component hints use the pinned scaling cap and separate gem and enchant IDs
+# tests 130
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+[1/60] [en-390] › tests/farm-upgrades/ui.spec.ts:68:5 › show only significant attainable upgrades
+[2/60] [en-390] › tests/farm-upgrades/ui.spec.ts:111:5 › navigation preserves work and restores its completed result
+[3/60] [en-390] › tests/farm-upgrades/ui.spec.ts:88:5 › empty results never suggest farming junk
+[4/60] [en-390] › tests/farm-upgrades/ui.spec.ts:97:5 › progress cancellation and server errors stay usable
+[5/60] [en-390] › tests/farm-upgrades/ui.spec.ts:124:5 › failed polling can reconnect without deleting or duplicating work
+[6/60] [en-390] › tests/farm-upgrades/ui.spec.ts:134:5 › difficulty and key settings isolate recovery and persist across reload
+[7/60] [en-390] › tests/farm-upgrades/ui.spec.ts:161:5 › only checked equipment slots go to the loot search and recovery
+[8/60] [en-390] › tests/farm-upgrades/ui.spec.ts:185:5 › mixed route, gold limit, advanced settings and recovery
+[9/60] [en-390] › tests/farm-upgrades/ui.spec.ts:217:5 › filter bosses, switch sets locally, go deeper and skip one item
+[10/60] [en-390] › tests/farm-upgrades/ui.spec.ts:249:5 › Vault isolates one possible reward and tank view never reports DPS gain
+[11/60] [en-390] › tests/farm-upgrades/ui.spec.ts:264:5 › last search is explicit after a fresh tab and never repeats POST
+[12/60] [en-390] › tests/farm-upgrades/ui.spec.ts:279:5 › crests, Catalyst, both targets, copy, obtained and named restore
+[13/60] [en-390] › tests/farm-upgrades/ui.spec.ts:317:5 › a stale saved loadout keeps the selected alternative after recomputing
+[14/60] [en-390] › tests/farm-upgrades/ui.spec.ts:339:5 › queue refuses once, admits under the same id and updates the position
+[15/60] [en-390] › tests/farm-upgrades/ui.spec.ts:356:5 › continue with only combinations left and stop when exhausted
+[16/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:68:5 › show only significant attainable upgrades
+[17/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:88:5 › empty results never suggest farming junk
+[18/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:97:5 › progress cancellation and server errors stay usable
+[19/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:111:5 › navigation preserves work and restores its completed result
+[20/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:124:5 › failed polling can reconnect without deleting or duplicating work
+[21/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:134:5 › difficulty and key settings isolate recovery and persist across reload
+[22/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:161:5 › only checked equipment slots go to the loot search and recovery
+[23/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:185:5 › mixed route, gold limit, advanced settings and recovery
+[24/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:217:5 › filter bosses, switch sets locally, go deeper and skip one item
+[25/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:249:5 › Vault isolates one possible reward and tank view never reports DPS gain
+[26/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:264:5 › last search is explicit after a fresh tab and never repeats POST
+[27/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:279:5 › crests, Catalyst, both targets, copy, obtained and named restore
+[28/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:317:5 › a stale saved loadout keeps the selected alternative after recomputing
+[29/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:339:5 › queue refuses once, admits under the same id and updates the position
+[30/60] [en-1440] › tests/farm-upgrades/ui.spec.ts:356:5 › continue with only combinations left and stop when exhausted
+[31/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:68:5 › show only significant attainable upgrades
+[32/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:88:5 › empty results never suggest farming junk
+[33/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:97:5 › progress cancellation and server errors stay usable
+[34/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:111:5 › navigation preserves work and restores its completed result
+[35/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:134:5 › difficulty and key settings isolate recovery and persist across reload
+[36/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:161:5 › only checked equipment slots go to the loot search and recovery
+[37/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:124:5 › failed polling can reconnect without deleting or duplicating work
+[38/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:185:5 › mixed route, gold limit, advanced settings and recovery
+[39/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:217:5 › filter bosses, switch sets locally, go deeper and skip one item
+[40/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:249:5 › Vault isolates one possible reward and tank view never reports DPS gain
+[41/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:264:5 › last search is explicit after a fresh tab and never repeats POST
+[42/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:279:5 › crests, Catalyst, both targets, copy, obtained and named restore
+[43/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:317:5 › a stale saved loadout keeps the selected alternative after recomputing
+[44/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:339:5 › queue refuses once, admits under the same id and updates the position
+[45/60] [ru-390] › tests/farm-upgrades/ui.spec.ts:356:5 › continue with only combinations left and stop when exhausted
+[46/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:68:5 › show only significant attainable upgrades
+[47/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:88:5 › empty results never suggest farming junk
+[48/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:97:5 › progress cancellation and server errors stay usable
+[49/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:111:5 › navigation preserves work and restores its completed result
+[50/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:124:5 › failed polling can reconnect without deleting or duplicating work
+[51/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:134:5 › difficulty and key settings isolate recovery and persist across reload
+[52/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:161:5 › only checked equipment slots go to the loot search and recovery
+[53/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:185:5 › mixed route, gold limit, advanced settings and recovery
+[54/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:217:5 › filter bosses, switch sets locally, go deeper and skip one item
+[55/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:249:5 › Vault isolates one possible reward and tank view never reports DPS gain
+[56/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:264:5 › last search is explicit after a fresh tab and never repeats POST
+[57/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:279:5 › crests, Catalyst, both targets, copy, obtained and named restore
+[58/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:317:5 › a stale saved loadout keeps the selected alternative after recomputing
+[59/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:339:5 › queue refuses once, admits under the same id and updates the position
+[60/60] [ru-1440] › tests/farm-upgrades/ui.spec.ts:356:5 › continue with only combinations left and stop when exhausted
+  60 passed (2.3m)
+
+DEV smoke
+/ru/wow/characters 200 text/html; charset=utf-8
+/wow/characters 200 text/html; charset=utf-8
+/api/auth/status 200 application/json
+wowarcana-dev-web:a961d2832 healthy
+Chromium loaded 16 equipment icons from https://dev.wowarcana.com
+/ru/wow/characters 200 Battle.net sign-in available
+/wow/characters 200 Battle.net sign-in available
+FOUND Подобрать чары и камни
+FOUND Добыча + рынок
+FOUND Эффективный фарм
+FOUND data-farm-options
+FOUND data-farm-plan
+FOUND data-farm-filters
+FOUND data-farm-role
+FOUND data-farm-choice
+FOUND data-farm-continue
+FOUND data-farm-last
+FOUND data-farm-library
+FOUND data-farm-priority
+FOUND data-farm-resources
+FOUND data-copy-plan
+FOUND data-farm-compare
+FOUND Queue full. Retrying automatically
+FOUND Место в очереди
+FOUND Проверить ещё комплекты
+FOUND data-checked-sets
+FOUND data-find-slot
+FOUND data-find-source
+Dev home 308
+Anonymous farm API 401
+www.raidbots.com 200
+simulation:8080 200
+Archive configured and writable
+Internal Mythic+ API 404
+DEV_VERIFIED
+Dev home redirected 200

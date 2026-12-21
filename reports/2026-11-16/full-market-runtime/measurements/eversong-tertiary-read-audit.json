@@ -1,0 +1,608 @@
+{
+  "status": "Research only. No tertiary-stat pruning enabled. The diagnostic engine instruments native reads and checks means, standard errors and event counts against the unchanged engine. Runtime observations cover only tested paths.",
+  "finiteMarket": {
+    "31459": {
+      "scope": "Saved Eversong ring lot with empty equipped ring slots, plus two pure leech helm scrolls and four pure leech shoulder scrolls, 10000 gold, two cores.",
+      "wallSeconds": 80.95754815800001,
+      "nativeRows": {
+        "auction-candidate": 2,
+        "auction-finalist": 30
+      },
+      "nativeOracleReceipts": 30,
+      "distinctFinalistScores": 2,
+      "winner": {
+        "seed": 31459,
+        "bought": true,
+        "head": 0,
+        "shoulder": 0,
+        "cost": 30000000,
+        "mean": 164742.78750833427,
+        "se": 214.55893294390827
+      }
+    },
+    "4862137": {
+      "scope": "Saved Eversong ring lot with empty equipped ring slots, plus two pure leech helm scrolls and four pure leech shoulder scrolls, 10000 gold, two cores.",
+      "wallSeconds": 80.609906853,
+      "nativeRows": {
+        "auction-candidate": 2,
+        "auction-finalist": 30
+      },
+      "nativeOracleReceipts": 30,
+      "distinctFinalistScores": 2,
+      "winner": {
+        "seed": 4862137,
+        "bought": true,
+        "head": 0,
+        "shoulder": 0,
+        "cost": 30000000,
+        "mean": 165027.328760725,
+        "se": 202.37702574371013
+      }
+    }
+  },
+  "tertiaryTrials": {
+    "utility-head-trial": {
+      "Eversong/31459/100": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong/4862137/750": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong-mixed/31459/100": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong-mixed/4862137/750": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_Fire/31459/100": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_Fire/4862137/750": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_momentum/31459/100": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_momentum/4862137/750": {
+        "compared": 7,
+        "outcomes": {
+          "8014": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "8015": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      }
+    },
+    "utility-movement-trial": {
+      "Mage_moving/31459/100": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_moving/4862137/750": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_momentum_long/31459/100": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_momentum_long/4862137/750": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      }
+    },
+    "utility-melee-control": {
+      "Eversong-momentum/31459/100": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.23727136288653128,
+            "errorDelta": 0.0006529101809178428,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.34231427824124694,
+            "errorDelta": 0.000941968236475077,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong-momentum/4862137/750": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.23073104812647216,
+            "errorDelta": 0.00015011145970333928,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.3328784865443595,
+            "errorDelta": 0.00021657024470300712,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong-moving/31459/100": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong-moving/4862137/750": {
+        "compared": 3,
+        "outcomes": {
+          "7988": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7989": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      }
+    },
+    "utility-healing-control": {
+      "Eversong-healing/31459/100": {
+        "compared": 3,
+        "outcomes": {
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Eversong-healing/4862137/750": {
+        "compared": 3,
+        "outcomes": {
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 0
+          }
+        }
+      },
+      "Mage_healing/31459/100": {
+        "compared": 3,
+        "outcomes": {
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 30092
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 30092
+          }
+        }
+      },
+      "Mage_healing/4862137/750": {
+        "compared": 3,
+        "outcomes": {
+          "7958": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 225881
+          },
+          "7959": {
+            "meanDPSDelta": 0.0,
+            "errorDelta": 0.0,
+            "eventDelta": 225881
+          }
+        }
+      }
+    }
+  },
+  "instrumentedNative": {
+    "Fury750": {
+      "momentsMatchUnmodified": [
+        168449.4290165054,
+        138.94659128555642,
+        7897830
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 0,
+      "leechCacheCallStacks": 2,
+      "leechCacheStacksThroughSnapshot": 2
+    },
+    "FuryMomentum100": {
+      "momentsMatchUnmodified": [
+        155886.7204934613,
+        362.08835912039643,
+        1013046
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 1,
+      "leechCacheCallStacks": 2,
+      "leechCacheStacksThroughSnapshot": 2
+    },
+    "FuryHealing100": {
+      "momentsMatchUnmodified": [
+        168995.2185614932,
+        392.8326294694601,
+        1122099
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 0,
+      "leechCacheCallStacks": 36,
+      "leechCacheStacksThroughSnapshot": 2
+    },
+    "Mage100": {
+      "momentsMatchUnmodified": [
+        228049.32413530065,
+        723.9499881811417,
+        1327466
+      ],
+      "avoidanceCacheCallStacks": 2,
+      "avoidanceCacheStacksThroughSnapshot": 2,
+      "speedCallStacksThroughTrinketDamage": 0,
+      "leechCacheCallStacks": 2,
+      "leechCacheStacksThroughSnapshot": 2
+    }
+  },
+  "noJewelryDomain": {
+    "scope": "All equipment retained, all jewelry and its installed enhancements fixed. Includes only the remaining purchasable non-jewelry scrolls in the saved Eversong selected-slot axes. Both weapon hands conserve commodity stock against their shared price ladder. Counts physical receipts before any additional equivalence of combat outcomes.",
+    "widths": {
+      "BACK": 1,
+      "CHEST": 9,
+      "FEET": 7,
+      "HANDS": 1,
+      "HEAD": 13,
+      "LEGS": 13,
+      "MAIN_HAND": 21,
+      "OFF_HAND": 20,
+      "SHOULDER": 13,
+      "WAIST": 1,
+      "WRIST": 1
+    },
+    "budgetCopper": 100000000,
+    "raw": "58132620",
+    "affordable": "58132620",
+    "wristChoicesBefore": 3,
+    "affordableBeforeWristPruning": "174397847",
+    "costlierBuyableReceiptsRemovedByWristProof": "116265227",
+    "directThreeArmorSlots": {
+      "slots": [
+        "HEAD",
+        "FEET",
+        "SHOULDER"
+      ],
+      "affordable": 637,
+      "sameStatVectors": 549,
+      "strictlyMoreExpensiveReceipts": 88,
+      "axes": [
+        7,
+        7,
+        13
+      ],
+      "vectors": [
+        "stamina",
+        "speed",
+        "leech",
+        "avoidance"
+      ]
+    }
+  },
+  "scopeOfProjection": "If pure leech scrolls on the unchanged bare helm and shoulders are certified inert, the seven non-jewelry axes reduce from 13 to 11 helm choices and from 13 to 9 shoulder choices. All receipts in the tested non-jewelry domain already fit the budget. This is a projection of receipts only.",
+  "projectedNonJewelrySurvivors": "34054020"
+}

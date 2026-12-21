@@ -1,0 +1,15 @@
+{
+  "spec": "hunter-marksmanship",
+  "id": 274609,
+  "slot": "head",
+  "item": "1b52818f6f4af6dee45be964b32cf66f6ca9aa4020b1ba9d161f1fdd0d99d086",
+  "row": "a31f8e508334302e6e90720a105320853b9502e7e0d74f6264f4cb6ea27dece2",
+  "trial": "4bbdd06afeae4e4ee0292e53b2189e622c103caaea0683040199953783accd30",
+  "after": "ca6a7149e55d54b9dc96e91bd4c813dac2ab02d066415811567070a4e1c35f72",
+  "restored": "ca6a7149e55d54b9dc96e91bd4c813dac2ab02d066415811567070a4e1c35f72",
+  "observed": "ca6a7149e55d54b9dc96e91bd4c813dac2ab02d066415811567070a4e1c35f72",
+  "weak": null,
+  "starts": 750,
+  "attempts": 0,
+  "dps": 265.5853742134145
+}

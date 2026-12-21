@@ -1,0 +1,50 @@
+829ca1070 Player Define evidence and acceptance checks for all twenty cross-edition gear tasks
+153f0e4a5 Player Share edition-aware slot selection and verify all native Forever slot indexes
+409e8585e Player Reconcile every Forever dungeon drop against the pinned combat catalog
+08eee659d Player Gate all three Forever raids on separate Forever evidence and verified encounter drops
+3259504cb Player Search selected Forever drops and buyouts together with auditable acquisition and shared budget
+7fc7a4493 Player Apply shared slot budget receipt and confidence checks to Retail and Forever results
+b9d87f784 Player Let players choose arbitrary Forever slots locations and sources and show the acquisition route
+d870e85a5 Player Render old and new Forever gear with edition-scoped icons and focusable game tooltips
+0caf58aa2 Player Replay verified dungeon upgrades on all nine Forever class controls in an independent WoWSims process
+a28c47301 Player Check passive dungeon swaps separately on native ForeverSims presets using verified item stats
+5758f368c Player Compare saved loadouts by slot cost and source and suppress incompatible DPS deltas
+6b9765a27 Player Separate account guest and edition job identities and fingerprint the actual Forever combat context
+bf49bcf50 Player Sync encrypted obtained items across devices with version checks and account-scoped conflict handling
+96c02eb10 Player Exercise progress writes against loopback and assert rollback on a dropped request
+af7f47e1f Player Save and compare private Forever results with verified historical prices and combat context
+0dc37c17f Player Parse bounded SimC exports with distinct equipment inventory vault and slot watermark sections
+917013c0f Player Resolve private Retail bag bank and personal Vault exports through SimC and enforce copy limits
+d103db07a Player Apply exported character crest thresholds rank by rank including shared ring and trinket slots
+10166a203 Player Import season-specific crest and Catalyst balances and verify Vault periods on restore
+e40936554 Player Match Forever bag and bank items to the imported player and preserve enchanted copies
+5c512d4f5 Player Localize comparison and inventory UI and derive the valid auction house without cascading renders
+2648b46ca Player Run shared Retail and Forever regressions with optional native replay reports
+001268e16 Player Resolve optional audit paths safely in the shallow read-only worker release
+04f63cd2a Player Expose a private native SimC control with only Midnight season two tier effects disabled
+90a9646ee Player Restrict imported gear labels to the two supported locales
+ddd9059af Player Measure gained and lost tier thresholds by replaying the same equipped and proposed gear without set effects
+8d0f707fa Player Rank remaining dungeon targets using player-recorded runs durations and joint drops on both editions
+0d67c0619 Player Measure tank damage taken self-healing and absorption under separate physical and magic scenarios
+a8812cc03 Player Accept only a single playable class record as the SimC export owner
+a2efd39d0 Player Validate incoming tank damage against enemy attacks and divide encounter totals by duration
+d78fe2453 Player Reconcile Brewmaster Stagger ticks with direct encounter damage
+1c36b7ee0 Player Compare shortlisted tank swaps under native melee and magic encounters
+9b69a71d0 Player Keep noisy Forever finalists from displacing confirmed upgrades in either ranking
+6b5ae8f74 Player Explain unchanged gear and expired Forever auction snapshots without presenting cancelled searches as final
+0ccda283b Player Evaluate healing swaps against fixed solo and party damage with mana, cooldowns, periodic healing and absorption
+92f2a12b5 Player Sync encrypted run journals across devices and exclude observations that did not track the target
+0dfcbb4bf Player Assert actual route stops separately from recorded runs and verify persistence after reload
+c89062f4f Player Provide local artwork and scoped item tooltips for all 764 distinct verified Forever drops
+abb31bb8d Player Fail the evidence audit on missing raid drops, incomplete class coverage, invalid receipts or failed control runs
+9622fbc53 Player Keep item tooltips inside the mobile panel and identify exact random suffixes
+6bbc1bde3 Player Localize saved gear slots and Forever encounter sources in both comparison views
+61b26ce96 Player Verify unchanged Forever results and cancellation recovery in four DEV browser contexts
+3c2abb3c5 Player Require real 20-client work, authenticated API boundaries and exhaustive unchanged results in the DEV evidence audit
+537eaf051 Player Keep ranged slot translations in the shared comparison copy
+144f02cc0 Player Require a complete weapon set before applying personal crest waivers to hand slots
+fcf6866d9 Player Require matching NPCs for every Forever raid encounter and a verified DEV recommendation in each raid
+7a8f807f0 Player Require localized Retail comparisons and hide misleading DPS deltas across encounters in all four browser contexts
+67cf4a8f8 Player Replay all nine classes and the mixed market receipt through isolated DEV guest sessions
+18da9aca5 Player Verify real DEV item images, tooltip boundaries, precise DPS deltas and private saves on desktop and mobile
+68d95be64 Player Document reproducible guest controls and replay evidence for DEV

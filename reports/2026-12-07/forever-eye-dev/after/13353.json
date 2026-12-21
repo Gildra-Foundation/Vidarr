@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "906c5d3dc8990d118cf88864e87c27c695132c40",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 294.9611830010065,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 276419
+        },
+        "name": "Lightcrest Hammer",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "stratholme",
+            "kind": "dungeon",
+            "zone": "Stratholme",
+            "zoneId": 2017,
+            "boss": "Crimson Hammersmith",
+            "npcId": 11120,
+            "evidence": "https://playfulls.com/loot-tables/dungeons/stratholme"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 416.81828718333486,
+    "gain": 121.85710418232838,
+    "gainPerGold": null,
+    "gainStandardError": 1.3444767449018376
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 11,
+  "simulationFights": 8250,
+  "locations": [
+    "stratholme"
+  ],
+  "domainExhausted": true,
+  "visited": 12,
+  "domainSize": "12",
+  "effectRevision": "25715669b6084b513abc518950a487d22ebcf9bd",
+  "foreignGuestHTTP": 404
+}

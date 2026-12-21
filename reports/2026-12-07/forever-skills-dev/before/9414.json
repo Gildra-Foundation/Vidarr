@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "ff5a7081bccb5d22a786390defeb00357e97a907",
+  "mode": "full",
+  "slots": [
+    8
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 318.056852697438,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Legs",
+        "item": {
+          "id": 9414
+        },
+        "name": "Oilskin Leggings",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "uldaman",
+            "kind": "dungeon",
+            "zone": "Uldaman",
+            "zoneId": 1337,
+            "boss": "Grimlok",
+            "npcId": 4854,
+            "evidence": "https://azeroth.wiki/forever/dungeons/uldaman"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 322.956739816834,
+    "gain": 4.8998871193959985,
+    "gainPerGold": null,
+    "gainStandardError": 0.07526806149888202
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 4,
+  "simulationFights": 3000,
+  "locations": [
+    "uldaman"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4"
+}

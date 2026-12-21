@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "dungeons": "pass",
+    "raidDrops": "unmet",
+    "nativePresets": "pass",
+    "nineClasses": "pass",
+    "mixedReceipt": "pass",
+    "devSmoke": "pass",
+    "foreverPositiveUI": "pass",
+    "foreverNoGainUI": "pass",
+    "tier": "pass",
+    "tankParity": "pass",
+    "queue": "pass",
+    "retailBrowser": "pass",
+    "healerScenarioAccounting": "pass",
+    "rankBoundaries": "pass",
+    "importedControl": "pass"
+  },
+  "sha256": {
+    "replay-final/drops": "de9e90b1b3dedc8e509f5dc8b4a744e55eec28928c115e37b3b0c35cf559ac89",
+    "replay-final/foreversims": "117b3732d9faea06fbbf478f3026fcdafd53769766e163d1b2e48e10d38d74ba",
+    "replay-final/wowsims": "ac726f9ba24206f08bdaff9cc7389e0cc5a87b2be0cda638052412498b327e3c",
+    "forever-nine-dev": "cbb7bcc12e613488eb59c13724953e3ce39fbc517c0f974ad2299a8e5440b408",
+    "forever-mixed-dev": "ffc2ce72b862ff3fbbaa54bfc4804fb4b4ad6bc284648d0bba33848ddd190912",
+    "dev-smoke": "26d87de9b12ac5a3dda61082a19dac32a5988abd9271ded05bd4926e446e1200",
+    "forever-positive-final": "7b4426c3b35290a368a0c64f122e2153b7876bd550ea3a0a861a043b33b6abe5",
+    "forever-ui": "048004db536bc971772d4205b01daf00e1108963bf4d31d1a223d4487cf78259",
+    "retail-tier-gain": "4a889f8b9ccc578ac88d78b073833b03deb29feac2b071362dc47e2c945ed7a7",
+    "retail-tier-control": "8ad7d331798ef9a8077e6a22a7e9bb455e9c42a16ee8540c9641ce8d4aa7dd31",
+    "tank-direct-check": "053522f45b6dca55e50bf06b1b48bf673c27b7a36185a9176335cb6f81ec519e",
+    "retail-burst-dev": "6166a39fe392fb8182784d2dc3d7b7fe5ccefbd2767cfcfd8a5f95d2c58c2114",
+    "retail-burst20-dev": "5cb7d8570b7273a4e740f84ab8cc56d638dce4d985379b06b8387a1725024307",
+    "queue-20": "8634a0eb36109282443d726855a13d3481c109d2b3e8332b8a385e2c7ad77e39",
+    "retail-browser": "5c21c5b929e77832fe3d1f596d1b89793e1491f262e2be18139064ac82e31a6b",
+    "healer-swaps": "d025344fa5ae059124d4ce7375e740eac68118f74d1ea2518016b242f7fb6b54",
+    "retail-ranks": "5bee579754c886258602aa3df6d10c602de5fa05273cabac227a30f0dbbd2942",
+    "retail-import-check": "a348b0cf190ac3ededaf54da82d424c26cbc7b91ccecaba5ebe30cfb3abdb287"
+  },
+  "scope": "Numerical and browser evidence only. Manual criteria remain separate."
+}

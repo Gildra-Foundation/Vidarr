@@ -1,0 +1,86 @@
+[
+  {
+    "index": 46,
+    "seed": null,
+    "iterations": 100,
+    "dps": 18192.097345355556,
+    "standardError": 79.33522014227846
+  },
+  {
+    "index": 40,
+    "seed": null,
+    "iterations": 100,
+    "dps": 18371.884284060317,
+    "standardError": 74.80962460125045
+  },
+  {
+    "index": 51,
+    "seed": null,
+    "iterations": 100,
+    "dps": 19541.73026011299,
+    "standardError": 85.5769636807225
+  },
+  {
+    "index": 29,
+    "seed": null,
+    "iterations": 100,
+    "dps": 19555.467022467896,
+    "standardError": 75.57338608350396
+  },
+  {
+    "index": 46,
+    "seed": 19791119,
+    "iterations": 3000,
+    "dps": 18366.002818251873,
+    "standardError": 13.280043214731213
+  },
+  {
+    "index": 40,
+    "seed": 19791119,
+    "iterations": 3000,
+    "dps": 18346.068928786735,
+    "standardError": 13.28293047642095
+  },
+  {
+    "index": 51,
+    "seed": 19791119,
+    "iterations": 3000,
+    "dps": 19483.31233657534,
+    "standardError": 14.032968484289016
+  },
+  {
+    "index": 29,
+    "seed": 19791119,
+    "iterations": 3000,
+    "dps": 19462.13529870771,
+    "standardError": 14.043611658669068
+  },
+  {
+    "index": 46,
+    "seed": 4862137,
+    "iterations": 3000,
+    "dps": 18366.957925893053,
+    "standardError": 13.500959984210594
+  },
+  {
+    "index": 40,
+    "seed": 4862137,
+    "iterations": 3000,
+    "dps": 18335.627973250637,
+    "standardError": 13.083106243506899
+  },
+  {
+    "index": 51,
+    "seed": 4862137,
+    "iterations": 3000,
+    "dps": 19506.56594012358,
+    "standardError": 14.219493106344155
+  },
+  {
+    "index": 29,
+    "seed": 4862137,
+    "iterations": 3000,
+    "dps": 19453.327111816037,
+    "standardError": 13.885146561140058
+  }
+]

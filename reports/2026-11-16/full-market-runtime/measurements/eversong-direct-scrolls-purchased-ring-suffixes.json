@@ -1,0 +1,171 @@
+{
+  "parent": "c9d1c97654b58a4798a92ccc15e6054c2b08f789",
+  "candidate": "05b10966c8376716283f384a1bdc364fd8aaec11",
+  "snapshot": "Full frozen EU Eversong Nov 18 Fury, 10000 gold, two actual same-price (8626500 copper) Sapphire Signet listings with suffixes 1679,1680.",
+  "scope": "Only reuse native 750-iteration physical score. The combat scroll contributes the same verified rating and the two suffixes have the same display name, integer applied stats, base ID, resolved level, tuning and pinned proof. No set, item effect, sockets, conflicting edits or replacement of the same item slot. Each physical receipt retains its original ranking key.",
+  "frozenMarketTwoSlots": {
+    "totalMarketEnchantRecords": 60,
+    "availableScrollSkus": 60,
+    "eligibleCertifiedScrollSkus": 52,
+    "physicalReceipts": {
+      "retained": 1,
+      "one": 244,
+      "two": 0
+    },
+    "drops": {
+      "supply": 7442,
+      "budget": 0,
+      "compatibility": 7442
+    },
+    "priorKeyCount": 99,
+    "newKeyCount": 67,
+    "pairedOnly": [
+      0,
+      0
+    ],
+    "oldKeysCombined": 32,
+    "largestMergedClass": 2
+  },
+  "marketCensusMethod": "Enumerate every affordable native purchase of the two listings in either finger with its entire actual 60-SKU eligible scroll market and the corresponding commodity quantities. Other equipment and enchants are held fixed. The optimizer rejects every simultaneous purchase of these two unique-equipped Signets. Counts of distinct score cache keys are not whole-market invocation or time estimates.",
+  "finiteClosedHttp": {
+    "observations": {
+      "before": {
+        "elapsedSeconds": 18.245493193999998,
+        "workerCPU": 27.84516,
+        "physicalProfiles": {
+          "auction-finalist": 9,
+          "auction-candidate": 2
+        },
+        "nativeInvocations": 10,
+        "publicSimulations": 11,
+        "sourceEvidenceSha256": "02e53f70e1e92c44eba208d03f69a016e3a5265dec23a59131279bf11b78e588"
+      },
+      "after": {
+        "elapsedSeconds": 17.368138685999998,
+        "workerCPU": 23.356669999999998,
+        "physicalProfiles": {
+          "auction-finalist": 6,
+          "auction-candidate": 2
+        },
+        "nativeInvocations": 8,
+        "publicSimulations": 8,
+        "sourceEvidenceSha256": "f8af45d22cdc7bcc8f602bffd4f28175dca6d582bb41082c211b742eca77048c"
+      },
+      "final": {
+        "elapsedSeconds": 31.513631417999996,
+        "workerCPU": 30.061659,
+        "physicalProfiles": {
+          "auction-finalist": 6,
+          "auction-candidate": 2
+        },
+        "nativeInvocations": 8,
+        "publicSimulations": 8,
+        "sourceEvidenceSha256": "8dba09bdc213bedabdb73926ca3e2f722ed9c8bc717700b543e952265c0c094d"
+      }
+    },
+    "skuListings": [
+      {
+        "id": 153441,
+        "e": 5941,
+        "name": "Enchant Ring - Seal of Versatility",
+        "score": 4194304,
+        "lots": 10,
+        "cheapest": 7000
+      },
+      {
+        "id": 153440,
+        "e": 5940,
+        "name": "Enchant Ring - Seal of Mastery",
+        "score": 32768,
+        "lots": 12,
+        "cheapest": 7500
+      },
+      {
+        "id": 110619,
+        "e": 5299,
+        "name": "Enchant Ring - Breath of Mastery",
+        "score": 16384,
+        "lots": 10,
+        "cheapest": 10000
+      }
+    ],
+    "originalMarket": [
+      {
+        "id": 21768,
+        "name": "Sapphire Signet",
+        "price": 8626500,
+        "qty": 1,
+        "lot": 1205704671,
+        "bonus": [
+          1680
+        ],
+        "level": 13,
+        "context": 0,
+        "mods": [
+          {
+            "type": 28,
+            "value": 1418
+          }
+        ],
+        "variant": "auction:39fd081c2e8ea62be288e5e80fd7bcbf"
+      },
+      {
+        "id": 21768,
+        "name": "Sapphire Signet",
+        "price": 8626500,
+        "qty": 1,
+        "lot": 1205755873,
+        "bonus": [
+          1679
+        ],
+        "level": 13,
+        "context": 0,
+        "mods": [
+          {
+            "type": 28,
+            "value": 1418
+          }
+        ],
+        "variant": "auction:a02721dce343f2f23e86339630b76ed1"
+      }
+    ],
+    "resultIdenticalExceptIdsAndPhysicalSimulationCounter": true,
+    "verifiedObjectives": {
+      "dps": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+      "value": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98"
+    },
+    "finalistRecheck": {
+      "keys": [
+        "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+        "e35ef3d88f946bfe40a07dc2f79ad3b1930d1e67cccba0f8ad64724b99043095"
+      ],
+      "leaderKey": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+      "preferredKey": "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98",
+      "significant": true,
+      "marginDps": 629,
+      "indistinguishableKeys": [
+        "fbf4185e1122ec1d5638fe29c5c3ec0acec4f4eaa2ecbd0b67589cceddef1d98"
+      ]
+    },
+    "protocol": "One selected finger, real physical listings, complete stock of three measured scroll SKUs (32 offers). Two pinned CPU threads on separate physical cores and native SimC 100/750. Before and first after used CPUs 2,3; final after defensive missing-constraints fix used 6,7, sharing those physical cores with separate full jobs. Wall timings are descriptive, not attributable across different load."
+  },
+  "smallNative": {
+    "profiles": 64,
+    "pairedComparisons": 32,
+    "checks": "Fury and Fire Mage, 100/750 across 4 seeds on both fingers. Each physical suffix compared at no enchant and each of the three real auction enchants. Bitwise equality of each reported post-warmup sample, mean, standard error, processed event count and applied stats.",
+    "rawSamplesDigest": "eb8ba1779d705ff78aff7cca17beee7a2f3ae3c25d7f010abfc1c8f7a3cc6dc0"
+  },
+  "regressionTests": 141,
+  "auctionSuite": "pass",
+  "typescript": "pass",
+  "sourceEvidenceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/purchased-ring-suffix.nMa0PATA",
+  "fullDeadline": "eversong-recovered-http-3183dbd325-05b10966c.json",
+  "allAvailableDirectScrollsNative": {
+    "profiles": 136,
+    "exactPairs": 68,
+    "Fury100": 52,
+    "Fire750": 16,
+    "tested": "Every one of the 52 available direct scrolls was fought with both physical ring suffixes on the Fury actor, 100 iterations, seed 31459. All 16 distinct direct rating values were independently fought at 750 on Fire Mage, seed 91703, on the other finger. Every per-fight sample, applied stat, processed event count, DPS mean and SE matched within each pair.",
+    "rawDigest": "3e7450cd55476ccee1a5230ac3ec56128d286c1b1450af85bc4c30beb9c7aa51"
+  }
+}

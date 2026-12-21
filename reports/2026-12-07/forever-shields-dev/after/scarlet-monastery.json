@@ -1,0 +1,82 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "6bf06f8815ca0e2707475eeb573437d15569af8b",
+  "mode": "full",
+  "slots": [
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 294.9611830010065,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 7683
+        },
+        "name": "Bloody Brass Knuckles",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "scarlet-monastery",
+            "kind": "dungeon",
+            "zone": "Scarlet Monastery",
+            "zoneId": 796,
+            "boss": "Interrogator Vishas",
+            "npcId": 3983,
+            "evidence": "https://azeroth.wiki/forever/dungeons/scarlet-monastery"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 398.3439077205336,
+    "gain": 103.38272471952712,
+    "gainPerGold": null,
+    "gainStandardError": 1.2808574558227726
+  },
+  "native": {
+    "targetType": 3,
+    "bonusActive": false,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 206.36652910220906,
+    "dps": 269.8322342260955,
+    "gain": 63.46570512388644,
+    "standardError": 0.963515214686373,
+    "changes": {
+      "off_hand": 7683
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "off_hand"
+    ]
+  },
+  "scored": 6,
+  "simulationFights": 4500,
+  "locations": [
+    "scarlet-monastery"
+  ],
+  "domainExhausted": true,
+  "visited": 7,
+  "domainSize": "7"
+}

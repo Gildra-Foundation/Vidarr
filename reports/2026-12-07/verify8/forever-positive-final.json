@@ -1,0 +1,354 @@
+[
+  {
+    "lang": "ru",
+    "width": 390,
+    "place": "dire-maul",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "ru",
+    "width": 390,
+    "place": "scholomance",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 578.5561817311677,
+      "gain": 5.640670598619749,
+      "gainPerGold": null,
+      "gainStandardError": 0.8011857020557482
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "place": "dire-maul",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "ru",
+    "width": 1440,
+    "place": "scholomance",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 578.5561817311677,
+      "gain": 5.640670598619749,
+      "gainPerGold": null,
+      "gainStandardError": 0.8011857020557482
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "place": "dire-maul",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "place": "scholomance",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 578.5561817311677,
+      "gain": 5.640670598619749,
+      "gainPerGold": null,
+      "gainStandardError": 0.8011857020557482
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "place": "dire-maul",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18397
+          },
+          "name": "Elder Magus Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Magister Kalendris",
+              "npcId": 11487,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 588.3008784765673,
+      "gain": 15.3853673440193,
+      "gainPerGold": null,
+      "gainStandardError": 0.953399907816563
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "place": "scholomance",
+    "mode": "quick",
+    "state": "done",
+    "winner": {
+      "changes": [
+        {
+          "slot": "Neck",
+          "item": {
+            "id": 18691
+          },
+          "name": "Dark Advisor's Pendant",
+          "oldItem": {
+            "id": 6723
+          },
+          "oldName": "Medal of Courage",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Vectus",
+              "npcId": 10432,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 578.5561817311677,
+      "gain": 5.640670598619749,
+      "gainPerGold": null,
+      "gainStandardError": 0.8011857020557482
+    },
+    "baseline": 572.915511132548,
+    "engine": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "icons": 2
+  }
+]

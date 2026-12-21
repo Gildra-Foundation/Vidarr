@@ -1,0 +1,90 @@
+[
+  {
+    "spec": "paladin-retribution",
+    "id": 18326,
+    "shield": false,
+    "request": "c9c2bd8ba0a0b04b8221808954b539adf1d62006def87b18736df4bd8cf0e49a",
+    "full": "2a7a58bb77219bf9f33ac8de6b9984c60cecfe85ddecf89d287740691242c95e",
+    "stripped": "6a5ad534be6efbbfdef1750a432e09a6135aec2f80ca09f7864cc4d11b5fc950",
+    "dpsPerUnit": 5.397851780210527,
+    "standardError": 0.28135192754128396,
+    "identicalFights": 0
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 276742,
+    "shield": false,
+    "request": "97389bba159a4d799ac878dbab9574475c966205fdf3302e05c8d831cc3ad098",
+    "full": "23f55ff87d8584fdfb882d287ace7c1c2abc29ab256cfc31fe697b322cd5bbec",
+    "stripped": "23f55ff87d8584fdfb882d287ace7c1c2abc29ab256cfc31fe697b322cd5bbec",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 276742,
+    "shield": true,
+    "request": "67bf2dbdaf7025fa31f47a1bb8431d9e12e94daeab399b1bf7be8e958f92e22b",
+    "full": "525501a9298981e536b20530ff535d6448f596628a1e9897a18244f8b36d7392",
+    "stripped": "49fd6fc610c9a88ee8826de7fd9111b1cfd866c4b4233d9166db54b004f5f7e7",
+    "dpsPerUnit": 2.184441816825862,
+    "standardError": 0.8019920078239384,
+    "identicalFights": 1
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 274651,
+    "shield": false,
+    "request": "1ce8985a19df4ed7defdbe034fb8679a0d0afb8c167645dc1df0895315886518",
+    "full": "a759a83143e460b038b95ef2a02ba29e1a69ac1da5ff3a1204f0f6b6a9eb4da7",
+    "stripped": "1bcd515d68627f215b768bd9d2503b704ca737415101334848b3c257d3aa97e7",
+    "dpsPerUnit": 0.06233173918945431,
+    "standardError": 0.06943882266059916,
+    "identicalFights": 7
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 18326,
+    "shield": false,
+    "request": "684f167008abff01350a3dcdbdb5bf6de07c44d01e7f8dc2d6e633d5338643e6",
+    "full": "dabf826687bf3425ac8db40072b1d6154a87195e58f13971318ec2f7eaa2ec77",
+    "stripped": "0691cd616e658a15b0f15a7ed246a6794136ca90e537808a53d1c80a3c7d9727",
+    "dpsPerUnit": 5.249424483653428,
+    "standardError": 0.06141120923651266,
+    "identicalFights": 0
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 276742,
+    "shield": false,
+    "request": "94e14f32338d62bd7a9a0705461f767baed6a3b3893b73e0a99d5b8af607aac8",
+    "full": "73c20b60b2a2a60e3c7fcd6e2fc84a8e9b374b8acce16af0ea855892449b6af5",
+    "stripped": "73c20b60b2a2a60e3c7fcd6e2fc84a8e9b374b8acce16af0ea855892449b6af5",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 276742,
+    "shield": true,
+    "request": "d1dbbc226f722b7b69e7e2e4434546140c6834b3809207bf7e954a286a614075",
+    "full": "260779bf27e5249df35e02b5f98e531d33dae1581a82170708d3de8d07e84176",
+    "stripped": "e453def1fabff4ce8239969f87f48346380440ccda07b888ab3e588deec971fd",
+    "dpsPerUnit": 1.7378107663007194,
+    "standardError": 0.9491665777833482,
+    "identicalFights": 2
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 274651,
+    "shield": false,
+    "request": "39b3d6d97bdbacf1e5940a0f9feb2c6211214374cd53bbad3aaff0cf4b2665c5",
+    "full": "9adc765b19aa03f30aaae71035dcf777b7a42819083f360642bc34b5ccfae7cb",
+    "stripped": "9adc765b19aa03f30aaae71035dcf777b7a42819083f360642bc34b5ccfae7cb",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  }
+]

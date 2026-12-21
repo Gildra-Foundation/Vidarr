@@ -1,0 +1,198 @@
+[
+  {
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "7d5eff6d55046f0657a45501c33c1ed1261cda15",
+    "mode": "full",
+    "slots": [
+      5
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 557.5163456906934,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Wrist",
+          "item": {
+            "id": 14629
+          },
+          "name": "Necropile Cuffs",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lady Illucia Barov",
+              "npcId": 10502,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lord Alexei Barov",
+              "npcId": 10504,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Instructor Malicia",
+              "npcId": 10505,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "The Ravenian",
+              "npcId": 10507,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lorekeeper Polkelt",
+              "npcId": 10901,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Doctor Theolen Krastinov",
+              "npcId": 11261,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 570.1833811767299,
+      "gain": 12.667035486036525,
+      "gainPerGold": null,
+      "gainStandardError": 0.8807380328584002
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "7d5eff6d55046f0657a45501c33c1ed1261cda15",
+    "mode": "full",
+    "slots": [
+      5
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 528.6078349215535,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Wrist",
+          "item": {
+            "id": 14629
+          },
+          "name": "Necropile Cuffs",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lady Illucia Barov",
+              "npcId": 10502,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lord Alexei Barov",
+              "npcId": 10504,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Instructor Malicia",
+              "npcId": 10505,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "The Ravenian",
+              "npcId": 10507,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lorekeeper Polkelt",
+              "npcId": 10901,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Doctor Theolen Krastinov",
+              "npcId": 11261,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 545.1350176708688,
+      "gain": 16.52718274931533,
+      "gainPerGold": null,
+      "gainStandardError": 0.999554827852064
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  }
+]

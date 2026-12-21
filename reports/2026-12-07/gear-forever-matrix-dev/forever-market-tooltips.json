@@ -1,0 +1,202 @@
+{
+  "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+  "marketUpdated": "Wed, 9 Dec 2026 16:19:16 GMT",
+  "tooltips": [
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 11998,
+        "randomSuffix": 12720
+      },
+      "expected": "Jet Loop of the Owl",
+      "icon": 133343,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 11998,
+        "randomSuffix": 12720
+      },
+      "expected": "Jet Loop of the Owl",
+      "icon": 133343,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 11998,
+        "randomSuffix": 12720
+      },
+      "expected": "Jet Loop of the Owl",
+      "icon": 133343,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "dps",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "dps",
+      "index": 1,
+      "item": {
+        "id": 22433
+      },
+      "expected": "Don Mauricio's Band of Domination",
+      "icon": 133358,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "value",
+      "index": 0,
+      "item": {
+        "id": 14629
+      },
+      "expected": "Necropile Cuffs",
+      "icon": 132606,
+      "fits": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "key": "value",
+      "index": 1,
+      "item": {
+        "id": 11998,
+        "randomSuffix": 12720
+      },
+      "expected": "Jet Loop of the Owl",
+      "icon": 133343,
+      "fits": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "scope": "45 archived single-ring purchases from the first two 750-iteration packets of the full bare Eversong request. Both iteration settings rechecked against individual native SimC as well as the original 25+20 profileset layout. Per-iteration damage is reconstructed for candidates sharing the representative event history. This sample is not an admission proof for independent fights.",
+  "settings": {
+    "100-31459": {
+      "originalBatches": [
+        25,
+        20
+      ],
+      "groupsSharingEventTrace": [
+        19,
+        5,
+        2,
+        2,
+        2
+      ],
+      "standaloneNativeReceipts": 15,
+      "fullTrajectories": 20,
+      "scoredReceipts": 45,
+      "distinctMeanDps": 36,
+      "rankingAndExactTiesMatched": true,
+      "highestIndependentDps": 174959.88650842433,
+      "wornBaseline": [
+        180478.89036971674,
+        656.5183830515474
+      ],
+      "maxAbsoluteDpsAndStandardError": [
+        4.0745362639427185e-10,
+        6.480149750132114e-12
+      ],
+      "seconds": {
+        "batch": [
+          13.568635386880487,
+          11.62224608566612
+        ],
+        "mixed": [
+          7.119451116304845,
+          7.499467152170837
+        ]
+      },
+      "additionalCpuMeasuredRun": {
+        "batch": {
+          "wallSeconds": 16.04768463410437,
+          "userPlusSystemSeconds": 25.936011999999998
+        },
+        "mixed": {
+          "wallSeconds": 11.585115778259933,
+          "userPlusSystemSeconds": 17.39572
+        }
+      }
+    },
+    "750-4862137": {
+      "originalBatches": [
+        25,
+        20
+      ],
+      "groupsSharingEventTrace": [
+        19,
+        5,
+        2,
+        2,
+        2
+      ],
+      "standaloneNativeReceipts": 15,
+      "fullTrajectories": 20,
+      "scoredReceipts": 45,
+      "distinctMeanDps": 36,
+      "rankingAndExactTiesMatched": true,
+      "highestIndependentDps": 174760.45503736194,
+      "wornBaseline": [
+        180373.08095612383,
+        237.10109708865798
+      ],
+      "maxAbsoluteDpsAndStandardError": [
+        4.3655745685100555e-10,
+        1.6484591469634324e-12
+      ],
+      "seconds": {
+        "batch": [
+          85.28981074877083,
+          232.0638048411347
+        ],
+        "mixed": [
+          52.37241925531998,
+          101.6682405420579
+        ]
+      }
+    }
+  },
+  "negativeControl": {
+    "archivedNativeAPL": {
+      "actual": [
+        [
+          173007.01773240662,
+          590.8752757879467
+        ],
+        [
+          166812.6231178233,
+          569.7525350659243
+        ]
+      ],
+      "proposed": [
+        [
+          173007.01773240682,
+          590.8752757879511
+        ],
+        [
+          166812.623117823,
+          569.7525350659256
+        ]
+      ],
+      "delta": -2.9103830456733704e-10
+    },
+    "explicitEquippedPredicate": {
+      "actual": [
+        [
+          28475.23309868679,
+          256.7248581868023
+        ],
+        [
+          11011.70482422424,
+          174.1974621745625
+        ]
+      ],
+      "proposed": [
+        [
+          28475.233098686796,
+          256.7248581868023
+        ],
+        [
+          27745.58427508373,
+          249.40133526730878
+        ]
+      ],
+      "delta": 16733.879450859487
+    }
+  },
+  "timing": "Two CPU affinities per arm, same settings. Runs alternated A/B then B/A. Other local work and SMT siblings shared the machine. Native-only sample wall times exclude the web pipeline and must not be extrapolated to the market.",
+  "productionEnabled": false
+}

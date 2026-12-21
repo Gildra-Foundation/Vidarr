@@ -1,0 +1,217 @@
+{
+  "11826": {
+    "castTimeMs": 0,
+    "durationMs": 3000,
+    "effects": [
+      {
+        "aura": "A_DUMMY",
+        "base": 1,
+        "baseLevel": 60,
+        "cap": 0,
+        "index": 0,
+        "max60": 1,
+        "mean60": 1,
+        "min60": 1,
+        "misc": 0,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_APPLY_AURA"
+      },
+      {
+        "aura": "A_NONE",
+        "base": 1,
+        "baseLevel": 60,
+        "cap": 0,
+        "index": 1,
+        "max60": 1,
+        "mean60": 1,
+        "min60": 1,
+        "misc": 0,
+        "periodMs": 0,
+        "trigger": 11841,
+        "type": "E_TRIGGER_SPELL"
+      }
+    ],
+    "refs": [
+      11828,
+      11841
+    ]
+  },
+  "11828": {
+    "castTimeMs": 0,
+    "durationMs": 0,
+    "effects": [
+      {
+        "aura": "A_NONE",
+        "base": 162,
+        "baseLevel": 0,
+        "cap": 37,
+        "index": 0,
+        "max60": 209,
+        "mean60": 199,
+        "min60": 189,
+        "misc": 0,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_SCHOOL_DAMAGE"
+      }
+    ],
+    "refs": null
+  },
+  "11841": {
+    "castTimeMs": 0,
+    "durationMs": 300000,
+    "effects": [
+      {
+        "aura": "A_DAMAGE_SHIELD",
+        "base": 5,
+        "baseLevel": 0,
+        "cap": 0,
+        "index": 0,
+        "max60": 5,
+        "mean60": 5,
+        "min60": 5,
+        "misc": 0,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_APPLY_AURA"
+      }
+    ],
+    "refs": null
+  },
+  "17447": {
+    "castTimeMs": 0,
+    "durationMs": 10000,
+    "effects": [
+      {
+        "aura": "A_PERIODIC_ENERGIZE",
+        "base": 79,
+        "baseLevel": 0,
+        "cap": 0,
+        "index": 0,
+        "max60": 99,
+        "mean60": 79,
+        "min60": 59,
+        "misc": 0,
+        "periodMs": 1000,
+        "trigger": 0,
+        "type": "E_APPLY_AURA"
+      },
+      {
+        "aura": "A_PERIODIC_DAMAGE",
+        "base": 79,
+        "baseLevel": 0,
+        "cap": 0,
+        "index": 1,
+        "max60": 99,
+        "mean60": 79,
+        "min60": 59,
+        "misc": 0,
+        "periodMs": 1000,
+        "trigger": 0,
+        "type": "E_APPLY_AURA"
+      }
+    ],
+    "refs": null
+  },
+  "17490": {
+    "castTimeMs": 0,
+    "durationMs": 60000,
+    "effects": [
+      {
+        "aura": "A_NONE",
+        "base": 1,
+        "baseLevel": 0,
+        "cap": 60,
+        "index": 0,
+        "max60": 1,
+        "mean60": 1,
+        "min60": 1,
+        "misc": 11200,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_SUMMON"
+      }
+    ],
+    "refs": null
+  },
+  "17501": {
+    "castTimeMs": 1000,
+    "durationMs": 0,
+    "effects": [
+      {
+        "aura": "A_NONE",
+        "base": 112,
+        "baseLevel": 0,
+        "cap": 0,
+        "index": 0,
+        "max60": 139,
+        "mean60": 112,
+        "min60": 85,
+        "misc": 0,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_SCHOOL_DAMAGE"
+      }
+    ],
+    "refs": null
+  },
+  "6251": {
+    "castTimeMs": 0,
+    "durationMs": 10000,
+    "effects": [
+      {
+        "aura": "A_NONE",
+        "base": 1,
+        "baseLevel": 0,
+        "cap": 60,
+        "index": 0,
+        "max60": 1,
+        "mean60": 1,
+        "min60": 1,
+        "misc": 11199,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_SUMMON"
+      },
+      {
+        "aura": "A_NONE",
+        "base": 2,
+        "baseLevel": 0,
+        "cap": 60,
+        "index": 1,
+        "max60": 2,
+        "mean60": 2,
+        "min60": 2,
+        "misc": 0,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_NONE"
+      }
+    ],
+    "refs": [
+      17501
+    ]
+  },
+  "9515": {
+    "castTimeMs": 0,
+    "durationMs": 180000,
+    "effects": [
+      {
+        "aura": "A_NONE",
+        "base": 1,
+        "baseLevel": 0,
+        "cap": 60,
+        "index": 0,
+        "max60": 1,
+        "mean60": 1,
+        "min60": 1,
+        "misc": 6867,
+        "periodMs": 0,
+        "trigger": 0,
+        "type": "E_SUMMON"
+      }
+    ],
+    "refs": null
+  }
+}

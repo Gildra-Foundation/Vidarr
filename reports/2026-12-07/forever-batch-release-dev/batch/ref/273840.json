@@ -1,0 +1,27 @@
+{
+  "id": 273840,
+  "spec": "mage-fire",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "request": "7e90d320e3edf5cdd7283f534d8dda1454c0a5eeda1f1b9e3407b9c979667598",
+  "sources": [
+    [
+      "blackfathom-deeps",
+      6243
+    ]
+  ],
+  "effects": [
+    1292675
+  ],
+  "samples": 750,
+  "primary": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "stripped": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "primaryDps": 580.6565158007173,
+  "hits": 57769,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

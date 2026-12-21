@@ -1,0 +1,386 @@
+{
+  "scope": "Saved Eversong 18 November, two purchased rings with one prismatic socket each, four actual stocked gem IDs, two originally empty ring slots to force a purchase. No additional cross-date item references. Only these lots and gems were offered. Price and eligibility parity checked for every native finalist. Each run used two pinned cores.",
+  "runs": {
+    "refgem1": {
+      "ms": 61357.474491,
+      "nativeFights": 76,
+      "workerCpuSeconds": 73.285074,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130218,
+              2
+            ]
+          ],
+          "copper": 4039600,
+          "mean": 169389.4163633577,
+          "error": 218.50165006128836,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [
+            [
+              130218,
+              1
+            ]
+          ],
+          "copper": 2019800,
+          "mean": 164715.6135165593,
+          "error": 212.7104607342965,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 26424.816286,
+      "peakActiveFinalistRequests": 2
+    },
+    "trialgem1": {
+      "ms": 39800.831561,
+      "nativeFights": 64,
+      "workerCpuSeconds": 45.366157,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130218,
+              2
+            ]
+          ],
+          "copper": 4039600,
+          "mean": 169389.4163633577,
+          "error": 218.50165006128836,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [
+            [
+              130218,
+              1
+            ]
+          ],
+          "copper": 2019800,
+          "mean": 164715.6135165593,
+          "error": 212.7104607342965,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 8239.984838999997,
+      "peakActiveFinalistRequests": 2
+    },
+    "trialgem2": {
+      "ms": 25091.959080999997,
+      "nativeFights": 64,
+      "workerCpuSeconds": 38.905412000000005,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130218,
+              2
+            ]
+          ],
+          "copper": 4039600,
+          "mean": 169389.4163633577,
+          "error": 218.50165006128836,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [
+            [
+              130218,
+              1
+            ]
+          ],
+          "copper": 2019800,
+          "mean": 164715.6135165593,
+          "error": 212.7104607342965,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 8804.522814,
+      "peakActiveFinalistRequests": 2
+    },
+    "refgem2": {
+      "ms": 31394.065449,
+      "nativeFights": 76,
+      "workerCpuSeconds": 50.06857800000001,
+      "domains": null,
+      "winners": [
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130218,
+              2
+            ]
+          ],
+          "copper": 4039600,
+          "mean": 169389.4163633577,
+          "error": 218.50165006128836,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938
+          ],
+          "consumables": [
+            [
+              130218,
+              1
+            ]
+          ],
+          "copper": 2019800,
+          "mean": 164715.6135165593,
+          "error": 212.7104607342965,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1206324938,
+            1208295473
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        },
+        {
+          "lots": [
+            1208295473,
+            1206324938
+          ],
+          "consumables": [
+            [
+              130216,
+              2
+            ]
+          ],
+          "copper": 4071200,
+          "mean": 169888.31857380862,
+          "error": 206.36423200944068,
+          "baseline": 157544.75483217876,
+          "iterations": 750
+        }
+      ],
+      "finalistSpanMs": 9118.586847000002,
+      "peakActiveFinalistRequests": 2
+    }
+  },
+  "nativeFinalistRechecks": [
+    {
+      "label": "trialgem2",
+      "seed": 31459,
+      "mean": 164715.6135165593,
+      "error": 212.7104607342965,
+      "source": "28bc8098c8e5ae51ff01419c735a955b66511a271cd8b12e224ae26e77f13f63"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 4862137,
+      "mean": 164818.56164078094,
+      "error": 216.8345937616754,
+      "source": "28bc8098c8e5ae51ff01419c735a955b66511a271cd8b12e224ae26e77f13f63"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 31459,
+      "mean": 169888.31857380862,
+      "error": 206.36423200944068,
+      "source": "e530e21d6d2f087038cf4e6da2503e57064636591b7d7402b5721e3d303b7846"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 4862137,
+      "mean": 169456.46634054487,
+      "error": 218.61457808832785,
+      "source": "e530e21d6d2f087038cf4e6da2503e57064636591b7d7402b5721e3d303b7846"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 31459,
+      "mean": 157544.75483217876,
+      "error": 206.80873618578957,
+      "source": "c42f9d3f10c49a4f6f799bccbc11a0de1084eff1aaa7768db310df957e1b39a1"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 4862137,
+      "mean": 157387.24398567207,
+      "error": 203.41910988037964,
+      "source": "c42f9d3f10c49a4f6f799bccbc11a0de1084eff1aaa7768db310df957e1b39a1"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 31459,
+      "mean": 169389.4163633577,
+      "error": 218.50165006128836,
+      "source": "1dc4e9a54807fb05c42c3253cc454ccc1805acb697a2b6a261525ef15c7603ed"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 4862137,
+      "mean": 169496.70229908015,
+      "error": 222.70793355981394,
+      "source": "1dc4e9a54807fb05c42c3253cc454ccc1805acb697a2b6a261525ef15c7603ed"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 31459,
+      "mean": 169888.31857380862,
+      "error": 206.36423200944068,
+      "source": "fe83317da87a83b18b38c2b63baa91d0a82a6741a991d3a5e4297aab43d1d816"
+    },
+    {
+      "label": "trialgem2",
+      "seed": 4862137,
+      "mean": 169456.46634054487,
+      "error": 218.61457808832785,
+      "source": "fe83317da87a83b18b38c2b63baa91d0a82a6741a991d3a5e4297aab43d1d816"
+    }
+  ],
+  "fullMarket": {}
+}

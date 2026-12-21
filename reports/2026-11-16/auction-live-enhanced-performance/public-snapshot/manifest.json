@@ -1,0 +1,50 @@
+{
+  "equipment": {
+    "bytesGzip": 3757,
+    "mode": "equipment",
+    "status": 200,
+    "source": "Thu, 1 Oct 2026 18:46:51 GMT",
+    "ttfbMs": 133.06284500000004,
+    "ms": 184.260136,
+    "capturedAt": "2026-11-18T21:58:22.680Z"
+  },
+  "auctions": {
+    "bytesGzip": 477996,
+    "mode": "auctions",
+    "status": 200,
+    "source": "Wed, 18 Nov 2026 21:23:38 GMT",
+    "ttfbMs": 95.68468100000001,
+    "ms": 347.308112,
+    "capturedAt": "2026-11-18T21:58:22.725Z",
+    "auctions": 21221
+  },
+  "commodities": {
+    "bytesGzip": 3189615,
+    "mode": "commodities",
+    "status": 200,
+    "source": "Wed, 18 Nov 2026 21:23:38 GMT",
+    "ttfbMs": 114.15942899999999,
+    "ms": 824.489327,
+    "capturedAt": "2026-11-18T21:58:23.248Z",
+    "auctions": 227799
+  },
+  "profile": "[redacted]",
+  "stats": {
+    "bytesGzip": 816,
+    "mode": "stats",
+    "status": 200,
+    "source": "Thu, 1 Oct 2026 18:46:51 GMT",
+    "ttfbMs": 155.63429499999995,
+    "ms": 208.415116,
+    "capturedAt": "2026-11-18T21:58:22.694Z"
+  },
+  "specializations": {
+    "bytesGzip": 7577,
+    "mode": "specializations",
+    "status": 200,
+    "source": "Thu, 1 Oct 2026 18:46:51 GMT",
+    "ttfbMs": 118.04461599999996,
+    "ms": 222.14674599999995,
+    "capturedAt": "2026-11-18T21:58:22.628Z"
+  }
+}

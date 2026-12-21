@@ -1,0 +1,1252 @@
+{
+  "scope": "Cold local production HTTP routes, native SimC and Go worker, site revision polling and client quick-run policy. Two pinned CPUs, 10000 gold. Nov 18 synchronized realm and commodity archive; Nov 19 restored auction and character of the previous 500-build study. Each row starts an independent job. External archive HTTP replies are replayed locally. Timings exclude live network, player browser and queue.",
+  "groups": {
+    "nov19": {
+      "runs": [
+        {
+          "label": "batch-nov19-A1-equipment",
+          "seconds": 16.78125869,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109029971.8784,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 24
+          },
+          "requests": {
+            "auction-candidate": 16
+          },
+          "iterations": 2400,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov19-A2-equipment",
+          "seconds": 20.538694832,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030480.4268,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 24
+          },
+          "requests": {
+            "auction-candidate": 16
+          },
+          "iterations": 2400,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov19-A3-equipment",
+          "seconds": 14.734900047000004,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030039.8855,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 24
+          },
+          "requests": {
+            "auction-candidate": 16
+          },
+          "iterations": 2400,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov19-B1-equipment",
+          "seconds": 15.256339741,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109029947.1187,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov19-B2-equipment",
+          "seconds": 18.0262524,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109031319.3452,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov19-B3-equipment",
+          "seconds": 12.780037401000001,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030312.2527,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        }
+      ],
+      "A": 16.78125869,
+      "B": 15.256339741,
+      "dpsIdentical": true,
+      "valueIdentical": true
+    },
+    "nov18": {
+      "runs": [
+        {
+          "label": "batch-nov18-A1-equipment",
+          "seconds": 14.012061434000001,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112064.2063,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 13
+          },
+          "requests": {
+            "auction-candidate": 12
+          },
+          "iterations": 1300,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov18-A2-equipment",
+          "seconds": 16.723633706,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112059.3289,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 13
+          },
+          "requests": {
+            "auction-candidate": 12
+          },
+          "iterations": 1300,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov18-A3-equipment",
+          "seconds": 19.645773185,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112110.9165,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 13
+          },
+          "requests": {
+            "auction-candidate": 12
+          },
+          "iterations": 1300,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov18-B1-equipment",
+          "seconds": 9.325473251,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112061.7192,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 7,
+            "auction-quick-32": 6
+          },
+          "requests": {
+            "auction-candidate": 6,
+            "auction-quick-32": 3
+          },
+          "iterations": 892,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov18-B2-equipment",
+          "seconds": 10.59472801,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112627.7263,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 7,
+            "auction-quick-32": 6
+          },
+          "requests": {
+            "auction-candidate": 6,
+            "auction-quick-32": 3
+          },
+          "iterations": 892,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-nov18-B3-equipment",
+          "seconds": 13.249586719,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112704.0764,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 7,
+            "auction-quick-32": 6
+          },
+          "requests": {
+            "auction-candidate": 6,
+            "auction-quick-32": 3
+          },
+          "iterations": 892,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        }
+      ],
+      "A": 16.723633706,
+      "B": 10.59472801,
+      "dpsIdentical": true,
+      "valueIdentical": true
+    },
+    "weapons": {
+      "runs": [
+        {
+          "label": "batch-weapons-A1-equipment",
+          "seconds": 16.206146405,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030059.7734,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 11,
+          "eligibleOptions": 206,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 25
+          },
+          "requests": {
+            "auction-candidate": 17
+          },
+          "iterations": 2500,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-weapons-A2-equipment",
+          "seconds": 19.227235955,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030736.177,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 11,
+          "eligibleOptions": 206,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 25
+          },
+          "requests": {
+            "auction-candidate": 17
+          },
+          "iterations": 2500,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-weapons-A3-equipment",
+          "seconds": 15.269992049999999,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030172.8953,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 11,
+          "eligibleOptions": 206,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 25
+          },
+          "requests": {
+            "auction-candidate": 17
+          },
+          "iterations": 2500,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-weapons-B1-equipment",
+          "seconds": 12.977117712,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030171.1907,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 11,
+          "eligibleOptions": 206,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-weapons-B2-equipment",
+          "seconds": 15.144172282,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030919.192,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 11,
+          "eligibleOptions": 206,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-weapons-B3-equipment",
+          "seconds": 11.162379877,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030466.5337,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 11,
+          "eligibleOptions": 206,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        }
+      ],
+      "A": 16.206146405,
+      "B": 12.977117712,
+      "dpsIdentical": true,
+      "valueIdentical": true
+    },
+    "witness": {
+      "runs": [
+        {
+          "label": "batch-witness-A1-equipment",
+          "seconds": 9.199422689999999,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030020.5842,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 9,
+          "eligibleOptions": 20,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 27
+          },
+          "requests": {
+            "auction-candidate": 17
+          },
+          "iterations": 2700,
+          "dps": {
+            "spentCopper": 76427300,
+            "purchases": [
+              {
+                "lot": 1208823187,
+                "slot": "BACK",
+                "variant": "auction:4492c7a633dc16cc012254ebcdbd080f"
+              },
+              {
+                "lot": 1208229904,
+                "slot": "CHEST",
+                "variant": "auction:9a37b904172cf25a84c667523cfc3238"
+              },
+              {
+                "lot": 1208091350,
+                "slot": "FEET",
+                "variant": "auction:70923860fece4fc2c4587c15e91567f0"
+              },
+              {
+                "lot": 1205881480,
+                "slot": "FINGER_1",
+                "variant": "auction:9ee0c83becebdea244f13a156322e70e"
+              },
+              {
+                "lot": 1209402856,
+                "slot": "HEAD",
+                "variant": "auction:2bfce6d9d3559092ed9c46d33ccbe85b"
+              },
+              {
+                "lot": 1209402891,
+                "slot": "LEGS",
+                "variant": "auction:9a36d27768f63de25ba0bea0865d240b"
+              },
+              {
+                "lot": 1209265475,
+                "slot": "MAIN_HAND",
+                "variant": "auction:4db9f57fa6ac5580e61bfc337cfa1b4d"
+              },
+              {
+                "lot": 1209402941,
+                "slot": "SHOULDER",
+                "variant": "auction:ad5c2c85a78f4e752fd6d02ca6d03dfe"
+              },
+              {
+                "lot": 1208160565,
+                "slot": "WRIST",
+                "variant": "auction:086ee82324a8fb641f038feb96c3c2ed"
+              }
+            ],
+            "comparison": {
+              "baselineDps": 20123.453199082265,
+              "candidateDps": 108260.98077638209,
+              "deltaDps": 88137.52757729983,
+              "deltaPercent": 437.9841109045805,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 694,
+                "marginPercent": 3.4464479809135473,
+                "significant": true
+              }
+            }
+          },
+          "value": {
+            "spentCopper": 636900,
+            "purchases": [
+              {
+                "lot": 1209265475,
+                "slot": "MAIN_HAND",
+                "variant": "auction:4db9f57fa6ac5580e61bfc337cfa1b4d"
+              }
+            ],
+            "comparison": {
+              "baselineDps": 20123.453199082265,
+              "candidateDps": 101392.17597382196,
+              "deltaDps": 81268.7227747397,
+              "deltaPercent": 403.85078033449037,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 691,
+                "marginPercent": 3.4336467697571127,
+                "significant": true
+              }
+            }
+          },
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "batch-witness-B1-equipment",
+          "seconds": 8.142050023,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030328.6792,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 9,
+          "eligibleOptions": 20,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 27,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 12,
+            "auction-quick-32": 3
+          },
+          "iterations": 2956,
+          "dps": {
+            "spentCopper": 76427300,
+            "purchases": [
+              {
+                "lot": 1208823187,
+                "slot": "BACK",
+                "variant": "auction:4492c7a633dc16cc012254ebcdbd080f"
+              },
+              {
+                "lot": 1208229904,
+                "slot": "CHEST",
+                "variant": "auction:9a37b904172cf25a84c667523cfc3238"
+              },
+              {
+                "lot": 1208091350,
+                "slot": "FEET",
+                "variant": "auction:70923860fece4fc2c4587c15e91567f0"
+              },
+              {
+                "lot": 1205881480,
+                "slot": "FINGER_1",
+                "variant": "auction:9ee0c83becebdea244f13a156322e70e"
+              },
+              {
+                "lot": 1209402856,
+                "slot": "HEAD",
+                "variant": "auction:2bfce6d9d3559092ed9c46d33ccbe85b"
+              },
+              {
+                "lot": 1209402891,
+                "slot": "LEGS",
+                "variant": "auction:9a36d27768f63de25ba0bea0865d240b"
+              },
+              {
+                "lot": 1209265475,
+                "slot": "MAIN_HAND",
+                "variant": "auction:4db9f57fa6ac5580e61bfc337cfa1b4d"
+              },
+              {
+                "lot": 1209402941,
+                "slot": "SHOULDER",
+                "variant": "auction:ad5c2c85a78f4e752fd6d02ca6d03dfe"
+              },
+              {
+                "lot": 1208160565,
+                "slot": "WRIST",
+                "variant": "auction:086ee82324a8fb641f038feb96c3c2ed"
+              }
+            ],
+            "comparison": {
+              "baselineDps": 20123.453199082265,
+              "candidateDps": 108260.98077638209,
+              "deltaDps": 88137.52757729983,
+              "deltaPercent": 437.9841109045805,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 694,
+                "marginPercent": 3.4464479809135473,
+                "significant": true
+              }
+            }
+          },
+          "value": {
+            "spentCopper": 636900,
+            "purchases": [
+              {
+                "lot": 1209265475,
+                "slot": "MAIN_HAND",
+                "variant": "auction:4db9f57fa6ac5580e61bfc337cfa1b4d"
+              }
+            ],
+            "comparison": {
+              "baselineDps": 20123.453199082265,
+              "candidateDps": 101392.17597382196,
+              "deltaDps": 81268.7227747397,
+              "deltaPercent": 403.85078033449037,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 691,
+                "marginPercent": 3.4336467697571127,
+                "significant": true
+              }
+            }
+          },
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        }
+      ],
+      "A": 9.199422689999999,
+      "B": 8.142050023,
+      "dpsIdentical": true,
+      "valueIdentical": true,
+      "scope": "Restricted positive control: 16 actual lots from previously measured Eversong configurations. Both confirmed receipt lists, costs and DPS comparisons checked; not an unrestricted-market timing."
+    }
+  },
+  "isolate32FromBatching": {
+    "nov19": {
+      "runs": [
+        {
+          "label": "isolated-nov19-P1-equipment",
+          "seconds": 11.82977204,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030169.6096,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 24
+          },
+          "requests": {
+            "auction-candidate": 12
+          },
+          "iterations": 2400,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov19-P2-equipment",
+          "seconds": 11.84723705,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109029861.665,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 24
+          },
+          "requests": {
+            "auction-candidate": 12
+          },
+          "iterations": 2400,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov19-P3-equipment",
+          "seconds": 11.395289795,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109029926.302,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 24
+          },
+          "requests": {
+            "auction-candidate": 12
+          },
+          "iterations": 2400,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov19-T1-equipment",
+          "seconds": 13.121831419,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030155.016,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov19-T2-equipment",
+          "seconds": 12.787563611,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030888.8599,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov19-T3-equipment",
+          "seconds": 12.786892417,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795109030030.6365,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 258,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 20,
+            "auction-quick-32": 8
+          },
+          "requests": {
+            "auction-candidate": 11,
+            "auction-quick-32": 3
+          },
+          "iterations": 2256,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        }
+      ],
+      "mode": "P uses the updated batch policy without pilots, T includes 32-iteration screening.",
+      "P": 11.82977204,
+      "T": 12.787563611
+    },
+    "nov18": {
+      "runs": [
+        {
+          "label": "isolated-nov18-P1-equipment",
+          "seconds": 11.846157039000001,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112206.8572,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 13
+          },
+          "requests": {
+            "auction-candidate": 10
+          },
+          "iterations": 1300,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov18-P2-equipment",
+          "seconds": 12.00831588,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039111985.359,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 13
+          },
+          "requests": {
+            "auction-candidate": 10
+          },
+          "iterations": 1300,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov18-P3-equipment",
+          "seconds": 10.492070147999998,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039111939.9465,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 13
+          },
+          "requests": {
+            "auction-candidate": 10
+          },
+          "iterations": 1300,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov18-T1-equipment",
+          "seconds": 11.154974786999999,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112328.2976,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 7,
+            "auction-quick-32": 6
+          },
+          "requests": {
+            "auction-candidate": 6,
+            "auction-quick-32": 3
+          },
+          "iterations": 892,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov18-T2-equipment",
+          "seconds": 11.987435199,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112502.9531,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 7,
+            "auction-quick-32": 6
+          },
+          "requests": {
+            "auction-candidate": 6,
+            "auction-quick-32": 3
+          },
+          "iterations": 892,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        },
+        {
+          "label": "isolated-nov18-T3-equipment",
+          "seconds": 10.358460156000001,
+          "posts": 4,
+          "status": "completed",
+          "error": null,
+          "phase": {
+            "kind": "quick",
+            "phase": "done",
+            "startedAt": 1795039112401.6492,
+            "searchTurns": 3,
+            "assemblyTurns": 1,
+            "lastCompletedJobId": "[redacted]"
+          },
+          "checked": 8,
+          "eligibleOptions": 78,
+          "complete": false,
+          "profiles": {
+            "auction-candidate": 7,
+            "auction-quick-32": 6
+          },
+          "requests": {
+            "auction-candidate": 6,
+            "auction-quick-32": 3
+          },
+          "iterations": 892,
+          "dps": null,
+          "value": null,
+          "initialResult": "assembly",
+          "market": null,
+          "enhancementsComplete": null
+        }
+      ],
+      "mode": "P uses the updated batch policy without pilots, T includes 32-iteration screening.",
+      "P": 11.846157039000001,
+      "T": 11.154974786999999
+    }
+  },
+  "enhanced": {
+    "label": "unchanged-enhanced",
+    "seconds": 5116.374892063,
+    "posts": 1,
+    "status": "failed",
+    "error": "market_stale",
+    "phase": {
+      "kind": "quick",
+      "phase": "search",
+      "startedAt": 1795039112417.275,
+      "searchTurns": 0,
+      "assemblyTurns": 0
+    },
+    "checked": null,
+    "eligibleOptions": 3463,
+    "complete": null,
+    "profiles": {
+      "auction-candidate": 104,
+      "auction-finalist": 2878
+    },
+    "requests": {
+      "auction-candidate": 12,
+      "auction-finalist": 690
+    },
+    "iterations": 2168900,
+    "dps": null,
+    "value": null,
+    "initialResult": "search",
+    "market": null,
+    "enhancementsComplete": null
+  },
+  "lastFullObservation": {
+    "seconds": 5103.880379753,
+    "status": "running",
+    "kind": "search",
+    "phase": "enhancements",
+    "battles": 2966,
+    "itemsScanned": 4729,
+    "itemsDetailed": 4707,
+    "matchedLots": 2237,
+    "discoveryComplete": true
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "calibration": false,
+  "samples": [
+    {
+      "calibration": false,
+      "client": "12.0.5",
+      "encounters": [
+        {
+          "difficulty": 8,
+          "durationMs": 172868,
+          "encounter": 3071,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 14105356,
+              "bySpell:120692": 110352,
+              "bySpell:1250581": 159504,
+              "bySpell:1262763": 455276,
+              "bySpell:139": 58021,
+              "bySpell:143924": 448054,
+              "bySpell:2050": 1764466,
+              "bySpell:2061": 1474826,
+              "bySpell:234946": 224810,
+              "bySpell:243241": 221883,
+              "bySpell:281265": 1315,
+              "bySpell:33110": 130363,
+              "bySpell:368276": 154040,
+              "bySpell:596": 2162367,
+              "bySpell:77489": 1222089,
+              "heals": 685,
+              "overheal": 5517990,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 3886185,
+              "SPELL_PERIODIC_DAMAGE": 595813,
+              "SWING_DAMAGE_LANDED": 3601827,
+              "hits": 129,
+              "spec": 581
+            }
+          ],
+          "success": false
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 76504,
+          "encounter": 3071,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 4380231,
+              "bySpell:120692": 114111,
+              "bySpell:1250581": 0,
+              "bySpell:1262763": 132422,
+              "bySpell:139": 116293,
+              "bySpell:143924": 187801,
+              "bySpell:2050": 102231,
+              "bySpell:2061": 414291,
+              "bySpell:234946": 82237,
+              "bySpell:243241": 159202,
+              "bySpell:281265": 1280,
+              "bySpell:33110": 52233,
+              "bySpell:368276": 57764,
+              "bySpell:596": 543513,
+              "bySpell:64844": 424883,
+              "bySpell:77489": 463857,
+              "heals": 310,
+              "overheal": 1528113,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 1385510,
+              "SPELL_PERIODIC_DAMAGE": 350796,
+              "SWING_DAMAGE_LANDED": 1995839,
+              "hits": 30,
+              "spec": 581
+            }
+          ],
+          "success": false
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 88098,
+          "encounter": 3071,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 4723642,
+              "bySpell:1262763": 138979,
+              "bySpell:139": 62276,
+              "bySpell:143924": 135493,
+              "bySpell:2061": 329209,
+              "bySpell:234946": 71740,
+              "bySpell:243241": 95726,
+              "bySpell:281265": 3006,
+              "bySpell:33110": 47465,
+              "bySpell:368276": 32266,
+              "bySpell:596": 752585,
+              "bySpell:64844": 312482,
+              "bySpell:77489": 375212,
+              "heals": 305,
+              "overheal": 2367203,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 1115125,
+              "SPELL_PERIODIC_DAMAGE": 240818,
+              "SWING_DAMAGE_LANDED": 1735905,
+              "hits": 23,
+              "spec": 581
+            }
+          ],
+          "success": false
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 150618,
+          "encounter": 3071,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 11104254,
+              "bySpell:120692": 130316,
+              "bySpell:1250581": 77943,
+              "bySpell:1262763": 694097,
+              "bySpell:139": 59253,
+              "bySpell:143924": 249384,
+              "bySpell:2050": 409088,
+              "bySpell:2061": 717090,
+              "bySpell:234946": 57858,
+              "bySpell:243241": 170986,
+              "bySpell:281265": 22050,
+              "bySpell:33110": 146255,
+              "bySpell:368276": 27642,
+              "bySpell:596": 1463275,
+              "bySpell:77489": 741536,
+              "heals": 701,
+              "overheal": 6137481,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 1108733,
+              "SPELL_PERIODIC_DAMAGE": 835452,
+              "SWING_DAMAGE_LANDED": 2478282,
+              "hits": 51,
+              "spec": 581
+            }
+          ],
+          "success": true
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 121215,
+          "encounter": 3072,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 11133826,
+              "bySpell:120692": 107933,
+              "bySpell:1250581": 160370,
+              "bySpell:1262763": 265687,
+              "bySpell:139": 58062,
+              "bySpell:143924": 395415,
+              "bySpell:19236": 125225,
+              "bySpell:2050": 322744,
+              "bySpell:2061": 971309,
+              "bySpell:234946": 206106,
+              "bySpell:243241": 148969,
+              "bySpell:281265": 4272,
+              "bySpell:33110": 93285,
+              "bySpell:368276": 116063,
+              "bySpell:596": 1665344,
+              "bySpell:6262": 95673,
+              "bySpell:64844": 285974,
+              "bySpell:77489": 813785,
+              "heals": 620,
+              "overheal": 5297610,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 764118,
+              "SWING_DAMAGE_LANDED": 1702421,
+              "hits": 50,
+              "spec": 581
+            }
+          ],
+          "success": true
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 167202,
+          "encounter": 3073,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 14080622,
+              "bySpell:120692": 109851,
+              "bySpell:1250581": 296582,
+              "bySpell:1262763": 712423,
+              "bySpell:139": 90442,
+              "bySpell:143924": 422533,
+              "bySpell:19236": 125225,
+              "bySpell:2050": 460433,
+              "bySpell:2061": 368914,
+              "bySpell:234946": 201616,
+              "bySpell:243241": 513702,
+              "bySpell:281265": 18810,
+              "bySpell:33110": 119444,
+              "bySpell:368276": 92511,
+              "bySpell:596": 2345915,
+              "bySpell:64844": 635883,
+              "bySpell:77489": 965827,
+              "heals": 873,
+              "overheal": 6600511,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 86606,
+              "SPELL_PERIODIC_DAMAGE": 863046,
+              "SWING_DAMAGE_LANDED": 2303898,
+              "hits": 58,
+              "spec": 581
+            }
+          ],
+          "success": true
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 142557,
+          "encounter": 3074,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 15803581,
+              "bySpell:120692": 247868,
+              "bySpell:1250581": 161985,
+              "bySpell:1262763": 838874,
+              "bySpell:139": 30032,
+              "bySpell:143924": 285298,
+              "bySpell:2050": 807256,
+              "bySpell:2061": 1286096,
+              "bySpell:234946": 333738,
+              "bySpell:243241": 397079,
+              "bySpell:281265": 1385,
+              "bySpell:33110": 136710,
+              "bySpell:368276": 148255,
+              "bySpell:596": 2901708,
+              "bySpell:64844": 217487,
+              "bySpell:77489": 1444140,
+              "heals": 851,
+              "overheal": 6565670,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 3594904,
+              "SPELL_PERIODIC_DAMAGE": 821706,
+              "hits": 90,
+              "spec": 581
+            }
+          ],
+          "success": true
+        }
+      ],
+      "format": 22,
+      "sha256": "59902d96e6a1eb0052eecb216fe8490a215b6e5958a5e96651bd85beb1c4919a",
+      "source": "https://github.com/RaiderIO/keystone.guru/blob/e15f39952a47bfc9377d78e014e4cfd6efa57192/tests/CombatLogs/mn_s1/WoWCombatLog-061126_213150_10_magisters-terrace.zip"
+    },
+    {
+      "calibration": false,
+      "client": "12.0.5",
+      "encounters": [
+        {
+          "difficulty": 8,
+          "durationMs": 191343,
+          "encounter": 1999,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 19650680,
+              "bySpell:120692": 298884,
+              "bySpell:1250581": 636978,
+              "bySpell:1262763": 969854,
+              "bySpell:139": 194138,
+              "bySpell:143924": 1065980,
+              "bySpell:2050": 1420196,
+              "bySpell:2061": 444379,
+              "bySpell:234946": 346349,
+              "bySpell:243241": 597484,
+              "bySpell:281265": 69466,
+              "bySpell:33110": 220968,
+              "bySpell:368276": 247781,
+              "bySpell:596": 4442685,
+              "bySpell:77489": 2958370,
+              "heals": 1199,
+              "overheal": 5737168,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 5704803,
+              "SPELL_PERIODIC_DAMAGE": 190502,
+              "hits": 118,
+              "spec": 581
+            }
+          ],
+          "success": true
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 118298,
+          "encounter": 2001,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 9734784,
+              "bySpell:120692": 214833,
+              "bySpell:1250581": 72784,
+              "bySpell:1262763": 480163,
+              "bySpell:139": 65810,
+              "bySpell:143924": 367092,
+              "bySpell:2050": 199355,
+              "bySpell:2061": 636114,
+              "bySpell:234946": 151015,
+              "bySpell:243241": 174718,
+              "bySpell:281265": 4637,
+              "bySpell:33110": 110220,
+              "bySpell:368276": 149315,
+              "bySpell:596": 1754898,
+              "bySpell:77489": 923865,
+              "heals": 620,
+              "overheal": 4429965,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 690914,
+              "SPELL_PERIODIC_DAMAGE": 422251,
+              "SWING_DAMAGE_LANDED": 1003545,
+              "hits": 42,
+              "spec": 581
+            }
+          ],
+          "success": true
+        },
+        {
+          "difficulty": 8,
+          "durationMs": 170041,
+          "encounter": 2000,
+          "groupSize": 5,
+          "roles": [
+            {
+              "amount": 16021322,
+              "bySpell:120692": 181904,
+              "bySpell:1250581": 421830,
+              "bySpell:1262763": 854620,
+              "bySpell:139": 171792,
+              "bySpell:143924": 868924,
+              "bySpell:2050": 1169894,
+              "bySpell:2061": 881858,
+              "bySpell:234946": 308569,
+              "bySpell:243241": 530115,
+              "bySpell:281265": 27724,
+              "bySpell:33110": 251167,
+              "bySpell:368276": 260792,
+              "bySpell:596": 2993966,
+              "bySpell:77489": 1989819,
+              "heals": 990,
+              "overheal": 5108348,
+              "spec": 257
+            },
+            {
+              "SPELL_DAMAGE": 1661674,
+              "SPELL_PERIODIC_DAMAGE": 284529,
+              "SWING_DAMAGE_LANDED": 3559552,
+              "hits": 165,
+              "spec": 581
+            }
+          ],
+          "success": true
+        }
+      ],
+      "format": 22,
+      "sha256": "b674ee0a7c10499472c8b5e16833b376b3f5fc2447f8171afed93399c45b4185",
+      "source": "https://github.com/RaiderIO/keystone.guru/blob/e15f39952a47bfc9377d78e014e4cfd6efa57192/tests/CombatLogs/mn_s1/WoWCombatLog-061126_213150_10_pit-of-saron.zip"
+    }
+  ],
+  "totals": {
+    "SPELL_DAMAGE": 19998572,
+    "SPELL_PERIODIC_DAMAGE": 4604913,
+    "SWING_DAMAGE_LANDED": 18381269,
+    "amount": 120738298,
+    "bySpell:120692": 1516052,
+    "bySpell:1250581": 1987976,
+    "bySpell:1262763": 5542395,
+    "bySpell:139": 906119,
+    "bySpell:143924": 4425974,
+    "bySpell:19236": 250450,
+    "bySpell:2050": 6655663,
+    "bySpell:2061": 7524086,
+    "bySpell:234946": 1984038,
+    "bySpell:243241": 3009864,
+    "bySpell:281265": 153945,
+    "bySpell:33110": 1308110,
+    "bySpell:368276": 1286429,
+    "bySpell:596": 21026256,
+    "bySpell:6262": 95673,
+    "bySpell:64844": 1876709,
+    "bySpell:77489": 11898500,
+    "durationMs": 1398744,
+    "encounters": 10,
+    "heals": 7154,
+    "hits": 756,
+    "overheal": 49290059,
+    "success": 7
+  }
+}

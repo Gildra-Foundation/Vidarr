@@ -1,0 +1,78 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "a9a823f7e584ba9d665037b1bbdecaf25a14b65e",
+  "mode": "full",
+  "slots": [
+    2
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 320.1519570952449,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Shoulder",
+        "item": {
+          "id": 276741
+        },
+        "name": "Defias Enforcer's Shoulderpads",
+        "oldItem": {
+          "id": 6461
+        },
+        "oldName": "Slime-encrusted Pads",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "alcaz-prison",
+            "kind": "dungeon",
+            "zone": "Alcaz Prison",
+            "zoneId": 16620,
+            "boss": "The Questioner",
+            "npcId": 256236,
+            "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 326.4622464944511,
+    "gain": 6.310289399206226,
+    "gainPerGold": null,
+    "gainStandardError": 0.06876400624645138
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 333.3706918527144,
+    "dps": 329.32319618956154,
+    "gain": -4.0474956631528825,
+    "standardError": 0.297763196129692,
+    "changes": {
+      "shoulders": 276741
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "alcaz-prison"
+  ],
+  "domainExhausted": true
+}

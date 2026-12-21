@@ -1,0 +1,30 @@
+{
+  "equipment": [
+    {
+      "seconds": 120.124811781,
+      "firstSeconds": 2.4609782030000007,
+      "profilesRequested": 406,
+      "complete": false
+    },
+    {
+      "seconds": 120.163984449,
+      "firstSeconds": 2.085776545,
+      "profilesRequested": 405,
+      "complete": false
+    }
+  ],
+  "enhanced": [
+    {
+      "seconds": 120.00809031600001,
+      "firstSeconds": 2.657567219,
+      "profilesRequested": 313,
+      "complete": false
+    },
+    {
+      "seconds": 120.00664350999999,
+      "firstSeconds": 2.706155707,
+      "profilesRequested": 357,
+      "complete": false
+    }
+  ]
+}

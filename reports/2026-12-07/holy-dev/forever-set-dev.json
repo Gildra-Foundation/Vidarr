@@ -1,0 +1,606 @@
+[
+  {
+    "companion": null,
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "244,39 → 250,5 DPS · Δ 6,1 ± 0,15",
+        "bosses": [
+          "Леди Иллюсия Баров",
+          "Лорд Алексей Баров",
+          "Инструктор Коварница",
+          "Равениан",
+          "Сказитель Полкелт",
+          "Доктор Теолен Крастинов"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "570,18",
+            "570,18"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "244,39 → 250,5 DPS · Δ 6,1 ± 0,15",
+        "bosses": [
+          "Леди Иллюсия Баров",
+          "Лорд Алексей Баров",
+          "Инструктор Коварница",
+          "Равениан",
+          "Сказитель Полкелт",
+          "Доктор Теолен Крастинов"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "570,18",
+            "570,18"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "244.39 → 250.5 DPS · Δ 6.1 ± 0.15",
+        "bosses": [
+          "Lady Illucia Barov",
+          "Lord Alexei Barov",
+          "Instructor Malicia",
+          "The Ravenian",
+          "Lorekeeper Polkelt",
+          "Doctor Theolen Krastinov"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "570.18",
+            "570.18"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "244.39 → 250.5 DPS · Δ 6.1 ± 0.15",
+        "bosses": [
+          "Lady Illucia Barov",
+          "Lord Alexei Barov",
+          "Instructor Malicia",
+          "The Ravenian",
+          "Lorekeeper Polkelt",
+          "Doctor Theolen Krastinov"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "570.18",
+            "570.18"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      5
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 557.5163456906934,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Wrist",
+          "item": {
+            "id": 14629
+          },
+          "name": "Necropile Cuffs",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lady Illucia Barov",
+              "npcId": 10502,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lord Alexei Barov",
+              "npcId": 10504,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Instructor Malicia",
+              "npcId": 10505,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "The Ravenian",
+              "npcId": 10507,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lorekeeper Polkelt",
+              "npcId": 10901,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Doctor Theolen Krastinov",
+              "npcId": 11261,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 570.1833811767299,
+      "gain": 12.667035486036525,
+      "gainPerGold": null,
+      "gainStandardError": 0.8807380328584002
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "mage-fire",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 244.39429014132514,
+      "dps": 250.49560091940256,
+      "gain": 6.101310778077416,
+      "standardError": 0.14636943725452972,
+      "changes": {
+        "wrist": 14629
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Field Marshal's Silk Spaulders",
+            "effect": "Equip: +3 Spell Penetration"
+          },
+          {
+            "item": "Weakness Analyzer",
+            "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "wrist"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "setEffects": {
+      "bestDps": {
+        "gained": [
+          {
+            "id": 122,
+            "name": "Necropile Raiment",
+            "count": 2
+          }
+        ],
+        "lost": [],
+        "gain": 2.174249166553316,
+        "standardError": 0.532846365886157,
+        "withoutGain": 14.352933582761988,
+        "iterations": 750,
+        "controlFights": 750
+      }
+    },
+    "companion": 14626,
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Леди Иллюсия Баров",
+          "Лорд Алексей Баров",
+          "Инструктор Коварница",
+          "Равениан",
+          "Сказитель Полкелт",
+          "Доктор Теолен Крастинов"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "545,14",
+            "545,14"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +2,17 DPS",
+          "Получено · Necropile Raiment ×2",
+          "Без изменения бонусов · +14,35 DPS",
+          "Вклад бонусов уже в итоге · +2,17 ± 0,53 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Леди Иллюсия Баров",
+          "Лорд Алексей Баров",
+          "Инструктор Коварница",
+          "Равениан",
+          "Сказитель Полкелт",
+          "Доктор Теолен Крастинов"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "545,14",
+            "545,14"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · +2,17 DPS",
+          "Получено · Necropile Raiment ×2",
+          "Без изменения бонусов · +14,35 DPS",
+          "Вклад бонусов уже в итоге · +2,17 ± 0,53 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Lady Illucia Barov",
+          "Lord Alexei Barov",
+          "Instructor Malicia",
+          "The Ravenian",
+          "Lorekeeper Polkelt",
+          "Doctor Theolen Krastinov"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "545.14",
+            "545.14"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +2.17 DPS",
+          "Gained · Necropile Raiment ×2",
+          "Item change alone · +14.35 DPS",
+          "Bonus effect included in total · +2.17 ± 0.53 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Lady Illucia Barov",
+          "Lord Alexei Barov",
+          "Instructor Malicia",
+          "The Ravenian",
+          "Lorekeeper Polkelt",
+          "Doctor Theolen Krastinov"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "545.14",
+            "545.14"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · +2.17 DPS",
+          "Gained · Necropile Raiment ×2",
+          "Item change alone · +14.35 DPS",
+          "Bonus effect included in total · +2.17 ± 0.53 DPS",
+          "WoWSims · 750 fights"
+        ]
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "8d13275a3d3d043bffa7739701c384e8d2b11095",
+    "mode": "full",
+    "slots": [
+      5
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 528.6078349215535,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Wrist",
+          "item": {
+            "id": 14629
+          },
+          "name": "Necropile Cuffs",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lady Illucia Barov",
+              "npcId": 10502,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lord Alexei Barov",
+              "npcId": 10504,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Instructor Malicia",
+              "npcId": 10505,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "The Ravenian",
+              "npcId": 10507,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Lorekeeper Polkelt",
+              "npcId": 10901,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            },
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Doctor Theolen Krastinov",
+              "npcId": 11261,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 545.1350176708688,
+      "gain": 16.52718274931533,
+      "gainPerGold": null,
+      "gainStandardError": 0.999554827852064
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  }
+]

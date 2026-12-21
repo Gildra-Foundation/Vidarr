@@ -1,0 +1,27 @@
+{
+  "id": 22268,
+  "spec": "mage-fire",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "ac81bac94ec9e022f2bd4153568692e39dc9a79d4611ab17df380b86d1a8f604",
+  "request": "811025c3f3d20db622213e16f5a58da3056fdbdb662320469abe34c19be55a29",
+  "sources": [
+    [
+      "blackrock-spire",
+      10363
+    ]
+  ],
+  "effects": [
+    1318930
+  ],
+  "samples": 750,
+  "primary": "6423ea94a2737bafea6e55e8367d4a7c7486c425924faba7169e82d0b45602ac",
+  "stripped": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "primaryDps": 594.3058733425335,
+  "hits": 57769,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 13.649357541816107,
+  "standardError": 0.19510997499733754,
+  "identicalFights": 3
+}

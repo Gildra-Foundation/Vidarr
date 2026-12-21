@@ -1,0 +1,5 @@
+14ce2f87d Player Build eight additional isolated WoWSims controls for passive movement and non-damage effects
+0db20a6b1 Player Expand ForeverSims to 67 measured placements for eight additional passive items
+623e686e3 Player Check additional passive items in seven DEV searches and localized browser results
+50b18ebb1 Player Reuse the utility report checks across releases while preserving the original evidence
+2e19881ae Player Audit 67 additional Forever comparisons, separate rate sources and reject 31 evidence changes

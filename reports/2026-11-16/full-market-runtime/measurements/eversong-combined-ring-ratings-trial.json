@@ -1,0 +1,626 @@
+{
+  "scope": "Candidate proof for 3 Warrior Fury market pairs. Pinned native DBC stats and direct standalone fights with 3 equipment profiles at 750. Production does not apply this candidate rule.",
+  "identities": [
+    {
+      "enchant": 8020,
+      "gem": 115804,
+      "strongerEnchant": 8021,
+      "rating": 36,
+      "at90": [
+        22,
+        2,
+        24
+      ],
+      "equalPlayerLevels": [
+        4,
+        8,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        45,
+        53,
+        56,
+        59,
+        62,
+        64,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "gemName": "Haste Taladite",
+      "description": 0,
+      "gemColor": 14,
+      "snapshotCosts": [
+        {
+          "itemId": 244010,
+          "firstCopper": 4400,
+          "worstOf48Copper": 4500,
+          "uniqueEquipped": false,
+          "category": null
+        },
+        {
+          "itemId": 115804,
+          "firstCopper": 15000,
+          "worstOf48Copper": 15000,
+          "uniqueEquipped": false,
+          "category": null
+        },
+        {
+          "itemId": 244011,
+          "firstCopper": 55000,
+          "worstOf48Copper": 59900,
+          "uniqueEquipped": false,
+          "category": null
+        }
+      ]
+    },
+    {
+      "enchant": 8022,
+      "gem": 115807,
+      "strongerEnchant": 8023,
+      "rating": 40,
+      "at90": [
+        22,
+        2,
+        24
+      ],
+      "equalPlayerLevels": [
+        4,
+        8,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        45,
+        53,
+        56,
+        59,
+        62,
+        64,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "gemName": "Versatility Taladite",
+      "description": 0,
+      "gemColor": 14,
+      "snapshotCosts": [
+        {
+          "itemId": 244012,
+          "firstCopper": 1300,
+          "worstOf48Copper": 1400,
+          "uniqueEquipped": false,
+          "category": null
+        },
+        {
+          "itemId": 115807,
+          "firstCopper": 15000,
+          "worstOf48Copper": 290200,
+          "uniqueEquipped": false,
+          "category": null
+        },
+        {
+          "itemId": 244013,
+          "firstCopper": 40000,
+          "worstOf48Copper": 42900,
+          "uniqueEquipped": false,
+          "category": null
+        }
+      ]
+    },
+    {
+      "enchant": 7965,
+      "gem": 130218,
+      "strongerEnchant": 7968,
+      "rating": 49,
+      "at90": [
+        24,
+        3,
+        27
+      ],
+      "equalPlayerLevels": [
+        3,
+        7,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30,
+        33,
+        34,
+        39,
+        40,
+        61,
+        63,
+        65,
+        67,
+        69,
+        70,
+        72,
+        73,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "gemName": "Masterful Queen's Opal",
+      "description": 0,
+      "gemColor": 14,
+      "snapshotCosts": [
+        {
+          "itemId": 243955,
+          "firstCopper": 19800,
+          "worstOf48Copper": 19900,
+          "uniqueEquipped": false,
+          "category": null
+        },
+        {
+          "itemId": 130218,
+          "firstCopper": 19800,
+          "worstOf48Copper": 112100,
+          "uniqueEquipped": false,
+          "category": null
+        },
+        {
+          "itemId": 243958,
+          "firstCopper": 655000,
+          "worstOf48Copper": 740000,
+          "uniqueEquipped": false,
+          "category": null
+        }
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "spec": "Eversong",
+      "seed": 31459,
+      "host": {
+        "slot": "finger1",
+        "itemId": 258908,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 3321
+          }
+        ]
+      },
+      "a": 8020,
+      "gem": 115804,
+      "b": 8021,
+      "equal": true,
+      "scores": [
+        [
+          173175.75974526533,
+          218.32757333386448,
+          3238561
+        ],
+        [
+          173175.75974526533,
+          218.32757333386448,
+          3238561
+        ]
+      ]
+    },
+    {
+      "spec": "Mage_Fire",
+      "seed": 4862137,
+      "host": {
+        "slot": "finger2",
+        "itemId": 258909,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 3322
+          }
+        ]
+      },
+      "a": 8020,
+      "gem": 115804,
+      "b": 8021,
+      "equal": true,
+      "scores": [
+        [
+          227138.38686612376,
+          397.70843179765507,
+          4068310
+        ],
+        [
+          227138.38686612376,
+          397.70843179765507,
+          4068310
+        ]
+      ]
+    },
+    {
+      "spec": "Death_Knight_Frost",
+      "seed": 19791119,
+      "host": {
+        "slot": "finger1",
+        "itemId": 258908,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 3321
+          }
+        ]
+      },
+      "a": 8020,
+      "gem": 115804,
+      "b": 8021,
+      "equal": true,
+      "scores": [
+        [
+          261802.74395841765,
+          394.74978542810726,
+          3674506
+        ],
+        [
+          261802.74395841765,
+          394.74978542810726,
+          3674506
+        ]
+      ]
+    },
+    {
+      "spec": "Eversong",
+      "seed": 31459,
+      "host": {
+        "slot": "finger1",
+        "itemId": 258908,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 6157
+          }
+        ]
+      },
+      "a": 8022,
+      "gem": 115807,
+      "b": 8023,
+      "equal": true,
+      "scores": [
+        [
+          173007.09944864607,
+          218.43281043645158,
+          3238561
+        ],
+        [
+          173007.09944864607,
+          218.43281043645158,
+          3238561
+        ]
+      ]
+    },
+    {
+      "spec": "Mage_Fire",
+      "seed": 4862137,
+      "host": {
+        "slot": "finger2",
+        "itemId": 258910,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 82
+          },
+          {
+            "type": 28,
+            "value": 3085
+          }
+        ]
+      },
+      "a": 8022,
+      "gem": 115807,
+      "b": 8023,
+      "equal": true,
+      "scores": [
+        [
+          224987.35774185212,
+          428.5994701740894,
+          4035243
+        ],
+        [
+          224987.35774185212,
+          428.5994701740894,
+          4035243
+        ]
+      ]
+    },
+    {
+      "spec": "Death_Knight_Frost",
+      "seed": 19791119,
+      "host": {
+        "slot": "finger1",
+        "itemId": 258908,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 6157
+          }
+        ]
+      },
+      "a": 8022,
+      "gem": 115807,
+      "b": 8023,
+      "equal": true,
+      "scores": [
+        [
+          260119.2449322874,
+          389.11289203131463,
+          3674506
+        ],
+        [
+          260119.2449322874,
+          389.11289203131463,
+          3674506
+        ]
+      ]
+    },
+    {
+      "spec": "Eversong",
+      "seed": 31459,
+      "host": {
+        "slot": "finger1",
+        "itemId": 258909,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 5381
+          }
+        ]
+      },
+      "a": 7965,
+      "gem": 130218,
+      "b": 7968,
+      "equal": true,
+      "scores": [
+        [
+          169530.31853078768,
+          211.60081609648665,
+          3216229
+        ],
+        [
+          169530.31853078768,
+          211.60081609648665,
+          3216229
+        ]
+      ]
+    },
+    {
+      "spec": "Mage_Fire",
+      "seed": 4862137,
+      "host": {
+        "slot": "finger2",
+        "itemId": 258910,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 89
+          },
+          {
+            "type": 28,
+            "value": 5140
+          }
+        ]
+      },
+      "a": 7965,
+      "gem": 130218,
+      "b": 7968,
+      "equal": true,
+      "scores": [
+        [
+          223872.36251403054,
+          396.87778947942735,
+          4059947
+        ],
+        [
+          223872.36251403054,
+          396.87778947942735,
+          4059947
+        ]
+      ]
+    },
+    {
+      "spec": "Death_Knight_Frost",
+      "seed": 19791119,
+      "host": {
+        "slot": "finger1",
+        "itemId": 258909,
+        "bonusIds": [
+          13668,
+          13900
+        ],
+        "contextId": 133,
+        "modifiers": [
+          {
+            "type": 9,
+            "value": 90
+          },
+          {
+            "type": 28,
+            "value": 5381
+          }
+        ]
+      },
+      "a": 7965,
+      "gem": 130218,
+      "b": 7968,
+      "equal": true,
+      "scores": [
+        [
+          266383.39004625153,
+          398.29991441297057,
+          3770182
+        ],
+        [
+          266383.39004625153,
+          398.29991441297057,
+          3770182
+        ]
+      ]
+    }
+  ],
+  "candidateScope": {
+    "scope": "One 3000-gold Eversong ring in the 18 Nov snapshot, 10000 gold, level 90. Only ordinary untagged prismatic gems and direct enchants with pinned DBC player-rating operations, filtered to the archived ring axis. Equal rating vectors are a research count, not an implemented pruning rule. Native equivalence across other observers still requires an admission proof.",
+    "knownGems": 40,
+    "knownEnchants": 16,
+    "small": {
+      "pricedPairs": 55,
+      "distinctAfterGemStatsOnly": 55,
+      "statVectors": 52,
+      "multiMemberVectors": 3
+    },
+    "all": {
+      "pricedPairs": 697,
+      "distinctAfterGemStatsOnly": 306,
+      "statVectors": 271,
+      "multiMemberVectors": 251
+    }
+  }
+}

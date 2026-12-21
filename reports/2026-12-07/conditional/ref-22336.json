@@ -1,0 +1,36 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 22336,
+      "slot": "off_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "blackrock-spire",
+          16042
+        ]
+      ],
+      "creature": 3,
+      "other": 1,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "5": 9
+      },
+      "inactive": "4a9a828507c2573ef3fd2cb02aa733560a63d9afa3d7566c1d77229d63094fe0",
+      "disabled": "4a9a828507c2573ef3fd2cb02aa733560a63d9afa3d7566c1d77229d63094fe0",
+      "active": "4a9a828507c2573ef3fd2cb02aa733560a63d9afa3d7566c1d77229d63094fe0",
+      "removed": "4a9a828507c2573ef3fd2cb02aa733560a63d9afa3d7566c1d77229d63094fe0",
+      "restored": "4a9a828507c2573ef3fd2cb02aa733560a63d9afa3d7566c1d77229d63094fe0",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    }
+  ]
+}

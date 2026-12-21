@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "baselineCheckedAt": "2026-11-16T16:11:47.677Z",
+  "deployedCheckedAt": "2026-11-16T16:30:20.161Z",
+  "reportedReleaseRevision": "37f3cfbea1ea7374b9d0b8efef11e8b8cdb76e86",
+  "uiChecks": [
+    {
+      "locale": "en",
+      "width": 390,
+      "kind": "roster",
+      "changes": {}
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "kind": "direct-planner",
+      "changes": {}
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "kind": "roster",
+      "changes": {}
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "kind": "direct-planner",
+      "changes": {}
+    },
+    {
+      "locale": "ru",
+      "width": 390,
+      "kind": "roster",
+      "changes": {}
+    },
+    {
+      "locale": "ru",
+      "width": 390,
+      "kind": "direct-planner",
+      "changes": {}
+    },
+    {
+      "locale": "ru",
+      "width": 1440,
+      "kind": "roster",
+      "changes": {}
+    },
+    {
+      "locale": "ru",
+      "width": 1440,
+      "kind": "direct-planner",
+      "changes": {}
+    }
+  ],
+  "pageErrors": 0,
+  "failedGetResources": 0,
+  "blockedNonReadRequests": 0,
+  "shoppingRoute": {
+    "before": 404,
+    "after": 405,
+    "expectedAfter": 405
+  },
+  "authenticatedCalculationVerified": false,
+  "productionJobsStarted": 0
+}

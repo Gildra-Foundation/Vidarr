@@ -1,0 +1,27 @@
+{
+  "id": 274293,
+  "spec": "rogue-combat",
+  "index": 16,
+  "slot": "ranged",
+  "item": "647aec078423c3197ff528113cad75b0bf89d5992127c8d0f738778a695cfcf1",
+  "request": "71b6520e6d729ea999d5e2a46ecb54aaeda460d9d3fbba881b5cb538c64aa2e7",
+  "sources": [
+    [
+      "scarlet-monastery",
+      6487
+    ]
+  ],
+  "effects": [
+    1293714
+  ],
+  "samples": 750,
+  "primary": "2e1728bba43c8369fda20592aea9b3176e2ef04c8ddc56b35156219d8d00120c",
+  "stripped": "2e1728bba43c8369fda20592aea9b3176e2ef04c8ddc56b35156219d8d00120c",
+  "primaryDps": 334.0118822590208,
+  "hits": 189983,
+  "main": 89829,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

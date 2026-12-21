@@ -1,0 +1,265 @@
+{
+  "scope": "Diagnostic linker interposition over four exported agility accessors in the pinned native build. Captures external calls only; inlined accesses, raw attribute reads and same-translation-unit calls are outside this observation. No production pruning uses this probe.",
+  "profiles": [
+    {
+      "chestEnchant": 0,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": null,
+      "dps": 182010.70376202237,
+      "error": 692.951908472777,
+      "events": 427926,
+      "agility": 425.0
+    },
+    {
+      "chestEnchant": 7984,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": null,
+      "dps": 182010.70376202237,
+      "error": 692.951908472777,
+      "events": 427926,
+      "agility": 457.0
+    },
+    {
+      "chestEnchant": 7985,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": null,
+      "dps": 182010.70376202237,
+      "error": 692.951908472777,
+      "events": 427926,
+      "agility": 465.0
+    },
+    {
+      "chestEnchant": 0,
+      "iterations": 750,
+      "seed": 4862137,
+      "aplAgilityThreshold": null,
+      "dps": 182109.99939806288,
+      "error": 235.85761344961608,
+      "events": 3207060,
+      "agility": 425.0
+    },
+    {
+      "chestEnchant": 7984,
+      "iterations": 750,
+      "seed": 4862137,
+      "aplAgilityThreshold": null,
+      "dps": 182109.99939806288,
+      "error": 235.85761344961608,
+      "events": 3207060,
+      "agility": 457.0
+    },
+    {
+      "chestEnchant": 7985,
+      "iterations": 750,
+      "seed": 4862137,
+      "aplAgilityThreshold": null,
+      "dps": 182109.99939806288,
+      "error": 235.85761344961608,
+      "events": 3207060,
+      "agility": 465.0
+    },
+    {
+      "chestEnchant": 0,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": 441.0,
+      "dps": 10855.986413230026,
+      "error": 146.69681493127646,
+      "events": 311462,
+      "agility": 425.0
+    },
+    {
+      "chestEnchant": 7984,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": 441.0,
+      "dps": 29037.99665368552,
+      "error": 258.899065585565,
+      "events": 248574,
+      "agility": 457.0
+    },
+    {
+      "chestEnchant": 7985,
+      "iterations": 100,
+      "seed": 31459,
+      "aplAgilityThreshold": 441.0,
+      "dps": 29037.99665368552,
+      "error": 258.899065585565,
+      "events": 248574,
+      "agility": 465.0
+    }
+  ],
+  "nativeUnmodifiedComparison": "exact DPS, standard error, event counts and buffed agility in all nine profiles",
+  "archivedDefault": [
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::init_base_stats()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::init_initial_stats()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 36,
+      "caller": "item_t::total_stats() const"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::init_initial_stats()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::init_initial_stats()"
+    },
+    {
+      "probe": "playerAttribute",
+      "calls": 2,
+      "caller": "snapshot_stats_t::execute()"
+    },
+    {
+      "probe": "cachedAgility",
+      "calls": 11239,
+      "caller": "player_t::composite_melee_attack_power() const"
+    },
+    {
+      "probe": "playerAttribute",
+      "calls": 103,
+      "caller": "player_stat_cache_t::agility() const"
+    },
+    {
+      "probe": "cachedAgility",
+      "calls": 2,
+      "caller": "player_t::composite_dodge() const"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "(anonymous namespace)::print_player(std::ostream&, player_t&)"
+    },
+    {
+      "probe": "playerAttribute",
+      "calls": 2,
+      "caller": "(anonymous namespace)::print_player(std::ostream&, player_t&)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 17,
+      "caller": "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)"
+    }
+  ],
+  "agilityPredicate": [
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::init_base_stats()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::init_initial_stats()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 36,
+      "caller": "item_t::total_stats() const"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::init_initial_stats()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::init_initial_stats()"
+    },
+    {
+      "probe": "playerAttribute",
+      "calls": 2,
+      "caller": "snapshot_stats_t::execute()"
+    },
+    {
+      "probe": "cachedAgility",
+      "calls": 103,
+      "caller": "player_t::composite_melee_attack_power() const"
+    },
+    {
+      "probe": "playerAttribute",
+      "calls": 103,
+      "caller": "player_stat_cache_t::agility() const"
+    },
+    {
+      "probe": "cachedAgility",
+      "calls": 2,
+      "caller": "player_t::composite_dodge() const"
+    },
+    {
+      "probe": "cachedAttribute",
+      "calls": 3992,
+      "caller": "expression::(anonymous namespace)::right_reduced_t<std::greater, double>::evaluate()"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 2,
+      "caller": "(anonymous namespace)::print_player(std::ostream&, player_t&)"
+    },
+    {
+      "probe": "playerAttribute",
+      "calls": 2,
+      "caller": "(anonymous namespace)::print_player(std::ostream&, player_t&)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 1,
+      "caller": "player_t::create_profile[abi:cxx11](save_e)"
+    },
+    {
+      "probe": "gearStat",
+      "calls": 17,
+      "caller": "(anonymous namespace)::gear_to_json(js::JsonOutput, player_t const&, slot_e)"
+    }
+  ]
+}

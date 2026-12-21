@@ -1,0 +1,65 @@
+{
+  "spec": "druid-balance",
+  "base": "62e9402f49ad715a537572a9cd00bd288f803417deb0838768d51bfb13848028",
+  "baseline": 751.8690062653066,
+  "rows": [
+    {
+      "id": 18311,
+      "dps": 804.2512657217868,
+      "sha": "4333a82cd44faba84a4142407bdfebf74349688c324a34f0d625b5d0a0b72867",
+      "dpsPerUnit": 52.38225945648029,
+      "standardError": 0.5554857357249307,
+      "identicalFights": 0
+    },
+    {
+      "id": 18321,
+      "dps": 823.9459745869133,
+      "sha": "f583d8ae7ecfab4d334d9aed297e2edb661835ed64a53bcfd4e277f623b9b685",
+      "dpsPerUnit": 72.07696832160681,
+      "standardError": 0.20188769199765327,
+      "identicalFights": 0
+    },
+    {
+      "id": 18353,
+      "dps": 836.0099029613924,
+      "sha": "030a6f9c7aebe4ae93bfb625279e76839ea69b437ddb26d9ae98fe383d32d19f",
+      "dpsPerUnit": 84.14089669608595,
+      "standardError": 0.598392412298087,
+      "identicalFights": 0
+    },
+    {
+      "id": 18372,
+      "dps": 770.5116809008446,
+      "sha": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "dpsPerUnit": 18.64267463553811,
+      "standardError": 0.036179963967191385,
+      "identicalFights": 0
+    },
+    {
+      "id": 18376,
+      "dps": 770.5116809008446,
+      "sha": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "dpsPerUnit": 18.64267463553811,
+      "standardError": 0.036179963967191385,
+      "identicalFights": 0
+    },
+    {
+      "id": 18462,
+      "dps": 770.5116809008446,
+      "sha": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "dpsPerUnit": 18.64267463553811,
+      "standardError": 0.036179963967191385,
+      "identicalFights": 0
+    },
+    {
+      "id": 18502,
+      "dps": 770.5116809008446,
+      "sha": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+      "dpsPerUnit": 18.64267463553811,
+      "standardError": 0.036179963967191385,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [],
+  "winner": 18353
+}

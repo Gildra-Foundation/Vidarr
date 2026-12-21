@@ -1,0 +1,165 @@
+[
+  {
+    "file": "casters",
+    "path": [
+      "rows",
+      0,
+      "points"
+    ],
+    "reason": "Changed evidence: casters.json"
+  },
+  {
+    "file": "other",
+    "path": [
+      "rows",
+      0,
+      "result"
+    ],
+    "reason": "Changed evidence: other.json"
+  },
+  {
+    "file": "paladin",
+    "path": [
+      "rows",
+      0,
+      "minus"
+    ],
+    "reason": "Changed evidence: paladin.json"
+  },
+  {
+    "file": "scope",
+    "path": [
+      "mutations"
+    ],
+    "reason": "Incomplete scope"
+  },
+  {
+    "file": "scope",
+    "path": [
+      "targets"
+    ],
+    "reason": "Incomplete scope"
+  },
+  {
+    "file": "native-piercing",
+    "path": [
+      "rows",
+      0,
+      1
+    ],
+    "reason": "Different measurements or runtime table"
+  },
+  {
+    "file": "stable",
+    "path": [
+      "stable",
+      "mage-fire"
+    ],
+    "reason": "Changed evidence: stable.json"
+  },
+  {
+    "file": "smoke-before",
+    "path": [
+      "origin"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-after",
+    "path": [
+      "simulation"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-final",
+    "path": [
+      "unverifiedRaidRequest"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "before/robe",
+    "path": [
+      "native",
+      "unsupported"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "after/robe",
+    "path": [
+      "slots"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "after/below",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "after/wrist",
+    "path": [
+      "native"
+    ],
+    "reason": "Different primary response"
+  },
+  {
+    "file": "preview/replay",
+    "path": [
+      0,
+      "gain"
+    ],
+    "reason": "Changed evidence: replay.json"
+  },
+  {
+    "file": "after/replay",
+    "path": [
+      0,
+      "native",
+      "iterations"
+    ],
+    "reason": "Different DEV replay"
+  },
+  {
+    "file": "ui/forever-piercing-dev",
+    "path": [
+      0,
+      "foreignGuestHTTP"
+    ],
+    "reason": "Different browser response"
+  },
+  {
+    "file": "ui/forever-piercing-dev",
+    "path": [
+      1,
+      "rows",
+      0,
+      "clipped"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-piercing-dev",
+    "path": [
+      2,
+      "rows",
+      0,
+      "errors"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-piercing-dev",
+    "path": [
+      3,
+      "native",
+      "gain"
+    ],
+    "reason": "Different browser response"
+  }
+]

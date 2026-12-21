@@ -1,0 +1,1067 @@
+{
+  "data": [
+    {
+      "buildId": 92,
+      "description": "132 Armor\n+48 Strength / Intellect, +754 Stamina, +55 Mastery, +25 Haste",
+      "externalId": 268260,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7730298",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FEET",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Scaled Fiend's Warboots",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "scaled-fiend-s-warboots",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+471 Stamina, +98 Mastery, +58 Haste",
+      "externalId": 272150,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "804965",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FINGER",
+      "itemLevel": 206,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Ouroboric Signet",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 78,
+      "slug": "ouroboric-signet",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "13 Armor\n+4 Strength / Intellect, +6 Stamina, +4 Critical Strike, +4 Haste",
+      "externalId": 154031,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 45"
+        }
+      ],
+      "iconName": "135096",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "SHOULDER",
+      "itemLevel": 17,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Oathsworn Pauldrons",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 45,
+      "slug": "oathsworn-pauldrons",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "12 Armor\n+4 Strength / Intellect, +7 Stamina, +5 Versatility, +3 Mastery",
+      "externalId": 159442,
+      "highlights": [],
+      "iconName": "2001428",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "WAIST",
+      "itemLevel": 19,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Sand-Scoured Greatbelt",
+      "product": "wow",
+      "quality": 3,
+      "requiredLevel": 0,
+      "slug": "sand-scoured-greatbelt",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "17–32 Damage · Speed 3.60 · 6.8 damage per second\n+9 Strength, +14 Stamina, +10 Haste, +8 Mastery",
+      "externalId": 248074,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 70"
+        }
+      ],
+      "iconName": "7303256",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TWOHWEAPON",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Traitor Captain's Executioner",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 70,
+      "slug": "traitor-captain-s-executioner",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+76 Critical Strike\nVoracious Heart of Ula'tek\nBite the heart and embrace the ravening hunger, gaining 1.2183 × SP if «a137047|a137005|a137026»: Strength; otherwise, if «a212611|a137009|a137014|a137022|a137034|a137038»: Agility; otherwise: Strength or Agility for 20 sec.\n\nWhile the hunger persists, gain a very high chance to devour a morsel of your target with every attack, dealing 19.8644 × SP Physical damage and further increasing your if «a137047|a137005|a137026»: Strength; otherwise, if «a212611|a137009|a137014|a137022|a137034|a137038»: Agility; otherwise: Strength or Agility by 0.1364 × SP.",
+      "externalId": 270175,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7956750",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TRINKET",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Voracious Heart of Ula'tek",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "voracious-heart-of-ula-tek",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "93 Armor\n+32 Strength / Intellect, +471 Stamina, +32 Haste, +22 Critical Strike",
+      "externalId": 272262,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7876613",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "WRIST",
+      "itemLevel": 206,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Pledgebearer's Splints",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 78,
+      "slug": "pledgebearer-s-splints",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "119 Armor\n+48 Strength / Intellect, +754 Stamina, +57 Critical Strike, +24 Mastery",
+      "externalId": 268259,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7730297",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "WAIST",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Girdle of Toxic Regret",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "girdle-of-toxic-regret",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+9 Agility / Strength / Intellect\nYour damaging and healing abilities have a chance to activate Umbric's Channeling Focus, increasing your highest secondary stat by 1.5623 × SP for 10 sec.",
+      "externalId": 251883,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 80"
+        }
+      ],
+      "iconName": "1097742",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TRINKET",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Umbric's Channeling Focus",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 80,
+      "slug": "umbric-s-channeling-focus",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "184 Armor\n+65 Strength / Intellect, +1005 Stamina, +72 Versatility, +35 Mastery",
+      "externalId": 271455,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7515798",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "LEGS",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Greaves of the Jade Warlord",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "greaves-of-the-jade-warlord",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+8 Stamina, +13 Haste, +12 Critical Strike",
+      "externalId": 251241,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7636618",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FINGER",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Entropic Void Crystal",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "entropic-void-crystal",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "113–236 Damage · Speed 3.60 · 48.5 damage per second\n+65 Agility / Strength, +1005 Stamina, +76 Critical Strike, +31 Mastery\nYour attacks have a high chance to apply Venomfang, dealing a role-adjusted value of Nature damage over 6 sec before bursting to deal 3.2749 × SP Nature damage to nearby enemies. Multiple applications may overlap.",
+      "externalId": 268213,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        },
+        {
+          "key": "inventory_type",
+          "value": "Two-Hand"
+        }
+      ],
+      "iconName": "inv_axe_2h_ulatek_d_01",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "17",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Maze-roa, Warlord's Fury",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "maze-roa-warlord-s-fury",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "158 Armor\n+65 Strength / Intellect, +1005 Stamina, +75 Critical Strike, +32 Haste",
+      "externalId": 271456,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7515797",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "HEAD",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Tempered Horns of the Jade Warlord",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "tempered-horns-of-the-jade-warlord",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "19 Armor\n+7 Strength / Intellect, +10 Stamina, +8 Critical Strike, +6 Mastery",
+      "externalId": 248018,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7195180",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FEET",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Lightstalker's Greaves",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "lightstalker-s-greaves",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "17 Armor\n+7 Strength / Intellect, +10 Stamina, +7 Critical Strike, +6 Mastery",
+      "externalId": 248038,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7195179",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "WAIST",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Girdle of Herbicide",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "girdle-of-herbicide",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "17 Armor\n+5 Strength / Intellect, +8 Stamina, +5 Mastery, +5 Haste",
+      "externalId": 154030,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 45"
+        }
+      ],
+      "iconName": "134703",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "LEGS",
+      "itemLevel": 17,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Oathsworn Legplates",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 45,
+      "slug": "oathsworn-legplates",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+8 Stamina, +16 Critical Strike, +12 Haste",
+      "externalId": 273781,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 80"
+        }
+      ],
+      "iconName": "7866594",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "NECK",
+      "itemLevel": 48,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Strand of Warding Fangs",
+      "product": "wow",
+      "quality": 3,
+      "requiredLevel": 80,
+      "slug": "strand-of-warding-fangs",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "211 Armor\n+65 Strength / Intellect, +1005 Stamina, +76 Mastery, +31 Critical Strike",
+      "externalId": 271459,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7515795",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "CHEST",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Cuirass of the Jade Warlord",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "cuirass-of-the-jade-warlord",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "17 Armor\n+7 Strength / Intellect, +10 Stamina, +7 Mastery, +6 Versatility",
+      "externalId": 248024,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7195216",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "HAND",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Lynxslayer's Reinforced Gauntlets",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "lynxslayer-s-reinforced-gauntlets",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "19 Armor\n+5 Strength / Intellect, +8 Stamina, +5 Critical Strike, +5 Haste",
+      "externalId": 154026,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 45"
+        }
+      ],
+      "iconName": "132757",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "CHEST",
+      "itemLevel": 17,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Oathsworn Breastplate",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 45,
+      "slug": "oathsworn-breastplate",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+8 Stamina, +15 Critical Strike, +11 Haste",
+      "externalId": 248048,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7636622",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FINGER",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Ring of Overgrowth",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "ring-of-overgrowth",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "",
+      "externalId": 49567,
+      "highlights": [],
+      "iconName": "135005",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "BODY",
+      "itemLevel": 1,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Gilnean Adventurer's Shirt",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 0,
+      "slug": "gilnean-adventurer-s-shirt",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "",
+      "externalId": 237834,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        },
+        {
+          "key": "inventory_type",
+          "value": "Wrist"
+        }
+      ],
+      "iconName": "inv_plate_questbloodelf_b_01_bracer",
+      "iconUrl": "https://api.wowarcana.com/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "9",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Spellbreaker's Bracers",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "spellbreaker-s-bracers",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+61 Agility / Strength\nYour attacks have a high chance to grant you Focus of Ula'tek, increasing your Haste by 0.4422 × SP for 12 sec. Multiple applications may overlap.\n\nWhen two or more applications are active, your focus sharpens further to increase the effect by 20%.",
+      "externalId": 270165,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        },
+        {
+          "key": "inventory_type",
+          "value": "Trinket"
+        }
+      ],
+      "iconName": "inv_121_trinket_raid_ulatek_golemhearts_green",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "12",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Keeper's Seething Core",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "keeper-s-seething-core",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+5 Agility / Strength / Intellect, +7 Mastery",
+      "externalId": 154117,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 45"
+        }
+      ],
+      "iconName": "643421",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TRINKET",
+      "itemLevel": 17,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Oathsworn Stone of Battle",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 45,
+      "slug": "oathsworn-stone-of-battle",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "7 Armor\n+6 Agility / Strength / Intellect, +9 Stamina, +8 Haste, +4 Critical Strike",
+      "externalId": 193763,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 58"
+        }
+      ],
+      "iconName": "4326057",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "CLOAK",
+      "itemLevel": 53,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Fireproof Drape",
+      "product": "wow",
+      "quality": 3,
+      "requiredLevel": 58,
+      "slug": "fireproof-drape",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "5 Armor\n+5 Agility / Strength / Intellect, +8 Stamina, +6 Mastery, +5 Critical Strike",
+      "externalId": 248051,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7287090",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "CLOAK",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Corrupted Twilight Cowl",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "corrupted-twilight-cowl",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "145 Armor\n+48 Strength / Intellect, +754 Stamina, +56 Mastery, +25 Critical Strike",
+      "externalId": 271454,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7515799",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "SHOULDER",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Raging Pauldrons of the Jade Warlord",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "raging-pauldrons-of-the-jade-warlord",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "38 Armor\n+36 Agility / Strength / Intellect, +565 Stamina, +42 Mastery, +18 Haste",
+      "externalId": 268253,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7678397",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "CLOAK",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Silken Voodoo Drape",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "silken-voodoo-drape",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+565 Stamina, +40 Critical Strike, +40 Mastery, +40 Haste, +40 Versatility\nDamage taken from Deadly Venom on the Coiled Isle and within the Venomous Abyss reduced by 7%.\n\n",
+      "externalId": 268265,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        },
+        {
+          "key": "inventory_type",
+          "value": "Neck"
+        }
+      ],
+      "iconName": "inv_121_jewelry_neck03_green",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "2",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Aqirbane Reliquary",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "aqirbane-reliquary",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+8 Stamina, +13 Critical Strike, +12 Mastery",
+      "externalId": 248049,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7636607",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "NECK",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Eversong Chain",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "eversong-chain",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "18–31 Damage · Speed 3.60 · 6.8 damage per second\n+9 Strength, +14 Stamina, +10 Mastery, +8 Critical Strike",
+      "externalId": 251255,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 70"
+        }
+      ],
+      "iconName": "7118838",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TWOHWEAPON",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Recovered Sanctum Greatsword",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 70,
+      "slug": "recovered-sanctum-greatsword",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "",
+      "externalId": 198730,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 1"
+        }
+      ],
+      "iconName": "4553783",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TABARD",
+      "itemLevel": 1,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Dragonscale Expedition Tabard",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 1,
+      "slug": "dragonscale-expedition-tabard",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "119 Armor\n+48 Strength / Intellect, +754 Stamina, +54 Critical Strike, +27 Haste",
+      "externalId": 271457,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7515796",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "HAND",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Jeweled Gauntlets of the Jade Warlord",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "jeweled-gauntlets-of-the-jade-warlord",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+6 Stamina, +13 Mastery, +7 Versatility",
+      "externalId": 251194,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7578284",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FINGER",
+      "itemLevel": 28,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Lightwarden's Bind",
+      "product": "wow",
+      "quality": 3,
+      "requiredLevel": 78,
+      "slug": "lightwarden-s-bind",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "",
+      "externalId": 119133,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 35"
+        }
+      ],
+      "iconName": "1044164",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TABARD",
+      "itemLevel": 15,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Frostwolf Tabard",
+      "product": "wow",
+      "quality": 3,
+      "requiredLevel": 35,
+      "slug": "frostwolf-tabard",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "14 Armor\n+5 Strength / Intellect, +8 Stamina, +5 Haste, +5 Critical Strike",
+      "externalId": 154029,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 45"
+        }
+      ],
+      "iconName": "133112",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "HEAD",
+      "itemLevel": 17,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Oathsworn Helm",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 45,
+      "slug": "oathsworn-helm",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "132 Armor\n+48 Strength / Intellect, +754 Stamina, +53 Mastery, +27 Haste",
+      "externalId": 271458,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7515792",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FEET",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Vicious Kickers of the Jade Warlord",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "vicious-kickers-of-the-jade-warlord",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "",
+      "externalId": 240949,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 1"
+        }
+      ],
+      "iconName": "7549155",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "FINGER",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Masterwork Sin'dorei Band",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 1,
+      "slug": "masterwork-sin-dorei-band",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "131–219 Damage · Speed 3.60 · 48.6 damage per second\n+65 Strength, +1005 Stamina, +71 Haste, +36 Mastery",
+      "externalId": 268214,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        }
+      ],
+      "iconName": "7506565",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "TWOHWEAPON",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Malignant Toothed Edge",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "malignant-toothed-edge",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "+61 Agility / Strength\nYou have a chance to follow up your attacks with Guillotine, hurling a massive axe in an arc at your target to deal a role-adjusted value of Physical damage.\n\nDamage increased by 2% for every 1% health the target is missing.",
+      "externalId": 270173,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 90"
+        },
+        {
+          "key": "inventory_type",
+          "value": "Trinket"
+        }
+      ],
+      "iconName": "inv_121_trinket_raid_ulatek_trolltablet",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "12",
+      "itemLevel": 219,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Zul'jin's Guillotine Technique",
+      "product": "wow",
+      "quality": 4,
+      "requiredLevel": 90,
+      "slug": "zul-jin-s-guillotine-technique",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    },
+    {
+      "buildId": 92,
+      "description": "15 Armor\n+5 Strength / Intellect, +8 Stamina, +6 Critical Strike, +5 Versatility",
+      "externalId": 248043,
+      "highlights": [
+        {
+          "key": "required_level",
+          "value": "Requires level 78"
+        }
+      ],
+      "iconName": "7195194",
+      "iconUrl": "https://api.gildra.net/v1/media/00000000-0000-0000-0000-000000000000",
+      "id": "00000000-0000-0000-0000-000000000000",
+      "inventoryType": "WRIST",
+      "itemLevel": 44,
+      "locale": "en_US",
+      "localeFallback": false,
+      "name": "Reluctant Diplomat's Bracers",
+      "product": "wow",
+      "quality": 2,
+      "requiredLevel": 78,
+      "slug": "reluctant-diplomat-s-bracers",
+      "type": "item",
+      "updatedAt": "2026-11-15T06:37:25.756569Z"
+    }
+  ],
+  "pagination": {
+    "hasMore": false
+  }
+}

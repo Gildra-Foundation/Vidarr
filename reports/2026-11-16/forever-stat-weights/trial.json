@@ -1,0 +1,127 @@
+{
+  "weights": {
+    "attackPower": 0.14537779032141182,
+    "agility": 0.24490508111338988,
+    "meleeCrit": 4.530355829278716,
+    "meleeHit": 1.8670580288246679,
+    "armorPenetration": 0.02755900749754635
+  },
+  "calibrationFights": 15000,
+  "rawSeconds": 342.0906360698864,
+  "filters": {
+    "0": {
+      "market400": {
+        "rows": 514,
+        "kept": 3,
+        "saved": 511,
+        "trueDps": 286.2909664009469,
+        "foundDps": 286.2909664009469,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 1.2174751939093247,
+        "foundValue": 1.2174751939093247
+      },
+      "anchor0": {
+        "rows": 172,
+        "kept": 1,
+        "saved": 171,
+        "trueDps": 267.3091226291894,
+        "foundDps": 267.3091226291894,
+        "powerKept": true,
+        "valueKept": null,
+        "trueValue": null,
+        "foundValue": null
+      },
+      "anchor1": {
+        "rows": 172,
+        "kept": 2,
+        "saved": 170,
+        "trueDps": 286.2909664009469,
+        "foundDps": 286.2909664009469,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 0.12022956531389345,
+        "foundValue": 0.12022956531389345
+      },
+      "anchor2": {
+        "rows": 172,
+        "kept": 2,
+        "saved": 170,
+        "trueDps": 275.8314489865547,
+        "foundDps": 275.8314489865547,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 1.2174751939093247,
+        "foundValue": 1.2174751939093247
+      },
+      "savedFinal3000": {
+        "rows": 24,
+        "kept": 24,
+        "saved": 0,
+        "trueDps": 287.5002291307767,
+        "foundDps": 287.5002291307767,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 1.3381382776942132,
+        "foundValue": 1.3381382776942132
+      }
+    },
+    "1": {
+      "market400": {
+        "rows": 514,
+        "kept": 3,
+        "saved": 511,
+        "trueDps": 286.2909664009469,
+        "foundDps": 286.2909664009469,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 1.2174751939093247,
+        "foundValue": 1.2174751939093247
+      },
+      "anchor0": {
+        "rows": 172,
+        "kept": 1,
+        "saved": 171,
+        "trueDps": 267.3091226291894,
+        "foundDps": 267.3091226291894,
+        "powerKept": true,
+        "valueKept": null,
+        "trueValue": null,
+        "foundValue": null
+      },
+      "anchor1": {
+        "rows": 172,
+        "kept": 2,
+        "saved": 170,
+        "trueDps": 286.2909664009469,
+        "foundDps": 286.2909664009469,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 0.12022956531389345,
+        "foundValue": 0.12022956531389345
+      },
+      "anchor2": {
+        "rows": 172,
+        "kept": 2,
+        "saved": 170,
+        "trueDps": 275.8314489865547,
+        "foundDps": 275.8314489865547,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 1.2174751939093247,
+        "foundValue": 1.2174751939093247
+      },
+      "savedFinal3000": {
+        "rows": 24,
+        "kept": 24,
+        "saved": 0,
+        "trueDps": 287.5002291307767,
+        "foundDps": 287.5002291307767,
+        "powerKept": true,
+        "valueKept": true,
+        "trueValue": 1.3381382776942132,
+        "foundValue": 1.3381382776942132
+      }
+    }
+  }
+}

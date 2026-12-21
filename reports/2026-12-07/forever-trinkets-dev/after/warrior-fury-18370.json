@@ -1,0 +1,83 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "dc7e8312f9d4a45178a4c5014aa6f83afe182509",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 415.14469479542953,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 18370
+        },
+        "name": "Vigilance Charm",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "dire-maul",
+            "kind": "dungeon",
+            "zone": "Dire Maul",
+            "zoneId": 2557,
+            "boss": "Immol'thar",
+            "npcId": 11496,
+            "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 418.9249672772533,
+    "gain": 3.780272481823772,
+    "gainPerGold": null,
+    "gainStandardError": 0.008772462116552422
+  },
+  "native": {
+    "noIncomingMelee": true,
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 286.90916812740886,
+    "dps": 289.70162545590574,
+    "gain": 2.7924573284968837,
+    "standardError": 0.007540866015381972,
+    "changes": {
+      "trinket2": 18370
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "scored": 3,
+  "simulationFights": 2250,
+  "locations": [
+    "dire-maul"
+  ],
+  "domainExhausted": true,
+  "visited": 4,
+  "domainSize": "4",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

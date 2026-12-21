@@ -1,0 +1,278 @@
+{
+  "rogue-combat-13143-finger1": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      17252
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 321.62832399034954,
+    "gain": -7.575391663596915,
+    "standardError": 0.6260949227279432,
+    "changes": {
+      "finger1": 13143
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-13143-finger2": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      17252
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 323.44155239771425,
+    "gain": -5.762163256232164,
+    "standardError": 0.6252909412757682,
+    "changes": {
+      "finger2": 13143
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-13143-finger2-empty": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      17252
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.44155239771425,
+    "dps": 323.44155239771425,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "finger2": 13143
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger2"
+    ]
+  },
+  "rogue-combat-13164-trinket1": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      17275
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 326.071971321382,
+    "gain": -3.1317443325644083,
+    "standardError": 0.8054086700354288,
+    "changes": {
+      "trinket1": 13164
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-13164-trinket2": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      17275
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 323.3185173041618,
+    "gain": -5.8851983497846465,
+    "standardError": 0.34547573575359636,
+    "changes": {
+      "trinket2": 13164
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-13164-trinket2-empty": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      17275
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 323.3185173041618,
+    "gain": 0.0,
+    "standardError": 0.0,
+    "changes": {
+      "trinket2": 13164
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "rogue-combat-280074-trinket1": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      1309551
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 327.588355331427,
+    "gain": -1.6153603225194026,
+    "standardError": 0.8096478418453547,
+    "changes": {
+      "trinket1": 280074
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-280074-trinket2": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      1309551
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 324.9368978916894,
+    "gain": -4.26681776225704,
+    "standardError": 0.34108590436422154,
+    "changes": {
+      "trinket2": 280074
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": []
+  },
+  "rogue-combat-280074-trinket2-empty": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      1309551
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 324.9368978916894,
+    "gain": 1.6183805875276063,
+    "standardError": 0.07836215672507577,
+    "changes": {
+      "trinket2": 280074
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  }
+}

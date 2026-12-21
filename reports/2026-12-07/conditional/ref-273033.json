@@ -1,0 +1,93 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 273033,
+      "slot": "ranged",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 664,
+        "id": 19107
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "f1f4727fd21012683ae1e4927f23aafa82a8db6aa9a631c2a3851a6dcb8bc4e0",
+      "disabled": "f1f4727fd21012683ae1e4927f23aafa82a8db6aa9a631c2a3851a6dcb8bc4e0",
+      "active": "2796baac226a659668596bac7ba18acc70ac4cdd6063410dd187fffae7dca526",
+      "removed": "f1f4727fd21012683ae1e4927f23aafa82a8db6aa9a631c2a3851a6dcb8bc4e0",
+      "restored": "dfe415c12c833f2956b30ef53738b74b17a42d47f5ce8150db118625031a6a94",
+      "gain": 2.661901478828536,
+      "error": 0.004151227346455856,
+      "different": 750
+    },
+    {
+      "id": 273033,
+      "slot": "ranged",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "id": 18323
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "48d9157392e8212a76228f058f7080508cb21799565d010b204cd64898d19775",
+      "disabled": "48d9157392e8212a76228f058f7080508cb21799565d010b204cd64898d19775",
+      "active": "a3ae72599f7afa445c1f5a5a66c60e2497d14a47709e0356bb08e97beee09de9",
+      "removed": "48d9157392e8212a76228f058f7080508cb21799565d010b204cd64898d19775",
+      "restored": "a3ae72599f7afa445c1f5a5a66c60e2497d14a47709e0356bb08e97beee09de9",
+      "gain": 1.564360094780785,
+      "error": 0.002562078494246826,
+      "different": 0
+    },
+    {
+      "id": 273033,
+      "slot": "ranged",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "city-of-dalaran",
+          247126
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "id": 19107
+      },
+      "bonus": {
+        "14": 9,
+        "15": 9
+      },
+      "inactive": "2a8a2a08a88750ae118a52fd7a5c48e1e4d8671e5067304fa2635bf4c6e9ddb3",
+      "disabled": "2a8a2a08a88750ae118a52fd7a5c48e1e4d8671e5067304fa2635bf4c6e9ddb3",
+      "active": "84b6d3acbfe8c738fabc3c34327bf14648ec87eb030aae0512087f6ace97672f",
+      "removed": "2a8a2a08a88750ae118a52fd7a5c48e1e4d8671e5067304fa2635bf4c6e9ddb3",
+      "restored": "84b6d3acbfe8c738fabc3c34327bf14648ec87eb030aae0512087f6ace97672f",
+      "gain": 1.7299826422837856,
+      "error": 0.00399279391163362,
+      "different": 0
+    }
+  ]
+}

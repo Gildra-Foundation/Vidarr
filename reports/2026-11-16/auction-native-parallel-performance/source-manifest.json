@@ -1,0 +1,16 @@
+{
+  "gitHead": "b38b679f8bae9e60858490c8f0ba4a15d381265e",
+  "sourceSHA256": {
+    "backend/internal/rotationlab/specs.go": "a981f002c0499a4ad9188da2d08fe0e29d850eab6240bd1a53889bef0e6f8b38",
+    "backend/internal/rotationlab/engine.go": "9b2fa435f6fd986d84887a803057a5c64588adeff8dfecddf1e091e0ec9db330",
+    "backend/internal/rotationlab/service.go": "ef391e1b3b040dd3d66e61ccaa7da25465948df992467da5eadf5020677ec533",
+    "backend/internal/rotationlab/worker_handler.go": "3d0ae1fc691d952db89c484a32e9828c7a9fe02c48de21c881e67b80ba6b5e57",
+    "backend/internal/rotationlab/worker_timing.go": "6ccc10371d1bca3ce978d93fe282e274a7e067f8b506d385c2fc98a47285ea47",
+    "backend/internal/rotationlab/handler.go": "2a946dc17cd5f7919713f3a40d5b3690119e92761d42a8f167c617782e45abfe",
+    "backend/internal/rotationlab/simc.go": "be4331ff23fe414ee2c4531067d85c86bcdd24129138cccf49eb55cb3f0b2589",
+    "backend/internal/rotationlab/engine_admission.go": "4ed80cc1f5398af1349b0930b8855f67d6f5527effa1b3fe5ba97c6bce83bec4",
+    "backend/internal/rotationlab/gear_variants.go": "d0f8e8fc682262a3b8c619b1527c7b524f3c965c8594b19ccf69d7296652283e",
+    "backend/internal/rotationlab/model.go": "791c924c2962e86aa170f1bf19dac35338f19fd093db2d28755093529e9eeb06"
+  },
+  "nativeReportsArchiveSHA256": "da7c0499193272fd0b4b6139b103b5d17d7b82e21b64e56bed900f8195d0ab54"
+}

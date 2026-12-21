@@ -1,0 +1,27 @@
+{
+  "id": 11625,
+  "spec": "warrior-fury",
+  "index": 15,
+  "slot": "off_hand",
+  "item": "4e91f90423f521d74754cb689ebfc4c030052e4f32cbc58f68b085a316496a41",
+  "request": "875ba8466af172b1f7e580793499af906601f9748f65b0498a659633c568fdf1",
+  "sources": [
+    [
+      "blackrock-depths",
+      9018
+    ]
+  ],
+  "effects": [
+    1300754
+  ],
+  "samples": 750,
+  "primary": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "stripped": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "primaryDps": 294.9611830010065,
+  "hits": 98237,
+  "main": 76347,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

@@ -1,0 +1,17 @@
+{
+  "spec": "hunter-marksmanship",
+  "base": "b9274b92eb02791760acdd759e200d519f3d0e6eda74f5fc9dc6590e5b0c0790",
+  "baseline": 1021.5734053241672,
+  "rows": [
+    {
+      "id": 274609,
+      "dps": 1017.9567507710406,
+      "sha": "29196fd057446ec7ad1e66c331db4a85ac84fb64f8c4c162e3de8c231e88354f",
+      "dpsPerUnit": -3.616654553126576,
+      "standardError": 1.0509155124544196,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [],
+  "winner": null
+}

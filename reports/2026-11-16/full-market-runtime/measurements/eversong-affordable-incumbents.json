@@ -1,0 +1,1100 @@
+[
+  {
+    "index": 0,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21368.633043841346,
+    "se": 93.02584803344635,
+    "options": [
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 0,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21451.43193106363,
+    "se": 31.623173436283086,
+    "options": [
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 0,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 710000,
+    "mean": 21492.004389615264,
+    "se": 29.84050842472991,
+    "options": [
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 1,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21368.633043841346,
+    "se": 93.02584803344635,
+    "options": [
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 1,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21451.43193106363,
+    "se": 31.623173436283086,
+    "options": [
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 1,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 710000,
+    "mean": 21492.004389615264,
+    "se": 29.84050842472991,
+    "options": [
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 2,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21368.633043841346,
+    "se": 93.02584803344635,
+    "options": [
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 2,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21451.43193106363,
+    "se": 31.623173436283086,
+    "options": [
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 2,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 710000,
+    "mean": 21492.004389615264,
+    "se": 29.84050842472991,
+    "options": [
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 3,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21368.633043841346,
+    "se": 93.02584803344635,
+    "options": [
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 3,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21451.43193106363,
+    "se": 31.623173436283086,
+    "options": [
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 3,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 710000,
+    "mean": 21492.004389615264,
+    "se": 29.84050842472991,
+    "options": [
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 4,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21368.633043841346,
+    "se": 93.02584803344635,
+    "options": [
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 4,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21451.43193106363,
+    "se": 31.623173436283086,
+    "options": [
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 4,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 710000,
+    "mean": 21492.004389615264,
+    "se": 29.84050842472991,
+    "options": [
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 5,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21368.633043841346,
+    "se": 93.02584803344635,
+    "options": [
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 5,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 710000,
+    "mean": 21451.43193106363,
+    "se": 31.623173436283086,
+    "options": [
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 5,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 710000,
+    "mean": 21492.004389615264,
+    "se": 29.84050842472991,
+    "options": [
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 6,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23168.13802089881,
+    "se": 89.11493591853002,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 6,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23345.23591098917,
+    "se": 31.92791220415621,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 6,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 9269500,
+    "mean": 23274.598890776255,
+    "se": 31.155204785031422,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 7,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23168.13802089881,
+    "se": 89.11493591853002,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 7,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23345.23591098917,
+    "se": 31.92791220415621,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 7,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 9269500,
+    "mean": 23274.598890776255,
+    "se": 31.155204785031422,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 8,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23168.13802089881,
+    "se": 89.11493591853002,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 8,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23345.23591098917,
+    "se": 31.92791220415621,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 8,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 9269500,
+    "mean": 23274.598890776255,
+    "se": 31.155204785031422,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 9,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23168.13802089881,
+    "se": 89.11493591853002,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 9,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23345.23591098917,
+    "se": 31.92791220415621,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 9,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 9269500,
+    "mean": 23274.598890776255,
+    "se": 31.155204785031422,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 10,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23168.13802089881,
+    "se": 89.11493591853002,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 10,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23345.23591098917,
+    "se": 31.92791220415621,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 10,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 9269500,
+    "mean": 23274.598890776255,
+    "se": 31.155204785031422,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360853:FEET:auction:cab6f1a433afd496de2f6ab8555db6ea"
+    ]
+  },
+  {
+    "index": 11,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23168.13802089881,
+    "se": 89.11493591853002,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 11,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 9269500,
+    "mean": 23345.23591098917,
+    "se": 31.92791220415621,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 11,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 9269500,
+    "mean": 23274.598890776255,
+    "se": 31.155204785031422,
+    "options": [
+      "1205881480:FINGER_1:auction:9ee0c83becebdea244f13a156322e70e",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1210360865:FEET:auction:eea5c6f7474fba9cd2cd7feaccd2094f"
+    ]
+  },
+  {
+    "index": 12,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23733.9548951783,
+    "se": 92.48952278646581,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 12,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23776.140163767253,
+    "se": 32.56207583559126,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 12,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 45182400,
+    "mean": 23843.07283174145,
+    "se": 32.612985894455555,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 13,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23733.9548951783,
+    "se": 92.48952278646581,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 13,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23776.140163767253,
+    "se": 32.56207583559126,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 13,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 45182400,
+    "mean": 23843.07283174145,
+    "se": 32.612985894455555,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 14,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23733.9548951783,
+    "se": 92.48952278646581,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 14,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23776.140163767253,
+    "se": 32.56207583559126,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 14,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 45182400,
+    "mean": 23843.07283174145,
+    "se": 32.612985894455555,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 15,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23733.9548951783,
+    "se": 92.48952278646581,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 15,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23776.140163767253,
+    "se": 32.56207583559126,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 15,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 45182400,
+    "mean": 23843.07283174145,
+    "se": 32.612985894455555,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 16,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23733.9548951783,
+    "se": 92.48952278646581,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 16,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23776.140163767253,
+    "se": 32.56207583559126,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 16,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 45182400,
+    "mean": 23843.07283174145,
+    "se": 32.612985894455555,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 17,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23733.9548951783,
+    "se": 92.48952278646581,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 17,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 45182400,
+    "mean": 23776.140163767253,
+    "se": 32.56207583559126,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 17,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 45182400,
+    "mean": 23843.07283174145,
+    "se": 32.612985894455555,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8"
+    ]
+  },
+  {
+    "index": 18,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23797.76057065123,
+    "se": 102.01944649259008,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 18,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23922.52025874197,
+    "se": 35.04344818786102,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 18,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 95182400,
+    "mean": 23947.73475726301,
+    "se": 33.83050743152015,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 19,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23797.76057065123,
+    "se": 102.01944649259008,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 19,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23922.52025874197,
+    "se": 35.04344818786102,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 19,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 95182400,
+    "mean": 23947.73475726301,
+    "se": 33.83050743152015,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160092:NECK:auction:41696d1d0518a47305baaef799907a0f",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 20,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23797.76057065123,
+    "se": 102.01944649259008,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 20,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23922.52025874197,
+    "se": 35.04344818786102,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 20,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 95182400,
+    "mean": 23947.73475726301,
+    "se": 33.83050743152015,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 21,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23797.76057065123,
+    "se": 102.01944649259008,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 21,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23922.52025874197,
+    "se": 35.04344818786102,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 21,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 95182400,
+    "mean": 23947.73475726301,
+    "se": 33.83050743152015,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160103:NECK:auction:bda7a0269338711cdfd5b2a370ecd6eb",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 22,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23797.76057065123,
+    "se": 102.01944649259008,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 22,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23922.52025874197,
+    "se": 35.04344818786102,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 22,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 95182400,
+    "mean": 23947.73475726301,
+    "se": 33.83050743152015,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1209564941:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 23,
+    "iterations": 100,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23797.76057065123,
+    "se": 102.01944649259008,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 23,
+    "iterations": 750,
+    "seed": 31459,
+    "copper": 95182400,
+    "mean": 23922.52025874197,
+    "se": 35.04344818786102,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  },
+  {
+    "index": 23,
+    "iterations": 750,
+    "seed": 4862137,
+    "copper": 95182400,
+    "mean": 23947.73475726301,
+    "se": 33.83050743152015,
+    "options": [
+      "1205881641:FINGER_1:auction:3d622f4d51e51662b5ade5fe103fa70a",
+      "1208152096:FEET:auction:8411119a0854a12595d9e8dfd9a22d5f",
+      "1208160565:WRIST:auction:086ee82324a8fb641f038feb96c3c2ed",
+      "1208229904:CHEST:auction:9a37b904172cf25a84c667523cfc3238",
+      "1209160113:NECK:auction:fac4696a0ade7bde22ea173a1fe7577c",
+      "1209402856:HEAD:auction:2bfce6d9d3559092ed9c46d33ccbe85b",
+      "1210210393:TRINKET_1:auction:a8b9caab0204f1ae23326f3b496a18c8",
+      "1210332600:FINGER_2:auction:68c2e1d82d0f00dcbcbf24ebbb4526ce"
+    ]
+  }
+]

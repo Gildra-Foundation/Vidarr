@@ -1,0 +1,72 @@
+{
+  "scope": "Offline two-lane replay after reference dependencies removed for ALL controls, cold worker per run, archive ordering within groups. Not a live or full job time. No speculative reference/offer row introduced.",
+  "sourceSHA256": "ea283b9c44794f8ea30d218f685ba8e2c3c72f78aa1d2439e8fb76828fc68246",
+  "runs": [
+    {
+      "tag": "observed0",
+      "cpus": "0,1",
+      "batchLimit": 0,
+      "lanes": 2,
+      "requests": 80,
+      "processes": 80,
+      "nativeRows": 2674,
+      "wallSeconds": 24.136,
+      "publicRowsMatched": 2679
+    },
+    {
+      "tag": "packed0",
+      "cpus": "2,3",
+      "batchLimit": 64,
+      "lanes": 2,
+      "requests": 42,
+      "processes": 42,
+      "nativeRows": 2674,
+      "wallSeconds": 18.583,
+      "publicRowsMatched": 2679
+    },
+    {
+      "tag": "small0",
+      "cpus": "4,5",
+      "batchLimit": 32,
+      "lanes": 2,
+      "requests": 84,
+      "processes": 84,
+      "nativeRows": 2674,
+      "wallSeconds": 24.709,
+      "publicRowsMatched": 2679
+    },
+    {
+      "tag": "observed1",
+      "cpus": "2,3",
+      "batchLimit": 0,
+      "lanes": 2,
+      "requests": 80,
+      "processes": 80,
+      "nativeRows": 2674,
+      "wallSeconds": 27.165,
+      "publicRowsMatched": 2679
+    },
+    {
+      "tag": "packed1",
+      "cpus": "4,5",
+      "batchLimit": 64,
+      "lanes": 2,
+      "requests": 42,
+      "processes": 42,
+      "nativeRows": 2674,
+      "wallSeconds": 23.478,
+      "publicRowsMatched": 2679
+    },
+    {
+      "tag": "small1",
+      "cpus": "0,1",
+      "batchLimit": 32,
+      "lanes": 2,
+      "requests": 84,
+      "processes": 84,
+      "nativeRows": 2674,
+      "wallSeconds": 27.765,
+      "publicRowsMatched": 2679
+    }
+  ]
+}

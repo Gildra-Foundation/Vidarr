@@ -1,0 +1,240 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 276398,
+      "slot": "main_hand",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "disabled": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "active": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "removed": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "restored": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "main_hand",
+      "spec": "paladin-retribution",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 647
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "6c8721b8dba0f7efef19ad11f189ca69b321bff56a2a8b6964dbf42396e1f17b",
+      "disabled": "6c8721b8dba0f7efef19ad11f189ca69b321bff56a2a8b6964dbf42396e1f17b",
+      "active": "4cb95fbf40706e0dd966e925b5bc6fd99a1a6ed1ea60ae3c068c15568b215f9a",
+      "removed": "615efb589ffa7e2d88e5e7b7cda65a640bdbfdece87154618de1830121322005",
+      "restored": "4cb95fbf40706e0dd966e925b5bc6fd99a1a6ed1ea60ae3c068c15568b215f9a",
+      "gain": 2.339060940139514,
+      "error": 0.007111851063909877,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "main_hand",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "disabled": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "active": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "removed": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "restored": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "6b4cdbf82ca66fa20ea30571ca4d02c66eae7811b167bd5d24bcc4fdc3ee5dc5",
+      "disabled": "6b4cdbf82ca66fa20ea30571ca4d02c66eae7811b167bd5d24bcc4fdc3ee5dc5",
+      "active": "c19e92cd5a0851c57773fe70ae8035d571dfda476eefce87dc984a5fc0dad931",
+      "removed": "6b4cdbf82ca66fa20ea30571ca4d02c66eae7811b167bd5d24bcc4fdc3ee5dc5",
+      "restored": "c19e92cd5a0851c57773fe70ae8035d571dfda476eefce87dc984a5fc0dad931",
+      "gain": 2.551534914958703,
+      "error": 0.003967194896285051,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "off_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "a5c681482a00407690aa3f8316d5b35a570c545261936d2ee3287b9c24aa3545",
+      "disabled": "a5c681482a00407690aa3f8316d5b35a570c545261936d2ee3287b9c24aa3545",
+      "active": "db98e37be21032d1c06b67053a6c74b8217c86d5445a15a2b29e04f78ecf15c3",
+      "removed": "a5c681482a00407690aa3f8316d5b35a570c545261936d2ee3287b9c24aa3545",
+      "restored": "db98e37be21032d1c06b67053a6c74b8217c86d5445a15a2b29e04f78ecf15c3",
+      "gain": 2.512536107644047,
+      "error": 0.004045367234074742,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "c6842568ffdfba95ff3d5f16d35e4da7c67c671d20440788366721f921ef7283",
+      "disabled": "c6842568ffdfba95ff3d5f16d35e4da7c67c671d20440788366721f921ef7283",
+      "active": "2f38e35c41d2607ca2db29c6674e64cd18386ce3bc15c2442933152b07ed968f",
+      "removed": "c6842568ffdfba95ff3d5f16d35e4da7c67c671d20440788366721f921ef7283",
+      "restored": "2f38e35c41d2607ca2db29c6674e64cd18386ce3bc15c2442933152b07ed968f",
+      "gain": 2.8309314221576067,
+      "error": 0.006397111258919888,
+      "different": 0
+    },
+    {
+      "id": 276398,
+      "slot": "off_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "creature": 8,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "275c6f25237bbfc56be334120e2aa53fbce13c1c4473f7afd4d7980a7239cc08",
+      "disabled": "275c6f25237bbfc56be334120e2aa53fbce13c1c4473f7afd4d7980a7239cc08",
+      "active": "4f72db1c3b100622c091da941c970bc2046aae4f9009dd9be157f713cdd5a51c",
+      "removed": "275c6f25237bbfc56be334120e2aa53fbce13c1c4473f7afd4d7980a7239cc08",
+      "restored": "4f72db1c3b100622c091da941c970bc2046aae4f9009dd9be157f713cdd5a51c",
+      "gain": 2.7875767478022406,
+      "error": 0.0069271728248639615,
+      "different": 0
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+[
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "primaryError": "± 0,46",
+        "bosses": [
+          "Принц Тортелдрин"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "9"
+          ],
+          [
+            "303,96",
+            "303,96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "primaryError": "± 0,46",
+        "bosses": [
+          "Принц Тортелдрин"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "4",
+            "9"
+          ],
+          [
+            "303,96",
+            "303,96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "primaryError": "± 0.46",
+        "bosses": [
+          "Prince Tortheldrin"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "9"
+          ],
+          [
+            "303.96",
+            "303.96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "primaryError": "± 0.46",
+        "bosses": [
+          "Prince Tortheldrin"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "4",
+            "9"
+          ],
+          [
+            "303.96",
+            "303.96"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "dbf0f483483986d4515b71dd6740f4cac3e96a1c",
+    "mode": "full",
+    "slots": [
+      14
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 181.95679897711938,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 18376
+          },
+          "name": "Timeworn Mace",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "Prince Tortheldrin",
+              "npcId": 11486,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 303.9630343137475,
+      "gain": 122.00623533662815,
+      "gainPerGold": null,
+      "gainStandardError": 0.4644657868471224
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 9,
+    "simulationFights": 6750,
+    "locations": [
+      "dire-maul"
+    ],
+    "domainExhausted": true
+  }
+]

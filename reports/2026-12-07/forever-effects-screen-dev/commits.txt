@@ -1,0 +1,4 @@
+e1c2eef37 Player Screen all remaining dungeon effects against isolated WoWSims copies across nine classes
+aa6cec8de Player Recheck silent registered effects for 750 pairs on a separate random seed
+5ad7ae396 Player Screen bundled ForeverSims effects while preserving existing preset gear and verifying placements
+44c19f69f Player Reconcile effect screens by source, spec, slot and exact profile with negative sample tests

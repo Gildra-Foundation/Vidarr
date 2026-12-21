@@ -1,0 +1,46 @@
+[
+  {
+    "spec": 66,
+    "options": 5,
+    "independent": 42,
+    "service": 21,
+    "accepted": {
+      "FEET": 193728,
+      "WRIST": 159425
+    },
+    "searchLimited": true
+  },
+  {
+    "spec": 73,
+    "options": 4,
+    "independent": 35,
+    "service": 21,
+    "accepted": {
+      "FEET": 193728,
+      "WRIST": 159425
+    },
+    "searchLimited": true
+  },
+  {
+    "spec": 104,
+    "options": 7,
+    "independent": 56,
+    "service": 21,
+    "accepted": {
+      "FEET": 159327,
+      "WRIST": 251135
+    },
+    "searchLimited": true
+  },
+  {
+    "spec": 250,
+    "options": 7,
+    "independent": 56,
+    "service": 21,
+    "accepted": {
+      "FEET": 193728,
+      "WRIST": 159425
+    },
+    "searchLimited": true
+  }
+]

@@ -1,0 +1,208 @@
+{
+  "discovery": {
+    "control": {
+      "elapsed": 26.510326124,
+      "cpu": 26.829588,
+      "variants": 2894,
+      "requests": 66
+    },
+    "trial": {
+      "elapsed": 28.063526817000003,
+      "cpu": 23.063909999999993,
+      "variants": 2227,
+      "requests": 68
+    },
+    "balanced": {
+      "elapsed": 22.927707257999998,
+      "cpu": 24.948853999999997,
+      "variants": 2227,
+      "requests": 86
+    }
+  },
+  "optionHash": "712c3243258430db3af3ab7ac7f09415f280f38ec0bc4450b99a0792603ccfaa",
+  "eligiblePlacements": 1657,
+  "coverage": {
+    "affordableLots": 15864,
+    "matchedLots": 1183,
+    "itemsTotal": 4578,
+    "itemsScanned": 4578,
+    "itemsDetailed": 4550,
+    "supportedModifierLots": 15864,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 795,
+    "variantsRejected": 712,
+    "referenceItemsVerified": 630,
+    "referenceItemsRejected": 503,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 0,
+    "eligibilityUnverifiedItems": 59,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "windows": [
+    {
+      "mode": "enhanced",
+      "arm": "control",
+      "repeat": 1,
+      "assemblySeconds": 96.530289798,
+      "firstSeconds": 4.645095215000001,
+      "profilesRequested": 108,
+      "observationSeconds": 120.134876475,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "6-7",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "enhanced",
+      "arm": "control",
+      "repeat": 2,
+      "assemblySeconds": 116.153222169,
+      "firstSeconds": 5.354821458,
+      "profilesRequested": 57,
+      "observationSeconds": 120.110274123,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "0-1",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "enhanced",
+      "arm": "staged",
+      "repeat": 1,
+      "assemblySeconds": 81.39788566899999,
+      "firstSeconds": 4.204850263,
+      "profilesRequested": 165,
+      "observationSeconds": 120.045710706,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "0-1",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "enhanced",
+      "arm": "staged",
+      "repeat": 2,
+      "assemblySeconds": 93.778673584,
+      "firstSeconds": 4.169452885,
+      "profilesRequested": 107,
+      "observationSeconds": 120.00828178500001,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "6-7",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "equipment",
+      "arm": "control",
+      "repeat": 1,
+      "assemblySeconds": 68.663864187,
+      "firstSeconds": 2.3385241139999997,
+      "profilesRequested": 205,
+      "observationSeconds": 120.261787484,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "0-1",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "equipment",
+      "arm": "control",
+      "repeat": 2,
+      "assemblySeconds": 118.218392542,
+      "firstSeconds": 5.514346398,
+      "profilesRequested": 55,
+      "observationSeconds": 120.159618114,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "6-7",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "equipment",
+      "arm": "staged",
+      "repeat": 1,
+      "assemblySeconds": 57.098712350999996,
+      "firstSeconds": 2.3597520760000004,
+      "profilesRequested": 217,
+      "observationSeconds": 120.147893838,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "6-7",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    },
+    {
+      "mode": "equipment",
+      "arm": "staged",
+      "repeat": 2,
+      "assemblySeconds": 104.698603169,
+      "firstSeconds": 5.617686975999999,
+      "profilesRequested": 78,
+      "observationSeconds": 120.101188516,
+      "statusAtDeadline": "running",
+      "pipelineCpuPair": "0-1",
+      "lots": 1183,
+      "domain": "2369605949965998406207733760"
+    }
+  ],
+  "wallTimeNote": "Concurrent control/candidate on disjoint pinned CPU pairs; second run swaps pairs. Shared machine load varied.",
+  "normalization": [
+    {
+      "rowsPerPass": 20992,
+      "hash": "f1c0fd50fc36a2e24a5aef8d28e161217f753f8309a3b74001ffb20c4472025f",
+      "seconds": [
+        0.24343355999999994,
+        0.20461448500000007,
+        0.19834447599999977
+      ]
+    },
+    {
+      "rowsPerPass": 20992,
+      "hash": "f1c0fd50fc36a2e24a5aef8d28e161217f753f8309a3b74001ffb20c4472025f",
+      "seconds": [
+        0.20672695700000007,
+        0.23437100800000008,
+        0.1221513630000004
+      ]
+    },
+    {
+      "rowsPerPass": 20992,
+      "hash": "f1c0fd50fc36a2e24a5aef8d28e161217f753f8309a3b74001ffb20c4472025f",
+      "seconds": [
+        0.6686523950000001,
+        0.5940944559999998,
+        0.7675801850000002
+      ]
+    },
+    {
+      "rowsPerPass": 20992,
+      "hash": "f1c0fd50fc36a2e24a5aef8d28e161217f753f8309a3b74001ffb20c4472025f",
+      "seconds": [
+        1.2047393149999999,
+        0.9857168220000003,
+        0.6235910779999995
+      ]
+    }
+  ],
+  "verifiedBasket": {
+    "result": {
+      "dps": 23922.52025874197,
+      "dpsError": 35.04344818786102,
+      "confidence": 95,
+      "iterations": 750,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "baseline": {
+      "dps": 20222.08300902952,
+      "dpsError": 29.439172671237706,
+      "confidence": 95,
+      "iterations": 750,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "gain": 3700.4372497124496,
+    "copper": 95182400,
+    "verifiedLots": 8,
+    "engine": "SimulationCraft 1210-01 · 18428cd"
+  }
+}

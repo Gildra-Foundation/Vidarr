@@ -1,0 +1,120 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+  "mode": "full",
+  "slots": [
+    4
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 922.2856643790102,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Chest",
+        "item": {
+          "id": 275005
+        },
+        "name": "Krol'dok Warplate Chest",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "kroldok-stronghold",
+            "kind": "dungeon",
+            "zone": "Krol'dok Stronghold",
+            "zoneId": 16842,
+            "boss": "Nar'gurk",
+            "npcId": 258964,
+            "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-kroldok-stronghold-guide/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 927.4687744983913,
+    "gain": 5.183110119381126,
+    "gainPerGold": null,
+    "gainStandardError": 0.018360089890807993
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 689.0513332281242,
+    "dps": 692.8671232180099,
+    "gain": 3.8157899898855727,
+    "standardError": 0.01331862591809777,
+    "changes": {
+      "chest": 275005
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40,
+        "rangedCrit": 6,
+        "rangedAttackPower": 100
+      }
+    },
+    "emptySlots": [
+      "chest"
+    ]
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "kroldok-stronghold"
+  ],
+  "domainExhausted": true
+}

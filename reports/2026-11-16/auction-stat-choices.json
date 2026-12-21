@@ -1,0 +1,78 @@
+{
+  "offers": 1783,
+  "retained": 1564,
+  "groupsBefore": 1165,
+  "groupsAfter": 989,
+  "rawBefore": "3554639985504742834117017600",
+  "rawAfter": "43174805957950867200000000",
+  "singleComparisonsWithCachedResults": 216,
+  "retainedAtLeastAsHighDPS": 216,
+  "examples": [
+    [
+      {
+        "name": "Кровокаленые наголенники",
+        "priceGold": 321.77,
+        "stats": {
+          "crit_rating": 26,
+          "mastery_rating": 26,
+          "stamina": 362,
+          "strint": 30
+        }
+      },
+      {
+        "name": "Кровокаленые наголенники",
+        "priceGold": 109.87,
+        "stats": {
+          "crit_rating": 27,
+          "mastery_rating": 27,
+          "stamina": 382,
+          "strint": 31
+        }
+      }
+    ],
+    [
+      {
+        "name": "Кровокаленый нагрудник",
+        "priceGold": 674.87,
+        "stats": {
+          "crit_rating": 37,
+          "mastery_rating": 37,
+          "stamina": 534,
+          "strint": 42
+        }
+      },
+      {
+        "name": "Кровокаленый нагрудник",
+        "priceGold": 550.95,
+        "stats": {
+          "crit_rating": 38,
+          "mastery_rating": 38,
+          "stamina": 566,
+          "strint": 44
+        }
+      }
+    ],
+    [
+      {
+        "name": "Кровокаленые наручи",
+        "priceGold": 578.14,
+        "stats": {
+          "crit_rating": 20,
+          "haste_rating": 20,
+          "stamina": 287,
+          "strint": 23
+        }
+      },
+      {
+        "name": "Кровокаленые наручи",
+        "priceGold": 567.04,
+        "stats": {
+          "crit_rating": 21,
+          "haste_rating": 21,
+          "stamina": 301,
+          "strint": 24
+        }
+      }
+    ]
+  ]
+}

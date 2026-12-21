@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "db03d65c04341099b89e744656885c57fe7b40b0",
+  "mode": "full",
+  "slots": [
+    7
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 565.1124373842976,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Waist",
+        "item": {
+          "id": 273089
+        },
+        "name": "Slither Cord",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "wailing-caverns",
+            "kind": "dungeon",
+            "zone": "Wailing Caverns",
+            "zoneId": 718,
+            "boss": "Lord Pythas",
+            "npcId": 3670,
+            "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 567.7529153607792,
+    "gain": 2.640477976481634,
+    "gainPerGold": null,
+    "gainStandardError": 0.5343385334209761
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "wailing-caverns"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

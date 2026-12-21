@@ -1,0 +1,29 @@
+{
+  "spec": "rogue-combat",
+  "id": 18505,
+  "slot": "waist",
+  "item": "cf50f5ded39d8a2cb565a51fc16de1316b49daf677b986ca2a83ff8121c7b2ec",
+  "trial": "683c8d39430cbeb37ac582f6d7a46220a200325c7555b1e520b1f318ca46848c",
+  "row": "aaa61e1dbee5feda443cbdf968472a5fe102bbd0d232eec79e7ee978ef9bfc25",
+  "direct": "db6fddc33f93bed53f4bd127b3ac3e6ea05e3cab9ae214107fcba4bda364c85b",
+  "restored": "db6fddc33f93bed53f4bd127b3ac3e6ea05e3cab9ae214107fcba4bda364c85b",
+  "removed": "db6fddc33f93bed53f4bd127b3ac3e6ea05e3cab9ae214107fcba4bda364c85b",
+  "skill": {
+    "bonuses": {
+      "Dagger": 1
+    },
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 0,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

@@ -1,0 +1,30 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "604d3d6595367fec8f2c4763d1a6faa69c569249",
+  "mode": "quick",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 493.9805973199688,
+  "bestDps": {
+    "changes": [],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 493.9805973199688,
+    "gain": 0,
+    "gainPerGold": null,
+    "gainStandardError": 0
+  },
+  "scored": 1,
+  "simulationFights": 750,
+  "locations": [
+    "uldaman"
+  ],
+  "domainExhausted": false,
+  "visited": 1,
+  "domainSize": "4"
+}

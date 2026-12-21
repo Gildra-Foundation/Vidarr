@@ -1,0 +1,88 @@
+{
+  "id": 10844,
+  "spec": "hunter-marksmanship",
+  "slot": "main_hand",
+  "index": 14,
+  "item": "75ec267c38ccad3e0b7f5a5fe8af1004aa8bade322811cb3a4e8a32fc0eea1c6",
+  "request": "d87325198070b391d5fa750d2b66489d72a86c42c468e6bda543d96b64514bb5",
+  "primary": "4907be8815b100b2a227aa300b71fb3f1e0b73c17c776a95a4f4d3500a129679",
+  "stripped": "4907be8815b100b2a227aa300b71fb3f1e0b73c17c776a95a4f4d3500a129679",
+  "events": {
+    "complete": 82663,
+    "harmful": 0,
+    "pets": null,
+    "taken": 750
+  },
+  "native": {
+    "spec": "hunter-marksmanship",
+    "id": 10844,
+    "slot": "main_hand",
+    "item": "75ec267c38ccad3e0b7f5a5fe8af1004aa8bade322811cb3a4e8a32fc0eea1c6",
+    "row": "fc2c972b1694d7b47f572e36d141fccf6bb905a81fb13451802ca4ad49752612",
+    "trial": "9a69fb54c4768d821243f7bd7e950d2694e3d4727a68a8b74a8dcf2882c79de9",
+    "after": "005a4953c409da61ed3b254cbfd41dacbc976ca85137cf531d8fed6dfa5da779",
+    "restored": "005a4953c409da61ed3b254cbfd41dacbc976ca85137cf531d8fed6dfa5da779",
+    "observed": "005a4953c409da61ed3b254cbfd41dacbc976ca85137cf531d8fed6dfa5da779",
+    "weak": "005a4953c409da61ed3b254cbfd41dacbc976ca85137cf531d8fed6dfa5da779",
+    "starts": 750,
+    "attempts": 0,
+    "dps": 276.9460181752703,
+    "actions": {
+      "Aimed Shot": [
+        8040.0,
+        7972.0,
+        4486655.017604628
+      ],
+      "Arcane Shot": [
+        4980.0,
+        4313.0,
+        2058357.653999986
+      ],
+      "Auto Shot": [
+        35154.0,
+        34911.0,
+        8734962.76654308
+      ],
+      "Item - Burst of Knowledge": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Item - Second Wind": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Multi-Shot": [
+        1612.0,
+        1600.0,
+        454311.208573703
+      ],
+      "Pet - Bite": [
+        750.0,
+        638.0,
+        60327.60763103876
+      ],
+      "Pet - Claw": [
+        19500.0,
+        16782.0,
+        905278.545173963
+      ],
+      "Pet Melee": [
+        45000.0,
+        38494.0,
+        2838665.9940529424
+      ],
+      "Rapid Fire": [
+        750.0,
+        0.0,
+        0.0
+      ],
+      "Serpent Sting": [
+        5598.0,
+        22428.0,
+        5386582.842195037
+      ]
+    }
+  }
+}

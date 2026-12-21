@@ -1,0 +1,15 @@
+{
+  "spec": "warrior-fury",
+  "id": 13353,
+  "slot": "off_hand",
+  "item": "6d6ae140a4ec61d2ed5852958d9fed7dd861eba69534bca5673e63106bcb7983",
+  "row": "90540a49aa54fd6d902a6d4d5f0b67fb8beca2685fe54d134fbd9388921bd055",
+  "trial": "f44ccb5119d30466b0a9281826890937e893def96aa16f70e323cf72d201cd83",
+  "after": "6b83e74b4acbbadee16e69492ec8c361b62753968f2fc3f19f20f95b088dc329",
+  "restored": "6b83e74b4acbbadee16e69492ec8c361b62753968f2fc3f19f20f95b088dc329",
+  "observed": "6b83e74b4acbbadee16e69492ec8c361b62753968f2fc3f19f20f95b088dc329",
+  "weak": null,
+  "starts": 750,
+  "attempts": 59808,
+  "dps": 206.36652910220906
+}

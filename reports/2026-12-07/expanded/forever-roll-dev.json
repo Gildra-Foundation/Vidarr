@@ -1,0 +1,56 @@
+{
+  "revision": "e208e3b553b9b91a687973c6fb1a680213efcef7",
+  "mode": "full",
+  "domainSize": "37",
+  "visited": 37,
+  "source": "loot",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "slots": [
+    10
+  ],
+  "locations": [
+    "uldaman"
+  ],
+  "randomProperties": true,
+  "baselineDps": 571.6932416466618,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 11118,
+          "randomSuffix": 13093
+        },
+        "name": "Archaedic Stone of the Elder",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "uldaman",
+            "kind": "dungeon",
+            "zone": "Uldaman",
+            "zoneId": 1337,
+            "boss": "Archaedas",
+            "npcId": 2748,
+            "evidence": "https://azeroth.wiki/forever/dungeons/uldaman",
+            "randomSuffix": 13093
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 584.2711286673882,
+    "gain": 12.577887020726394,
+    "gainPerGold": null,
+    "gainStandardError": 0.8492283937053358
+  },
+  "native": {
+    "unsupported": true
+  },
+  "observedRates": {},
+  "domainExhausted": true,
+  "scored": 36
+}

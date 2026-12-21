@@ -1,0 +1,21 @@
+REJECT complete ('cases', 'wrist', 'winner') Changed evidence: complete.json
+REJECT primary ('rows', 0, 'full') Changed evidence: primary.json
+REJECT slots (0, 'rejectedPair') Changed evidence: slots.json
+REJECT slots (2, 'native', 'iterations') Changed evidence: slots.json
+REJECT sets (2, 'missing') Changed evidence: sets.json
+REJECT table ('rows', 0, 'starts') Changed evidence: table.json
+REJECT table ('rows', 1, 'armor') Changed evidence: table.json
+REJECT before/feet ('revision',) Changed evidence: feet.json
+REJECT preview ('pair', 'gain') Changed evidence: preview.json
+REJECT replay ('head', 'missing') Different replay
+REJECT after/lost4 ('bestDps', 'changes', 0, 'oldItem', 'id') Different search domain or ranking
+REJECT after/lost4 ('setEffects', 'bestDps', 'unavailable') Incomplete bonus displayed
+REJECT after/wrist ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Different search domain or ranking
+REJECT after/magelegs ('scored',) Different search domain or ranking
+REJECT after/locklegs ('slots', 0) Different search domain or ranking
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-ironweave-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-ironweave-dev (0, 'rows', 1, 'overflow') Bad UI evidence
+REJECT ui/forever-ironweave-dev (0, 'rows', 0, 'setLines', 0) Missing set warning
+REJECT ui/forever-ironweave-dev (1, 'rows', 2, 'clipped') Bad UI evidence
+REJECT ui/forever-ironweave-dev (1, 'rows', 1, 'profileCaveat') Wrong isolated result

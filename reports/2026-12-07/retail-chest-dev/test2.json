@@ -1,0 +1,132 @@
+{
+  "stats": {
+    "startTime": "2026-12-10T18:54:11.168Z",
+    "duration": 59075.745,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "en-390",
+      "durationMs": 13687,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "en-390",
+      "durationMs": 11469,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-390",
+      "durationMs": 13510,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "en-390",
+      "durationMs": 11999,
+      "passed": true
+    },
+    {
+      "title": "chest search reports a verdict beside the button after progress, with no silent empty states",
+      "project": "en-390",
+      "durationMs": 14260,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "en-1440",
+      "durationMs": 8396,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "en-1440",
+      "durationMs": 6591,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-1440",
+      "durationMs": 7055,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "en-1440",
+      "durationMs": 6279,
+      "passed": true
+    },
+    {
+      "title": "chest search reports a verdict beside the button after progress, with no silent empty states",
+      "project": "en-1440",
+      "durationMs": 10174,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "ru-390",
+      "durationMs": 6933,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "ru-390",
+      "durationMs": 5842,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-390",
+      "durationMs": 6354,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "ru-390",
+      "durationMs": 5299,
+      "passed": true
+    },
+    {
+      "title": "chest search reports a verdict beside the button after progress, with no silent empty states",
+      "project": "ru-390",
+      "durationMs": 9406,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "ru-1440",
+      "durationMs": 5766,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "ru-1440",
+      "durationMs": 5638,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-1440",
+      "durationMs": 6141,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "ru-1440",
+      "durationMs": 5130,
+      "passed": true
+    },
+    {
+      "title": "chest search reports a verdict beside the button after progress, with no silent empty states",
+      "project": "ru-1440",
+      "durationMs": 6373,
+      "passed": true
+    }
+  ]
+}

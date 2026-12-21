@@ -1,0 +1,27 @@
+{
+  "id": 11808,
+  "spec": "mage-fire",
+  "index": 0,
+  "slot": "head",
+  "item": "a0101fd495be581d957da1f58dfc5ea4a56ab8723fb3160fe9461b8c4975efb8",
+  "request": "267459b3b5e4cd6f01c9c50380a883275c07f4fb31fa12007783993ceedcf215",
+  "sources": [
+    [
+      "blackrock-depths",
+      9156
+    ]
+  ],
+  "effects": [
+    17447
+  ],
+  "samples": 750,
+  "primary": "6f2c2b6a4a144fc06d03808a8efc052c5a15d16f0cacf355bd38a82bc111ab24",
+  "stripped": "6f2c2b6a4a144fc06d03808a8efc052c5a15d16f0cacf355bd38a82bc111ab24",
+  "primaryDps": 539.3952320891049,
+  "hits": 56432,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

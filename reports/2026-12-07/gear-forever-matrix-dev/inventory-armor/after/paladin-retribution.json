@@ -1,0 +1,33 @@
+{
+  "spec": "paladin-retribution",
+  "foreignGuestHTTP": 404,
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "effdc5c1b4bfdb27948eb1cbef9df9862a0f9839",
+  "mode": "full",
+  "slots": [
+    14
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 772.1773187149257,
+  "bestDps": {
+    "changes": [],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 772.1773187149257,
+    "gain": 0,
+    "gainPerGold": null,
+    "gainStandardError": 0
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "excavation-site"
+  ],
+  "domainExhausted": true,
+  "inventoryCount": 1,
+  "inventorySkipped": 0,
+  "manualBags": true
+}

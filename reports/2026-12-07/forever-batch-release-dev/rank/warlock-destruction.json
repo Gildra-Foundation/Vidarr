@@ -1,0 +1,17 @@
+{
+  "spec": "warlock-destruction",
+  "base": "c186f6f292970a1983d61387d18b367d1d678ec9a4442dd6048c94d84ba2d909",
+  "baseline": 868.9762905158284,
+  "rows": [
+    {
+      "id": 273044,
+      "dps": 879.8829486410114,
+      "sha": "4dd5f931e1f3087fc4e794234f00fda4777ac2542d032583378f2a82480a6ca0",
+      "dpsPerUnit": 10.90665812518295,
+      "standardError": 1.0055169656708882,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [],
+  "winner": 273044
+}

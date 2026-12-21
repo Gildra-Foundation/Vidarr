@@ -1,0 +1,118 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "id": 13255,
+  "item": "56376496feca3c55aabe636b2ad961129eb46e3b12411d6d5a38efdb57b7d2b9",
+  "sources": [
+    [
+      "blackrock-spire",
+      9236
+    ]
+  ],
+  "iterations": 750,
+  "rows": {
+    "hunter-marksmanship": {
+      "request": "bdf93c4d1923a494d010fc1c39cb0481259be29849bf72752fcf091d9ce7ebdb",
+      "full": "8a6cf9144143175b745f96ef115b66aa09b9febc382d5723a1752bfc45e37061",
+      "removed": {
+        "physical": {
+          "scores": "47c54f73ac93e4708313e50f5fc93f25849d01917ca09ff884bf59f4675a2cc1",
+          "dpsPerUnit": 0.8573128753860466,
+          "standardError": 0.001891186109338135,
+          "identicalFights": 0
+        },
+        "rangedHit": {
+          "scores": "b70ba6a1686d222e13e0c656f8b8fb15a3f660dcd63ae98da7fb29fc14d2157b",
+          "dpsPerUnit": 21.410365885867304,
+          "standardError": 0.8991611847318983,
+          "identicalFights": 93
+        },
+        "both": {
+          "scores": "ed2dce6d7fe8f0984f8b206946fb666cc8af6e2832c59b0df477798a8af5e1c7",
+          "dpsPerUnit": 22.24811870427373,
+          "standardError": 0.8986030069469275,
+          "identicalFights": 0
+        }
+      }
+    },
+    "paladin-retribution": {
+      "request": "e76858c2a1b67c9d5b2e110c3d31c6cb7d4e75401e21b3f3072d941d91e808b2",
+      "full": "7dc3831f4e3af00686f75eb75de34dacf67e51bfdc267a180a5b226da9b4a8b0",
+      "removed": {
+        "physical": {
+          "scores": "fe7b363ff7d589563922fd8c9dc7abf382bf4ce0e52549a034b5b30d23f103ff",
+          "dpsPerUnit": 0.45561047917880326,
+          "standardError": 0.0017081959520320643,
+          "identicalFights": 0
+        },
+        "rangedHit": {
+          "scores": "7dc3831f4e3af00686f75eb75de34dacf67e51bfdc267a180a5b226da9b4a8b0",
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        "both": {
+          "scores": "fe7b363ff7d589563922fd8c9dc7abf382bf4ce0e52549a034b5b30d23f103ff",
+          "dpsPerUnit": 0.45561047917880326,
+          "standardError": 0.0017081959520320643,
+          "identicalFights": 0
+        }
+      }
+    },
+    "shaman-elemental": {
+      "request": "846e83ca57196de90860dcccfa200c4809bc21d955b91a561f932c455b4bb9aa",
+      "full": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+      "removed": {
+        "physical": {
+          "scores": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        "rangedHit": {
+          "scores": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        "both": {
+          "scores": "175dd22e1f03527f0100e073b81c4616eae50001af2be1409b234d51ce286922",
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        }
+      }
+    },
+    "warrior-fury": {
+      "request": "63cc7177bed4a8218545e5d9bac8c9146935de7c2ae658926a8470b7f6a29c90",
+      "full": "6c9c9589c2b6ee10686d2961e9bdcfe9a3f615a15aef68c4469045e784eeae6b",
+      "removed": {
+        "physical": {
+          "scores": "272fd2ff4b06f909f9909809722b9e4f321f094fa76d5e91bcbbed7d2d963607",
+          "dpsPerUnit": 1.5284442563612326,
+          "standardError": 0.0032410247965237947,
+          "identicalFights": 0
+        },
+        "rangedHit": {
+          "scores": "6c9c9589c2b6ee10686d2961e9bdcfe9a3f615a15aef68c4469045e784eeae6b",
+          "dpsPerUnit": 0.0,
+          "standardError": 0.0,
+          "identicalFights": 750
+        },
+        "both": {
+          "scores": "272fd2ff4b06f909f9909809722b9e4f321f094fa76d5e91bcbbed7d2d963607",
+          "dpsPerUnit": 1.5284442563612326,
+          "standardError": 0.0032410247965237947,
+          "identicalFights": 0
+        }
+      }
+    }
+  },
+  "excluded": [
+    "druid-balance",
+    "mage-fire",
+    "priest-shadow",
+    "rogue-combat",
+    "warlock-destruction"
+  ]
+}

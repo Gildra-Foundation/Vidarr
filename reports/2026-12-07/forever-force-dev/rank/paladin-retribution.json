@@ -1,0 +1,73 @@
+{
+  "spec": "paladin-retribution",
+  "base": "fe7b363ff7d589563922fd8c9dc7abf382bf4ce0e52549a034b5b30d23f103ff",
+  "baseline": 929.6929934304886,
+  "rows": [
+    {
+      "id": 18306,
+      "dps": 930.4424892074367,
+      "sha": "7092936c5df91387354af954076ea8929f005968649d04701be0aafb1028fe7a",
+      "dpsPerUnit": 0.7494957769480233,
+      "standardError": 0.021177672817505933,
+      "identicalFights": 0
+    },
+    {
+      "id": 18309,
+      "dps": 937.1689033109385,
+      "sha": "d323ab3413d80506aaa023ce278c4807623905bfbddf7e308a675300e16aa3a0",
+      "dpsPerUnit": 7.475909880449961,
+      "standardError": 0.025075329422371347,
+      "identicalFights": 0
+    },
+    {
+      "id": 18326,
+      "dps": 934.0869373434526,
+      "sha": "939d88371a0a28ea7f12dc7b8bb834b91149eda2efa9321efafdde62b5ed8690",
+      "dpsPerUnit": 4.393943912964088,
+      "standardError": 0.01555463086967959,
+      "identicalFights": 0
+    },
+    {
+      "id": 18349,
+      "dps": 937.3101411652814,
+      "sha": "c884e4bb12000a755ff95d5785a7b4eef22a2f240627ad007c84bf418bdc06a3",
+      "dpsPerUnit": 7.617147734792796,
+      "standardError": 0.260793366098732,
+      "identicalFights": 72
+    },
+    {
+      "id": 18377,
+      "dps": 938.5647075279469,
+      "sha": "6efa836d131a7974b58c1b7db87292f2bb518505523fb8def0c9b99a26dd8b63",
+      "dpsPerUnit": 8.87171409745836,
+      "standardError": 0.16594860954895355,
+      "identicalFights": 0
+    },
+    {
+      "id": 18383,
+      "dps": 934.5468325498621,
+      "sha": "fdfc206ead1cc15a87f7d8ecdbb3eb7793778cd8c221766f287b2944185359a7",
+      "dpsPerUnit": 4.853839119373477,
+      "standardError": 0.31589938988252214,
+      "identicalFights": 0
+    },
+    {
+      "id": 18387,
+      "dps": 942.0886509794944,
+      "sha": "6622a08b51d6f11ae27be8033ea44c0eb935cdcc54362c707d126ec7387e0af3",
+      "dpsPerUnit": 12.395657549005845,
+      "standardError": 0.2596280972508793,
+      "identicalFights": 0
+    },
+    {
+      "id": 18527,
+      "dps": 936.8272617613235,
+      "sha": "83bb15ad8588db6039c75bf58a3755387df1d4cb1cf7518b5e29409b449c6635",
+      "dpsPerUnit": 7.134268330834865,
+      "standardError": 0.02363145977090108,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [],
+  "winner": 18387
+}

@@ -1,0 +1,7 @@
+780c47474 Player Count player main-hand events in WoWSims and verify item proc registrations
+b82f602c1 Player Check locked off-hand inventory and every legal alternative from two dungeons
+f0828505e Player Reconcile all 80 main-hand controls and reject any melee attempts or changed stats
+8213e6876 Player Enable 77 verified zero-melee examples and preserve main-hand restrictions
+90ea91abc Player Test locked main-hand results, guest isolation and divergent preset labels
+728752d95 Player Audit main-hand controls and DEV recommendations with 22 evidence mutations
+9c15feafe Player Record main-hand coverage boundaries and remaining active effects

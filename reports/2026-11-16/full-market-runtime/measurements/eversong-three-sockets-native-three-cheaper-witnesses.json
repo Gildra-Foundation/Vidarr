@@ -1,0 +1,79 @@
+{
+  "method": "All 3×3×7 closed nonempty per-slot menus for the deliberately selected measured 2×2×3 cube and every distinct actual affordable-price breakpoint within each menu, baseline included. Fixed ordered native reports and actual production ranking. No generated scores or synthetic prices. Per protected full-score class preserve any receipt with fewer than three different strictly cheaper old identities. Compare the original and reduced result including peak, two recommended receipt hashes, preferred representative, runner-up and reported statistical comparisons.",
+  "counts": {
+    "checked": 462,
+    "distinctRecommendations": 0,
+    "strictlyPrunableMenus": 6,
+    "removedReceiptOccurrences": 6,
+    "staleMarginWithOnlyOne": 8,
+    "largestReduction": 1
+  },
+  "examples": {
+    "threeCheaper": {
+      "domain": "strict",
+      "budget": 7127000,
+      "raw": {
+        "verifiedObjectives": {
+          "dps": "d59017d731286ddc87910006d48660d1b31bac07da530d464bc62032a2ea2590",
+          "value": "d59017d731286ddc87910006d48660d1b31bac07da530d464bc62032a2ea2590"
+        },
+        "peak": "35f04b864aa0c8b2bff6d56a9165ead5f2d1e7060102418667d92985fe11d213",
+        "prefer": "d59017d731286ddc87910006d48660d1b31bac07da530d464bc62032a2ea2590",
+        "significant": false,
+        "margin": 673,
+        "second": "03d7d190a242f9f08ec4e8fae3d89747fe1f356274ee7b9b4727377bcb4a64be"
+      },
+      "reduced": {
+        "verifiedObjectives": {
+          "dps": "d59017d731286ddc87910006d48660d1b31bac07da530d464bc62032a2ea2590",
+          "value": "d59017d731286ddc87910006d48660d1b31bac07da530d464bc62032a2ea2590"
+        },
+        "peak": "35f04b864aa0c8b2bff6d56a9165ead5f2d1e7060102418667d92985fe11d213",
+        "prefer": "d59017d731286ddc87910006d48660d1b31bac07da530d464bc62032a2ea2590",
+        "significant": false,
+        "margin": 673,
+        "second": "03d7d190a242f9f08ec4e8fae3d89747fe1f356274ee7b9b4727377bcb4a64be"
+      },
+      "pruned": [
+        {
+          "gems": [
+            240864,
+            240864,
+            240896
+          ],
+          "price": 7127000,
+          "costlierKey": "d35a0439404d1730afccf58dea6672871f9cf5308bdaf7ba75317e9e06e09083",
+          "cheaperWitnesses": [
+            {
+              "gems": [
+                240864,
+                240895,
+                240895
+              ],
+              "price": 4390400,
+              "key": "03d7d190a242f9f08ec4e8fae3d89747fe1f356274ee7b9b4727377bcb4a64be"
+            },
+            {
+              "gems": [
+                240895,
+                240864,
+                240895
+              ],
+              "price": 4390400,
+              "key": "1631d25494e4b460afa4dfc6617ae953f2f088a7058d7c6be4372387015081d4"
+            },
+            {
+              "gems": [
+                240895,
+                240895,
+                240864
+              ],
+              "price": 4390400,
+              "key": "5ac083a7aeb93585c60769169632c1a33b787d6f7b8b2671b5efe9108e28d084"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

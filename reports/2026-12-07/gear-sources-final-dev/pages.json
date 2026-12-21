@@ -1,0 +1,70 @@
+{
+  "https://www.neverff.com/wow-forever/dungeons/deadmines": {
+    "sha256": "7cf712816866c480a0db09a283c20e420b1da0ca3a574a15a6fffa4bf8448b9a",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/wailing-caverns": {
+    "sha256": "0d12404e48b5fb2dc51ffc0c136a9965d300d77c72cb81a84765f4bbab2bbb5f",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/blackfathom-deeps": {
+    "sha256": "218536488ca247467db44ab42f57abb1e4d95f637a836bc95d430264ff15fc3d",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/stormwind-stockade": {
+    "sha256": "9268f49c93ae7036736ea3e0872635b2f4b20a5c2e28426e0631b3514b4c39f2",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/gnomeregan": {
+    "sha256": "f6a013ba88219e43706c3c87be81039ef42ecd43bf85a44dffba97f02121fafa",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/razorfen-kraul": {
+    "sha256": "89b1f536488bc14798371a9bb283fd92f799fdacd97202fc1e4c57a199512142",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/scarlet-monastery": {
+    "sha256": "95d761af7e9860dc037c37fe9b67d1163d1ab8b72337d855122754d4fb16808b",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/uldaman": {
+    "sha256": "cdea80793f0a2bedd572e073bcd159b881234a5d79d070193f4e4697159d9529",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/zul-farrak": {
+    "sha256": "15994f80e4ff99bcc17763fa41d780890dfe3938bef1c902020aa6846324edda",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/maraudon": {
+    "sha256": "f5f68ca2065ea37289e71e36da4aa7a73aa74795a39e2aea42e95e3dae04f669",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/sunken-temple": {
+    "sha256": "fc620a35e8eee2472d75fae5c8ed5cc0f3b05504d5516886c3e64f26f1e9cbfe",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/blackrock-depths": {
+    "sha256": "984211fd3e6277a7382caee63addad373cba340e4ee736a1648e274fe3340724",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/dire-maul": {
+    "sha256": "0c589774968d96c49c5368336cbf576981b6d7b91d7382b5e1998b4e2038157e",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/stratholme": {
+    "sha256": "94ec5662f13aa7a5d01d427203cda370c1f7ef531decab26866de67cc6792a57",
+    "same": false
+  },
+  "https://www.neverff.com/wow-forever/dungeons/scholomance": {
+    "sha256": "969ebb0e867a9102a93909799fcf79cf7cbea013f3a9090d9a1a799ce57dac21",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/hall-of-thanes": {
+    "sha256": "03fab655a3e91dd47d0a638d0ce31b7a9844376f43827c9a65099d33b4861657",
+    "same": true
+  },
+  "https://www.neverff.com/wow-forever/dungeons/drowned-city": {
+    "sha256": "bdd82d5a104ad0a3d1f97f98cd1dc5958903d91e8eda3ba4cc72dfa6a65dd7b2",
+    "same": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "statusAtDeadline": "running",
+  "secondsToFirstRecommendation": 2.744058507,
+  "firstObservedAssemblySeconds": 112.816181849,
+  "secondsObserved": 120.193499208,
+  "simulationProfilesRequested": 78,
+  "assignmentCountBeforeConstraints": "2369605949965998406207733760",
+  "affinity": "0-1",
+  "performanceCaveat": "A simultaneous discovery experiment used SMT siblings 4 and 5 of cores 0 and 1. Absolute throughput is not comparable to isolated runs."
+}

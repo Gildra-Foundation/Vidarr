@@ -1,0 +1,30 @@
+[
+  {
+    "run": "control1",
+    "nativeInvocations": 50,
+    "wallSeconds": 80.77949413200001,
+    "nativeCPUSeconds": 144.06730099999996,
+    "replaySeconds": 1.8180657900000001
+  },
+  {
+    "run": "candidate1",
+    "nativeInvocations": 50,
+    "wallSeconds": 86.024518566,
+    "nativeCPUSeconds": 143.35545700000006,
+    "replaySeconds": 1.3929042309999997
+  },
+  {
+    "run": "candidate2",
+    "nativeInvocations": 50,
+    "wallSeconds": 136.202815803,
+    "nativeCPUSeconds": 182.69034100000002,
+    "replaySeconds": 2.6062861820000003
+  },
+  {
+    "run": "control2",
+    "nativeInvocations": 50,
+    "wallSeconds": 124.987750904,
+    "nativeCPUSeconds": 192.23558,
+    "replaySeconds": 2.611420919
+  }
+]

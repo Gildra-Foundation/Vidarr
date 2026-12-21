@@ -1,0 +1,552 @@
+{
+  "market": "EU Eversong, synchronized realm and commodity snapshot 2026-11-18T21:23:38Z",
+  "engine": "SimulationCraft 18428cd",
+  "contract": {
+    "slots": 16,
+    "budgetGold": 10000,
+    "cpuCores": 2,
+    "candidateIterations": 100,
+    "finalistIterations": 750,
+    "deadlineSeconds": 180
+  },
+  "versions": {
+    "deployed": "3183dbd325",
+    "control": "07b48b902",
+    "candidate": "82171ec6ec31d72d1d3a8bebd2cb97304cca45ca"
+  },
+  "effect": "Six fixed jewelry missives consume both native craft placeholders before crafted_stats is read. Two pairs of no-op rank markers are normalized only in comparison keys. Physical lot and cache precision stay separate.",
+  "verifiedBareMarket": {
+    "before": {
+      "acceptedOptions": 812,
+      "before": "6578145756",
+      "afterDominance": "5638410648",
+      "afterLocalRules": 4002063390,
+      "affordable": {
+        "1": 5,
+        "2": 18,
+        "5": 103,
+        "100": 40378,
+        "1000": 29361265,
+        "10000": 940345087
+      },
+      "notes": "Bare equipment assignments of verified options on the synchronized 18 Nov archive. Prices in copper with lot quantities, exact allocation by connected components and unique/hand checks; counts are not distinct DPS results."
+    },
+    "after": {
+      "acceptedOptions": 812,
+      "before": "6329559600",
+      "afterDominance": "5425336800",
+      "afterLocalRules": 3849557400,
+      "affordable": {
+        "1": 5,
+        "2": 18,
+        "5": 103,
+        "100": 40378,
+        "1000": 29361265,
+        "10000": 909005736
+      },
+      "notes": "Bare equipment assignments of verified options on the synchronized 18 Nov archive. Prices in copper with lot quantities, exact allocation by connected components and unique/hand checks; counts are not distinct DPS results."
+    },
+    "removedAffordable": 31339351,
+    "slotDomains": {
+      "before": {
+        "slotGroups": {
+          "FINGER_1": 140,
+          "FINGER_2": 140,
+          "MAIN_HAND": 2,
+          "NECK": 100,
+          "OFF_HAND": 2,
+          "SHOULDER": 12,
+          "TRINKET_1": 1,
+          "TRINKET_2": 1,
+          "WAIST": 6
+        },
+        "assignments": "6578145756"
+      },
+      "after": {
+        "slotGroups": {
+          "FINGER_1": 138,
+          "FINGER_2": 138,
+          "MAIN_HAND": 2,
+          "NECK": 99,
+          "OFF_HAND": 2,
+          "SHOULDER": 12,
+          "TRINKET_1": 1,
+          "TRINKET_2": 1,
+          "WAIST": 6
+        },
+        "assignments": "6329559600"
+      },
+      "removedBeforeLegalityAndBudget": "248586156"
+    }
+  },
+  "finiteMarket": {
+    "physicalListings": 4,
+    "items": [
+      215130,
+      215137
+    ],
+    "quantityPerListing": 1,
+    "selectedSlots": [
+      "FINGER_1",
+      "FINGER_2"
+    ],
+    "ownedRings": false,
+    "purchasableEnhancements": 0,
+    "checks": "Both complete recommendation objects including physical purchases, price, ties and DPS match the deployed and parent versions on both seeds. Enhanced verified objective keys also match.",
+    "runs": {
+      "equipment": {
+        "31459": {
+          "deployed": {
+            "elapsedSeconds": 52.653,
+            "workerCpuSeconds": 85.44605100000001,
+            "profiles": {
+              "auction-candidate": 9,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 30,
+            "workerHttpCallsCompleted": 11,
+            "stagesWallMs": {
+              "ownership": 2.2,
+              "armory": 3.9,
+              "market": 156.0,
+              "equippedPresentation": 3.3,
+              "equippedCatalog": 3.1,
+              "catalog": 0.2,
+              "details": 0.5,
+              "references": 1.5,
+              "variants": 601.3,
+              "search": 4168.0,
+              "checkpoint": 78.0,
+              "assembly": 47395.5
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "control": {
+            "elapsedSeconds": 55.287,
+            "workerCpuSeconds": 90.80987,
+            "profiles": {
+              "auction-candidate": 9,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 30,
+            "workerHttpCallsCompleted": 11,
+            "stagesWallMs": {
+              "ownership": 4.3,
+              "armory": 3.8,
+              "market": 272.0,
+              "equippedPresentation": 5.5,
+              "equippedCatalog": 5.2,
+              "catalog": 0.3,
+              "details": 0.7,
+              "references": 2.2,
+              "variants": 461.3,
+              "search": 4475.8,
+              "checkpoint": 59.8,
+              "assembly": 49743.1
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "candidate": {
+            "elapsedSeconds": 26.705,
+            "workerCpuSeconds": 42.465311,
+            "profiles": {
+              "auction-candidate": 6,
+              "auction-finalist": 9
+            },
+            "completedProfiles": 15,
+            "workerHttpCallsCompleted": 12,
+            "stagesWallMs": {
+              "ownership": 3.5,
+              "armory": 3.1,
+              "market": 230.3,
+              "equippedPresentation": 6.5,
+              "equippedCatalog": 6.2,
+              "catalog": 0.4,
+              "details": 3.7,
+              "references": 2.3,
+              "variants": 349.1,
+              "search": 2662.2,
+              "checkpoint": 88.2,
+              "assembly": 23088.4
+            },
+            "assignmentCount": "9",
+            "legalCount": 9
+          }
+        },
+        "4862137": {
+          "deployed": {
+            "elapsedSeconds": 51.52,
+            "workerCpuSeconds": 85.238289,
+            "profiles": {
+              "auction-candidate": 9,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 30,
+            "workerHttpCallsCompleted": 11,
+            "stagesWallMs": {
+              "ownership": 3.0,
+              "armory": 4.1,
+              "market": 165.7,
+              "equippedPresentation": 3.7,
+              "equippedCatalog": 3.5,
+              "catalog": 0.2,
+              "details": 0.7,
+              "references": 2.1,
+              "variants": 359.6,
+              "search": 3570.4,
+              "checkpoint": 74.9,
+              "assembly": 47039.8
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "control": {
+            "elapsedSeconds": 54.883,
+            "workerCpuSeconds": 89.74965200000001,
+            "profiles": {
+              "auction-candidate": 9,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 30,
+            "workerHttpCallsCompleted": 11,
+            "stagesWallMs": {
+              "ownership": 2.3,
+              "armory": 3.6,
+              "market": 173.0,
+              "equippedPresentation": 5.7,
+              "equippedCatalog": 5.5,
+              "catalog": 0.3,
+              "details": 0.8,
+              "references": 2.2,
+              "variants": 417.9,
+              "search": 4335.3,
+              "checkpoint": 68.7,
+              "assembly": 49615.2
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "candidate": {
+            "elapsedSeconds": 35.1,
+            "workerCpuSeconds": 44.830376,
+            "profiles": {
+              "auction-candidate": 6,
+              "auction-finalist": 9
+            },
+            "completedProfiles": 15,
+            "workerHttpCallsCompleted": 12,
+            "stagesWallMs": {
+              "ownership": 3.8,
+              "armory": 3.9,
+              "market": 201.8,
+              "equippedPresentation": 5.0,
+              "equippedCatalog": 4.8,
+              "catalog": 0.3,
+              "details": 0.8,
+              "references": 2.3,
+              "variants": 421.7,
+              "search": 2957.5,
+              "checkpoint": 125.9,
+              "assembly": 31075.8
+            },
+            "assignmentCount": "9",
+            "legalCount": 9
+          }
+        }
+      },
+      "enhanced": {
+        "31459": {
+          "deployed": {
+            "elapsedSeconds": 91.848,
+            "workerCpuSeconds": 86.76965399999999,
+            "profiles": {
+              "auction-candidate": 10,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 31,
+            "workerHttpCallsCompleted": 26,
+            "stagesWallMs": {
+              "ownership": 3.6,
+              "armory": 15.3,
+              "market": 237.4,
+              "equippedPresentation": 6.3,
+              "equippedCatalog": 6.1,
+              "catalog": 0.3,
+              "details": 3.3,
+              "references": 2.2,
+              "variants": 454.1,
+              "search": 4531.1,
+              "checkpoint": 503.6,
+              "assembly": 953.1,
+              "enhancements": 85054.7
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "control": {
+            "elapsedSeconds": 108.291,
+            "workerCpuSeconds": 102.13603100000002,
+            "profiles": {
+              "auction-candidate": 10,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 31,
+            "workerHttpCallsCompleted": 26,
+            "stagesWallMs": {
+              "ownership": 2.6,
+              "armory": 23.1,
+              "market": 165.9,
+              "equippedPresentation": 7.1,
+              "equippedCatalog": 7.0,
+              "catalog": 0.2,
+              "details": 0.9,
+              "references": 1.9,
+              "variants": 510.3,
+              "search": 4198.3,
+              "checkpoint": 672.6,
+              "assembly": 1036.5,
+              "enhancements": 101622.0
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "candidate": {
+            "elapsedSeconds": 50.837,
+            "workerCpuSeconds": 44.467558,
+            "profiles": {
+              "auction-candidate": 6,
+              "auction-finalist": 9
+            },
+            "completedProfiles": 15,
+            "workerHttpCallsCompleted": 14,
+            "stagesWallMs": {
+              "ownership": 4.2,
+              "armory": 13.1,
+              "market": 190.7,
+              "equippedPresentation": 4.2,
+              "equippedCatalog": 4.0,
+              "catalog": 0.2,
+              "details": 0.5,
+              "references": 1.5,
+              "variants": 287.3,
+              "search": 2471.8,
+              "checkpoint": 944.0,
+              "assembly": 827.5,
+              "enhancements": 46439.1
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          }
+        },
+        "4862137": {
+          "deployed": {
+            "elapsedSeconds": 117.487,
+            "workerCpuSeconds": 93.64702499999999,
+            "profiles": {
+              "auction-candidate": 10,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 31,
+            "workerHttpCallsCompleted": 26,
+            "stagesWallMs": {
+              "ownership": 3.3,
+              "armory": 18.7,
+              "market": 169.4,
+              "equippedPresentation": 3.1,
+              "equippedCatalog": 2.9,
+              "catalog": 0.2,
+              "details": 0.7,
+              "references": 1.4,
+              "variants": 337.6,
+              "search": 3786.4,
+              "checkpoint": 697.2,
+              "assembly": 827.8,
+              "enhancements": 111454.9
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "control": {
+            "elapsedSeconds": 116.783,
+            "workerCpuSeconds": 96.286062,
+            "profiles": {
+              "auction-candidate": 10,
+              "auction-finalist": 21
+            },
+            "completedProfiles": 31,
+            "workerHttpCallsCompleted": 26,
+            "stagesWallMs": {
+              "ownership": 4.3,
+              "armory": 18.6,
+              "market": 240.9,
+              "equippedPresentation": 5.1,
+              "equippedCatalog": 4.8,
+              "catalog": 0.4,
+              "details": 0.8,
+              "references": 2.3,
+              "variants": 424.0,
+              "search": 3905.5,
+              "checkpoint": 929.8,
+              "assembly": 830.7,
+              "enhancements": 110523.0
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          },
+          "candidate": {
+            "elapsedSeconds": 52.893,
+            "workerCpuSeconds": 43.054823999999996,
+            "profiles": {
+              "auction-candidate": 6,
+              "auction-finalist": 9
+            },
+            "completedProfiles": 15,
+            "workerHttpCallsCompleted": 14,
+            "stagesWallMs": {
+              "ownership": 4.1,
+              "armory": 8.0,
+              "market": 383.8,
+              "equippedPresentation": 5.1,
+              "equippedCatalog": 4.8,
+              "catalog": 0.3,
+              "details": 0.8,
+              "references": 2.3,
+              "variants": 537.8,
+              "search": 4397.5,
+              "checkpoint": 649.6,
+              "assembly": 1107.2,
+              "enhancements": 45836.7
+            },
+            "assignmentCount": "25",
+            "legalCount": 21
+          }
+        }
+      }
+    }
+  },
+  "independentNativeChecks": {
+    "profiles": [
+      "Mage_Fire",
+      "Warrior_Fury"
+    ],
+    "seedsAndSettings": [
+      {
+        "seed": 31459,
+        "iterations": 100,
+        "bare": true
+      },
+      {
+        "seed": 4862137,
+        "iterations": 750,
+        "gemOrEnchant": true
+      }
+    ],
+    "fights": 32,
+    "identicalPositivePairs": 12,
+    "distinctNegativePairs": 4,
+    "fields": [
+      "unrounded mean",
+      "standard error",
+      "event count",
+      "46 native stats"
+    ]
+  },
+  "fullMarketColdProbes": {
+    "equipment": {
+      "elapsedSeconds": 180.182,
+      "workerCpuSeconds": 22.991635,
+      "profiles": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      },
+      "completedProfiles": 6,
+      "workerHttpCallsCompleted": 5,
+      "stagesWallMs": {
+        "ownership": 3.9,
+        "armory": 0.8,
+        "market": 363.1,
+        "equippedPresentation": 3.8,
+        "equippedCatalog": 3.5,
+        "catalog": 3.9,
+        "details": 2474.4,
+        "references": 398.5,
+        "search": 4578.7,
+        "checkpoint": 5007.7,
+        "variants": 26831.0,
+        "assembly": 134784.6
+      },
+      "statusAtDeadline": "running",
+      "observedAtSeconds": 180.025,
+      "phaseAtDeadline": "simulating",
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": true,
+        "dataComplete": false
+      }
+    },
+    "enhanced": {
+      "elapsedSeconds": 180.204,
+      "workerCpuSeconds": 125.52566999999999,
+      "profiles": {
+        "auction-candidate": 5,
+        "auction-finalist": 57
+      },
+      "completedProfiles": 62,
+      "workerHttpCallsCompleted": 13,
+      "stagesWallMs": {
+        "ownership": 3.8,
+        "armory": 0.9,
+        "market": 218.1,
+        "equippedPresentation": 2.2,
+        "equippedCatalog": 2.0,
+        "catalog": 3.8,
+        "details": 457.4,
+        "references": 72.2,
+        "search": 3865.9,
+        "checkpoint": 7617.8,
+        "variants": 29898.9,
+        "assembly": 1888.6,
+        "enhancements": 130220.8
+      },
+      "statusAtDeadline": "running",
+      "observedAtSeconds": 180.102,
+      "phaseAtDeadline": "enhancements",
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      }
+    }
+  },
+  "goalReached": false
+}

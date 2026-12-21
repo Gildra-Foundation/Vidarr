@@ -1,0 +1,1032 @@
+{
+  "candidate": "04fccb64e70f3f1fa5da9470c1bd42d7ff948c31",
+  "parent": "53cafc0186c7c6ebc81523923610a01aba7e1cbd",
+  "scope": "Never drop one original finalist just because another has the same score. Once the first 64-receipt index has overflowed and public streaming rankings apply, prove that the fixed two real purchased weapons admit a cheaper pair of scrolls giving exactly the same total integer spell power. If that saving funds three distinct lower-total-cost original gem finalists with identical behavior, exclude this configuration and any lower-order digits covered by the proof. Outside purchases, prices, restricted SKUs, fixed sockets, and marginal stock are respected. Fail closed for any unverified host or unsupported edit. Prior checkpoint versions retain their original traversal.",
+  "actualPriceStudy": {
+    "equipment": [
+      {
+        "slot": "main_hand",
+        "itemId": 2029,
+        "bonusIds": [],
+        "contextId": 14,
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 864
+          }
+        ]
+      },
+      {
+        "slot": "off_hand",
+        "itemId": 2848,
+        "bonusIds": [],
+        "modifiers": [
+          {
+            "type": 28,
+            "value": 1418
+          }
+        ]
+      }
+    ],
+    "equipmentCopper": 4500000,
+    "weaponCopperSaved": 5083500,
+    "rows": {
+      "2": {
+        "reachableUniqueJewelryRanks": 94208,
+        "withThreeReachable": 64248,
+        "newWithExactHandSavings": 50359,
+        "alreadyThreeCheaperGems": 13863
+      },
+      "3": {
+        "reachableUniqueJewelryRanks": 262144,
+        "withThreeReachable": 262100,
+        "newWithExactHandSavings": 206578,
+        "alreadyThreeCheaperGems": 55522
+      }
+    },
+    "example": [
+      {
+        "gems": [
+          240869,
+          240877,
+          240867
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 66200,
+        "sourceTotal": 10013700,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              240867,
+              240869,
+              240877
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          },
+          {
+            "gems": [
+              240867,
+              240877,
+              240869
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          },
+          {
+            "gems": [
+              240869,
+              240867,
+              240877
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          }
+        ]
+      },
+      {
+        "gems": [
+          240877,
+          240869,
+          240867
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 66200,
+        "sourceTotal": 10013700,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              240867,
+              240869,
+              240877
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          },
+          {
+            "gems": [
+              240867,
+              240877,
+              240869
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          },
+          {
+            "gems": [
+              240869,
+              240867,
+              240877
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          }
+        ]
+      },
+      {
+        "gems": [
+          240877,
+          240867,
+          240869
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 66200,
+        "sourceTotal": 10013700,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              240867,
+              240869,
+              240877
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          },
+          {
+            "gems": [
+              240867,
+              240877,
+              240869
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          },
+          {
+            "gems": [
+              240869,
+              240867,
+              240877
+            ],
+            "gemCopper": 66200,
+            "total": 4930200
+          }
+        ]
+      },
+      {
+        "gems": [
+          240869,
+          240867,
+          154128
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 83400,
+        "sourceTotal": 10030900,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              154128,
+              240867,
+              240869
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          },
+          {
+            "gems": [
+              154128,
+              240869,
+              240867
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          },
+          {
+            "gems": [
+              240867,
+              154128,
+              240869
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          }
+        ]
+      },
+      {
+        "gems": [
+          240869,
+          154128,
+          240867
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 83400,
+        "sourceTotal": 10030900,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              154128,
+              240867,
+              240869
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          },
+          {
+            "gems": [
+              154128,
+              240869,
+              240867
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          },
+          {
+            "gems": [
+              240867,
+              154128,
+              240869
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          }
+        ]
+      },
+      {
+        "gems": [
+          240867,
+          240869,
+          154128
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 83400,
+        "sourceTotal": 10030900,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              154128,
+              240867,
+              240869
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          },
+          {
+            "gems": [
+              154128,
+              240869,
+              240867
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          },
+          {
+            "gems": [
+              240867,
+              154128,
+              240869
+            ],
+            "gemCopper": 83400,
+            "total": 4947400
+          }
+        ]
+      },
+      {
+        "gems": [
+          240869,
+          240865,
+          154128
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 99200,
+        "sourceTotal": 10046700,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              154128,
+              240865,
+              240869
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          },
+          {
+            "gems": [
+              154128,
+              240869,
+              240865
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          },
+          {
+            "gems": [
+              240865,
+              154128,
+              240869
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          }
+        ]
+      },
+      {
+        "gems": [
+          240869,
+          154128,
+          240865
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 99200,
+        "sourceTotal": 10046700,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              154128,
+              240865,
+              240869
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          },
+          {
+            "gems": [
+              154128,
+              240869,
+              240865
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          },
+          {
+            "gems": [
+              240865,
+              154128,
+              240869
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          }
+        ]
+      },
+      {
+        "gems": [
+          240865,
+          240869,
+          154128
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 99200,
+        "sourceTotal": 10046700,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              154128,
+              240865,
+              240869
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          },
+          {
+            "gems": [
+              154128,
+              240869,
+              240865
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          },
+          {
+            "gems": [
+              240865,
+              154128,
+              240869
+            ],
+            "gemCopper": 99200,
+            "total": 4963200
+          }
+        ]
+      },
+      {
+        "gems": [
+          240869,
+          240865,
+          240861
+        ],
+        "gear": 4500000,
+        "sourceHands": [
+          2505,
+          0
+        ],
+        "sourceHandsCopper": 5447500,
+        "sourceGemCopper": 94400,
+        "sourceTotal": 10041900,
+        "witnessHands": [
+          3830,
+          3830
+        ],
+        "newHandsCopper": 364000,
+        "witnesses": [
+          {
+            "gems": [
+              240861,
+              240865,
+              240869
+            ],
+            "gemCopper": 94400,
+            "total": 4958400
+          },
+          {
+            "gems": [
+              240861,
+              240869,
+              240865
+            ],
+            "gemCopper": 94400,
+            "total": 4958400
+          },
+          {
+            "gems": [
+              240865,
+              240861,
+              240869
+            ],
+            "gemCopper": 94400,
+            "total": 4958400
+          }
+        ]
+      }
+    ],
+    "scope": "Exactly one actual bought axe and mace, one +14 on main vs +7 on both; original stock 2+; other items retained; two owned prismatic rings and neck, original bare or direct socket edits. Logical gemstone ranks use three clean modern IDs, or two modern IDs plus one legacy rating. The cheapest same-rank receipt is counted once. Witnesses are simultaneously available alternatives at lower total purchase cost, with disjoint commodities. Includes only level 90 clean eligible choices after existing item filters; no claim that all global receipts are visited or excluded."
+  },
+  "fullStagePreparations": {
+    "modern": {
+      "kind": "modern",
+      "domain": 576,
+      "pricedBefore": 576,
+      "pricedAfter": 528,
+      "extraCuts": 48,
+      "nativeClassesBefore": 190,
+      "nativeClassesAfter": 190,
+      "originalTopThreePerClassUnchanged": true,
+      "allCutReceiptsHaveThreeStrictlyCheaperRetainedLogicalKeys": true,
+      "strides": {
+        "1": 48
+      },
+      "witness": [
+        {
+          "row": {
+            "key": "08f3443b1ac6933a752b58522ce16165822e7ee4b61ecdd7684f82d0557e9201",
+            "price": 10004700,
+            "rank": "0e343aa703543fb7293cf536447d338eefb4b9d2115afffd46536d2c1c722ab6",
+            "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+            "hands": [
+              2505,
+              0
+            ],
+            "gems": [
+              240869,
+              240869,
+              240867
+            ]
+          },
+          "alternatives": [
+            {
+              "key": "58779db424ab773370b7c44130d7403f8f8303c2a4c9ae4e535867f8f694a2d9",
+              "price": 4921200,
+              "rank": "6e6d2e1d7cc14e50e1ae126ce4fee23b1e26d1c84825db6c3cf09d6c670e6b81",
+              "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240869,
+                240867
+              ]
+            },
+            {
+              "key": "1f78e615b06717153bb32922ebeaed9e77053e38fe7d13c7e3adb05971a300f4",
+              "price": 4921200,
+              "rank": "e59b87ebefa2ce250f75bf3d4c6ed5ae3e5321dd80047d21f64beb22ab669e3b",
+              "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240867,
+                240869
+              ]
+            },
+            {
+              "key": "90cb938e15c73f1b9a53c4c0316e331add2336261d0f4bc9abd506deff4ff93f",
+              "price": 4921200,
+              "rank": "37ca07d6377b55711e9a17def79a40fe41935d4f2e8843eb7a493e7a93b165fc",
+              "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240867,
+                240869,
+                240869
+              ]
+            }
+          ]
+        },
+        {
+          "row": {
+            "key": "a50c2fbe39296794b99534ec76b855d443a78cdbd34f263f408e3c44988a65c2",
+            "price": 10012300,
+            "rank": "8a57b22c9be788c74caea562d59f45602c662eb269443f7aa7fe6def7fc2f13f",
+            "score": "63c1f9ba19ebc74cfd52a49f11f9f03a2d0f5f7def9f0c4166ecf006e4215f31",
+            "hands": [
+              2505,
+              0
+            ],
+            "gems": [
+              240869,
+              240869,
+              240877
+            ]
+          },
+          "alternatives": [
+            {
+              "key": "066df143834eaab0dd6595712d7e4253a744bdd74550161e6effda6fbc77a67c",
+              "price": 4928800,
+              "rank": "ca87b276ee698dd89e59e5fe8e90363af2586549dd2b32a18a69127055a6a31f",
+              "score": "63c1f9ba19ebc74cfd52a49f11f9f03a2d0f5f7def9f0c4166ecf006e4215f31",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240869,
+                240877
+              ]
+            },
+            {
+              "key": "6b83d6bc9147d5a8e4a492cc9851afaf75a99ca6391bf62c730f70bffe8dc78f",
+              "price": 4928800,
+              "rank": "a2649629ceaa83512719be4b32adae87b2a3dd37f57ff502fdfbc00279b19055",
+              "score": "63c1f9ba19ebc74cfd52a49f11f9f03a2d0f5f7def9f0c4166ecf006e4215f31",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240877,
+                240869
+              ]
+            },
+            {
+              "key": "1f13f631a2ad78deeac2117ab95bafbc7ef3ea68ce3fd06041552e12483295c5",
+              "price": 4928800,
+              "rank": "c7942a48f06bd94c3685ec3b0eb74f77fecb29ea6f4ec687597c911af19226dc",
+              "score": "63c1f9ba19ebc74cfd52a49f11f9f03a2d0f5f7def9f0c4166ecf006e4215f31",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240877,
+                240869,
+                240869
+              ]
+            }
+          ]
+        },
+        {
+          "row": {
+            "key": "6637eab9406a50d8f5a9988625a6d5f0c3941849375c81669bbdef759914b8b2",
+            "price": 10004700,
+            "rank": "6e6083f54725bda71e981b3114c6d79acdb123b114da797667f0c6f909af782d",
+            "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+            "hands": [
+              0,
+              2505
+            ],
+            "gems": [
+              240869,
+              240869,
+              240867
+            ]
+          },
+          "alternatives": [
+            {
+              "key": "58779db424ab773370b7c44130d7403f8f8303c2a4c9ae4e535867f8f694a2d9",
+              "price": 4921200,
+              "rank": "6e6d2e1d7cc14e50e1ae126ce4fee23b1e26d1c84825db6c3cf09d6c670e6b81",
+              "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240869,
+                240867
+              ]
+            },
+            {
+              "key": "1f78e615b06717153bb32922ebeaed9e77053e38fe7d13c7e3adb05971a300f4",
+              "price": 4921200,
+              "rank": "e59b87ebefa2ce250f75bf3d4c6ed5ae3e5321dd80047d21f64beb22ab669e3b",
+              "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240867,
+                240869
+              ]
+            },
+            {
+              "key": "90cb938e15c73f1b9a53c4c0316e331add2336261d0f4bc9abd506deff4ff93f",
+              "price": 4921200,
+              "rank": "37ca07d6377b55711e9a17def79a40fe41935d4f2e8843eb7a493e7a93b165fc",
+              "score": "57b8d1626152faf77ae0d487927cd6d9fc6daf34765b8a58ff7cb098facf336b",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240867,
+                240869,
+                240869
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mixed": {
+      "kind": "mixed",
+      "domain": 1944,
+      "pricedBefore": 1944,
+      "pricedAfter": 1788,
+      "extraCuts": 156,
+      "nativeClassesBefore": 480,
+      "nativeClassesAfter": 480,
+      "originalTopThreePerClassUnchanged": true,
+      "allCutReceiptsHaveThreeStrictlyCheaperRetainedLogicalKeys": true,
+      "strides": {
+        "0": 108,
+        "1": 48
+      },
+      "witness": [
+        {
+          "row": {
+            "key": "30e9c0bd898863fdf9842b0edd69ced4ab59011c7791c5e0c9390b9006bc01e5",
+            "price": 9999700,
+            "rank": "ee40b77cc636434fcc8b99ccd6bb0999e4b9a8cdd0ef6dfef1fb358967e18578",
+            "score": "2993369f952bade829c262d6ecc32512a6fdc245700f021627fcd04393f61434",
+            "hands": [
+              2505,
+              0
+            ],
+            "gems": [
+              115804,
+              240869,
+              240869
+            ]
+          },
+          "alternatives": [
+            {
+              "key": "35d1ab5da34dafb537464109fbefaeba1dea47df7d3a9090caa174c167c8726f",
+              "price": 4916200,
+              "rank": "b14b90307a334fe2bb30f326a4c0e2f8cde27922865df4f95d4be5b1f925f283",
+              "score": "2993369f952bade829c262d6ecc32512a6fdc245700f021627fcd04393f61434",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                115804,
+                240869,
+                240869
+              ]
+            },
+            {
+              "key": "a11e59d1ffe2cb853eaff9a50d8663dde1076b0b11ef9086c21634c39fde79a7",
+              "price": 4916200,
+              "rank": "774672c3004c299ae1bdef35b4219f3ff4c6aa64b5ab1b44fbefe37e96dcd32f",
+              "score": "2993369f952bade829c262d6ecc32512a6fdc245700f021627fcd04393f61434",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                115804,
+                240869
+              ]
+            },
+            {
+              "key": "6f29998798da4add6f800fdbfbba0d7c345045fa88ad08a6314b2cd583453d7c",
+              "price": 4916200,
+              "rank": "b3f5ae01a56c07917af91b658f42afacb973b77be01b273fb6e1472e83c612cb",
+              "score": "2993369f952bade829c262d6ecc32512a6fdc245700f021627fcd04393f61434",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                240869,
+                115804
+              ]
+            }
+          ]
+        },
+        {
+          "row": {
+            "key": "ba08026ba49d7aa05f233b6ab7647d3f13d063d19d0d8186e5af1f8a30dc53fa",
+            "price": 10001100,
+            "rank": "d5a645f9e7a633b37e7b493bea945f7e7a06a4f878c3f1b3600a92d7136f5705",
+            "score": "3d9fef4a2f719e9665ec44bd2595d130befad4406983e123733cb21d039fa1f9",
+            "hands": [
+              2505,
+              0
+            ],
+            "gems": [
+              115804,
+              240869,
+              240867
+            ]
+          },
+          "alternatives": [
+            {
+              "key": "4cd14488fd5aadb09b3dd6ae2c6d3ae2000ac920adf87ef5f7c45376a6877c3f",
+              "price": 4917600,
+              "rank": "7f7c54766cfab9b1d9aba63d901e8c94912f96488acaf29fa574c9f1ee5c06c2",
+              "score": "3d9fef4a2f719e9665ec44bd2595d130befad4406983e123733cb21d039fa1f9",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                115804,
+                240869,
+                240867
+              ]
+            },
+            {
+              "key": "b1c7cdce8e4d58db3f3de10f50b16f34ed1bbb4862deee29f11b1ba5199c40b0",
+              "price": 4917600,
+              "rank": "ab349678d4ca5bdf60cccd2f25ce4c3215a6ef37d67355b5331b64474bd43d0a",
+              "score": "3d9fef4a2f719e9665ec44bd2595d130befad4406983e123733cb21d039fa1f9",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                115804,
+                240867,
+                240869
+              ]
+            },
+            {
+              "key": "babd3c730d7e0314e7da14a580161199791506a9c5bfd8184ffc33828975916b",
+              "price": 4917600,
+              "rank": "0d144c26c01f1e38088e62e4a85dd8d53de7a06d1733f91c3f80525076ee2200",
+              "score": "3d9fef4a2f719e9665ec44bd2595d130befad4406983e123733cb21d039fa1f9",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                115804,
+                240867
+              ]
+            }
+          ]
+        },
+        {
+          "row": {
+            "key": "ccd84b8e512f87ce4ae4a9dbdf56badc86a7d65aa9865815e2ec280490976387",
+            "price": 10008700,
+            "rank": "f0e6f118ecb70aac82e32990c838c9c88b3dfe4a683d8d90b754d5bfa0773fe3",
+            "score": "8bf28c6ae01b55748a49e94ccd3b7dfab60b3ce4e28c99dc95253999c8318453",
+            "hands": [
+              2505,
+              0
+            ],
+            "gems": [
+              115804,
+              240869,
+              240877
+            ]
+          },
+          "alternatives": [
+            {
+              "key": "73a094f3add013feeadccdc857f290ff74d3fc5b2e865ba3988bf0b8fb6d4672",
+              "price": 4925200,
+              "rank": "1ac8715655b60d4697bc9d20b07ab51a6f95932a531a4174261a3c6f2cca68a1",
+              "score": "8bf28c6ae01b55748a49e94ccd3b7dfab60b3ce4e28c99dc95253999c8318453",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                115804,
+                240869,
+                240877
+              ]
+            },
+            {
+              "key": "8ae915453e49b4a477d805a6db4ef18d2aa0922367ae2575d46b8eef53ed1c01",
+              "price": 4925200,
+              "rank": "0d2598ccf4dc09f8ebc415a1aece18a976494985b8f8f83996f2fa89126a8db3",
+              "score": "8bf28c6ae01b55748a49e94ccd3b7dfab60b3ce4e28c99dc95253999c8318453",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                115804,
+                240877,
+                240869
+              ]
+            },
+            {
+              "key": "d9255bfa6f1cdb454d57018cd4930c21271ac379c0d64ae68a9e59a0f8f2b95a",
+              "price": 4925200,
+              "rank": "46164070aa366f26fc1db2e9f3a88e6a275d6dedf18d0a8eb62187754421911a",
+              "score": "8bf28c6ae01b55748a49e94ccd3b7dfab60b3ce4e28c99dc95253999c8318453",
+              "hands": [
+                3830,
+                3830
+              ],
+              "gems": [
+                240869,
+                115804,
+                240877
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "checkpointReplay": {
+    "result": "Full before result equals new candidate, resuming an old checkpoint reproduces original work counts and complete result.",
+    "measurements": {
+      "before": {
+        "steps": 13,
+        "calls": 1983,
+        "overflow": true
+      },
+      "restored": {
+        "steps": 13,
+        "calls": 1983,
+        "overflow": true
+      },
+      "after": {
+        "steps": 12,
+        "calls": 1887,
+        "overflow": true
+      }
+    },
+    "scoring": "Deterministic synthetic score from the actual native physical key to stress ties in the complete two-pass five-slot production procedure. Real native outcomes below."
+  },
+  "independentFourSeedControls": {
+    "profiles": 48,
+    "classes": 12,
+    "sha256": "64ee467eaef4d53c9ad2ca1b6b3a9591f1a7af81ada6589be9d5719caa7ff123",
+    "actors": [
+      "Fury",
+      "Enhancement Shaman"
+    ],
+    "precision": [
+      100,
+      750
+    ],
+    "assertions": "Each source versus three cheaper alternatives, with both weapons and all three jewels physically changed. Actual applied stat vectors for the weapons and jewelry, fight sample arrays, total processed event count and reported DPS mean and SE match exactly."
+  },
+  "closedNative": {
+    "100": {
+      "n": 100,
+      "seed": 31459,
+      "physicalFights": 576,
+      "exactScoreClasses": 190,
+      "allPerFightSamplesMatched": true,
+      "rawFileSha256": "37e18b53123b0e0e899fa07d39cecfade9d1c156f0b95d8f34a091f87e2f0ade",
+      "rankComparisons": 240,
+      "rawRankingSha256": "cc85e466eb4d87b0034fb8060fe642a8e2c85bb8f9df5d6956b950a97be287b7",
+      "comparedBudgetThresholds": {
+        "118178.66271697074": 120,
+        "180478.89036971674": 120
+      },
+      "comparison": "At every distinct affordable price, for the actual worn baseline and the preselected purchased-pair baseline, compare the full implementation of observePrecision after replay: verified DPS/value, peak, preferred, runner-up, confirmed DPS, outside-value, tied alternative, significance and margin."
+    },
+    "750": {
+      "n": 750,
+      "seed": 4862137,
+      "physicalFights": 576,
+      "exactScoreClasses": 190,
+      "allPerFightSamplesMatched": true,
+      "rawFileSha256": "89cf6cb1f58d56daa71e9092efecb516273b9de8be1f2ca6887a056124214fb1",
+      "rankComparisons": 240,
+      "rawRankingSha256": "9c8426e9958edf448f67664da480d8fe99f6640aeb5ab3ab77b1f7f09b00e319",
+      "comparedBudgetThresholds": {
+        "117794.85376139608": 120,
+        "180373.08095612383": 120
+      },
+      "comparison": "At every distinct affordable price, for the actual worn baseline and the preselected purchased-pair baseline, compare the full implementation of observePrecision after replay: verified DPS/value, peak, preferred, runner-up, confirmed DPS, outside-value, tied alternative, significance and margin."
+    }
+  },
+  "focusedTests": 143,
+  "auctionSuite": "passed",
+  "typescript": "passed",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-scroll-transfer.hpuFCi1b",
+  "fullDeadline": "eversong-recovered-http-3183dbd325-04fccb64e.json"
+}

@@ -1,0 +1,35 @@
+{
+  "commit": "3508e795b6488e543ad04483aa2718f297a0162e",
+  "author": "Player <redacted@example.invalid>",
+  "pr": "https://github.com/Gildra-Foundation/Gildra/pull/11",
+  "mergedAt": "2026-11-16T21:08:50Z",
+  "mergeCommit": "b0a977b96dac1f005a5bcd2ee0fb48b8fe4c8463",
+  "prCI": 43955921421,
+  "masterCI": 43957068883,
+  "deployment": "success",
+  "localTests": {
+    "plannerSuites": 17,
+    "reliabilitySuites": 63,
+    "performancePassed": 70,
+    "performanceSkipped": 1,
+    "typecheck": "passed",
+    "targetedEslint": "passed"
+  },
+  "authenticatedSiteSearch": "not run; no authorized browser session",
+  "masterCIConclusion": "success",
+  "deployRun": 43958592281,
+  "deployCompletedAt": "2026-11-16T21:18:54Z",
+  "runtimeWebRevision": "b0a977b96dac1f005a5bcd2ee0fb48b8fe4c8463",
+  "runtimeWebImage": "ghcr.io/gildra-foundation/gildra-web@sha256:767c2b0667a97423d72aa1a41f85901a016cc2971e09d86ad522f04c1e3e6938",
+  "workerHealth": {
+    "status": 200,
+    "concurrency": 2
+  },
+  "publicChecks": {
+    "passed": true,
+    "ui": 8,
+    "api": 5,
+    "authentication": "anonymous",
+    "report": "../gear-planner-live-checks/deployed-pipeline-2026-11-16T21-18-56-325Z/report.md"
+  }
+}

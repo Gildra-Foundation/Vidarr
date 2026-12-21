@@ -1,0 +1,576 @@
+{
+  "runs": [
+    {
+      "name": "new",
+      "data": {
+        "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          10
+        ],
+        "locations": [
+          "alcaz-prison"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 1069.4574634815756,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Finger1",
+              "item": {
+                "id": 276734
+              },
+              "name": "Wrex's Pinky Ring",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "alcaz-prison",
+                  "kind": "dungeon",
+                  "zone": "Alcaz Prison",
+                  "zoneId": 16620,
+                  "boss": "Overseer Wrex",
+                  "npcId": 255391,
+                  "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 1078.6542593454806,
+          "gain": 9.196795863904981,
+          "gainPerGold": null,
+          "gainStandardError": 0.15974283468775494
+        },
+        "native": {
+          "unsupported": true
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "both",
+      "data": {
+        "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          10
+        ],
+        "locations": [
+          "alcaz-prison"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 420.50734542215525,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Finger1",
+              "item": {
+                "id": 276734
+              },
+              "name": "Wrex's Pinky Ring",
+              "oldItem": {
+                "id": 18315
+              },
+              "oldName": "Ring of Demonic Potency",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "alcaz-prison",
+                  "kind": "dungeon",
+                  "zone": "Alcaz Prison",
+                  "zoneId": 16620,
+                  "boss": "Overseer Wrex",
+                  "npcId": 255391,
+                  "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 424.744741419527,
+          "gain": 4.237395997371721,
+          "gainPerGold": null,
+          "gainStandardError": 0.7574009924399846
+        },
+        "native": {
+          "unsupported": true
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "old",
+      "data": {
+        "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          2
+        ],
+        "locations": [
+          "alcaz-prison"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 320.1519570952449,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Shoulder",
+              "item": {
+                "id": 276741
+              },
+              "name": "Defias Enforcer's Shoulderpads",
+              "oldItem": {
+                "id": 6461
+              },
+              "oldName": "Slime-encrusted Pads",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "alcaz-prison",
+                  "kind": "dungeon",
+                  "zone": "Alcaz Prison",
+                  "zoneId": 16620,
+                  "boss": "The Questioner",
+                  "npcId": 256236,
+                  "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 326.4622464944511,
+          "gain": 6.310289399206226,
+          "gainPerGold": null,
+          "gainStandardError": 0.06876400624645138
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "rogue-combat",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 333.3706918527144,
+          "dps": 329.32319618956154,
+          "gain": -4.0474956631528825,
+          "standardError": 0.297763196129692,
+          "changes": {
+            "shoulders": 276741
+          },
+          "controlLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": []
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "life",
+      "data": {
+        "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          7
+        ],
+        "locations": [
+          "city-of-dalaran"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 883.4814239175894,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Waist",
+              "item": {
+                "id": 273039
+              },
+              "name": "Blightleaf Rope",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "city-of-dalaran",
+                  "kind": "dungeon",
+                  "zone": "City of Dalaran",
+                  "zoneId": 16544,
+                  "boss": "Fel Ancient",
+                  "npcId": 246003,
+                  "evidence": "https://azeroth.wiki/forever/dungeons/city-of-dalaran"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 892.9366604516807,
+          "gain": 9.455236534091341,
+          "gainPerGold": null,
+          "gainStandardError": 0.8538522224971327
+        },
+        "native": {
+          "unsupported": true
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "clean",
+      "data": {
+        "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          1
+        ],
+        "locations": [
+          "scholomance"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 572.915511132548,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "Neck",
+              "item": {
+                "id": 13960
+              },
+              "name": "Heart of the Fiend",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "scholomance",
+                  "kind": "dungeon",
+                  "zone": "Scholomance",
+                  "zoneId": 2057,
+                  "boss": "Kirtonos the Herald",
+                  "npcId": 10506,
+                  "evidence": "https://azeroth.wiki/forever/items/heart-of-the-fiend"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 585.2158875437339,
+          "gain": 12.30037641118588,
+          "gainPerGold": null,
+          "gainStandardError": 0.6141546358027408
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "mage-fire",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 247.41331098114094,
+          "dps": 250.05511256928716,
+          "gain": 2.6418015881462193,
+          "standardError": 0.051348278468801155,
+          "changes": {
+            "neck": 13960
+          },
+          "controlLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [
+              {
+                "item": "Field Marshal's Silk Spaulders",
+                "effect": "Equip: +3 Spell Penetration"
+              },
+              {
+                "item": "Weakness Analyzer",
+                "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+              }
+            ],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": [
+            "neck"
+          ]
+        },
+        "scored": 3,
+        "simulationFights": 2250,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    }
+  ],
+  "shots": [
+    {
+      "name": "new",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "new",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "new",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "new",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "both",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "old",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "life",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "life",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "life",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "life",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 0,
+      "labels": [],
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}

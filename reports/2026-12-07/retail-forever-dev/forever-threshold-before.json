@@ -1,0 +1,116 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "3878a44cec9eba64d8f1d85bfe4fa844ec987ef7",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1000.33633329714,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 18524
+          },
+          "name": "Leggings of Destruction",
+          "oldItem": {
+            "id": 10410
+          },
+          "oldName": "Leggings of the Fang",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "dire-maul",
+              "kind": "dungeon",
+              "zone": "Dire Maul",
+              "zoneId": 2557,
+              "boss": "King Gordok",
+              "npcId": 11501,
+              "evidence": "https://azeroth.wiki/forever/dungeons/dire-maul"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1017.3444012692323,
+      "gain": 17.008067972092363,
+      "gainPerGold": null,
+      "gainStandardError": 0.37880623469311697
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 6,
+    "simulationFights": 4500,
+    "locations": [
+      "dire-maul"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "3878a44cec9eba64d8f1d85bfe4fa844ec987ef7",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 974.217782016071,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 16678
+          },
+          "name": "Beaststalker's Pants",
+          "oldItem": {
+            "id": 10410
+          },
+          "oldName": "Leggings of the Fang",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "stratholme",
+              "kind": "dungeon",
+              "zone": "Stratholme",
+              "zoneId": 2017,
+              "boss": "Baron Rivendare",
+              "npcId": 10440,
+              "evidence": "https://azeroth.wiki/forever/dungeons/stratholme"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 998.559471692457,
+      "gain": 24.341689676385954,
+      "gainPerGold": null,
+      "gainStandardError": 0.29013002646284664
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 11,
+    "simulationFights": 8250,
+    "locations": [
+      "stratholme"
+    ],
+    "domainExhausted": true
+  }
+]

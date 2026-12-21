@@ -1,0 +1,152 @@
+{
+  "scarlet-monastery": {
+    "winner": 7683,
+    "gain": 103.38272471952712,
+    "native": {
+      "noIncomingMelee": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 206.36652910220906,
+      "dps": 207.80208380842365,
+      "gain": 1.4355547062145724,
+      "standardError": 0.005175228605883852,
+      "changes": {
+        "off_hand": 7726
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "count": 6,
+    "duplicate": 22384
+  },
+  "stratholme": {
+    "winner": 276419,
+    "gain": 121.85710418232838,
+    "native": {
+      "noIncomingMelee": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 206.36652910220906,
+      "dps": 209.23763851463804,
+      "gain": 2.8711094124289605,
+      "standardError": 0.010350457211766136,
+      "changes": {
+        "off_hand": 13375
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "count": 11,
+    "duplicate": 22384
+  },
+  "the-drowned-city": {
+    "winner": 274598,
+    "gain": 102.46424545826744,
+    "native": {
+      "noIncomingMelee": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 206.36652910220906,
+      "dps": 206.36652910220906,
+      "gain": 0.0,
+      "standardError": 0.0,
+      "changes": {
+        "off_hand": 274608
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "count": 3,
+    "duplicate": 22384
+  },
+  "maraudon": {
+    "winner": 17752,
+    "gain": 4.684689113326613,
+    "native": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 284.80606369073564,
+      "gain": 0.0,
+      "standardError": 0.0,
+      "changes": {
+        "off_hand": 17738
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "off_hand"
+      ]
+    },
+    "count": 3,
+    "duplicate": 6220
+  }
+}

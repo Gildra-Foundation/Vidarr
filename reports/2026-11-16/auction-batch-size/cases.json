@@ -1,0 +1,2808 @@
+[
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      108
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 30419,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 21934,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 30419,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5295
+  },
+  {
+    "slot": "neck",
+    "itemId": 21933,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5293
+  },
+  {
+    "slot": "neck",
+    "itemId": 21933,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5895
+  },
+  {
+    "slot": "neck",
+    "itemId": 21933,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5318
+  },
+  {
+    "slot": "neck",
+    "itemId": 21934,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5292
+  },
+  {
+    "slot": "neck",
+    "itemId": 21934,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5321
+  },
+  {
+    "slot": "neck",
+    "itemId": 21934,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5318
+  },
+  {
+    "slot": "neck",
+    "itemId": 25438,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5292
+  },
+  {
+    "slot": "neck",
+    "itemId": 25438,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5319
+  },
+  {
+    "slot": "neck",
+    "itemId": 25438,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5897
+  },
+  {
+    "slot": "neck",
+    "itemId": 20950,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5285
+  },
+  {
+    "slot": "neck",
+    "itemId": 20950,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5319
+  },
+  {
+    "slot": "neck",
+    "itemId": 20950,
+    "bonusIds": [],
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1418
+      }
+    ],
+    "enchantId": 5896
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      192910
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      115807
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      173130
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      153710
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      153713
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      192969
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      130216
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      213504
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      240881
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      213510
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      192907
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      173123
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      240875
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      168639
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      130219
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      153707
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      213508
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      173122
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      42702
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      173127
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      151580
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      240882
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      213509
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      213738
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      240857
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      130222
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 258911,
+    "bonusIds": [
+      6652,
+      13668,
+      13901
+    ],
+    "contextId": 134,
+    "modifiers": [
+      {
+        "type": 9,
+        "value": 84
+      },
+      {
+        "type": 28,
+        "value": 3322
+      }
+    ],
+    "gemIds": [
+      192911
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 115990,
+    "bonusIds": [
+      300
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5285
+  },
+  {
+    "slot": "neck",
+    "itemId": 115990,
+    "bonusIds": [
+      300
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5319
+  },
+  {
+    "slot": "neck",
+    "itemId": 115990,
+    "bonusIds": [
+      300
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5897
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      184
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5285
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      184
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5317
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      184
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5896
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      108
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5295
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      108
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5317
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      108
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5895
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      108
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5898
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      188
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5293
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      188
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5895
+  },
+  {
+    "slot": "neck",
+    "itemId": 115991,
+    "bonusIds": [
+      188
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 1218
+      }
+    ],
+    "enchantId": 5898
+  },
+  {
+    "slot": "neck",
+    "itemId": 31154,
+    "bonusIds": [],
+    "enchantId": 5292
+  },
+  {
+    "slot": "neck",
+    "itemId": 31154,
+    "bonusIds": [],
+    "enchantId": 5321
+  },
+  {
+    "slot": "neck",
+    "itemId": 31154,
+    "bonusIds": [],
+    "enchantId": 5318
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      192971
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240869
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240867
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240877
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240873
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240865
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      213507
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240861
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      154128
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      192900
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240871
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      173125
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      173124
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      130219
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      240883
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      153708
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      192906
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      153709
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 32
+      },
+      {
+        "type": 30,
+        "value": 36
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 59
+      }
+    ],
+    "gemIds": [
+      130220
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      192910
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      115804
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      130218
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      153710
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      153712
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      192916
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      240879
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      240885
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      213502
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      213510
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      192904
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      115808
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      192902
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      192972
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      240859
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      240863
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      130221
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      115805
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      192948
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      240911
+    ]
+  },
+  {
+    "slot": "neck",
+    "itemId": 240948,
+    "bonusIds": [
+      4785,
+      12248,
+      12249,
+      12494
+    ],
+    "contextId": 13,
+    "modifiers": [
+      {
+        "type": 28,
+        "value": 3615
+      },
+      {
+        "type": 29,
+        "value": 36
+      },
+      {
+        "type": 30,
+        "value": 40
+      },
+      {
+        "type": 38,
+        "value": 5
+      },
+      {
+        "type": 39,
+        "value": 52623
+      },
+      {
+        "type": 40,
+        "value": 3127
+      },
+      {
+        "type": 42,
+        "value": 82
+      }
+    ],
+    "gemIds": [
+      151580
+    ]
+  }
+]

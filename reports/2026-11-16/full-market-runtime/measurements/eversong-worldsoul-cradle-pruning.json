@@ -1,0 +1,248 @@
+{
+  "scope": "Saved Eversong, two pinned cores per HTTP search on a shared machine. Small complete market: FINGER_1 and MAIN_HAND, one real ring lot, two empty initial ring slots, five purchasable weapon scrolls plus free retention. Frozen commodity stock and prices. The full sixteen-slot runs use the ordinary equipped rings and complete market.",
+  "rule": "Pinned SimC 18428cd initializes neither Cradle driver: only a linked healing-barrier aura, no proc flags or custom initializer. Leaving a verified bare or Cradle-enchanted weapon unchanged preserves combat for any continuation, strictly lowers price and frees stock. On another installed weapon, both paid Cradle ranks replace the exact same enchant; one may be removed only when the last potentially required unit for its substitute costs strictly less than the first unit it replaces. Every other purchase is retained.",
+  "limitation": "Aegis has a damage explosion in the client tooltip. Pinned SimC discards its linked aura and does not evaluate that damage. Both Aegis ranks remain in the search. Numerical parity here is relative to the pinned SimC model.",
+  "neutralChecks": [
+    {
+      "character": "[redacted]",
+      "hand": "main_hand",
+      "seed": 31459,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 2203.389611347957
+    },
+    {
+      "character": "[redacted]",
+      "hand": "main_hand",
+      "seed": 4862137,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 1891.1959751163668
+    },
+    {
+      "character": "[redacted]",
+      "hand": "off_hand",
+      "seed": 31459,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 2811.7690774649673
+    },
+    {
+      "character": "[redacted]",
+      "hand": "off_hand",
+      "seed": 4862137,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 2805.5797853549593
+    },
+    {
+      "character": "[redacted]",
+      "hand": "main_hand",
+      "seed": 31459,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 1918.283055125241
+    },
+    {
+      "character": "[redacted]",
+      "hand": "main_hand",
+      "seed": 4862137,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 2577.3960417541675
+    },
+    {
+      "character": "[redacted]",
+      "hand": "off_hand",
+      "seed": 31459,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 3280.898530664912
+    },
+    {
+      "character": "[redacted]",
+      "hand": "off_hand",
+      "seed": 4862137,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 3616.3521214451757
+    },
+    {
+      "character": "[redacted]",
+      "hand": "main_hand",
+      "seed": 31459,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 2624.0909664836363
+    },
+    {
+      "character": "[redacted]",
+      "hand": "main_hand",
+      "seed": 4862137,
+      "maxDpsErrorOrEventDifferenceForFourScrolls": 0,
+      "positiveControlDpsDelta": 3224.971105662873
+    }
+  ],
+  "oracleRuns": 60,
+  "finiteMarket": {
+    "31459": {
+      "before": {
+        "wallSeconds": 42.39264914099999,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 12
+        },
+        "winners": {
+          "dps": {
+            "ringLot": 1207977460,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 33996400,
+            "dps": 166913.37466217572,
+            "standardError": 227.13816650705348,
+            "configurationKey": "5a292dc4565d425efe8ddf835dc8dab0688ba743d611afe4d5f147984f4de326"
+          },
+          "value": {
+            "ringLot": null,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 3996400,
+            "dps": 159777.12266084203,
+            "standardError": 207.99967519059524,
+            "configurationKey": "1c130ded06825b67c0b36364f4aad0e91ee3d0b711533ec37f3655e79a561e58"
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 17.65582953,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 8
+        },
+        "winners": {
+          "dps": {
+            "ringLot": 1207977460,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 33996400,
+            "dps": 166913.37466217572,
+            "standardError": 227.13816650705348,
+            "configurationKey": "5a292dc4565d425efe8ddf835dc8dab0688ba743d611afe4d5f147984f4de326"
+          },
+          "value": {
+            "ringLot": null,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 3996400,
+            "dps": 159777.12266084203,
+            "standardError": 207.99967519059524,
+            "configurationKey": "1c130ded06825b67c0b36364f4aad0e91ee3d0b711533ec37f3655e79a561e58"
+          }
+        }
+      }
+    },
+    "4862137": {
+      "before": {
+        "wallSeconds": 40.600754101,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 12
+        },
+        "winners": {
+          "dps": {
+            "ringLot": 1207977460,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 33996400,
+            "dps": 167240.72806852826,
+            "standardError": 227.98670769192347,
+            "configurationKey": "5a292dc4565d425efe8ddf835dc8dab0688ba743d611afe4d5f147984f4de326"
+          },
+          "value": {
+            "ringLot": null,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 3996400,
+            "dps": 159590.93855377389,
+            "standardError": 213.5578287084563,
+            "configurationKey": "1c130ded06825b67c0b36364f4aad0e91ee3d0b711533ec37f3655e79a561e58"
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 20.735199221,
+        "nativeProfiles": {
+          "auction-candidate": 2,
+          "auction-finalist": 8
+        },
+        "winners": {
+          "dps": {
+            "ringLot": 1207977460,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 33996400,
+            "dps": 167240.72806852826,
+            "standardError": 227.98670769192347,
+            "configurationKey": "5a292dc4565d425efe8ddf835dc8dab0688ba743d611afe4d5f147984f4de326"
+          },
+          "value": {
+            "ringLot": null,
+            "scrollItem": 243973,
+            "quantity": 1,
+            "copper": 3996400,
+            "dps": 159590.93855377389,
+            "standardError": 213.5578287084563,
+            "configurationKey": "1c130ded06825b67c0b36364f4aad0e91ee3d0b711533ec37f3655e79a561e58"
+          }
+        }
+      }
+    }
+  },
+  "fullMarket": {
+    "enhanced": {
+      "status": "cancelled",
+      "seconds": 120.211058391,
+      "completedNativeProfiles": {
+        "auction-candidate": 5,
+        "auction-finalist": 7
+      },
+      "lastProgress": {
+        "seconds": 120.06708495000001,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 12,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6578145756",
+        "checked": 1
+      }
+    },
+    "equipment": {
+      "status": "cancelled",
+      "seconds": 120.1905915,
+      "completedNativeProfiles": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      },
+      "lastProgress": {
+        "seconds": 120.099980761,
+        "status": "running",
+        "kind": "search",
+        "phase": "simulating",
+        "battles": 6,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true
+      }
+    }
+  },
+  "fixedEquipmentAndJewelry": {
+    "scope": "One physical Eversong loadout with the original rings, neck, jewelry enchants and gems. Remaining valid non-jewelry scrolls vary. Baseline counted every remaining choice as affordable. The new rule removes a subset, preserving this budget property. These are physical cartesian combinations, not SimC run counts.",
+    "before": 34054020,
+    "after": 29270241,
+    "eliminated": 4783779,
+    "initialHandChoices": [
+      21,
+      20
+    ],
+    "survivingHandChoices": [
+      19,
+      19
+    ]
+  }
+}

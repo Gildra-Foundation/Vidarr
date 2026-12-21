@@ -1,0 +1,1154 @@
+[
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 18677.585023343494,
+    "se": 74.64526854830198,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 18766.93497660265,
+    "se": 75.0027839072969,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 19392.38464941667,
+    "se": 77.50539748371638,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 21536.78352763624,
+    "se": 86.08585674008674,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 18766.892112918307,
+    "se": 75.0183304038441,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 18856.669296290245,
+    "se": 75.37763236325918,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 19485.109579893804,
+    "se": 77.89275217025998,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 21639.761980820273,
+    "se": 86.51609024989693,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 19384.13451985174,
+    "se": 77.59286198133965,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 19476.864481683428,
+    "se": 77.96449173951358,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 20125.974214505302,
+    "se": 80.56590633022648,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 22351.493298465994,
+    "se": 89.48511445628847,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 21242.567209454264,
+    "se": 85.35946369039796,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 21344.18759553599,
+    "se": 85.76828609224933,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 22055.53029810814,
+    "se": 88.6300497649633,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 24494.41956406983,
+    "se": 98.44188995371458,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 18852.261464125968,
+    "se": 75.2990403583243,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 18942.4468372367,
+    "se": 75.6596882363504,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 19573.744449011785,
+    "se": 78.1842295345919,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 21738.19340366928,
+    "se": 86.83987057217652,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 18942.40180991004,
+    "se": 75.6754425548945,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 19033.01839834152,
+    "se": 76.03789303516798,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 19667.334517361818,
+    "se": 78.57505257717897,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 21842.132639717132,
+    "se": 87.27395648782839,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 19565.399820307972,
+    "se": 78.27299922182031,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 19658.996714394176,
+    "se": 78.64788777604176,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 20314.174972997564,
+    "se": 81.27211403086248,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 22560.50043106631,
+    "se": 90.26953463393482,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 21441.168711453287,
+    "se": 86.1091542563705,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 21543.738943420347,
+    "se": 86.52156862055325,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 22261.730567189832,
+    "se": 89.40847612965634,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 24723.41613439946,
+    "se": 99.30652491023052,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 20048.33387389247,
+    "se": 79.92943669075505,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 20144.239559975405,
+    "se": 80.31226562688461,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 20815.579362555898,
+    "se": 82.99207494795564,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 23117.315828546194,
+    "se": 92.180070589872,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 20144.17898827615,
+    "se": 80.32942346208674,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 20240.543173317074,
+    "se": 80.71416795924165,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 20915.09246860351,
+    "se": 83.4073862382969,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 23227.83290958564,
+    "se": 92.6413558053384,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 20806.57958514896,
+    "se": 83.08959885537769,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 20906.112522127463,
+    "se": 83.48756010923782,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 21602.843080976978,
+    "se": 86.27329589969922,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 23991.63356846105,
+    "se": 95.82447083378237,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 22801.035959236007,
+    "se": 91.4168697464995,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 22910.109868476196,
+    "se": 91.85470882796835,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 23673.627233157484,
+    "se": 94.9195900539771,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 26291.40105492188,
+    "se": 105.42784245214605,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 24172.222801299704,
+    "se": 96.00571642927983,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 24287.85124526407,
+    "se": 96.46555601911976,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 25097.25035301462,
+    "se": 99.68444207426657,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 27872.333008159316,
+    "se": 110.72072566555592,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 24287.73604348533,
+    "se": 96.48763889426415,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 24403.917050880867,
+    "se": 96.94978647846571,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 25217.184102649575,
+    "se": 100.18482853462719,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 28005.528280142276,
+    "se": 111.27650459577636,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 25085.982306415997,
+    "se": 99.81280432691993,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 25205.98175696433,
+    "se": 100.29087406360925,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 26045.977910802656,
+    "se": 103.63737146910415,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 28925.96472396258,
+    "se": 115.11118340438448,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 27489.63206422028,
+    "se": 109.8463289285389,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 27621.12948666417,
+    "se": 110.37244797382353,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 28541.611443771515,
+    "se": 114.05529138357417,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 31459,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 31697.54958242522,
+    "se": 126.68229934331495,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 18769.960946656465,
+    "se": 84.10942418786647,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 18859.761374564936,
+    "se": 84.51135699384582,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 19488.364369924235,
+    "se": 87.3248921086904,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 21643.574639727503,
+    "se": 96.9713612849841,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 18859.69236103525,
+    "se": 84.52314018373906,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 18949.922088597996,
+    "se": 84.92704989673146,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 19581.530181537215,
+    "se": 87.75442338571463,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 21747.043643043093,
+    "se": 97.4483387048363,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 19479.765038761787,
+    "se": 87.38917206196736,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 19572.961358833996,
+    "se": 87.80677560635131,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 20225.335599339393,
+    "se": 90.73000608784787,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 22462.047281072184,
+    "se": 100.75257594371047,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 21346.925266954266,
+    "se": 96.01254993467899,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 21449.054587821956,
+    "se": 96.47135837513582,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 22163.95983389571,
+    "se": 99.68302364970238,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 0,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 24615.06353472005,
+    "se": 110.69451879487343,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 18945.475597539767,
+    "se": 84.83198748978779,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 19036.115570307593,
+    "se": 85.23737063890444,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 19670.59537968233,
+    "se": 88.07505823448933,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 21845.954726110038,
+    "se": 97.80433682404508,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 19036.043995163054,
+    "se": 85.24930435093513,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 19127.117271157083,
+    "se": 85.65668160038626,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 19764.630203115237,
+    "se": 88.50832792371635,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 21950.38882697173,
+    "se": 98.28546530114312,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 19661.896707124848,
+    "se": 88.14030098693935,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 19755.96422339664,
+    "se": 88.56149124998764,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 20414.4368372992,
+    "se": 91.5098288437226,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 22672.057227822275,
+    "se": 101.61848116751048,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 21546.46936598155,
+    "se": 96.83880128395302,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 21649.553172475527,
+    "se": 97.30155511864248,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 22371.139817933315,
+    "se": 100.54083824182517,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 8,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 24845.1511737886,
+    "se": 111.64702417919653,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 20149.152980729177,
+    "se": 89.85924281917761,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 20245.550443401284,
+    "se": 90.28863049487883,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 20920.332682105975,
+    "se": 93.29435032801584,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 23233.871786236312,
+    "se": 103.59974580152145,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 20245.460645183262,
+    "se": 90.3016592142371,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 20342.318863445988,
+    "se": 90.73316082940575,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 21020.32639128512,
+    "se": 93.75367826670909,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 23344.923629590758,
+    "se": 104.10980870450979,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 20910.945440482377,
+    "se": 93.36669011947045,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 21010.987468754323,
+    "se": 93.8128355533254,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 21711.28166665798,
+    "se": 96.93585991380117,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 24112.290345184807,
+    "se": 107.64344487645643,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 22914.914535695916,
+    "se": 102.58883989424602,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 23024.54395699055,
+    "se": 103.07904897512266,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 23791.949906052985,
+    "se": 106.510519444412,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 64,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 26423.056017124145,
+    "se": 118.27564060287642,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 0,
+    "mean": 24298.782130584223,
+    "se": 107.26830629520752,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 8,
+    "mean": 24415.028251124022,
+    "se": 107.78082156944883,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 64,
+    "mean": 25228.751094902753,
+    "se": 111.36843652753241,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 0,
+    "versatility": 256,
+    "mean": 28018.657987858303,
+    "se": 123.66892330242109,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 0,
+    "mean": 24414.87458482192,
+    "se": 107.79766420056913,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 8,
+    "mean": 24531.676096336818,
+    "se": 108.31270852815301,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 64,
+    "mean": 25349.28667694107,
+    "se": 111.91802689625206,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 8,
+    "versatility": 256,
+    "mean": 28152.522953298525,
+    "se": 124.27921149887248,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 0,
+    "mean": 25216.9803037848,
+    "se": 111.46553717671947,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 8,
+    "mean": 25337.619113994235,
+    "se": 111.99810321203832,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 64,
+    "mean": 26182.090785460143,
+    "se": 115.72607378669714,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 64,
+    "versatility": 256,
+    "mean": 29077.422230486176,
+    "se": 128.5077831492423,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 0,
+    "mean": 27632.539409002286,
+    "se": 122.50159984600182,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 8,
+    "mean": 27764.734343865402,
+    "se": 123.08688988311432,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 64,
+    "mean": 28690.09888790731,
+    "se": 127.18392923109076,
+    "differentIterationStreams": 0
+  },
+  {
+    "seed": 19791119,
+    "strength": 256,
+    "mastery": 256,
+    "versatility": 256,
+    "mean": 31862.777324622373,
+    "se": 141.23102601201336,
+    "differentIterationStreams": 0
+  }
+]

@@ -1,0 +1,589 @@
+{
+  "scope": "Bare Eversong 2026-11-18, 10,000 gold, frozen 16 slots after Bronze ring mirrors. Research only; no new exclusion approved.",
+  "currentAffordableAssignments": 441769588,
+  "evidenceDirectory": "~/Documents/Codex/2026-11-16/new-chat/outputs/full-market-runtime/private-replay/requested-slot-product/bare-weapon-damage-ring.MKnT1Z",
+  "nativeTransferPreconditions": "Player profile, native data and executable pinned. Exclude all item ID/name/bonus/level/socket readers (including APL and other equipped items), child items, links and unmodeled powers; equality also requires preservation of noncombat legality, joint stock and budget. Broader combinations are overlapping hypothetical upper bounds.",
+  "sameHostSuffixProgramTransfers": [
+    {
+      "mode": "sameNativeHash",
+      "strictlyCheaperReceipts": 0,
+      "strictlyCheaperContinuations": 0,
+      "equalCostReceipts": 0,
+      "equalCostContinuations": 0
+    },
+    {
+      "mode": "verifiedHashAndName",
+      "strictlyCheaperReceipts": 0,
+      "strictlyCheaperContinuations": 0,
+      "equalCostReceipts": 0,
+      "equalCostContinuations": 0
+    },
+    {
+      "mode": "pinnedRanges",
+      "strictlyCheaperReceipts": 0,
+      "strictlyCheaperContinuations": 0,
+      "equalCostReceipts": 0,
+      "equalCostContinuations": 0
+    },
+    {
+      "mode": "allUpper",
+      "strictlyCheaperReceipts": 89,
+      "strictlyCheaperContinuations": 45917,
+      "equalCostReceipts": 130,
+      "equalCostContinuations": 46900
+    }
+  ],
+  "fixedBaseLayoutOrBonusListRatios": [
+    {
+      "tight": true,
+      "allowOrderedBonusPrograms": false,
+      "emptyOnly": true,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 2411,
+        "full": 1045433,
+        "strictlyCheaperFull": 1045433
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 1,
+          "full": 702
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 11,
+          "full": 7650
+        },
+        "FINGER_1": {
+          "joint": 1,
+          "full": 702
+        },
+        "NECK": {
+          "joint": 2,
+          "full": 936
+        },
+        "NECK|FINGER_2": {
+          "joint": 117,
+          "full": 53930
+        },
+        "NECK|FINGER_1": {
+          "joint": 117,
+          "full": 53930
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 2162,
+          "full": 927583
+        }
+      },
+      "example": {
+        "retained": [
+          250600,
+          [
+            "1207454887:FINGER_2:auction:4f39d90021eeebb087d586539d5a73de"
+          ]
+        ],
+        "removed": [
+          2381700,
+          [
+            "1205651592:FINGER_2:auction:9af00048bb2b874b032b52fd72e70429"
+          ]
+        ],
+        "weight": 702
+      }
+    },
+    {
+      "tight": true,
+      "allowOrderedBonusPrograms": true,
+      "emptyOnly": false,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 10876,
+        "full": 4745187,
+        "strictlyCheaperFull": 4745187
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 1,
+          "full": 702
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 25,
+          "full": 16578
+        },
+        "FINGER_1": {
+          "joint": 1,
+          "full": 702
+        },
+        "NECK|FINGER_2": {
+          "joint": 252,
+          "full": 119434
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 10343,
+          "full": 4487401
+        },
+        "NECK|FINGER_1": {
+          "joint": 252,
+          "full": 119434
+        },
+        "NECK": {
+          "joint": 2,
+          "full": 936
+        }
+      },
+      "example": {
+        "retained": [
+          250600,
+          [
+            "1207454887:FINGER_2:auction:4f39d90021eeebb087d586539d5a73de"
+          ]
+        ],
+        "removed": [
+          2381700,
+          [
+            "1205651592:FINGER_2:auction:9af00048bb2b874b032b52fd72e70429"
+          ]
+        ],
+        "weight": 702
+      }
+    },
+    {
+      "tight": false,
+      "allowOrderedBonusPrograms": true,
+      "emptyOnly": false,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 26225,
+        "full": 12017473,
+        "strictlyCheaperFull": 12017473
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 5,
+          "full": 2556
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 258,
+          "full": 120598
+        },
+        "FINGER_1": {
+          "joint": 5,
+          "full": 2556
+        },
+        "NECK|FINGER_2": {
+          "joint": 515,
+          "full": 254882
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 24924,
+          "full": 11380361
+        },
+        "NECK|FINGER_1": {
+          "joint": 515,
+          "full": 254882
+        },
+        "NECK": {
+          "joint": 3,
+          "full": 1638
+        }
+      },
+      "example": {
+        "retained": [
+          120000,
+          [
+            "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+          ]
+        ],
+        "removed": [
+          3680200,
+          [
+            "1207744973:FINGER_2:auction:42afaf0763c1cfcce7e97f9af3fe8823"
+          ]
+        ],
+        "weight": 702
+      }
+    }
+  ],
+  "looserTaggedBaseLayoutRatios": [
+    {
+      "tagCount": 4,
+      "levelmode": "ordered",
+      "socketmode": "ordered",
+      "tight": false,
+      "allowOrderedBonusPrograms": true,
+      "emptyOnly": false,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 38851,
+        "full": 17551777,
+        "strictlyCheaperFull": 17551777
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 6,
+          "full": 3141
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 340,
+          "full": 163727
+        },
+        "FINGER_1": {
+          "joint": 6,
+          "full": 3141
+        },
+        "NECK|FINGER_2": {
+          "joint": 716,
+          "full": 351995
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 37063,
+          "full": 16675555
+        },
+        "NECK|FINGER_1": {
+          "joint": 716,
+          "full": 351995
+        },
+        "NECK": {
+          "joint": 4,
+          "full": 2223
+        }
+      },
+      "example": {
+        "retained": [
+          120000,
+          [
+            "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+          ]
+        ],
+        "removed": [
+          3680200,
+          [
+            "1207744973:FINGER_2:auction:42afaf0763c1cfcce7e97f9af3fe8823"
+          ]
+        ],
+        "weight": 702
+      }
+    },
+    {
+      "tagCount": 4,
+      "levelmode": "sum",
+      "socketmode": "ordered",
+      "tight": false,
+      "allowOrderedBonusPrograms": true,
+      "emptyOnly": false,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 52274,
+        "full": 24111087,
+        "strictlyCheaperFull": 24111087
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 6,
+          "full": 3141
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 502,
+          "full": 246087
+        },
+        "FINGER_1": {
+          "joint": 6,
+          "full": 3141
+        },
+        "NECK|FINGER_2": {
+          "joint": 777,
+          "full": 385966
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 50202,
+          "full": 23084563
+        },
+        "NECK|FINGER_1": {
+          "joint": 777,
+          "full": 385966
+        },
+        "NECK": {
+          "joint": 4,
+          "full": 2223
+        }
+      },
+      "example": {
+        "retained": [
+          120000,
+          [
+            "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+          ]
+        ],
+        "removed": [
+          3680200,
+          [
+            "1207744973:FINGER_2:auction:42afaf0763c1cfcce7e97f9af3fe8823"
+          ]
+        ],
+        "weight": 702
+      }
+    },
+    {
+      "tagCount": 4,
+      "levelmode": "sum",
+      "socketmode": "neutral",
+      "tight": false,
+      "allowOrderedBonusPrograms": true,
+      "emptyOnly": false,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 55688,
+        "full": 25711616,
+        "strictlyCheaperFull": 25711616
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 6,
+          "full": 3141
+        },
+        "FINGER_1": {
+          "joint": 6,
+          "full": 3141
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 557,
+          "full": 274181
+        },
+        "NECK": {
+          "joint": 4,
+          "full": 2223
+        },
+        "NECK|FINGER_2": {
+          "joint": 777,
+          "full": 385966
+        },
+        "NECK|FINGER_1": {
+          "joint": 777,
+          "full": 385966
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 53561,
+          "full": 24656998
+        }
+      },
+      "example": {
+        "retained": [
+          120000,
+          [
+            "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+          ]
+        ],
+        "removed": [
+          3680200,
+          [
+            "1207744973:FINGER_2:auction:42afaf0763c1cfcce7e97f9af3fe8823"
+          ]
+        ],
+        "weight": 702
+      }
+    },
+    {
+      "tagCount": 4,
+      "levelmode": "unused",
+      "socketmode": "neutral",
+      "tight": false,
+      "allowOrderedBonusPrograms": true,
+      "emptyOnly": false,
+      "usedStatAxes": [
+        0,
+        1,
+        2,
+        3,
+        21,
+        22,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "count": {
+        "rejectedJoint": 87075,
+        "full": 41982112,
+        "strictlyCheaperFull": 41982112
+      },
+      "byPurchaseShape": {
+        "FINGER_2": {
+          "joint": 10,
+          "full": 5882
+        },
+        "FINGER_1": {
+          "joint": 10,
+          "full": 5882
+        },
+        "FINGER_1|FINGER_2": {
+          "joint": 949,
+          "full": 509579
+        },
+        "NECK": {
+          "joint": 6,
+          "full": 3276
+        },
+        "NECK|FINGER_2": {
+          "joint": 1200,
+          "full": 620641
+        },
+        "NECK|FINGER_1": {
+          "joint": 1200,
+          "full": 620641
+        },
+        "NECK|FINGER_1|FINGER_2": {
+          "joint": 83700,
+          "full": 40216211
+        }
+      },
+      "example": {
+        "retained": [
+          120000,
+          [
+            "1207442834:FINGER_2:auction:3f8088d60b507e485f962322be3e4065"
+          ]
+        ],
+        "removed": [
+          3680200,
+          [
+            "1207744973:FINGER_2:auction:42afaf0763c1cfcce7e97f9af3fe8823"
+          ]
+        ],
+        "weight": 702
+      }
+    }
+  ],
+  "realWeaponAssignments": {
+    "ownedBoth": 49123916,
+    "perOnePaidHand": 49094399,
+    "perTwoPaidHands": 49067019,
+    "threeWeakerChoices": 147201057,
+    "twoLowestChoices": 98134038
+  },
+  "realWeaponRanking": {
+    "pairedNativeRows": 60,
+    "independentContexts": 15,
+    "orientationInObservedOrder": [
+      {
+        "order": [
+          [
+            260901,
+            260901
+          ],
+          [
+            260901,
+            260902
+          ],
+          [
+            260902,
+            260901
+          ],
+          [
+            260902,
+            260902
+          ]
+        ],
+        "groups": 15
+      }
+    ],
+    "pairwiseComparisons": 90,
+    "observedMeanGapRange": [
+      6.420142611503252,
+      32.03721296307049
+    ],
+    "observedMeanGapMinusAbsoluteSEGapTimes196Range": [
+      6.397939409800217,
+      31.83182896219344
+    ],
+    "mutuallyStatisticallyDistinctPairs": 0,
+    "allFourSameNativeTraceInGroups": 15,
+    "source": "eversong-paired-weapon-substitutions.json"
+  },
+  "nextCriterion": "For two distinct nondearer witnesses, independently certified paired iteration DPS differences must be in [L,U] with L > 1.96 (U-L)/(2 sqrt(n-1)) plus an outward numerical pad. Sample standard error respects the triangle inequality. This preserves positive baseline confirmation and membership in any upper peak tie window. Two distinct witnesses dominate published second/tied alternative. Also prove failed baseline gain of one witness or independently protect outsideValue membership vs known peak. Need both precisions and a pinned engine control/data-flow proof covering every permitted continuation; observations alone do not establish those bounds."
+}

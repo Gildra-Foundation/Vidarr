@@ -1,0 +1,82 @@
+{
+  "runs": [
+    {
+      "mode": "control",
+      "seconds": 9.9326957,
+      "candidates": 63,
+      "combinations": "66",
+      "valid": 62,
+      "skipped": "4",
+      "price": 0,
+      "delta": 0
+    },
+    {
+      "mode": "optimized",
+      "seconds": 7.823093702999999,
+      "candidates": 31,
+      "combinations": "66",
+      "valid": 28,
+      "skipped": "38",
+      "price": 0,
+      "delta": 0
+    },
+    {
+      "mode": "stress-control",
+      "seconds": 12.383586732,
+      "candidates": 64,
+      "combinations": "66",
+      "valid": 62,
+      "skipped": "4",
+      "price": 200000,
+      "delta": 1022.0706580914521
+    },
+    {
+      "mode": "stress-optimized",
+      "seconds": 8.324882725,
+      "candidates": 32,
+      "combinations": "66",
+      "valid": 28,
+      "skipped": "38",
+      "price": 200000,
+      "delta": 1022.0706580914521
+    }
+  ],
+  "independentFinalists": [
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "mean": 18335.032559477917,
+      "error": 25.95347917025095
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "mean": 18303.5922541751,
+      "error": 27.34837329656
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 19791119,
+      "mean": 18271.922728136044,
+      "error": 27.855596133133826
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 31459,
+      "mean": 19357.10321756937,
+      "error": 28.124146854762955
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 4862137,
+      "mean": 19383.465983187823,
+      "error": 28.763469370713466
+    },
+    {
+      "profile": "[redacted]",
+      "seed": 19791119,
+      "mean": 19355.332692369702,
+      "error": 28.75728571066779
+    }
+  ]
+}

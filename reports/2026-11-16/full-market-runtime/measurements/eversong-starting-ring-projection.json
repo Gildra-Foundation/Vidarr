@@ -1,0 +1,151 @@
+{
+  "market": "Eversong",
+  "scope": "First 48 single finger1 replacements started by a full-market equipment run. Simulated the fifteen no-item-effect profiles in the five repeated groups after projecting away intellect, agility and stamina. Every other equipped item was held fixed.",
+  "iterations": 750,
+  "seeds": [
+    31459,
+    4862137
+  ],
+  "nativeRuns": 40,
+  "observedBatch": {
+    "startedProfileRows": 48,
+    "singleFinger1Replacements": 48,
+    "unresolved": 0,
+    "uniquePhysicalItemIds": 44,
+    "matchedNativeStats": 48,
+    "distinctFullAppliedVectors": 45,
+    "noItemEffectMatches": 44,
+    "distinctNoEffectVectors": 41,
+    "statsPresent": [
+      "agility",
+      "crit_rating",
+      "haste_rating",
+      "intellect",
+      "mastery_rating",
+      "stamina",
+      "stragi",
+      "strength",
+      "versatility_rating"
+    ]
+  },
+  "fury": [
+    {
+      "items": [
+        215130,
+        215130
+      ],
+      "observations": {
+        "31459": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        },
+        "4862137": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        }
+      }
+    },
+    {
+      "items": [
+        215137,
+        215137
+      ],
+      "observations": {
+        "31459": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        },
+        "4862137": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        }
+      }
+    },
+    {
+      "items": [
+        30420,
+        20820
+      ],
+      "observations": {
+        "31459": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        },
+        "4862137": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        }
+      }
+    },
+    {
+      "items": [
+        21765,
+        20821,
+        20958,
+        20833,
+        20828,
+        21753,
+        21932
+      ],
+      "observations": {
+        "31459": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        },
+        "4862137": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        }
+      }
+    },
+    {
+      "items": [
+        43248,
+        20827
+      ],
+      "observations": {
+        "31459": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        },
+        "4862137": {
+          "dpsSpread": 0.0,
+          "identicalError": true,
+          "identicalEventCount": true
+        }
+      }
+    }
+  ],
+  "mageControl": {
+    "items": [
+      21765,
+      20821,
+      20958,
+      20828,
+      21932
+    ],
+    "observations": {
+      "31459": {
+        "dpsSpread": 247.91144108286244,
+        "identicalError": false,
+        "identicalEventCount": true
+      },
+      "4862137": {
+        "dpsSpread": 247.1347646647191,
+        "identicalError": false,
+        "identicalEventCount": true
+      }
+    }
+  },
+  "shippedNewSimulationSkips": 0,
+  "interpretation": "Fixed-gear observations. Warrior base spell power depends on intellect. A matching measured DPS for this loadout cannot certify every continuation; the selector does not prune by this projected vector."
+}

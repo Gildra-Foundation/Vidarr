@@ -1,0 +1,150 @@
+{
+  "runs": [
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.2277746519539505,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.309418841963634,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.011021956102923,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.708084554877132,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.564970486797392,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 7.567285037832335,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 8.186715591931716,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 100,
+      "profiles": 25,
+      "seconds": 6.924107962055132,
+      "scoreDigest": "16d91a57a305c3abfd4a18bb50f3b35fd1ed766ca78fbe1f2cc9941dd1b13429"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 7.685202874010429,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.638678018003702,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.195846247021109,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 7.4436231830623,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.413541909074411,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.325400119181722,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "reference",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 6.7095041000284255,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    },
+    {
+      "engine": "profiled",
+      "build": "18428cd",
+      "iterations": 750,
+      "profiles": 3,
+      "seconds": 5.90771672106348,
+      "scoreDigest": "93c47fb17c2ef13d0a898a04cc669e3e3d07f127181a7540736f71a9b97b4cda"
+    }
+  ],
+  "summary": [
+    {
+      "iterations": 100,
+      "median": {
+        "reference": 7.637684796354733,
+        "profiled": 7.160220399033278
+      },
+      "percentLess": 6.251428411255411
+    },
+    {
+      "iterations": 750,
+      "median": {
+        "reference": 7.076563641545363,
+        "profiled": 6.30469407804776
+      },
+      "percentLess": 10.90740651247848
+    }
+  ]
+}

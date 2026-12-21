@@ -1,0 +1,28 @@
+{
+  "scope": "Within archived market budget with both fixed purchases. Rank comparisons only; no pruning proof. All pairs passing the solo gap test present in both recorded one-companion controls and affordable with both purchases.",
+  "totalComparableEdgesPassingThreeSumSE": 36041,
+  "distinctPotentiallyDisplacedPlacements": 639,
+  "distinctPotentiallyDisplacedItemIDs": 232,
+  "targetedPairs": 36041,
+  "targetedPlacements": 689,
+  "companions": [
+    1205410276,
+    1207148493
+  ],
+  "100": {
+    "seed": 31459,
+    "reversals": 0,
+    "minimumGap": [
+      344.65555629582377,
+      [
+        "MAIN_HAND",
+        1208581429
+      ],
+      [
+        "MAIN_HAND",
+        1208290784
+      ]
+    ],
+    "reversedPairs": []
+  }
+}

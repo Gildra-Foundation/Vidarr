@@ -1,0 +1,544 @@
+{
+  "wholeFrozenDomain": {
+    "frozenSnapshot": "public-eu-1925-20261118",
+    "budgetCopper": 100000000,
+    "auctionLots": 2237,
+    "eligibleSlotPlacements": 3463,
+    "selectedSlots": 16,
+    "baseline": "21c02374dbd63ba7118fd69a9b1281424ad9e75e",
+    "change": "6ec9a4884860e55ad3922f6fdf016d936cb71a7b",
+    "oldAffordable": "479247364530570775347753911",
+    "newAffordable": "477546329370975760842391676",
+    "eliminated": "1701035159595014505362235",
+    "eliminatedPercent": 0.3549388657068988,
+    "whatCounts": "Integer count of physically procurable mechanical equipment assignments after currently certified single-slot substitutions and Fury ring mirrors, before native combat/cache. Multiple different assignments can still share a score. Surviving groups each have a real cheapest receipt. Counts do not represent unique fights or measured end-to-end duration.",
+    "method": "Partition into ten single slots and three paired components. Verify there is no cross-component shared lot, unique-equipped item or equipment limit category, including currently owned items. Pair allocations use the production stock-aware cheapest receipt, use the owned item for the free zero choice, validate the actual equipped loadout and skip the same ring-mirror orientation as production. Multiply integer price histograms, truncating above 10000g at every step. All costs in the frozen market are multiples of 100 copper. Kronecker base 2^104 exceeds the product of all component cardinalities, ruling out carries across prices.",
+    "allLocalClassesBeforeGlobalBudget": "774798824715462569164800000000",
+    "independentRoundedBoundAt1g": [
+      "477368156530257061094454850",
+      "481478649096352907112794600"
+    ],
+    "conservativeFullyPurchasableCartesianSubset": "1032137874107647286616000",
+    "budgetOfSubset": [
+      {
+        "component": "HEAD",
+        "capCopper": 5500000,
+        "count": 20
+      },
+      {
+        "component": "NECK",
+        "capCopper": 5000000,
+        "count": 49
+      },
+      {
+        "component": "SHOULDER",
+        "capCopper": 7000000,
+        "count": 17
+      },
+      {
+        "component": "BACK",
+        "capCopper": 8500000,
+        "count": 13
+      },
+      {
+        "component": "CHEST",
+        "capCopper": 7000000,
+        "count": 39
+      },
+      {
+        "component": "WRIST",
+        "capCopper": 6500000,
+        "count": 30
+      },
+      {
+        "component": "HANDS",
+        "capCopper": 7000000,
+        "count": 19
+      },
+      {
+        "component": "WAIST",
+        "capCopper": 6000000,
+        "count": 17
+      },
+      {
+        "component": "LEGS",
+        "capCopper": 6000000,
+        "count": 23
+      },
+      {
+        "component": "FEET",
+        "capCopper": 6500000,
+        "count": 24
+      },
+      {
+        "component": "FINGER_1+FINGER_2",
+        "capCopper": 8000000,
+        "count": 2817
+      },
+      {
+        "component": "TRINKET_1+TRINKET_2",
+        "capCopper": 14000000,
+        "count": 181
+      },
+      {
+        "component": "MAIN_HAND+OFF_HAND",
+        "capCopper": 13000000,
+        "count": 44805
+      }
+    ],
+    "smallExhaustiveControls": [
+      {
+        "proof": true,
+        "axes": [
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "total": 34992,
+        "valid": 3781,
+        "over": 19547,
+        "invalid": 5832,
+        "mirrored": 5832,
+        "prices": 1620
+      },
+      {
+        "proof": "equivalent-curves",
+        "axes": [
+          1,
+          3,
+          3,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "total": 6912,
+        "valid": 1474,
+        "over": 3134,
+        "invalid": 1152,
+        "mirrored": 1152,
+        "prices": 1080
+      }
+    ],
+    "smallControlMeaning": "Nine selected slots from the same market. The exact unconditional cross-product was independently compared with complete direct physical checkout and equip validation at every assignment; all price histogram bins matched in both versions, including over-budget, stock and ring-mirror exclusions."
+  },
+  "proof": {
+    "engine": "SimulationCraft 1210-01 18428cd3902412abc8ee274d19567d603e674e66",
+    "beforeAndAfterPrograms": [
+      [
+        13578,
+        13729
+      ],
+      [
+        13663,
+        13900
+      ]
+    ],
+    "coverage": "Same physical item ID, slot type, inventory and armor subclass, certified native resolved level and all 46 applied stat entries. Bare, local, socketless, no special effect, no item set, crafted, category, profession or unique constraint. Complete modifier input and pinned resolver version required. DBC type 0 has no effect. The only relevant type 51 writes the real item level and Midnight scaling flag. Neither program carries a suffix, cross-item description/venomcursed tag, enchant-appended bonus, changed quality, effect or gem. The 5342 enchantments reach 128 other bonus programs and no examined program ID.",
+    "productionFamilies": [
+      {
+        "slot": "WRIST",
+        "id": 258943,
+        "survivor": "1208555828:WRIST:auction:dd014e004b4558e126779317e6d1f3c3",
+        "priceCopper": 35000000,
+        "eliminated": [
+          {
+            "id": "1208961221:WRIST:auction:454eebaba52c5f5c46bae6a96a8af96e",
+            "priceCopper": 35000000
+          }
+        ]
+      },
+      {
+        "slot": "HANDS",
+        "id": 258938,
+        "survivor": "1208558706:HANDS:auction:ad1a0008cf0f33dd60460c06cf549d08",
+        "priceCopper": 35000000,
+        "eliminated": [
+          {
+            "id": "1208961580:HANDS:auction:99a4514f06aa2e2ecde6dfe34e9da9f2",
+            "priceCopper": 35000000
+          }
+        ]
+      },
+      {
+        "slot": "LEGS",
+        "id": 258940,
+        "survivor": "1208332081:LEGS:auction:d3a4c72fa6935c3d5ce0fbb48512a4c7",
+        "priceCopper": 29977500,
+        "eliminated": [
+          {
+            "id": "1208962387:LEGS:auction:8bfb194b0366972567c6a6baabcb8245",
+            "priceCopper": 45557500
+          }
+        ]
+      },
+      {
+        "slot": "FEET",
+        "id": 258937,
+        "survivor": "1208556208:FEET:auction:4e127c17209804fab7e63de24a1a727a",
+        "priceCopper": 35000000,
+        "eliminated": [
+          {
+            "id": "1208961036:FEET:auction:e0b66246c0d05d22aedaa276f552c36e",
+            "priceCopper": 35000000
+          }
+        ]
+      }
+    ],
+    "publishedPhysicalTie": "The global assembly orders equal DPS/gold by actual sorted joined option IDs. Prefix-unsafe or pipe-containing pools retain legacy separate groups. Newly equivalent score cache keys are restricted to the candidate/physical-finalist path; the public durable finalist identity remains unchanged.",
+    "recovery": "Existing cursors save their previous group version and keep its ordinals; new bare searches use version 12.",
+    "nativeContexts": "The same frozen Fury actor with unchanged remaining gear, with proc trinket 245750, and with a second affordable paid armor piece plus that trinket. Each profile is within 10000g. Two actual native runs per comparison at the listed seed/precision. The inspected fields include whole-actor DPS, standard error, total events, native applied stat vector and the source-specific verified curve.",
+    "nativeFights": 48,
+    "pairwiseNativeEqual": 24,
+    "pairedNativeResults": [
+      {
+        "ctx": "owned",
+        "slot": "WRIST",
+        "n": 100,
+        "seed": 31459,
+        "dps": 174407.77959821935,
+        "se": 575.3965892584075,
+        "events": 424963
+      },
+      {
+        "ctx": "owned",
+        "slot": "WRIST",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 174127.29996326644,
+        "se": 230.66347392067325,
+        "events": 3189294
+      },
+      {
+        "ctx": "trinket",
+        "slot": "WRIST",
+        "n": 100,
+        "seed": 31459,
+        "dps": 165540.10212141112,
+        "se": 581.1638073894864,
+        "events": 401860
+      },
+      {
+        "ctx": "trinket",
+        "slot": "WRIST",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 165872.34801398314,
+        "se": 201.82944098132148,
+        "events": 3017210
+      },
+      {
+        "ctx": "paired",
+        "slot": "WRIST",
+        "n": 100,
+        "seed": 31459,
+        "dps": 156674.550650029,
+        "se": 576.3003368907877,
+        "events": 399591
+      },
+      {
+        "ctx": "paired",
+        "slot": "WRIST",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 156714.69660739772,
+        "se": 198.59913589946868,
+        "events": 3002688
+      },
+      {
+        "ctx": "owned",
+        "slot": "HANDS",
+        "n": 100,
+        "seed": 31459,
+        "dps": 172597.95083845762,
+        "se": 641.9145546421688,
+        "events": 424473
+      },
+      {
+        "ctx": "owned",
+        "slot": "HANDS",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171881.85750105482,
+        "se": 214.18904227033929,
+        "events": 3186539
+      },
+      {
+        "ctx": "trinket",
+        "slot": "HANDS",
+        "n": 100,
+        "seed": 31459,
+        "dps": 164390.61142757026,
+        "se": 509.6961001789086,
+        "events": 402705
+      },
+      {
+        "ctx": "trinket",
+        "slot": "HANDS",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 164088.28688953037,
+        "se": 206.96146921748922,
+        "events": 3017457
+      },
+      {
+        "ctx": "paired",
+        "slot": "HANDS",
+        "n": 100,
+        "seed": 31459,
+        "dps": 154796.59915903772,
+        "se": 593.3789694699519,
+        "events": 399781
+      },
+      {
+        "ctx": "paired",
+        "slot": "HANDS",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 154799.58899986968,
+        "se": 199.74675012964138,
+        "events": 3000144
+      },
+      {
+        "ctx": "owned",
+        "slot": "LEGS",
+        "n": 100,
+        "seed": 31459,
+        "dps": 168751.6037062562,
+        "se": 602.7422906802019,
+        "events": 428735
+      },
+      {
+        "ctx": "owned",
+        "slot": "LEGS",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 167979.69221588137,
+        "se": 215.39115335982777,
+        "events": 3211177
+      },
+      {
+        "ctx": "trinket",
+        "slot": "LEGS",
+        "n": 100,
+        "seed": 31459,
+        "dps": 160394.89479540483,
+        "se": 583.3979237850446,
+        "events": 406118
+      },
+      {
+        "ctx": "trinket",
+        "slot": "LEGS",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 160690.52521138484,
+        "se": 213.229857578559,
+        "events": 3042685
+      },
+      {
+        "ctx": "paired",
+        "slot": "LEGS",
+        "n": 100,
+        "seed": 31459,
+        "dps": 151630.7279106442,
+        "se": 486.49458744536076,
+        "events": 404424
+      },
+      {
+        "ctx": "paired",
+        "slot": "LEGS",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 151340.16833654238,
+        "se": 208.1432441688364,
+        "events": 3023502
+      },
+      {
+        "ctx": "owned",
+        "slot": "FEET",
+        "n": 100,
+        "seed": 31459,
+        "dps": 169967.89059524183,
+        "se": 578.624782134567,
+        "events": 424986
+      },
+      {
+        "ctx": "owned",
+        "slot": "FEET",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 171106.60656789006,
+        "se": 222.48384071346743,
+        "events": 3187409
+      },
+      {
+        "ctx": "trinket",
+        "slot": "FEET",
+        "n": 100,
+        "seed": 31459,
+        "dps": 162941.19168875596,
+        "se": 605.9096198905952,
+        "events": 403216
+      },
+      {
+        "ctx": "trinket",
+        "slot": "FEET",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 162901.40087953684,
+        "se": 210.59519285367773,
+        "events": 3019677
+      },
+      {
+        "ctx": "paired",
+        "slot": "FEET",
+        "n": 100,
+        "seed": 31459,
+        "dps": 154796.59915903772,
+        "se": 593.3789694699519,
+        "events": 399781
+      },
+      {
+        "ctx": "paired",
+        "slot": "FEET",
+        "n": 750,
+        "seed": 4862137,
+        "dps": 154799.58899986968,
+        "se": 199.74675012964138,
+        "events": 3000144
+      }
+    ]
+  },
+  "coldHttp": {
+    "scope": "Isolated four-lot/two-slot slice from this auction. Two armor slots on the player were deliberately emptied to produce a positive purchase and exercise both public winners. Remaining character, talents, market data, SimC, real Go worker and 2-CPU restriction match across the trials. Both completed; one sample per version and 100ms instrumentation client.",
+    "lots": [
+      1208555828,
+      1208961221,
+      1208332081,
+      1208962387
+    ],
+    "variantsAndEqualOrCheaperProofs": [
+      {
+        "slot": "WRIST",
+        "id": 258943,
+        "survivor": "1208555828:WRIST:auction:dd014e004b4558e126779317e6d1f3c3",
+        "priceCopper": 35000000,
+        "eliminated": [
+          {
+            "id": "1208961221:WRIST:auction:454eebaba52c5f5c46bae6a96a8af96e",
+            "priceCopper": 35000000
+          }
+        ]
+      },
+      {
+        "slot": "HANDS",
+        "id": 258938,
+        "survivor": "1208558706:HANDS:auction:ad1a0008cf0f33dd60460c06cf549d08",
+        "priceCopper": 35000000,
+        "eliminated": [
+          {
+            "id": "1208961580:HANDS:auction:99a4514f06aa2e2ecde6dfe34e9da9f2",
+            "priceCopper": 35000000
+          }
+        ]
+      },
+      {
+        "slot": "LEGS",
+        "id": 258940,
+        "survivor": "1208332081:LEGS:auction:d3a4c72fa6935c3d5ce0fbb48512a4c7",
+        "priceCopper": 29977500,
+        "eliminated": [
+          {
+            "id": "1208962387:LEGS:auction:8bfb194b0366972567c6a6baabcb8245",
+            "priceCopper": 45557500
+          }
+        ]
+      },
+      {
+        "slot": "FEET",
+        "id": 258937,
+        "survivor": "1208556208:FEET:auction:4e127c17209804fab7e63de24a1a727a",
+        "priceCopper": 35000000,
+        "eliminated": [
+          {
+            "id": "1208961036:FEET:auction:e0b66246c0d05d22aedaa276f552c36e",
+            "priceCopper": 35000000
+          }
+        ]
+      }
+    ],
+    "old": {
+      "observedSeconds": 21.521973946000003,
+      "cpuSeconds": 31.014999000000003,
+      "requestedFights": 15,
+      "combinationCount": "9"
+    },
+    "new": {
+      "observedSeconds": 8.821388458,
+      "cpuSeconds": 13.959323,
+      "requestedFights": 8,
+      "combinationCount": "4"
+    },
+    "sameAllFourCardObjects": true,
+    "cardFingerprintSha256": "81490a7eed018a257be0e45028f0ac0a6ac52831f9eabd2b7a0930fbcb5bce48",
+    "publicDifferenceKeys": [
+      "combinationCount",
+      "combinationsChecked",
+      "searchId",
+      "simulations",
+      "updatedSearch",
+      "validCombinations"
+    ],
+    "nestedUpdatedSearchDifferenceKeys": [
+      "searchId"
+    ],
+    "sameWinners": {
+      "bestValueConfirmed": {
+        "physicalPurchases": [
+          {
+            "lot": 1208332081,
+            "item": 258940,
+            "slot": "LEGS"
+          },
+          {
+            "lot": 1208555828,
+            "item": 258943,
+            "slot": "WRIST"
+          }
+        ],
+        "spentCopper": 64977500,
+        "score": 162028.77550036006,
+        "gainDps": 10265.242751434009,
+        "fullPublicResultSha256": "fdb46d57a550d828be265bc8f6427d7e566045cb65ad106a2b2c2d0a3d441a00"
+      },
+      "bestDpsConfirmed": {
+        "physicalPurchases": [
+          {
+            "lot": 1208332081,
+            "item": 258940,
+            "slot": "LEGS"
+          },
+          {
+            "lot": 1208555828,
+            "item": 258943,
+            "slot": "WRIST"
+          }
+        ],
+        "spentCopper": 64977500,
+        "score": 162028.77550036006,
+        "gainDps": 10265.242751434009,
+        "fullPublicResultSha256": "fdb46d57a550d828be265bc8f6427d7e566045cb65ad106a2b2c2d0a3d441a00"
+      }
+    }
+  },
+  "evidenceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/bare-price-prefix.VFk6QA",
+  "author": "Player"
+}

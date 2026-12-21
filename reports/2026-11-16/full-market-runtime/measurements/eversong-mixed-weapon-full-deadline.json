@@ -1,0 +1,78 @@
+[
+  {
+    "mode": "equipment",
+    "status": "cancelled",
+    "battles": 209,
+    "elapsedMs": 120209.925675,
+    "observation": {
+      "status": "running",
+      "progress": {
+        "phase": "simulating",
+        "completed": 50,
+        "total": 50
+      },
+      "elapsedMs": 120109.060343,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      }
+    },
+    "kind": "search",
+    "exhaustiveComplete": null,
+    "affinity": "2-3",
+    "scope": "16 slots, Eversong, 10000 gold; deadline observation."
+  },
+  {
+    "mode": "enhanced",
+    "status": "cancelled",
+    "battles": 209,
+    "elapsedMs": 120116.51131100001,
+    "observation": {
+      "status": "running",
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "elapsedMs": 120010.776721,
+      "coverage": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      }
+    },
+    "kind": "search",
+    "exhaustiveComplete": null,
+    "affinity": "6-7",
+    "scope": "16 slots, Eversong, 10000 gold; deadline observation."
+  }
+]

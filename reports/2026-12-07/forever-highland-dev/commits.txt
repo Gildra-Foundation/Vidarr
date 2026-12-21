@@ -1,0 +1,6 @@
+8d90e7978 Player Verify both Highlander thresholds and guard native comparisons against lost bonuses
+f797e113c Player Verify six more shoulder placements with measured health regeneration controls
+ca144e538 Player Replay all five Zul’Farrak options for two plate profiles and check worn and empty slots in the browser
+1324f5f26 Player Check both localized gear caveats when player and preset gains have opposite signs
+ccd946e08 Player Trace outstanding Forever item effects to pinned spell definitions and simulator registrations
+1624c8b5b Player Reconcile Highlander DEV results and reject 22 changes to archived evidence

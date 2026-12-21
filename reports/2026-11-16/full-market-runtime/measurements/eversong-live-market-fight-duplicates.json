@@ -1,0 +1,349 @@
+{
+  "profiles": 506,
+  "known": 506,
+  "batches": {
+    "1": 32,
+    "2": 20,
+    "4": 46,
+    "3": 3,
+    "25": 4,
+    "24": 2,
+    "6": 1,
+    "18": 1,
+    "23": 3
+  },
+  "slots": {
+    "": 1,
+    "feet": 4,
+    "back+feet": 4,
+    "back+chest+feet+finger1": 1,
+    "chest+feet": 4,
+    "feet+finger1": 4,
+    "feet+finger2": 4,
+    "feet+head": 4,
+    "feet+hands": 4,
+    "feet+legs": 4,
+    "feet+main_hand": 4,
+    "feet+off_hand": 4,
+    "feet+neck": 4,
+    "feet+trinket1": 2,
+    "feet+trinket2": 2,
+    "feet+shoulder": 4,
+    "feet+wrist": 4,
+    "feet+waist": 4,
+    "back+chest": 4,
+    "back+finger1": 4,
+    "back+finger2": 4,
+    "back+hands": 4,
+    "back+head": 4,
+    "back+legs": 4,
+    "back+neck": 3,
+    "back+main_hand": 4,
+    "back+shoulder": 4,
+    "back+off_hand": 4,
+    "back+trinket1": 2,
+    "back+trinket2": 2,
+    "back+waist": 4,
+    "back+wrist": 4,
+    "chest+finger2": 4,
+    "chest+finger1": 4,
+    "chest+head": 4,
+    "chest+hands": 4,
+    "chest+legs": 4,
+    "chest+main_hand": 4,
+    "chest+neck": 4,
+    "chest+off_hand": 4,
+    "chest+trinket1": 3,
+    "chest+shoulder": 4,
+    "chest+trinket2": 3,
+    "chest+waist": 4,
+    "chest+wrist": 4,
+    "finger1+finger2": 2,
+    "finger1+head": 4,
+    "finger1+hands": 4,
+    "finger1+main_hand": 4,
+    "finger1+legs": 4,
+    "finger1+off_hand": 4,
+    "finger1+neck": 4,
+    "finger1+trinket1": 4,
+    "finger1+shoulder": 4,
+    "finger1+waist": 4,
+    "finger1+trinket2": 4,
+    "finger1+wrist": 4,
+    "finger2+hands": 4,
+    "finger2+head": 4,
+    "finger2+legs": 4,
+    "finger2+main_hand": 4,
+    "finger2+neck": 4,
+    "finger2+off_hand": 4,
+    "finger2+shoulder": 4,
+    "finger2+trinket2": 4,
+    "finger2+trinket1": 4,
+    "finger2+wrist": 2,
+    "finger2+waist": 4,
+    "wrist": 61,
+    "waist": 4,
+    "waist+wrist": 190
+  },
+  "raw": {
+    "distinct": 506,
+    "repetitions": 0,
+    "groupsWithDifferentMeasurements": 0
+  },
+  "resolved": {
+    "distinct": 506,
+    "repetitions": 0,
+    "groupsWithDifferentMeasurements": 0
+  },
+  "observed": {
+    "distinct": 371,
+    "repetitions": 135,
+    "groupsWithDifferentMeasurements": 0
+  },
+  "observedRepeats": {
+    "differentItemId": 125,
+    "differentResolvedFields": 10
+  },
+  "examples": [
+    {
+      "reason": "differentItemId",
+      "first": [
+        [
+          "chest",
+          30765,
+          14,
+          [],
+          [
+            {
+              "type": 28,
+              "value": 45
+            }
+          ],
+          null,
+          []
+        ],
+        [
+          "feet",
+          237917,
+          13,
+          [
+            4785,
+            12248,
+            12249,
+            12496
+          ],
+          [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 32
+            },
+            {
+              "type": 38,
+              "value": 7
+            },
+            {
+              "type": 39,
+              "value": 52364
+            },
+            {
+              "type": 40,
+              "value": 2718
+            },
+            {
+              "type": 41,
+              "value": 100
+            },
+            {
+              "type": 42,
+              "value": 240
+            }
+          ],
+          null,
+          []
+        ]
+      ],
+      "other": [
+        [
+          "chest",
+          8094,
+          14,
+          [],
+          [
+            {
+              "type": 28,
+              "value": 864
+            }
+          ],
+          null,
+          []
+        ],
+        [
+          "feet",
+          237917,
+          13,
+          [
+            4785,
+            12248,
+            12249,
+            12496
+          ],
+          [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 32
+            },
+            {
+              "type": 38,
+              "value": 7
+            },
+            {
+              "type": 39,
+              "value": 52364
+            },
+            {
+              "type": 40,
+              "value": 2718
+            },
+            {
+              "type": 41,
+              "value": 100
+            },
+            {
+              "type": 42,
+              "value": 240
+            }
+          ],
+          null,
+          []
+        ]
+      ]
+    },
+    {
+      "reason": "differentResolvedFields",
+      "first": [
+        [
+          "wrist",
+          222477,
+          13,
+          [
+            4785,
+            10877,
+            11295,
+            11296,
+            13626
+          ],
+          [
+            {
+              "type": 28,
+              "value": 2734
+            },
+            {
+              "type": 29,
+              "value": 49
+            },
+            {
+              "type": 30,
+              "value": 32
+            },
+            {
+              "type": 38,
+              "value": 6
+            },
+            {
+              "type": 39,
+              "value": 51014
+            },
+            {
+              "type": 40,
+              "value": 2184
+            },
+            {
+              "type": 41,
+              "value": 21
+            },
+            {
+              "type": 42,
+              "value": 101
+            },
+            {
+              "type": 50,
+              "value": 226676
+            }
+          ],
+          null,
+          []
+        ]
+      ],
+      "other": [
+        [
+          "wrist",
+          222477,
+          13,
+          [
+            4785,
+            10876,
+            11295,
+            11296,
+            13628
+          ],
+          [
+            {
+              "type": 28,
+              "value": 2734
+            },
+            {
+              "type": 29,
+              "value": 49
+            },
+            {
+              "type": 30,
+              "value": 32
+            },
+            {
+              "type": 38,
+              "value": 8
+            },
+            {
+              "type": 39,
+              "value": 51014
+            },
+            {
+              "type": 40,
+              "value": 2184
+            },
+            {
+              "type": 41,
+              "value": 59
+            },
+            {
+              "type": 42,
+              "value": 200
+            },
+            {
+              "type": 50,
+              "value": 226676
+            }
+          ],
+          null,
+          []
+        ]
+      ]
+    }
+  ]
+}

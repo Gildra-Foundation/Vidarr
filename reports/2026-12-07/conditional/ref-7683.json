@@ -1,0 +1,211 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 7683,
+      "slot": "main_hand",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "disabled": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "active": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "removed": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "restored": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 7683,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "6e92591523c2ef6804262b20043e05ff4e5ac5b6c84c482609fa7da505c9c347",
+      "disabled": "6e92591523c2ef6804262b20043e05ff4e5ac5b6c84c482609fa7da505c9c347",
+      "active": "09b5e8b845d7a08bca6d91f52f0490ed2341a9c4bf7dd9157a571cfb8a9c1eb5",
+      "removed": "6e92591523c2ef6804262b20043e05ff4e5ac5b6c84c482609fa7da505c9c347",
+      "restored": "3a4ce36ef8b44e6cc4fc81b668958804719e9eed663be4268ce02503f1ba7abd",
+      "gain": 4.267524001720624,
+      "error": 0.007243282391217313,
+      "different": 750
+    },
+    {
+      "id": 7683,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "ad832f8ece5ea19f276df54ac35627970ca0d58322c609e20582c3a678a72f9a",
+      "disabled": "ad832f8ece5ea19f276df54ac35627970ca0d58322c609e20582c3a678a72f9a",
+      "active": "ee5fcc45691b94e8eebe6f20d0bbe2c9cf95c8ecd3832aa5400a95ac2b9e4e41",
+      "removed": "ad832f8ece5ea19f276df54ac35627970ca0d58322c609e20582c3a678a72f9a",
+      "restored": "ee5fcc45691b94e8eebe6f20d0bbe2c9cf95c8ecd3832aa5400a95ac2b9e4e41",
+      "gain": 2.447194591318338,
+      "error": 0.003466377935681717,
+      "different": 0
+    },
+    {
+      "id": 7683,
+      "slot": "off_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "7b565af8353a343e58180d4e956f00b7adeb2ac8e7aa7c6aa73d58d29b611f4a",
+      "disabled": "7b565af8353a343e58180d4e956f00b7adeb2ac8e7aa7c6aa73d58d29b611f4a",
+      "active": "fd6e980e413e7c44279c94335d035fee402dd8565603a30730f66348db012142",
+      "removed": "7b565af8353a343e58180d4e956f00b7adeb2ac8e7aa7c6aa73d58d29b611f4a",
+      "restored": "fd6e980e413e7c44279c94335d035fee402dd8565603a30730f66348db012142",
+      "gain": 2.5262923930920413,
+      "error": 0.003839230387113567,
+      "different": 0
+    },
+    {
+      "id": 7683,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 7683,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "a39251fecc0aa87434700f1fc793be48d7207a28e48b6f36434dc0f26aff06e3",
+      "disabled": "a39251fecc0aa87434700f1fc793be48d7207a28e48b6f36434dc0f26aff06e3",
+      "active": "b639a38d359c9131848cd64701df6d74ad7cd939dbfdfb22661d8a8c940148bc",
+      "removed": "a39251fecc0aa87434700f1fc793be48d7207a28e48b6f36434dc0f26aff06e3",
+      "restored": "b639a38d359c9131848cd64701df6d74ad7cd939dbfdfb22661d8a8c940148bc",
+      "gain": 2.8251185405389343,
+      "error": 0.006062149267841083,
+      "different": 0
+    },
+    {
+      "id": 7683,
+      "slot": "off_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 15,
+        "15": 15
+      },
+      "inactive": "790e2368111618f23e03c966eb9bc9fb9d8a018358a9ce6c16192fb090afbaf1",
+      "disabled": "790e2368111618f23e03c966eb9bc9fb9d8a018358a9ce6c16192fb090afbaf1",
+      "active": "fde71be6679e9af85a859f08da9052f206c37c196e0e97d72048c503a4da9fbd",
+      "removed": "790e2368111618f23e03c966eb9bc9fb9d8a018358a9ce6c16192fb090afbaf1",
+      "restored": "fde71be6679e9af85a859f08da9052f206c37c196e0e97d72048c503a4da9fbd",
+      "gain": 2.8132071586163248,
+      "error": 0.006713924984085335,
+      "different": 0
+    }
+  ]
+}

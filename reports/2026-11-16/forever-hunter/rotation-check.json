@@ -1,0 +1,53 @@
+{
+  "Gryphonwing Long Bow": {
+    "iterations": 40,
+    "seed": 10000,
+    "serpentStingCasts": 3.525,
+    "serpentStingDPS": 32.25440669062502,
+    "resource": {
+      "name": "Mana",
+      "maximum": 2980.0,
+      "mean_end": 91.48859999999996,
+      "starved_fraction": 0.7313020833333329,
+      "first_out_of_mana": null
+    },
+    "DPS": {
+      "mean": 197.98231733906934,
+      "mean_95ci_half_width": 3.496719754075416
+    }
+  },
+  "Sniper Rifle of Spirit": {
+    "iterations": 40,
+    "seed": 10000,
+    "serpentStingCasts": 6.7,
+    "serpentStingDPS": 53.48703721598254,
+    "resource": {
+      "name": "Mana",
+      "maximum": 2980.0,
+      "mean_end": 92.36144999999992,
+      "starved_fraction": 0.7334895833333333,
+      "first_out_of_mana": null
+    },
+    "DPS": {
+      "mean": 206.846229225898,
+      "mean_95ci_half_width": 2.638329764983984
+    }
+  },
+  "Sharpshooter Harquebus of the Owl": {
+    "iterations": 40,
+    "seed": 10000,
+    "serpentStingCasts": 7.875,
+    "serpentStingDPS": 59.38364436309005,
+    "resource": {
+      "name": "Mana",
+      "maximum": 3055.0,
+      "mean_end": 32.054450000000045,
+      "starved_fraction": 0.7534895833333335,
+      "first_out_of_mana": 108.53254658385093
+    },
+    "DPS": {
+      "mean": 217.523275910007,
+      "mean_95ci_half_width": 3.7652445095438596
+    }
+  }
+}

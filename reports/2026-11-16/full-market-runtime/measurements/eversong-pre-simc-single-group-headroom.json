@@ -1,0 +1,63 @@
+{
+  "productionParent": "5793b2c7e",
+  "market": "Frozen Eversong, 3463 priced single-slot placements, independently validated variant metadata, 10000g. Maintains original items/lots; this is a narrow single-item comparison.",
+  "method": "Group the same native item in the same slot with the existing current-generation equipment certificates and identical equip constraints; compare to the existing initial search effect key. All 42 groups are compatible with the original player loadout. The two cold candidate paths use the unmodified site simulator and real Go worker, equal CPU allocation; native baseline is measured before the per-window counter.",
+  "inventory": {
+    "distinctSlotVariants": 1995,
+    "baselineGroups": 1747,
+    "prospectiveGroups": 1697,
+    "affectedClasses": 42,
+    "members": 92
+  },
+  "directNativeOracle": {
+    "100": {
+      "classes": 42,
+      "profiles": 92,
+      "exactDifferencesInMeanOrError": []
+    },
+    "750": {
+      "classes": 42,
+      "profiles": 92,
+      "exactDifferencesInMeanOrError": []
+    }
+  },
+  "coldSiteSimulatorControl": {
+    "all": {
+      "compatibleGroups": 42,
+      "requested": 92,
+      "native": 42,
+      "wallSeconds": 10.635817686000001
+    },
+    "onePerEquivalentClass": {
+      "compatibleGroups": 42,
+      "requested": 42,
+      "native": 42,
+      "wallSeconds": 9.237716129999999
+    },
+    "all92PerItemSimulationRecordsIdentical": true,
+    "physicalFightsSaved": 0
+  },
+  "decision": "No change to production grouping. These aliases already converge at the physical cache before SimC. Focus subsequent pruning research on distinct combat inputs or whole subtrees. The two short timings are not evidence of faster full-market completion.",
+  "fixtures": [
+    {
+      "file": "single-classes.json",
+      "sha256": "b1af22a82942efe9be79c3433664a72807ca55e2ad8c5dddc5027a7f036aaed8"
+    },
+    {
+      "file": "single-native-100.jsonl",
+      "sha256": "1a4c2d9505af08b395fc0e285d3ee3b90a276d0a22acf7da54874321ebeb0ec2"
+    },
+    {
+      "file": "single-native-750.jsonl",
+      "sha256": "ed9abf902aea28f7bbe67009940cebb287bae130add3aaaac4f6d2136aca39c6"
+    },
+    {
+      "file": "equipment.json",
+      "sha256": "fb9aa6b20189e21a016992388ea5ae1aea3880bc8184c89b3c8d4901b93de0e1"
+    },
+    {
+      "file": "equipment.json",
+      "sha256": "67130774e1127382229227bf65fb621cd3318ddc50dc98bf2487b0b78ccba5f9"
+    }
+  ]
+}

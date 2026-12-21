@@ -1,0 +1,50 @@
+[
+  {
+    "mask": false,
+    "seconds": 4.899578345939517,
+    "cpu": 4.897613999999999,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": true,
+    "seconds": 4.6799233220517635,
+    "cpu": 4.672250000000001,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": true,
+    "seconds": 4.887763628037646,
+    "cpu": 4.842270000000001,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": false,
+    "seconds": 4.91131021711044,
+    "cpu": 4.870642999999996,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": false,
+    "seconds": 4.793112688930705,
+    "cpu": 4.789913000000004,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": true,
+    "seconds": 4.954082377022132,
+    "cpu": 4.951934000000002,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": true,
+    "seconds": 4.820458505069837,
+    "cpu": 4.819836999999995,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  },
+  {
+    "mask": false,
+    "seconds": 4.658764146035537,
+    "cpu": 4.654910000000005,
+    "digest": "01f515b604747ab5ffe5e7743b937dca51c97dec6a78c054bb90ff5b6e0581fa"
+  }
+]

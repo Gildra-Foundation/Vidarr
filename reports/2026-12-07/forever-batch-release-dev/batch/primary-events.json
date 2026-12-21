@@ -1,0 +1,346 @@
+{
+  "11750": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "SpellId": 1300782
+          }
+        },
+        "targets": [
+          {
+            "hits": 1957,
+            "pierced_hits": 191,
+            "crits": 515,
+            "pierced_crits": 37,
+            "misses": 217,
+            "damage": 234045.53199581636,
+            "pierced_damage": 23820.193593867207,
+            "crit_damage": 66031.0129206162,
+            "pierced_crit_damage": 5428.278316521444,
+            "threat": 229364.62135589973,
+            "ranges": {
+              "0": {
+                "avg": 84.72401121056292,
+                "stdev": 7.286915328718057,
+                "max": 97.37933598917093,
+                "min": 72.0332558171655,
+                "aggregator_data": {
+                  "n": 1766
+                }
+              },
+              "17": {
+                "avg": 96.29275014317149,
+                "stdev": 8.6288708834447,
+                "max": 116.22973332070741,
+                "min": 79.3810348209833,
+                "aggregator_data": {
+                  "n": 191
+                }
+              },
+              "18": {
+                "avg": 146.71022477084992,
+                "stdev": 14.484107236483371,
+                "max": 175.2408740098565,
+                "min": 119.17917754619883,
+                "aggregator_data": {
+                  "n": 37
+                }
+              },
+              "2": {
+                "avg": 126.78396360689291,
+                "stdev": 11.069949102098123,
+                "max": 146.10024501731107,
+                "min": 108.13827576196945,
+                "aggregator_data": {
+                  "n": 478
+                }
+              }
+            }
+          },
+          {
+            "unit_index": 1
+          }
+        ],
+        "spell_school": 4,
+        "is_passive": true
+      }
+    ],
+    "auras": null,
+    "resources": null
+  },
+  "13937": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "ItemId": 13937
+          }
+        },
+        "targets": [
+          {
+            "casts": 750,
+            "manual_casts": 750
+          },
+          {
+            "unit_index": 1
+          }
+        ],
+        "spell_school": 64
+      }
+    ],
+    "auras": [
+      [
+        {
+          "RawId": {
+            "SpellId": 18264
+          }
+        },
+        119.47858823399824,
+        1
+      ]
+    ],
+    "resources": null
+  },
+  "17780": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "SpellId": 27860
+          }
+        },
+        "targets": [
+          {
+            "hits": 2296,
+            "crits": 281,
+            "misses": 107,
+            "damage": 303800,
+            "crit_damage": 47208,
+            "threat": 303800,
+            "ranges": {
+              "0": {
+                "avg": 112,
+                "max": 112,
+                "min": 112,
+                "aggregator_data": {
+                  "n": 2291
+                }
+              },
+              "2": {
+                "avg": 168,
+                "max": 168,
+                "min": 168,
+                "aggregator_data": {
+                  "n": 281
+                }
+              }
+            }
+          },
+          {
+            "unit_index": 1
+          }
+        ],
+        "spell_school": 32,
+        "is_passive": true
+      }
+    ],
+    "auras": null,
+    "resources": [
+      [
+        {
+          "RawId": {
+            "SpellId": 27860
+          }
+        },
+        2684,
+        279136
+      ]
+    ]
+  },
+  "22268": {
+    "actions": null,
+    "auras": [
+      [
+        {
+          "RawId": {
+            "SpellId": 1318930
+          }
+        },
+        45.38984000003071,
+        5.930666666666666
+      ]
+    ],
+    "resources": null
+  },
+  "274609": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "ItemId": 274609
+          }
+        },
+        "targets": [
+          {
+            "casts": 750,
+            "hits": 512,
+            "crits": 167,
+            "ticks": 2618,
+            "crit_ticks": 777,
+            "misses": 71,
+            "damage": 341537.2460888442,
+            "crit_damage": 107516.85028655345,
+            "tick_damage": 235976.89500000162,
+            "crit_tick_damage": 72692.23499999994,
+            "threat": 341537.2460888442,
+            "cast_time_ms": 1125000,
+            "ranges": {
+              "0": {
+                "avg": 138.1557339888478,
+                "stdev": 9.07924701409315,
+                "max": 154.4571710429464,
+                "min": 122.72784117167276,
+                "aggregator_data": {
+                  "n": 512
+                }
+              },
+              "2": {
+                "avg": 208.53063045840682,
+                "stdev": 14.3082018702248,
+                "max": 231.6443183671504,
+                "min": 184.17657140395823,
+                "aggregator_data": {
+                  "n": 167
+                }
+              },
+              "4": {
+                "avg": 62.37000000000001,
+                "max": 62.37000000000001,
+                "min": 62.37000000000001,
+                "aggregator_data": {
+                  "n": 2618
+                }
+              },
+              "6": {
+                "avg": 93.55500000000002,
+                "max": 93.55500000000002,
+                "min": 93.55500000000002,
+                "aggregator_data": {
+                  "n": 777
+                }
+              }
+            },
+            "manual_casts": 750
+          },
+          {
+            "unit_index": 1
+          }
+        ],
+        "spell_school": 4
+      }
+    ],
+    "auras": null,
+    "resources": null
+  },
+  "280032": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "SpellId": 1315996
+          }
+        },
+        "targets": [
+          {
+            "hits": 6327,
+            "pierced_hits": 2676,
+            "crits": 784,
+            "pierced_crits": 354,
+            "misses": 365,
+            "damage": 475929,
+            "pierced_damage": 218169,
+            "crit_damage": 74835,
+            "pierced_crit_damage": 36135,
+            "threat": 475929,
+            "ranges": {
+              "0": {
+                "avg": 60,
+                "max": 60,
+                "min": 60,
+                "aggregator_data": {
+                  "n": 3651
+                }
+              },
+              "17": {
+                "avg": 68.02466367713025,
+                "stdev": 2.837026446350212,
+                "max": 72,
+                "min": 66,
+                "aggregator_data": {
+                  "n": 2676
+                }
+              },
+              "18": {
+                "avg": 102.07627118644069,
+                "stdev": 4.268840154590111,
+                "max": 108,
+                "min": 99,
+                "aggregator_data": {
+                  "n": 354
+                }
+              },
+              "2": {
+                "avg": 90,
+                "max": 90,
+                "min": 90,
+                "aggregator_data": {
+                  "n": 430
+                }
+              }
+            }
+          },
+          {
+            "unit_index": 1
+          }
+        ],
+        "spell_school": 8,
+        "is_passive": true
+      }
+    ],
+    "auras": null,
+    "resources": null
+  },
+  "280071": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "ItemId": 280071
+          }
+        },
+        "targets": [
+          {
+            "casts": 750,
+            "manual_casts": 750
+          },
+          {
+            "unit_index": 1
+          }
+        ]
+      }
+    ],
+    "auras": [
+      [
+        {
+          "RawId": {
+            "ItemId": 280071
+          }
+        },
+        30,
+        1
+      ]
+    ],
+    "resources": null
+  }
+}

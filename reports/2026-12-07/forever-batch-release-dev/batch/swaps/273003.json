@@ -1,0 +1,30 @@
+{
+  "unmodeledUtilitySpells": [
+    1291570
+  ],
+  "noHarmfulSpellCasts": true,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "warrior-fury",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 298.33144554753784,
+  "dps": 236.71688037907688,
+  "gain": -61.61456516846095,
+  "standardError": 0.9482510228862446,
+  "changes": {
+    "main_hand": 273003
+  },
+  "controlLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": 9449,
+  "spec": "druid-balance",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "16f166e560c0ef7264855119d6c232fa8284fab50ec292b43bc2c440f045fa7a",
+  "request": "312f3c786381eece516dc5249e0b612a515c25270e020aab41f57bc45fdebfc8",
+  "sources": [
+    [
+      "gnomeregan",
+      6229
+    ]
+  ],
+  "effects": [
+    13494
+  ],
+  "samples": 750,
+  "primary": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "stripped": "15f69af60255d52c0ce26cca3f35b4e2dd7efa3a80267c0f3840cba5e6e75bc2",
+  "primaryDps": 770.5116809008446,
+  "hits": 52758,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

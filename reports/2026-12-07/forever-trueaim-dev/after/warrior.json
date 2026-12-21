@@ -1,0 +1,80 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+  "mode": "full",
+  "slots": [
+    6
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 403.57315181652314,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Hands",
+        "item": {
+          "id": 13162
+        },
+        "name": "Reiver Claws",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Overlord Wyrmthalak",
+            "npcId": 9568,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 414.93610425160875,
+    "gain": 11.362952435085617,
+    "gainPerGold": null,
+    "gainStandardError": 0.8272274227476801
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 288.7605037287332,
+    "dps": 297.72447932961506,
+    "gain": 8.96397560088186,
+    "standardError": 0.647297345987914,
+    "changes": {
+      "hands": 13162
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "hands"
+    ]
+  },
+  "scored": 9,
+  "simulationFights": 6750,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 9,
+  "domainSize": "9"
+}

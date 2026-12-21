@@ -1,0 +1,54 @@
+[
+  {
+    "case": "parallel",
+    "report": "full-job-neck-v3-endpoint-native.json",
+    "archive": "full-job-neck-v3-transport.json",
+    "fullWallSeconds": 134.41863712199998,
+    "jobWallSeconds": 133.66247294099998,
+    "exactNativeRequestAndMetricMatches": 69,
+    "exactTerminalSemantic": true,
+    "completeAndDurable": true,
+    "totalNativeTransportSeconds": 227.98473230299993,
+    "medianNativeTransportSeconds": 2.8423579759999993,
+    "requestsAndMetricsSha256": "0585550713bc3e367eaadbb93c6f92ed197bd67ade4cffc85828e1a19cd65002"
+  },
+  {
+    "case": "serial-service",
+    "report": "full-job-neck-v3-serial-endpoint-native.json",
+    "archive": "full-job-neck-v3-serial-transport.json",
+    "fullWallSeconds": 292.111537863,
+    "jobWallSeconds": 291.311974595,
+    "exactNativeRequestAndMetricMatches": 69,
+    "exactTerminalSemantic": true,
+    "completeAndDurable": true,
+    "totalNativeTransportSeconds": 276.85034335399996,
+    "medianNativeTransportSeconds": 4.108676506,
+    "requestsAndMetricsSha256": "0585550713bc3e367eaadbb93c6f92ed197bd67ade4cffc85828e1a19cd65002"
+  },
+  {
+    "case": "serial-enhancements",
+    "report": "full-job-neck-v3-enhancement-serial-endpoint-native.json",
+    "archive": "full-job-neck-v3-enhancement-serial-transport.json",
+    "fullWallSeconds": 237.688197883,
+    "jobWallSeconds": 236.91029543899998,
+    "exactNativeRequestAndMetricMatches": 69,
+    "exactTerminalSemantic": true,
+    "completeAndDurable": true,
+    "totalNativeTransportSeconds": 242.125346414,
+    "medianNativeTransportSeconds": 3.2478228180000004,
+    "requestsAndMetricsSha256": "0585550713bc3e367eaadbb93c6f92ed197bd67ade4cffc85828e1a19cd65002"
+  },
+  {
+    "case": "parallel-repeat",
+    "report": "full-job-neck-v3-parallel-repeat-endpoint-native.json",
+    "archive": "full-job-neck-v3-parallel-repeat-transport.json",
+    "fullWallSeconds": 165.679822645,
+    "jobWallSeconds": 164.866318326,
+    "exactNativeRequestAndMetricMatches": 69,
+    "exactTerminalSemantic": true,
+    "completeAndDurable": true,
+    "totalNativeTransportSeconds": 247.64298566600004,
+    "medianNativeTransportSeconds": 3.4764941870000037,
+    "requestsAndMetricsSha256": "0585550713bc3e367eaadbb93c6f92ed197bd67ade4cffc85828e1a19cd65002"
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "file": "effects",
+    "path": [
+      "items",
+      0,
+      "group"
+    ],
+    "reason": "Changed evidence: effects.json"
+  },
+  {
+    "file": "a",
+    "path": [
+      "rows",
+      0,
+      "stripped"
+    ],
+    "reason": "Changed evidence: a.json"
+  },
+  {
+    "file": "b",
+    "path": [
+      "rows",
+      0,
+      "probe"
+    ],
+    "reason": "Changed evidence: b.json"
+  },
+  {
+    "file": "native-utility",
+    "path": [
+      "rows",
+      0,
+      1
+    ],
+    "reason": "Changed evidence: native-utility.json"
+  },
+  {
+    "file": "scope",
+    "path": [
+      "mutations"
+    ],
+    "reason": "Wrong placement controls"
+  },
+  {
+    "file": "scope",
+    "path": [
+      "denied"
+    ],
+    "reason": "Wrong placement controls"
+  },
+  {
+    "file": "placements-a",
+    "path": [
+      0,
+      "result",
+      "iterations"
+    ],
+    "reason": "Changed evidence: placements-a.json"
+  },
+  {
+    "file": "placements-b",
+    "path": [
+      0,
+      "result",
+      "unmodeledUtilitySpell"
+    ],
+    "reason": "Changed evidence: placements-b.json"
+  },
+  {
+    "file": "smoke-before",
+    "path": [
+      "origin"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-after",
+    "path": [
+      "foreverWorker"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "smoke-final",
+    "path": [
+      "unverifiedRaidRequest"
+    ],
+    "reason": "Incorrect release or smoke"
+  },
+  {
+    "file": "before/seal",
+    "path": [
+      "native"
+    ],
+    "reason": "Unexpected secondary result"
+  },
+  {
+    "file": "after/gloves",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "after/duration",
+    "path": [
+      "bestDps",
+      "gain"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "after/treads",
+    "path": [
+      "native",
+      "gain"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "after/spirit",
+    "path": [
+      "bestDps",
+      "changes",
+      0,
+      "item",
+      "id"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "preview/replay",
+    "path": [
+      0,
+      "gain"
+    ],
+    "reason": "Changed evidence: replay.json"
+  },
+  {
+    "file": "after/replay",
+    "path": [
+      0,
+      "native",
+      "iterations"
+    ],
+    "reason": "Different DEV replay"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      0,
+      "foreignGuestHTTP"
+    ],
+    "reason": "Different browser response"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      1,
+      "rows",
+      0,
+      "clipped"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      2,
+      "rows",
+      0,
+      "errors"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      3,
+      "native",
+      "gain"
+    ],
+    "reason": "Different browser response"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      1,
+      "rows",
+      1,
+      "profileCaveat"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      0,
+      "rows",
+      1,
+      "utilityNote"
+    ],
+    "reason": "UI failure"
+  },
+  {
+    "file": "dungeon-review",
+    "path": [
+      0,
+      "published"
+    ],
+    "reason": "Changed evidence: dungeon-review.json"
+  },
+  {
+    "file": "item-review",
+    "path": [
+      "rows",
+      0,
+      "samples",
+      "recorder",
+      0
+    ],
+    "reason": "Changed evidence: item-review.json"
+  },
+  {
+    "file": "previous-native-utility",
+    "path": [
+      "rows",
+      0,
+      1
+    ],
+    "reason": "Changed evidence: previous-native-utility.json"
+  },
+  {
+    "file": "after/treads-fury",
+    "path": [
+      "bestDps",
+      "changes",
+      0,
+      "sources",
+      0,
+      "npcId"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "after/seal-ret",
+    "path": [
+      "native",
+      "changes",
+      "finger1"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "after/spirit",
+    "path": [
+      "native",
+      "unmodeledUtilitySpell"
+    ],
+    "reason": "Different DEV result"
+  },
+  {
+    "file": "ui/forever-utility-extra-dev",
+    "path": [
+      4,
+      "rows",
+      3,
+      "overflow"
+    ],
+    "reason": "UI failure"
+  }
+]

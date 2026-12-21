@@ -1,0 +1,55 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "ff5a7081bccb5d22a786390defeb00357e97a907",
+  "mode": "full",
+  "slots": [
+    4
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 318.0139185015085,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Chest",
+        "item": {
+          "id": 280016
+        },
+        "name": "Spiderchitin Wrap",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "shapers-terrace",
+            "kind": "dungeon",
+            "zone": "The Shaper's Terrace",
+            "zoneId": 16667,
+            "boss": "Venomridge",
+            "npcId": 261813,
+            "evidence": "https://www.zockify.com/forever/dungeons/shapers-terrace/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 321.06186247584736,
+    "gain": 3.047943974338864,
+    "gainPerGold": null,
+    "gainStandardError": 0.004957952925358848
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "shapers-terrace"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2"
+}

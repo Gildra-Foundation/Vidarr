@@ -1,0 +1,35 @@
+{
+  "spec": "warlock-destruction",
+  "base": "ff9b253c00441bce31c03e64d423d49c47c8a8ebc2bf8958a92e78ff69a81978",
+  "baseline": 895.9570635563847,
+  "rows": [
+    {
+      "id": 18354,
+      "dps": 902.8760439428602,
+      "sha": "d2175fb73c84a3ce50633f2cb745f8f8fd6cae590cafe6308226a5b227862aeb",
+      "dpsPerUnit": 6.918980386475407,
+      "standardError": 0.01670872870488182,
+      "identicalFights": 0
+    },
+    {
+      "id": 18370,
+      "dps": 895.9570635563847,
+      "sha": "ff9b253c00441bce31c03e64d423d49c47c8a8ebc2bf8958a92e78ff69a81978",
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "id": 18371,
+      "dps": 901.7103405073913,
+      "sha": "bb637e20959a68019645daa4fa23d73ed9eb87ea7ea12e6763bf4fef1e5e469d",
+      "dpsPerUnit": 5.753276951006572,
+      "standardError": 1.364310747926333,
+      "identicalFights": 0
+    }
+  ],
+  "rejected": [
+    13968
+  ],
+  "winner": 18354
+}

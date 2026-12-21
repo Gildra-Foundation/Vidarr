@@ -1,0 +1,56 @@
+{
+  "ench-buy18.*": {
+    "stock": {
+      "ms": 21188.510655,
+      "profiles": 29,
+      "equipmentChecked": 3,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "totalCopper": 1837100,
+      "dpsGain": 221.70583177279332
+    },
+    "trial": {
+      "ms": 14172.149737,
+      "profiles": 17,
+      "equipmentChecked": 2,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "totalCopper": 1837100,
+      "dpsGain": 221.70583177279332
+    }
+  },
+  "ench-neck18.*": {
+    "stock": {
+      "ms": 45632.778401,
+      "profiles": 144,
+      "equipmentChecked": 3,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "totalCopper": 2600000,
+      "dpsGain": 1001.4062963672623
+    },
+    "trial": {
+      "ms": 44971.823463,
+      "profiles": 132,
+      "equipmentChecked": 2,
+      "reasons": [
+        "enhancement_catalog_subset",
+        "price_unknown_or_insufficient_quantity",
+        "owned_equipment_preserved",
+        "over_budget"
+      ],
+      "totalCopper": 2600000,
+      "dpsGain": 1001.4062963672623
+    }
+  }
+}

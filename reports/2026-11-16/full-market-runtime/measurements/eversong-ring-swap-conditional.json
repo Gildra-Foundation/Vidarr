@@ -1,0 +1,26 @@
+{
+  "conditional": true,
+  "scope": "Counterfactual assuming an interchangeable orientation for the stated ring pairs in every equipment context; does not certify combat equivalence or elapsed time.",
+  "cases": {
+    "unchanged": {
+      "removedRingOrientations": 0,
+      "remainingMarketAssignments": "251532053354638969908481",
+      "fractionRemoved": 0.0
+    },
+    "twoPlainSocketless": {
+      "removedRingOrientations": 190,
+      "remainingMarketAssignments": "214339907930790562642512",
+      "fractionRemoved": 0.14786244905101864
+    },
+    "twoWithoutIntrinsicEffect": {
+      "removedRingOrientations": 545,
+      "remainingMarketAssignments": "138393675374863976995221",
+      "fractionRemoved": 0.4497970595431805
+    },
+    "allPairs": {
+      "removedRingOrientations": 579,
+      "remainingMarketAssignments": "135901217275486809261133",
+      "fractionRemoved": 0.45970616681653065
+    }
+  }
+}

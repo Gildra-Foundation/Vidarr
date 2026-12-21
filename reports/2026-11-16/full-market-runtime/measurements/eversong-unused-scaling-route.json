@@ -1,0 +1,18 @@
+{
+  "scope": "503 equipment assignments in a 21.52g market slice, local saved Eversong, real SimC",
+  "control": {
+    "battles": 505,
+    "elapsedMs": 120162.4479,
+    "workerCpuSeconds": 188.58390300000002,
+    "pipelineAffinity": "2-3",
+    "status": "completed"
+  },
+  "trial": {
+    "battles": 399,
+    "elapsedMs": 107954.378478,
+    "workerCpuSeconds": 155.54609200000002,
+    "pipelineAffinity": "2-3",
+    "status": "completed"
+  },
+  "uniqueIdenticalMeasurements": 399
+}

@@ -1,0 +1,694 @@
+{
+  "engine": "23531295509a45365c45538c209a764583879d9b",
+  "binary": "969645547806ef7b24d28b339eeaa2d17e3aa2c03972f3da5d28d53676b9304f",
+  "rows": [
+    {
+      "spec": 268,
+      "seed": 31459,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 29698.885226960712,
+        "dtpsStandardError": 66.16562895685497,
+        "deaths": 0,
+        "healing": 27392.758247074227,
+        "absorption": 8181.559376634924,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 679496.836855253
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 2259573.451677323
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29969.755343649365,
+          "dtpsStandardError": 65.96111352993125,
+          "deaths": 0,
+          "healing": 27985.054448425606,
+          "absorption": 8360.989996602122,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 692242.8418343728
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2267920.399628202
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29974.366726240678,
+          "dtpsStandardError": 62.49116575683776,
+          "deaths": 0,
+          "healing": 28092.429867351857,
+          "absorption": 8321.317187089235,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 696117.1545364168
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2275178.1744422694
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 739391,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 29929.519078249537,
+        "dtpsStandardError": 65.63611032081158,
+        "deaths": 0,
+        "healing": 27240.818358662804,
+        "absorption": 8085.3807690158,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 686781.864200159
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 2273835.6317595933
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29909.17426191186,
+          "dtpsStandardError": 68.20459440853793,
+          "deaths": 0,
+          "healing": 28083.870658041113,
+          "absorption": 8389.828086357556,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 692841.5720227514
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2262225.7753450423
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29959.72127710553,
+          "dtpsStandardError": 65.04844282339903,
+          "deaths": 0,
+          "healing": 28104.83532937086,
+          "absorption": 8391.88753257747,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 700552.8195771222
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2266943.736032079
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 2471101,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 29914.36922956457,
+        "dtpsStandardError": 65.35853330908908,
+        "deaths": 0,
+        "healing": 27452.38088572116,
+        "absorption": 8097.933319480704,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 685819.2381176276
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 2277269.922331125
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29964.41370820013,
+          "dtpsStandardError": 69.54552875750194,
+          "deaths": 0,
+          "healing": 28090.34170631033,
+          "absorption": 8492.582633903967,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 697784.532108142
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2261891.830774861
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29882.160910610062,
+          "dtpsStandardError": 66.83888261784459,
+          "deaths": 0,
+          "healing": 27979.2304030498,
+          "absorption": 8482.66196414585,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 698094.1707508983
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2260019.7423227797
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 3241701,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 29937.629419730503,
+        "dtpsStandardError": 65.64689578295537,
+        "deaths": 0,
+        "healing": 27548.897974634576,
+        "absorption": 8032.094328403466,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 688213.039778346
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 2277427.6542101535
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 30047.657368095315,
+          "dtpsStandardError": 65.93913438147023,
+          "deaths": 0,
+          "healing": 28048.276994266085,
+          "absorption": 8295.45283490752,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 693738.3658130786
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2274426.1827166053
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29864.56263978956,
+          "dtpsStandardError": 67.6084605515658,
+          "deaths": 0,
+          "healing": 28030.761348725027,
+          "absorption": 8451.396047823655,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 696699.5301076623
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2261148.6575361686
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 268,
+      "seed": 5187329,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 29819.615627424006,
+        "dtpsStandardError": 68.33947284714475,
+        "deaths": 0,
+        "healing": 27396.11571717357,
+        "absorption": 8129.178251464377,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 684849.4465411806
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 2268233.620975471
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29963.530439855527,
+          "dtpsStandardError": 68.36020165642854,
+          "deaths": 0,
+          "healing": 28087.414600868662,
+          "absorption": 8307.653585608346,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 690476.4640562765
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2270468.6101644696
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 29762.65854504914,
+          "dtpsStandardError": 67.0489023489396,
+          "deaths": 0,
+          "healing": 27940.867809449068,
+          "absorption": 8518.415549651858,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 692277.5254813709
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 2254820.7127567814
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 31459,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 41999.88909727516,
+        "dtpsStandardError": 47.037724155354745,
+        "deaths": 0,
+        "healing": 40273.512491033274,
+        "absorption": 0.0,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 2018532.4570919534
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 3021454.2345810677
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41887.42563533621,
+          "dtpsStandardError": 45.99667914714881,
+          "deaths": 0,
+          "healing": 39950.51874551349,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1985327.7790696067
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3041163.29717074
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42234.72542328819,
+          "dtpsStandardError": 49.873911049538535,
+          "deaths": 0,
+          "healing": 40159.33113764209,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1997061.9917664037
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3071105.0590281812
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 739391,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 41976.77641394107,
+        "dtpsStandardError": 47.96129877349465,
+        "deaths": 0,
+        "healing": 40209.74519277212,
+        "absorption": 0.0,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 2020403.0275719417
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 3016810.1421009894
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41980.270599154814,
+          "dtpsStandardError": 44.489217412777364,
+          "deaths": 0,
+          "healing": 40077.646547904675,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 2000503.3854896808
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3037129.086408899
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42288.66598175201,
+          "dtpsStandardError": 49.35140833899982,
+          "deaths": 0,
+          "healing": 40170.095335027865,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1999869.918208856
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3074769.9996013865
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 2471101,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 42071.74139657336,
+        "dtpsStandardError": 48.25703364780843,
+        "deaths": 0,
+        "healing": 40339.44792980225,
+        "absorption": 0.0,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 2027686.413192269
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 3020922.554396531
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41957.338762554136,
+          "dtpsStandardError": 46.4912057285467,
+          "deaths": 0,
+          "healing": 39980.32673062253,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1991628.8393085191
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3043251.8121979726
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42299.58304191497,
+          "dtpsStandardError": 48.191414775185365,
+          "deaths": 0,
+          "healing": 40193.63300867599,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 2000426.9460775096
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3075523.0189522905
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 3241701,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 41999.678791326834,
+        "dtpsStandardError": 45.19420720186883,
+        "deaths": 0,
+        "healing": 40250.556642980875,
+        "absorption": 0.0,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 2021293.441602962
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 3018668.0133562577
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41905.898458729134,
+          "dtpsStandardError": 46.46097607751577,
+          "deaths": 0,
+          "healing": 40020.72848376928,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1990819.5826594208
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3037888.2323880754
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42222.18872547724,
+          "dtpsStandardError": 48.51828895537053,
+          "deaths": 0,
+          "healing": 40221.748027357346,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1994978.7099287594
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3071683.937128512
+            }
+          }
+        }
+      }
+    },
+    {
+      "spec": 581,
+      "seed": 5187329,
+      "base": {
+        "profile": "[redacted]",
+        "samples": 749,
+        "dtps": 41988.472227781895,
+        "dtpsStandardError": 47.966453590971554,
+        "deaths": 0,
+        "healing": 40252.44976879005,
+        "absorption": 0.0,
+        "sources": {
+          "melee_main_hand": {
+            "executions": 58.0,
+            "amount": 2023260.2290933523
+          },
+          "spell_nuke": {
+            "executions": 17.0,
+            "amount": 3015356.438240476
+          }
+        }
+      },
+      "tests": {
+        "251135": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 41911.37424952445,
+          "dtpsStandardError": 48.84145288292491,
+          "deaths": 0,
+          "healing": 40032.420893477356,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1988861.2459789803
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3040503.663963953
+            }
+          }
+        },
+        "251153": {
+          "profile": "[redacted]",
+          "samples": 749,
+          "dtps": 42211.59912445438,
+          "dtpsStandardError": 48.790775193492095,
+          "deaths": 0,
+          "healing": 40157.956715751265,
+          "absorption": 0.0,
+          "sources": {
+            "melee_main_hand": {
+              "executions": 58.0,
+              "amount": 1997106.4325753844
+            },
+            "spell_nuke": {
+              "executions": 17.0,
+              "amount": 3068285.46235914
+            }
+          }
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "spec": 268,
+      "item": 251135,
+      "delta": 110.90250795657266,
+      "margin": 117.32943695797944,
+      "verdict": "uncertain",
+      "individual": [
+        "higher",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    {
+      "spec": 268,
+      "item": 251153,
+      "delta": 28.6903033731287,
+      "margin": 115.7661123225255,
+      "verdict": "uncertain",
+      "individual": [
+        "higher",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    {
+      "spec": 581,
+      "item": 251135,
+      "delta": -78.85004431991547,
+      "margin": 82.19618253535766,
+      "verdict": "uncertain",
+      "individual": [
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    {
+      "spec": 581,
+      "item": 251153,
+      "delta": 244.04087399769196,
+      "margin": 84.36290433867474,
+      "verdict": "higher",
+      "individual": [
+        "higher",
+        "higher",
+        "higher",
+        "higher",
+        "higher"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "profiles": 358,
+  "launches": 59,
+  "covered": 461,
+  "seconds": 85.03560858685523,
+  "maxMeanError": 0.0,
+  "maxSeError": 0.0,
+  "exact": 461
+}

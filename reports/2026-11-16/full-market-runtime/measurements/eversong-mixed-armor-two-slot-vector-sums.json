@@ -1,0 +1,817 @@
+{
+  "scope": "One plain armor and one plain jewelry or weapon purchase, weapon damage and speed included in group identity; candidate counts before final loadout checks. Two distinct purchases with both item identities and levels fixed; price floor from representative lot, per-slot identical vectors collapsed first; discovery census, not certified fight equality.",
+  "bySlots": {
+    "HEAD+NECK": {
+      "affordable": 1677,
+      "extra": 0
+    },
+    "HEAD+FINGER_1": {
+      "affordable": 2926,
+      "extra": 0
+    },
+    "HEAD+FINGER_2": {
+      "affordable": 2926,
+      "extra": 0
+    },
+    "HEAD+MAIN_HAND": {
+      "affordable": 13792,
+      "extra": 5
+    },
+    "HEAD+OFF_HAND": {
+      "affordable": 13363,
+      "extra": 5
+    },
+    "SHOULDER+NECK": {
+      "affordable": 1495,
+      "extra": 0
+    },
+    "SHOULDER+FINGER_1": {
+      "affordable": 2630,
+      "extra": 0
+    },
+    "SHOULDER+FINGER_2": {
+      "affordable": 2630,
+      "extra": 0
+    },
+    "SHOULDER+MAIN_HAND": {
+      "affordable": 12294,
+      "extra": 2
+    },
+    "SHOULDER+OFF_HAND": {
+      "affordable": 11901,
+      "extra": 2
+    },
+    "BACK+NECK": {
+      "affordable": 1825,
+      "extra": 0
+    },
+    "BACK+FINGER_1": {
+      "affordable": 3196,
+      "extra": 0
+    },
+    "BACK+FINGER_2": {
+      "affordable": 3196,
+      "extra": 0
+    },
+    "BACK+MAIN_HAND": {
+      "affordable": 14925,
+      "extra": 0
+    },
+    "BACK+OFF_HAND": {
+      "affordable": 14444,
+      "extra": 0
+    },
+    "CHEST+NECK": {
+      "affordable": 2540,
+      "extra": 3
+    },
+    "CHEST+FINGER_1": {
+      "affordable": 4472,
+      "extra": 3
+    },
+    "CHEST+FINGER_2": {
+      "affordable": 4472,
+      "extra": 3
+    },
+    "CHEST+MAIN_HAND": {
+      "affordable": 21076,
+      "extra": 4
+    },
+    "CHEST+OFF_HAND": {
+      "affordable": 20418,
+      "extra": 4
+    },
+    "WRIST+NECK": {
+      "affordable": 2652,
+      "extra": 0
+    },
+    "WRIST+FINGER_1": {
+      "affordable": 4647,
+      "extra": 0
+    },
+    "WRIST+FINGER_2": {
+      "affordable": 4647,
+      "extra": 0
+    },
+    "WRIST+MAIN_HAND": {
+      "affordable": 21816,
+      "extra": 0
+    },
+    "WRIST+OFF_HAND": {
+      "affordable": 21127,
+      "extra": 0
+    },
+    "HANDS+NECK": {
+      "affordable": 1934,
+      "extra": 0
+    },
+    "HANDS+FINGER_1": {
+      "affordable": 3363,
+      "extra": 0
+    },
+    "HANDS+FINGER_2": {
+      "affordable": 3363,
+      "extra": 0
+    },
+    "HANDS+MAIN_HAND": {
+      "affordable": 15636,
+      "extra": 1
+    },
+    "HANDS+OFF_HAND": {
+      "affordable": 15142,
+      "extra": 1
+    },
+    "WAIST+NECK": {
+      "affordable": 1771,
+      "extra": 0
+    },
+    "WAIST+FINGER_1": {
+      "affordable": 3101,
+      "extra": 0
+    },
+    "WAIST+FINGER_2": {
+      "affordable": 3101,
+      "extra": 0
+    },
+    "WAIST+MAIN_HAND": {
+      "affordable": 14542,
+      "extra": 0
+    },
+    "WAIST+OFF_HAND": {
+      "affordable": 14081,
+      "extra": 0
+    },
+    "LEGS+NECK": {
+      "affordable": 2020,
+      "extra": 0
+    },
+    "LEGS+FINGER_1": {
+      "affordable": 3540,
+      "extra": 0
+    },
+    "LEGS+FINGER_2": {
+      "affordable": 3540,
+      "extra": 0
+    },
+    "LEGS+MAIN_HAND": {
+      "affordable": 16614,
+      "extra": 5
+    },
+    "LEGS+OFF_HAND": {
+      "affordable": 16090,
+      "extra": 5
+    },
+    "FEET+NECK": {
+      "affordable": 2045,
+      "extra": 0
+    },
+    "FEET+FINGER_1": {
+      "affordable": 3602,
+      "extra": 0
+    },
+    "FEET+FINGER_2": {
+      "affordable": 3602,
+      "extra": 0
+    },
+    "FEET+MAIN_HAND": {
+      "affordable": 16866,
+      "extra": 1
+    },
+    "FEET+OFF_HAND": {
+      "affordable": 16331,
+      "extra": 1
+    }
+  },
+  "witnesses": [
+    {
+      "slots": [
+        "HEAD",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1204329805,
+        1206442433
+      ],
+      "second": [
+        1204329633,
+        1206442411
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1204329805,
+        1208101015
+      ],
+      "second": [
+        1208151484,
+        1206442433
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208111253,
+        1204277122
+      ],
+      "second": [
+        1208162306,
+        1204271886
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208151551,
+        1208129566
+      ],
+      "second": [
+        1208162284,
+        1208129532
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1207103267,
+        1207070711
+      ],
+      "second": [
+        1207130132,
+        1207070717
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "OFF_HAND"
+      ],
+      "first": [
+        1204329805,
+        1206442433
+      ],
+      "second": [
+        1204329633,
+        1206442411
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "OFF_HAND"
+      ],
+      "first": [
+        1204329805,
+        1208101015
+      ],
+      "second": [
+        1208151484,
+        1206442433
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208111253,
+        1204277122
+      ],
+      "second": [
+        1208162306,
+        1204271886
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208151551,
+        1208129566
+      ],
+      "second": [
+        1208162284,
+        1208129532
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "OFF_HAND"
+      ],
+      "first": [
+        1207103267,
+        1207070711
+      ],
+      "second": [
+        1207130132,
+        1207070717
+      ]
+    },
+    {
+      "slots": [
+        "SHOULDER",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1204114199,
+        1206442411
+      ],
+      "second": [
+        1209028900,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "SHOULDER",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1204114199,
+        1208100996
+      ],
+      "second": [
+        1209028900,
+        1208101015
+      ]
+    },
+    {
+      "slots": [
+        "SHOULDER",
+        "OFF_HAND"
+      ],
+      "first": [
+        1204114199,
+        1206442411
+      ],
+      "second": [
+        1209028900,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "SHOULDER",
+        "OFF_HAND"
+      ],
+      "first": [
+        1204114199,
+        1208100996
+      ],
+      "second": [
+        1209028900,
+        1208101015
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "NECK"
+      ],
+      "first": [
+        1207330131,
+        1207422156
+      ],
+      "second": [
+        1207330136,
+        1207422149
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "NECK"
+      ],
+      "first": [
+        1207330260,
+        1207422156
+      ],
+      "second": [
+        1207330289,
+        1207422149
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "NECK"
+      ],
+      "first": [
+        1207330491,
+        1207422149
+      ],
+      "second": [
+        1207330505,
+        1207422156
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "FINGER_1"
+      ],
+      "first": [
+        1207330131,
+        1205800092
+      ],
+      "second": [
+        1207330143,
+        1207742138
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "FINGER_1"
+      ],
+      "first": [
+        1207330470,
+        1207441943
+      ],
+      "second": [
+        1207330505,
+        1207442834
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "FINGER_1"
+      ],
+      "first": [
+        1207103858,
+        1205800092
+      ],
+      "second": [
+        1207176065,
+        1207742138
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "FINGER_2"
+      ],
+      "first": [
+        1207330131,
+        1205800092
+      ],
+      "second": [
+        1207330143,
+        1207742138
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "FINGER_2"
+      ],
+      "first": [
+        1207330470,
+        1207441943
+      ],
+      "second": [
+        1207330505,
+        1207442834
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "FINGER_2"
+      ],
+      "first": [
+        1207103858,
+        1205800092
+      ],
+      "second": [
+        1207176065,
+        1207742138
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1207330136,
+        1207070717
+      ],
+      "second": [
+        1207330143,
+        1207070711
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1207330131,
+        1207175522
+      ],
+      "second": [
+        1207330260,
+        1207129853
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1207330136,
+        1207175522
+      ],
+      "second": [
+        1207330289,
+        1207129853
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1207329928,
+        1207175311
+      ],
+      "second": [
+        1207329936,
+        1207129476
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "OFF_HAND"
+      ],
+      "first": [
+        1207330136,
+        1207070717
+      ],
+      "second": [
+        1207330143,
+        1207070711
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "OFF_HAND"
+      ],
+      "first": [
+        1207330131,
+        1207175522
+      ],
+      "second": [
+        1207330260,
+        1207129853
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "OFF_HAND"
+      ],
+      "first": [
+        1207330136,
+        1207175522
+      ],
+      "second": [
+        1207330289,
+        1207129853
+      ]
+    },
+    {
+      "slots": [
+        "CHEST",
+        "OFF_HAND"
+      ],
+      "first": [
+        1207329928,
+        1207175311
+      ],
+      "second": [
+        1207329936,
+        1207129476
+      ]
+    },
+    {
+      "slots": [
+        "HANDS",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1204114081,
+        1206442433
+      ],
+      "second": [
+        1204114086,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "HANDS",
+        "OFF_HAND"
+      ],
+      "first": [
+        1204114081,
+        1206442433
+      ],
+      "second": [
+        1204114086,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208095470,
+        1204271886
+      ],
+      "second": [
+        1208291221,
+        1204273824
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208168286,
+        1206442464
+      ],
+      "second": [
+        1208190428,
+        1208100996
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208190428,
+        1206442433
+      ],
+      "second": [
+        1208190450,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208168286,
+        1206442433
+      ],
+      "second": [
+        1208190450,
+        1208100996
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1208100606,
+        1204270493
+      ],
+      "second": [
+        1208229750,
+        1204277651
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208095470,
+        1204271886
+      ],
+      "second": [
+        1208291221,
+        1204273824
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208168286,
+        1206442464
+      ],
+      "second": [
+        1208190428,
+        1208100996
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208190428,
+        1206442433
+      ],
+      "second": [
+        1208190450,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208168286,
+        1206442433
+      ],
+      "second": [
+        1208190450,
+        1208100996
+      ]
+    },
+    {
+      "slots": [
+        "LEGS",
+        "OFF_HAND"
+      ],
+      "first": [
+        1208100606,
+        1204270493
+      ],
+      "second": [
+        1208229750,
+        1204277651
+      ]
+    },
+    {
+      "slots": [
+        "FEET",
+        "MAIN_HAND"
+      ],
+      "first": [
+        1204113542,
+        1206442433
+      ],
+      "second": [
+        1204113547,
+        1206442464
+      ]
+    },
+    {
+      "slots": [
+        "FEET",
+        "OFF_HAND"
+      ],
+      "first": [
+        1204113542,
+        1206442433
+      ],
+      "second": [
+        1204113547,
+        1206442464
+      ]
+    }
+  ]
+}

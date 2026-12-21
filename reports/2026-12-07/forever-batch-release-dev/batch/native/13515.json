@@ -1,0 +1,15 @@
+{
+  "spec": "mage-fire",
+  "id": 13515,
+  "slot": "trinket2",
+  "item": "ab85dd7a23e3776029433fa5f0a9fa73ef603d6689c9cf0dab749654e9c0fe33",
+  "row": "d05f6e9a6e3ab9a6052cd7e0f03a00c1dcd74d399d19065a0f8231e0bafb5a9f",
+  "trial": "9d8ce0407d923ea58109c724727afbf59a52f4127c324c12cf9eee6679a1b317",
+  "after": "0bf67363ba893d6ea2d9148159649264ce2d810acae86d658e2a41e99b4701c4",
+  "restored": "0bf67363ba893d6ea2d9148159649264ce2d810acae86d658e2a41e99b4701c4",
+  "observed": "0bf67363ba893d6ea2d9148159649264ce2d810acae86d658e2a41e99b4701c4",
+  "weak": null,
+  "starts": 750,
+  "attempts": 0,
+  "dps": 237.12097389162403
+}

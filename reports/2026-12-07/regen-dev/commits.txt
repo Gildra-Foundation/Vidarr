@@ -1,0 +1,6 @@
+719dbbc30 Player Measure health losses without changing either pinned Forever combat engine
+2d04061b6 Player Disclose omitted health regeneration on affected Forever swaps and saved comparisons
+c8d904b03 Player Limit ForeverSims HP5 projections to exact loss-free profiles and replay fingerprints
+a9a823f7e Player Exercise regeneration controls through both scorers, DEV guest searches and localized saves
+3d8ef9d35 Player Verify protected set slots separately and reject altered HP5 profiles, rows and fights
+a931fba98 Player Reconcile Forever health projections with DEV evidence and reject 21 report mutations

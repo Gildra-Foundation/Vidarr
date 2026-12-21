@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "searchWrites": 529,
+    "jobWrites": 627,
+    "assembly": 48,
+    "searchPlanning": 50,
+    "stage": 381,
+    "publications": 527,
+    "turns": 49,
+    "ownership": 48,
+    "armory": 48,
+    "market": 49,
+    "native": 381
+  },
+  "times": {
+    "searchWrites": 2291.1721830000006,
+    "jobWrites": 1267.4895859999963,
+    "assembly": 29.165069999999105,
+    "searchPlanning": 20.424677999999403,
+    "stage": 1819.3957910000008
+  },
+  "elapsedMs": 7403.120317,
+  "status": "completed",
+  "error": null,
+  "equipmentChecked": 2,
+  "sourceHashes": {
+    "auctionGearRunner": "b07d1067fd6df7a7d106fb8f8177e8688d4bed18d9fc4561d9d18720f4e4a340",
+    "auctionGearExhaustiveEnhancements": "d8be0d92099e18536008f34fb677d70d57c095534b3d3de466c4430552dfe4f6",
+    "auctionGearSearchStore": "73fba8a35e535b2f9b80a10c3842f4ce57f8c8448de25abcc37b6b0b17b39e1a",
+    "auctionGearJobs": "fb7a6657fc4f621e9ca291e39e05f8a57091d21ea6674b5daf4f89c5382cee1d",
+    "auctionGearBackground": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12"
+  }
+}

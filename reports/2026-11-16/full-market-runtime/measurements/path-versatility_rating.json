@@ -1,0 +1,422 @@
+[
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 0,
+    "mean": 18677.585023343494,
+    "se": 74.64526854830198,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 1,
+    "mean": 18688.753767500886,
+    "se": 74.68995795588727,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 2,
+    "mean": 18699.922511658267,
+    "se": 74.73464736699633,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 3,
+    "mean": 18711.09125581567,
+    "se": 74.7793367816228,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 4,
+    "mean": 18722.25999997307,
+    "se": 74.82402619976038,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 5,
+    "mean": 18733.428744130462,
+    "se": 74.8687156214029,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 6,
+    "mean": 18744.597488287858,
+    "se": 74.913405046544,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 7,
+    "mean": 18755.766232445247,
+    "se": 74.95809447517739,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 8,
+    "mean": 18766.93497660265,
+    "se": 75.0027839072969,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 9,
+    "mean": 18778.103720760035,
+    "se": 75.04747334289621,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 10,
+    "mean": 18789.272464917423,
+    "se": 75.09216278196921,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 11,
+    "mean": 18800.44120907482,
+    "se": 75.13685222450967,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 12,
+    "mean": 18811.60995323221,
+    "se": 75.18154167051142,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 13,
+    "mean": 18822.778697389615,
+    "se": 75.22623111996823,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 14,
+    "mean": 18833.947441546996,
+    "se": 75.27092057287395,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 15,
+    "mean": 18845.11618570439,
+    "se": 75.3156100292225,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 16,
+    "mean": 18856.284929861784,
+    "se": 75.36029948900773,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 32,
+    "mean": 19034.984836380085,
+    "se": 76.07533130801782,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 64,
+    "mean": 19392.38464941667,
+    "se": 77.50539748371638,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 128,
+    "mean": 20107.184275489868,
+    "se": 80.36553935363231,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 31459,
+    "stat": "versatility_rating",
+    "extraRating": 256,
+    "mean": 21536.78352763624,
+    "se": 86.08585674008674,
+    "events": 261164,
+    "sampleActionCount": 111,
+    "sampleActionDigest": "05888a60bfb4719010c370ee49ca47a516019f0b1249d2f23f1ce485bde0256b"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 0,
+    "mean": 18769.960946656465,
+    "se": 84.10942418786647,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 1,
+    "mean": 18781.18600014502,
+    "se": 84.15966577752243,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 2,
+    "mean": 18792.411053633587,
+    "se": 84.20990737035875,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 3,
+    "mean": 18803.636107122144,
+    "se": 84.26014896636963,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 4,
+    "mean": 18814.861160610708,
+    "se": 84.31039056554954,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 5,
+    "mean": 18826.08621409926,
+    "se": 84.36063216789272,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 6,
+    "mean": 18837.311267587822,
+    "se": 84.41087377339363,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 7,
+    "mean": 18848.53632107638,
+    "se": 84.46111538204653,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 8,
+    "mean": 18859.761374564936,
+    "se": 84.51135699384582,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 9,
+    "mean": 18870.986428053504,
+    "se": 84.56159860878587,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 10,
+    "mean": 18882.211481542054,
+    "se": 84.61184022686118,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 11,
+    "mean": 18893.436535030618,
+    "se": 84.66208184806608,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 12,
+    "mean": 18904.661588519182,
+    "se": 84.71232347239493,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 13,
+    "mean": 18915.886642007732,
+    "se": 84.76256509984242,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 14,
+    "mean": 18927.111695496296,
+    "se": 84.81280673040281,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 15,
+    "mean": 18938.336748984857,
+    "se": 84.86304836407058,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 16,
+    "mean": 18949.561802473407,
+    "se": 84.91329000084032,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 32,
+    "mean": 19129.162658290337,
+    "se": 85.71715660656422,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 64,
+    "mean": 19488.364369924235,
+    "se": 87.3248921086904,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 128,
+    "mean": 20206.767793191982,
+    "se": 90.54037170619415,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  },
+  {
+    "seed": 19791119,
+    "stat": "versatility_rating",
+    "extraRating": 256,
+    "mean": 21643.574639727503,
+    "se": 96.9713612849841,
+    "events": 261133,
+    "sampleActionCount": 113,
+    "sampleActionDigest": "f9a13d3e68fe1a92c7cccd3420f1009bab6b0b26c2d9bbe3a1ac07c3613dc5e1"
+  }
+]

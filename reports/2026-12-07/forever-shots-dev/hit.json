@@ -1,0 +1,26 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "full": "8d5506e5a4089a217b2a533fc7272b78b6083d3dbc04f5e56a1fd211089a1d89",
+    "clean": "8d5506e5a4089a217b2a533fc7272b78b6083d3dbc04f5e56a1fd211089a1d89",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "rogue-combat",
+    "full": "27a13d47d7f815a430f693e89bb4e08c9cb97b2c900573f2d13ecb2b9a0dee9f",
+    "clean": "27a13d47d7f815a430f693e89bb4e08c9cb97b2c900573f2d13ecb2b9a0dee9f",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "warrior-fury",
+    "full": "ba0e735d75f0411c7cdf762e44e5d37488ee94298a7ce67bda2bb6a8838d2483",
+    "clean": "ba0e735d75f0411c7cdf762e44e5d37488ee94298a7ce67bda2bb6a8838d2483",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  }
+]

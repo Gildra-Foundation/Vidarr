@@ -1,0 +1,606 @@
+[
+  {
+    "spec": "paladin-retribution",
+    "id": 11669,
+    "index": 11,
+    "mode": "none",
+    "request": "d440420376e6d3bf65aa614f990795e3e0550ea204c9610506890b5f1686d26c",
+    "full": {
+      "scores": "c45ce423742ba46e8ba60537fb3fe7bfcc49d5961cdaf15a8382eca4e1ba08b5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.432929419076384
+    },
+    "stripped": {
+      "scores": "c45ce423742ba46e8ba60537fb3fe7bfcc49d5961cdaf15a8382eca4e1ba08b5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.432929419076384
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 11669,
+    "index": 11,
+    "mode": "physical",
+    "request": "f9dd60514350a4e92af29be4cdfe1df1755a82db7f6eeb8ab7a1f37995df0628",
+    "full": {
+      "scores": "4ca6645e18434c6d33650ee7b6eeb383950b538adf3b09289d503fdd4eccef09",
+      "blocks": 0,
+      "damage": {
+        "15438": 107883.59999999999
+      },
+      "enemyDamage": 2813734.103264821,
+      "mana": 0,
+      "procs": 0,
+      "taken": 38.39982528897645
+    },
+    "stripped": {
+      "scores": "e81a5a286a70a5d48a0a59b06379afe6bdeeaaa1fcd7fb5776087da534557779",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2814348.345486079,
+      "mana": 0,
+      "procs": 0,
+      "taken": 38.43567402818699
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 11669,
+    "index": 11,
+    "mode": "fire",
+    "request": "ca93fac4d0c12769007cefb2a4d7f4e05119cca4792d93790fbaec6219570cee",
+    "full": {
+      "scores": "82ddce1c0113379fb650bb1ad9d612e37604fb9d1ab68787c6a2e80dcf92e147",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4859375.3179440955,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.10611619631627
+    },
+    "stripped": {
+      "scores": "82ddce1c0113379fb650bb1ad9d612e37604fb9d1ab68787c6a2e80dcf92e147",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4859375.3179440955,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.10611619631627
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 13955,
+    "index": 2,
+    "mode": "none",
+    "request": "bccd2eb39197e7907580511d0386a46013d7c311e8f2a695f9a3a6f23455ace6",
+    "full": {
+      "scores": "880aa290cfde94d47c16f3df7cb25376203404d6211709b3ad1acc2f6a54e556",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.584814856662584
+    },
+    "stripped": {
+      "scores": "880aa290cfde94d47c16f3df7cb25376203404d6211709b3ad1acc2f6a54e556",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.584814856662584
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 13955,
+    "index": 2,
+    "mode": "physical",
+    "request": "d8c5dec9758db5883514c126cd6170bd1e9b98c2c1a4b8c159a1c7928d69aa0b",
+    "full": {
+      "scores": "250707750cf03b242465a717f066a4fed1398ea3e003b91fceed1f71285ab278",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2753641.911879246,
+      "mana": 0,
+      "procs": 0,
+      "taken": 37.760792269338495
+    },
+    "stripped": {
+      "scores": "404a3f06d4815edb97e59fae1406847ee856c050e74e40aad908b492a29fdbc1",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2781605.6237255675,
+      "mana": 0,
+      "procs": 0,
+      "taken": 38.071500178742035
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 13955,
+    "index": 2,
+    "mode": "fire",
+    "request": "976f57cb753a13e11fdff33582cecdb33d6ec0fc4d23bd57ad3ed249c1676d4c",
+    "full": {
+      "scores": "827cad0b2896a41fbdfdfe0675561f07febdb56b6408a4325eecde7d97648d58",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4843374.867544254,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.04330336748612
+    },
+    "stripped": {
+      "scores": "827cad0b2896a41fbdfdfe0675561f07febdb56b6408a4325eecde7d97648d58",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4843374.867544254,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.04330336748612
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 18351,
+    "index": 5,
+    "mode": "none",
+    "request": "47ae9235014806846d3c06d62abbe4a9dbffd9c524076a329a564571de0548d1",
+    "full": {
+      "scores": "d115b881733c9213b6b21a376e93a3bcbabc215dc2d5335447c475edf0c13ccc",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.42597772236016
+    },
+    "stripped": {
+      "scores": "d115b881733c9213b6b21a376e93a3bcbabc215dc2d5335447c475edf0c13ccc",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.514616611249043
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 18351,
+    "index": 5,
+    "mode": "physical",
+    "request": "6a599e87a404694652659c66189c06c7233294fd9e65207de622a063fad5fec0",
+    "full": {
+      "scores": "7f756642bc935e0676a165d14e796cc66e54e06bffa94d38213db7aca39fb2b3",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2812308.1044170535,
+      "mana": 0,
+      "procs": 0,
+      "taken": 38.31675546017074
+    },
+    "stripped": {
+      "scores": "7a954b2a546485fd6648951518a4d5b054292e545af8fbc04944042471aed8c9",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2813570.6752221105,
+      "mana": 0,
+      "procs": 0,
+      "taken": 38.41458438678621
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 18351,
+    "index": 5,
+    "mode": "fire",
+    "request": "612e2d2127b879a8bc682a2575f5563231b2bb2001cf13e26633af657f1fbac4",
+    "full": {
+      "scores": "ca5c092cee674b62d3ec5bd1dd039f479dd7ec8abb6b4d1ad2045eb18fc0080e",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4649249.735016097,
+      "mana": 0,
+      "procs": 0,
+      "taken": 58.73037546544108
+    },
+    "stripped": {
+      "scores": "a2343b2a9596870a57541c2bb9bd07fd63e740df458d14b15aff9033c0fc38b5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4859324.631765335,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.15633958736624
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 11810,
+    "index": 13,
+    "mode": "none",
+    "request": "8b84502a9e07aff2af0cfcf03fa951e9aaaee75c09c3c98ce53cbd1dad5a8739",
+    "full": {
+      "scores": "9ea88deb34de030a2f977f3b6b14d66806093faef5da2cc7631b45a4d6f12f30",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.606974726443385
+    },
+    "stripped": {
+      "scores": "9ea88deb34de030a2f977f3b6b14d66806093faef5da2cc7631b45a4d6f12f30",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 10.606974726443385
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 11810,
+    "index": 13,
+    "mode": "physical",
+    "request": "2f8a7a44d6cae4881ba9d8c6d6f2680d5475c20d72dc54ce00afad2b34ba60cf",
+    "full": {
+      "scores": "dce37639cfa7dd175b28072167d499dc74314e208e2ad05e3b87d3002dcfcce9",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2679507.5914188977,
+      "mana": 0,
+      "procs": 0,
+      "taken": 40.63780475271784
+    },
+    "stripped": {
+      "scores": "d042358fc1bae421f8a87c711fd5853dc8b3a6d838f0c3fcdb86fc43b511e9bf",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 2849471.0155895134,
+      "mana": 0,
+      "procs": 0,
+      "taken": 42.648687243502394
+    }
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 11810,
+    "index": 13,
+    "mode": "fire",
+    "request": "d8a294ee497bcaa2f3b15e0cdb9ab05918af3a2b93290ffa26be660a8c1b8cf5",
+    "full": {
+      "scores": "0b08eb2bd5efbf98aa4f8dd8c2520091e0e7659691d9b15a9b1a62b0a890cc02",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4564935.112856248,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.54949791041133
+    },
+    "stripped": {
+      "scores": "e53ec93f1f6e47fbb0720e10d853ff8983b45eb30eac66ff51748fd0f41469ad",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4882741.612856249,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.19458124374476
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 11669,
+    "index": 11,
+    "mode": "none",
+    "request": "6bc1e3138c1040680416087e1972fe7983c866b13678b54d6b2877d959d7a5d1",
+    "full": {
+      "scores": "a9948ddcbaafc542702419d9fcd5a91c1a1275a9b6aee3ad5356466abf0c8d5b",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    },
+    "stripped": {
+      "scores": "a9948ddcbaafc542702419d9fcd5a91c1a1275a9b6aee3ad5356466abf0c8d5b",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 11669,
+    "index": 11,
+    "mode": "physical",
+    "request": "18604d612a1c5206ab6e5bf275f7d1261e85752f9aff246f61fcce9615ef24f1",
+    "full": {
+      "scores": "784fa9f797f36a2e42509e7ef98b390c2a1fd368827b4f6af92f39bec4367df8",
+      "blocks": 0,
+      "damage": {
+        "15438": 101217
+      },
+      "enemyDamage": 4131490.1275294814,
+      "mana": 0,
+      "procs": 0,
+      "taken": 45.90544586143876
+    },
+    "stripped": {
+      "scores": "c939f622faa509469b22c3184cd26f4bcbfb8b1f54c01667e3361167bc70912d",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4131490.1275294814,
+      "mana": 0,
+      "procs": 0,
+      "taken": 45.90544586143876
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 11669,
+    "index": 11,
+    "mode": "fire",
+    "request": "afb75ad175cc430e1514972c521ff9cf9c84d913ae00afd00b1ae6369d5619a6",
+    "full": {
+      "scores": "3f8fd4d922edfe552ea848e6c73fb2521a3f9ee64a06f18cf650a3e85e16194a",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5905450.338767735,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.616114875197
+    },
+    "stripped": {
+      "scores": "3f8fd4d922edfe552ea848e6c73fb2521a3f9ee64a06f18cf650a3e85e16194a",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5905450.338767735,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.616114875197
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 13955,
+    "index": 2,
+    "mode": "none",
+    "request": "0e2c0eee3a8da7d20fb572cb77954da1da7db8e9cea2b13281de3364cdca01e8",
+    "full": {
+      "scores": "36f49dd3a6fff52651d11a24ca2ac7e7862635befb5728c95c39f672acfb8b20",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    },
+    "stripped": {
+      "scores": "36f49dd3a6fff52651d11a24ca2ac7e7862635befb5728c95c39f672acfb8b20",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 13955,
+    "index": 2,
+    "mode": "physical",
+    "request": "ea9f0b34346e7d871f5785af51ca9dd12f7007aa21fda7c6aa84b848cd3fd88a",
+    "full": {
+      "scores": "0a8dc9cb2b9bdfae6993e3de115d4d768d6f23f8d51f226fab1eda65d8948eba",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 3911773.305194319,
+      "mana": 0,
+      "procs": 0,
+      "taken": 43.464147835492454
+    },
+    "stripped": {
+      "scores": "0a8dc9cb2b9bdfae6993e3de115d4d768d6f23f8d51f226fab1eda65d8948eba",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 3947656.8606857243,
+      "mana": 0,
+      "procs": 0,
+      "taken": 43.862854007619106
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 13955,
+    "index": 2,
+    "mode": "fire",
+    "request": "41cd37580db4c29ccb53fbf120df2015f0b8d6b79d3ec0cf6e11ef79efe0648c",
+    "full": {
+      "scores": "85e40b52836764e1881eb594ffe13e111065f3df734b83174eabb1cb443cf5fb",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5938363.64270341,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.98181825226001
+    },
+    "stripped": {
+      "scores": "85e40b52836764e1881eb594ffe13e111065f3df734b83174eabb1cb443cf5fb",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5938363.64270341,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.98181825226001
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 18351,
+    "index": 5,
+    "mode": "none",
+    "request": "c474a9e3c71d1495aabffa316f69fc140e7135a797f07d0f09656f14f125a122",
+    "full": {
+      "scores": "1a3f2c0a5e281cb51af214a881ec5b493d4840b4892b7d1668df093ef51d1e7d",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    },
+    "stripped": {
+      "scores": "1a3f2c0a5e281cb51af214a881ec5b493d4840b4892b7d1668df093ef51d1e7d",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 18351,
+    "index": 5,
+    "mode": "physical",
+    "request": "ae9fc762ec65001445dddf8dc74da28b1cac5b80f727cf654bd6baa2cfa86a0f",
+    "full": {
+      "scores": "11465c56cf31b0bb44c393c0ca91e968bc484b72ceebf92cb4d8e4254c66a0fa",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4125615.2748774667,
+      "mana": 0,
+      "procs": 0,
+      "taken": 45.84016972086082
+    },
+    "stripped": {
+      "scores": "11465c56cf31b0bb44c393c0ca91e968bc484b72ceebf92cb4d8e4254c66a0fa",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4125615.2748774667,
+      "mana": 0,
+      "procs": 0,
+      "taken": 45.84016972086082
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 18351,
+    "index": 5,
+    "mode": "fire",
+    "request": "ae76e47dd915a31c8b2fd3ab97a932460e6ae6e5ffc362e08f25478cc30576c1",
+    "full": {
+      "scores": "3661a225cfb65e2241d40f83d1fe3b05bc3044d75789f0a146cde1464fbb29ce",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5667999.66376773,
+      "mana": 0,
+      "procs": 0,
+      "taken": 62.977774041863796
+    },
+    "stripped": {
+      "scores": "a7f46e81092ecd847b7596d390b2c9a4e221229838e014cca6b53c644059959e",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5905450.338767735,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.616114875197
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 11810,
+    "index": 13,
+    "mode": "none",
+    "request": "6ace6604ba5d7e8d4abc47f1126c88ed006ef46ea57730b293f0eecffdfe33b4",
+    "full": {
+      "scores": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    },
+    "stripped": {
+      "scores": "ae92190926d37deff998ae68f6b7f21f768719c2a5e916865058eb389ef743e5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 0,
+      "mana": 0,
+      "procs": 0,
+      "taken": 0
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 11810,
+    "index": 13,
+    "mode": "physical",
+    "request": "3f985e8be7385f3293850aab0de96c751e9c0533fb239e19042f44a7f8325336",
+    "full": {
+      "scores": "b672b06b46379b709a5874bbaeee60969e3ba69d4016460a335f3fb3893801b5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 3913842.4103920152,
+      "mana": 0,
+      "procs": 0,
+      "taken": 43.48713789324459
+    },
+    "stripped": {
+      "scores": "b672b06b46379b709a5874bbaeee60969e3ba69d4016460a335f3fb3893801b5",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 4165440.7756125266,
+      "mana": 0,
+      "procs": 0,
+      "taken": 46.282675284583576
+    }
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 11810,
+    "index": 13,
+    "mode": "fire",
+    "request": "afeefc2294b67e000e907bfc83d2da349f2eb067fc9b020d5f6052398295b51f",
+    "full": {
+      "scores": "fed671aaba81d7997f9792721343bc571667378e5466f5bd6899578c0e9da48a",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5546583.490199302,
+      "mana": 0,
+      "procs": 0,
+      "taken": 61.62870544665887
+    },
+    "stripped": {
+      "scores": "fed671aaba81d7997f9792721343bc571667378e5466f5bd6899578c0e9da48a",
+      "blocks": 0,
+      "damage": {},
+      "enemyDamage": 5912683.930199305,
+      "mana": 0,
+      "procs": 0,
+      "taken": 65.69648811332551
+    }
+  }
+]

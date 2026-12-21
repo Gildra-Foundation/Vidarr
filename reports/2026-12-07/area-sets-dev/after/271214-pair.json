@@ -1,0 +1,70 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+  "mode": "full",
+  "slots": [
+    9
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 506.0281258456559,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Feet",
+        "item": {
+          "id": 271214
+        },
+        "name": "Rotmender's Treads",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "ruins-of-lordaeron",
+            "kind": "dungeon",
+            "zone": "Ruins of Lordaeron",
+            "zoneId": 16611,
+            "boss": "Rath'mael",
+            "npcId": 250657,
+            "evidence": "https://azeroth.wiki/forever/dungeons/ruins-of-lordaeron"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 508.5481572107245,
+    "gain": 2.5200313650686326,
+    "gainPerGold": null,
+    "gainStandardError": 0.008768551161659578
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "ruins-of-lordaeron"
+  ],
+  "domainExhausted": true,
+  "setEffects": {
+    "bestDps": {
+      "gained": [
+        {
+          "id": 2133,
+          "name": "Rotmender's Raiment",
+          "count": 2
+        }
+      ],
+      "lost": [],
+      "gain": 0,
+      "standardError": 0,
+      "withoutGain": 2.5200313650685984,
+      "iterations": 750,
+      "controlFights": 750
+    }
+  }
+}

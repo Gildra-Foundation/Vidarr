@@ -1,0 +1,53 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "a9a823f7e584ba9d665037b1bbdecaf25a14b65e",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 901.9778931612437,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Ranged",
+        "item": {
+          "id": 276735
+        },
+        "name": "Tidesong Wand",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "alcaz-prison",
+            "kind": "dungeon",
+            "zone": "Alcaz Prison",
+            "zoneId": 16620,
+            "boss": "Tidemistress Ca'zass",
+            "npcId": 255997,
+            "evidence": "https://conquestcapped.com/guides/wow-forever/wow-forever-alcaz-prison-guide/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 907.1992781862742,
+    "gain": 5.221385025030486,
+    "gainPerGold": null,
+    "gainStandardError": 0.7398790283159673
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "alcaz-prison"
+  ],
+  "domainExhausted": true
+}

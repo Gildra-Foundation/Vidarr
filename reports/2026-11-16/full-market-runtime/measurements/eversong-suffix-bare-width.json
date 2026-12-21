@@ -1,0 +1,26 @@
+{
+  "before": "196269004836015485766959",
+  "after": "128722296544219713710143",
+  "removed": "67546708291795772056816",
+  "fractionRemoved": 0.34415372079881723,
+  "differences": [
+    [
+      {
+        "label": "CHEST",
+        "total": 76,
+        "unaffordable": 0,
+        "invalid": 0,
+        "valid": 76,
+        "prices": 40
+      },
+      {
+        "label": "CHEST",
+        "total": 59,
+        "unaffordable": 0,
+        "invalid": 0,
+        "valid": 59,
+        "prices": 39
+      }
+    ]
+  ]
+}

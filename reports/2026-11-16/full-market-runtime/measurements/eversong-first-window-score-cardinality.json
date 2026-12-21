@@ -1,0 +1,99 @@
+{
+  "18Nov": {
+    "actualFights": 407,
+    "distinctDpsAndError": 406,
+    "repeatScores": 1,
+    "distinctMeans": 406,
+    "nonoverlappingReportedIntervals": 36,
+    "topShapes": [
+      [
+        [
+          "off_hand",
+          "shoulder",
+          "waist"
+        ],
+        120
+      ],
+      [
+        [
+          "shoulder",
+          "waist"
+        ],
+        60
+      ],
+      [
+        [
+          "neck",
+          "shoulder",
+          "waist"
+        ],
+        48
+      ],
+      [
+        [
+          "neck",
+          "off_hand",
+          "shoulder",
+          "waist"
+        ],
+        32
+      ],
+      [
+        [
+          "off_hand",
+          "shoulder"
+        ],
+        24
+      ]
+    ],
+    "precisions": {
+      "auction-candidate": 407
+    }
+  },
+  "19Nov": {
+    "actualFights": 306,
+    "distinctDpsAndError": 256,
+    "repeatScores": 50,
+    "distinctMeans": 256,
+    "nonoverlappingReportedIntervals": 25,
+    "topShapes": [
+      [
+        [
+          "wrist"
+        ],
+        55
+      ],
+      [
+        [
+          "feet"
+        ],
+        4
+      ],
+      [
+        [
+          "back",
+          "feet"
+        ],
+        4
+      ],
+      [
+        [
+          "feet",
+          "wrist"
+        ],
+        4
+      ],
+      [
+        [
+          "chest",
+          "feet"
+        ],
+        4
+      ]
+    ],
+    "precisions": {
+      "auction-candidate": 306
+    }
+  },
+  "scope": "Recorded returned candidate fights on two pinned cores at 120 seconds. Equal scores are only an optimistic count for reusing an exactly equal result on this window. Domination can eliminate unequal-DPS receipts separately."
+}

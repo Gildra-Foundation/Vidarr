@@ -1,0 +1,217 @@
+{
+  "scope": "Saved Eversong; 10000 gold, two pinned cores per HTTP run on a shared host. Control compares the bare wrist and two commodity scrolls with or without a real auction ring (both original rings removed). Controls preserve all other equipment, including the verified armory instance of the worn bracer.",
+  "proof": "For a verified unenchanted wrist, omitting an explicitly purchased hearthstone enchant keeps the same item, other enhancements and effects. Both native enchant IDs install only inert equip-spell drivers. Shaded Hearthing has a proc flag but no constructible buff, action or triggered spell. The retained configuration consumes less commodity stock and strictly less copper. It has identical DPS and error for every completion and dominates on cost at a tie and positive gain per gold. Unknown hosts, preinstalled enchants and earlier search checkpoints retain their old search space.",
+  "standalone": {
+    "Eversong/31459": {
+      "physicalInputs": 3,
+      "iterations": 100,
+      "exactSameMeanErrorEvents": true
+    },
+    "Eversong/4862137": {
+      "physicalInputs": 3,
+      "iterations": 750,
+      "exactSameMeanErrorEvents": true
+    },
+    "Eversong-mixed/31459": {
+      "physicalInputs": 3,
+      "iterations": 100,
+      "exactSameMeanErrorEvents": true
+    },
+    "Eversong-mixed/4862137": {
+      "physicalInputs": 3,
+      "iterations": 750,
+      "exactSameMeanErrorEvents": true
+    },
+    "Mage_Fire/31459": {
+      "physicalInputs": 3,
+      "iterations": 100,
+      "exactSameMeanErrorEvents": true
+    },
+    "Mage_Fire/4862137": {
+      "physicalInputs": 3,
+      "iterations": 750,
+      "exactSameMeanErrorEvents": true
+    }
+  },
+  "seeds": {
+    "31459": {
+      "physicalOracleReceipts": 6,
+      "screenIterations": 100,
+      "finalistIterations": 750,
+      "before": {
+        "wallSeconds": 15.221017231,
+        "affinity": "0-1",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 6
+        },
+        "winners": {
+          "dps": {
+            "seed": 31459,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          },
+          "value": {
+            "seed": 31459,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 9.815127001,
+        "affinity": "0-1",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 2
+        },
+        "winners": {
+          "dps": {
+            "seed": 31459,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          },
+          "value": {
+            "seed": 31459,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          }
+        }
+      }
+    },
+    "4862137": {
+      "physicalOracleReceipts": 6,
+      "screenIterations": 100,
+      "finalistIterations": 750,
+      "before": {
+        "wallSeconds": 13.530359388,
+        "affinity": "4-5",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 6
+        },
+        "winners": {
+          "dps": {
+            "seed": 4862137,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 165027.328760725,
+            "se": 202.37702574371013
+          },
+          "value": {
+            "seed": 4862137,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 165027.328760725,
+            "se": 202.37702574371013
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 9.239019723000002,
+        "affinity": "4-5",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 2
+        },
+        "winners": {
+          "dps": {
+            "seed": 4862137,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 165027.328760725,
+            "se": 202.37702574371013
+          },
+          "value": {
+            "seed": 4862137,
+            "bought": true,
+            "enc": 0,
+            "cost": 30000000,
+            "mean": 165027.328760725,
+            "se": 202.37702574371013
+          }
+        }
+      }
+    }
+  },
+  "market16": {
+    "enhanced": {
+      "wallSeconds": 120.205890406,
+      "status": "cancelled",
+      "nativeRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 7
+      },
+      "purpose": "120s cutoff; cancelled unfinished",
+      "firstCompletedFinalistRequestStartSeconds": 22.074498882
+    },
+    "equipment": {
+      "wallSeconds": 120.185979483,
+      "status": "cancelled",
+      "nativeRows": {
+        "auction-candidate": 5,
+        "auction-finalist": 1
+      },
+      "purpose": "120s cutoff; cancelled unfinished",
+      "firstCompletedFinalistRequestStartSeconds": 28.476730500000002
+    }
+  },
+  "noJewelryLayout": {
+    "scope": "All equipment retained, all jewelry and its installed enhancements fixed. Includes only the remaining purchasable non-jewelry scrolls in the saved Eversong selected-slot axes. Both weapon hands conserve commodity stock against their shared price ladder. Counts physical receipts before any additional equivalence of combat outcomes.",
+    "widths": {
+      "BACK": 1,
+      "CHEST": 9,
+      "FEET": 7,
+      "HANDS": 1,
+      "HEAD": 13,
+      "LEGS": 13,
+      "MAIN_HAND": 21,
+      "OFF_HAND": 20,
+      "SHOULDER": 13,
+      "WAIST": 1,
+      "WRIST": 1
+    },
+    "budgetCopper": 100000000,
+    "raw": "58132620",
+    "affordable": "58132620",
+    "wristChoicesBefore": 3,
+    "affordableBeforeWristPruning": "174397847",
+    "costlierBuyableReceiptsRemovedByWristProof": "116265227",
+    "directThreeArmorSlots": {
+      "slots": [
+        "HEAD",
+        "FEET",
+        "SHOULDER"
+      ],
+      "affordable": 637,
+      "sameStatVectors": 549,
+      "strictlyMoreExpensiveReceipts": 88,
+      "axes": [
+        7,
+        7,
+        13
+      ],
+      "vectors": [
+        "stamina",
+        "speed",
+        "leech",
+        "avoidance"
+      ]
+    }
+  }
+}

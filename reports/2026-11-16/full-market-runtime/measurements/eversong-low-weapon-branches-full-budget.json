@@ -1,0 +1,92 @@
+{
+  "scope": "Observed Eversong snapshot at c9d1c9765, 16 slots, 10000 gold. Exact counts for the equipment portion of the enhanced solver after the price/stock cuts; purchases of gems and scrolls not counted. All twelve non-weapon components may vary arbitrarily within budget including trinkets and sets. Only count characters buying the specified hand slot(s) with effectless, set-free, socketless weapons flagged by pinned native metadata. Delta is worn item level minus bought level. Conditions overlap; no counts may be added. This is an opportunity census, not a bound on DPS: dropped item levels do not authorize excluding any build. Thresholds do not check later weapon oil and enchant effects.",
+  "equippedHandLevels": [
+    334,
+    321
+  ],
+  "counts": {
+    "all": {
+      "affordableHandChoices": 155406,
+      "fullAffordableEquipmentLayouts": "2852260809686309934504242259",
+      "share": 1.0
+    },
+    "either50": {
+      "affordableHandChoices": 155326,
+      "fullAffordableEquipmentLayouts": "2851582281811537664303103535",
+      "share": 0.9997621087551082
+    },
+    "either100": {
+      "affordableHandChoices": 151097,
+      "fullAffordableEquipmentLayouts": "2715638116597466847788043560",
+      "share": 0.952100210252558
+    },
+    "either150": {
+      "affordableHandChoices": 136848,
+      "fullAffordableEquipmentLayouts": "2228635762361343155819046144",
+      "share": 0.7813576355966014
+    },
+    "either200": {
+      "affordableHandChoices": 132691,
+      "fullAffordableEquipmentLayouts": "2224250037425860738429705015",
+      "share": 0.7798200044933767
+    },
+    "either250": {
+      "affordableHandChoices": 125968,
+      "fullAffordableEquipmentLayouts": "2164170310079186500144875790",
+      "share": 0.7587561076917089
+    },
+    "main50": {
+      "affordableHandChoices": 151751,
+      "fullAffordableEquipmentLayouts": "2807311382383099328333594304",
+      "share": 0.9842407723899014
+    },
+    "main100": {
+      "affordableHandChoices": 129676,
+      "fullAffordableEquipmentLayouts": "2237119554941487454603864054",
+      "share": 0.7843320454231268
+    },
+    "main150": {
+      "affordableHandChoices": 101937,
+      "fullAffordableEquipmentLayouts": "1540692834861290235483952584",
+      "share": 0.5401654819324656
+    },
+    "main200": {
+      "affordableHandChoices": 98986,
+      "fullAffordableEquipmentLayouts": "1540692823992616038644769630",
+      "share": 0.5401654781219185
+    },
+    "main250": {
+      "affordableHandChoices": 93046,
+      "fullAffordableEquipmentLayouts": "1515918565673842452086535662",
+      "share": 0.5314796460848762
+    },
+    "both50": {
+      "affordableHandChoices": 148068,
+      "fullAffordableEquipmentLayouts": "2761299422978180513204650737",
+      "share": 0.9681090220083579
+    },
+    "both100": {
+      "affordableHandChoices": 107531,
+      "fullAffordableEquipmentLayouts": "1734844017476654544758013443",
+      "share": 0.6082347068630978
+    },
+    "both150": {
+      "affordableHandChoices": 65524,
+      "fullAffordableEquipmentLayouts": "802019836298797985047102016",
+      "share": 0.2811874123064516
+    },
+    "both200": {
+      "affordableHandChoices": 59135,
+      "fullAffordableEquipmentLayouts": "797249542474857197208909552",
+      "share": 0.27951495170686663
+    },
+    "both250": {
+      "affordableHandChoices": 49132,
+      "fullAffordableEquipmentLayouts": "731651892780876031353805833",
+      "share": 0.2565164764372802
+    }
+  },
+  "otherComponents": 12,
+  "crosscheck": "Full histogram independently recreates exact 2852260809686309934504242259 count from the previous price audit.",
+  "evidence": "outputs/full-market-runtime/private-replay/requested-slot-product/hand-downgrade-branches.okyqmhwQ"
+}

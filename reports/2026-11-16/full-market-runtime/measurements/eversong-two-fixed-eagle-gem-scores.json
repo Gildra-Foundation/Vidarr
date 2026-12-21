@@ -1,0 +1,245 @@
+{
+  "revision": "9ead9ae635ccdd3e2b961f265f78aee36939d520",
+  "scope": "Original Eversong level-90 jewelry. Two physically edited modern prismatic gems out of three certified equipped hosts, at least one participating ring with an explicit fixed Eyes of the Eagle rank; the other participating ring has a supported fixed enchant or verified empty enchant. Retain both slot positions, all actual enchant IDs, the untouched socket and every other equipment change. Physical finalist score only. All original purchase and logical ranking keys still compete.",
+  "census": [
+    {
+      "slots": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "ringEnchants": [
+        0,
+        0
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "ringEnchants": [
+        7966,
+        7967
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 4096,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "ringEnchants": [
+        7964,
+        7966
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 4096,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "ringEnchants": [
+        7964,
+        7965
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "ringEnchants": [
+        0,
+        0
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "ringEnchants": [
+        7966,
+        7967
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 4096,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "ringEnchants": [
+        7964,
+        7966
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "ringEnchants": [
+        7964,
+        7965
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "ringEnchants": [
+        0,
+        0
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "ringEnchants": [
+        7966,
+        7967
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 4096,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "ringEnchants": [
+        7964,
+        7966
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 4096,
+      "physicalScoreKeysAfter": 1950
+    },
+    {
+      "slots": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "ringEnchants": [
+        7964,
+        7965
+      ],
+      "marketReceipts": 4096,
+      "physicalScoreKeysBefore": 1950,
+      "physicalScoreKeysAfter": 1950
+    }
+  ],
+  "closedSiteAndWorker": {
+    "before": {
+      "elapsedSeconds": 162.800041131,
+      "battles": 36,
+      "logicalRequests": 7,
+      "returnedProfiles": 36,
+      "nativeProcesses": 7,
+      "status": "completed",
+      "mode": "enhanced"
+    },
+    "after": {
+      "elapsedSeconds": 119.81402550399999,
+      "battles": 33,
+      "logicalRequests": 7,
+      "returnedProfiles": 33,
+      "nativeProcesses": 7,
+      "status": "completed",
+      "mode": "enhanced"
+    }
+  },
+  "closedSiteProtocol": "Identical archived no-equipment-lot market, FINGER_1 and FINGER_2 selected, 2 actual gem SKUs and one ring scroll SKU with original stock, fixed independent native seed. Each cold production HTTP client and Go worker used two CPUs. The two timings were taken on different CPU pairs of the same shared host. All public fields apart from the search UUID fields and the actual number of simulations matched. Both optimal keys and alternative keys, exact scores, costs, and significance matched. A timing difference on this slice is not a whole-market speedup.",
+  "independentNativeProof": {
+    "partial-fights": {
+      "profiles": 24,
+      "physicalInputPairs": [
+        [
+          240867,
+          240877,
+          0
+        ],
+        [
+          240877,
+          240867,
+          0
+        ]
+      ],
+      "seeds": [
+        31459,
+        91703,
+        4862137,
+        19791119
+      ],
+      "rawSha256": "f650e039fb7ee57d08e68ccfdc3599563f7ca808d514f871c98eb2f689dc8449"
+    },
+    "distinct-partial-fights": {
+      "profiles": 24,
+      "physicalInputPairs": [
+        [
+          240855,
+          240866,
+          0
+        ],
+        [
+          240858,
+          240863,
+          0
+        ]
+      ],
+      "seeds": [
+        31459,
+        91703,
+        4862137,
+        19791119
+      ],
+      "rawSha256": "957d8ea9ad2efafcb8fa2a2de0e6a1e6df813cda92643007a0a1f58a32f07ec6"
+    }
+  },
+  "verifiedFields": [
+    "applied stat vectors",
+    "per-fight DPS arrays",
+    "DPS mean and standard error",
+    "native event counts"
+  ],
+  "unchangedPrecision": [
+    100,
+    750
+  ],
+  "relatedAuctionTests": 22,
+  "typescript": "passed",
+  "auctionSuite": "passed",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/fixed-eagle-pair.u9oZ4IvZ",
+  "relatedRawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/modern-gem-tie-orders.JDa2Kq02",
+  "fullMarketDeadline": "eversong-recovered-http-3183dbd325-9ead9ae63.json"
+}

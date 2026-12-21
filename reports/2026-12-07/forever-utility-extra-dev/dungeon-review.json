@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "ragefire-chasm",
+    "url": "https://www.neverff.com/wow-forever/dungeons/ragefire-chasm",
+    "hash": "8007f11f26f2a63fb1cdd9cdacac10c60fc258bdd9614397778a9c51dd673c4a",
+    "captured": "2026-12-09T02:00:11.442103+00:00",
+    "published": 12,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "the-deadmines",
+    "url": "https://www.neverff.com/wow-forever/dungeons/deadmines",
+    "hash": "af23d65eceb37f5b9f3a6f4b5c32d2c447b1e0096a41331cd8e1dd7db24afc62",
+    "captured": "2026-12-09T02:00:12.046106+00:00",
+    "published": 25,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "wailing-caverns",
+    "url": "https://www.neverff.com/wow-forever/dungeons/wailing-caverns",
+    "hash": "b65d28a41caab6a20df8d879ff042f997f9c37bbf5b8a9ef14d2b73d8ce08b86",
+    "captured": "2026-12-09T02:00:12.658109+00:00",
+    "published": 25,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "shadowfang-keep",
+    "url": "https://www.neverff.com/wow-forever/dungeons/shadowfang-keep",
+    "hash": "27c29afc7d28b9cbb9ec951f58cca78a62e1e3b0ed0bde0dd60f466a112ffee7",
+    "captured": "2026-12-09T02:00:13.254112+00:00",
+    "published": 24,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "blackfathom-deeps",
+    "url": "https://www.neverff.com/wow-forever/dungeons/blackfathom-deeps",
+    "hash": "67ef93df71741cf14454922fc415b9c92e4950448c15233202be3bc8aa17d53c",
+    "captured": "2026-12-09T02:00:13.882114+00:00",
+    "published": 21,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "the-stockade",
+    "url": "https://www.neverff.com/wow-forever/dungeons/stormwind-stockade",
+    "hash": "dde18577d3fe8831536511ae4e4d160fa3d397f3fe432de096f900f036bd48e1",
+    "captured": "2026-12-09T02:00:14.566118+00:00",
+    "published": 16,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "gnomeregan",
+    "url": "https://www.neverff.com/wow-forever/dungeons/gnomeregan",
+    "hash": "b7102a4f8233fd8e7ba3b15dd6544e8a9084016739cbff71a28b39dc440c54e7",
+    "captured": "2026-12-09T02:00:15.174120+00:00",
+    "published": 15,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "razorfen-kraul",
+    "url": "https://www.neverff.com/wow-forever/dungeons/razorfen-kraul",
+    "hash": "8c173be836a64d5330884a9159dfc66d93e559b63cfc91ebf532685ef86cb23e",
+    "captured": "2026-12-09T02:00:15.786123+00:00",
+    "published": 18,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "scarlet-monastery",
+    "url": "https://www.neverff.com/wow-forever/dungeons/scarlet-monastery",
+    "hash": "59128b7b1626019a9e7b93ebb31545daa1047fc7c223b612e08a65095faa4392",
+    "captured": "2026-12-09T02:00:16.398126+00:00",
+    "published": 31,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "uldaman",
+    "url": "https://www.neverff.com/wow-forever/dungeons/uldaman",
+    "hash": "85597ed289a70d767724a33614fa7c09d934ddd53b8a2c98c1467a9c13100778",
+    "captured": "2026-12-09T02:00:17.138129+00:00",
+    "published": 19,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "razorfen-downs",
+    "url": "https://www.neverff.com/wow-forever/dungeons/razorfen-downs",
+    "hash": "c4ac303bc0071a85a9127d5d2c7fb5d7bd5783eed0ac6e584c81e3ed7ae76974",
+    "captured": "2026-12-09T02:00:17.730132+00:00",
+    "published": 20,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "zul-farrak",
+    "url": "https://www.neverff.com/wow-forever/dungeons/zul-farrak",
+    "hash": "3f7b38cde8aeea4fafedfcfcf0a5f15625959a27f7adbed123c922cdd88ce18f",
+    "captured": "2026-12-09T02:00:18.326134+00:00",
+    "published": 27,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "maraudon",
+    "url": "https://www.neverff.com/wow-forever/dungeons/maraudon",
+    "hash": "5641bd102b6ffb3c3269ce630fe1d3d70a896dbbeb01b1f9c0405cf4a0c01d41",
+    "captured": "2026-12-09T02:00:19.062138+00:00",
+    "published": 32,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "sunken-temple",
+    "url": "https://www.neverff.com/wow-forever/dungeons/sunken-temple",
+    "hash": "54694a361cd885b3c6765b89b64798eb32f22679a7f6cf8404656135c889553f",
+    "captured": "2026-12-09T02:00:19.814141+00:00",
+    "published": 14,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "blackrock-depths",
+    "url": "https://www.neverff.com/wow-forever/dungeons/blackrock-depths",
+    "hash": "5475a648765945a012b7bd943f5860d5d2e3b0587f79a30d7778c981ffa497bf",
+    "captured": "2026-12-09T02:00:20.434144+00:00",
+    "published": 89,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "blackrock-spire",
+    "url": "https://www.neverff.com/wow-forever/dungeons/blackrock-spire",
+    "hash": "54874ecdd7453738b9b471e7f5846e8382c64cd13d801c9e5a6d6e5f40aea5bf",
+    "captured": "2026-12-09T02:00:21.062147+00:00",
+    "published": 94,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "dire-maul",
+    "url": "https://www.neverff.com/wow-forever/dungeons/dire-maul",
+    "hash": "186ac1bce8bbb3d90e313d2a7a6491b84f7c42869ac74f87b81bc159614a0244",
+    "captured": "2026-12-09T02:00:21.690150+00:00",
+    "published": 91,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "stratholme",
+    "url": "https://www.neverff.com/wow-forever/dungeons/stratholme",
+    "hash": "cc20508d83eccb182dc7c96992c3a41ca8e1ff54720b452588c0165d808a229a",
+    "captured": "2026-12-09T02:00:22.302153+00:00",
+    "published": 98,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "scholomance",
+    "url": "https://www.neverff.com/wow-forever/dungeons/scholomance",
+    "hash": "3ba23db491e2ffccd2ba85b446f849428cc821a7aeeee9a97b1bc634f79f49f1",
+    "captured": "2026-12-09T02:00:22.958155+00:00",
+    "published": 171,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "hall-of-thanes",
+    "url": "https://www.neverff.com/wow-forever/dungeons/hall-of-thanes",
+    "hash": "686ae465c061409e9f8400e2400e0af0aef9305d5be49a9b2d7b46e05e01be0d",
+    "captured": "2026-12-09T02:00:23.586158+00:00",
+    "published": 9,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "ruins-of-lordaeron",
+    "url": "https://www.neverff.com/wow-forever/dungeons/ruins-of-lordaeron",
+    "hash": "bc81ff46895a7dcb98bf7c60f699dbad78f23f6e97ddeafd3a96f472a302262e",
+    "captured": "2026-12-09T02:00:24.190161+00:00",
+    "published": 18,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "excavation-site",
+    "url": "https://www.neverff.com/wow-forever/dungeons/excavation-site-wetlands",
+    "hash": "04fec9031fdb6733fdb173865e12be36fd36f7fc7fa6a15a697c60b6837d5cb8",
+    "captured": "2026-12-09T02:00:24.902164+00:00",
+    "published": 9,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "city-of-dalaran",
+    "url": "https://www.neverff.com/wow-forever/dungeons/city-of-dalaran",
+    "hash": "f8b6e1c3b2121f78fd70cc06266e9c5527b19e4c4ef77d332c3b0e66e1e2913c",
+    "captured": "2026-12-09T02:00:25.510167+00:00",
+    "published": 24,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "alcaz-prison",
+    "url": "https://www.neverff.com/wow-forever/dungeons/alcaz-prison",
+    "hash": "1ab55cf1d897754f51aa888038b3932893471e87fd7d55d111ebe3ccf311b62a",
+    "captured": "2026-12-09T02:00:26.110170+00:00",
+    "published": 12,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "blackmaw-hold",
+    "url": "https://www.neverff.com/wow-forever/dungeons/blackmaw-hold",
+    "hash": "d238e0b8bb2fd45dd70cd54223f339f54804a6b07e0ac14d062979456fdbea43",
+    "captured": "2026-12-09T02:00:26.722172+00:00",
+    "published": 15,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "the-drowned-city",
+    "url": "https://www.neverff.com/wow-forever/dungeons/drowned-city",
+    "hash": "4834a8e4b9f57a91a6c49ef021168e0eed47ab17d0c22f2739f42546b0d6e148",
+    "captured": "2026-12-09T02:00:27.314175+00:00",
+    "published": 9,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "kroldok-stronghold",
+    "url": "https://www.neverff.com/wow-forever/dungeons/krol-dok-stronghold",
+    "hash": "0b395e8ecacf8fde949648695aca127e50d923b6712dcdfd2e67b88803ada0d3",
+    "captured": "2026-12-09T02:00:27.970178+00:00",
+    "published": 9,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  },
+  {
+    "slug": "shapers-terrace",
+    "url": "https://www.neverff.com/wow-forever/dungeons/shapers-terrace",
+    "hash": "5ca9d4644a22e822fbb7434c5d3633b2eb9c0c9058aeec1fc4a1f49dec65cc80",
+    "captured": "2026-12-09T02:00:28.570181+00:00",
+    "published": 14,
+    "added": {},
+    "missing": [],
+    "changed": 0
+  }
+]

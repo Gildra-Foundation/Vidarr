@@ -1,0 +1,40 @@
+{
+  "unmodeledUtilitySpells": [
+    1299943
+  ],
+  "noHarmfulSpellCasts": true,
+  "engine": "ForeverSims",
+  "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "preset": "hunter-marksmanship",
+  "iterations": 750,
+  "seed": 3241701,
+  "duration": 120,
+  "baseline": 284.80606369073564,
+  "dps": 276.9460181752703,
+  "gain": -7.860045515465332,
+  "standardError": 0.25737160284909966,
+  "changes": {
+    "main_hand": 10844
+  },
+  "controlLimitations": {
+    "effects": [
+      {
+        "item": "Gnomish Turban of Psychic Might",
+        "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "trialLimitations": {
+    "effects": [
+      {
+        "item": "Gnomish Turban of Psychic Might",
+        "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+      }
+    ],
+    "sets": [],
+    "stats": null
+  },
+  "emptySlots": []
+}

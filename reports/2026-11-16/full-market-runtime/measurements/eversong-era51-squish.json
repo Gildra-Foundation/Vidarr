@@ -1,0 +1,61 @@
+{
+  "referenceControls": 3,
+  "controlLevelsMatchBefore": 0,
+  "controlLevelsMatchAfter": 0,
+  "referenceExamples": [
+    {
+      "id": 224592,
+      "level": 356,
+      "preview": 73,
+      "after": 71,
+      "configs": [
+        296
+      ]
+    },
+    {
+      "id": 224616,
+      "level": 356,
+      "preview": 73,
+      "after": 71,
+      "configs": [
+        296
+      ]
+    },
+    {
+      "id": 224617,
+      "level": 356,
+      "preview": 73,
+      "after": 71,
+      "configs": [
+        296
+      ]
+    }
+  ],
+  "marketOptions": 2,
+  "distinctLots": 1,
+  "above200": 2,
+  "strongWeapon": [
+    {
+      "id": 224639,
+      "slot": "MAIN_HAND",
+      "lot": 1209265475,
+      "level": 538,
+      "after": 79,
+      "configs": [
+        296
+      ],
+      "price": 636900
+    },
+    {
+      "id": 224639,
+      "slot": "OFF_HAND",
+      "lot": 1209265475,
+      "level": 538,
+      "after": 79,
+      "configs": [
+        296
+      ],
+      "price": 636900
+    }
+  ]
+}

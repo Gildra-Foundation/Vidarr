@@ -1,0 +1,108 @@
+{
+  "stats": {
+    "startTime": "2026-12-09T03:30:30.080Z",
+    "duration": 32736.399,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-390",
+      "durationMs": 5186,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "en-390",
+      "durationMs": 5562,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "en-390",
+      "durationMs": 5324,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "en-390",
+      "durationMs": 5838,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-1440",
+      "durationMs": 6333,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "en-1440",
+      "durationMs": 6936,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "en-1440",
+      "durationMs": 6088,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "en-1440",
+      "durationMs": 6158,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-390",
+      "durationMs": 5677,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "ru-390",
+      "durationMs": 5757,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "ru-390",
+      "durationMs": 5324,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "ru-390",
+      "durationMs": 5387,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-1440",
+      "durationMs": 5781,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "ru-1440",
+      "durationMs": 5883,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "ru-1440",
+      "durationMs": 4743,
+      "passed": true
+    },
+    {
+      "title": "busy simulation preserves slots and permits a fresh search without stale results",
+      "project": "ru-1440",
+      "durationMs": 5205,
+      "passed": true
+    }
+  ]
+}

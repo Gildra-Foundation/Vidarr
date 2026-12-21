@@ -1,0 +1,14 @@
+REJECT reference ('mage-fire', 'main') Changed evidence: reference.json
+REJECT table ('rows', 0, 0) Changed evidence: table.json
+REJECT preview ('mage-fire', 'gain') Changed evidence: preview.json
+REJECT replay ('rogue-combat', 'dps') Different secondary replay
+REJECT before/mage-fire ('locations', 0) Unexpected primary search
+REJECT after/mage-fire ('native', 'dps') Unexpected primary search
+REJECT after/mage-fire ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Unexpected primary search
+REJECT after/warlock-destruction ('bestDps', 'gain') Unexpected primary search
+REJECT after/rogue-combat ('scored',) Unexpected primary search
+REJECT after/warrior-fury ('slots', 0) Unexpected primary search
+REJECT smoke-final ('web',) Different DEV release
+REJECT ui/forever-silksand-dev (0, 'foreignGuestHTTP') Different DEV browser result
+REJECT ui/forever-silksand-dev (0, 'rows', 1, 'overflow') Invalid UI evidence
+REJECT ui/forever-silksand-dev (0, 'rows', 0, 'bosses', 0) Invalid UI evidence

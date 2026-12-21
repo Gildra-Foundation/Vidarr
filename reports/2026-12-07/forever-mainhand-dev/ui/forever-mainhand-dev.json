@@ -1,0 +1,247 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 281,17 DPS · Δ -3,63 ± 0,09",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,0049",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Вождь Укорз Песчаная Плешь"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "1 038,54",
+            "1 038,54"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284,81 → 281,17 DPS · Δ -3,63 ± 0,09",
+        "summary": "В примере ForeverSims DPS ниже",
+        "primaryError": "± 0,0049",
+        "profileCaveat": "У примера своя экипировка и ротация. Часть эффектов может не учитываться.",
+        "profileLabel": "Охотник, стрельба · 120 с · 750 боёв",
+        "bosses": [
+          "Вождь Укорз Песчаная Плешь"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "1 038,54",
+            "1 038,54"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 281.17 DPS · Δ -3.63 ± 0.09",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.0049",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Chief Ukorz Sandscalp"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "1,038.54",
+            "1,038.54"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "284.81 → 281.17 DPS · Δ -3.63 ± 0.09",
+        "summary": "DPS drops in the ForeverSims preset",
+        "primaryError": "± 0.0049",
+        "profileCaveat": "This preset uses its own gear and rotation. Some effects may be missing.",
+        "profileLabel": "Marksmanship hunter · 120 s · 750 fights",
+        "bosses": [
+          "Chief Ukorz Sandscalp"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "1,038.54",
+            "1,038.54"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "90ea91abc9b63c5cf35775e60b0664860fa19923",
+    "mode": "full",
+    "slots": [
+      14
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1035.6529188580153,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 9478
+          },
+          "name": "Ripsaw",
+          "oldItem": {
+            "id": 6220
+          },
+          "oldName": "Meteor Shard",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "zul-farrak",
+              "kind": "dungeon",
+              "zone": "Zul'Farrak",
+              "zoneId": 1176,
+              "boss": "Chief Ukorz Sandscalp",
+              "npcId": 7267,
+              "evidence": "https://azeroth.wiki/forever/dungeons/zul-farrak"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1038.5395258218673,
+      "gain": 2.8866069638520457,
+      "gainPerGold": null,
+      "gainStandardError": 0.004939702459188967
+    },
+    "native": {
+      "noMeleeAttacks": true,
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "hunter-marksmanship",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 284.80606369073564,
+      "dps": 281.17338171428213,
+      "gain": -3.6326819764534934,
+      "standardError": 0.08540276236794393,
+      "changes": {
+        "main_hand": 9478
+      },
+      "controlLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [
+          {
+            "item": "Gnomish Turban of Psychic Might",
+            "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+          }
+        ],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": []
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "zul-farrak"
+    ],
+    "domainExhausted": true
+  }
+]

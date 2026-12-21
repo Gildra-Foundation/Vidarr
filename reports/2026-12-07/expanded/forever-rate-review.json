@@ -1,0 +1,1202 @@
+{
+  "loot": "828c399903a14bda6c4f79070e02e50ef8b9d3e74467cb98d5b0fe3ce77930e1",
+  "rates": "ac3f688b2a4a325177904170036381341955bdf99b26d5b565ceeb7547eb9dbc",
+  "rows": [
+    {
+      "slug": "the-deadmines",
+      "id": 1937,
+      "name": "Buzz Saw",
+      "npcId": 642,
+      "boss": "Sneed's Shredder",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/buzz-saw",
+      "sha256": "b849470a107a4ad282b62bffd6dd0ecc1aea244a7555060a175dd5f1748cdbb2",
+      "samples": {
+        "recorder": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "slug": "the-deadmines",
+      "id": 2169,
+      "name": "Buzzer Blade",
+      "npcId": 642,
+      "boss": "Sneed's Shredder",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/buzzer-blade",
+      "sha256": "f48d98346acabff4f1d1c26c2a0f1e823a06ad4cce625b84ad31f534a4703460",
+      "samples": {}
+    },
+    {
+      "slug": "the-deadmines",
+      "id": 285292,
+      "name": "Dull Sawblade",
+      "npcId": 642,
+      "boss": "Sneed's Shredder",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/dull-sawblade",
+      "sha256": "48c85bb504a457ceb4684dab4588a626d491d81223eb0845694e839d2a456e6d",
+      "samples": {}
+    },
+    {
+      "slug": "wailing-caverns",
+      "id": 12992,
+      "name": "Searing Blade",
+      "npcId": 3671,
+      "boss": "Lady Anacondra",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/searing-blade",
+      "sha256": "5a784ddd457f674173702cfa7baf40b860477b31613e53c78a09fc17aedf8814",
+      "samples": {}
+    },
+    {
+      "slug": "wailing-caverns",
+      "id": 12978,
+      "name": "Stormbringer Belt",
+      "npcId": 3670,
+      "boss": "Lord Pythas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/stormbringer-belt",
+      "sha256": "f25cf51e899e606fd476b8a88d3d6c3c48699b5d1b2893c35798c1535d962e74",
+      "samples": {}
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "id": 252515,
+      "name": "Wisdom's Leather Helm",
+      "npcId": 4832,
+      "boss": "Twilight Lord Kelris",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/wisdom-s-leather-helm",
+      "sha256": "07f10218f63290b00547e1bdfb227bec53b0e727c52e6566e42c3890b7e98d04",
+      "samples": {}
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "id": 252514,
+      "name": "Stormrider's Leather Helm",
+      "npcId": 4829,
+      "boss": "Aku'mai",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/stormrider-s-leather-helm",
+      "sha256": "7897bfcdf56987eb722715130e90cde899d8a4e26be5742353ba40e70dd457bf",
+      "samples": {}
+    },
+    {
+      "slug": "the-stockade",
+      "id": 252514,
+      "name": "Stormrider's Leather Helm",
+      "npcId": 1716,
+      "boss": "Bazil Thredd",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/stormrider-s-leather-helm",
+      "sha256": "7897bfcdf56987eb722715130e90cde899d8a4e26be5742353ba40e70dd457bf",
+      "samples": {}
+    },
+    {
+      "slug": "gnomeregan",
+      "id": 252514,
+      "name": "Stormrider's Leather Helm",
+      "npcId": 7361,
+      "boss": "Grubbis",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/stormrider-s-leather-helm",
+      "sha256": "7897bfcdf56987eb722715130e90cde899d8a4e26be5742353ba40e70dd457bf",
+      "samples": {}
+    },
+    {
+      "slug": "gnomeregan",
+      "id": 252515,
+      "name": "Wisdom's Leather Helm",
+      "npcId": 7361,
+      "boss": "Grubbis",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/wisdom-s-leather-helm",
+      "sha256": "07f10218f63290b00547e1bdfb227bec53b0e727c52e6566e42c3890b7e98d04",
+      "samples": {}
+    },
+    {
+      "slug": "razorfen-kraul",
+      "id": 252514,
+      "name": "Stormrider's Leather Helm",
+      "npcId": 4428,
+      "boss": "Death Speaker Jargba",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/stormrider-s-leather-helm",
+      "sha256": "7897bfcdf56987eb722715130e90cde899d8a4e26be5742353ba40e70dd457bf",
+      "samples": {}
+    },
+    {
+      "slug": "scarlet-monastery",
+      "id": 8157,
+      "name": "Jouster's Chestplate",
+      "npcId": 3977,
+      "boss": "High Inquisitor Whitemane",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/jouster-s-chestplate",
+      "sha256": "ecc7efd903ceaacfff074aa99132487b57b87b6126c01828877a2161df110191",
+      "samples": {}
+    },
+    {
+      "slug": "uldaman",
+      "id": 9400,
+      "name": "Baelog's Shortbow",
+      "npcId": 6906,
+      "boss": "Baelog",
+      "friendly": [
+        "alliance"
+      ],
+      "url": "https://azeroth.wiki/forever/items/baelog-s-shortbow",
+      "sha256": "5e832236ff0b83a29572d21bfbcae4b3617ed9af4e259c87c32e61205d4d762d",
+      "samples": {
+        "neverff": [
+          315,
+          766
+        ]
+      }
+    },
+    {
+      "slug": "uldaman",
+      "id": 9401,
+      "name": "Nordic Longshank",
+      "npcId": 6906,
+      "boss": "Baelog",
+      "friendly": [
+        "alliance"
+      ],
+      "url": "https://azeroth.wiki/forever/items/nordic-longshank",
+      "sha256": "6ef5d24d57206170c955ae03bebe1822f8c2bed11ddf9f7cd7fc7f7c9c936c47",
+      "samples": {
+        "neverff": [
+          371,
+          766
+        ]
+      }
+    },
+    {
+      "slug": "uldaman",
+      "id": 9394,
+      "name": "Horned Viking Helmet",
+      "npcId": 6907,
+      "boss": "Eric \\\"The Swift\\\"",
+      "friendly": [
+        "alliance"
+      ],
+      "url": "https://azeroth.wiki/forever/items/horned-viking-helmet",
+      "sha256": "4315771cb78017c480fdab99acddb78a28ef775cbf26a04a0b753b61780f9ceb",
+      "samples": {}
+    },
+    {
+      "slug": "uldaman",
+      "id": 9398,
+      "name": "Worn Running Boots",
+      "npcId": 6907,
+      "boss": "Eric \\\"The Swift\\\"",
+      "friendly": [
+        "alliance"
+      ],
+      "url": "https://azeroth.wiki/forever/items/worn-running-boots",
+      "sha256": "7e21613208d649f68fba8252b544d01b7a0c65a931b6f3fd9930f0f4580676af",
+      "samples": {}
+    },
+    {
+      "slug": "uldaman",
+      "id": 9403,
+      "name": "Battered Viking Shield",
+      "npcId": 6908,
+      "boss": "Olaf",
+      "friendly": [
+        "alliance"
+      ],
+      "url": "https://azeroth.wiki/forever/items/battered-viking-shield",
+      "sha256": "2c685bbe30a3e3fede0e842de416e7f11cb74998fac50b31046bcdb1bb89a817",
+      "samples": {}
+    },
+    {
+      "slug": "uldaman",
+      "id": 9404,
+      "name": "Olaf's All Purpose Shield",
+      "npcId": 6908,
+      "boss": "Olaf",
+      "friendly": [
+        "alliance"
+      ],
+      "url": "https://azeroth.wiki/forever/items/olaf-s-all-purpose-shield",
+      "sha256": "0e394cd872a3bd8e53a8ddd570a609c1b38314496364c4b7dd7dbbf0bc09429f",
+      "samples": {}
+    },
+    {
+      "slug": "uldaman",
+      "id": 4062,
+      "name": "Imperial Leather Pants",
+      "npcId": 7291,
+      "boss": "Galgann Firehammer",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/imperial-leather-pants",
+      "sha256": "7cf8594e25c543ee43dacf8576b20e12d6131b75f271d1f205f47f74193d68fd",
+      "samples": {}
+    },
+    {
+      "slug": "uldaman",
+      "id": 8144,
+      "name": "Chromite Pauldrons",
+      "npcId": 4854,
+      "boss": "Grimlok",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/chromite-pauldrons",
+      "sha256": "69c52142917439c52530593782f95e6cc22cd0dabf8c5abc3480de08fd05b53a",
+      "samples": {}
+    },
+    {
+      "slug": "zul-farrak",
+      "id": 1447,
+      "name": "Ring of Saviors",
+      "npcId": 7795,
+      "boss": "Hydromancer Velratha",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/ring-of-saviors",
+      "sha256": "7ad050e0118b95530a7bdd693ab8a174007c86a60872d38aeb160b8d357e8dce",
+      "samples": {}
+    },
+    {
+      "slug": "zul-farrak",
+      "id": 14787,
+      "name": "Khan's Mantle",
+      "npcId": 7273,
+      "boss": "Gahz'rilla",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/khan-s-mantle",
+      "sha256": "66d80600aabbd73a01cafd132f8e7c8a6d23a83b9b8c712691eeea0496cfdfb5",
+      "samples": {}
+    },
+    {
+      "slug": "zul-farrak",
+      "id": 14840,
+      "name": "Tyrant's Legplates",
+      "npcId": 8127,
+      "boss": "Antu'sul",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/tyrant-s-legplates",
+      "sha256": "57ab14cdf865a93b101e35b53983c9abb4a00801823ffed736f40addc0dde5bf",
+      "samples": {}
+    },
+    {
+      "slug": "zul-farrak",
+      "id": 14660,
+      "name": "Scorpashi Shoulder Pads",
+      "npcId": 7272,
+      "boss": "Theka the Martyr",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/scorpashi-shoulder-pads",
+      "sha256": "37fe209ff00774802e55228dbf52674b40708d253114b3bd1a1b38d4e183dcb1",
+      "samples": {}
+    },
+    {
+      "slug": "zul-farrak",
+      "id": 15964,
+      "name": "Silksand Star",
+      "npcId": 7272,
+      "boss": "Theka the Martyr",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/silksand-star",
+      "sha256": "6f4a78230e867a7cf9c76401ed67be1125e18e4998618ee92b402aac62647489",
+      "samples": {}
+    },
+    {
+      "slug": "maraudon",
+      "id": 14448,
+      "name": "Highborne Bracelets",
+      "npcId": 12225,
+      "boss": "Celebras the Cursed",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/highborne-bracelets",
+      "sha256": "584bdf365cdd71eaa30888f1f44f88dd7eb3a96d705dbca3c068753816c086a1",
+      "samples": {}
+    },
+    {
+      "slug": "maraudon",
+      "id": 14666,
+      "name": "Keeper's Gloves",
+      "npcId": 12203,
+      "boss": "Landslide",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/keeper-s-gloves",
+      "sha256": "809f655b6887c53eabcf5e82a5215b7ed1fef852f781fd2d7bfdf12c9af77043",
+      "samples": {}
+    },
+    {
+      "slug": "maraudon",
+      "id": 14794,
+      "name": "Protector Ankleguards",
+      "npcId": 12203,
+      "boss": "Landslide",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/protector-ankleguards",
+      "sha256": "de601591fbf4680577ce45a72fc861e215a18a75ccc38b6a9f01c15f83162648",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10797,
+      "name": "Firebreather",
+      "npcId": 5719,
+      "boss": "Morphaz",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/firebreather",
+      "sha256": "1e689b1055c075e90c97524df93fc2b4011864fb7ef536c05aa3cd711f3a913e",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10797,
+      "name": "Firebreather",
+      "npcId": 5720,
+      "boss": "Weaver",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/firebreather",
+      "sha256": "1e689b1055c075e90c97524df93fc2b4011864fb7ef536c05aa3cd711f3a913e",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10797,
+      "name": "Firebreather",
+      "npcId": 5721,
+      "boss": "Dreamscythe",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/firebreather",
+      "sha256": "1e689b1055c075e90c97524df93fc2b4011864fb7ef536c05aa3cd711f3a913e",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10797,
+      "name": "Firebreather",
+      "npcId": 5722,
+      "boss": "Hazzas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/firebreather",
+      "sha256": "1e689b1055c075e90c97524df93fc2b4011864fb7ef536c05aa3cd711f3a913e",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10838,
+      "name": "Might of Hakkar",
+      "npcId": 8443,
+      "boss": "Avatar of Hakkar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/might-of-hakkar",
+      "sha256": "0a40c602810df2113a75dcdc25c260870693b5d8e127ede650cd771af0dfd380",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10842,
+      "name": "Windscale Sarong",
+      "npcId": 8443,
+      "boss": "Avatar of Hakkar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/windscale-sarong",
+      "sha256": "7363ae865b6a65dc924250e87f6ffe53cbcad203aae72b6572f260d39343b6b7",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10843,
+      "name": "Featherskin Cape",
+      "npcId": 8443,
+      "boss": "Avatar of Hakkar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/featherskin-cape",
+      "sha256": "e45a06da9831ec6827c4b5f42cab940b8548de09a47713de31e4fbb003715d9c",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10844,
+      "name": "Spire of Hakkar",
+      "npcId": 8443,
+      "boss": "Avatar of Hakkar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/spire-of-hakkar",
+      "sha256": "987d6f1a22f47cb5040c45a317406eeedb550ada4fca8d5ead84c0bd8d0b7f81",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10845,
+      "name": "Warrior's Embrace",
+      "npcId": 8443,
+      "boss": "Avatar of Hakkar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/warrior-s-embrace",
+      "sha256": "6b1698de622e0a552ce28277e6ec9791e0b4db8020a4a234a25961c897447e56",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 10846,
+      "name": "Bloodshot Greaves",
+      "npcId": 8443,
+      "boss": "Avatar of Hakkar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/bloodshot-greaves",
+      "sha256": "e2dffbe346fcebbe06c653e61012432d629487a35103998e7107a9e2b3fb81f1",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12243,
+      "name": "Smoldering Claw",
+      "npcId": 5719,
+      "boss": "Morphaz",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/smoldering-claw",
+      "sha256": "edafb39cb7bded642da6b220d8d49ab1299313b2ca5666a073461240ec34e22f",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12243,
+      "name": "Smoldering Claw",
+      "npcId": 5720,
+      "boss": "Weaver",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/smoldering-claw",
+      "sha256": "edafb39cb7bded642da6b220d8d49ab1299313b2ca5666a073461240ec34e22f",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12243,
+      "name": "Smoldering Claw",
+      "npcId": 5721,
+      "boss": "Dreamscythe",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/smoldering-claw",
+      "sha256": "edafb39cb7bded642da6b220d8d49ab1299313b2ca5666a073461240ec34e22f",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12243,
+      "name": "Smoldering Claw",
+      "npcId": 5722,
+      "boss": "Hazzas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/smoldering-claw",
+      "sha256": "edafb39cb7bded642da6b220d8d49ab1299313b2ca5666a073461240ec34e22f",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12463,
+      "name": "Drakefang Butcher",
+      "npcId": 5719,
+      "boss": "Morphaz",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/drakefang-butcher",
+      "sha256": "146506732fe74edfc3aa12627d498828658f622c06553e3fdc6596cb82971f41",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12463,
+      "name": "Drakefang Butcher",
+      "npcId": 5720,
+      "boss": "Weaver",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/drakefang-butcher",
+      "sha256": "146506732fe74edfc3aa12627d498828658f622c06553e3fdc6596cb82971f41",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12463,
+      "name": "Drakefang Butcher",
+      "npcId": 5721,
+      "boss": "Dreamscythe",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/drakefang-butcher",
+      "sha256": "146506732fe74edfc3aa12627d498828658f622c06553e3fdc6596cb82971f41",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12463,
+      "name": "Drakefang Butcher",
+      "npcId": 5722,
+      "boss": "Hazzas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/drakefang-butcher",
+      "sha256": "146506732fe74edfc3aa12627d498828658f622c06553e3fdc6596cb82971f41",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12464,
+      "name": "Bloodfire Talons",
+      "npcId": 5719,
+      "boss": "Morphaz",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/bloodfire-talons",
+      "sha256": "15aebf16138a6515654c9cbeeb77aab98b5b33e4df9bbfbd36d2fa3c7dad48bf",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12464,
+      "name": "Bloodfire Talons",
+      "npcId": 5720,
+      "boss": "Weaver",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/bloodfire-talons",
+      "sha256": "15aebf16138a6515654c9cbeeb77aab98b5b33e4df9bbfbd36d2fa3c7dad48bf",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12464,
+      "name": "Bloodfire Talons",
+      "npcId": 5721,
+      "boss": "Dreamscythe",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/bloodfire-talons",
+      "sha256": "15aebf16138a6515654c9cbeeb77aab98b5b33e4df9bbfbd36d2fa3c7dad48bf",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12464,
+      "name": "Bloodfire Talons",
+      "npcId": 5722,
+      "boss": "Hazzas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/bloodfire-talons",
+      "sha256": "15aebf16138a6515654c9cbeeb77aab98b5b33e4df9bbfbd36d2fa3c7dad48bf",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12465,
+      "name": "Nightfall Drape",
+      "npcId": 5719,
+      "boss": "Morphaz",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/nightfall-drape",
+      "sha256": "64c9a932de9beef54fb3a5883690e813297d40755a6f8343bb0230f76797cdba",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12465,
+      "name": "Nightfall Drape",
+      "npcId": 5720,
+      "boss": "Weaver",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/nightfall-drape",
+      "sha256": "64c9a932de9beef54fb3a5883690e813297d40755a6f8343bb0230f76797cdba",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12465,
+      "name": "Nightfall Drape",
+      "npcId": 5721,
+      "boss": "Dreamscythe",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/nightfall-drape",
+      "sha256": "64c9a932de9beef54fb3a5883690e813297d40755a6f8343bb0230f76797cdba",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12465,
+      "name": "Nightfall Drape",
+      "npcId": 5722,
+      "boss": "Hazzas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/nightfall-drape",
+      "sha256": "64c9a932de9beef54fb3a5883690e813297d40755a6f8343bb0230f76797cdba",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12466,
+      "name": "Dawnspire Cord",
+      "npcId": 5719,
+      "boss": "Morphaz",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/dawnspire-cord",
+      "sha256": "b851cce4d7847f27e62fa6ffe00c2228e033547bbcb6db48adc196866d0b69d4",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12466,
+      "name": "Dawnspire Cord",
+      "npcId": 5720,
+      "boss": "Weaver",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/dawnspire-cord",
+      "sha256": "b851cce4d7847f27e62fa6ffe00c2228e033547bbcb6db48adc196866d0b69d4",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12466,
+      "name": "Dawnspire Cord",
+      "npcId": 5721,
+      "boss": "Dreamscythe",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/dawnspire-cord",
+      "sha256": "b851cce4d7847f27e62fa6ffe00c2228e033547bbcb6db48adc196866d0b69d4",
+      "samples": {}
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 12466,
+      "name": "Dawnspire Cord",
+      "npcId": 5722,
+      "boss": "Hazzas",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/dawnspire-cord",
+      "sha256": "b851cce4d7847f27e62fa6ffe00c2228e033547bbcb6db48adc196866d0b69d4",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 11755,
+      "name": "Verek's Collar",
+      "npcId": 9042,
+      "boss": "Verek",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/verek-s-collar",
+      "sha256": "f467315a3798a5d444afa6594dcd6d5aabde957813e3a48790656263ba9ca258",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 22242,
+      "name": "Verek's Leash",
+      "npcId": 9042,
+      "boss": "Verek",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/verek-s-leash",
+      "sha256": "9387ef8480f276a45ae5df13988ef31f579abcb07dbe752b13e491f975baf781",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 22205,
+      "name": "Black Steel Bindings",
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/black-steel-bindings",
+      "sha256": "ebb3f92133b732ba5d47aad2d731171fb96276e67e65b2971bc7cd366b62d6a4",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 22254,
+      "name": "Wand of Eternal Light",
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/wand-of-eternal-light",
+      "sha256": "5532bc8dda73de2ec38a7b953ea00cfd8e817d758369139c71f0e00c8194786b",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 22255,
+      "name": "Magma Forged Band",
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/magma-forged-band",
+      "sha256": "f0ac3c197fbc22cca6b867c7861055cfee4b73cfb070a4f7a72e65c317f3fb6c",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 22256,
+      "name": "Mana Shaping Handwraps",
+      "npcId": 9476,
+      "boss": "Watchman Doomgrip",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/mana-shaping-handwraps",
+      "sha256": "e8ef1b7c49dd976c1c04507f1e4176ace14d8889afdf1325b940becbda1e3b90",
+      "samples": {}
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 11841,
+      "name": "Senior Designer's Pantaloons",
+      "npcId": 9033,
+      "boss": "General Angerforge",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/senior-designer-s-pantaloons",
+      "sha256": "40be22d106cd3036166c48d292e11e44fa246d3144ed73913d0d94e21bbed835",
+      "samples": {}
+    },
+    {
+      "slug": "dire-maul",
+      "id": 18354,
+      "name": "Pimgib's Collar",
+      "npcId": 14349,
+      "boss": "Pimgib",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/pimgib-s-collar",
+      "sha256": "92c99960f1d28b1ec291b844bee8c7b5b07fe11eca1fbcfe2b16af5834162326",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 16725,
+      "name": "Lightforge Boots",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/lightforge-boots",
+      "sha256": "5b1e17ec1f2fa45a39f3356bb2f885bc967a607dbd76d1163b13fcf9913a9017",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 12103,
+      "name": "Star of Mystaria",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/star-of-mystaria",
+      "sha256": "535c0ca8c59b84724890b39d41d95ae8c307bbd4d47bf0190fb2954f5529723f",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13348,
+      "name": "Demonshear",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/demonshear",
+      "sha256": "3cd441feba00915c6394c7ceba9a466df7d15730b802d60e1306f0493b1a2c31",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13358,
+      "name": "Wyrmtongue Shoulders",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/wyrmtongue-shoulders",
+      "sha256": "4f76e021dc08ada5f00aeb3c04b92638efc958dd0c6afa7be2a755bea3276f27",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13359,
+      "name": "Crown of Tyranny",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/crown-of-tyranny",
+      "sha256": "9f44e015138eedb3c249922948aa50cae3ba20973da178757031c6b8f24d90c3",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13360,
+      "name": "Gift of the Elven Magi",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/gift-of-the-elven-magi",
+      "sha256": "f8a7fed79d6fd6835dbc27666079ee8407f2faf1e1e0d2d6f29eebd4fa52f416",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13369,
+      "name": "Fire Striders",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/fire-striders",
+      "sha256": "7ec347758fff14b7dfff5cd05382a42b5cf23b5319aadf87bbb49fa31f8687f5",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 18717,
+      "name": "Hammer of the Grand Crusader",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/hammer-of-the-grand-crusader",
+      "sha256": "c35ee3d6e454e583275023fe24076a470b8edad648fbd8f7b9fb611fe80ef105",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 18718,
+      "name": "Grand Crusader's Helm",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/grand-crusader-s-helm",
+      "sha256": "8c3588bf57605dc994c8c63bb729e1533f5b2f49e286e12e6a1a4df4b842f372",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13353,
+      "name": "Book of the Dead",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/book-of-the-dead",
+      "sha256": "3a28932ea1a4702f023ebe991cce144acb6ae23262e6eb64095ac9446b04bab8",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 18720,
+      "name": "Shroud of the Nathrezim",
+      "npcId": 10812,
+      "boss": "Balnazzar",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/shroud-of-the-nathrezim",
+      "sha256": "0261dd41074b8e3aaff8f4ba5e08cffcffb2abebb08a336beab5bd90beaf74fe",
+      "samples": {}
+    },
+    {
+      "slug": "stratholme",
+      "id": 13505,
+      "name": "Runeblade of Baron Rivendare",
+      "npcId": 10440,
+      "boss": "Baron Rivendare",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/runeblade-of-baron-rivendare",
+      "sha256": "5766d7f89ec4ae906e2a44bef7829cffb9b98ddbbd5aebb2b5398833a4782196",
+      "samples": {
+        "neverff": [
+          2,
+          1977
+        ]
+      }
+    },
+    {
+      "slug": "stratholme",
+      "id": 276419,
+      "name": "Lightcrest Hammer",
+      "npcId": 11120,
+      "boss": "Crimson Hammersmith",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/lightcrest-hammer",
+      "sha256": "d4c39e3ca4e6d5446098008462bdf01eb266680ae8f7408448585d2de0900ec0",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 16734,
+      "name": "Boots of Valor",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/boots-of-valor",
+      "sha256": "a4ac37889fb03b8e1fa9c443c59deef13148fc942f723bc9ecde7ba6b880d969",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13957,
+      "name": "Gargoyle Slashers",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/gargoyle-slashers",
+      "sha256": "21f46f5a62d38a95e1b5b03faebc112b1b8a5076c01156616e65af05549d1027",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13967,
+      "name": "Windreaver Greaves",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/windreaver-greaves",
+      "sha256": "af23a51fc03c2f5bd7c8e43d2f1e9c3fb7cf3f46fb16b03f91f3a0efbef0b535",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13969,
+      "name": "Loomguard Armbraces",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/loomguard-armbraces",
+      "sha256": "1fbed7975425cbe19665afbe080394323d913ccf8288529b1d0be935483625ac",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13983,
+      "name": "Gravestone War Axe",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/gravestone-war-axe",
+      "sha256": "c69f701c870b2c1758242b4f5b3db00cd945b84ec60fc997dae759b7948d01ca",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 14024,
+      "name": "Frightalon",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/frightalon",
+      "sha256": "4f5846cc761dce78939397c565605487eed09955fc1f4e7357ebff46dc947bb0",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 16689,
+      "name": "Magister's Mantle",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/magister-s-mantle",
+      "sha256": "b7e57003b661ce64a0e20a4d689d601d519c782ac963080e99a4e5258b2ecfba",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13314,
+      "name": "Alanna's Embrace",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/alanna-s-embrace",
+      "sha256": "6306353b73334f6bcc9b89f202ded9a4b903126ffc9aae84978b3da618033a85",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13955,
+      "name": "Stoneform Shoulders",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/stoneform-shoulders",
+      "sha256": "a6353bfcd4e9351bf36cce4ac6cfd79c4fcedf8fa2b76330ea36936d1084fc04",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13956,
+      "name": "Clutch of Andros",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/clutch-of-andros",
+      "sha256": "cdd7a4e9e2ba742e82586d1e8191e3950f62fbdf2a44bd7a3d320daa07701686",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 13960,
+      "name": "Heart of the Fiend",
+      "npcId": 10506,
+      "boss": "Kirtonos the Herald",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/heart-of-the-fiend",
+      "sha256": "e687fa48a6f5181f650af5e31a65e28e4e02b8c45216806a6ff8e84f3eca066b",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 14340,
+      "name": "Freezing Lich Robes",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/freezing-lich-robes",
+      "sha256": "ac56670a7655ffcf3269977dc14ed8491938111b86e448cbc66cef89da926f46",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 14502,
+      "name": "Frostbite Girdle",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/frostbite-girdle",
+      "sha256": "e4c2e80e6d0d62c99c0e6830f401d2347c937a721d8abb7f98eb5ae0737ee688",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 14525,
+      "name": "Boneclenched Gauntlets",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/boneclenched-gauntlets",
+      "sha256": "fb7ece4328605c2acae18347749cf1f0a41324f26851002aca7a1cdd614f7e7a",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 18694,
+      "name": "Shadowy Mail Greaves",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/shadowy-mail-greaves",
+      "sha256": "40d130305b898aa796618d425a616c5d324342fb67361249ab2721af88313779",
+      "samples": {}
+    },
+    {
+      "slug": "scholomance",
+      "id": 18695,
+      "name": "Spellbound Tome",
+      "npcId": 10508,
+      "boss": "Ras Frostwhisper",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/spellbound-tome",
+      "sha256": "3e60235e80b245b40f517c862614f07dd8ead8dcda7f001297f52569a32a8807",
+      "samples": {}
+    },
+    {
+      "slug": "hall-of-thanes",
+      "id": 271095,
+      "name": "Fang of Magmatus",
+      "npcId": 261316,
+      "boss": "Magmatus",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/fang-of-magmatus",
+      "sha256": "4dd094d9bde9a2896c78338355b0434488d3759d333b45e2fde603cd41e2ed42",
+      "samples": {}
+    },
+    {
+      "slug": "hall-of-thanes",
+      "id": 270230,
+      "name": "Kindlegem Girdle",
+      "npcId": 261316,
+      "boss": "Magmatus",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/kindlegem-girdle",
+      "sha256": "6c8b6b925db55c2e2dcea2bd82da8c9fc5ce58496e7293ac3a79b083b1465cce",
+      "samples": {}
+    },
+    {
+      "slug": "hall-of-thanes",
+      "id": 270231,
+      "name": "Flamefist Grips",
+      "npcId": 261316,
+      "boss": "Magmatus",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/flamefist-grips",
+      "sha256": "ac4ae0d773bf96a8d2082691089a5e583c24cff1087ead8a4ccc60f01fac02e7",
+      "samples": {}
+    },
+    {
+      "slug": "the-drowned-city",
+      "id": 274612,
+      "name": "Waterlogged Burial Shroud",
+      "npcId": 263886,
+      "boss": "Primeval Elemental",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/waterlogged-burial-shroud",
+      "sha256": "9209e50d3ff56b8ad79bd46b3bc989501efad478ba4a54ace9cf2f7ffd3da792",
+      "samples": {
+        "recorder": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "slug": "the-drowned-city",
+      "id": 274615,
+      "name": "Heart of the Primeval",
+      "npcId": 263886,
+      "boss": "Primeval Elemental",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/heart-of-the-primeval",
+      "sha256": "3c7947b2594ad38c4d40e57022881e7a596178aa1dab8f9ec5defb97813947fc",
+      "samples": {
+        "recorder": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "slug": "the-drowned-city",
+      "id": 274609,
+      "name": "Serpentbane Crown",
+      "npcId": 260243,
+      "boss": "Min'loth the Serpent",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/serpentbane-crown",
+      "sha256": "55e3ca59c4b874e21207fd288583acdcb070910daf3a176a037b25bb474f49aa",
+      "samples": {
+        "recorder": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "slug": "the-drowned-city",
+      "id": 274608,
+      "name": "Maw of Min'loth",
+      "npcId": 260243,
+      "boss": "Min'loth the Serpent",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/maw-of-min-loth",
+      "sha256": "8c4c4e6c15d8f1af0b7a770faf248732ad855713f20ad172c9b9c258b5b8f41d",
+      "samples": {}
+    },
+    {
+      "slug": "the-drowned-city",
+      "id": 274610,
+      "name": "Ritual-Binder's Gloves",
+      "npcId": 260243,
+      "boss": "Min'loth the Serpent",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/ritual-binder-s-gloves",
+      "sha256": "272c0da67e39665a5539d4cbec78a468e02e6d03e64947ea4489bb8363b2b036",
+      "samples": {
+        "recorder": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "slug": "the-drowned-city",
+      "id": 274611,
+      "name": "Robe of the Drowned",
+      "npcId": 263886,
+      "boss": "Primeval Elemental",
+      "friendly": [],
+      "url": "https://azeroth.wiki/forever/items/robe-of-the-drowned",
+      "sha256": "47fa177a7f9895881ec590f5450255381c9afc703812838fb661fa7b31aa1a5b",
+      "samples": {}
+    }
+  ]
+}

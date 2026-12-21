@@ -1,0 +1,683 @@
+{
+  "bySlots": {
+    "HEAD+SHOULDER+BACK": {
+      "affordable": 42788,
+      "extra": 71
+    },
+    "HEAD+SHOULDER+CHEST": {
+      "affordable": 65099,
+      "extra": 746
+    },
+    "HEAD+SHOULDER+WRIST": {
+      "affordable": 65097,
+      "extra": 395
+    },
+    "HEAD+SHOULDER+HANDS": {
+      "affordable": 51750,
+      "extra": 488
+    },
+    "HEAD+SHOULDER+WAIST": {
+      "affordable": 47859,
+      "extra": 341
+    },
+    "HEAD+SHOULDER+LEGS": {
+      "affordable": 52226,
+      "extra": 176
+    },
+    "HEAD+SHOULDER+FEET": {
+      "affordable": 51122,
+      "extra": 253
+    },
+    "HEAD+BACK+CHEST": {
+      "affordable": 68354,
+      "extra": 914
+    },
+    "HEAD+BACK+WRIST": {
+      "affordable": 68192,
+      "extra": 472
+    },
+    "HEAD+BACK+HANDS": {
+      "affordable": 54422,
+      "extra": 151
+    },
+    "HEAD+BACK+WAIST": {
+      "affordable": 49992,
+      "extra": 246
+    },
+    "HEAD+BACK+LEGS": {
+      "affordable": 54584,
+      "extra": 165
+    },
+    "HEAD+BACK+FEET": {
+      "affordable": 53227,
+      "extra": 115
+    },
+    "HEAD+CHEST+WRIST": {
+      "affordable": 101555,
+      "extra": 1914
+    },
+    "HEAD+CHEST+HANDS": {
+      "affordable": 80728,
+      "extra": 1297
+    },
+    "HEAD+CHEST+WAIST": {
+      "affordable": 75168,
+      "extra": 1237
+    },
+    "HEAD+CHEST+LEGS": {
+      "affordable": 81961,
+      "extra": 1694
+    },
+    "HEAD+CHEST+FEET": {
+      "affordable": 81276,
+      "extra": 1031
+    },
+    "HEAD+WRIST+HANDS": {
+      "affordable": 81594,
+      "extra": 872
+    },
+    "HEAD+WRIST+WAIST": {
+      "affordable": 75594,
+      "extra": 876
+    },
+    "HEAD+WRIST+LEGS": {
+      "affordable": 82051,
+      "extra": 640
+    },
+    "HEAD+WRIST+FEET": {
+      "affordable": 80728,
+      "extra": 651
+    },
+    "HEAD+HANDS+WAIST": {
+      "affordable": 60316,
+      "extra": 1101
+    },
+    "HEAD+HANDS+LEGS": {
+      "affordable": 65791,
+      "extra": 323
+    },
+    "HEAD+HANDS+FEET": {
+      "affordable": 64003,
+      "extra": 405
+    },
+    "HEAD+WAIST+LEGS": {
+      "affordable": 60689,
+      "extra": 342
+    },
+    "HEAD+WAIST+FEET": {
+      "affordable": 59418,
+      "extra": 752
+    },
+    "HEAD+LEGS+FEET": {
+      "affordable": 64758,
+      "extra": 356
+    },
+    "SHOULDER+BACK+CHEST": {
+      "affordable": 58802,
+      "extra": 286
+    },
+    "SHOULDER+BACK+WRIST": {
+      "affordable": 58203,
+      "extra": 493
+    },
+    "SHOULDER+BACK+HANDS": {
+      "affordable": 45825,
+      "extra": 383
+    },
+    "SHOULDER+BACK+WAIST": {
+      "affordable": 42380,
+      "extra": 324
+    },
+    "SHOULDER+BACK+LEGS": {
+      "affordable": 46340,
+      "extra": 74
+    },
+    "SHOULDER+BACK+FEET": {
+      "affordable": 44982,
+      "extra": 280
+    },
+    "SHOULDER+CHEST+WRIST": {
+      "affordable": 89527,
+      "extra": 1095
+    },
+    "SHOULDER+CHEST+HANDS": {
+      "affordable": 70294,
+      "extra": 998
+    },
+    "SHOULDER+CHEST+WAIST": {
+      "affordable": 65698,
+      "extra": 743
+    },
+    "SHOULDER+CHEST+LEGS": {
+      "affordable": 71804,
+      "extra": 743
+    },
+    "SHOULDER+CHEST+FEET": {
+      "affordable": 70790,
+      "extra": 607
+    },
+    "SHOULDER+WRIST+HANDS": {
+      "affordable": 70171,
+      "extra": 1267
+    },
+    "SHOULDER+WRIST+WAIST": {
+      "affordable": 65409,
+      "extra": 1082
+    },
+    "SHOULDER+WRIST+LEGS": {
+      "affordable": 71082,
+      "extra": 580
+    },
+    "SHOULDER+WRIST+FEET": {
+      "affordable": 69733,
+      "extra": 994
+    },
+    "SHOULDER+HANDS+WAIST": {
+      "affordable": 51514,
+      "extra": 1435
+    },
+    "SHOULDER+HANDS+LEGS": {
+      "affordable": 56272,
+      "extra": 553
+    },
+    "SHOULDER+HANDS+FEET": {
+      "affordable": 54578,
+      "extra": 930
+    },
+    "SHOULDER+WAIST+LEGS": {
+      "affordable": 52163,
+      "extra": 386
+    },
+    "SHOULDER+WAIST+FEET": {
+      "affordable": 50979,
+      "extra": 1023
+    },
+    "SHOULDER+LEGS+FEET": {
+      "affordable": 55496,
+      "extra": 471
+    },
+    "BACK+CHEST+WRIST": {
+      "affordable": 93427,
+      "extra": 1201
+    },
+    "BACK+CHEST+HANDS": {
+      "affordable": 74088,
+      "extra": 617
+    },
+    "BACK+CHEST+WAIST": {
+      "affordable": 68576,
+      "extra": 599
+    },
+    "BACK+CHEST+LEGS": {
+      "affordable": 74807,
+      "extra": 777
+    },
+    "BACK+CHEST+FEET": {
+      "affordable": 73271,
+      "extra": 446
+    },
+    "BACK+WRIST+HANDS": {
+      "affordable": 73628,
+      "extra": 793
+    },
+    "BACK+WRIST+WAIST": {
+      "affordable": 68017,
+      "extra": 900
+    },
+    "BACK+WRIST+LEGS": {
+      "affordable": 74065,
+      "extra": 510
+    },
+    "BACK+WRIST+FEET": {
+      "affordable": 72195,
+      "extra": 770
+    },
+    "BACK+HANDS+WAIST": {
+      "affordable": 53645,
+      "extra": 912
+    },
+    "BACK+HANDS+LEGS": {
+      "affordable": 58729,
+      "extra": 106
+    },
+    "BACK+HANDS+FEET": {
+      "affordable": 56756,
+      "extra": 361
+    },
+    "BACK+WAIST+LEGS": {
+      "affordable": 54060,
+      "extra": 191
+    },
+    "BACK+WAIST+FEET": {
+      "affordable": 52610,
+      "extra": 711
+    },
+    "BACK+LEGS+FEET": {
+      "affordable": 57443,
+      "extra": 241
+    },
+    "CHEST+WRIST+HANDS": {
+      "affordable": 110400,
+      "extra": 2113
+    },
+    "CHEST+WRIST+WAIST": {
+      "affordable": 103624,
+      "extra": 1950
+    },
+    "CHEST+WRIST+LEGS": {
+      "affordable": 112482,
+      "extra": 1997
+    },
+    "CHEST+WRIST+FEET": {
+      "affordable": 111562,
+      "extra": 1576
+    },
+    "CHEST+HANDS+WAIST": {
+      "affordable": 81819,
+      "extra": 2021
+    },
+    "CHEST+HANDS+LEGS": {
+      "affordable": 88951,
+      "extra": 1257
+    },
+    "CHEST+HANDS+FEET": {
+      "affordable": 87059,
+      "extra": 1023
+    },
+    "CHEST+WAIST+LEGS": {
+      "affordable": 83114,
+      "extra": 1133
+    },
+    "CHEST+WAIST+FEET": {
+      "affordable": 81995,
+      "extra": 1424
+    },
+    "CHEST+LEGS+FEET": {
+      "affordable": 89082,
+      "extra": 1140
+    },
+    "WRIST+HANDS+WAIST": {
+      "affordable": 81991,
+      "extra": 2492
+    },
+    "WRIST+HANDS+LEGS": {
+      "affordable": 89075,
+      "extra": 1038
+    },
+    "WRIST+HANDS+FEET": {
+      "affordable": 86758,
+      "extra": 1536
+    },
+    "WRIST+WAIST+LEGS": {
+      "affordable": 82621,
+      "extra": 989
+    },
+    "WRIST+WAIST+FEET": {
+      "affordable": 81132,
+      "extra": 1892
+    },
+    "WRIST+LEGS+FEET": {
+      "affordable": 87932,
+      "extra": 1036
+    },
+    "HANDS+WAIST+LEGS": {
+      "affordable": 65566,
+      "extra": 1159
+    },
+    "HANDS+WAIST+FEET": {
+      "affordable": 63627,
+      "extra": 1868
+    },
+    "HANDS+LEGS+FEET": {
+      "affordable": 69561,
+      "extra": 638
+    },
+    "WAIST+LEGS+FEET": {
+      "affordable": 64604,
+      "extra": 940
+    }
+  },
+  "allThreeLotsDifferExamples": [
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1207096937,
+        1208152040,
+        1208838259
+      ],
+      "second": [
+        1208090767,
+        1208111272,
+        1205068467
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1208090781,
+        1208091632,
+        1208838259
+      ],
+      "second": [
+        1208167878,
+        1208100559,
+        1205068467
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1208189064,
+        1208129000,
+        1206623730
+      ],
+      "second": [
+        1208112243,
+        1208138514,
+        1206671295
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1208112225,
+        1208092079,
+        1206623730
+      ],
+      "second": [
+        1208121632,
+        1208132322,
+        1209073119
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1208112243,
+        1208092079,
+        1209073119
+      ],
+      "second": [
+        1208121632,
+        1208132322,
+        1206671295
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1208137770,
+        1208092079,
+        1206661667
+      ],
+      "second": [
+        1208161645,
+        1208132322,
+        1206642497
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "BACK"
+      ],
+      "first": [
+        1208139773,
+        1208100559,
+        1205068467
+      ],
+      "second": [
+        1208152963,
+        1208153708,
+        1208838259
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208130567,
+        1208093103,
+        1207330491
+      ],
+      "second": [
+        1207103267,
+        1208152808,
+        1208100763
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208130567,
+        1208093103,
+        1207330136
+      ],
+      "second": [
+        1207103267,
+        1208152808,
+        1208131910
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1207103267,
+        1208132322,
+        1207329936
+      ],
+      "second": [
+        1207130132,
+        1208152808,
+        1207330289
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1207103267,
+        1208132322,
+        1207330777
+      ],
+      "second": [
+        1207130132,
+        1208152808,
+        1207330491
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208189064,
+        1208092079,
+        1208131910
+      ],
+      "second": [
+        1208112225,
+        1208129000,
+        1207330143
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1207130132,
+        1208129000,
+        1208131910
+      ],
+      "second": [
+        1208112243,
+        1207103439,
+        1208136978
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208189064,
+        1208138514,
+        1207330260
+      ],
+      "second": [
+        1208112243,
+        1207175949,
+        1207330470
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208130567,
+        1208092079,
+        1208189551
+      ],
+      "second": [
+        1208112243,
+        1208152808,
+        1208136978
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208112225,
+        1208167573,
+        1208091106
+      ],
+      "second": [
+        1208121632,
+        1208121751,
+        1208100826
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208112225,
+        1208138514,
+        1207103858
+      ],
+      "second": [
+        1208121632,
+        1208093103,
+        1207104054
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208112225,
+        1208093103,
+        1207330491
+      ],
+      "second": [
+        1208121632,
+        1208138514,
+        1207330143
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208112243,
+        1208138514,
+        1207330131
+      ],
+      "second": [
+        1208121632,
+        1208996582,
+        1207330260
+      ]
+    },
+    {
+      "slots": [
+        "HEAD",
+        "SHOULDER",
+        "CHEST"
+      ],
+      "first": [
+        1208112243,
+        1208138514,
+        1207330136
+      ],
+      "second": [
+        1208121632,
+        1208996582,
+        1207330289
+      ]
+    }
+  ],
+  "scope": "Hypothetical ceiling ignoring item IDs, levels and bonus programs. Per-slot subclass and type fixed; prior per-slot equal vectors collapsed. Eligible plain purchases, price-floor feasibility; census only."
+}

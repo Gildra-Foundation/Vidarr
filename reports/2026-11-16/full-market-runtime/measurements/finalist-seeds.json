@@ -1,0 +1,65 @@
+[
+  {
+    "profileSha256": "85c32dff95b0aba33b439ee5636f6909ccaa023a7e639246ae076a56a6d7eebc",
+    "seed": null,
+    "dps": 181101.31567427886,
+    "dpsMeanStdDev": 237.25548328338186,
+    "iterations": 750
+  },
+  {
+    "profileSha256": "85c32dff95b0aba33b439ee5636f6909ccaa023a7e639246ae076a56a6d7eebc",
+    "seed": 19791119,
+    "dps": 181231.7871339586,
+    "dpsMeanStdDev": 119.41101279363703,
+    "iterations": 3000
+  },
+  {
+    "profileSha256": "85c32dff95b0aba33b439ee5636f6909ccaa023a7e639246ae076a56a6d7eebc",
+    "seed": 4862137,
+    "dps": 181062.11585726822,
+    "dpsMeanStdDev": 118.7570037349426,
+    "iterations": 3000
+  },
+  {
+    "profileSha256": "bd3f698d53b08472a3f8e479e0342be9c7b0b18f214d1a2dd4fe7cc8f6524bf3",
+    "seed": null,
+    "dps": 181169.56614493948,
+    "dpsMeanStdDev": 237.3542914264956,
+    "iterations": 750
+  },
+  {
+    "profileSha256": "bd3f698d53b08472a3f8e479e0342be9c7b0b18f214d1a2dd4fe7cc8f6524bf3",
+    "seed": 19791119,
+    "dps": 181300.005439044,
+    "dpsMeanStdDev": 119.46398639971947,
+    "iterations": 3000
+  },
+  {
+    "profileSha256": "bd3f698d53b08472a3f8e479e0342be9c7b0b18f214d1a2dd4fe7cc8f6524bf3",
+    "seed": 4862137,
+    "dps": 181130.21970076024,
+    "dpsMeanStdDev": 118.80831946883299,
+    "iterations": 3000
+  },
+  {
+    "profileSha256": "fd466b526d376c851f1546e623165a95b2f4faef031ddebcfda2877a8966ca6f",
+    "seed": null,
+    "dps": 181101.31567427886,
+    "dpsMeanStdDev": 237.25548328338186,
+    "iterations": 750
+  },
+  {
+    "profileSha256": "fd466b526d376c851f1546e623165a95b2f4faef031ddebcfda2877a8966ca6f",
+    "seed": 19791119,
+    "dps": 181231.7871339586,
+    "dpsMeanStdDev": 119.41101279363703,
+    "iterations": 3000
+  },
+  {
+    "profileSha256": "fd466b526d376c851f1546e623165a95b2f4faef031ddebcfda2877a8966ca6f",
+    "seed": 4862137,
+    "dps": 181062.11585726822,
+    "dpsMeanStdDev": 118.7570037349426,
+    "iterations": 3000
+  }
+]

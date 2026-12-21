@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "original",
+    "wallSeconds": 16.537343653850257,
+    "requests": 37,
+    "candidates": 100,
+    "extraAnchors": 0,
+    "meanDisagreements": 0,
+    "errorDisagreements": 0,
+    "maxDelta": 0.0
+  },
+  {
+    "mode": "mixed",
+    "wallSeconds": 10.701525098877028,
+    "requests": 4,
+    "candidates": 100,
+    "extraAnchors": 3,
+    "meanDisagreements": 0,
+    "errorDisagreements": 0,
+    "maxDelta": 0.0
+  },
+  {
+    "mode": "mixed",
+    "wallSeconds": 11.015068253967911,
+    "requests": 4,
+    "candidates": 100,
+    "extraAnchors": 3,
+    "meanDisagreements": 0,
+    "errorDisagreements": 0,
+    "maxDelta": 0.0
+  },
+  {
+    "mode": "original",
+    "wallSeconds": 11.941697495058179,
+    "requests": 37,
+    "candidates": 100,
+    "extraAnchors": 0,
+    "meanDisagreements": 0,
+    "errorDisagreements": 0,
+    "maxDelta": 0.0
+  }
+]

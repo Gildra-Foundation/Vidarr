@@ -1,0 +1,261 @@
+{
+  "scope": "Four real mastery gem SKUs in all three sockets and available direct mastery or absent scrolls on both owned rings. Prices and admission follow the actual equipment stage; other axes fixed. The proposed class keeps the three identical Midnight descriptions, native item hosts and total mastery.",
+  "raw": 1600,
+  "priced": 1104,
+  "physicalScoreKeys": 322,
+  "prospectiveClasses": 62,
+  "example": {
+    "a": [
+      7964,
+      240864,
+      7964,
+      240864,
+      240895
+    ],
+    "b": [
+      7965,
+      240863,
+      7964,
+      240863,
+      240895
+    ],
+    "totalRating": 85
+  },
+  "scrollChoices": [
+    [
+      7964,
+      7965,
+      7968,
+      7969,
+      0
+    ],
+    [
+      7964,
+      7965,
+      7968,
+      7969,
+      0
+    ]
+  ],
+  "kind": "research only, distinct-score reduction on the finite slice; no scoring change",
+  "independentNativeChecks": {
+    "all-modern-mastery-compensation": {
+      "inputs": [
+        [
+          7964,
+          240864,
+          7964,
+          240864,
+          240895
+        ],
+        [
+          7965,
+          240863,
+          7964,
+          240863,
+          240895
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "second-color-unchanged": {
+      "inputs": [
+        [
+          7964,
+          240864,
+          7964,
+          240864,
+          240855
+        ],
+        [
+          7965,
+          240863,
+          7964,
+          240863,
+          240855
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": true,
+            "se": true,
+            "events": true,
+            "stats": true,
+            "fightSamples": true
+          },
+          "delta": 0.0
+        }
+      ]
+    },
+    "different-total": {
+      "inputs": [
+        [
+          7964,
+          240864,
+          7964,
+          240864,
+          240895
+        ],
+        [
+          7965,
+          240864,
+          7964,
+          240863,
+          240895
+        ]
+      ],
+      "comparisons": [
+        {
+          "who": "Fury",
+          "n": 100,
+          "seed": 31459,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": true,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 34.36825094008236
+        },
+        {
+          "who": "Fire",
+          "n": 100,
+          "seed": 19791119,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": true,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 30.09670187847223
+        },
+        {
+          "who": "Fury",
+          "n": 750,
+          "seed": 4862137,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": true,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 34.349775997019606
+        },
+        {
+          "who": "Fire",
+          "n": 750,
+          "seed": 91703,
+          "same": {
+            "mean": false,
+            "se": false,
+            "events": true,
+            "stats": false,
+            "fightSamples": false
+          },
+          "delta": 30.316121317329817
+        }
+      ]
+    }
+  },
+  "productionAtMeasurement": "424b2046cefee775b873182b659074ba10134116",
+  "evidenceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/mixed-gem-scores.JfNTcBIb"
+}

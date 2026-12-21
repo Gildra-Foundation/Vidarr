@@ -1,0 +1,29 @@
+[
+  {
+    "spec": "Eversong",
+    "n": 100,
+    "seed": 31459,
+    "pairs": 19,
+    "fights": 27,
+    "mismatches": [],
+    "statsDifferentFromDiscovery": 0
+  },
+  {
+    "spec": "Death_Knight_Blood",
+    "n": 750,
+    "seed": 4862137,
+    "pairs": 19,
+    "fights": 27,
+    "mismatches": [],
+    "statsDifferentFromDiscovery": 0
+  },
+  {
+    "spec": "Warrior_Fury",
+    "n": 750,
+    "seed": 31459,
+    "pairs": 19,
+    "fights": 27,
+    "mismatches": [],
+    "statsDifferentFromDiscovery": 0
+  }
+]

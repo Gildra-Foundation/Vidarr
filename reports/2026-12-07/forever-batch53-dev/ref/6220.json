@@ -1,0 +1,27 @@
+{
+  "id": 6220,
+  "spec": "mage-fire",
+  "index": 14,
+  "slot": "main_hand",
+  "item": "6f34b7876bbafc1a045f4a288b7645487f37b10c56e54a32b9cc63c0b0805d70",
+  "request": "e216ad8c5b5e4efcd2a5efef27f708375bed622b1e1f2b9e577e7f3c15e2460d",
+  "sources": [
+    [
+      "shadowfang-keep",
+      4275
+    ]
+  ],
+  "effects": [
+    1292152
+  ],
+  "samples": 750,
+  "primary": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "stripped": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+  "primaryDps": 486.60633012901343,
+  "hits": 56523,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

@@ -1,0 +1,153 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 273456,
+      "slot": "main_hand",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "disabled": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "active": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "removed": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "restored": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 273456,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "b0ce83f53aaf464f141619b4d1e3b19384dc0db167a9fa3392475954405d8bf2",
+      "disabled": "b0ce83f53aaf464f141619b4d1e3b19384dc0db167a9fa3392475954405d8bf2",
+      "active": "ca3ef04bdb6e1dad853d2522f790e862d498f18126c707bface2de8d09786738",
+      "removed": "b0ce83f53aaf464f141619b4d1e3b19384dc0db167a9fa3392475954405d8bf2",
+      "restored": "c165f6afbe527a76eae37e32e687ebe301a258766e90eb35cd540c5271a14ef1",
+      "gain": 1.7077801156959613,
+      "error": 0.00289451972294581,
+      "different": 750
+    },
+    {
+      "id": 273456,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "e2a9c99418fe264b7472cb1c382541f7a178249d5f6ec71fb2257a00c8550b15",
+      "disabled": "e2a9c99418fe264b7472cb1c382541f7a178249d5f6ec71fb2257a00c8550b15",
+      "active": "af107014893ab036de6ec128e1bb9fd684334b6b1b1edcc51696877adc89fa41",
+      "removed": "e2a9c99418fe264b7472cb1c382541f7a178249d5f6ec71fb2257a00c8550b15",
+      "restored": "af107014893ab036de6ec128e1bb9fd684334b6b1b1edcc51696877adc89fa41",
+      "gain": 1.0008238325223977,
+      "error": 0.0016055135979358489,
+      "different": 0
+    },
+    {
+      "id": 273456,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 273456,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 6,
+        "15": 6
+      },
+      "inactive": "74c2a9e7fc23fa00b15ccc2078497fdb26671df90742a107b33a0d3c17f2f081",
+      "disabled": "74c2a9e7fc23fa00b15ccc2078497fdb26671df90742a107b33a0d3c17f2f081",
+      "active": "f2ed941e96227f107015d49b587e6d6928a4322255062907729182a6effde53d",
+      "removed": "74c2a9e7fc23fa00b15ccc2078497fdb26671df90742a107b33a0d3c17f2f081",
+      "restored": "f2ed941e96227f107015d49b587e6d6928a4322255062907729182a6effde53d",
+      "gain": 1.137781538819886,
+      "error": 0.0027001842890304354,
+      "different": 0
+    }
+  ]
+}

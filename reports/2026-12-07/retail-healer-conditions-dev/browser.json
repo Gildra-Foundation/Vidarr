@@ -1,0 +1,780 @@
+{
+  "stats": {
+    "startTime": "2026-12-09T01:40:23.495Z",
+    "duration": 263555.45999999996,
+    "expected": 128,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "title": "progress keeps edits during focus refresh in both editions",
+      "project": "en-390",
+      "durationMs": 10352,
+      "passed": true
+    },
+    {
+      "title": "progress hides prior edition while the next account or profile loads",
+      "project": "en-390",
+      "durationMs": 8789,
+      "passed": true
+    },
+    {
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "project": "en-390",
+      "durationMs": 8416,
+      "passed": true
+    },
+    {
+      "title": "progress keeps edits during focus refresh in both editions",
+      "project": "en-1440",
+      "durationMs": 5952,
+      "passed": true
+    },
+    {
+      "title": "progress hides prior edition while the next account or profile loads",
+      "project": "en-1440",
+      "durationMs": 4206,
+      "passed": true
+    },
+    {
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "project": "en-1440",
+      "durationMs": 3844,
+      "passed": true
+    },
+    {
+      "title": "progress keeps edits during focus refresh in both editions",
+      "project": "ru-390",
+      "durationMs": 3703,
+      "passed": true
+    },
+    {
+      "title": "progress hides prior edition while the next account or profile loads",
+      "project": "ru-390",
+      "durationMs": 3039,
+      "passed": true
+    },
+    {
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "project": "ru-390",
+      "durationMs": 2730,
+      "passed": true
+    },
+    {
+      "title": "progress keeps edits during focus refresh in both editions",
+      "project": "ru-1440",
+      "durationMs": 3761,
+      "passed": true
+    },
+    {
+      "title": "progress hides prior edition while the next account or profile loads",
+      "project": "ru-1440",
+      "durationMs": 2880,
+      "passed": true
+    },
+    {
+      "title": "progress keeps a concurrent device change when a refresh is interrupted",
+      "project": "ru-1440",
+      "durationMs": 3091,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "en-390",
+      "durationMs": 9982,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "en-390",
+      "durationMs": 7297,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-390",
+      "durationMs": 7766,
+      "passed": true
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "en-390",
+      "durationMs": 19916,
+      "passed": true
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "en-390",
+      "durationMs": 10190,
+      "passed": true
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "en-390",
+      "durationMs": 13139,
+      "passed": true
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "en-390",
+      "durationMs": 16177,
+      "passed": true
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "en-390",
+      "durationMs": 20316,
+      "passed": true
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "en-390",
+      "durationMs": 16032,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "en-390",
+      "durationMs": 8026,
+      "passed": true
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "en-390",
+      "durationMs": 13037,
+      "passed": true
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "en-390",
+      "durationMs": 15702,
+      "passed": true
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "en-390",
+      "durationMs": 9123,
+      "passed": true
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "en-390",
+      "durationMs": 16203,
+      "passed": true
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "en-390",
+      "durationMs": 7378,
+      "passed": true
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "en-390",
+      "durationMs": 966,
+      "passed": true
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "en-390",
+      "durationMs": 6391,
+      "passed": true
+    },
+    {
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "project": "en-390",
+      "durationMs": 6952,
+      "passed": true
+    },
+    {
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "project": "en-390",
+      "durationMs": 16265,
+      "passed": true
+    },
+    {
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "project": "en-390",
+      "durationMs": 10659,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "en-390",
+      "durationMs": 9119,
+      "passed": true
+    },
+    {
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "project": "en-390",
+      "durationMs": 7055,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 65",
+      "project": "en-390",
+      "durationMs": 7520,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 105",
+      "project": "en-390",
+      "durationMs": 7668,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 256",
+      "project": "en-390",
+      "durationMs": 7011,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 264",
+      "project": "en-390",
+      "durationMs": 6350,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 270",
+      "project": "en-390",
+      "durationMs": 6492,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 1468",
+      "project": "en-390",
+      "durationMs": 6050,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "en-1440",
+      "durationMs": 5431,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "en-1440",
+      "durationMs": 4781,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "en-1440",
+      "durationMs": 4862,
+      "passed": true
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "en-1440",
+      "durationMs": 13687,
+      "passed": true
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "en-1440",
+      "durationMs": 9295,
+      "passed": true
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "en-1440",
+      "durationMs": 9113,
+      "passed": true
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "en-1440",
+      "durationMs": 11270,
+      "passed": true
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "en-1440",
+      "durationMs": 15689,
+      "passed": true
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "en-1440",
+      "durationMs": 10785,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "en-1440",
+      "durationMs": 5920,
+      "passed": true
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "en-1440",
+      "durationMs": 9074,
+      "passed": true
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "en-1440",
+      "durationMs": 8934,
+      "passed": true
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "en-1440",
+      "durationMs": 5475,
+      "passed": true
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "en-1440",
+      "durationMs": 13900,
+      "passed": true
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "en-1440",
+      "durationMs": 3956,
+      "passed": true
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "en-1440",
+      "durationMs": 506,
+      "passed": true
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "en-1440",
+      "durationMs": 3430,
+      "passed": true
+    },
+    {
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "project": "en-1440",
+      "durationMs": 6577,
+      "passed": true
+    },
+    {
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "project": "en-1440",
+      "durationMs": 11482,
+      "passed": true
+    },
+    {
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "project": "en-1440",
+      "durationMs": 6420,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "en-1440",
+      "durationMs": 4488,
+      "passed": true
+    },
+    {
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "project": "en-1440",
+      "durationMs": 4950,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 65",
+      "project": "en-1440",
+      "durationMs": 4661,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 105",
+      "project": "en-1440",
+      "durationMs": 5106,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 256",
+      "project": "en-1440",
+      "durationMs": 4956,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 264",
+      "project": "en-1440",
+      "durationMs": 4789,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 270",
+      "project": "en-1440",
+      "durationMs": 4691,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 1468",
+      "project": "en-1440",
+      "durationMs": 4542,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "ru-390",
+      "durationMs": 4818,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "ru-390",
+      "durationMs": 4158,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-390",
+      "durationMs": 4532,
+      "passed": true
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "ru-390",
+      "durationMs": 12320,
+      "passed": true
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "ru-390",
+      "durationMs": 8629,
+      "passed": true
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "ru-390",
+      "durationMs": 8142,
+      "passed": true
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "ru-390",
+      "durationMs": 10694,
+      "passed": true
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "ru-390",
+      "durationMs": 14658,
+      "passed": true
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "ru-390",
+      "durationMs": 10713,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "ru-390",
+      "durationMs": 5590,
+      "passed": true
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "ru-390",
+      "durationMs": 7761,
+      "passed": true
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "ru-390",
+      "durationMs": 8949,
+      "passed": true
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "ru-390",
+      "durationMs": 4999,
+      "passed": true
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "ru-390",
+      "durationMs": 13122,
+      "passed": true
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "ru-390",
+      "durationMs": 3773,
+      "passed": true
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "ru-390",
+      "durationMs": 474,
+      "passed": true
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "ru-390",
+      "durationMs": 3379,
+      "passed": true
+    },
+    {
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "project": "ru-390",
+      "durationMs": 3918,
+      "passed": true
+    },
+    {
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "project": "ru-390",
+      "durationMs": 7794,
+      "passed": true
+    },
+    {
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "project": "ru-390",
+      "durationMs": 3493,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "ru-390",
+      "durationMs": 4273,
+      "passed": true
+    },
+    {
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "project": "ru-390",
+      "durationMs": 4712,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 65",
+      "project": "ru-390",
+      "durationMs": 4631,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 105",
+      "project": "ru-390",
+      "durationMs": 5250,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 256",
+      "project": "ru-390",
+      "durationMs": 5317,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 264",
+      "project": "ru-390",
+      "durationMs": 4912,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 270",
+      "project": "ru-390",
+      "durationMs": 4744,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 1468",
+      "project": "ru-390",
+      "durationMs": 4615,
+      "passed": true
+    },
+    {
+      "title": "show only significant attainable upgrades",
+      "project": "ru-1440",
+      "durationMs": 4974,
+      "passed": true
+    },
+    {
+      "title": "empty results never suggest farming junk",
+      "project": "ru-1440",
+      "durationMs": 4470,
+      "passed": true
+    },
+    {
+      "title": "progress cancellation and server errors stay usable",
+      "project": "ru-1440",
+      "durationMs": 4810,
+      "passed": true
+    },
+    {
+      "title": "navigation preserves work and restores its completed result",
+      "project": "ru-1440",
+      "durationMs": 12325,
+      "passed": true
+    },
+    {
+      "title": "failed polling can reconnect without deleting or duplicating work",
+      "project": "ru-1440",
+      "durationMs": 8565,
+      "passed": true
+    },
+    {
+      "title": "difficulty and key settings isolate recovery and persist across reload",
+      "project": "ru-1440",
+      "durationMs": 9039,
+      "passed": true
+    },
+    {
+      "title": "only checked equipment slots go to the loot search and recovery",
+      "project": "ru-1440",
+      "durationMs": 11454,
+      "passed": true
+    },
+    {
+      "title": "mixed route, gold limit, advanced settings and recovery",
+      "project": "ru-1440",
+      "durationMs": 21223,
+      "passed": true
+    },
+    {
+      "title": "filter bosses, switch sets locally, go deeper and skip one item",
+      "project": "ru-1440",
+      "durationMs": 11220,
+      "passed": true
+    },
+    {
+      "title": "Vault isolates one possible reward and tank view never reports DPS gain",
+      "project": "ru-1440",
+      "durationMs": 4884,
+      "passed": true
+    },
+    {
+      "title": "last search is explicit after a fresh tab and never repeats POST",
+      "project": "ru-1440",
+      "durationMs": 8889,
+      "passed": true
+    },
+    {
+      "title": "crests, Catalyst, both targets, copy, obtained and named restore",
+      "project": "ru-1440",
+      "durationMs": 17078,
+      "passed": true
+    },
+    {
+      "title": "a stale saved loadout keeps the selected alternative after recomputing",
+      "project": "ru-1440",
+      "durationMs": 11790,
+      "passed": true
+    },
+    {
+      "title": "queue refuses once, admits under the same id and updates the position",
+      "project": "ru-1440",
+      "durationMs": 18914,
+      "passed": true
+    },
+    {
+      "title": "continue with only combinations left and stop when exhausted",
+      "project": "ru-1440",
+      "durationMs": 8095,
+      "passed": true
+    },
+    {
+      "title": "two browsers, conflict, logout and edition isolation",
+      "project": "ru-1440",
+      "durationMs": 1123,
+      "passed": true
+    },
+    {
+      "title": "saved loadouts show localized slot, sources and costs, and suppress incompatible DPS",
+      "project": "ru-1440",
+      "durationMs": 7591,
+      "passed": true
+    },
+    {
+      "title": "weekly reset hides obsolete personal rewards without submitting a new search",
+      "project": "ru-1440",
+      "durationMs": 8375,
+      "passed": true
+    },
+    {
+      "title": "reimport and deletion replace all crest balances without resetting slot choices",
+      "project": "ru-1440",
+      "durationMs": 14726,
+      "passed": true
+    },
+    {
+      "title": "healer routes omit weaker swaps and prefer the safe item in the same slot",
+      "project": "ru-1440",
+      "durationMs": 7503,
+      "passed": true
+    },
+    {
+      "title": "tank fallback keeps the accepted item in both the slot and dungeon priority",
+      "project": "ru-1440",
+      "durationMs": 7250,
+      "passed": true
+    },
+    {
+      "title": "Holy priest shows selected casts and excludes a single-target loss",
+      "project": "ru-1440",
+      "durationMs": 6196,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 65",
+      "project": "ru-1440",
+      "durationMs": 6777,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 105",
+      "project": "ru-1440",
+      "durationMs": 6416,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 256",
+      "project": "ru-1440",
+      "durationMs": 7179,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 264",
+      "project": "ru-1440",
+      "durationMs": 6771,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 270",
+      "project": "ru-1440",
+      "durationMs": 7167,
+      "passed": true
+    },
+    {
+      "title": "mastery reverses a positive baseline for 1468",
+      "project": "ru-1440",
+      "durationMs": 6969,
+      "passed": true
+    },
+    {
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "project": "en-390",
+      "durationMs": 11911,
+      "passed": true
+    },
+    {
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "project": "en-1440",
+      "durationMs": 3929,
+      "passed": true
+    },
+    {
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "project": "ru-390",
+      "durationMs": 3364,
+      "passed": true
+    },
+    {
+      "title": "the browser sends its timezone and the inventory route keeps the export private",
+      "project": "ru-1440",
+      "durationMs": 7808,
+      "passed": true
+    }
+  ]
+}

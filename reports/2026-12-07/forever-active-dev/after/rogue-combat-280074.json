@@ -1,0 +1,86 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "d78a4ee174d194c1bb23bed54fc46c964e3ecf43",
+  "mode": "full",
+  "slots": [
+    13
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 317.9544312737055,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Trinket2",
+        "item": {
+          "id": 280065
+        },
+        "name": "Behemoth Bones",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackmaw-hold",
+            "kind": "dungeon",
+            "zone": "Blackmaw Hold",
+            "zoneId": 16554,
+            "boss": "Blackmaw Behemoth",
+            "npcId": 247207,
+            "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 323.9100058332404,
+    "gain": 5.955574559534909,
+    "gainPerGold": null,
+    "gainStandardError": 0.009483995744707268
+  },
+  "native": {
+    "noIncomingMelee": true,
+    "unmodeledUtilitySpells": [
+      1315849
+    ],
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 323.3185173041618,
+    "dps": 328.785502159179,
+    "gain": 5.4669848550171585,
+    "standardError": 0.009413660099808678,
+    "changes": {
+      "trinket2": 280065
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "trinket2"
+    ]
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackmaw-hold"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

@@ -1,0 +1,28 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "894c576ec7e4bdf54e1cec6631d7635a6db4fd6f",
+  "mode": "full",
+  "slots": [
+    16
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 2.9577456336010868,
+  "bestDps": {
+    "changes": [],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 2.9577456336010868,
+    "gain": 0,
+    "gainPerGold": null,
+    "gainStandardError": 0
+  },
+  "scored": 1,
+  "simulationFights": 750,
+  "locations": [
+    "scholomance"
+  ],
+  "domainExhausted": true
+}

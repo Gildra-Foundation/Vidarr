@@ -1,0 +1,97 @@
+{
+  "equipment": {
+    "observed": "running",
+    "completed": false,
+    "elapsedMs": 120255.529939,
+    "nativeProfiles": 456,
+    "budgetCopper": 100000000,
+    "selectedSlots": [
+      "BACK",
+      "CHEST",
+      "FEET",
+      "FINGER_1",
+      "FINGER_2",
+      "HANDS",
+      "HEAD",
+      "LEGS",
+      "MAIN_HAND",
+      "NECK",
+      "OFF_HAND",
+      "SHOULDER",
+      "TRINKET_1",
+      "TRINKET_2",
+      "WAIST",
+      "WRIST"
+    ],
+    "affinity": "6-7",
+    "commodityArchive": {
+      "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": false,
+      "requests": 0,
+      "pricedIds": 0,
+      "unlistedIds": 0
+    }
+  },
+  "enhanced": {
+    "observed": "running",
+    "completed": false,
+    "elapsedMs": 120197.135259,
+    "nativeProfiles": 555,
+    "budgetCopper": 100000000,
+    "selectedSlots": [
+      "BACK",
+      "CHEST",
+      "FEET",
+      "FINGER_1",
+      "FINGER_2",
+      "HANDS",
+      "HEAD",
+      "LEGS",
+      "MAIN_HAND",
+      "NECK",
+      "OFF_HAND",
+      "SHOULDER",
+      "TRINKET_1",
+      "TRINKET_2",
+      "WAIST",
+      "WRIST"
+    ],
+    "affinity": "6-7",
+    "commodityArchive": {
+      "marketSource": "Thu, 19 Nov 2026 17:23:39 GMT",
+      "commoditySource": "Wed, 18 Nov 2026 21:23:38 GMT",
+      "matched": false,
+      "requests": 0,
+      "pricedIds": 0,
+      "unlistedIds": 0
+    }
+  },
+  "fiveGoldEquipment": {
+    "milliseconds": 8742.125655,
+    "nativeProfiles": 11,
+    "comparison": {
+      "baselineDps": 20222.08300902952,
+      "candidateDps": 20943.064083369594,
+      "deltaDps": 720.981074340074,
+      "deltaPercent": 3.565315571190876,
+      "confidence": 95,
+      "uncertainty": {
+        "marginDps": 83,
+        "marginPercent": 0.4079552310727424,
+        "significant": true
+      }
+    },
+    "equivalentFields": [
+      "comparison",
+      "spentCopper",
+      "bestDpsConfirmed",
+      "bestValueConfirmed",
+      "purchases",
+      "exhaustiveComplete",
+      "combinationCount",
+      "validCombinations"
+    ],
+    "winningLot": 1210360853
+  }
+}

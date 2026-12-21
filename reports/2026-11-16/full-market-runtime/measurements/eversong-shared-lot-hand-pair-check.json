@@ -1,0 +1,35 @@
+{
+  "scope": "Full hand-pair price and quantity comparison. Every affordable receipt (actual purchase IDs, exact price), including nulls, hashed in order; no SimC.",
+  "budget": 100000000,
+  "pairs": 140220,
+  "reports": [
+    {
+      "policy": "control",
+      "seconds": 0.936678342,
+      "joint": 140220,
+      "valid": 129110,
+      "hash": "ed4058f9db026257d54f84341ffd0abd5bf9e1340fd5b729fbc97cac297ee750"
+    },
+    {
+      "policy": "current",
+      "seconds": 0.25400413100000013,
+      "joint": 369,
+      "valid": 129110,
+      "hash": "ed4058f9db026257d54f84341ffd0abd5bf9e1340fd5b729fbc97cac297ee750"
+    },
+    {
+      "policy": "current",
+      "seconds": 0.22124370499999987,
+      "joint": 369,
+      "valid": 129110,
+      "hash": "ed4058f9db026257d54f84341ffd0abd5bf9e1340fd5b729fbc97cac297ee750"
+    },
+    {
+      "policy": "control",
+      "seconds": 0.635539883,
+      "joint": 140220,
+      "valid": 129110,
+      "hash": "ed4058f9db026257d54f84341ffd0abd5bf9e1340fd5b729fbc97cac297ee750"
+    }
+  ]
+}

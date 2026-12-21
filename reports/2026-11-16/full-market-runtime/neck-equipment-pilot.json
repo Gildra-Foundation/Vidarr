@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "elapsedMs": 11651.651893999999,
+  "firstMs": 2555.238214,
+  "battles": 16,
+  "timings": {
+    "/v1/wow/gear/variants": 2008.478452999998,
+    "/healthz": 35.22175099999913,
+    "/v1/wow/rotation/simulations": 7959.998726999995,
+    "/v1/wow/rotation/simulations/batch": 5110.841571999999
+  },
+  "domain": {
+    "affordableLots": 2706,
+    "matchedLots": 38,
+    "itemsTotal": 742,
+    "itemsScanned": 742,
+    "itemsDetailed": 226,
+    "supportedModifierLots": 2702,
+    "unsupportedModifierLots": 0,
+    "variantsPending": 0,
+    "variantsResolved": 15,
+    "variantsRejected": 11,
+    "referenceItemsVerified": 11,
+    "referenceItemsRejected": 9,
+    "catalogItemsMissing": 0,
+    "catalogUnmatchedItemIds": 6,
+    "eligibilityUnverifiedItems": 0,
+    "discoveryComplete": true,
+    "dataComplete": false
+  },
+  "budgetCopper": 1000000,
+  "bestValue": null,
+  "bestDps": null,
+  "scope": "Local application POST and GET; recorded upstream market, catalog and character. One selected slot and 100 gold. No browser, no WAN latency. Cold pilot with CPU contention."
+}

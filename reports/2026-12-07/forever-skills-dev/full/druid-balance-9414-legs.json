@@ -1,0 +1,27 @@
+{
+  "spec": "druid-balance",
+  "id": 9414,
+  "slot": "legs",
+  "item": "6ca8775099fafc940913f2d9aed3d2fd0314f8461ffd78ca4d1528ad6c33a3d0",
+  "trial": "7287341ac2f8bfa68fd2118d47018403102eeb9ff02cbd1d1a22f9489c2c6259",
+  "row": "ed7dfed47e72f6de39d430aab5119921a7dad80d812a0123f028edb26b645f55",
+  "direct": "c3393b78942e0d6dfcd4cd21bb94f152f602028e2dccb0c4219f5565df0d02eb",
+  "restored": "c3393b78942e0d6dfcd4cd21bb94f152f602028e2dccb0c4219f5565df0d02eb",
+  "removed": "c3393b78942e0d6dfcd4cd21bb94f152f602028e2dccb0c4219f5565df0d02eb",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

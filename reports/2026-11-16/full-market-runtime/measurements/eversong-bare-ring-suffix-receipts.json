@@ -1,0 +1,589 @@
+{
+  "commit": "4b292931c",
+  "market": "Eversong · 2026-11-18T21:23:38Z",
+  "frozenCheckpointSHA256": "bdea42070fd0cd233c229db7c236450ad29eb85bf26179115341bec12d27bcad",
+  "scope": "Frozen 16-slot 10000 gold replay. Cardinalities use the admitted pool of 812 physical slot offers. Catalog-unknown lots are not certified as covered. Counts are feasible continuations in the market model, not SimC invocations or a timing estimate.",
+  "budgetCopper": 100000000,
+  "census": {
+    "groupProductBefore": "6329559600",
+    "groupProductAfter": "6238814400",
+    "eligibleBefore": 469934175,
+    "eligibleAfter": 462968050,
+    "removedFeasible": 6966125,
+    "removedPercent": 1.4823618648292625,
+    "ringReceiptsBefore": 9418,
+    "ringReceiptsAfter": 9283,
+    "directWitnesses": 119,
+    "mirrorWitnesses": 16,
+    "positivePriceAndBetterReceipt": true,
+    "nonRingComponentReceiptsIdentical": true
+  },
+  "certificate": "Both singleton bonus programs insert crit, versatility, and the same suffix 13152. Only allocation amounts differ. Require same item, level, equip constraints, context and modifiers, 46 rounded native stats, audited SimC revision, no scaling inputs, no item effects, no gems, sockets, socket bonus, set, crafting or customization. Exact shared-lot procurement and receipt tie-break remain in use.",
+  "nativePairs": {
+    "checked": 8,
+    "identicalDPSAndSEAndEvents": true,
+    "distinctNegativeControls": 8,
+    "seeds": [
+      31459,
+      4862137
+    ],
+    "iterations": [
+      100,
+      750
+    ],
+    "cases": [
+      {
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1679,
+        "n": 100,
+        "seed": 31459,
+        "dps": 167356.23318615367,
+        "se": 523.1248175624542,
+        "events": 420809,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1680,
+        "n": 100,
+        "seed": 31459,
+        "dps": 167356.23318615367,
+        "se": 523.1248175624542,
+        "events": 420809,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1676,
+        "n": 100,
+        "seed": 31459,
+        "dps": 167686.84730622612,
+        "se": 530.7678120187095,
+        "events": 420971,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1679,
+        "n": 100,
+        "seed": 31459,
+        "dps": 169847.0530635062,
+        "se": 613.7027149179323,
+        "events": 426582,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1680,
+        "n": 100,
+        "seed": 31459,
+        "dps": 169847.0530635062,
+        "se": 613.7027149179323,
+        "events": 426582,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1676,
+        "n": 100,
+        "seed": 31459,
+        "dps": 170308.86830140572,
+        "se": 636.019935096097,
+        "events": 427979,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1679,
+        "n": 100,
+        "seed": 31459,
+        "dps": 231101.86389134952,
+        "se": 1167.5654596039456,
+        "events": 548739,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1680,
+        "n": 100,
+        "seed": 31459,
+        "dps": 231101.86389134952,
+        "se": 1167.5654596039456,
+        "events": 548739,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1676,
+        "n": 100,
+        "seed": 31459,
+        "dps": 231286.4587488367,
+        "se": 1003.7269903140458,
+        "events": 541309,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1679,
+        "n": 100,
+        "seed": 31459,
+        "dps": 235309.49689069926,
+        "se": 1048.2850748169699,
+        "events": 549951,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1680,
+        "n": 100,
+        "seed": 31459,
+        "dps": 235309.49689069926,
+        "se": 1048.2850748169699,
+        "events": 549951,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1676,
+        "n": 100,
+        "seed": 31459,
+        "dps": 232648.71311768325,
+        "se": 1233.0627934722045,
+        "events": 548856,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1679,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 167675.0604026204,
+        "se": 222.409529805667,
+        "events": 3159870,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1680,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 167675.0604026204,
+        "se": 222.409529805667,
+        "events": 3159870,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger1",
+        "bonus": 1676,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 167150.01576420522,
+        "se": 216.3335945343023,
+        "events": 3156021,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1679,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170479.54096096408,
+        "se": 225.5476480163591,
+        "events": 3207773,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1680,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170479.54096096408,
+        "se": 225.5476480163591,
+        "events": 3207773,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fury",
+        "slot": "finger2",
+        "bonus": 1676,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 170391.5233921196,
+        "se": 225.1209530982021,
+        "events": 3205259,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1679,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 232293.2719857825,
+        "se": 410.0490582283417,
+        "events": 4099888,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1680,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 232293.2719857825,
+        "se": 410.0490582283417,
+        "events": 4099888,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger1",
+        "bonus": 1676,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 232604.09329880093,
+        "se": 410.29810504923324,
+        "events": 4114963,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1679,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 232404.66343921144,
+        "se": 426.2530557111879,
+        "events": 4120251,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1679,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1680,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 232404.66343921144,
+        "se": 426.2530557111879,
+        "events": 4120251,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1680,source=local,content_tuning=1418"
+      },
+      {
+        "who": "Fire",
+        "slot": "finger2",
+        "bonus": 1676,
+        "n": 750,
+        "seed": 4862137,
+        "dps": 232343.58943501298,
+        "se": 431.86539767310745,
+        "events": 4126595,
+        "encoded": "gildra_candidate,id=21768,bonus_id=1676,source=local,content_tuning=1418"
+      }
+    ]
+  },
+  "finitePairedEndpoints": {
+    "realm": "Eversong",
+    "selectedSlots": [
+      "FINGER_1",
+      "FINGER_2"
+    ],
+    "physicalLots": [
+      1205704671,
+      1205755873,
+      1205563257
+    ],
+    "startingCondition": "same frozen Fury player, two ring slots emptied to exercise a paid winner",
+    "twoCpuCoresPerRun": true,
+    "tests": {
+      "31459": {
+        "arms": {
+          "deployed": {
+            "commit": "3183dbd325",
+            "seconds": 46.997817937,
+            "workersCPU": 57.394921000000004,
+            "gross": "16",
+            "nativeCombatProcesses": 11,
+            "physicalProfiles": 21
+          },
+          "parent": {
+            "commit": "d1f394f05",
+            "seconds": 29.772360299999995,
+            "workersCPU": 42.841667,
+            "gross": "16",
+            "nativeCombatProcesses": 10,
+            "physicalProfiles": 19
+          },
+          "candidate": {
+            "commit": "4b292931c",
+            "seconds": 28.246435752,
+            "workersCPU": 34.307256,
+            "gross": "9",
+            "nativeCombatProcesses": 9,
+            "physicalProfiles": 16
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ],
+              [
+                1205704671,
+                "FINGER_2"
+              ]
+            ],
+            "price": 10626500,
+            "comparison": {
+              "baselineDps": 157544.75483217876,
+              "candidateDps": 165368.0540631519,
+              "deltaDps": 7823.299230973149,
+              "deltaPercent": 4.96576305527071,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 572,
+                "marginPercent": 0.36259425126211586,
+                "significant": true
+              }
+            }
+          },
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ]
+            ],
+            "price": 2000000,
+            "comparison": {
+              "baselineDps": 157544.75483217876,
+              "candidateDps": 164614.6729894561,
+              "deltaDps": 7069.918157277338,
+              "deltaPercent": 4.487561750188649,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 582,
+                "marginPercent": 0.3689820777340957,
+                "significant": true
+              }
+            }
+          }
+        ]
+      },
+      "4862137": {
+        "arms": {
+          "deployed": {
+            "commit": "3183dbd325",
+            "seconds": 34.360389065,
+            "workersCPU": 46.846661999999995,
+            "gross": "16",
+            "nativeCombatProcesses": 11,
+            "physicalProfiles": 21
+          },
+          "parent": {
+            "commit": "d1f394f05",
+            "seconds": 34.66452657,
+            "workersCPU": 46.334341,
+            "gross": "16",
+            "nativeCombatProcesses": 10,
+            "physicalProfiles": 19
+          },
+          "candidate": {
+            "commit": "4b292931c",
+            "seconds": 28.20880374,
+            "workersCPU": 32.652919,
+            "gross": "9",
+            "nativeCombatProcesses": 9,
+            "physicalProfiles": 16
+          }
+        },
+        "winners": [
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ],
+              [
+                1205704671,
+                "FINGER_2"
+              ]
+            ],
+            "price": 10626500,
+            "comparison": {
+              "baselineDps": 157387.24398567207,
+              "candidateDps": 165256.50667546352,
+              "deltaDps": 7869.262689791445,
+              "deltaPercent": 4.999936774105932,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 590,
+                "marginPercent": 0.37466394874210057,
+                "significant": true
+              }
+            }
+          },
+          {
+            "lots": [
+              [
+                1205563257,
+                "FINGER_1"
+              ]
+            ],
+            "price": 2000000,
+            "comparison": {
+              "baselineDps": 157387.24398567207,
+              "candidateDps": 164717.5028032932,
+              "deltaDps": 7330.258817621128,
+              "deltaPercent": 4.657466915354618,
+              "confidence": 95,
+              "uncertainty": {
+                "marginDps": 583,
+                "marginPercent": 0.37014717744824,
+                "significant": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "fullMarketDeadlines": {
+    "equipment": {
+      "statusAt180Seconds": "running",
+      "seconds": 180.088450486,
+      "progress": {
+        "phase": "simulating",
+        "completed": 51,
+        "total": 397
+      },
+      "logicalComparisonsInProgressWindow": 56,
+      "firstAssembly": {
+        "seconds": 137.045181752,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "simulating",
+        "battles": 54,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6238814400",
+        "checked": 1
+      },
+      "catalogCoverageAtLimit": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      }
+    },
+    "enhanced": {
+      "statusAt180Seconds": "running",
+      "seconds": 180.06107758699997,
+      "progress": {
+        "phase": "enhancements",
+        "completed": 0,
+        "total": 0
+      },
+      "logicalComparisonsInProgressWindow": 65,
+      "firstAssembly": {
+        "seconds": 32.895348415,
+        "status": "running",
+        "kind": "assembly",
+        "phase": "enhancements",
+        "battles": 5,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "matchedLots": 493,
+        "discoveryComplete": true,
+        "fullSetAssignments": "6238814400",
+        "checked": 1
+      },
+      "catalogCoverageAtLimit": {
+        "affordableLots": 14970,
+        "matchedLots": 493,
+        "itemsTotal": 4729,
+        "itemsScanned": 4729,
+        "itemsDetailed": 4707,
+        "supportedModifierLots": 14596,
+        "unsupportedModifierLots": 0,
+        "variantsPending": 0,
+        "variantsResolved": 287,
+        "variantsRejected": 1909,
+        "referenceItemsVerified": 178,
+        "referenceItemsRejected": 1177,
+        "catalogItemsMissing": 0,
+        "catalogUnmatchedItemIds": 22,
+        "eligibilityUnverifiedItems": 17,
+        "discoveryComplete": false,
+        "dataComplete": false
+      }
+    }
+  },
+  "acceptanceAchieved": false,
+  "reproducibility": {
+    "artifacts": "outputs/full-market-runtime/private-replay/requested-slot-product/bare-ring-totals.qbpnVR",
+    "sourceFiles": [
+      "inventory.mjs",
+      "count.py",
+      "verify.py",
+      "native.py",
+      "finite.sh",
+      "full.sh"
+    ]
+  },
+  "nextCandidateResearchOnly": {
+    "itemId": 258910,
+    "lotIds": [
+      1208562878,
+      1208968175
+    ],
+    "testedOrderedBonuses": [
+      [
+        13668,
+        13900
+      ],
+      [
+        13668,
+        13729
+      ]
+    ],
+    "matchedPhysicalPairs": 8,
+    "negativeControlsWithDifferentDPS": 8,
+    "candidateFeasibleContinuations": 3519630,
+    "enabled": false,
+    "required": "Separate native scaling proof, exact receipt oracle, old cursor compatibility, endpoint comparisons."
+  }
+}

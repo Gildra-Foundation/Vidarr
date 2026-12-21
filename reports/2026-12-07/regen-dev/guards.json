@@ -1,0 +1,50 @@
+[
+  {
+    "field": "seed",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "iterations",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "duration",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "companion",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "race",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "slot",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "spec",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "item",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "effect",
+    "reason": "Unverified health regeneration trial"
+  },
+  {
+    "field": "stats",
+    "reason": "Health control mismatch"
+  },
+  {
+    "field": "samples",
+    "reason": "Health control mismatch"
+  },
+  {
+    "field": "score",
+    "reason": "Health control mismatch"
+  }
+]

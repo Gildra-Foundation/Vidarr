@@ -1,0 +1,176 @@
+{
+  "revision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "catalog": "52fb54e020eccc2d2e5cab6fdba77bdd044501bb393be03c984e1c8ddb71b7f3",
+  "samples": 750,
+  "rows": [
+    {
+      "spec": "hunter-marksmanship",
+      "id": 13408,
+      "slot": 14,
+      "clear": false,
+      "request": "32a2aaa747e6c24ee86c0f93447fcce8f0108de90c492bb3625249ba23c7cba7",
+      "full": "a72fb6cd64ac35d6fb2cd82e3dc23eaeefb1f75af823fd02bce7b7c487ceea56",
+      "plain": "a72fb6cd64ac35d6fb2cd82e3dc23eaeefb1f75af823fd02bce7b7c487ceea56",
+      "mean": 908.0651901174784,
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "hunter-marksmanship",
+      "id": 14576,
+      "slot": 14,
+      "clear": false,
+      "request": "7ffacd3ebcad20db9ea5668f3d3e87532180dca4f8a3ed27f8162ba9d403bf69",
+      "full": "a72fb6cd64ac35d6fb2cd82e3dc23eaeefb1f75af823fd02bce7b7c487ceea56",
+      "plain": "a72fb6cd64ac35d6fb2cd82e3dc23eaeefb1f75af823fd02bce7b7c487ceea56",
+      "mean": 908.0651901174784,
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "mage-fire",
+      "id": 14576,
+      "slot": 14,
+      "clear": false,
+      "request": "2d2530b25fb33821e7fa86cdef690d09eaa7ce67933939c0b2a0d621ba28082c",
+      "full": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+      "plain": "3cae97a67fa55442d5ffa3fbe7b7ba17d418ab3f6ab9a2940999087db0f449e6",
+      "mean": 486.60633012901343,
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 13408,
+      "slot": 14,
+      "clear": false,
+      "request": "9af4fa589f6fd2c8bc11c0222b16ef16bbc86435fc06c948e173842f9bbb4a4e",
+      "full": "813d995caa70e828a73ed1efc7666f17de98d275846d58d42d62ab2abe8918df",
+      "plain": "3720c8ae584bd659f87066e6da39307d95bc24529556c48d9e2c74e640939887",
+      "mean": 720.7244994065945,
+      "dpsPerUnit": 5.856555127828191,
+      "standardError": 0.2645594323098847,
+      "identicalFights": 0
+    },
+    {
+      "spec": "paladin-retribution",
+      "id": 14576,
+      "slot": 14,
+      "clear": false,
+      "request": "b53c0aba6f8dc5adec577cceb4ca0eb8d3ff6c7385b2e91943fd9a3ebae54c2c",
+      "full": "3badca54ee372c837b112abeac893fc42c84d48eff940b93e449829c3afa121a",
+      "plain": "4ab34792c6ed9d593d62d5f1cb55de07c08e35b03e68b54c0676b6c4d6d598da",
+      "mean": 756.6161321875766,
+      "dpsPerUnit": 5.113525393009829,
+      "standardError": 0.264312026588988,
+      "identicalFights": 0
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 13408,
+      "slot": 14,
+      "clear": false,
+      "request": "817b95715af7f6fbeb3cd979d78bbebb417ae9224988f3fe7b7d51fc1134ce33",
+      "full": "b626847ece6d0bd132d9e8959dfc256351f48b656aace504766b2dd94ed5771d",
+      "plain": "451970532521c83653b9ad90193a425d0e1944716eb9c1d2fa7f1620c7f09733",
+      "mean": 320.2033363871355,
+      "dpsPerUnit": 4.404087247837298,
+      "standardError": 0.05928564436794518,
+      "identicalFights": 0
+    },
+    {
+      "spec": "rogue-combat",
+      "id": 14576,
+      "slot": 14,
+      "clear": false,
+      "request": "22307f0579472b1afc3043e2892dc4a077acc9b654fdeb89571bd744f51940c8",
+      "full": "6d08c97713ae4f9f410e87d2eb183007247308806ce915f5de6ed0ce09018557",
+      "plain": "9b178fdf9474c91f1b946e602472b031b7e4754cb577751baefa6dad4a0bb986",
+      "mean": 345.1820831712944,
+      "dpsPerUnit": 4.3683485739680705,
+      "standardError": 0.05208524365179235,
+      "identicalFights": 0
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 13408,
+      "slot": 14,
+      "clear": false,
+      "request": "ed3e508336140b55fa482fced2a3f560b8fe630d7a549ed09ce778ef8f20e92d",
+      "full": "89a139ee75f2c5df43ae92abfe30f0a33e902161c22c6db245e4790d26b4904a",
+      "plain": "89a139ee75f2c5df43ae92abfe30f0a33e902161c22c6db245e4790d26b4904a",
+      "mean": 747.7570891915638,
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warlock-destruction",
+      "id": 14576,
+      "slot": 14,
+      "clear": false,
+      "request": "24cd04980490437ae19fac584f2c1550fc6f06081dbb0818cde060b7f0c7c1a2",
+      "full": "3cd11db93f17de6b7ccc5d22b21adb10fb5b8044c065750884c4a250c0d32234",
+      "plain": "3cd11db93f17de6b7ccc5d22b21adb10fb5b8044c065750884c4a250c0d32234",
+      "mean": 785.3245794914766,
+      "dpsPerUnit": 0.0,
+      "standardError": 0.0,
+      "identicalFights": 750
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 13408,
+      "slot": 14,
+      "clear": false,
+      "request": "a09068a76be0fb24d034873e06add0d015b14686819886375c8e2f14cd8ad068",
+      "full": "2e40a3a51e4633efeb084a6d3fa8f0047ab4b28f626f17c6536c67aaf344eed7",
+      "plain": "8bae632b79f695d55c51e540641f8cc672fca9b6ef3692b87e03627a8b2c2385",
+      "mean": 379.4755518672238,
+      "dpsPerUnit": 3.880662741138584,
+      "standardError": 0.06473003743765439,
+      "identicalFights": 1
+    },
+    {
+      "spec": "warrior-fury",
+      "id": 14576,
+      "slot": 14,
+      "clear": false,
+      "request": "ce5b559c67ebb4f69cdbb54cad4d5cf1562621b73d056b8f6ca8f860b2a46bdb",
+      "full": "199eb412f25c0118fd4c8a90b1698f2cacf4a6cbebb64bef6f51faa4fcdd7763",
+      "plain": "5cfaf2ae847979a33a645e35138d9f153f81a32cf8e554d30e49f44371dd5ce3",
+      "mean": 393.47948664336695,
+      "dpsPerUnit": 3.965216389125311,
+      "standardError": 0.06443184335038293,
+      "identicalFights": 0
+    }
+  ],
+  "swaps": [
+    {
+      "old": 14576,
+      "base": "6d08c97713ae4f9f410e87d2eb183007247308806ce915f5de6ed0ce09018557",
+      "trial": "2eb2cd61f4783df0fe5908239f0718b4c2f7ceb6b0c19e9470f140e710ee3158",
+      "dpsPerUnit": 6.871830989994372,
+      "standardError": 0.4361428086026914,
+      "identicalFights": 0
+    },
+    {
+      "old": 13408,
+      "base": "b626847ece6d0bd132d9e8959dfc256351f48b656aace504766b2dd94ed5771d",
+      "trial": "2eb2cd61f4783df0fe5908239f0718b4c2f7ceb6b0c19e9470f140e710ee3158",
+      "dpsPerUnit": 31.85057777415322,
+      "standardError": 0.4590150123963817,
+      "identicalFights": 0
+    },
+    {
+      "old": 0,
+      "base": "8e576cd96bd963a8e80bf9f6b7561d93f608cc4fe1d483b18d98a095dcd8dd5b",
+      "trial": "2eb2cd61f4783df0fe5908239f0718b4c2f7ceb6b0c19e9470f140e710ee3158",
+      "dpsPerUnit": 151.83558206821672,
+      "standardError": 0.5411732599984024,
+      "identicalFights": 0
+    }
+  ]
+}

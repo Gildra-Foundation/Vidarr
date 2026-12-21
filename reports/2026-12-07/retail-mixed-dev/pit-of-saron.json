@@ -1,0 +1,39 @@
+{
+  "calibration": false,
+  "client": "12.0.5",
+  "encounters": [
+    {
+      "amount": 5895305,
+      "durationMs": 191343,
+      "encounter": 1999,
+      "hits": 118,
+      "magic": 2465116,
+      "physical": 3430189,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 2116710,
+      "durationMs": 118298,
+      "encounter": 2001,
+      "hits": 42,
+      "magic": 790172,
+      "physical": 1326538,
+      "specs": [
+        581
+      ]
+    },
+    {
+      "amount": 5505755,
+      "durationMs": 170041,
+      "encounter": 2000,
+      "hits": 165,
+      "magic": 1537705,
+      "physical": 3968050,
+      "specs": [
+        581
+      ]
+    }
+  ]
+}

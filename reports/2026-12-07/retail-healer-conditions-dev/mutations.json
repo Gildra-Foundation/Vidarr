@@ -1,0 +1,144 @@
+[
+  {
+    "document": 1,
+    "field": [
+      "version"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "counts",
+      "listed"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "counts",
+      "baseline"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "spec"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "itemId"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "slotType"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "firstInSlot"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "listed"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "decision",
+      "eligible"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 1,
+    "field": [
+      "rows",
+      0,
+      "decision",
+      "baseline"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 2,
+    "field": [
+      "profiles",
+      0,
+      "rows",
+      0,
+      "currentItemId"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 2,
+    "field": [
+      "profiles",
+      0,
+      "rows",
+      0,
+      "roleGain",
+      "mastery"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 3,
+    "field": [
+      "rows",
+      0,
+      "change"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 3,
+    "field": [
+      "rows",
+      0,
+      "model",
+      "percent"
+    ],
+    "rejected": true
+  },
+  {
+    "document": 0,
+    "field": [
+      0,
+      "measured",
+      0,
+      "roleGain",
+      "model",
+      "spell"
+    ],
+    "rejected": true
+  }
+]

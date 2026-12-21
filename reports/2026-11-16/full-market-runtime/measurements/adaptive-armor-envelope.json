@@ -1,0 +1,35 @@
+{
+  "scope": "research hypothesis; pointwise monotonicity is unproven",
+  "keys": 6481,
+  "observations": 615,
+  "nativeProbes": 1,
+  "unresolved": 0,
+  "nodes": [
+    {
+      "low": [
+        0,
+        0
+      ],
+      "high": [
+        88,
+        98
+      ],
+      "extra": [
+        82,
+        10,
+        91,
+        99,
+        101,
+        243
+      ],
+      "keys": 6481,
+      "members": 1099308672,
+      "envelope": 107961.65551522498,
+      "threshold": 110202.35561970134,
+      "nominalSkip": true,
+      "knownRuns": 615,
+      "knownMax": 100573.07550629905,
+      "sampleOvershoot": -7388.580008925928
+    }
+  ]
+}

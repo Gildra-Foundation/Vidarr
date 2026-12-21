@@ -1,0 +1,142 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "604d3d6595367fec8f2c4763d1a6faa69c569249",
+  "mode": "full",
+  "slots": [
+    14,
+    15
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 318.71111726462,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "MainHand",
+        "item": {
+          "id": 12940
+        },
+        "name": "Dal'Rend's Sacred Charge",
+        "oldItem": {
+          "id": 5191
+        },
+        "oldName": "Cruel Barb",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      },
+      {
+        "slot": "OffHand",
+        "item": {
+          "id": 12590
+        },
+        "name": "Felstriker",
+        "oldItem": {
+          "id": 5192
+        },
+        "oldName": "Thief's Blade",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-spire",
+            "kind": "dungeon",
+            "zone": "Blackrock Spire",
+            "zoneId": 1583,
+            "boss": "Warchief Rend Blackhand",
+            "npcId": 10429,
+            "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 399.6004274124738,
+    "gain": 80.88931014785379,
+    "gainPerGold": null,
+    "gainStandardError": 0.9046155342901727
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 80,
+  "simulationFights": 60000,
+  "locations": [
+    "blackrock-spire"
+  ],
+  "domainExhausted": true,
+  "visited": 154,
+  "domainSize": "154",
+  "quickComparison": {
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "MainHand",
+          "item": {
+            "id": 12590
+          },
+          "name": "Felstriker",
+          "oldItem": {
+            "id": 5191
+          },
+          "oldName": "Cruel Barb",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Warchief Rend Blackhand",
+              "npcId": 10429,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        },
+        {
+          "slot": "OffHand",
+          "item": {
+            "id": 12939
+          },
+          "name": "Dal'Rend's Tribal Guardian",
+          "oldItem": {
+            "id": 5192
+          },
+          "oldName": "Thief's Blade",
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-spire",
+              "kind": "dungeon",
+              "zone": "Blackrock Spire",
+              "zoneId": 1583,
+              "boss": "Warchief Rend Blackhand",
+              "npcId": 10429,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-spire"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 382.11987544672104,
+      "gain": 63.40875818210105,
+      "gainPerGold": null,
+      "gainStandardError": 1.0713059030545897
+    },
+    "bestValue": null,
+    "scored": 4
+  }
+}

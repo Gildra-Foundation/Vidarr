@@ -1,0 +1,50 @@
+[
+  {
+    "spec": "Mage_Fire",
+    "seed": 31459,
+    "requested": 3,
+    "neutralMatchesFull": true,
+    "exact": 3,
+    "usesDefaultSeed": true
+  },
+  {
+    "spec": "Mage_Fire",
+    "seed": 4862137,
+    "requested": 3,
+    "neutralMatchesFull": true,
+    "exact": 0,
+    "usesDefaultSeed": true
+  },
+  {
+    "spec": "Monk_Windwalker",
+    "seed": 31459,
+    "requested": 3,
+    "neutralMatchesFull": true,
+    "exact": 3,
+    "usesDefaultSeed": true
+  },
+  {
+    "spec": "Monk_Windwalker",
+    "seed": 4862137,
+    "requested": 3,
+    "neutralMatchesFull": true,
+    "exact": 0,
+    "usesDefaultSeed": true
+  },
+  {
+    "spec": "Death_Knight_Frost",
+    "seed": 31459,
+    "requested": 3,
+    "neutralMatchesFull": true,
+    "exact": 3,
+    "usesDefaultSeed": true
+  },
+  {
+    "spec": "Death_Knight_Frost",
+    "seed": 4862137,
+    "requested": 3,
+    "neutralMatchesFull": true,
+    "exact": 0,
+    "usesDefaultSeed": true
+  }
+]

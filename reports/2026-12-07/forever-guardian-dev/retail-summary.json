@@ -1,0 +1,251 @@
+{
+  "public": {
+    "at": "2026-12-09T15:42:48.303Z",
+    "settings": {
+      "dungeonDifficulty": "normal",
+      "raidDifficulty": "raid-finder"
+    },
+    "coverage": {
+      "moreSets": true,
+      "checkedSets": 16,
+      "executions": 33,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 0,
+      "weighted": 4,
+      "instancesChecked": 9,
+      "lootItemsChecked": 241,
+      "exactVariants": 9,
+      "simulations": 33,
+      "sets": 16,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "baseline": 20123.453199082265,
+    "dps": 22344.84108804396,
+    "costCopper": 0,
+    "slots": [
+      "TRINKET_1",
+      "HANDS",
+      "HEAD",
+      "TRINKET_2",
+      "OFF_HAND",
+      "MAIN_HAND"
+    ],
+    "enhancements": null
+  },
+  "mixed": {
+    "at": "2026-12-09T15:44:37.980Z",
+    "settings": {
+      "objective": "dps",
+      "sources": "combined",
+      "enhancementMode": "enhanced",
+      "budgetGold": 250000,
+      "selectedSlots": [
+        "NECK",
+        "CHEST",
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "dungeonDifficulty": "mythic-plus",
+      "raidDifficulty": "raid-finder",
+      "mythicKeyLevel": 7
+    },
+    "coverage": {
+      "moreSets": true,
+      "checkedSets": 16,
+      "executions": 99,
+      "cacheHits": 1,
+      "moreMarket": true,
+      "enhancedSets": 4,
+      "remaining": 42,
+      "weighted": 23,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 18,
+      "simulations": 100,
+      "sets": 16,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "baseline": 20233.20367992942,
+    "dps": 27893.72289261288,
+    "costCopper": 2491500,
+    "slots": [
+      "CHEST",
+      "FINGER_1",
+      "NECK",
+      "FINGER_2"
+    ],
+    "enhancements": "applied"
+  },
+  "full": {
+    "at": "2026-12-09T15:48:10.829Z",
+    "settings": {
+      "mode": "full",
+      "objective": "dps",
+      "enhancementMode": "enhanced",
+      "budgetGold": 100000,
+      "selectedSlots": [
+        "CHEST",
+        "HANDS",
+        "LEGS"
+      ],
+      "dungeonDifficulty": "normal",
+      "raidDifficulty": "normal"
+    },
+    "coverage": {
+      "moreSets": true,
+      "checkedSets": 64,
+      "executions": 152,
+      "cacheHits": 10,
+      "moreMarket": false,
+      "enhancedSets": 6,
+      "remaining": 0,
+      "weighted": 0,
+      "instancesChecked": 11,
+      "lootItemsChecked": 372,
+      "exactVariants": 18,
+      "simulations": 162,
+      "sets": 64,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "baseline": 20129.761783824317,
+    "dps": 31268.609070430488,
+    "costCopper": 3482900,
+    "slots": [
+      "HANDS",
+      "CHEST",
+      "LEGS"
+    ],
+    "enhancements": "applied"
+  },
+  "aoe": {
+    "at": "2026-12-09T15:48:59.022Z",
+    "settings": {
+      "scenario": "aoe",
+      "dungeonDifficulty": "heroic",
+      "raidDifficulty": "heroic"
+    },
+    "coverage": {
+      "moreSets": true,
+      "checkedSets": 16,
+      "executions": 52,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 96,
+      "weighted": 45,
+      "instancesChecked": 11,
+      "lootItemsChecked": 372,
+      "exactVariants": 89,
+      "simulations": 52,
+      "sets": 16,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "baseline": 41390.86593497193,
+    "dps": 87626.20276611033,
+    "costCopper": 0,
+    "slots": [
+      "TRINKET_2",
+      "CHEST",
+      "LEGS"
+    ],
+    "enhancements": null
+  },
+  "execute": {
+    "at": "2026-12-09T15:49:50.692Z",
+    "settings": {
+      "scenario": "execute",
+      "objective": "dps",
+      "dungeonDifficulty": "mythic",
+      "raidDifficulty": "mythic"
+    },
+    "coverage": {
+      "moreSets": true,
+      "checkedSets": 16,
+      "executions": 55,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 96,
+      "weighted": 45,
+      "instancesChecked": 11,
+      "lootItemsChecked": 372,
+      "exactVariants": 89,
+      "simulations": 55,
+      "sets": 16,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "baseline": 21707.111496067657,
+    "dps": 85571.00697109911,
+    "costCopper": 0,
+    "slots": [
+      "TRINKET_2",
+      "CHEST",
+      "MAIN_HAND",
+      "OFF_HAND",
+      "LEGS",
+      "TRINKET_1",
+      "HEAD",
+      "FEET",
+      "SHOULDER",
+      "HANDS",
+      "WAIST",
+      "WRIST",
+      "BACK",
+      "FINGER_1",
+      "NECK",
+      "FINGER_2"
+    ],
+    "enhancements": null
+  },
+  "key10": {
+    "at": "2026-12-09T15:50:27.168Z",
+    "settings": {
+      "objective": "dps",
+      "dungeonDifficulty": "mythic-plus",
+      "raidDifficulty": "heroic",
+      "mythicKeyLevel": 10
+    },
+    "coverage": {
+      "moreSets": true,
+      "checkedSets": 16,
+      "executions": 52,
+      "cacheHits": 0,
+      "moreMarket": false,
+      "remaining": 76,
+      "weighted": 42,
+      "instancesChecked": 10,
+      "lootItemsChecked": 340,
+      "exactVariants": 75,
+      "simulations": 52,
+      "sets": 16,
+      "searchLimited": true,
+      "unsupportedSources": []
+    },
+    "baseline": 20233.20367992942,
+    "dps": 87366.76586369555,
+    "costCopper": 0,
+    "slots": [
+      "TRINKET_1",
+      "MAIN_HAND",
+      "OFF_HAND",
+      "CHEST",
+      "HEAD",
+      "LEGS",
+      "FEET",
+      "HANDS",
+      "SHOULDER",
+      "WAIST",
+      "TRINKET_2",
+      "WRIST",
+      "BACK",
+      "FINGER_1",
+      "NECK",
+      "FINGER_2"
+    ],
+    "enhancements": null
+  }
+}

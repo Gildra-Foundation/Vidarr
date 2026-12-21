@@ -1,0 +1,67 @@
+Ran 183 tests in 13.285s
+OK
+Ran 8 tests in 0.011s
+OK
+TEST scripts/test-farm-archive.mjs
+TEST scripts/test-farm-burst.mjs
+TEST scripts/test-farm-depth.mjs
+TEST scripts/test-farm-dps-format.mjs
+TEST scripts/test-farm-drops.mjs
+TEST scripts/test-farm-editions.mjs
+TEST scripts/test-farm-effects.mjs
+TEST scripts/test-farm-frequency.mjs
+TEST scripts/test-farm-healing.mjs
+TEST scripts/test-farm-import.mjs
+TEST scripts/test-farm-library.mjs
+TEST scripts/test-farm-load.mjs
+TEST scripts/test-farm-measurements.mjs
+TEST scripts/test-farm-next.mjs
+TEST scripts/test-farm-npc.mjs
+TEST scripts/test-farm-owned-ranking.mjs
+TEST scripts/test-farm-picker-media.mjs
+TEST scripts/test-farm-progress.mjs
+TEST scripts/test-farm-queue.mjs
+TEST scripts/test-farm-routes.mjs
+TEST scripts/test-farm-season.mjs
+TEST scripts/test-farm-storage.mjs
+TEST scripts/test-farm-tank.mjs
+PASS reject incompatible duration, sample count, profile, engine and tank measurements
+PASS route excludes incomplete tank comparisons, deaths and adverse results in any encounter
+PASS tank alternatives, three baselines, slot order, fallback, cancellation and no stale trials
+TEST scripts/test-farm-tier.mjs
+TEST scripts/test-gear-farm-api.mjs
+TEST scripts/test-gear-farm-coverage.mjs
+TEST scripts/test-gear-farm-recovery.mjs
+TEST scripts/test-gear-farm-reward-generation.mjs
+TEST scripts/test-gear-farm-settings.mjs
+TEST scripts/test-gear-farm-upgrades.mjs
+TEST scripts/test-gear-farm.mjs
+# tests 130
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+  8 passed (32.4s)
+dev.log:PASS 268 28 [ 251153 ]
+dev.log:PASS 581 35 []
+confirmed.log:PASS 268 28 [ 251153 ]
+confirmed.log:PASS 581 35 []
+confirmed.log:PASS
+ok  	github.com/Gildra-Foundation/Gildra/backend/internal/rotationlab	0.478s
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+{
+  "268": {
+    "WRIST": 251135,
+    "FEET": 251153
+  },
+  "581": {
+    "WRIST": 251135
+  }
+}
+PASS 268 short probes excluded, wrist confirmed, magic regression detected
+PASS 581 short probes excluded, wrist confirmed, magic regression detected
+PASS 17 legacy comparisons without mixed damage excluded

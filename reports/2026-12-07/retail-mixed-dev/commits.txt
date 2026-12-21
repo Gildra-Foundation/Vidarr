@@ -1,0 +1,17 @@
+0fdc7629c Player Build an isolated WoWSims scorer with fresh IDs for 19 passive utility controls
+55071c556 Player Verify utility-item DPS against stripped WoWSims controls and restrict ForeverSims to 122 measured swaps
+834db3251 Player Replay seven DEV searches including a changed encounter and check localized effect warnings
+a02a3c96a Player Exercise simultaneous melee and magic damage in the independent Retail tank replay
+1e9edfcc8 Player Reconcile Retail tank damage by actual school across advanced combat logs
+ada82d453 Player Check seven Forever DEV searches and reject 24 mutations of passive effect evidence
+59c860acf Player Resample Retail tank swaps across five deterministic streams per attack profile
+11644a24f Player Simulate concurrent attacks and reconcile both damage sources with tank and Stagger totals
+0d4d04f93 Player Allow five reproducible sampling streams only for mixed tank simulations
+d00e6f51f Player Require five verified mixed streams alongside melee and magic before routing a tank upgrade
+44060dbbb Player Exercise the pooled Brewmaster comparison in both locales and viewport sizes
+4267d3034 Player Reject all seventeen archived two-profile tank results in current routes
+ff9a28a9e Player Mark nonqualifying tank comparisons outside the route and mute their apparent gain
+8aff25b8a Player Always confirm Retail tank routes at finalist precision and reject unsafe saved probes
+b52587ba5 Player Independently enumerate all Retail tank choices and verify pooled damage against the service
+83e2d0c1c Player Replay short Retail measurements that hid magic damage on both tanks
+9bb3c9525 Player Check twelve corrupted tank reports and document the three-profile DEV replay

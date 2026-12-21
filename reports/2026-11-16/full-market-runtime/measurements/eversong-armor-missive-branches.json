@@ -1,0 +1,255 @@
+{
+  "market": "Frozen EU Eversong, 10,000 gold, 16 selected slots",
+  "sourceDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/armor-missive.TUoOogY6",
+  "candidate": "a91c4d19bde220ae1b276ff3ae792d60766bab68",
+  "predecessor": "04780e39a",
+  "nativeChecks": {
+    "actors": [
+      "archived Fury Warrior",
+      "MID2 Retribution Paladin"
+    ],
+    "profiles": 108,
+    "seeds": [
+      31459,
+      91703,
+      4862137,
+      19791119
+    ],
+    "positivePairContexts": 52,
+    "noMissiveNegativeControls": 2,
+    "compared": [
+      "all 46 applied slot stats",
+      "combat event count",
+      "full fixed-seed fight DPS vector digest",
+      "unrounded DPS and standard error"
+    ],
+    "nativeOutputSha256": "f61119447261c09b3002ec7173206368888788d1296a18d3b0a5bc17b8a13a95"
+  },
+  "inventory": {
+    "options": 3463,
+    "all16": [
+      "BACK",
+      "CHEST",
+      "FEET",
+      "FINGER_1",
+      "FINGER_2",
+      "HANDS",
+      "HEAD",
+      "LEGS",
+      "MAIN_HAND",
+      "NECK",
+      "OFF_HAND",
+      "SHOULDER",
+      "TRINKET_1",
+      "TRINKET_2",
+      "WAIST",
+      "WRIST"
+    ],
+    "priorRadices": [
+      50,
+      92,
+      63,
+      137,
+      137,
+      58,
+      53,
+      55,
+      381,
+      98,
+      370,
+      50,
+      27,
+      27,
+      57,
+      74
+    ],
+    "newRadices": [
+      49,
+      90,
+      61,
+      137,
+      137,
+      57,
+      51,
+      55,
+      381,
+      98,
+      370,
+      49,
+      27,
+      27,
+      56,
+      73
+    ],
+    "groupProduct": {
+      "prior": "1953273021239703933629244000000",
+      "after": "1628562952422590986509872472000"
+    },
+    "singles": {
+      "before": 1827,
+      "after": 1815
+    },
+    "nineSlotProduct": {
+      "lots": 18,
+      "theoretical": "19683",
+      "affordableLegal": 6723,
+      "originalScores": 6723,
+      "newScores": 377,
+      "publicRanks": 6723
+    }
+  },
+  "ordinaryGroupPartition": {
+    "split": [],
+    "merges": 11
+  },
+  "smallHttpMarkets": {
+    "equipment": {
+      "auctionLots": 4,
+      "slots": [
+        "BACK",
+        "CHEST"
+      ],
+      "receiptAndBothObjectivesIdentical": true,
+      "allPriceRowsAndItemCardsIdentical": true,
+      "differences": [
+        "combinationCount",
+        "combinationsChecked",
+        "searchId",
+        "simulations",
+        "updatedSearch.searchId",
+        "validCombinations"
+      ],
+      "battlesBeforeAfter": [
+        15,
+        8
+      ],
+      "visitedBeforeAfter": [
+        9,
+        4
+      ],
+      "observationSeconds": [
+        26.318,
+        56.191
+      ],
+      "timingNote": "Shared host with simultaneous diagnostic jobs. Battle counts and full results are comparable. Wall times are not an isolated speed benchmark.",
+      "reports": [
+        "110097ee3faba638f25304da4e9cb6346d27e51c9e4f10b742a9a61a1eea7d3d",
+        "28d0ffc9522d8f8274c2ab12c9dde4424996062c8f1a0aeb44c2b732875a7dd4"
+      ],
+      "sequentialSameCpuPairSeconds": [
+        20.274,
+        12.659
+      ],
+      "sequentialSampleCountPerArm": 1
+    },
+    "enhanced": {
+      "auctionLots": 4,
+      "slots": [
+        "BACK",
+        "CHEST"
+      ],
+      "receiptAndBothObjectivesIdentical": true,
+      "allPriceRowsAndItemCardsIdentical": true,
+      "differences": [
+        "searchId",
+        "simulations",
+        "updatedSearch.searchId"
+      ],
+      "battlesBeforeAfter": [
+        24,
+        12
+      ],
+      "visitedBeforeAfter": [
+        9,
+        9
+      ],
+      "observationSeconds": [
+        142.082,
+        47.363
+      ],
+      "timingNote": "Shared host with simultaneous diagnostic jobs. Battle counts and full results are comparable. Wall times are not an isolated speed benchmark.",
+      "reports": [
+        "c4fd694fddac0bddb42992de35e91491a7a83df8d9173aa310f7c1a80e23e294",
+        "0a00ca8246f7d08f4ebccf575c7047a199043e80d8db0da2e5a4975ffc76037d"
+      ],
+      "sequentialSameCpuPairSeconds": [
+        32.427,
+        17.207
+      ],
+      "sequentialSampleCountPerArm": 1
+    }
+  },
+  "nineSlotCheapestLegalWitnesses": {
+    "legalOriginal": 6723,
+    "physicalKeys": 377,
+    "groupAssignments": 512,
+    "overBudget": 135,
+    "badWear": 0,
+    "accepted": 377,
+    "matchedMinimumPriceAndExactBestReceipt": 377,
+    "slots": [
+      "CHEST",
+      "FEET",
+      "HANDS",
+      "HEAD",
+      "LEGS",
+      "SHOULDER",
+      "WAIST",
+      "WRIST",
+      "BACK"
+    ]
+  },
+  "fullAuctionSoloCardDomain": {
+    "previous": {
+      "effectGroups": 1713,
+      "dominated": 20,
+      "illegal": 0,
+      "legalGroups": 1693,
+      "distinctPhysicalFinalistInputsExcludingBaseline": 1693,
+      "perSlot": {
+        "BACK": 49,
+        "CHEST": 73,
+        "FEET": 62,
+        "FINGER_1": 136,
+        "FINGER_2": 136,
+        "HANDS": 56,
+        "HEAD": 52,
+        "LEGS": 54,
+        "MAIN_HAND": 380,
+        "NECK": 97,
+        "OFF_HAND": 369,
+        "SHOULDER": 49,
+        "TRINKET_1": 26,
+        "TRINKET_2": 26,
+        "WAIST": 55,
+        "WRIST": 73
+      }
+    },
+    "current": {
+      "effectGroups": 1702,
+      "dominated": 20,
+      "illegal": 0,
+      "legalGroups": 1682,
+      "distinctPhysicalFinalistInputsExcludingBaseline": 1682,
+      "perSlot": {
+        "BACK": 48,
+        "CHEST": 71,
+        "FEET": 60,
+        "FINGER_1": 136,
+        "FINGER_2": 136,
+        "HANDS": 55,
+        "HEAD": 50,
+        "LEGS": 54,
+        "MAIN_HAND": 380,
+        "NECK": 97,
+        "OFF_HAND": 369,
+        "SHOULDER": 48,
+        "TRINKET_1": 26,
+        "TRINKET_2": 26,
+        "WAIST": 54,
+        "WRIST": 72
+      }
+    },
+    "scope": "Legal single-item finalists after dropping every substitution-dominated group, with no previously measured fights, before the multi-item verification. Counts are physical comparison keys, not completed native calls."
+  }
+}

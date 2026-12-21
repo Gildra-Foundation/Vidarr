@@ -1,0 +1,75 @@
+{
+  "completeAssignments": 1099308672,
+  "affordableLeaves": 941585768,
+  "unaffordableAssignments": 157722904,
+  "prefixes": [
+    {
+      "slot": "BACK",
+      "visited": 17,
+      "valid": 17,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "CHEST",
+      "visited": 238,
+      "valid": 238,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "FEET",
+      "visited": 1428,
+      "valid": 1428,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "HANDS",
+      "visited": 15708,
+      "valid": 15708,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "HEAD",
+      "visited": 141372,
+      "valid": 141372,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "LEGS",
+      "visited": 1272348,
+      "valid": 1272348,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "MAIN_HAND",
+      "visited": 1272348,
+      "valid": 1272348,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "SHOULDER",
+      "visited": 7634088,
+      "valid": 7634088,
+      "budgetRejected": 0
+    },
+    {
+      "slot": "TRINKET_2",
+      "visited": 7634088,
+      "valid": 7611450,
+      "budgetRejected": 22638
+    },
+    {
+      "slot": "WAIST",
+      "visited": 60891600,
+      "valid": 58889943,
+      "budgetRejected": 2001657
+    },
+    {
+      "slot": "WRIST",
+      "visited": 1060018974,
+      "valid": 941585768,
+      "budgetRejected": 118433206
+    }
+  ],
+  "rejectedPrefixCount": 120457501,
+  "leafVisitsSaved": 39289698
+}

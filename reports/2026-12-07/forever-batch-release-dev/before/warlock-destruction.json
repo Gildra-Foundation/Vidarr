@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3211602390f9a4b161ebe4c19995aeb39ce0c777",
+  "mode": "full",
+  "slots": [
+    4
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 868.9762905158284,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Chest",
+        "item": {
+          "id": 273044
+        },
+        "name": "Violet Sorcerer's Robes",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "city-of-dalaran",
+            "kind": "dungeon",
+            "zone": "City of Dalaran",
+            "zoneId": 16544,
+            "boss": "Arcanic Enigma",
+            "npcId": 246016,
+            "evidence": "https://azeroth.wiki/forever/items/violet-sorcerer-s-robes"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 879.8829486410114,
+    "gain": 10.906658125182958,
+    "gainPerGold": null,
+    "gainStandardError": 1.0055169656708882
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 2,
+  "simulationFights": 1500,
+  "locations": [
+    "city-of-dalaran"
+  ],
+  "domainExhausted": true,
+  "visited": 2,
+  "domainSize": "2",
+  "effectRevision": "9d41fb062cec6ed1998a20ab24d83f02e7c7772e",
+  "foreignGuestHTTP": 404
+}

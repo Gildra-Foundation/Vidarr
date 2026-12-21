@@ -1,0 +1,66 @@
+[
+  {
+    "label": "small-control",
+    "cache": "cold",
+    "seconds": 154.77617018,
+    "cpu": 257.250676,
+    "profiles": 461,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-control",
+    "cache": "warm",
+    "seconds": 3.829494964999991,
+    "cpu": 0,
+    "profiles": 0,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-candidate",
+    "cache": "cold",
+    "seconds": 144.47184542,
+    "cpu": 237.67579800000004,
+    "profiles": 461,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-candidate",
+    "cache": "warm",
+    "seconds": 2.517127513000014,
+    "cpu": 0,
+    "profiles": 0,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-candidate-repeat",
+    "cache": "cold",
+    "seconds": 155.42653854600002,
+    "cpu": 255.02249099999992,
+    "profiles": 461,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-candidate-repeat",
+    "cache": "warm",
+    "seconds": 2.666760875000007,
+    "cpu": 0,
+    "profiles": 0,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-control-repeat",
+    "cache": "cold",
+    "seconds": 152.92887301000002,
+    "cpu": 254.66147999999998,
+    "profiles": 461,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  },
+  {
+    "label": "small-control-repeat",
+    "cache": "warm",
+    "seconds": 3.0169003340000056,
+    "cpu": 0,
+    "profiles": 0,
+    "selectionDigest": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e"
+  }
+]

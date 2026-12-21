@@ -1,0 +1,124 @@
+{
+  "legalPairs": 207,
+  "lowerDpsAt100": 11,
+  "largestMiss": 1082.4890937481687,
+  "worstPair": {
+    "low": {
+      "index": 196,
+      "side": "low",
+      "seed": 31459,
+      "iterations": 100,
+      "stats": [
+        351.0,
+        351.0,
+        349.0,
+        106.0
+      ],
+      "mean": 90486.3293894083,
+      "se": 344.01827528339965,
+      "cost": 94405500
+    },
+    "high": {
+      "index": 196,
+      "side": "high",
+      "seed": 31459,
+      "iterations": 100,
+      "stats": [
+        351.0,
+        351.0,
+        354.0,
+        106.0
+      ],
+      "mean": 89403.84029566013,
+      "se": 343.39235741253475,
+      "cost": 81206700
+    },
+    "itemIds": [
+      41128,
+      161893
+    ],
+    "rechecks": [
+      {
+        "index": 196,
+        "deck": true,
+        "iterations": 100,
+        "seed": 31459,
+        "reportedFights": 99,
+        "sharedFightSeeds": 0,
+        "delta": -1082.4890937481687,
+        "pairedSE": null
+      },
+      {
+        "index": 196,
+        "deck": true,
+        "iterations": 750,
+        "seed": 31459,
+        "reportedFights": 749,
+        "sharedFightSeeds": 0,
+        "delta": -26.820206768534263,
+        "pairedSE": null
+      },
+      {
+        "index": 196,
+        "deck": true,
+        "iterations": 750,
+        "seed": 4862137,
+        "reportedFights": 749,
+        "sharedFightSeeds": 0,
+        "delta": 221.20458036643686,
+        "pairedSE": null
+      },
+      {
+        "index": 196,
+        "deck": true,
+        "iterations": 750,
+        "seed": 19791119,
+        "reportedFights": 749,
+        "sharedFightSeeds": 0,
+        "delta": 351.55418606242165,
+        "pairedSE": null
+      },
+      {
+        "index": 196,
+        "deck": false,
+        "iterations": 100,
+        "seed": 31459,
+        "reportedFights": 99,
+        "sharedFightSeeds": 99,
+        "delta": 279.6514464139618,
+        "pairedSE": 1.1571055263687375
+      },
+      {
+        "index": 196,
+        "deck": false,
+        "iterations": 750,
+        "seed": 31459,
+        "reportedFights": 749,
+        "sharedFightSeeds": 749,
+        "delta": 280.966014845093,
+        "pairedSE": 0.43563713733561177
+      },
+      {
+        "index": 196,
+        "deck": false,
+        "iterations": 750,
+        "seed": 4862137,
+        "reportedFights": 749,
+        "sharedFightSeeds": 749,
+        "delta": 281.32958017224155,
+        "pairedSE": 0.42984265678315564
+      },
+      {
+        "index": 196,
+        "deck": false,
+        "iterations": 750,
+        "seed": 19791119,
+        "reportedFights": 749,
+        "sharedFightSeeds": 749,
+        "delta": 280.15508433346986,
+        "pairedSE": 0.4405404282688218
+      }
+    ]
+  },
+  "scope": "Targeted real Eversong receipts where a cheaper or equally priced piece has componentwise greater or equal native stats and the deck can change its highest secondary. Not a market frequency or an estimate of true DPS differences."
+}

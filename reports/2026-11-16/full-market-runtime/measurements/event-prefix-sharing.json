@@ -1,0 +1,50 @@
+{
+  "sameCritHaste": {
+    "actors": 32,
+    "iterations": 100,
+    "events": 8642912,
+    "completeBlocks": 268512,
+    "distinctBlockPrefixes": 8391,
+    "duplicateCompleteBlocksPct": 96.875,
+    "medianFightDuplicateBlockPct": 96.875,
+    "duplicateWholeSchedules": 3100,
+    "duplicateProfilesAtEvent": {
+      "32": 3100,
+      "128": 3100,
+      "512": 3100,
+      "1024": 3100
+    }
+  },
+  "differentCritHaste": {
+    "actors": 32,
+    "iterations": 100,
+    "events": 8591834,
+    "completeBlocks": 266904,
+    "distinctBlockPrefixes": 244877,
+    "duplicateCompleteBlocksPct": 8.252780025777058,
+    "medianFightDuplicateBlockPct": 9.068636468960868,
+    "duplicateWholeSchedules": 233,
+    "duplicateProfilesAtEvent": {
+      "32": 306,
+      "128": 296,
+      "512": 284,
+      "1024": 268
+    }
+  },
+  "retainedAndPurchased": {
+    "actors": 32,
+    "iterations": 100,
+    "events": 8598494,
+    "completeBlocks": 267169,
+    "distinctBlockPrefixes": 135093,
+    "duplicateCompleteBlocksPct": 49.435376110252314,
+    "medianFightDuplicateBlockPct": 49.35457259651168,
+    "duplicateWholeSchedules": 1338,
+    "duplicateProfilesAtEvent": {
+      "32": 1909,
+      "128": 1871,
+      "512": 1754,
+      "1024": 1626
+    }
+  }
+}

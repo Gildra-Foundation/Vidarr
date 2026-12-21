@@ -1,0 +1,57 @@
+{
+  "scope": "Real frozen lots on five slots, deterministic recorded-by-input score function, no native engine. ABBA sequential runs, identical number, order, receipts and winners checked.",
+  "samples": [
+    {
+      "version": "control",
+      "equipment": {
+        "turns": 32,
+        "calls": 1574,
+        "callsHash": "5753a2287221e242294d340e7918869a0460cb191ab84418e67f6a2a3b327c49",
+        "checked": 1924,
+        "valid": 1575,
+        "seconds": 0.366220595,
+        "winnerDigest": "9aa25a0ac035de75b41b3c0cfed15fdc0b6f3e956e9e2396b04cbee13a9fc0db"
+      },
+      "offers": 26
+    },
+    {
+      "version": "after",
+      "equipment": {
+        "turns": 32,
+        "calls": 1574,
+        "callsHash": "5753a2287221e242294d340e7918869a0460cb191ab84418e67f6a2a3b327c49",
+        "checked": 1924,
+        "valid": 1575,
+        "seconds": 0.2484285339999999,
+        "winnerDigest": "9aa25a0ac035de75b41b3c0cfed15fdc0b6f3e956e9e2396b04cbee13a9fc0db"
+      },
+      "offers": 26
+    },
+    {
+      "version": "after",
+      "equipment": {
+        "turns": 32,
+        "calls": 1574,
+        "callsHash": "5753a2287221e242294d340e7918869a0460cb191ab84418e67f6a2a3b327c49",
+        "checked": 1924,
+        "valid": 1575,
+        "seconds": 0.2149615429999999,
+        "winnerDigest": "9aa25a0ac035de75b41b3c0cfed15fdc0b6f3e956e9e2396b04cbee13a9fc0db"
+      },
+      "offers": 26
+    },
+    {
+      "version": "control",
+      "equipment": {
+        "turns": 32,
+        "calls": 1574,
+        "callsHash": "5753a2287221e242294d340e7918869a0460cb191ab84418e67f6a2a3b327c49",
+        "checked": 1924,
+        "valid": 1575,
+        "seconds": 0.2865357350000002,
+        "winnerDigest": "9aa25a0ac035de75b41b3c0cfed15fdc0b6f3e956e9e2396b04cbee13a9fc0db"
+      },
+      "offers": 26
+    }
+  ]
+}

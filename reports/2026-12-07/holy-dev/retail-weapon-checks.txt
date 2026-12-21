@@ -1,0 +1,7 @@
+PASS missing catalog record, instance proof and grouped restrictions
+PASS restored auction and consumable rechecks and weekly cutoff
+PASS seasonal rank proof and shared crest/charge limits
+PASS direct spell throughput, magic EHP, rating penalties and missing spec
+PASS distinct useful drops, alternate sources and tracked actions
+PASS exported paired thresholds, paid ranks above threshold and no account discount inference
+PASS 16 weapon set boundaries with per-rank crest costs, incomplete pairs, ambiguous slots and malformed marks

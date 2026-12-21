@@ -1,0 +1,403 @@
+{
+  "native": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "seconds": 120,
+  "rows": [
+    {
+      "spec": "shaman-elemental",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "895c2bd61eb1de3063f45a6a1c943ec396a319a1c696f94eb022d5e97c37e58a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 22,
+        "spellDamageOnly": 22
+      },
+      "dps": 198.20304946989177,
+      "direct": "7a7ffd60431c6d2d666c86b0f319de14cb18db08ace2385bbfcbc3ff8b1e69be",
+      "probe": "7a7ffd60431c6d2d666c86b0f319de14cb18db08ace2385bbfcbc3ff8b1e69be",
+      "observed": "7a7ffd60431c6d2d666c86b0f319de14cb18db08ace2385bbfcbc3ff8b1e69be"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "971f4ffc7f75806f9e5327b2d1b651508a3cb3faf20b6f4acae2b8da28b57d80",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 192.9270298249604,
+      "direct": "f51e5989086fab3cca48228656b4634eb0612dc3e6e19af2a5cf2c66849f85b5",
+      "probe": "f51e5989086fab3cca48228656b4634eb0612dc3e6e19af2a5cf2c66849f85b5",
+      "observed": "f51e5989086fab3cca48228656b4634eb0612dc3e6e19af2a5cf2c66849f85b5"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "c86ed81670dad4eedd02687ff4f848078d02ca39868d5a483d2aa4b86f59c6fa",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 20
+      },
+      "dps": 192.9270298249604,
+      "direct": "a96ffb8eec9d513c9e7a4513ccd551c3013473e0353a3ee5fe32f9e4a4b749ae",
+      "probe": "a96ffb8eec9d513c9e7a4513ccd551c3013473e0353a3ee5fe32f9e4a4b749ae",
+      "observed": "a96ffb8eec9d513c9e7a4513ccd551c3013473e0353a3ee5fe32f9e4a4b749ae"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "869f619b9a83588d88c2ce9adf2908735907381d35df9d94b59a7b48694fe218",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5
+      },
+      "dps": 192.9270298249604,
+      "direct": "7563f37362c415c0b862fd9f312bc7b63b8189a6be1cf16bf6324aa7714a85bb",
+      "probe": "7563f37362c415c0b862fd9f312bc7b63b8189a6be1cf16bf6324aa7714a85bb",
+      "observed": "7563f37362c415c0b862fd9f312bc7b63b8189a6be1cf16bf6324aa7714a85bb"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "6cb094302b708f36a0852e818adf3a51703d7cbc63c79f715d09a3e4eb959a5e",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 6
+      },
+      "dps": 192.9270298249604,
+      "direct": "782403d35e0f6727cac1414694bd9ba844175e525bc18a97a043a2c351206a1c",
+      "probe": "782403d35e0f6727cac1414694bd9ba844175e525bc18a97a043a2c351206a1c",
+      "observed": "782403d35e0f6727cac1414694bd9ba844175e525bc18a97a043a2c351206a1c"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "27c2aa32e98af6b5c222853e2a27ec7b81d5d9cc596343cb47ca561d75a2c2e6",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 6
+      },
+      "dps": 192.9270298249604,
+      "direct": "bdbb5b29e739dc1a7a7fd99f26161191714d218a0de11fc1904901bf645de260",
+      "probe": "bdbb5b29e739dc1a7a7fd99f26161191714d218a0de11fc1904901bf645de260",
+      "observed": "bdbb5b29e739dc1a7a7fd99f26161191714d218a0de11fc1904901bf645de260"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "b1ecb16d2c394849eb473b5dfed03f7a84c77daed59380335f8930ed19b6c140",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 8
+      },
+      "dps": 192.9270298249604,
+      "direct": "f41822c9d007ecdc8a8281f1c61cfb13fb0586ee39f6e617ca04165c04873d7b",
+      "probe": "f41822c9d007ecdc8a8281f1c61cfb13fb0586ee39f6e617ca04165c04873d7b",
+      "observed": "f41822c9d007ecdc8a8281f1c61cfb13fb0586ee39f6e617ca04165c04873d7b"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "a9b667458766d6b88ae88b0ac5bc842330a1ec58f46b1de15114e006885315b8",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 16
+      },
+      "dps": 192.9270298249604,
+      "direct": "a25b986fe14ec0735f946246645b64782cb24b9d3f6fd6a7fcf27bff04931b15",
+      "probe": "a25b986fe14ec0735f946246645b64782cb24b9d3f6fd6a7fcf27bff04931b15",
+      "observed": "a25b986fe14ec0735f946246645b64782cb24b9d3f6fd6a7fcf27bff04931b15"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 3,
+      "active": false,
+      "record": "14f22a71d7a190552b8c435bb9f588aa311ca7d47e26bd0d2c7e0d67e5a5f4ff",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5
+      },
+      "dps": 192.9270298249604,
+      "direct": "3b190f9d087251868695458706289baaa001c74e03d081136697dd4b9e4bf279",
+      "probe": "3b190f9d087251868695458706289baaa001c74e03d081136697dd4b9e4bf279",
+      "observed": "3b190f9d087251868695458706289baaa001c74e03d081136697dd4b9e4bf279"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 2169,
+      "slot": "main_hand",
+      "creature": 4,
+      "active": true,
+      "record": "fa335cbae45722d146203dc391e2c3d2fa31d6516ebfabafb50c91f961095e3a",
+      "routes": [
+        [
+          "the-deadmines",
+          642
+        ]
+      ],
+      "stats": {
+        "healingPower": 22,
+        "spellPower": 31,
+        "spellDamageOnly": 31
+      },
+      "dps": 200.3614211428183,
+      "direct": "ae35dbf9bf0d9afc8c6d27883371de0b7737a87482132d697559caad4425b6ab",
+      "probe": "ae35dbf9bf0d9afc8c6d27883371de0b7737a87482132d697559caad4425b6ab",
+      "observed": "ae35dbf9bf0d9afc8c6d27883371de0b7737a87482132d697559caad4425b6ab"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 7683,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "6e76a6fb1a1a178a58db1243e9facd0ebd580e9e7f8983e8f64c2aa2d383d311",
+      "routes": [
+        [
+          "scarlet-monastery",
+          3983
+        ]
+      ],
+      "stats": {
+        "attackPower": 27
+      },
+      "dps": 192.9270298249604,
+      "direct": "6246a06aae24648eb5c75429149f8e95d4f8ef0ca44dde497487bc8185080bce",
+      "probe": "6246a06aae24648eb5c75429149f8e95d4f8ef0ca44dde497487bc8185080bce",
+      "observed": "6246a06aae24648eb5c75429149f8e95d4f8ef0ca44dde497487bc8185080bce"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 12709,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "8934ac8d15d46f183f0df85846570fc9e542e29609b3dd5dca9d5e00714a09b7",
+      "routes": [
+        [
+          "blackrock-spire",
+          10430
+        ]
+      ],
+      "stats": {
+        "attackPower": 50
+      },
+      "dps": 202.57338131620838,
+      "direct": "25bd6754f8078951247334e87bc9cd87eeee869e9c6a59ac7ed57bc4953835cf",
+      "probe": "25bd6754f8078951247334e87bc9cd87eeee869e9c6a59ac7ed57bc4953835cf",
+      "observed": "25bd6754f8078951247334e87bc9cd87eeee869e9c6a59ac7ed57bc4953835cf"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 18737,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "71ac58997d9fb1947403642078bd2eeead1bb14a5ce1723126a4ac4cd4dcb789",
+      "routes": [
+        [
+          "stratholme",
+          10438
+        ]
+      ],
+      "stats": {
+        "agility": 13,
+        "stamina": 5,
+        "attackPower": 9
+      },
+      "dps": 192.9270298249604,
+      "direct": "b73d17e8b7765edddef58e37273e424006e57a91dd0402437f3dd596d267f3a7",
+      "probe": "b73d17e8b7765edddef58e37273e424006e57a91dd0402437f3dd596d267f3a7",
+      "observed": "b73d17e8b7765edddef58e37273e424006e57a91dd0402437f3dd596d267f3a7"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 272998,
+      "slot": "main_hand",
+      "creature": 1,
+      "active": true,
+      "record": "071e08de268d53f9f80032b0ec440b09e4e1cf6b0cbf573beae53c9fe7bb7fb8",
+      "routes": [
+        [
+          "ragefire-chasm",
+          11517
+        ]
+      ],
+      "stats": {
+        "attackPower": 12
+      },
+      "dps": 202.57338131620838,
+      "direct": "fe881ce4abfe50ed5c83e8db7e1bbf26cf272d53451480cf8865de282c1cec51",
+      "probe": "fe881ce4abfe50ed5c83e8db7e1bbf26cf272d53451480cf8865de282c1cec51",
+      "observed": "fe881ce4abfe50ed5c83e8db7e1bbf26cf272d53451480cf8865de282c1cec51"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 273456,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "62e0ae154f2f15cf1fb1f50de73313317ab1583ea3b30f78e8958511c6137b50",
+      "routes": [
+        [
+          "shadowfang-keep",
+          3914
+        ]
+      ],
+      "stats": {
+        "agility": 2,
+        "attackPower": 12
+      },
+      "dps": 192.9270298249604,
+      "direct": "eab2ecec9c8713558d9c3d2244c2ec85a1ff5365c07c708b841939f9d74f4359",
+      "probe": "eab2ecec9c8713558d9c3d2244c2ec85a1ff5365c07c708b841939f9d74f4359",
+      "observed": "eab2ecec9c8713558d9c3d2244c2ec85a1ff5365c07c708b841939f9d74f4359"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 273809,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "5c1a2cacafc9f0a31cb9bda68d6ff8da5829d341a7f4443539b2b093d9aecc45",
+      "routes": [
+        [
+          "the-stockade",
+          1717
+        ]
+      ],
+      "stats": {
+        "strength": 4,
+        "attackPower": 17
+      },
+      "dps": 192.9270298249604,
+      "direct": "b3966fa46199c20bc862004d8cfae5447b91e6cb79431bd88d419e5c20cd3d7e",
+      "probe": "b3966fa46199c20bc862004d8cfae5447b91e6cb79431bd88d419e5c20cd3d7e",
+      "observed": "b3966fa46199c20bc862004d8cfae5447b91e6cb79431bd88d419e5c20cd3d7e"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 276398,
+      "slot": "main_hand",
+      "creature": 8,
+      "active": true,
+      "record": "0d68ecc1f2a98e4755a8e3921ce5527c10188dd3d24d14ac3aa4bfbd14e31846",
+      "routes": [
+        [
+          "stratholme",
+          11032
+        ]
+      ],
+      "stats": {
+        "stamina": 10,
+        "attackPower": 31
+      },
+      "dps": 192.9270298249604,
+      "direct": "e939f05ab6f2e550cf821f44ccf40c019bcddf57c9f0a0aa241db8699511fb95",
+      "probe": "e939f05ab6f2e550cf821f44ccf40c019bcddf57c9f0a0aa241db8699511fb95",
+      "observed": "e939f05ab6f2e550cf821f44ccf40c019bcddf57c9f0a0aa241db8699511fb95"
+    },
+    {
+      "spec": "shaman-elemental",
+      "id": 276738,
+      "slot": "main_hand",
+      "creature": 6,
+      "active": true,
+      "record": "58bfac768180dd8c4122a3a1d928a0d72be34d3c65c6b63d314efb19e3a3e0a5",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "stats": {
+        "agility": 7,
+        "dodge": 0.5,
+        "attackPower": 21
+      },
+      "dps": 192.9270298249604,
+      "direct": "56fa6a3af2cb1d9d1cce4ab2852641f2cfc395290a5782dc832f40a09a8eddba",
+      "probe": "56fa6a3af2cb1d9d1cce4ab2852641f2cfc395290a5782dc832f40a09a8eddba",
+      "observed": "56fa6a3af2cb1d9d1cce4ab2852641f2cfc395290a5782dc832f40a09a8eddba"
+    }
+  ]
+}

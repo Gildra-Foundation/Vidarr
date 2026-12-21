@@ -1,0 +1,8 @@
+REJECT 0 ('rows', 0, 'summary')
+REJECT 1 ('rows', 0, 'summary')
+REJECT 0 ('rows', 2, 'summary')
+REJECT 1 ('rows', 3, 'overflow')
+REJECT 0 ('foreignGuestHTTP',)
+REJECT 0 ('native', 'gain')
+REJECT 1 ('bestDps', 'gainStandardError')
+REJECT 1 ('scored',)

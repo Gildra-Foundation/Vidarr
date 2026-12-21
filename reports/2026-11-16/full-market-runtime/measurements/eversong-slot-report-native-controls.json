@@ -1,0 +1,20 @@
+[
+  {
+    "spec": "fury",
+    "actors": 4,
+    "oldBytes": 66152,
+    "newBytes": 5066
+  },
+  {
+    "spec": "outlaw",
+    "actors": 4,
+    "oldBytes": 66141,
+    "newBytes": 4582
+  },
+  {
+    "spec": "frost",
+    "actors": 4,
+    "oldBytes": 66889,
+    "newBytes": 5523
+  }
+]

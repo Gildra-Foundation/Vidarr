@@ -1,0 +1,16 @@
+{
+  "seconds": 41.17361994390376,
+  "profiles": [
+    "Mage_Frost",
+    "Death_Knight_Frost",
+    "Hunter_Marksmanship"
+  ],
+  "seeds": [
+    31459,
+    4862137
+  ],
+  "fights": 168,
+  "pairs": 84,
+  "conflicts": [],
+  "changedAcrossSeeds": 84
+}

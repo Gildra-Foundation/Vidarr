@@ -1,0 +1,80 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "7ff03ac110b980aca1dcedcce8aaa80899cbaf7d",
+  "mode": "full",
+  "slots": [
+    10
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 420.50734542215525,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Finger1",
+        "item": {
+          "id": 22255
+        },
+        "name": "Magma Forged Band",
+        "oldItem": {},
+        "oldName": null,
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "blackrock-depths",
+            "kind": "dungeon",
+            "zone": "Blackrock Depths",
+            "zoneId": 1584,
+            "boss": "Watchman Doomgrip",
+            "npcId": 9476,
+            "evidence": "https://azeroth.wiki/forever/items/magma-forged-band"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 427.4117416159123,
+    "gain": 6.904396193757066,
+    "gainPerGold": null,
+    "gainStandardError": 0.7799312597333125
+  },
+  "native": {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 291.44150907168296,
+    "dps": 296.29220662630615,
+    "gain": 4.850697554623194,
+    "standardError": 0.5512908040590832,
+    "changes": {
+      "finger1": 22255
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "finger1"
+    ]
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "blackrock-depths"
+  ],
+  "domainExhausted": true,
+  "visited": 6,
+  "domainSize": "6"
+}

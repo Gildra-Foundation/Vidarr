@@ -1,0 +1,5463 @@
+{
+  "scope": "Frozen bare 16-slot market; both weapons purchased. Raw attribute bounds grouped by fixed paid slots. Unknown/effectful or set purchases unmodeled. All-critical damage is only measured on the synthetic corner schedule; these numbers do not prove a DPS bound or authorize pruning.",
+  "baseline": 180478.89036971674,
+  "total": 430408404,
+  "knownPure": 331003832,
+  "unmodeled": 99404572,
+  "assignmentsWithSyntheticAllCritBelowBaseline": 326637717,
+  "diagnosticProbes": 128,
+  "groups": [
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [],
+      "known": true,
+      "count": 1,
+      "additionalUpper": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "combinedSecondaryUpper": 0,
+      "mean": 117898.33883640001,
+      "allLandedCrit": 172888.31980644562
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        125,
+        -88,
+        10
+      ],
+      "combinedSecondaryUpper": -60,
+      "mean": 121566.95987029537,
+      "allLandedCrit": 174270.54299964677
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        -15,
+        -116,
+        112
+      ],
+      "combinedSecondaryUpper": -126,
+      "mean": 119832.75402485879,
+      "allLandedCrit": 171575.31528033369
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 17892,
+      "additionalUpper": [
+        8,
+        0,
+        269,
+        110,
+        -204,
+        122
+      ],
+      "combinedSecondaryUpper": -199,
+      "mean": 123311.5119605836,
+      "allLandedCrit": 173432.58420972506
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 1640,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5,
+      "additionalUpper": [
+        -21,
+        -26,
+        57,
+        52,
+        -47,
+        -79
+      ],
+      "combinedSecondaryUpper": -17,
+      "mean": 116155.54526443403,
+      "allLandedCrit": 168702.92317945286
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        177,
+        -135,
+        -69
+      ],
+      "combinedSecondaryUpper": -77,
+      "mean": 119975.83059438606,
+      "allLandedCrit": 170657.33136785033
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        37,
+        -163,
+        33
+      ],
+      "combinedSecondaryUpper": -143,
+      "mean": 118346.48997599026,
+      "allLandedCrit": 168284.16316326236
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 70605,
+      "additionalUpper": [
+        -13,
+        -26,
+        326,
+        162,
+        -251,
+        43
+      ],
+      "combinedSecondaryUpper": -216,
+      "mean": 121687.46877480384,
+      "allLandedCrit": 169201.72134338276
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 6344,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 12,
+      "additionalUpper": [
+        -52,
+        -91,
+        -1,
+        38,
+        -50,
+        37
+      ],
+      "combinedSecondaryUpper": -51,
+      "mean": 115541.04816137621,
+      "allLandedCrit": 170334.9436987627
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        163,
+        -138,
+        47
+      ],
+      "combinedSecondaryUpper": -111,
+      "mean": 119787.65227346182,
+      "allLandedCrit": 171449.59632404672
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        23,
+        -166,
+        149
+      ],
+      "combinedSecondaryUpper": -177,
+      "mean": 117119.94182300671,
+      "allLandedCrit": 168271.57342233224
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 211720,
+      "additionalUpper": [
+        -44,
+        -91,
+        268,
+        148,
+        -254,
+        159
+      ],
+      "combinedSecondaryUpper": -250,
+      "mean": 120989.73109265462,
+      "allLandedCrit": 169641.18714562771
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 19596,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 60,
+      "additionalUpper": [
+        -73,
+        -117,
+        56,
+        90,
+        -97,
+        -42
+      ],
+      "combinedSecondaryUpper": -68,
+      "mean": 113741.54002607684,
+      "allLandedCrit": 165583.66646811116
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        215,
+        -185,
+        -32
+      ],
+      "combinedSecondaryUpper": -128,
+      "mean": 117785.37620377209,
+      "allLandedCrit": 167143.11564127335
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        75,
+        -213,
+        70
+      ],
+      "combinedSecondaryUpper": -194,
+      "mean": 116626.30152364924,
+      "allLandedCrit": 165654.95414154793
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 800832,
+      "additionalUpper": [
+        -65,
+        -117,
+        325,
+        200,
+        -301,
+        80
+      ],
+      "combinedSecondaryUpper": -267,
+      "mean": 120451.76586710406,
+      "allLandedCrit": 167155.69178136342
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73818,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK"
+      ],
+      "known": true,
+      "count": 84,
+      "additionalUpper": [
+        4,
+        0,
+        -81,
+        -38,
+        122,
+        115
+      ],
+      "combinedSecondaryUpper": -80,
+      "mean": 120138.17820324213,
+      "allLandedCrit": 178713.5594187251
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        87,
+        34,
+        125
+      ],
+      "combinedSecondaryUpper": -140,
+      "mean": 124577.47704497752,
+      "allLandedCrit": 180671.70022642319
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        -53,
+        6,
+        227
+      ],
+      "combinedSecondaryUpper": -206,
+      "mean": 121481.00273478389,
+      "allLandedCrit": 176918.0100450261
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 1440361,
+      "additionalUpper": [
+        12,
+        0,
+        188,
+        72,
+        -82,
+        237
+      ],
+      "combinedSecondaryUpper": -279,
+      "mean": 127123.22925740019,
+      "allLandedCrit": 180518.23728095932
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 134204,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 381,
+      "additionalUpper": [
+        -17,
+        -26,
+        -24,
+        14,
+        75,
+        36
+      ],
+      "combinedSecondaryUpper": -97,
+      "mean": 118343.61970228775,
+      "allLandedCrit": 175267.9280918822
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        139,
+        -13,
+        46
+      ],
+      "combinedSecondaryUpper": -157,
+      "mean": 123797.92306089586,
+      "allLandedCrit": 177983.9828685653
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        -1,
+        -41,
+        148
+      ],
+      "combinedSecondaryUpper": -223,
+      "mean": 121553.28948064471,
+      "allLandedCrit": 174791.07410542615
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5043422,
+      "additionalUpper": [
+        -9,
+        -26,
+        245,
+        124,
+        -129,
+        158
+      ],
+      "combinedSecondaryUpper": -296,
+      "mean": 125189.379325455,
+      "allLandedCrit": 176487.9040027718
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 459872,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1008,
+      "additionalUpper": [
+        -48,
+        -91,
+        -82,
+        0,
+        72,
+        152
+      ],
+      "combinedSecondaryUpper": -131,
+      "mean": 118868.84074881658,
+      "allLandedCrit": 176897.3561205174
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        125,
+        -16,
+        162
+      ],
+      "combinedSecondaryUpper": -191,
+      "mean": 122556.1094284747,
+      "allLandedCrit": 178468.42249364665
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        -15,
+        -44,
+        264
+      ],
+      "combinedSecondaryUpper": -257,
+      "mean": 120508.55172516598,
+      "allLandedCrit": 175073.6287342638
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 17010840,
+      "additionalUpper": [
+        -40,
+        -91,
+        187,
+        110,
+        -132,
+        274
+      ],
+      "combinedSecondaryUpper": -330,
+      "mean": 123976.76841525457,
+      "allLandedCrit": 176576.31967252036
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1595118,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 4466,
+      "additionalUpper": [
+        -69,
+        -117,
+        -25,
+        52,
+        25,
+        73
+      ],
+      "combinedSecondaryUpper": -148,
+      "mean": 116520.7522437968,
+      "allLandedCrit": 172381.13161839708
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        177,
+        -63,
+        83
+      ],
+      "combinedSecondaryUpper": -208,
+      "mean": 120686.49076598993,
+      "allLandedCrit": 174168.72524042608
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        37,
+        -91,
+        185
+      ],
+      "combinedSecondaryUpper": -274,
+      "mean": 119814.95237741034,
+      "allLandedCrit": 172614.48160022314
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 56727541,
+      "additionalUpper": [
+        -61,
+        -117,
+        244,
+        162,
+        -179,
+        195
+      ],
+      "combinedSecondaryUpper": -347,
+      "mean": 123345.33917221377,
+      "allLandedCrit": 172972.0972133479
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 5231714,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK"
+      ],
+      "known": false,
+      "count": 16,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 275290,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 25648,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 978058,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 88814,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 192,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 3252436,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 304054,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 865,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 11050209,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1004846,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [],
+      "known": true,
+      "count": 1,
+      "additionalUpper": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "combinedSecondaryUpper": 0,
+      "mean": 117889.97082238957,
+      "allLandedCrit": 172876.3040186527
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        125,
+        -88,
+        10
+      ],
+      "combinedSecondaryUpper": -60,
+      "mean": 121558.11266206265,
+      "allLandedCrit": 174258.01281195457
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        -15,
+        -116,
+        112
+      ],
+      "combinedSecondaryUpper": -126,
+      "mean": 119823.98445804817,
+      "allLandedCrit": 171562.86787167803
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 17892,
+      "additionalUpper": [
+        8,
+        0,
+        269,
+        110,
+        -204,
+        122
+      ],
+      "combinedSecondaryUpper": -199,
+      "mean": 123302.71404330868,
+      "allLandedCrit": 173420.52094140128
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 1640,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5,
+      "additionalUpper": [
+        -21,
+        -26,
+        57,
+        52,
+        -47,
+        -79
+      ],
+      "combinedSecondaryUpper": -17,
+      "mean": 116146.62626277379,
+      "allLandedCrit": 168690.3186066721
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        177,
+        -135,
+        -69
+      ],
+      "combinedSecondaryUpper": -77,
+      "mean": 119966.87204347538,
+      "allLandedCrit": 170644.93927769805
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        37,
+        -163,
+        33
+      ],
+      "combinedSecondaryUpper": -143,
+      "mean": 118337.76766606722,
+      "allLandedCrit": 168272.1289769723
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 70605,
+      "additionalUpper": [
+        -13,
+        -26,
+        326,
+        162,
+        -251,
+        43
+      ],
+      "combinedSecondaryUpper": -216,
+      "mean": 121679.38786113689,
+      "allLandedCrit": 169190.70214902773
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 6344,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 12,
+      "additionalUpper": [
+        -52,
+        -91,
+        -1,
+        38,
+        -50,
+        37
+      ],
+      "combinedSecondaryUpper": -51,
+      "mean": 115533.19824402676,
+      "allLandedCrit": 170323.64662568265
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        163,
+        -138,
+        47
+      ],
+      "combinedSecondaryUpper": -111,
+      "mean": 119778.2061029473,
+      "allLandedCrit": 171436.44179947625
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        23,
+        -166,
+        149
+      ],
+      "combinedSecondaryUpper": -177,
+      "mean": 117110.76546812359,
+      "allLandedCrit": 168258.76300605293
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 211720,
+      "additionalUpper": [
+        -44,
+        -91,
+        268,
+        148,
+        -254,
+        159
+      ],
+      "combinedSecondaryUpper": -250,
+      "mean": 120981.56026859645,
+      "allLandedCrit": 169629.96228418374
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 19596,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 60,
+      "additionalUpper": [
+        -73,
+        -117,
+        56,
+        90,
+        -97,
+        -42
+      ],
+      "combinedSecondaryUpper": -68,
+      "mean": 113733.59441712587,
+      "allLandedCrit": 165572.37022783165
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        215,
+        -185,
+        -32
+      ],
+      "combinedSecondaryUpper": -128,
+      "mean": 117776.51682231024,
+      "allLandedCrit": 167130.67342399622
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        75,
+        -213,
+        70
+      ],
+      "combinedSecondaryUpper": -194,
+      "mean": 116617.46689808684,
+      "allLandedCrit": 165642.55189642461
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 800832,
+      "additionalUpper": [
+        -65,
+        -117,
+        325,
+        200,
+        -301,
+        80
+      ],
+      "combinedSecondaryUpper": -267,
+      "mean": 120442.83793651976,
+      "allLandedCrit": 167143.65254802207
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73818,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK"
+      ],
+      "known": true,
+      "count": 84,
+      "additionalUpper": [
+        4,
+        0,
+        -81,
+        -38,
+        122,
+        115
+      ],
+      "combinedSecondaryUpper": -80,
+      "mean": 120129.33982039198,
+      "allLandedCrit": 178700.51408988616
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        87,
+        34,
+        125
+      ],
+      "combinedSecondaryUpper": -140,
+      "mean": 124568.49115281558,
+      "allLandedCrit": 180659.0011565244
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        -53,
+        6,
+        227
+      ],
+      "combinedSecondaryUpper": -206,
+      "mean": 121472.31061764182,
+      "allLandedCrit": 176905.61366751647
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 1440361,
+      "additionalUpper": [
+        12,
+        0,
+        188,
+        72,
+        -82,
+        237
+      ],
+      "combinedSecondaryUpper": -279,
+      "mean": 127113.28252012776,
+      "allLandedCrit": 180504.47388788947
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 134204,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 381,
+      "additionalUpper": [
+        -17,
+        -26,
+        -24,
+        14,
+        75,
+        36
+      ],
+      "combinedSecondaryUpper": -97,
+      "mean": 118334.96096145194,
+      "allLandedCrit": 175255.4130286885
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        139,
+        -13,
+        46
+      ],
+      "combinedSecondaryUpper": -157,
+      "mean": 123789.63776245459,
+      "allLandedCrit": 177972.36334284878
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        -1,
+        -41,
+        148
+      ],
+      "combinedSecondaryUpper": -223,
+      "mean": 121545.168046212,
+      "allLandedCrit": 174779.6485273104
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5043422,
+      "additionalUpper": [
+        -9,
+        -26,
+        245,
+        124,
+        -129,
+        158
+      ],
+      "combinedSecondaryUpper": -296,
+      "mean": 125180.99082515646,
+      "allLandedCrit": 176476.39725631484
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 459872,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1008,
+      "additionalUpper": [
+        -48,
+        -91,
+        -82,
+        0,
+        72,
+        152
+      ],
+      "combinedSecondaryUpper": -131,
+      "mean": 118859.59633313073,
+      "allLandedCrit": 176884.0052950988
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        125,
+        -16,
+        162
+      ],
+      "combinedSecondaryUpper": -191,
+      "mean": 122547.80365033024,
+      "allLandedCrit": 178456.59493735386
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        -15,
+        -44,
+        264
+      ],
+      "combinedSecondaryUpper": -257,
+      "mean": 120500.38711717552,
+      "allLandedCrit": 175062.03884182655
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 17010840,
+      "additionalUpper": [
+        -40,
+        -91,
+        187,
+        110,
+        -132,
+        274
+      ],
+      "combinedSecondaryUpper": -330,
+      "mean": 123966.88244387355,
+      "allLandedCrit": 176562.54659271552
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1595118,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 4466,
+      "additionalUpper": [
+        -69,
+        -117,
+        -25,
+        52,
+        25,
+        73
+      ],
+      "combinedSecondaryUpper": -148,
+      "mean": 116511.80761087821,
+      "allLandedCrit": 172368.11594408707
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        177,
+        -63,
+        83
+      ],
+      "combinedSecondaryUpper": -208,
+      "mean": 120677.52564024233,
+      "allLandedCrit": 174156.16037251955
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        37,
+        -91,
+        185
+      ],
+      "combinedSecondaryUpper": -274,
+      "mean": 119806.14493062269,
+      "allLandedCrit": 172602.1146411036
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 56727541,
+      "additionalUpper": [
+        -61,
+        -117,
+        244,
+        162,
+        -179,
+        195
+      ],
+      "combinedSecondaryUpper": -347,
+      "mean": 123336.7939673366,
+      "allLandedCrit": 172960.40186197768
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 5231714,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK"
+      ],
+      "known": false,
+      "count": 16,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 275290,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 25648,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 978058,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 88814,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 192,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 3252436,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 304054,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 865,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 11050209,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1004846,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260901,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [],
+      "known": true,
+      "count": 1,
+      "additionalUpper": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "combinedSecondaryUpper": 0,
+      "mean": 117874.90020830481,
+      "allLandedCrit": 172854.49092388965
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        125,
+        -88,
+        10
+      ],
+      "combinedSecondaryUpper": -60,
+      "mean": 121542.32720070191,
+      "allLandedCrit": 174235.28821158523
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        -15,
+        -116,
+        112
+      ],
+      "combinedSecondaryUpper": -126,
+      "mean": 119808.1173531703,
+      "allLandedCrit": 171540.05598507752
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 17892,
+      "additionalUpper": [
+        8,
+        0,
+        269,
+        110,
+        -204,
+        122
+      ],
+      "combinedSecondaryUpper": -199,
+      "mean": 123286.89982470784,
+      "allLandedCrit": 173398.52308613056
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 1640,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5,
+      "additionalUpper": [
+        -21,
+        -26,
+        57,
+        52,
+        -47,
+        -79
+      ],
+      "combinedSecondaryUpper": -17,
+      "mean": 116131.19287441162,
+      "allLandedCrit": 168668.2279675437
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        177,
+        -135,
+        -69
+      ],
+      "combinedSecondaryUpper": -77,
+      "mean": 119950.95170040347,
+      "allLandedCrit": 170622.5191789286
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        37,
+        -163,
+        33
+      ],
+      "combinedSecondaryUpper": -143,
+      "mean": 118322.28436160955,
+      "allLandedCrit": 168250.1880225307
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 70605,
+      "additionalUpper": [
+        -13,
+        -26,
+        326,
+        162,
+        -251,
+        43
+      ],
+      "combinedSecondaryUpper": -216,
+      "mean": 121665.00609532067,
+      "allLandedCrit": 169170.91071092652
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 6344,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 12,
+      "additionalUpper": [
+        -52,
+        -91,
+        -1,
+        38,
+        -50,
+        37
+      ],
+      "combinedSecondaryUpper": -51,
+      "mean": 115519.29748989164,
+      "allLandedCrit": 170303.28166006613
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        163,
+        -138,
+        47
+      ],
+      "combinedSecondaryUpper": -111,
+      "mean": 119761.40793686442,
+      "allLandedCrit": 171412.77019370618
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        23,
+        -166,
+        149
+      ],
+      "combinedSecondaryUpper": -177,
+      "mean": 117094.40105778519,
+      "allLandedCrit": 168235.47727871817
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 211720,
+      "additionalUpper": [
+        -44,
+        -91,
+        268,
+        148,
+        -254,
+        159
+      ],
+      "combinedSecondaryUpper": -250,
+      "mean": 120967.13409466931,
+      "allLandedCrit": 169609.9156030694
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 19596,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 60,
+      "additionalUpper": [
+        -73,
+        -117,
+        56,
+        90,
+        -97,
+        -42
+      ],
+      "combinedSecondaryUpper": -68,
+      "mean": 113719.46792701542,
+      "allLandedCrit": 165551.96003670912
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        215,
+        -185,
+        -32
+      ],
+      "combinedSecondaryUpper": -128,
+      "mean": 117760.78756342738,
+      "allLandedCrit": 167108.36181541445
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        75,
+        -213,
+        70
+      ],
+      "combinedSecondaryUpper": -194,
+      "mean": 116601.65259810642,
+      "allLandedCrit": 165620.03855450463
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 800832,
+      "additionalUpper": [
+        -65,
+        -117,
+        325,
+        200,
+        -301,
+        80
+      ],
+      "combinedSecondaryUpper": -267,
+      "mean": 120426.9120234883,
+      "allLandedCrit": 167121.77122734784
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73818,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK"
+      ],
+      "known": true,
+      "count": 84,
+      "additionalUpper": [
+        4,
+        0,
+        -81,
+        -38,
+        122,
+        115
+      ],
+      "combinedSecondaryUpper": -80,
+      "mean": 120113.46512973911,
+      "allLandedCrit": 178676.69980519105
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        87,
+        34,
+        125
+      ],
+      "combinedSecondaryUpper": -140,
+      "mean": 124552.58516055084,
+      "allLandedCrit": 180636.1416349759
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        -53,
+        6,
+        227
+      ],
+      "combinedSecondaryUpper": -206,
+      "mean": 121456.69469325233,
+      "allLandedCrit": 176883.21020794634
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 1440361,
+      "additionalUpper": [
+        12,
+        0,
+        188,
+        72,
+        -82,
+        237
+      ],
+      "combinedSecondaryUpper": -279,
+      "mean": 127095.89174497337,
+      "allLandedCrit": 180480.00134270146
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 134204,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 381,
+      "additionalUpper": [
+        -17,
+        -26,
+        -24,
+        14,
+        75,
+        36
+      ],
+      "combinedSecondaryUpper": -97,
+      "mean": 118319.20402690736,
+      "allLandedCrit": 175232.44160511304
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        139,
+        -13,
+        46
+      ],
+      "combinedSecondaryUpper": -157,
+      "mean": 123774.93350313137,
+      "allLandedCrit": 177951.38219922443
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        -1,
+        -41,
+        148
+      ],
+      "combinedSecondaryUpper": -223,
+      "mean": 121530.71970049472,
+      "allLandedCrit": 174759.0568028001
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5043422,
+      "additionalUpper": [
+        -9,
+        -26,
+        245,
+        124,
+        -129,
+        158
+      ],
+      "combinedSecondaryUpper": -296,
+      "mean": 125166.31635290173,
+      "allLandedCrit": 176455.7594946658
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 459872,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1008,
+      "additionalUpper": [
+        -48,
+        -91,
+        -82,
+        0,
+        72,
+        152
+      ],
+      "combinedSecondaryUpper": -131,
+      "mean": 118842.85269470398,
+      "allLandedCrit": 176859.41491357386
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        125,
+        -16,
+        162
+      ],
+      "combinedSecondaryUpper": -191,
+      "mean": 122533.04175768029,
+      "allLandedCrit": 178435.19568691804
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        -15,
+        -44,
+        264
+      ],
+      "combinedSecondaryUpper": -257,
+      "mean": 120485.8101294047,
+      "allLandedCrit": 175040.95981584542
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 17010840,
+      "additionalUpper": [
+        -40,
+        -91,
+        187,
+        110,
+        -132,
+        274
+      ],
+      "combinedSecondaryUpper": -330,
+      "mean": 123949.37592087909,
+      "allLandedCrit": 176537.5060812436
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1595118,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 4466,
+      "additionalUpper": [
+        -69,
+        -117,
+        -25,
+        52,
+        25,
+        73
+      ],
+      "combinedSecondaryUpper": -148,
+      "mean": 116495.98965871365,
+      "allLandedCrit": 172344.54016821473
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        177,
+        -63,
+        83
+      ],
+      "combinedSecondaryUpper": -208,
+      "mean": 120661.70573000412,
+      "allLandedCrit": 174133.4910348472
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        37,
+        -91,
+        185
+      ],
+      "combinedSecondaryUpper": -274,
+      "mean": 119790.31863032513,
+      "allLandedCrit": 172579.52161376632
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 56727541,
+      "additionalUpper": [
+        -61,
+        -117,
+        244,
+        162,
+        -179,
+        195
+      ],
+      "combinedSecondaryUpper": -347,
+      "mean": 123321.77605012532,
+      "allLandedCrit": 172939.441412313
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 5231714,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK"
+      ],
+      "known": false,
+      "count": 16,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 275290,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 25648,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 978058,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 88814,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 192,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 3252436,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 304054,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 865,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 11050209,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1004846,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260901,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [],
+      "known": true,
+      "count": 1,
+      "additionalUpper": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "combinedSecondaryUpper": 0,
+      "mean": 117866.5321942944,
+      "allLandedCrit": 172842.47513609676
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        125,
+        -88,
+        10
+      ],
+      "combinedSecondaryUpper": -60,
+      "mean": 121533.47999246913,
+      "allLandedCrit": 174222.75802389302
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": true,
+      "count": 137,
+      "additionalUpper": [
+        4,
+        0,
+        143,
+        -15,
+        -116,
+        112
+      ],
+      "combinedSecondaryUpper": -126,
+      "mean": 119799.3477863598,
+      "allLandedCrit": 171527.60857642186
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": true,
+      "count": 17892,
+      "additionalUpper": [
+        8,
+        0,
+        269,
+        110,
+        -204,
+        122
+      ],
+      "combinedSecondaryUpper": -199,
+      "mean": 123278.101907433,
+      "allLandedCrit": 173386.45981780675
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2"
+      ],
+      "known": false,
+      "count": 1640,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1"
+      ],
+      "known": false,
+      "count": 6,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5,
+      "additionalUpper": [
+        -21,
+        -26,
+        57,
+        52,
+        -47,
+        -79
+      ],
+      "combinedSecondaryUpper": -17,
+      "mean": 116122.27387275138,
+      "allLandedCrit": 168655.62339476292
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        177,
+        -135,
+        -69
+      ],
+      "combinedSecondaryUpper": -77,
+      "mean": 119941.99314949277,
+      "allLandedCrit": 170610.1270887764
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 608,
+      "additionalUpper": [
+        -17,
+        -26,
+        200,
+        37,
+        -163,
+        33
+      ],
+      "combinedSecondaryUpper": -143,
+      "mean": 118313.56205168649,
+      "allLandedCrit": 168238.1538362407
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 70605,
+      "additionalUpper": [
+        -13,
+        -26,
+        326,
+        162,
+        -251,
+        43
+      ],
+      "combinedSecondaryUpper": -216,
+      "mean": 121656.92518165373,
+      "allLandedCrit": 169159.8915165715
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 6344,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 26,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 12,
+      "additionalUpper": [
+        -52,
+        -91,
+        -1,
+        38,
+        -50,
+        37
+      ],
+      "combinedSecondaryUpper": -51,
+      "mean": 115511.44757254215,
+      "allLandedCrit": 170291.98458698604
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        163,
+        -138,
+        47
+      ],
+      "combinedSecondaryUpper": -111,
+      "mean": 119751.96176634992,
+      "allLandedCrit": 171399.61566913564
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1630,
+      "additionalUpper": [
+        -48,
+        -91,
+        142,
+        23,
+        -166,
+        149
+      ],
+      "combinedSecondaryUpper": -177,
+      "mean": 117085.2247029021,
+      "allLandedCrit": 168222.6668624388
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 211720,
+      "additionalUpper": [
+        -44,
+        -91,
+        268,
+        148,
+        -254,
+        159
+      ],
+      "combinedSecondaryUpper": -250,
+      "mean": 120958.96327061117,
+      "allLandedCrit": 169598.6907416255
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 19596,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 72,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 60,
+      "additionalUpper": [
+        -73,
+        -117,
+        56,
+        90,
+        -97,
+        -42
+      ],
+      "combinedSecondaryUpper": -68,
+      "mean": 113711.52231806447,
+      "allLandedCrit": 165540.6637964296
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        215,
+        -185,
+        -32
+      ],
+      "combinedSecondaryUpper": -128,
+      "mean": 117751.92818196556,
+      "allLandedCrit": 167095.91959813738
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 7081,
+      "additionalUpper": [
+        -69,
+        -117,
+        199,
+        75,
+        -213,
+        70
+      ],
+      "combinedSecondaryUpper": -194,
+      "mean": 116592.81797254407,
+      "allLandedCrit": 165607.6363093813
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 800832,
+      "additionalUpper": [
+        -65,
+        -117,
+        325,
+        200,
+        -301,
+        80
+      ],
+      "combinedSecondaryUpper": -267,
+      "mean": 120417.98409290405,
+      "allLandedCrit": 167109.73199400646
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73818,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 312,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK"
+      ],
+      "known": true,
+      "count": 84,
+      "additionalUpper": [
+        4,
+        0,
+        -81,
+        -38,
+        122,
+        115
+      ],
+      "combinedSecondaryUpper": -80,
+      "mean": 120104.62674688894,
+      "allLandedCrit": 178663.65447635212
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        87,
+        34,
+        125
+      ],
+      "combinedSecondaryUpper": -140,
+      "mean": 124543.5992683889,
+      "allLandedCrit": 180623.44256507716
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": true,
+      "count": 11258,
+      "additionalUpper": [
+        8,
+        0,
+        62,
+        -53,
+        6,
+        227
+      ],
+      "combinedSecondaryUpper": -206,
+      "mean": 121448.0025761103,
+      "allLandedCrit": 176870.81383043673
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": true,
+      "count": 1440361,
+      "additionalUpper": [
+        12,
+        0,
+        188,
+        72,
+        -82,
+        237
+      ],
+      "combinedSecondaryUpper": -279,
+      "mean": 127085.94500770091,
+      "allLandedCrit": 180466.23794963164
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 134204,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 503,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 381,
+      "additionalUpper": [
+        -17,
+        -26,
+        -24,
+        14,
+        75,
+        36
+      ],
+      "combinedSecondaryUpper": -97,
+      "mean": 118310.54528607163,
+      "allLandedCrit": 175219.9265419193
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        139,
+        -13,
+        46
+      ],
+      "combinedSecondaryUpper": -157,
+      "mean": 123766.64820469005,
+      "allLandedCrit": 177939.76267350794
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 44791,
+      "additionalUpper": [
+        -13,
+        -26,
+        119,
+        -1,
+        -41,
+        148
+      ],
+      "combinedSecondaryUpper": -223,
+      "mean": 121522.59826606202,
+      "allLandedCrit": 174747.63122468436
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 5043422,
+      "additionalUpper": [
+        -9,
+        -26,
+        245,
+        124,
+        -129,
+        158
+      ],
+      "combinedSecondaryUpper": -296,
+      "mean": 125157.92785260317,
+      "allLandedCrit": 176444.25274820888
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 459872,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1966,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 1008,
+      "additionalUpper": [
+        -48,
+        -91,
+        -82,
+        0,
+        72,
+        152
+      ],
+      "combinedSecondaryUpper": -131,
+      "mean": 118833.60827901807,
+      "allLandedCrit": 176846.06408815525
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        125,
+        -16,
+        162
+      ],
+      "combinedSecondaryUpper": -191,
+      "mean": 122524.73597953584,
+      "allLandedCrit": 178423.36813062525
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 133957,
+      "additionalUpper": [
+        -44,
+        -91,
+        61,
+        -15,
+        -44,
+        264
+      ],
+      "combinedSecondaryUpper": -257,
+      "mean": 120477.64552141416,
+      "allLandedCrit": 175029.36992340817
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": true,
+      "count": 17010840,
+      "additionalUpper": [
+        -40,
+        -91,
+        187,
+        110,
+        -132,
+        274
+      ],
+      "combinedSecondaryUpper": -330,
+      "mean": 123939.489949498,
+      "allLandedCrit": 176523.73300143873
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1595118,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 6036,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 4466,
+      "additionalUpper": [
+        -69,
+        -117,
+        -25,
+        52,
+        25,
+        73
+      ],
+      "combinedSecondaryUpper": -148,
+      "mean": 116487.04502579516,
+      "allLandedCrit": 172331.52449390476
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        177,
+        -63,
+        83
+      ],
+      "combinedSecondaryUpper": -208,
+      "mean": 120652.74060425656,
+      "allLandedCrit": 174120.92616694066
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 511402,
+      "additionalUpper": [
+        -65,
+        -117,
+        118,
+        37,
+        -91,
+        185
+      ],
+      "combinedSecondaryUpper": -274,
+      "mean": 119781.51118353747,
+      "allLandedCrit": 172567.15465464676
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": true,
+      "count": 56727541,
+      "additionalUpper": [
+        -61,
+        -117,
+        244,
+        162,
+        -179,
+        195
+      ],
+      "combinedSecondaryUpper": -347,
+      "mean": 123313.23084524814,
+      "allLandedCrit": 172927.74606094277
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 5231714,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 22951,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK"
+      ],
+      "known": false,
+      "count": 16,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 2148,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 275290,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK"
+      ],
+      "known": false,
+      "count": 25648,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK"
+      ],
+      "known": false,
+      "count": 96,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 73,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 8644,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 978058,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 88814,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 384,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 192,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 25558,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 3252436,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 304054,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER"
+      ],
+      "known": false,
+      "count": 1152,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 865,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 99860,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 11050209,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "FINGER_2",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 1004846,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    },
+    {
+      "main": 260902,
+      "off": 260902,
+      "mask": [
+        "FINGER_1",
+        "NECK",
+        "SHOULDER",
+        "WAIST"
+      ],
+      "known": false,
+      "count": 4454,
+      "additionalUpper": null,
+      "combinedSecondaryUpper": null
+    }
+  ]
+}

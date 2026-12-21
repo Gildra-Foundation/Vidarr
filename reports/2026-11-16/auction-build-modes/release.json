@@ -1,0 +1,42 @@
+{
+  "status": "deployed_verified",
+  "commit": "989f8e953aa6f7dceb9609888646a20b7cc7f5b6",
+  "author": "Player",
+  "committer": "Player",
+  "pr": "https://github.com/Gildra-Foundation/Gildra/pull/15",
+  "prCI": 44147474161,
+  "authenticatedLiveCharacterCheck": false,
+  "prCIConclusion": "success",
+  "mergeRevision": "fc9e7642c6dff6408a26349f0d035af06b34062a",
+  "mergedAt": "2026-11-17T18:31:30Z",
+  "optionalVercelPreview": "failed; production deploy uses OVHcloud workflow",
+  "masterCI": 44148783077,
+  "masterCIConclusion": "success",
+  "deploy": 44150317059,
+  "deployAttempt": 2,
+  "deployConclusion": "success",
+  "deployedAt": "2026-11-17T18:43:47Z",
+  "runtime": {
+    "SOURCE_REVISION": "e6edaa47985e8a689ca29bf706f626fa313a52e1",
+    "RELEASE_ID": "43945347415-e6edaa47985e8a689ca29bf706f626fa313a52e1",
+    "API_IMAGE": "ghcr.io/gildra-foundation/gildra-api@sha256:67583cc015fed9ea7089f8df4f0e9f389f948efa361f61738ff8c6164304f33d",
+    "SCRAPER_IMAGE": "ghcr.io/gildra-foundation/gildra-scraper@sha256:8337c130e239eb2802648a51d5005314735edd9a029cba28a1c4729c61f5d1f0",
+    "ROTATION_WORKER_IMAGE": "ghcr.io/gildra-foundation/gildra-rotation-sim-worker@sha256:5b51b1b298514498ba6783e256e28e80e096f58bcccc2671abc9312af1accebf",
+    "DEPLOYED_AT": "2026-11-16T20:26:05Z",
+    "WEB_IMAGE": "ghcr.io/gildra-foundation/gildra-web@sha256:d7226e28819d07d1feda08573834cfd41da2e53dbd9935b64ef94a9c0b18583f",
+    "WEB_SOURCE_REVISION": "fc9e7642c6dff6408a26349f0d035af06b34062a"
+  },
+  "workerHealth": {
+    "status": 200,
+    "concurrency": "2"
+  },
+  "publicChecks": {
+    "passed": true,
+    "uiChecks": 8,
+    "apiChecks": 7,
+    "report": "~/Documents/Codex/2026-11-16/new-chat/outputs/gear-planner-live-checks/deployed-delivery-2026-11-17T18-44-20-471Z/report.json"
+  },
+  "healthyServices": 7,
+  "previousWebImageRetained": true,
+  "initialDeployFailure": "Public URL check encountered curl56 connection reset; successful retry on attempt2, followed by independent public verification."
+}

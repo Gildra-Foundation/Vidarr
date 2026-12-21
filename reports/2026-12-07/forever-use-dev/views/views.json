@@ -1,0 +1,162 @@
+[
+  {
+    "item": 11808,
+    "replacement": 11729,
+    "fights": 3750,
+    "lang": "ru",
+    "width": 390,
+    "count": 4,
+    "text": "Для классов с маной — 236–396 здоровья в обмен на 236–396 маны до её максимума.",
+    "image": "11808-ru-390.png"
+  },
+  {
+    "item": 11808,
+    "replacement": 11729,
+    "fights": 3750,
+    "lang": "ru",
+    "width": 1440,
+    "count": 4,
+    "text": "Для классов с маной — 236–396 здоровья в обмен на 236–396 маны до её максимума.",
+    "image": "11808-ru-1440.png"
+  },
+  {
+    "item": 11808,
+    "replacement": 11729,
+    "fights": 3750,
+    "lang": "en",
+    "width": 390,
+    "count": 4,
+    "text": "Mana users exchange 236–396 health for 236–396 mana, up to their mana cap.",
+    "image": "11808-en-390.png"
+  },
+  {
+    "item": 11808,
+    "replacement": 11729,
+    "fights": 3750,
+    "lang": "en",
+    "width": 1440,
+    "count": 4,
+    "text": "Mana users exchange 236–396 health for 236–396 mana, up to their mana cap.",
+    "image": "11808-en-1440.png"
+  },
+  {
+    "item": 9492,
+    "replacement": 11729,
+    "fights": 4500,
+    "lang": "ru",
+    "width": 390,
+    "count": 3,
+    "text": "Молния — 567–627 урона от сил природы. Щит — ещё 5 за срабатывание.",
+    "image": "9492-ru-390.png"
+  },
+  {
+    "item": 9492,
+    "replacement": 11729,
+    "fights": 4500,
+    "lang": "ru",
+    "width": 1440,
+    "count": 3,
+    "text": "Молния — 567–627 урона от сил природы. Щит — ещё 5 за срабатывание.",
+    "image": "9492-ru-1440.png"
+  },
+  {
+    "item": 9492,
+    "replacement": 11729,
+    "fights": 4500,
+    "lang": "en",
+    "width": 390,
+    "count": 3,
+    "text": "Lightning deals 567–627 Nature damage. The shield deals 5 per trigger.",
+    "image": "9492-en-390.png"
+  },
+  {
+    "item": 9492,
+    "replacement": 11729,
+    "fights": 4500,
+    "lang": "en",
+    "width": 1440,
+    "count": 3,
+    "text": "Lightning deals 567–627 Nature damage. The shield deals 5 per trigger.",
+    "image": "9492-en-1440.png"
+  },
+  {
+    "item": 3456,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "ru",
+    "width": 390,
+    "count": 90,
+    "text": "Гончая может быть в бою до 90 сек. Урон неизвестен.",
+    "image": "3456-ru-390.png"
+  },
+  {
+    "item": 3456,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "ru",
+    "width": 1440,
+    "count": 90,
+    "text": "Гончая может быть в бою до 90 сек. Урон неизвестен.",
+    "image": "3456-ru-1440.png"
+  },
+  {
+    "item": 3456,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "en",
+    "width": 390,
+    "count": 90,
+    "text": "The hound can be active for up to 90s. Damage is unknown.",
+    "image": "3456-en-390.png"
+  },
+  {
+    "item": 3456,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "en",
+    "width": 1440,
+    "count": 90,
+    "text": "The hound can be active for up to 90s. Damage is unknown.",
+    "image": "3456-en-1440.png"
+  },
+  {
+    "item": 13382,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "ru",
+    "width": 390,
+    "count": 2,
+    "text": "Урон от светлой магии — 170–278, по нежити — 340–556.",
+    "image": "13382-ru-390.png"
+  },
+  {
+    "item": 13382,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "ru",
+    "width": 1440,
+    "count": 2,
+    "text": "Урон от светлой магии — 170–278, по нежити — 340–556.",
+    "image": "13382-ru-1440.png"
+  },
+  {
+    "item": 13382,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "en",
+    "width": 390,
+    "count": 2,
+    "text": "Holy damage — 170–278, or 340–556 against undead.",
+    "image": "13382-en-390.png"
+  },
+  {
+    "item": 13382,
+    "replacement": 11815,
+    "fights": 3750,
+    "lang": "en",
+    "width": 1440,
+    "count": 2,
+    "text": "Holy damage — 170–278, or 340–556 against undead.",
+    "image": "13382-en-1440.png"
+  }
+]

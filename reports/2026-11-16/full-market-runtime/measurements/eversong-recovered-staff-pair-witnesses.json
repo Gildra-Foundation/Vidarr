@@ -1,0 +1,689 @@
+{
+  "snapshot": "public-eu-1925-20261118",
+  "market": "Eversong 10000 gold, Fury",
+  "bothPaidAndLegal": 131684,
+  "bothProcFreeWithZeroIntrinsicNativeStats": 11224,
+  "largestFixedSubclassSpeedGroup": 284,
+  "source": "17 market weapon choices in each hand, all legal two-paid staff purchases, no manual item IDs; native minimum, maximum, swing time, level and equipped ID checked for each profile. Other fourteen slots fixed at recorded worn gear. First pass all 284. Independent precision uses cheapest and most expensive per ordered display-range pair, plus owned baseline in both.",
+  "method": "Raw per-iteration native arrays; observed two-witness screen requires two different exact fight vectors each no dearer, with per-fight lower delta > 1.96 times Popoviciu width/(2 sqrt(scored fights)). Uses 99 or 749 observations, excludes SimC warmup. Same-price equal vectors remain. Sparse fits choose linearly independent witnesses in price order using features only. Error pad in sparse screen is measured on this finite validation set; it is not a proof for unseen receipts.",
+  "precision": [
+    {
+      "n": 100,
+      "seed": 31459,
+      "receipts": 284,
+      "scoredFightsPerReceipt": 99,
+      "distinctNativeTraces": 1,
+      "distinctFightVectors": 49,
+      "distinctRawNativeWeaponDpsPairs": 64,
+      "distinctResolvedDamageRanges": 49,
+      "damageRangeClassesWithDifferentNativeDps": 13,
+      "damageRangeClassesWithDifferentFights": 0,
+      "integerClassesWithDifferentFights": 0,
+      "cheaperReceiptsWithBitIdenticalAllFights": 235,
+      "sameOrLowerPriceWithOneStrictWitness": 272,
+      "sameOrLowerPriceWithTwoDistinctStrictWitnesses": 268,
+      "sparseResearchScreenWithTwo": 268,
+      "falseTwoWitnessFlagsOnThisFiniteDomain": 0,
+      "fitsAgainstSeparateNativeRuns": {
+        "tooltip": {
+          "anchors": 3,
+          "anchorReceipts": [
+            [
+              147,
+              147
+            ],
+            [
+              147,
+              276
+            ],
+            [
+              279,
+              147
+            ]
+          ],
+          "maxIndependentSampleError": 20.488649171267753,
+          "maxIndependentMeanError": 18.152258937057923
+        },
+        "raw": {
+          "anchors": 3,
+          "anchorReceipts": [
+            [
+              147,
+              147
+            ],
+            [
+              147,
+              354
+            ],
+            [
+              365,
+              147
+            ]
+          ],
+          "maxIndependentSampleError": 437.0268977644009,
+          "maxIndependentMeanError": 400.42755912547
+        },
+        "integer-ap": {
+          "anchors": 6,
+          "anchorReceipts": [
+            [
+              147,
+              147
+            ],
+            [
+              147,
+              276
+            ],
+            [
+              147,
+              289
+            ],
+            [
+              147,
+              303
+            ],
+            [
+              279,
+              147
+            ],
+            [
+              295,
+              147
+            ]
+          ],
+          "maxIndependentSampleError": 4.097349819494411,
+          "maxIndependentMeanError": 1.755845173713169
+        }
+      },
+      "ownedMean": 180478.89036971674,
+      "marketMinMean": 117898.33883640001,
+      "marketMaxMean": 118298.76639552542,
+      "appliedStatVectors": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          16.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "separateExactHandControlStudy": {
+        "mainWeaponAp": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "offWeaponAp": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "anchors": [
+          [
+            147,
+            147
+          ],
+          [
+            147,
+            276
+          ],
+          [
+            147,
+            289
+          ],
+          [
+            147,
+            303
+          ],
+          [
+            147,
+            323
+          ],
+          [
+            147,
+            330
+          ],
+          [
+            147,
+            346
+          ],
+          [
+            279,
+            147
+          ],
+          [
+            295,
+            147
+          ],
+          [
+            311,
+            147
+          ],
+          [
+            331,
+            147
+          ],
+          [
+            338,
+            147
+          ],
+          [
+            354,
+            147
+          ]
+        ],
+        "distinctAnchorFights": 13,
+        "totalIndependentReceipts": 284,
+        "maxAbsDpsErrorInIndividualFight": 7.275957614183426e-11,
+        "maxAbsDpsMeanError": 2.9103830456733704e-11,
+        "maxAbsStandardErrorDifference": 4.570382840298462e-13,
+        "twoWitnessReceipts": 268,
+        "falseWitnessReceipts": 0,
+        "missedMeasuredEliminations": 0,
+        "sameHighestMeasuredPurchase": true,
+        "bestKeptReceipt": [
+          279,
+          276
+        ],
+        "remainingForExactTieBreak": 16
+      }
+    },
+    {
+      "n": 750,
+      "seed": 4862137,
+      "receipts": 62,
+      "scoredFightsPerReceipt": 749,
+      "distinctNativeTraces": 1,
+      "distinctFightVectors": 49,
+      "distinctRawNativeWeaponDpsPairs": 49,
+      "distinctResolvedDamageRanges": 49,
+      "damageRangeClassesWithDifferentNativeDps": 0,
+      "damageRangeClassesWithDifferentFights": 0,
+      "integerClassesWithDifferentFights": 0,
+      "cheaperReceiptsWithBitIdenticalAllFights": 13,
+      "sameOrLowerPriceWithOneStrictWitness": 59,
+      "sameOrLowerPriceWithTwoDistinctStrictWitnesses": 57,
+      "sparseResearchScreenWithTwo": 57,
+      "falseTwoWitnessFlagsOnThisFiniteDomain": 0,
+      "fitsAgainstSeparateNativeRuns": {
+        "tooltip": {
+          "anchors": 3,
+          "anchorReceipts": [
+            [
+              147,
+              147
+            ],
+            [
+              147,
+              276
+            ],
+            [
+              279,
+              147
+            ]
+          ],
+          "maxIndependentSampleError": 21.762477281255997,
+          "maxIndependentMeanError": 18.121236042003147
+        },
+        "raw": {
+          "anchors": 3,
+          "anchorReceipts": [
+            [
+              147,
+              147
+            ],
+            [
+              147,
+              276
+            ],
+            [
+              279,
+              147
+            ]
+          ],
+          "maxIndependentSampleError": 14.996737380890409,
+          "maxIndependentMeanError": 12.065221102835494
+        },
+        "integer-ap": {
+          "anchors": 6,
+          "anchorReceipts": [
+            [
+              147,
+              147
+            ],
+            [
+              147,
+              276
+            ],
+            [
+              147,
+              289
+            ],
+            [
+              147,
+              303
+            ],
+            [
+              279,
+              147
+            ],
+            [
+              295,
+              147
+            ]
+          ],
+          "maxIndependentSampleError": 5.231556950224331,
+          "maxIndependentMeanError": 1.743682625994552
+        }
+      },
+      "ownedMean": 180373.08095612383,
+      "marketMinMean": 117788.80616019141,
+      "marketMaxMean": 118189.97186913143,
+      "appliedStatVectors": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          16.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "separateExactHandControlStudy": {
+        "mainWeaponAp": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "offWeaponAp": [
+          3,
+          4,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "anchors": [
+          [
+            147,
+            147
+          ],
+          [
+            147,
+            276
+          ],
+          [
+            147,
+            289
+          ],
+          [
+            147,
+            303
+          ],
+          [
+            147,
+            323
+          ],
+          [
+            147,
+            330
+          ],
+          [
+            147,
+            346
+          ],
+          [
+            279,
+            147
+          ],
+          [
+            295,
+            147
+          ],
+          [
+            311,
+            147
+          ],
+          [
+            331,
+            147
+          ],
+          [
+            338,
+            147
+          ],
+          [
+            354,
+            147
+          ]
+        ],
+        "distinctAnchorFights": 13,
+        "totalIndependentReceipts": 62,
+        "maxAbsDpsErrorInIndividualFight": 7.275957614183426e-11,
+        "maxAbsDpsMeanError": 2.9103830456733704e-11,
+        "maxAbsStandardErrorDifference": 6.646442627624033e-14,
+        "twoWitnessReceipts": 57,
+        "falseWitnessReceipts": 0,
+        "missedMeasuredEliminations": 0,
+        "sameHighestMeasuredPurchase": true,
+        "bestKeptReceipt": [
+          279,
+          276
+        ],
+        "remainingForExactTieBreak": 5
+      }
+    }
+  ],
+  "limitation": "Default Fury oil adds stats on equipped weapons. UI DPS is from rounded damage; combat AP uses raw DBC DPS and truncates (main, off, and weighted both). ID, ilvl readers, effects, variable modifiers/AP rounding, other legal continuations, and action or target health decisions still need general accounting. Strict witness analysis is diagnostic. Every purchase in this slice loses to owned weapons. Do not use observational equality or a fitted bound as a production filter.",
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/weapon-receipt-witnesses.1lWWCQ7O",
+  "hypothesis": "For this equipped actor on this finite family only, observed combat follows a single schedule per fixed seed. Benchmark a star of legal probes using native weapon AP state trunc(6*dps), one axis at a time: F(i,j) approximated by F(i,b)+[F(a,j)-F(a,b)] per scored iteration. Compare to original native independent receipts. Explicitly reserve exact rescoring in an unresolved/tie window. MID2/APL identity and other continuations not inferred from these two precision sets.",
+  "independentStockFury": {
+    "source": "outputs/full-market-runtime/private-replay/requested-slot-product/mid2-fury-weapon-audit.yPrj4f/report.json",
+    "sha256": "5d56904127f356edefa0348bc38afdac3599527d298644d01858f934ded641a5",
+    "result": {
+      "profile": "[redacted]",
+      "profileSha256": "e872cca507063e3d63b84e522688b4ad44b2f7f7664e50e3f5553cf3f858088c",
+      "engineSha256": "a242dcd56f53874256c0cbebbced0a4764c35d5c7f9e8cc0dde63bc6aa608c67",
+      "seed": 19791119,
+      "variantSource": "Actual 284 legal affordable saved-market pairs of plain two-handed staves, identical native applied stats in each hand. Chose lowest cost per main/off native AP category. Only the two stock weapon lines changed, retaining stock talent tree, racial, Omnium talents, action list, other 14 gear slots and default consumables including both temporary weapon oils. Purchased weapons retain the actual market variant instead of inheriting a permanent stock enchant.",
+      "scenario": {
+        "fightStyle": "Patchwerk",
+        "targets": 1,
+        "fightSeconds": 120,
+        "fixedTime": true,
+        "threadsPerProcess": 1,
+        "workerConcurrency": 2,
+        "cpuAffinity": [
+          0,
+          1
+        ]
+      },
+      "prediction": "Y(i,j) = Y(i,lowest) + Y(lowest,j) - Y(lowest,lowest), applied independently at each recorded native iteration. Anchors chosen before looking at measured DPS. Integer categories are trunc(6 * native weapon DPS).",
+      "results": {
+        "100": {
+          "apLevels": [
+            3,
+            4,
+            9,
+            10,
+            11,
+            13,
+            14
+          ],
+          "directConfigurations": 49,
+          "anchors": 13,
+          "independentHeldOutConfigurations": 36,
+          "nativeIterations": 100,
+          "reportedDpsSamplesPerConfiguration": 99,
+          "directDpsMeanRange": [
+            185305.2943986341,
+            185787.6768559392
+          ],
+          "distinctFullTraceFiles": 1,
+          "maxDifferentTraceLinesPerConfiguration": 0,
+          "referenceTraceSha256": "b34f042ac4bf819bf6f55794be807013208f0c865b6cb8d36d7dcf11f54e8bfb",
+          "constantAppliedStatVectorPerHand": true,
+          "maxAbsolutePerFightDpsError": 1.7462298274040222e-10,
+          "maxAbsoluteMeanDpsError": 8.731149137020111e-11,
+          "maxAbsoluteStandardErrorError": 7.958078640513122e-13,
+          "largestSingleFightErrorExample": {
+            "main": 13,
+            "off": 10,
+            "maxPerFight": 1.7462298274040222e-10,
+            "iteration": 19,
+            "maxMean": 2.9103830456733704e-11,
+            "maxStandardError": 7.958078640513122e-13
+          },
+          "worstCells": [
+            {
+              "main": 13,
+              "off": 10,
+              "maxPerFight": 1.7462298274040222e-10,
+              "iteration": 19,
+              "maxMean": 2.9103830456733704e-11,
+              "maxStandardError": 7.958078640513122e-13
+            },
+            {
+              "main": 14,
+              "off": 13,
+              "maxPerFight": 1.4551915228366852e-10,
+              "iteration": 5,
+              "maxMean": 5.820766091346741e-11,
+              "maxStandardError": 1.1368683772161603e-13
+            },
+            {
+              "main": 14,
+              "off": 9,
+              "maxPerFight": 1.4551915228366852e-10,
+              "iteration": 5,
+              "maxMean": 8.731149137020111e-11,
+              "maxStandardError": 1.1368683772161603e-13
+            }
+          ]
+        },
+        "750": {
+          "apLevels": [
+            3,
+            10,
+            14
+          ],
+          "directConfigurations": 9,
+          "anchors": 5,
+          "independentHeldOutConfigurations": 4,
+          "nativeIterations": 750,
+          "reportedDpsSamplesPerConfiguration": 749,
+          "directDpsMeanRange": [
+            184404.00730125315,
+            184883.65448651425
+          ],
+          "distinctFullTraceFiles": 1,
+          "maxDifferentTraceLinesPerConfiguration": 0,
+          "referenceTraceSha256": "d572790fc228b0fc0c8b02efdecea6a78ef349023b3ff78c3b1b2ea1c534933d",
+          "constantAppliedStatVectorPerHand": true,
+          "maxAbsolutePerFightDpsError": 1.7462298274040222e-10,
+          "maxAbsoluteMeanDpsError": 2.9103830456733704e-10,
+          "maxAbsoluteStandardErrorError": 1.9895196601282805e-13,
+          "largestSingleFightErrorExample": {
+            "main": 14,
+            "off": 14,
+            "maxPerFight": 1.7462298274040222e-10,
+            "iteration": 595,
+            "maxMean": 1.1641532182693481e-10,
+            "maxStandardError": 1.9895196601282805e-13
+          },
+          "worstCells": [
+            {
+              "main": 14,
+              "off": 14,
+              "maxPerFight": 1.7462298274040222e-10,
+              "iteration": 595,
+              "maxMean": 1.1641532182693481e-10,
+              "maxStandardError": 1.9895196601282805e-13
+            },
+            {
+              "main": 10,
+              "off": 10,
+              "maxPerFight": 1.4551915228366852e-10,
+              "iteration": 471,
+              "maxMean": 2.0372681319713593e-10,
+              "maxStandardError": 2.842170943040401e-14
+            },
+            {
+              "main": 10,
+              "off": 14,
+              "maxPerFight": 1.4551915228366852e-10,
+              "iteration": 501,
+              "maxMean": 0.0,
+              "maxStandardError": 2.842170943040401e-14
+            }
+          ]
+        }
+      },
+      "trace": "Compared entire emitted iteration records byte-for-byte, each containing event hash, count and seed. Native event hash covers event time in milliseconds, identifier, canceled/rescheduled status and name.",
+      "scope": "Matched event fingerprints and numerical residuals are measured for these two fixed matrices on the named stock profile and seed. They do not certify other characters, items, changing effects, encounters or all seeds. The 750 slice reused the requested seed at a longer native horizon; common prefix iterations overlap."
+    }
+  },
+  "crossHandGuard": {
+    "source": "Pinned 18428cd composite_weapon_attack_power_by_type, default auto_attack_base_modifier 0 in this check. Ordered main/off/both AP. Native equipment with same item alias may still be observed by numeric equipped, parent, sets and other effects. Same public min/max and speed do not fix raw WDPS or integer BOTH AP with arbitrary second hand. Changing the combined AP in this explicit control did not change the observed Fury mean in either run. No production transfer between these item IDs.",
+    "observations": [
+      {
+        "main": 260898,
+        "off": 222468,
+        "offLot": 1208111157,
+        "receiptCost": 18677700,
+        "n": 100,
+        "seed": 31459,
+        "rawMain": 0.5345799922943115,
+        "rawOff": 13.437540054321289,
+        "mainAP": 3,
+        "offAP": 80,
+        "bothAP": 29,
+        "mean": 119581.43951611036,
+        "se": 496.24760651024974,
+        "trace": "20d387e537926b664169dde0c15b280620ea159e41fb5aa9e32939233ef2117d"
+      },
+      {
+        "main": 23346,
+        "off": 222468,
+        "offLot": 1208111157,
+        "receiptCost": 21127600,
+        "n": 100,
+        "seed": 31459,
+        "rawMain": 0.5158699750900269,
+        "rawOff": 13.437540054321289,
+        "mainAP": 3,
+        "offAP": 80,
+        "bothAP": 28,
+        "mean": 119581.43951611036,
+        "se": 496.24760651024974,
+        "trace": "20d387e537926b664169dde0c15b280620ea159e41fb5aa9e32939233ef2117d"
+      },
+      {
+        "main": 260898,
+        "off": 222468,
+        "offLot": 1208111157,
+        "receiptCost": 18677700,
+        "n": 750,
+        "seed": 4862137,
+        "rawMain": 0.5345799922943115,
+        "rawOff": 13.437540054321289,
+        "mainAP": 3,
+        "offAP": 80,
+        "bothAP": 29,
+        "mean": 120154.8947900383,
+        "se": 159.53915179866715,
+        "trace": "c0a0708bf2d2c08cf23c2c2a8bdef8c97599591d86ba93ab064587e894d81cec"
+      },
+      {
+        "main": 23346,
+        "off": 222468,
+        "offLot": 1208111157,
+        "receiptCost": 21127600,
+        "n": 750,
+        "seed": 4862137,
+        "rawMain": 0.5158699750900269,
+        "rawOff": 13.437540054321289,
+        "mainAP": 3,
+        "offAP": 80,
+        "bothAP": 28,
+        "mean": 120154.8947900383,
+        "se": 159.53915179866715,
+        "trace": "c0a0708bf2d2c08cf23c2c2a8bdef8c97599591d86ba93ab064587e894d81cec"
+      }
+    ]
+  }
+}

@@ -1,0 +1,464 @@
+[
+  {
+    "spec": "warrior-fury",
+    "companion": null,
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "280,72 → 285,96 DPS · Δ 5,24 ± 0,01",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "405,97",
+            "405,97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "280,72 → 285,96 DPS · Δ 5,24 ± 0,01",
+        "profileLabel": "Воин, неистовство · 120 с · 750 боёв",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "405,97",
+            "405,97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "280.72 → 285.96 DPS · Δ 5.24 ± 0.01",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "405.97",
+            "405.97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "280.72 → 285.96 DPS · Δ 5.24 ± 0.01",
+        "profileLabel": "Fury warrior · 120 s · 750 fights",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "405.97",
+            "405.97"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+    "mode": "full",
+    "slots": [
+      0
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 399.0357795463074,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Head",
+          "item": {
+            "id": 275006
+          },
+          "name": "Krol'dok Warplate Helmet",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "kroldok-stronghold",
+              "kind": "dungeon",
+              "zone": "Krol'dok Stronghold",
+              "zoneId": 16842,
+              "boss": "Nar'gurk",
+              "npcId": 258964,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 405.97424202918677,
+      "gain": 6.938462482879345,
+      "gainPerGold": null,
+      "gainStandardError": 0.017743454640740765
+    },
+    "native": {
+      "engine": "ForeverSims",
+      "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+      "preset": "warrior-fury",
+      "iterations": 750,
+      "seed": 3241701,
+      "duration": 120,
+      "baseline": 280.72033990634344,
+      "dps": 285.9630352442595,
+      "gain": 5.242695337916091,
+      "standardError": 0.014628185643991567,
+      "changes": {
+        "head": 275006
+      },
+      "controlLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "trialLimitations": {
+        "effects": [],
+        "sets": [],
+        "stats": null
+      },
+      "emptySlots": [
+        "head"
+      ]
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "kroldok-stronghold"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "setEffects": {
+      "bestDps": {
+        "gained": [
+          {
+            "id": 2135,
+            "name": "Krol'dok Battlegear",
+            "count": 2
+          }
+        ],
+        "lost": [],
+        "gain": 0,
+        "standardError": 0,
+        "withoutGain": 6.689688126899762,
+        "iterations": 750,
+        "controlFights": 750
+      }
+    },
+    "spec": "warrior-fury",
+    "companion": 275005,
+    "foreignGuestHTTP": 404,
+    "rows": [
+      {
+        "lang": "ru",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "380,66",
+            "380,66"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · В пределах погрешности",
+          "Получено · Krol'dok Battlegear ×2",
+          "Без изменения бонусов · +6,69 DPS",
+          "Вклад бонусов уже в итоге · 0 ± 0 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "ru",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "На этом примере замену воспроизвести нельзя.",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Режим",
+          "Быстрый",
+          "Полный"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "380,66",
+            "380,66"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Вклад комплектов · В пределах погрешности",
+          "Получено · Krol'dok Battlegear ×2",
+          "Без изменения бонусов · +6,69 DPS",
+          "Вклад бонусов уже в итоге · 0 ± 0 DPS",
+          "WoWSims · 750 боёв"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "380.66",
+            "380.66"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · Within margin of error",
+          "Gained · Krol'dok Battlegear ×2",
+          "Item change alone · +6.69 DPS",
+          "Bonus effect included in total · 0 ± 0 DPS",
+          "WoWSims · 750 fights"
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1440,
+        "overflow": 0,
+        "errors": [],
+        "line": "This preset cannot reproduce the swap.",
+        "bosses": [
+          "Nar'gurk"
+        ],
+        "headings": [
+          "Search",
+          "Quick",
+          "Full"
+        ],
+        "matrix": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "380.66",
+            "380.66"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "—",
+            "—"
+          ]
+        ],
+        "clipped": false,
+        "setLines": [
+          "Set bonuses · Within margin of error",
+          "Gained · Krol'dok Battlegear ×2",
+          "Item change alone · +6.69 DPS",
+          "Bonus effect included in total · 0 ± 0 DPS",
+          "WoWSims · 750 fights"
+        ]
+      }
+    ],
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "ace66e50bc8ba68f51f28f7340b7535761551c37",
+    "mode": "full",
+    "slots": [
+      0
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 373.97414050724694,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Head",
+          "item": {
+            "id": 275006
+          },
+          "name": "Krol'dok Warplate Helmet",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "kroldok-stronghold",
+              "kind": "dungeon",
+              "zone": "Krol'dok Stronghold",
+              "zoneId": 16842,
+              "boss": "Nar'gurk",
+              "npcId": 258964,
+              "evidence": "https://playfulls.com/loot-tables/dungeons/kroldok-stronghold"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 380.6638286341467,
+      "gain": 6.689688126899739,
+      "gainPerGold": null,
+      "gainStandardError": 0.01711266092637491
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "kroldok-stronghold"
+    ],
+    "domainExhausted": true
+  }
+]

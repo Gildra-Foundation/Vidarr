@@ -1,0 +1,90 @@
+[
+  {
+    "mode": "equipment",
+    "cache": "cold",
+    "version": "control",
+    "firstMs": 2096.336996,
+    "elapsedMs": 9244.793548,
+    "nativeProfiles": 16,
+    "nativeCpuSeconds": 10.190909999999999,
+    "verdictSha256": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1",
+    "dataComplete": false
+  },
+  {
+    "mode": "equipment",
+    "cache": "cold",
+    "version": "candidate",
+    "firstMs": 1776.751472,
+    "elapsedMs": 8151.886772,
+    "nativeProfiles": 16,
+    "nativeCpuSeconds": 9.394418999999997,
+    "verdictSha256": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1",
+    "dataComplete": false
+  },
+  {
+    "mode": "equipment",
+    "cache": "warm",
+    "version": "control",
+    "firstMs": 335.12317299999995,
+    "elapsedMs": 2792.976715999999,
+    "nativeProfiles": 0,
+    "nativeCpuSeconds": 1.1614320000000014,
+    "verdictSha256": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1",
+    "dataComplete": false
+  },
+  {
+    "mode": "equipment",
+    "cache": "warm",
+    "version": "candidate",
+    "firstMs": 106.094513,
+    "elapsedMs": 1193.4985769999985,
+    "nativeProfiles": 0,
+    "nativeCpuSeconds": 0,
+    "verdictSha256": "693892a11c4da85222287b0dfa700b0d08e2ab016c4a6bfeea8a6a2cfa93e6a1",
+    "dataComplete": false
+  },
+  {
+    "mode": "enhanced",
+    "cache": "cold",
+    "version": "control",
+    "firstMs": 2095.2670580000004,
+    "elapsedMs": 146034.99420000002,
+    "nativeProfiles": 461,
+    "nativeCpuSeconds": 244.14892600000005,
+    "verdictSha256": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e",
+    "dataComplete": false
+  },
+  {
+    "mode": "enhanced",
+    "cache": "cold",
+    "version": "candidate",
+    "firstMs": 1577.815626,
+    "elapsedMs": 149395.723315,
+    "nativeProfiles": 461,
+    "nativeCpuSeconds": 248.48312999999996,
+    "verdictSha256": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e",
+    "dataComplete": false
+  },
+  {
+    "mode": "enhanced",
+    "cache": "warm",
+    "version": "control",
+    "firstMs": 438.79891599999974,
+    "elapsedMs": 5748.014709999989,
+    "nativeProfiles": 0,
+    "nativeCpuSeconds": 1.2466019999999958,
+    "verdictSha256": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e",
+    "dataComplete": false
+  },
+  {
+    "mode": "enhanced",
+    "cache": "warm",
+    "version": "candidate",
+    "firstMs": 136.61777599999914,
+    "elapsedMs": 3445.920689999999,
+    "nativeProfiles": 0,
+    "nativeCpuSeconds": 0,
+    "verdictSha256": "de0d0756810d5da9715e23d4e83fdb9fe028335329f6efd2c595d1bfdaf1869e",
+    "dataComplete": false
+  }
+]

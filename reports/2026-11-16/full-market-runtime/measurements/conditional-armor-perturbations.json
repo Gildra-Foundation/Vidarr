@@ -1,0 +1,2402 @@
+[
+  {
+    "group": 4441,
+    "cut": "strength",
+    "step": 1,
+    "delta": -24.680087609245675
+  },
+  {
+    "group": 4441,
+    "cut": "strength",
+    "step": 2,
+    "delta": -51.18659740494331
+  },
+  {
+    "group": 4441,
+    "cut": "strength",
+    "step": 4,
+    "delta": -104.47635817306582
+  },
+  {
+    "group": 4441,
+    "cut": "strength",
+    "step": 8,
+    "delta": -219.99999138542626
+  },
+  {
+    "group": 4441,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -52.74536119205004
+  },
+  {
+    "group": 4441,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -105.4907223842456
+  },
+  {
+    "group": 4441,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -218.18372265662765
+  },
+  {
+    "group": 4441,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -452.60755017715564
+  },
+  {
+    "group": 4441,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.97453621713794
+  },
+  {
+    "group": 4441,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -115.94907243427588
+  },
+  {
+    "group": 4441,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -231.89814486855175
+  },
+  {
+    "group": 4441,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -463.79628973720537
+  },
+  {
+    "group": 4441,
+    "cut": "armor",
+    "step": 1,
+    "delta": -0.04804713542398531
+  },
+  {
+    "group": 4441,
+    "cut": "armor",
+    "step": 2,
+    "delta": -1.9711774109164253
+  },
+  {
+    "group": 4441,
+    "cut": "armor",
+    "step": 4,
+    "delta": -6.491399201040622
+  },
+  {
+    "group": 4441,
+    "cut": "armor",
+    "step": 8,
+    "delta": -23.96616041105881
+  },
+  {
+    "group": 4217,
+    "cut": "strength",
+    "step": 1,
+    "delta": -24.699710518325446
+  },
+  {
+    "group": 4217,
+    "cut": "strength",
+    "step": 2,
+    "delta": -53.335138988652034
+  },
+  {
+    "group": 4217,
+    "cut": "strength",
+    "step": 4,
+    "delta": -103.39527598666609
+  },
+  {
+    "group": 4217,
+    "cut": "strength",
+    "step": 8,
+    "delta": -217.3704585605301
+  },
+  {
+    "group": 4217,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.841721160162706
+  },
+  {
+    "group": 4217,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.68344232036907
+  },
+  {
+    "group": 4217,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -235.36688464072358
+  },
+  {
+    "group": 4217,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -470.7337692814908
+  },
+  {
+    "group": 4217,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -58.21279798467003
+  },
+  {
+    "group": 4217,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -116.42559596925275
+  },
+  {
+    "group": 4217,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -232.85119193857827
+  },
+  {
+    "group": 4217,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -465.702383877142
+  },
+  {
+    "group": 4217,
+    "cut": "armor",
+    "step": 1,
+    "delta": -1.3341949740279233
+  },
+  {
+    "group": 4217,
+    "cut": "armor",
+    "step": 2,
+    "delta": -2.6999058112851344
+  },
+  {
+    "group": 4217,
+    "cut": "armor",
+    "step": 4,
+    "delta": -6.856352717484697
+  },
+  {
+    "group": 4217,
+    "cut": "armor",
+    "step": 8,
+    "delta": -24.699710518325446
+  },
+  {
+    "group": 4673,
+    "cut": "strength",
+    "step": 1,
+    "delta": -32.233606606168905
+  },
+  {
+    "group": 4673,
+    "cut": "strength",
+    "step": 2,
+    "delta": -59.547770499804756
+  },
+  {
+    "group": 4673,
+    "cut": "strength",
+    "step": 4,
+    "delta": -112.65555559363565
+  },
+  {
+    "group": 4673,
+    "cut": "strength",
+    "step": 8,
+    "delta": -219.11507908109343
+  },
+  {
+    "group": 4673,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.80517453458742
+  },
+  {
+    "group": 4673,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.61034906920395
+  },
+  {
+    "group": 4673,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -235.220698138437
+  },
+  {
+    "group": 4673,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -470.4413962768158
+  },
+  {
+    "group": 4673,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.78968713458744
+  },
+  {
+    "group": 4673,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -115.57937426916033
+  },
+  {
+    "group": 4673,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -231.1587485383061
+  },
+  {
+    "group": 4673,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -462.3174970766413
+  },
+  {
+    "group": 4673,
+    "cut": "armor",
+    "step": 1,
+    "delta": -8.656944957678206
+  },
+  {
+    "group": 4673,
+    "cut": "armor",
+    "step": 2,
+    "delta": -8.789067027770216
+  },
+  {
+    "group": 4673,
+    "cut": "armor",
+    "step": 4,
+    "delta": -17.96137157182966
+  },
+  {
+    "group": 4673,
+    "cut": "armor",
+    "step": 8,
+    "delta": -29.87032414872374
+  },
+  {
+    "group": 4514,
+    "cut": "strength",
+    "step": 1,
+    "delta": -32.13196757737023
+  },
+  {
+    "group": 4514,
+    "cut": "strength",
+    "step": 2,
+    "delta": -59.429616552151856
+  },
+  {
+    "group": 4514,
+    "cut": "strength",
+    "step": 4,
+    "delta": -112.61498424012098
+  },
+  {
+    "group": 4514,
+    "cut": "strength",
+    "step": 8,
+    "delta": -218.99385202978738
+  },
+  {
+    "group": 4514,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.80102631973568
+  },
+  {
+    "group": 4514,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.60205263939861
+  },
+  {
+    "group": 4514,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -235.20410527885542
+  },
+  {
+    "group": 4514,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -470.40821055765264
+  },
+  {
+    "group": 4514,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.8501854325732
+  },
+  {
+    "group": 4514,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -115.70037086511729
+  },
+  {
+    "group": 4514,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -231.40074173030735
+  },
+  {
+    "group": 4514,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -462.8014834605856
+  },
+  {
+    "group": 4514,
+    "cut": "armor",
+    "step": 1,
+    "delta": -8.601901288027875
+  },
+  {
+    "group": 4514,
+    "cut": "armor",
+    "step": 2,
+    "delta": -8.753181593303452
+  },
+  {
+    "group": 4514,
+    "cut": "armor",
+    "step": 4,
+    "delta": -17.823526690815925
+  },
+  {
+    "group": 4514,
+    "cut": "armor",
+    "step": 8,
+    "delta": -29.82524984817428
+  },
+  {
+    "group": 4209,
+    "cut": "strength",
+    "step": 1,
+    "delta": -25.451596262675594
+  },
+  {
+    "group": 4209,
+    "cut": "strength",
+    "step": 2,
+    "delta": -50.42513947279076
+  },
+  {
+    "group": 4209,
+    "cut": "strength",
+    "step": 4,
+    "delta": -113.57603585631296
+  },
+  {
+    "group": 4209,
+    "cut": "strength",
+    "step": 8,
+    "delta": -222.70308262328035
+  },
+  {
+    "group": 4209,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.953786608966766
+  },
+  {
+    "group": 4209,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.90757321791898
+  },
+  {
+    "group": 4209,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -235.8151464358234
+  },
+  {
+    "group": 4209,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -471.6302928717196
+  },
+  {
+    "group": 4209,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.92478130610834
+  },
+  {
+    "group": 4209,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -115.84956261220213
+  },
+  {
+    "group": 4209,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -231.69912522444793
+  },
+  {
+    "group": 4209,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -463.3982504489104
+  },
+  {
+    "group": 4209,
+    "cut": "armor",
+    "step": 1,
+    "delta": -0.5702028774976498
+  },
+  {
+    "group": 4209,
+    "cut": "armor",
+    "step": 2,
+    "delta": -1.851345696253702
+  },
+  {
+    "group": 4209,
+    "cut": "armor",
+    "step": 4,
+    "delta": -11.026098159432877
+  },
+  {
+    "group": 4209,
+    "cut": "armor",
+    "step": 8,
+    "delta": -25.451596262675594
+  },
+  {
+    "group": 4671,
+    "cut": "strength",
+    "step": 1,
+    "delta": -28.505834900555783
+  },
+  {
+    "group": 4671,
+    "cut": "strength",
+    "step": 2,
+    "delta": -52.997255711001344
+  },
+  {
+    "group": 4671,
+    "cut": "strength",
+    "step": 4,
+    "delta": -104.82669892841659
+  },
+  {
+    "group": 4671,
+    "cut": "strength",
+    "step": 8,
+    "delta": -224.77397738602303
+  },
+  {
+    "group": 4671,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.80220325614209
+  },
+  {
+    "group": 4671,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.60440651225508
+  },
+  {
+    "group": 4671,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -235.2088130244956
+  },
+  {
+    "group": 4671,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -470.417626048933
+  },
+  {
+    "group": 4671,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.83855932463484
+  },
+  {
+    "group": 4671,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -115.67711864918238
+  },
+  {
+    "group": 4671,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -231.35423729836475
+  },
+  {
+    "group": 4671,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -462.7084745967004
+  },
+  {
+    "group": 4671,
+    "cut": "armor",
+    "step": 1,
+    "delta": -5.222545210985118
+  },
+  {
+    "group": 4671,
+    "cut": "armor",
+    "step": 2,
+    "delta": -6.555230068508536
+  },
+  {
+    "group": 4671,
+    "cut": "armor",
+    "step": 4,
+    "delta": -6.594066391859087
+  },
+  {
+    "group": 4671,
+    "cut": "armor",
+    "step": 8,
+    "delta": -25.782835040488862
+  },
+  {
+    "group": 4199,
+    "cut": "strength",
+    "step": 1,
+    "delta": -32.35024775544298
+  },
+  {
+    "group": 4199,
+    "cut": "strength",
+    "step": 2,
+    "delta": -59.63123106403509
+  },
+  {
+    "group": 4199,
+    "cut": "strength",
+    "step": 4,
+    "delta": -112.84789942319912
+  },
+  {
+    "group": 4199,
+    "cut": "strength",
+    "step": 8,
+    "delta": -219.52154956839513
+  },
+  {
+    "group": 4199,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.86921223696845
+  },
+  {
+    "group": 4199,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.73842447402421
+  },
+  {
+    "group": 4199,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -235.47684894803388
+  },
+  {
+    "group": 4199,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -470.95369789600954
+  },
+  {
+    "group": 4199,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.8760924518283
+  },
+  {
+    "group": 4199,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -115.7521849036857
+  },
+  {
+    "group": 4199,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -231.50436980735685
+  },
+  {
+    "group": 4199,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -463.00873961475736
+  },
+  {
+    "group": 4199,
+    "cut": "armor",
+    "step": 1,
+    "delta": -8.725548184447689
+  },
+  {
+    "group": 4199,
+    "cut": "armor",
+    "step": 2,
+    "delta": -8.843600530468393
+  },
+  {
+    "group": 4199,
+    "cut": "armor",
+    "step": 4,
+    "delta": -17.951133047637995
+  },
+  {
+    "group": 4199,
+    "cut": "armor",
+    "step": 8,
+    "delta": -29.95815710372699
+  },
+  {
+    "group": 4211,
+    "cut": "strength",
+    "step": 1,
+    "delta": -26.766541766468436
+  },
+  {
+    "group": 4211,
+    "cut": "strength",
+    "step": 2,
+    "delta": -53.135379637402366
+  },
+  {
+    "group": 4211,
+    "cut": "strength",
+    "step": 4,
+    "delta": -111.14258156303549
+  },
+  {
+    "group": 4211,
+    "cut": "strength",
+    "step": 8,
+    "delta": -223.026889618297
+  },
+  {
+    "group": 4211,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -59.08227475275635
+  },
+  {
+    "group": 4211,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -118.16454950548359
+  },
+  {
+    "group": 4211,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -236.32909901082166
+  },
+  {
+    "group": 4211,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -472.658198021687
+  },
+  {
+    "group": 4211,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -58.002354903001105
+  },
+  {
+    "group": 4211,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -116.0047098059149
+  },
+  {
+    "group": 4211,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -232.00941961178614
+  },
+  {
+    "group": 4211,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -464.0188392235723
+  },
+  {
+    "group": 4211,
+    "cut": "armor",
+    "step": 1,
+    "delta": -3.4172435080545256
+  },
+  {
+    "group": 4211,
+    "cut": "armor",
+    "step": 2,
+    "delta": -9.371508863390773
+  },
+  {
+    "group": 4211,
+    "cut": "armor",
+    "step": 4,
+    "delta": -12.103765240011853
+  },
+  {
+    "group": 4211,
+    "cut": "armor",
+    "step": 8,
+    "delta": -26.766541766468436
+  },
+  {
+    "group": 1024,
+    "cut": "strength",
+    "step": 1,
+    "delta": -27.407129980259924
+  },
+  {
+    "group": 1024,
+    "cut": "strength",
+    "step": 2,
+    "delta": -50.00228540765238
+  },
+  {
+    "group": 1024,
+    "cut": "strength",
+    "step": 4,
+    "delta": -102.51770907353784
+  },
+  {
+    "group": 1024,
+    "cut": "strength",
+    "step": 8,
+    "delta": -204.1166621204029
+  },
+  {
+    "group": 1024,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.91273531781917
+  },
+  {
+    "group": 1024,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.82547063555103
+  },
+  {
+    "group": 1024,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.65094127121847
+  },
+  {
+    "group": 1024,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -447.30188254240784
+  },
+  {
+    "group": 1024,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.39494678325718
+  },
+  {
+    "group": 1024,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.78989356648526
+  },
+  {
+    "group": 1024,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.57978713302873
+  },
+  {
+    "group": 1024,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -427.15957426602836
+  },
+  {
+    "group": 1024,
+    "cut": "armor",
+    "step": 1,
+    "delta": -3.593338878636132
+  },
+  {
+    "group": 1024,
+    "cut": "armor",
+    "step": 2,
+    "delta": -9.06174180394737
+  },
+  {
+    "group": 1024,
+    "cut": "armor",
+    "step": 4,
+    "delta": -11.160241617835709
+  },
+  {
+    "group": 1024,
+    "cut": "armor",
+    "step": 8,
+    "delta": -23.03234051344043
+  },
+  {
+    "group": 1111,
+    "cut": "strength",
+    "step": 1,
+    "delta": -23.089561754997703
+  },
+  {
+    "group": 1111,
+    "cut": "strength",
+    "step": 2,
+    "delta": -50.36973304233106
+  },
+  {
+    "group": 1111,
+    "cut": "strength",
+    "step": 4,
+    "delta": -101.35384094050096
+  },
+  {
+    "group": 1111,
+    "cut": "strength",
+    "step": 8,
+    "delta": -212.29771437731688
+  },
+  {
+    "group": 1111,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.96466062356194
+  },
+  {
+    "group": 1111,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.92932124712388
+  },
+  {
+    "group": 1111,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.85864249430597
+  },
+  {
+    "group": 1111,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -447.7172849885246
+  },
+  {
+    "group": 1111,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.36857337177207
+  },
+  {
+    "group": 1111,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.73714674344228
+  },
+  {
+    "group": 1111,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.47429348691367
+  },
+  {
+    "group": 1111,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -426.9485869737546
+  },
+  {
+    "group": 1111,
+    "cut": "armor",
+    "step": 1,
+    "delta": -1.1846031805180246
+  },
+  {
+    "group": 1111,
+    "cut": "armor",
+    "step": 2,
+    "delta": -1.5471574129769579
+  },
+  {
+    "group": 1111,
+    "cut": "armor",
+    "step": 4,
+    "delta": -6.725839903025189
+  },
+  {
+    "group": 1111,
+    "cut": "armor",
+    "step": 8,
+    "delta": -21.904958574377815
+  },
+  {
+    "group": 1026,
+    "cut": "strength",
+    "step": 1,
+    "delta": -24.63951710287074
+  },
+  {
+    "group": 1026,
+    "cut": "strength",
+    "step": 2,
+    "delta": -49.949257465137634
+  },
+  {
+    "group": 1026,
+    "cut": "strength",
+    "step": 4,
+    "delta": -106.86740432365332
+  },
+  {
+    "group": 1026,
+    "cut": "strength",
+    "step": 8,
+    "delta": -210.23993497685296
+  },
+  {
+    "group": 1026,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.79553487854719
+  },
+  {
+    "group": 1026,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.59106975718169
+  },
+  {
+    "group": 1026,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.18213951431972
+  },
+  {
+    "group": 1026,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -446.36427902863943
+  },
+  {
+    "group": 1026,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.332918703352334
+  },
+  {
+    "group": 1026,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.66583740661736
+  },
+  {
+    "group": 1026,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.33167481333658
+  },
+  {
+    "group": 1026,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -426.66334962670226
+  },
+  {
+    "group": 1026,
+    "cut": "armor",
+    "step": 1,
+    "delta": -2.2202387763245497
+  },
+  {
+    "group": 1026,
+    "cut": "armor",
+    "step": 2,
+    "delta": -3.713646311618504
+  },
+  {
+    "group": 1026,
+    "cut": "armor",
+    "step": 4,
+    "delta": -14.364110373033327
+  },
+  {
+    "group": 1026,
+    "cut": "armor",
+    "step": 8,
+    "delta": -22.131172444627737
+  },
+  {
+    "group": 1194,
+    "cut": "strength",
+    "step": 1,
+    "delta": -24.32211709608964
+  },
+  {
+    "group": 1194,
+    "cut": "strength",
+    "step": 2,
+    "delta": -50.110529249403044
+  },
+  {
+    "group": 1194,
+    "cut": "strength",
+    "step": 4,
+    "delta": -106.17444068634359
+  },
+  {
+    "group": 1194,
+    "cut": "strength",
+    "step": 8,
+    "delta": -208.12580240851094
+  },
+  {
+    "group": 1194,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.93504724104423
+  },
+  {
+    "group": 1194,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.87009448213212
+  },
+  {
+    "group": 1194,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.74018896423513
+  },
+  {
+    "group": 1194,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -447.4803779285721
+  },
+  {
+    "group": 1194,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.250628090288956
+  },
+  {
+    "group": 1194,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.5012561804906
+  },
+  {
+    "group": 1194,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.00251236093754
+  },
+  {
+    "group": 1194,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -426.00502472186054
+  },
+  {
+    "group": 1194,
+    "cut": "armor",
+    "step": 1,
+    "delta": -1.4006987905158894
+  },
+  {
+    "group": 1194,
+    "cut": "armor",
+    "step": 2,
+    "delta": -4.51155674085021
+  },
+  {
+    "group": 1194,
+    "cut": "armor",
+    "step": 4,
+    "delta": -11.096073606488062
+  },
+  {
+    "group": 1194,
+    "cut": "armor",
+    "step": 8,
+    "delta": -24.196755519253202
+  },
+  {
+    "group": 1110,
+    "cut": "strength",
+    "step": 1,
+    "delta": -39.28773427430133
+  },
+  {
+    "group": 1110,
+    "cut": "strength",
+    "step": 2,
+    "delta": -62.620415872414014
+  },
+  {
+    "group": 1110,
+    "cut": "strength",
+    "step": 4,
+    "delta": -115.96515782584902
+  },
+  {
+    "group": 1110,
+    "cut": "strength",
+    "step": 8,
+    "delta": -217.28508856799453
+  },
+  {
+    "group": 1110,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -56.2848370619904
+  },
+  {
+    "group": 1110,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -112.56967412384984
+  },
+  {
+    "group": 1110,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -225.13934824772878
+  },
+  {
+    "group": 1110,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -450.27869649539934
+  },
+  {
+    "group": 1110,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.707499100870336
+  },
+  {
+    "group": 1110,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -107.41499820169702
+  },
+  {
+    "group": 1110,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -214.82999640345224
+  },
+  {
+    "group": 1110,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -429.6599928069045
+  },
+  {
+    "group": 1110,
+    "cut": "armor",
+    "step": 1,
+    "delta": -12.441354984868667
+  },
+  {
+    "group": 1110,
+    "cut": "armor",
+    "step": 2,
+    "delta": -15.932403834813158
+  },
+  {
+    "group": 1110,
+    "cut": "armor",
+    "step": 4,
+    "delta": -20.505167522394913
+  },
+  {
+    "group": 1110,
+    "cut": "armor",
+    "step": 8,
+    "delta": -39.28773427430133
+  },
+  {
+    "group": 1196,
+    "cut": "strength",
+    "step": 1,
+    "delta": -30.67397610178159
+  },
+  {
+    "group": 1196,
+    "cut": "strength",
+    "step": 2,
+    "delta": -58.90120417275466
+  },
+  {
+    "group": 1196,
+    "cut": "strength",
+    "step": 4,
+    "delta": -112.527873723433
+  },
+  {
+    "group": 1196,
+    "cut": "strength",
+    "step": 8,
+    "delta": -213.82055347580172
+  },
+  {
+    "group": 1196,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.87871706909209
+  },
+  {
+    "group": 1196,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.75743413814052
+  },
+  {
+    "group": 1196,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.5148682762374
+  },
+  {
+    "group": 1196,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -447.0297365524748
+  },
+  {
+    "group": 1196,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.34577712585451
+  },
+  {
+    "group": 1196,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.69155425167992
+  },
+  {
+    "group": 1196,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.3831085034326
+  },
+  {
+    "group": 1196,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -426.76621700682153
+  },
+  {
+    "group": 1196,
+    "cut": "armor",
+    "step": 1,
+    "delta": -4.196214039213373
+  },
+  {
+    "group": 1196,
+    "cut": "armor",
+    "step": 2,
+    "delta": -18.909264689064003
+  },
+  {
+    "group": 1196,
+    "cut": "armor",
+    "step": 4,
+    "delta": -22.826847417571116
+  },
+  {
+    "group": 1196,
+    "cut": "armor",
+    "step": 8,
+    "delta": -28.42263750860002
+  },
+  {
+    "group": 1109,
+    "cut": "strength",
+    "step": 1,
+    "delta": -27.018872144675697
+  },
+  {
+    "group": 1109,
+    "cut": "strength",
+    "step": 2,
+    "delta": -53.35417561097711
+  },
+  {
+    "group": 1109,
+    "cut": "strength",
+    "step": 4,
+    "delta": -104.44654839887517
+  },
+  {
+    "group": 1109,
+    "cut": "strength",
+    "step": 8,
+    "delta": -202.39682976558106
+  },
+  {
+    "group": 1109,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.917979476973414
+  },
+  {
+    "group": 1109,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.83595895394683
+  },
+  {
+    "group": 1109,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.67191790802462
+  },
+  {
+    "group": 1109,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -447.3438358159765
+  },
+  {
+    "group": 1109,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.363778869854286
+  },
+  {
+    "group": 1109,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.72755773981044
+  },
+  {
+    "group": 1109,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.45511547956266
+  },
+  {
+    "group": 1109,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -426.91023095915443
+  },
+  {
+    "group": 1109,
+    "cut": "armor",
+    "step": 1,
+    "delta": -5.184905203292146
+  },
+  {
+    "group": 1109,
+    "cut": "armor",
+    "step": 2,
+    "delta": -8.134353467161418
+  },
+  {
+    "group": 1109,
+    "cut": "armor",
+    "step": 4,
+    "delta": -11.079575037001632
+  },
+  {
+    "group": 1109,
+    "cut": "armor",
+    "step": 8,
+    "delta": -27.018872144675697
+  },
+  {
+    "group": 1195,
+    "cut": "strength",
+    "step": 1,
+    "delta": -24.92409145660349
+  },
+  {
+    "group": 1195,
+    "cut": "strength",
+    "step": 2,
+    "delta": -53.37207188196771
+  },
+  {
+    "group": 1195,
+    "cut": "strength",
+    "step": 4,
+    "delta": -101.62713228503708
+  },
+  {
+    "group": 1195,
+    "cut": "strength",
+    "step": 8,
+    "delta": -212.1003466877737
+  },
+  {
+    "group": 1195,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -56.319947689873516
+  },
+  {
+    "group": 1195,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -112.63989537974703
+  },
+  {
+    "group": 1195,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -225.27979075949406
+  },
+  {
+    "group": 1195,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -450.5595815189736
+  },
+  {
+    "group": 1195,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.678356889329734
+  },
+  {
+    "group": 1195,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -107.35671377871768
+  },
+  {
+    "group": 1195,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -214.7134275573917
+  },
+  {
+    "group": 1195,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -429.4268551148416
+  },
+  {
+    "group": 1195,
+    "cut": "armor",
+    "step": 1,
+    "delta": -2.8867349194479175
+  },
+  {
+    "group": 1195,
+    "cut": "armor",
+    "step": 2,
+    "delta": -4.150038472304004
+  },
+  {
+    "group": 1195,
+    "cut": "armor",
+    "step": 4,
+    "delta": -4.4958303066086955
+  },
+  {
+    "group": 1195,
+    "cut": "armor",
+    "step": 8,
+    "delta": -24.92409145660349
+  },
+  {
+    "group": 3132,
+    "cut": "strength",
+    "step": 1,
+    "delta": -29.35938867808727
+  },
+  {
+    "group": 3132,
+    "cut": "strength",
+    "step": 2,
+    "delta": -53.85792786702223
+  },
+  {
+    "group": 3132,
+    "cut": "strength",
+    "step": 4,
+    "delta": -101.18654211859393
+  },
+  {
+    "group": 3132,
+    "cut": "strength",
+    "step": 8,
+    "delta": -191.63024553361174
+  },
+  {
+    "group": 3132,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -51.811927392016514
+  },
+  {
+    "group": 3132,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -103.62385478403303
+  },
+  {
+    "group": 3132,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -207.24770956809516
+  },
+  {
+    "group": 3132,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -414.4954191362049
+  },
+  {
+    "group": 3132,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -50.49851015151944
+  },
+  {
+    "group": 3132,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -100.99702030303888
+  },
+  {
+    "group": 3132,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -201.99404060610686
+  },
+  {
+    "group": 3132,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -403.9880812122283
+  },
+  {
+    "group": 3132,
+    "cut": "armor",
+    "step": 1,
+    "delta": -5.929286586062517
+  },
+  {
+    "group": 3132,
+    "cut": "armor",
+    "step": 2,
+    "delta": -12.570957734031253
+  },
+  {
+    "group": 3132,
+    "cut": "armor",
+    "step": 4,
+    "delta": -16.76028860574297
+  },
+  {
+    "group": 3132,
+    "cut": "armor",
+    "step": 8,
+    "delta": -28.62200214805489
+  },
+  {
+    "group": 491,
+    "cut": "strength",
+    "step": 1,
+    "delta": -26.384050037071574
+  },
+  {
+    "group": 491,
+    "cut": "strength",
+    "step": 2,
+    "delta": -49.639759580939426
+  },
+  {
+    "group": 491,
+    "cut": "strength",
+    "step": 4,
+    "delta": -101.37509540993779
+  },
+  {
+    "group": 491,
+    "cut": "strength",
+    "step": 8,
+    "delta": -211.24060409342928
+  },
+  {
+    "group": 491,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.89623429546191
+  },
+  {
+    "group": 491,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.79246859085106
+  },
+  {
+    "group": 491,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.58493718173122
+  },
+  {
+    "group": 491,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -447.1698743633897
+  },
+  {
+    "group": 491,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -54.42959444875305
+  },
+  {
+    "group": 491,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -108.85918889743334
+  },
+  {
+    "group": 491,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -217.71837779491034
+  },
+  {
+    "group": 491,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -435.4367555897479
+  },
+  {
+    "group": 491,
+    "cut": "armor",
+    "step": 1,
+    "delta": -1.9058782600186532
+  },
+  {
+    "group": 491,
+    "cut": "armor",
+    "step": 2,
+    "delta": -2.5432173832523404
+  },
+  {
+    "group": 491,
+    "cut": "armor",
+    "step": 4,
+    "delta": -14.222811584957526
+  },
+  {
+    "group": 491,
+    "cut": "armor",
+    "step": 8,
+    "delta": -26.384050037071574
+  },
+  {
+    "group": 944,
+    "cut": "strength",
+    "step": 1,
+    "delta": -22.978896929780603
+  },
+  {
+    "group": 944,
+    "cut": "strength",
+    "step": 2,
+    "delta": -46.89711868678569
+  },
+  {
+    "group": 944,
+    "cut": "strength",
+    "step": 4,
+    "delta": -99.08377540415677
+  },
+  {
+    "group": 944,
+    "cut": "strength",
+    "step": 8,
+    "delta": -202.95640502835158
+  },
+  {
+    "group": 944,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -55.76712121354649
+  },
+  {
+    "group": 944,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -111.53424242703477
+  },
+  {
+    "group": 944,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -223.06848485404043
+  },
+  {
+    "group": 944,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -446.1369697080663
+  },
+  {
+    "group": 944,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -53.33623740504845
+  },
+  {
+    "group": 944,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -106.67247481008235
+  },
+  {
+    "group": 944,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -213.3449496201647
+  },
+  {
+    "group": 944,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -426.68989924037305
+  },
+  {
+    "group": 944,
+    "cut": "armor",
+    "step": 1,
+    "delta": -0.809813403073349
+  },
+  {
+    "group": 944,
+    "cut": "armor",
+    "step": 2,
+    "delta": -2.272178492959938
+  },
+  {
+    "group": 944,
+    "cut": "armor",
+    "step": 4,
+    "delta": -6.888407016478595
+  },
+  {
+    "group": 944,
+    "cut": "armor",
+    "step": 8,
+    "delta": -22.726829522813205
+  },
+  {
+    "group": 1687,
+    "cut": "strength",
+    "step": 1,
+    "delta": -28.188075636848225
+  },
+  {
+    "group": 1687,
+    "cut": "strength",
+    "step": 2,
+    "delta": -52.0900205662183
+  },
+  {
+    "group": 1687,
+    "cut": "strength",
+    "step": 4,
+    "delta": -104.45452990823833
+  },
+  {
+    "group": 1687,
+    "cut": "strength",
+    "step": 8,
+    "delta": -207.90206439631584
+  },
+  {
+    "group": 1687,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -56.91116228906321
+  },
+  {
+    "group": 1687,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -113.82232457811187
+  },
+  {
+    "group": 1687,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -227.64464915622375
+  },
+  {
+    "group": 1687,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -455.2892983123893
+  },
+  {
+    "group": 1687,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -55.05530489362718
+  },
+  {
+    "group": 1687,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -110.11060978723981
+  },
+  {
+    "group": 1687,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -220.2212195743923
+  },
+  {
+    "group": 1687,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -440.4424391487555
+  },
+  {
+    "group": 1687,
+    "cut": "armor",
+    "step": 1,
+    "delta": -3.551809020937071
+  },
+  {
+    "group": 1687,
+    "cut": "armor",
+    "step": 2,
+    "delta": -4.97777359255997
+  },
+  {
+    "group": 1687,
+    "cut": "armor",
+    "step": 4,
+    "delta": -9.845114847761579
+  },
+  {
+    "group": 1687,
+    "cut": "armor",
+    "step": 8,
+    "delta": -28.188075636848225
+  },
+  {
+    "group": 698,
+    "cut": "strength",
+    "step": 1,
+    "delta": -26.35641496068274
+  },
+  {
+    "group": 698,
+    "cut": "strength",
+    "step": 2,
+    "delta": -51.37657613809279
+  },
+  {
+    "group": 698,
+    "cut": "strength",
+    "step": 4,
+    "delta": -109.93613700562855
+  },
+  {
+    "group": 698,
+    "cut": "strength",
+    "step": 8,
+    "delta": -214.80045587285713
+  },
+  {
+    "group": 698,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -56.579520163097186
+  },
+  {
+    "group": 698,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -113.15904032613616
+  },
+  {
+    "group": 698,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -226.31808065235964
+  },
+  {
+    "group": 698,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -452.63616130463197
+  },
+  {
+    "group": 698,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -54.36076932886499
+  },
+  {
+    "group": 698,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -108.72153865756991
+  },
+  {
+    "group": 698,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -217.44307731509616
+  },
+  {
+    "group": 698,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -434.8861546301923
+  },
+  {
+    "group": 698,
+    "cut": "armor",
+    "step": 1,
+    "delta": -3.4223440581117757
+  },
+  {
+    "group": 698,
+    "cut": "armor",
+    "step": 2,
+    "delta": -8.814674156048568
+  },
+  {
+    "group": 698,
+    "cut": "armor",
+    "step": 4,
+    "delta": -14.749544077712926
+  },
+  {
+    "group": 698,
+    "cut": "armor",
+    "step": 8,
+    "delta": -25.670663055570913
+  },
+  {
+    "group": 5463,
+    "cut": "strength",
+    "step": 1,
+    "delta": -24.1017007096234
+  },
+  {
+    "group": 5463,
+    "cut": "strength",
+    "step": 2,
+    "delta": -55.962767875156715
+  },
+  {
+    "group": 5463,
+    "cut": "strength",
+    "step": 4,
+    "delta": -108.62355036000372
+  },
+  {
+    "group": 5463,
+    "cut": "strength",
+    "step": 8,
+    "delta": -216.50485321572341
+  },
+  {
+    "group": 5463,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -56.53164868848398
+  },
+  {
+    "group": 5463,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -113.06329737702617
+  },
+  {
+    "group": 5463,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -226.126594754096
+  },
+  {
+    "group": 5463,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -452.25318950820656
+  },
+  {
+    "group": 5463,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -55.76093650201801
+  },
+  {
+    "group": 5463,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -111.52187300405058
+  },
+  {
+    "group": 5463,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -223.04374600801384
+  },
+  {
+    "group": 5463,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -446.087492016115
+  },
+  {
+    "group": 5463,
+    "cut": "armor",
+    "step": 1,
+    "delta": -0.2246410543593811
+  },
+  {
+    "group": 5463,
+    "cut": "armor",
+    "step": 2,
+    "delta": -9.912995611710357
+  },
+  {
+    "group": 5463,
+    "cut": "armor",
+    "step": 4,
+    "delta": -11.500723402918084
+  },
+  {
+    "group": 5463,
+    "cut": "armor",
+    "step": 8,
+    "delta": -24.1017007096234
+  },
+  {
+    "group": 2516,
+    "cut": "strength",
+    "step": 1,
+    "delta": -22.446924940886674
+  },
+  {
+    "group": 2516,
+    "cut": "strength",
+    "step": 2,
+    "delta": -54.50877720172866
+  },
+  {
+    "group": 2516,
+    "cut": "strength",
+    "step": 4,
+    "delta": -102.57183605591126
+  },
+  {
+    "group": 2516,
+    "cut": "strength",
+    "step": 8,
+    "delta": -214.3971599732904
+  },
+  {
+    "group": 2516,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -57.73569745263376
+  },
+  {
+    "group": 2516,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -115.47139490523841
+  },
+  {
+    "group": 2516,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -230.94278981043317
+  },
+  {
+    "group": 2516,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -461.88557962091
+  },
+  {
+    "group": 2516,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -55.411455620851484
+  },
+  {
+    "group": 2516,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -110.82291124165931
+  },
+  {
+    "group": 2516,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -221.64582248318766
+  },
+  {
+    "group": 2516,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -443.2916449664481
+  },
+  {
+    "group": 2516,
+    "cut": "armor",
+    "step": 1,
+    "delta": -0.03890668605163228
+  },
+  {
+    "group": 2516,
+    "cut": "armor",
+    "step": 2,
+    "delta": -4.010619970402331
+  },
+  {
+    "group": 2516,
+    "cut": "armor",
+    "step": 4,
+    "delta": -7.315774035960203
+  },
+  {
+    "group": 2516,
+    "cut": "armor",
+    "step": 8,
+    "delta": -22.408018254835042
+  },
+  {
+    "group": 4659,
+    "cut": "strength",
+    "step": 1,
+    "delta": -22.738992253143806
+  },
+  {
+    "group": 4659,
+    "cut": "strength",
+    "step": 2,
+    "delta": -49.89543525966292
+  },
+  {
+    "group": 4659,
+    "cut": "strength",
+    "step": 4,
+    "delta": -104.08700540152495
+  },
+  {
+    "group": 4659,
+    "cut": "strength",
+    "step": 8,
+    "delta": -217.1644602190354
+  },
+  {
+    "group": 4659,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -57.464112132554874
+  },
+  {
+    "group": 4659,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -114.92822426521161
+  },
+  {
+    "group": 4659,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -229.85644853040867
+  },
+  {
+    "group": 4659,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -459.71289706090465
+  },
+  {
+    "group": 4659,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -56.35360469239822
+  },
+  {
+    "group": 4659,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -112.7072093848401
+  },
+  {
+    "group": 4659,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -225.41441876978206
+  },
+  {
+    "group": 4659,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -450.8288375395932
+  },
+  {
+    "group": 4659,
+    "cut": "armor",
+    "step": 1,
+    "delta": -0.3281276724446798
+  },
+  {
+    "group": 4659,
+    "cut": "armor",
+    "step": 2,
+    "delta": -1.797794214609894
+  },
+  {
+    "group": 4659,
+    "cut": "armor",
+    "step": 4,
+    "delta": -11.368158018376562
+  },
+  {
+    "group": 4659,
+    "cut": "armor",
+    "step": 8,
+    "delta": -22.600285780587
+  },
+  {
+    "group": 3338,
+    "cut": "strength",
+    "step": 1,
+    "delta": -30.79169356964121
+  },
+  {
+    "group": 3338,
+    "cut": "strength",
+    "step": 2,
+    "delta": -55.210438962021726
+  },
+  {
+    "group": 3338,
+    "cut": "strength",
+    "step": 4,
+    "delta": -113.6713792054943
+  },
+  {
+    "group": 3338,
+    "cut": "strength",
+    "step": 8,
+    "delta": -223.94515164525365
+  },
+  {
+    "group": 3338,
+    "cut": "mastery_rating",
+    "step": 1,
+    "delta": -58.611575323549914
+  },
+  {
+    "group": 3338,
+    "cut": "mastery_rating",
+    "step": 2,
+    "delta": -117.22315064705617
+  },
+  {
+    "group": 3338,
+    "cut": "mastery_rating",
+    "step": 4,
+    "delta": -234.4463012941851
+  },
+  {
+    "group": 3338,
+    "cut": "mastery_rating",
+    "step": 8,
+    "delta": -468.89260258826835
+  },
+  {
+    "group": 3338,
+    "cut": "versatility_rating",
+    "step": 1,
+    "delta": -57.12359919313167
+  },
+  {
+    "group": 3338,
+    "cut": "versatility_rating",
+    "step": 2,
+    "delta": -114.24719838624878
+  },
+  {
+    "group": 3338,
+    "cut": "versatility_rating",
+    "step": 4,
+    "delta": -228.49439677246846
+  },
+  {
+    "group": 3338,
+    "cut": "versatility_rating",
+    "step": 8,
+    "delta": -456.98879354489327
+  },
+  {
+    "group": 3338,
+    "cut": "armor",
+    "step": 1,
+    "delta": -6.268712371020229
+  },
+  {
+    "group": 3338,
+    "cut": "armor",
+    "step": 2,
+    "delta": -6.976232537286705
+  },
+  {
+    "group": 3338,
+    "cut": "armor",
+    "step": 4,
+    "delta": -8.784740942064673
+  },
+  {
+    "group": 3338,
+    "cut": "armor",
+    "step": 8,
+    "delta": -26.586495892959647
+  }
+]

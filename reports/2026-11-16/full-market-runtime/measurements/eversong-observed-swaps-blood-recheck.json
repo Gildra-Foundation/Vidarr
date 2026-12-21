@@ -1,0 +1,1178 @@
+[
+  {
+    "ids": [
+      82932,
+      41354
+    ],
+    "left": {
+      "bonusIds": [
+        1680
+      ],
+      "itemId": 82932,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 860
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [],
+      "contextId": 1,
+      "itemId": 41354,
+      "slot": "wrist"
+    },
+    "seed": 31459,
+    "delta": -423.1056565447361,
+    "eventDelta": -2367,
+    "leftDps": 136089.2806195064,
+    "rightDps": 135666.17496296167,
+    "leftError": 249.1340256511152,
+    "rightError": 246.92537624902553
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 31459,
+    "delta": 5.48994867131114e-05,
+    "eventDelta": 0,
+    "leftDps": 135478.84363257757,
+    "rightDps": 135478.84368747706,
+    "leftError": 254.19040879844246,
+    "rightError": 254.19040775577756
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13628
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 59
+        },
+        {
+          "type": 42,
+          "value": 200
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 31459,
+    "delta": 62.696592411084566,
+    "eventDelta": -2662,
+    "leftDps": 136351.404023694,
+    "rightDps": 136414.10061610508,
+    "leftError": 253.43996125541935,
+    "rightError": 257.1719410603555
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 31459,
+    "delta": -5.48994867131114e-05,
+    "eventDelta": 0,
+    "leftDps": 135478.84368747706,
+    "rightDps": 135478.84363257757,
+    "leftError": 254.19040775577756,
+    "rightError": 254.19040879844246
+  },
+  {
+    "ids": [
+      41116,
+      41974
+    ],
+    "left": {
+      "bonusIds": [],
+      "itemId": 41116,
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [],
+      "itemId": 41974,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 1734
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 31459,
+    "delta": 0.1087027336761821,
+    "eventDelta": 0,
+    "leftDps": 134876.3878768549,
+    "rightDps": 134876.49657958857,
+    "leftError": 259.416648951795,
+    "rightError": 259.41514280746617
+  },
+  {
+    "ids": [
+      82932,
+      41354
+    ],
+    "left": {
+      "bonusIds": [
+        1680
+      ],
+      "itemId": 82932,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 860
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [],
+      "contextId": 1,
+      "itemId": 41354,
+      "slot": "wrist"
+    },
+    "seed": 4862137,
+    "delta": -0.0821109215321485,
+    "eventDelta": 0,
+    "leftDps": 135550.34379780263,
+    "rightDps": 135550.2616868811,
+    "leftError": 247.188609368674,
+    "rightError": 247.1853700205146
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 4862137,
+    "delta": 0.073999228538014,
+    "eventDelta": 0,
+    "leftDps": 135405.7881294385,
+    "rightDps": 135405.86212866704,
+    "leftError": 248.4811353884201,
+    "rightError": 248.47893164443272
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13628
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 59
+        },
+        {
+          "type": 42,
+          "value": 200
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 4862137,
+    "delta": 4.110575537197292e-05,
+    "eventDelta": 0,
+    "leftDps": 135997.97396955796,
+    "rightDps": 135997.97401066372,
+    "leftError": 258.83076846889173,
+    "rightError": 258.83076789998705
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 4862137,
+    "delta": -0.073999228538014,
+    "eventDelta": 0,
+    "leftDps": 135405.86212866704,
+    "rightDps": 135405.7881294385,
+    "leftError": 248.47893164443272,
+    "rightError": 248.4811353884201
+  },
+  {
+    "ids": [
+      41116,
+      41974
+    ],
+    "left": {
+      "bonusIds": [],
+      "itemId": 41116,
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [],
+      "itemId": 41974,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 1734
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 4862137,
+    "delta": -2.740384661592543e-05,
+    "eventDelta": 0,
+    "leftDps": 135200.8934136055,
+    "rightDps": 135200.89338620164,
+    "leftError": 243.37805022131738,
+    "rightError": 243.37805146646738
+  },
+  {
+    "ids": [
+      82932,
+      41354
+    ],
+    "left": {
+      "bonusIds": [
+        1680
+      ],
+      "itemId": 82932,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 860
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [],
+      "contextId": 1,
+      "itemId": 41354,
+      "slot": "wrist"
+    },
+    "seed": 704341,
+    "delta": 5.483516724780202e-05,
+    "eventDelta": 0,
+    "leftDps": 135350.03484084175,
+    "rightDps": 135350.03489567692,
+    "leftError": 272.0807552214107,
+    "rightError": 272.0807560572047
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13627
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 7
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 80
+        },
+        {
+          "type": 42,
+          "value": 160
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 704341,
+    "delta": -0.06446433870587498,
+    "eventDelta": 1,
+    "leftDps": 135810.04610176655,
+    "rightDps": 135809.98163742785,
+    "leftError": 254.44771235897298,
+    "rightError": 254.44836877863833
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10876,
+        11295,
+        11296,
+        13628
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 8
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 59
+        },
+        {
+          "type": 42,
+          "value": 200
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 49
+        },
+        {
+          "type": 30,
+          "value": 32
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 704341,
+    "delta": 1.3701908756047487e-05,
+    "eventDelta": 0,
+    "leftDps": 135811.12314783028,
+    "rightDps": 135811.1231615322,
+    "leftError": 250.8005795008114,
+    "rightError": 250.80057979747355
+  },
+  {
+    "ids": [
+      222477,
+      222477
+    ],
+    "left": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13625
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 5
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 42,
+          "value": 80
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [
+        4785,
+        10877,
+        11295,
+        11296,
+        13626
+      ],
+      "contextId": 13,
+      "itemId": 222477,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 2734
+        },
+        {
+          "type": 29,
+          "value": 36
+        },
+        {
+          "type": 30,
+          "value": 40
+        },
+        {
+          "type": 38,
+          "value": 6
+        },
+        {
+          "type": 39,
+          "value": 51014
+        },
+        {
+          "type": 40,
+          "value": 2184
+        },
+        {
+          "type": 41,
+          "value": 21
+        },
+        {
+          "type": 42,
+          "value": 101
+        },
+        {
+          "type": 50,
+          "value": 226676
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 704341,
+    "delta": 0.06446433870587498,
+    "eventDelta": -1,
+    "leftDps": 135809.98163742785,
+    "rightDps": 135810.04610176655,
+    "leftError": 254.44836877863833,
+    "rightError": 254.44771235897298
+  },
+  {
+    "ids": [
+      41116,
+      41974
+    ],
+    "left": {
+      "bonusIds": [],
+      "itemId": 41116,
+      "slot": "wrist"
+    },
+    "right": {
+      "bonusIds": [],
+      "itemId": 41974,
+      "modifiers": [
+        {
+          "type": 28,
+          "value": 1734
+        }
+      ],
+      "slot": "wrist"
+    },
+    "seed": 704341,
+    "delta": 0.1359342111973092,
+    "eventDelta": 0,
+    "leftDps": 134809.5979632923,
+    "rightDps": 134809.7338975035,
+    "leftError": 246.29908920920778,
+    "rightError": 246.30102088822994
+  }
+]

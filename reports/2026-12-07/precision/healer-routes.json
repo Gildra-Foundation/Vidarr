@@ -1,0 +1,588 @@
+{
+  "counts": {
+    "gain": 59,
+    "both": 4,
+    "single": 6,
+    "party": 3,
+    "flat": 0,
+    "unknown": 0
+  },
+  "rows": [
+    {
+      "spec": 65,
+      "itemId": 273777,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273777
+    },
+    {
+      "spec": 65,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 65,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 65,
+      "itemId": 251133,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251133
+    },
+    {
+      "spec": 65,
+      "itemId": 251142,
+      "slotType": "NECK",
+      "listed": false,
+      "reason": "both",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 65,
+      "itemId": 193728,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273777
+    },
+    {
+      "spec": 65,
+      "itemId": 159425,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251133
+    },
+    {
+      "spec": 65,
+      "itemId": 268239,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251133
+    },
+    {
+      "spec": 65,
+      "itemId": 268245,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273777
+    },
+    {
+      "spec": 65,
+      "itemId": 268260,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273777
+    },
+    {
+      "spec": 65,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 105,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 105,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 105,
+      "itemId": 251153,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 105,
+      "itemId": 251135,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 105,
+      "itemId": 159327,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 105,
+      "itemId": 251183,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 105,
+      "itemId": 268247,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 105,
+      "itemId": 268240,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 105,
+      "itemId": 268261,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 105,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 256,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 256,
+      "itemId": 251154,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 256,
+      "itemId": 251137,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 251127,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 159259,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 159263,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 268218,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 268255,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 268228,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 256,
+      "itemId": 251219,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 256,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": false,
+      "reason": "single",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 251154,
+      "slotType": "WRIST",
+      "listed": false,
+      "reason": "single",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 257,
+      "itemId": 251127,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 257,
+      "itemId": 251137,
+      "slotType": "FEET",
+      "listed": false,
+      "reason": "both",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 257,
+      "itemId": 159259,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 257,
+      "itemId": 159263,
+      "slotType": "WRIST",
+      "listed": false,
+      "reason": "single",
+      "firstInSlot": 251127
+    },
+    {
+      "spec": 257,
+      "itemId": 268218,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 257,
+      "itemId": 268255,
+      "slotType": "FEET",
+      "listed": false,
+      "reason": "party",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 257,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 257,
+      "itemId": 251219,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159259
+    },
+    {
+      "spec": 264,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": false,
+      "reason": "both",
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 264,
+      "itemId": 273775,
+      "slotType": "WRIST",
+      "listed": false,
+      "reason": "single",
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 264,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "reason": "single",
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 264,
+      "itemId": 251145,
+      "slotType": "FEET",
+      "listed": false,
+      "reason": "party",
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 251125,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 159380,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 264,
+      "itemId": 159388,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 251200,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 264,
+      "itemId": 268233,
+      "slotType": "FEET",
+      "listed": false,
+      "reason": "party",
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 268258,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251125
+    },
+    {
+      "spec": 264,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251234
+    },
+    {
+      "spec": 270,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 270,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 270,
+      "itemId": 251153,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 270,
+      "itemId": 251135,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 270,
+      "itemId": 159327,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 270,
+      "itemId": 251183,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 270,
+      "itemId": 268247,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 270,
+      "itemId": 268240,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251135
+    },
+    {
+      "spec": 270,
+      "itemId": 268261,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 268261
+    },
+    {
+      "spec": 270,
+      "itemId": 251234,
+      "slotType": "NECK",
+      "listed": false,
+      "reason": "single",
+      "firstInSlot": 251173
+    },
+    {
+      "spec": 1468,
+      "itemId": 273781,
+      "slotType": "NECK",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 1468,
+      "itemId": 251145,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251145
+    },
+    {
+      "spec": 1468,
+      "itemId": 251173,
+      "slotType": "NECK",
+      "listed": false,
+      "reason": "both",
+      "firstInSlot": 273781
+    },
+    {
+      "spec": 1468,
+      "itemId": 251125,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251145
+    },
+    {
+      "spec": 1468,
+      "itemId": 159380,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 1468,
+      "itemId": 251200,
+      "slotType": "WRIST",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 159380
+    },
+    {
+      "spec": 1468,
+      "itemId": 268258,
+      "slotType": "FEET",
+      "listed": true,
+      "reason": "gain",
+      "firstInSlot": 251145
+    }
+  ]
+}

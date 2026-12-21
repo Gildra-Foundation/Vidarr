@@ -1,0 +1,27 @@
+{
+  "id": 13515,
+  "spec": "mage-fire",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "ab85dd7a23e3776029433fa5f0a9fa73ef603d6689c9cf0dab749654e9c0fe33",
+  "request": "8bac520d618f3bf6aecc19afd1ec20dfb6f5d57a96b9681558f64acf464dccde",
+  "sources": [
+    [
+      "stratholme",
+      10439
+    ]
+  ],
+  "effects": [
+    1299443
+  ],
+  "samples": 750,
+  "primary": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "stripped": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "primaryDps": 580.6565158007173,
+  "hits": 57769,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

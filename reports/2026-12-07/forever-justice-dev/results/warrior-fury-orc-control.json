@@ -1,0 +1,28 @@
+[
+  {
+    "kind": "base",
+    "id": 0,
+    "slot": "",
+    "trial": "3b6814430d0cd829a2d466948891dc2ca98a2fe5732c782b59c8e6e06e9bda2e",
+    "previous": "522b6ff599a180edfab29b8f6cbfa8ce83c1702376b68ed6e41e8c992a30541a",
+    "current": "4a0e14f3300f19e2f1490da22115effa1bb882ee5e5f6daa414b4457a7b6e14f",
+    "rolls": 78692,
+    "hits": 816,
+    "blocked": 1057,
+    "oldDps": 261.4518096119097,
+    "newDps": 258.82669236207124
+  },
+  {
+    "kind": "removed",
+    "id": 0,
+    "slot": "",
+    "trial": "1ae818d2b453bf18976d6a112a372c4d8f889ae6b476ef81c21a8941874b1d26",
+    "previous": "6c44a36d3cab294b2685ff41ab313507717d68e4f8c0ef109562b499761ec711",
+    "current": "6c44a36d3cab294b2685ff41ab313507717d68e4f8c0ef109562b499761ec711",
+    "rolls": 0,
+    "hits": 0,
+    "blocked": 0,
+    "oldDps": 254.44740145123998,
+    "newDps": 254.44740145123998
+  }
+]

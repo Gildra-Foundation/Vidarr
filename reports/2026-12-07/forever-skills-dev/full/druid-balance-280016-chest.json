@@ -1,0 +1,27 @@
+{
+  "spec": "druid-balance",
+  "id": 280016,
+  "slot": "chest",
+  "item": "a4603e5a13f9fb599a9d317d5d3fba43d33243a9329c04a01edc8d44dddf1574",
+  "trial": "2a63b8be7614f5f2efbfb3206bf06cd152dc65e540bcedce48dc543b16fe1210",
+  "row": "d323ee33631cf632f9eee3d8f3866dceb43fa1eec5b40282a44988804181c653",
+  "direct": "907d70e57e12ebf22630c31c9de8711b5024e5246fdfd6422035cf89fae0b5e6",
+  "restored": "907d70e57e12ebf22630c31c9de8711b5024e5246fdfd6422035cf89fae0b5e6",
+  "removed": "907d70e57e12ebf22630c31c9de8711b5024e5246fdfd6422035cf89fae0b5e6",
+  "skill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "withoutSkill": {
+    "bonuses": {},
+    "main": 300.0,
+    "off": 300.0,
+    "ranged": 300.0
+  },
+  "starts": 750,
+  "unresolved": 1,
+  "nativeDelta": 0.0,
+  "primaryDelta": 0.0
+}

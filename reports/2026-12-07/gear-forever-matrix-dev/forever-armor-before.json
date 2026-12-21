@@ -1,0 +1,277 @@
+[
+  {
+    "spec": "warrior-fury",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "20c0290cc2768556d702a1880f6863f7f33bd10d",
+    "mode": "full",
+    "slots": [
+      3
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 418.68425636166654,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Back",
+          "item": {
+            "id": 18689
+          },
+          "name": "Phantasmal Cloak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Jandice Barov",
+              "npcId": 10503,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 423.26518769572573,
+      "gain": 4.580931334059187,
+      "gainPerGold": null,
+      "gainStandardError": 0.011100967966290553
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "rogue-combat",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "20c0290cc2768556d702a1880f6863f7f33bd10d",
+    "mode": "full",
+    "slots": [
+      3
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 327.06608598522854,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Back",
+          "item": {
+            "id": 18689
+          },
+          "name": "Phantasmal Cloak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Jandice Barov",
+              "npcId": 10503,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 329.1481423744455,
+      "gain": 2.082056389216973,
+      "gainPerGold": null,
+      "gainStandardError": 0.0034198219759522764
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "paladin-retribution",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "20c0290cc2768556d702a1880f6863f7f33bd10d",
+    "mode": "full",
+    "slots": [
+      3
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 951.5966899289438,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Back",
+          "item": {
+            "id": 18689
+          },
+          "name": "Phantasmal Cloak",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "scholomance",
+              "kind": "dungeon",
+              "zone": "Scholomance",
+              "zoneId": 2057,
+              "boss": "Jandice Barov",
+              "npcId": 10503,
+              "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 957.2278727186828,
+      "gain": 5.631182789739,
+      "gainPerGold": null,
+      "gainStandardError": 0.01993893169907979
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "scholomance"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "druid-balance",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "20c0290cc2768556d702a1880f6863f7f33bd10d",
+    "mode": "full",
+    "slots": [
+      7
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 856.825399495522,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Waist",
+          "item": {
+            "id": 274605
+          },
+          "name": "Briny Sash",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "the-drowned-city",
+              "kind": "dungeon",
+              "zone": "The Drowned City",
+              "zoneId": 16550,
+              "boss": "Captain Dreadrise",
+              "npcId": 260042,
+              "evidence": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 865.5997787894519,
+      "gain": 8.774379293929883,
+      "gainPerGold": null,
+      "gainStandardError": 0.2703951639604096
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "the-drowned-city"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "shaman-elemental",
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "20c0290cc2768556d702a1880f6863f7f33bd10d",
+    "mode": "full",
+    "slots": [
+      7
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 816.9642977672376,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Waist",
+          "item": {
+            "id": 274605
+          },
+          "name": "Briny Sash",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "the-drowned-city",
+              "kind": "dungeon",
+              "zone": "The Drowned City",
+              "zoneId": 16550,
+              "boss": "Captain Dreadrise",
+              "npcId": 260042,
+              "evidence": "https://www.wowhead.com/forever/guide/the-drowned-city-dungeon-overview-location-rewards"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 823.9294207090587,
+      "gain": 6.965122941821164,
+      "gainPerGold": null,
+      "gainStandardError": 0.18377156748203205
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "the-drowned-city"
+    ],
+    "domainExhausted": true
+  }
+]

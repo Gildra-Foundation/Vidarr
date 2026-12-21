@@ -1,0 +1,6 @@
+
+http://127.0.0.1:58091/?lang=en: 10 text nodes, 1 suspicious
+  [service] "Private synthetic QA: all characters, lots, prices, effects and DPS are fixtures. No authenticated or native j"  ← p
+
+http://127.0.0.1:58091/?lang=ru: 10 text nodes, 1 suspicious
+  [service] "Private synthetic QA: all characters, lots, prices, effects and DPS are fixtures. No authenticated or native j"  ← p

@@ -1,0 +1,138 @@
+{
+  "baselineRef": "30280ff234453a8d8f61ec9c75b14302deff7693",
+  "scope": "Local synthetic transport; actual full-task/Runner/planners/Jobs/SearchStore and disk persistence; native precision750/95 unchanged; no live latency claim",
+  "summary": {
+    "baseline": {
+      "elapsedMs": 8321.661231,
+      "searchWritesMs": 3347.600338000013,
+      "jobWritesMs": 1206.5749630000055,
+      "counts": {
+        "searchWrites": 529,
+        "jobWrites": 627,
+        "assembly": 48,
+        "searchPlanning": 50,
+        "stage": 381,
+        "publications": 527,
+        "turns": 49,
+        "ownership": 48,
+        "armory": 48,
+        "market": 49,
+        "native": 381
+      }
+    },
+    "current": {
+      "elapsedMs": 6639.182683999999,
+      "searchWritesMs": 2625.5928659999845,
+      "jobWritesMs": 928.4829890000328,
+      "counts": {
+        "searchWrites": 481,
+        "jobWrites": 579,
+        "assembly": 48,
+        "searchPlanning": 50,
+        "stage": 381,
+        "publications": 479,
+        "turns": 49,
+        "ownership": 48,
+        "armory": 48,
+        "market": 49,
+        "native": 381
+      }
+    }
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "version": "baseline",
+      "counts": {
+        "searchWrites": 529,
+        "jobWrites": 627,
+        "assembly": 48,
+        "searchPlanning": 50,
+        "stage": 381,
+        "publications": 527,
+        "turns": 49,
+        "ownership": 48,
+        "armory": 48,
+        "market": 49,
+        "native": 381
+      },
+      "times": {
+        "searchWrites": 3347.600338000013,
+        "jobWrites": 1206.5749630000055,
+        "assembly": 30.023223999995025,
+        "searchPlanning": 28.312324999997145,
+        "stage": 2209.4138359999943
+      },
+      "serialization": {
+        "calls": 1156,
+        "bytes": 35773709,
+        "ms": 364.46569099997305
+      },
+      "sharedHashes": {
+        "auctionGearPlanner": "3fa28fd912d8dadec6f10d8885374ac48af86c0f8f9f550047da10efd08d8dff",
+        "auctionGearEnhancedLoadouts": "15bf3c494372eef3c8b86294fa2acff67c6a9f9c1e1a97b90a4e525d521bbef2",
+        "auctionGearEnhancementStage": "f2ab6dd19ed1a91025ebe0e1498eb4c116cb055c88bb2bfff79da3eb3a5c3183",
+        "auctionGearEnhancementOptimizer": "f73dfe1059e09646c205c8c695464b732ed07d6305de3a2da88d076b0d251a2d",
+        "auctionGearPersistence": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d"
+      },
+      "elapsedMs": 8321.661231,
+      "status": "completed",
+      "error": null,
+      "equipmentChecked": 2,
+      "sourceHashes": {
+        "auctionGearRunner": "b07d1067fd6df7a7d106fb8f8177e8688d4bed18d9fc4561d9d18720f4e4a340",
+        "auctionGearExhaustiveEnhancements": "d8be0d92099e18536008f34fb677d70d57c095534b3d3de466c4430552dfe4f6",
+        "auctionGearSearchStore": "73fba8a35e535b2f9b80a10c3842f4ce57f8c8448de25abcc37b6b0b17b39e1a",
+        "auctionGearJobs": "fb7a6657fc4f621e9ca291e39e05f8a57091d21ea6674b5daf4f89c5382cee1d",
+        "auctionGearBackground": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12"
+      }
+    },
+    {
+      "repeat": 0,
+      "version": "current",
+      "counts": {
+        "searchWrites": 481,
+        "jobWrites": 579,
+        "assembly": 48,
+        "searchPlanning": 50,
+        "stage": 381,
+        "publications": 479,
+        "turns": 49,
+        "ownership": 48,
+        "armory": 48,
+        "market": 49,
+        "native": 381
+      },
+      "times": {
+        "searchWrites": 2625.5928659999845,
+        "jobWrites": 928.4829890000328,
+        "assembly": 20.631478999999672,
+        "searchPlanning": 10.94487900000604,
+        "stage": 1779.2223039999917
+      },
+      "serialization": {
+        "calls": 1060,
+        "bytes": 32561093,
+        "ms": 310.78853599994363
+      },
+      "sharedHashes": {
+        "auctionGearPlanner": "3fa28fd912d8dadec6f10d8885374ac48af86c0f8f9f550047da10efd08d8dff",
+        "auctionGearEnhancedLoadouts": "15bf3c494372eef3c8b86294fa2acff67c6a9f9c1e1a97b90a4e525d521bbef2",
+        "auctionGearEnhancementStage": "f2ab6dd19ed1a91025ebe0e1498eb4c116cb055c88bb2bfff79da3eb3a5c3183",
+        "auctionGearEnhancementOptimizer": "f73dfe1059e09646c205c8c695464b732ed07d6305de3a2da88d076b0d251a2d",
+        "auctionGearPersistence": "4b29e7a1b9f13d23d9edec65e1648cdd1aeec99479a22e9a1db4cd737e1acb4d"
+      },
+      "elapsedMs": 6639.182683999999,
+      "status": "completed",
+      "error": null,
+      "equipmentChecked": 2,
+      "sourceHashes": {
+        "auctionGearRunner": "6a355b72af94af276bf05f815e161521001601ce4f8666309db99d85216c7a44",
+        "auctionGearExhaustiveEnhancements": "e825c3ce917c6c633a708d8086770119ce4a0ed3c6351e3490a9200be15f8025",
+        "auctionGearSearchStore": "73fba8a35e535b2f9b80a10c3842f4ce57f8c8448de25abcc37b6b0b17b39e1a",
+        "auctionGearJobs": "fb7a6657fc4f621e9ca291e39e05f8a57091d21ea6674b5daf4f89c5382cee1d",
+        "auctionGearBackground": "c2148d54a2caf3e73ad6a6f71a20001bcb2710dae5464eafb752dddc5f68ab12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": 276743,
+  "spec": "mage-fire",
+  "index": 13,
+  "slot": "trinket2",
+  "item": "9d52e66f324f43ae3cf9df7f95d9cbf68dc8e0fce7b94ebb0113feaeef9a7d08",
+  "request": "625725090350203d3e7165ad314e7c73cec29a05fb5de6fe4f48cdc13e1c2387",
+  "sources": [
+    [
+      "alcaz-prison",
+      256236
+    ]
+  ],
+  "effects": [
+    1314784
+  ],
+  "samples": 750,
+  "primary": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "stripped": "407e43c370060d7165791a7d9ffeeee2efdad640d0fc9a895c84cd86948cd8f9",
+  "primaryDps": 580.6565158007173,
+  "hits": 57769,
+  "main": 0,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

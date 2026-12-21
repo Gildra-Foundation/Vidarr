@@ -1,0 +1,18 @@
+[
+  {
+    "cache": "cold",
+    "injectedConnectionDrops": 1,
+    "status": "completed",
+    "identicalFinancialAndCombatResult": true,
+    "elapsedMs": 9839.630045,
+    "nativeProfiles": 16
+  },
+  {
+    "cache": "warm",
+    "injectedConnectionDrops": 0,
+    "status": "completed",
+    "identicalFinancialAndCombatResult": true,
+    "elapsedMs": 1289.8939730000002,
+    "nativeProfiles": 0
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "scope": "Fingerprint screen over saved Eversong discovery: all no-item-effect candidates with crafting modifiers and a resolved complete native stat vector. Keep slot, physical item ID, item level, context, noncraft functional modifiers, all bonus IDs except known all-type-zero lists (ordered), native stats, and enhancement metadata. Exploratory upper limit before legality, shared lots or proof; no scoring or shopping change.",
+  "physicalSlotVariants": 87,
+  "possibleEquivalentGroups": [
+    {
+      "slot": "FINGER_1",
+      "item": 215137,
+      "variants": 2
+    },
+    {
+      "slot": "FINGER_2",
+      "item": 215137,
+      "variants": 2
+    },
+    {
+      "slot": "NECK",
+      "item": 240952,
+      "variants": 2
+    },
+    {
+      "slot": "FINGER_1",
+      "item": 215130,
+      "variants": 2
+    },
+    {
+      "slot": "FINGER_2",
+      "item": 215130,
+      "variants": 2
+    },
+    {
+      "slot": "NECK",
+      "item": 240948,
+      "variants": 2
+    }
+  ],
+  "potentialExtraEquivalentSlotVariants": 6,
+  "sourceFinding": "The two early ring pairs use 8790 or 8793. Each applies two ITEM_BONUS_MOD_ITEM_STAT operations before item_t::decode_stats replaces remaining crafting placeholders. The varying rank-marker IDs 10394/10395 and 10832/10833 have only type-zero operations. A production key would still need evidence that no placeholders remain and the engine and slot constraints match.",
+  "productionSkips": 0
+}

@@ -1,0 +1,22 @@
+REJECT complete ('cases', 'ripsaw', 'winner') Changed evidence: complete.json
+REJECT locked-events (0, 'main') Changed evidence: locked-events.json
+REJECT paired ('locked',) Changed evidence: paired.json
+REJECT paired ('rejected', 0) Changed evidence: paired.json
+REJECT after/paired ('native', 'noMeleeAttacks') Different search domain or ranking
+REJECT table ('rows', 0, 3) Changed evidence: table.json
+REJECT preview ('paired', 'native', 'iterations') Changed evidence: preview.json
+REJECT ui/forever-mainhand-dev (0, 'rows', 0, 'summary') Bad comparison
+REJECT before/paired ('revision',) Changed evidence: paired.json
+REJECT preview ('lash', 'gain') Changed evidence: preview.json
+REJECT replay ('paired', 'native', 'gain') Different replay
+REJECT after/paired ('bestDps', 'changes', 0, 'item', 'id') Different search domain or ranking
+REJECT after/paired ('native', 'gain') Different search domain or ranking
+REJECT after/lash ('bestDps', 'changes', 0, 'sources', 0, 'npcId') Different search domain or ranking
+REJECT after/paired ('scored',) Different search domain or ranking
+REJECT after/lash ('slots', 0) Different search domain or ranking
+REJECT smoke-final ('web',) Wrong DEV release
+REJECT ui/forever-mainhand-dev (0, 'foreignGuestHTTP') Incomplete browser replay
+REJECT ui/forever-mainhand-dev (0, 'rows', 1, 'overflow') Bad comparison
+REJECT ui/forever-mainhand-dev (0, 'rows', 0, 'primaryError') Bad comparison
+REJECT ui/forever-mainhand-dev (0, 'rows', 2, 'clipped') Bad comparison
+REJECT ui/forever-mainhand-dev (0, 'rows', 1, 'profileCaveat') Bad comparison

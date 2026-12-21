@@ -1,0 +1,67 @@
+[
+  {
+    "spec": "druid-balance",
+    "id": 22397,
+    "slot": 16,
+    "clear": false,
+    "request": "a7ef8aaa1f9548331ad5876958f691950327400938549263d5c45adbbc94ab6a",
+    "full": "2e990b4a4c405a9e093bc24bbbfd0207ffa2f2514c93f4fce29cbd9b644bb546",
+    "stripped": "2e990b4a4c405a9e093bc24bbbfd0207ffa2f2514c93f4fce29cbd9b644bb546",
+    "empty": "2e990b4a4c405a9e093bc24bbbfd0207ffa2f2514c93f4fce29cbd9b644bb546",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "druid-balance",
+    "id": 23198,
+    "slot": 16,
+    "clear": false,
+    "request": "5257cc904f1fc4625e2f59a740028802900d6be174c670a5c26a83ce286b212d",
+    "full": "2e990b4a4c405a9e093bc24bbbfd0207ffa2f2514c93f4fce29cbd9b644bb546",
+    "stripped": "2e990b4a4c405a9e093bc24bbbfd0207ffa2f2514c93f4fce29cbd9b644bb546",
+    "empty": "2e990b4a4c405a9e093bc24bbbfd0207ffa2f2514c93f4fce29cbd9b644bb546",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 22400,
+    "slot": 16,
+    "clear": false,
+    "request": "3775e8fc3eeff02e102723164e39e474af14648b67dd8c2246ff82360e3f69a1",
+    "full": "8a862bbbe302716a5bc18483cc2a5841a3a22ef7fa10eb1e819ac1344059de42",
+    "stripped": "8a862bbbe302716a5bc18483cc2a5841a3a22ef7fa10eb1e819ac1344059de42",
+    "empty": "8a862bbbe302716a5bc18483cc2a5841a3a22ef7fa10eb1e819ac1344059de42",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 23201,
+    "slot": 16,
+    "clear": false,
+    "request": "21dab22c39fef331626a7fe6999ca6090cbe856d52e22509caa883c37315899a",
+    "full": "8a862bbbe302716a5bc18483cc2a5841a3a22ef7fa10eb1e819ac1344059de42",
+    "stripped": "8a862bbbe302716a5bc18483cc2a5841a3a22ef7fa10eb1e819ac1344059de42",
+    "empty": "8a862bbbe302716a5bc18483cc2a5841a3a22ef7fa10eb1e819ac1344059de42",
+    "dpsPerUnit": 0.0,
+    "standardError": 0.0,
+    "identicalFights": 750
+  },
+  {
+    "spec": "shaman-elemental",
+    "id": 22395,
+    "slot": 16,
+    "clear": false,
+    "request": "0ae80dec18f57361ffb2c4a9f252c227bd5d359e6cb0df56f1aca71e565456fd",
+    "full": "9d21061f4b00e1ff903102a1482cd8bd7e6eba6391c5ed6c80a9f89436dafdb7",
+    "stripped": "be2d55c92b98b4681b442e9704d4943a3471bd642124e95ecc9a708017aeb5cd",
+    "empty": "be2d55c92b98b4681b442e9704d4943a3471bd642124e95ecc9a708017aeb5cd",
+    "dpsPerUnit": 1.933725943447502,
+    "standardError": 0.004717436920580041,
+    "identicalFights": 0
+  }
+]

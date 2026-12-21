@@ -1,0 +1,108 @@
+{
+  "first": {
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "7ff03ac110b980aca1dcedcce8aaa80899cbaf7d",
+    "mode": "full",
+    "slots": [
+      12
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 582.6251258655375,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket1",
+          "item": {
+            "id": 11819
+          },
+          "name": "Second Wind",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Golem Lord Argelmach",
+              "npcId": 8983,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 600.8511066531566,
+      "gain": 18.225980787619164,
+      "gainPerGold": null,
+      "gainStandardError": 1.1195885686807254
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 5,
+    "simulationFights": 3750,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  },
+  "shared": {
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "7ff03ac110b980aca1dcedcce8aaa80899cbaf7d",
+    "mode": "full",
+    "slots": [
+      13
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 577.0141730091931,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Trinket2",
+          "item": {
+            "id": 11819
+          },
+          "name": "Second Wind",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "blackrock-depths",
+              "kind": "dungeon",
+              "zone": "Blackrock Depths",
+              "zoneId": 1584,
+              "boss": "Golem Lord Argelmach",
+              "npcId": 8983,
+              "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 593.4248641698653,
+      "gain": 16.410691160672172,
+      "gainPerGold": null,
+      "gainStandardError": 1.0726414222313425
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 4,
+    "simulationFights": 3000,
+    "locations": [
+      "blackrock-depths"
+    ],
+    "domainExhausted": true
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "runs": [
+    {
+      "name": "partial",
+      "data": {
+        "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          14
+        ],
+        "locations": [
+          "blackmaw-hold"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 298.0126486215391,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "MainHand",
+              "item": {
+                "id": 280068
+              },
+              "name": "Bloody Claws of Attack",
+              "oldItem": {
+                "id": 14576
+              },
+              "oldName": "Ebon Hilt of Marduk",
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "blackmaw-hold",
+                  "kind": "dungeon",
+                  "zone": "Blackmaw Hold",
+                  "zoneId": 16554,
+                  "boss": "Elder Shaman Bloodmane",
+                  "npcId": 247209,
+                  "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 307.2549780021496,
+          "gain": 9.2423293806105,
+          "gainPerGold": null,
+          "gainStandardError": 0.4098288881071968
+        },
+        "native": {
+          "engine": "ForeverSims",
+          "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+          "preset": "rogue-combat",
+          "iterations": 750,
+          "seed": 3241701,
+          "duration": 120,
+          "baseline": 329.20371565394646,
+          "dps": 286.6412242803111,
+          "gain": -42.56249137363534,
+          "standardError": 0.721391803218725,
+          "changes": {
+            "main_hand": 280068
+          },
+          "controlLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "trialLimitations": {
+            "effects": [],
+            "sets": [],
+            "stats": null
+          },
+          "emptySlots": []
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    },
+    {
+      "name": "clean",
+      "data": {
+        "revision": "0ec7fc705c921525e20425efa4efbcdb50553e6f",
+        "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+        "slots": [
+          14
+        ],
+        "locations": [
+          "blackmaw-hold"
+        ],
+        "mode": "full",
+        "source": "loot",
+        "baselineDps": 181.95679897711938,
+        "bestDps": {
+          "changes": [
+            {
+              "slot": "MainHand",
+              "item": {
+                "id": 280068
+              },
+              "name": "Bloody Claws of Attack",
+              "oldItem": {},
+              "oldName": null,
+              "acquisition": "loot",
+              "sources": [
+                {
+                  "location": "blackmaw-hold",
+                  "kind": "dungeon",
+                  "zone": "Blackmaw Hold",
+                  "zoneId": 16554,
+                  "boss": "Elder Shaman Bloodmane",
+                  "npcId": 247209,
+                  "evidence": "https://www.zockify.com/forever/dungeons/blackmaw-hold/"
+                }
+              ]
+            }
+          ],
+          "lots": [],
+          "purchases": [],
+          "copper": 0,
+          "dps": 307.2549780021496,
+          "gain": 125.29817902503021,
+          "gainPerGold": null,
+          "gainStandardError": 0.4811900642858981
+        },
+        "native": {
+          "unsupported": true
+        },
+        "scored": 2,
+        "simulationFights": 1500,
+        "budgetCopper": 0,
+        "domainExhausted": true
+      },
+      "guestHTTP": 404
+    }
+  ],
+  "shots": [
+    {
+      "name": "partial",
+      "lang": "ru",
+      "width": 390,
+      "scope": "old",
+      "text": "В расчёте DPS мог не учитываться эффект надетой вещи.",
+      "saved": 1,
+      "labels": [
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "partial",
+      "lang": "ru",
+      "width": 1440,
+      "scope": "old",
+      "text": "В расчёте DPS мог не учитываться эффект надетой вещи.",
+      "saved": 1,
+      "labels": [
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "partial",
+      "lang": "en",
+      "width": 390,
+      "scope": "old",
+      "text": "The DPS calculation may miss an effect on your equipped item.",
+      "saved": 1,
+      "labels": [
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "partial",
+      "lang": "en",
+      "width": 1440,
+      "scope": "old",
+      "text": "The DPS calculation may miss an effect on your equipped item.",
+      "saved": 1,
+      "labels": [
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 1,
+      "labels": [
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "ru",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 1,
+      "labels": [
+        "Эффект не проверен"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 390,
+      "scope": null,
+      "text": null,
+      "saved": 1,
+      "labels": [
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "clean",
+      "lang": "en",
+      "width": 1440,
+      "scope": null,
+      "text": null,
+      "saved": 1,
+      "labels": [
+        "Unverified effect"
+      ],
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}

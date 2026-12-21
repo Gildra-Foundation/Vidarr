@@ -1,0 +1,1158 @@
+{
+  "phase": "before",
+  "label": "shoulder500",
+  "scope": {
+    "profile": "[redacted]",
+    "level": 90,
+    "budgetCopper": 5000000,
+    "slots": [
+      "SHOULDER"
+    ],
+    "physicalOptions": 6,
+    "scenario": {
+      "scenario": "single-target",
+      "fightLengthSeconds": 120,
+      "targets": 1
+    },
+    "profileFingerprint": "0ba1adbce34aa8d8b7419b0c89b27da1c59075593aea78cd580b3d533469167e",
+    "replayEpoch": "2026-11-18T21:58:30.000Z",
+    "marketSource": "2026-11-18T21:23:38Z"
+  },
+  "engine": "SimulationCraft 1210-01 · 18428cd",
+  "catalog": {
+    "version": 2,
+    "build": "12.1.0.69587",
+    "revision": "31df27791b487e7d45273a4272c77e432bd6dbdec21c6ee1bc67ffed388d7737",
+    "simcRevision": "18428cd3902412abc8ee274d19567d603e674e66",
+    "completeness": "supported_subset",
+    "rankedMappingSourceBuild": "12.1.5.70783",
+    "coverage": {
+      "gems": 75,
+      "enchants": 109
+    },
+    "missing": [
+      "historical_CraftingDataEnchantQuality",
+      "ranked_effect_288",
+      "conditional_enhancements",
+      "non_prismatic_socket_types"
+    ]
+  },
+  "discovery": {
+    "rawLots": 164,
+    "rawItemIds": 66,
+    "catalogRejections": [
+      {
+        "itemId": 3480,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 3481,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 7543,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 8272,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 9796,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 9807,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 9850,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 9965,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 10113,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 10142,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 14247,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 14432,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 15597,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24603,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24651,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24667,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24691,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24779,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24788,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24844,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 24900,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 25380,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 36265,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 38411,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 38424,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 55693,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 55760,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 55762,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 55765,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 81983,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 82247,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 82263,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 106446,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 106652,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 106702,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 126992,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 160143,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 169410,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 173199,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 176981,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 188709,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 188727,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 188729,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 201942,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 201947,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 239675,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 244592,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 244597,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 258854,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 258874,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 258917,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 258925,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      },
+      {
+        "itemId": 258933,
+        "reasons": [
+          "armor_specialization_mismatch"
+        ]
+      }
+    ],
+    "variants": 16,
+    "rejectedReferenceIds": [
+      10170,
+      14841,
+      14909,
+      24948,
+      25396,
+      55546,
+      82292,
+      171379
+    ],
+    "coverage": {
+      "affordableLots": 164,
+      "matchedLots": 6,
+      "itemsTotal": 66,
+      "itemsScanned": 66,
+      "itemsDetailed": 66,
+      "supportedModifierLots": 164,
+      "unsupportedModifierLots": 0,
+      "variantsPending": 0,
+      "variantsResolved": 5,
+      "variantsRejected": 11,
+      "referenceItemsVerified": 5,
+      "referenceItemsRejected": 8,
+      "catalogItemsMissing": 0,
+      "catalogUnmatchedItemIds": 0,
+      "eligibilityUnverifiedItems": 0,
+      "discoveryComplete": true,
+      "dataComplete": false
+    },
+    "variantMs": 455.39858000000004,
+    "totalMs": 464.68418700000007
+  },
+  "timing": {
+    "baselineMs": 3938.3109480000003,
+    "enhancementMs": 29749.986491000003,
+    "totalMs": 33688.603457000005,
+    "nativeMs": 33571.817387,
+    "nativeWorkerMs": 33111.322,
+    "quoteMs": 0.14559899999949266,
+    "persistenceMs": 2.457486000006611,
+    "optimizerAndOrchestrationMs": 116.48005199999898,
+    "cpuMs": 637.417,
+    "maxTurnMs": 12160.253229999998
+  },
+  "calls": {
+    "native": 11,
+    "measuredRequests": 12,
+    "cacheHits": 1,
+    "quoteCalls": 1,
+    "turns": 3,
+    "purchasedEnhancementNative": 9
+  },
+  "semantic": {
+    "complete": true,
+    "status": "ready",
+    "visited": "7",
+    "equipmentChecked": 7,
+    "reasons": [
+      "enhancement_catalog_subset",
+      "owned_equipment_preserved",
+      "over_budget",
+      "no_supported_enchant"
+    ],
+    "recommendations": [
+      {
+        "optionIds": [],
+        "configuration": {
+          "key": "3a6bcb6d4e7db50e2008ae72b624497dc6115d79942025826fdb6bb1600c38ea",
+          "slots": [
+            {
+              "slotType": "BACK",
+              "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "CHEST",
+              "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "FEET",
+              "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "FINGER_1",
+              "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+              "enchantId": 0,
+              "gemIds": [
+                0
+              ]
+            },
+            {
+              "slotType": "FINGER_2",
+              "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+              "enchantId": 0,
+              "gemIds": [
+                0
+              ]
+            },
+            {
+              "slotType": "HANDS",
+              "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "HEAD",
+              "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "LEGS",
+              "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "MAIN_HAND",
+              "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "NECK",
+              "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+              "enchantId": 0,
+              "gemIds": [
+                0
+              ]
+            },
+            {
+              "slotType": "OFF_HAND",
+              "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+              "enchantId": 7983,
+              "gemIds": []
+            },
+            {
+              "slotType": "SHOULDER",
+              "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "TABARD",
+              "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "TRINKET_1",
+              "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "TRINKET_2",
+              "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "WAIST",
+              "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+              "enchantId": 0,
+              "gemIds": []
+            },
+            {
+              "slotType": "WRIST",
+              "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+              "enchantId": 0,
+              "gemIds": []
+            }
+          ],
+          "consumables": [],
+          "itemsCopper": 0,
+          "totalCopper": 0,
+          "fullyEnhanced": true,
+          "status": "priced",
+          "sourceUpdatedAt": "2026-11-18T21:23:38Z"
+        },
+        "simulation": {
+          "dps": 180267.23038177157,
+          "dpsError": 236.2091667416381,
+          "confidence": 95,
+          "iterations": 750,
+          "engine": "SimulationCraft 1210-01 · 18428cd"
+        },
+        "comparison": {
+          "baselineDps": 180267.23038177157,
+          "candidateDps": 180267.23038177157,
+          "deltaDps": 0,
+          "deltaPercent": 0,
+          "confidence": 95,
+          "uncertainty": {
+            "marginDps": 655,
+            "marginPercent": 0.36320434094018034,
+            "significant": false
+          }
+        }
+      }
+    ]
+  },
+  "trace": [
+    {
+      "key": "e902e26fce3fec1c00824e78600ba78297d95ec7277c449c4a377b3c6877bea4",
+      "changes": [],
+      "simulation": {
+        "dps": 180267.23038177157,
+        "dpsError": 236.2091667416381,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 3912.851079,
+      "workerMs": 3748.422
+    },
+    {
+      "key": "18b6927c0d24b8f5a5eb958743944d814396aca05e3a0886655926cbdeefc527",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7970
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 3458.188559,
+      "workerMs": 3421.763
+    },
+    {
+      "key": "eaaf7f865003ca3de4bac4e690821ac478409e453cda4ec769764a51f300198b",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7998
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2826.794468,
+      "workerMs": 2794.192
+    },
+    {
+      "key": "c5bb0298da36e7858d08102b386a57ea4b0d71c19869fe4ecf1437f66e9d5830",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8028
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 3166.471858000001,
+      "workerMs": 3137.129
+    },
+    {
+      "key": "702173f3ca725ca95b58fdfe9bbd88c91848b59f20127dde00496943e736ae17",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7971
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2658.0324439999986,
+      "workerMs": 2632.329
+    },
+    {
+      "key": "cfb1aba35794167bf6384399eae9118779f5bff8e260ea12e94027019f28da07",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8029
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2705.194926,
+      "workerMs": 2684.131
+    },
+    {
+      "key": "1c9101c534520e7ca3882b6b3d89361cf28caa38fbe106d7c224b4633e000005",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7999
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2603.0471770000004,
+      "workerMs": 2580.18
+    },
+    {
+      "key": "3ffec75cf4c3adb84677ac4a9bc31e268dde7d5128cbd9226a4fa0a88157d6e0",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8030
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2738.293732000002,
+      "workerMs": 2704.531
+    },
+    {
+      "key": "2a560db64ba975787e615cbbd9479d5a28d4dffbac9abf3d020752a8f9da3279",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 8000
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 3401.568181999999,
+      "workerMs": 3367.928
+    },
+    {
+      "key": "06608f9b5b8b9f26a212aac97c6caa970fa86e7d92a34397c2e2391a272acec6",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ],
+          "enchantId": 7972
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 3473.6587120000004,
+      "workerMs": 3446.951
+    },
+    {
+      "key": "0b110de444cf57348855778fad36d42e0155575c8d51c4917b76526a46dedf96",
+      "changes": [
+        {
+          "slot": "shoulder",
+          "itemId": 237924,
+          "bonusIds": [
+            12246,
+            12247,
+            12494
+          ],
+          "contextId": 13,
+          "modifiers": [
+            {
+              "type": 28,
+              "value": 3615
+            },
+            {
+              "type": 29,
+              "value": 36
+            },
+            {
+              "type": 30,
+              "value": 49
+            },
+            {
+              "type": 38,
+              "value": 5
+            },
+            {
+              "type": 39,
+              "value": 52357
+            },
+            {
+              "type": 40,
+              "value": 2711
+            },
+            {
+              "type": 42,
+              "value": 64
+            }
+          ]
+        }
+      ],
+      "simulation": {
+        "dps": 175182.21676462074,
+        "dpsError": 234.63650862136205,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "ms": 2627.7162500000013,
+      "workerMs": 2593.766
+    }
+  ],
+  "states": [
+    {
+      "turn": 1,
+      "visited": "2",
+      "equipmentChecked": 1,
+      "complete": false,
+      "checkpointBytes": 18602
+    },
+    {
+      "turn": 2,
+      "visited": "2",
+      "equipmentChecked": 1,
+      "complete": false,
+      "checkpointBytes": 19422
+    },
+    {
+      "turn": 3,
+      "visited": "7",
+      "equipmentChecked": 7,
+      "complete": true,
+      "checkpointBytes": 6251
+    }
+  ]
+}

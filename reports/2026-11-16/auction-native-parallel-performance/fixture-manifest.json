@@ -1,0 +1,6 @@
+{
+  "source": "apps/web/tests/auction/item-effects/fury.simc",
+  "sourceSHA256": "ce1cf692ffdd50106b38e54cb128d5f8f50266d6894daceb74f8a17e52932599",
+  "inputSHA256": "fb97ef2b9fc2aa404cc6fa09b5e200b745d4e3314912f50e06afdca098d070ca",
+  "adaptation": "Public reference gear/talents translated to local armory contract; no account data. Consumables, explicit ilevel overrides, omnium talents and redirected-base-stat tokens from the .simc profile are omitted. The same adapted baseline is used in both modes. Candidate removes bonus13848 from main-hand268213, retaining bonus13335 and enchant8689."
+}

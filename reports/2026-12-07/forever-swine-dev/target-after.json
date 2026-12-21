@@ -1,0 +1,104 @@
+[
+  {
+    "family": 0,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "cf613b0e1f72da2b97481ac0901a1989014753c8",
+    "mode": "full",
+    "slots": [
+      6
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1043.5738922278997,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Hands",
+          "item": {
+            "id": 10765
+          },
+          "name": "Bonefingers",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "razorfen-downs",
+              "kind": "dungeon",
+              "zone": "Razorfen Downs",
+              "zoneId": 722,
+              "boss": "Amnennar the Coldbringer",
+              "npcId": 7358,
+              "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-downs"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1051.486894139645,
+      "gain": 7.9130019117453685,
+      "gainPerGold": null,
+      "gainStandardError": 0.28627145529346687
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "razorfen-downs"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "family": 7,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "cf613b0e1f72da2b97481ac0901a1989014753c8",
+    "mode": "full",
+    "slots": [
+      6
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1043.5738922278997,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Hands",
+          "item": {
+            "id": 10760
+          },
+          "name": "Swine Fists",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "razorfen-downs",
+              "kind": "dungeon",
+              "zone": "Razorfen Downs",
+              "zoneId": 722,
+              "boss": "Plaguemaw the Rotting",
+              "npcId": 7356,
+              "evidence": "https://azeroth.wiki/forever/dungeons/razorfen-downs"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1054.9241667986335,
+      "gain": 11.350274570733745,
+      "gainPerGold": null,
+      "gainStandardError": 0.20725145995464753
+    },
+    "scored": 3,
+    "simulationFights": 2250,
+    "locations": [
+      "razorfen-downs"
+    ],
+    "domainExhausted": true
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "source": "loot",
+  "engine": "WoWSims Forever",
+  "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "revision": "3093776f26362b3c4070acb68b0adb6a781af419",
+  "mode": "full",
+  "slots": [
+    2
+  ],
+  "budgetCopper": 0,
+  "baselineDps": 419.1156014135616,
+  "bestDps": {
+    "changes": [
+      {
+        "slot": "Shoulder",
+        "item": {
+          "id": 14660
+        },
+        "name": "Scorpashi Shoulder Pads",
+        "oldItem": {
+          "id": 5254
+        },
+        "oldName": "Rugged Spaulders",
+        "acquisition": "loot",
+        "sources": [
+          {
+            "location": "zul-farrak",
+            "kind": "dungeon",
+            "zone": "Zul'Farrak",
+            "zoneId": 1176,
+            "boss": "Theka the Martyr",
+            "npcId": 7272,
+            "evidence": "https://azeroth.wiki/forever/dungeons/zul-farrak"
+          }
+        ]
+      }
+    ],
+    "lots": [],
+    "purchases": [],
+    "copper": 0,
+    "dps": 423.91963013726155,
+    "gain": 4.8040287236999575,
+    "gainPerGold": null,
+    "gainStandardError": 0.5290251830353827
+  },
+  "native": {
+    "unsupported": true
+  },
+  "scored": 5,
+  "simulationFights": 3750,
+  "locations": [
+    "zul-farrak"
+  ],
+  "domainExhausted": true,
+  "visited": 5,
+  "domainSize": "5"
+}

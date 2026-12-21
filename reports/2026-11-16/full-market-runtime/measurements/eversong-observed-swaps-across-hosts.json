@@ -1,0 +1,13 @@
+{
+  "captures": 49,
+  "pairsWithEqualMeanAndErrorOnCurrentEquipmentWindow": 20,
+  "independentContextsByPair": {
+    "4": 5,
+    "5": 13,
+    "28": 1,
+    "66": 1
+  },
+  "discordantObservations": 0,
+  "examples": [],
+  "note": "Contexts are distinct original profile digest plus all other equipment edits, at 100 iterations. Seed and engine are inherited from the captures. An absence of discordance is not proof of equivalence."
+}

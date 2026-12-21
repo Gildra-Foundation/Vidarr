@@ -1,0 +1,28 @@
+{
+  "id": 13353,
+  "spec": "warrior-fury",
+  "index": 15,
+  "slot": "off_hand",
+  "item": "6d6ae140a4ec61d2ed5852958d9fed7dd861eba69534bca5673e63106bcb7983",
+  "request": "7adf97d0a6150f41907e9334044d34bd92ffdb97829e3a988c7f60f982d0654a",
+  "sources": [
+    [
+      "stratholme",
+      10812
+    ]
+  ],
+  "effects": [
+    17490,
+    1298517
+  ],
+  "samples": 750,
+  "primary": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "stripped": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "primaryDps": 294.9611830010065,
+  "hits": 98237,
+  "main": 76347,
+  "ranged": 0,
+  "dpsPerUnit": 0.0,
+  "standardError": 0.0,
+  "identicalFights": 750
+}

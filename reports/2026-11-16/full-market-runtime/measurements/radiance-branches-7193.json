@@ -1,0 +1,383 @@
+[
+  {
+    "index": 129,
+    "anchor": 129,
+    "prediction": null,
+    "observed": null
+  },
+  {
+    "index": 130,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        17,
+        15546,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        17,
+        15546,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 131,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        15,
+        44572,
+        "D",
+        "auto_attack_mh",
+        4
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        15,
+        44572,
+        "D",
+        "auto_attack_mh",
+        4
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 132,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        49609,
+        "D",
+        "rampage1",
+        3
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        49609,
+        "D",
+        "rampage1",
+        3
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 133,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        49609,
+        "D",
+        "rampage1",
+        3
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        49609,
+        "D",
+        "rampage1",
+        3
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 134,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        49609,
+        "D",
+        "rampage1",
+        3
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        49609,
+        "D",
+        "rampage1",
+        3
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 135,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        49642,
+        "D",
+        "auto_attack_oh",
+        4
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        49642,
+        "D",
+        "auto_attack_oh",
+        4
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 136,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        17,
+        15546,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        17,
+        15546,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 137,
+    "anchor": 129,
+    "prediction": {
+      "key": [
+        0,
+        49642,
+        "D",
+        "auto_attack_oh",
+        4
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        0,
+        49642,
+        "D",
+        "auto_attack_oh",
+        4
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 139,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        18,
+        88477,
+        "D",
+        "auto_attack_oh",
+        3
+      ],
+      "reason": "unknown_calibration"
+    },
+    "observed": null
+  },
+  {
+    "index": 140,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        18,
+        88432,
+        "D",
+        "deep_wounds",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        18,
+        88432,
+        "D",
+        "deep_wounds",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 141,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        18,
+        88477,
+        "D",
+        "auto_attack_oh",
+        3
+      ],
+      "reason": "unknown_calibration"
+    },
+    "observed": {
+      "key": [
+        95,
+        4650,
+        "D",
+        "auto_attack_mh",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 142,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        18,
+        88432,
+        "D",
+        "deep_wounds",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        18,
+        88432,
+        "D",
+        "deep_wounds",
+        2
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 143,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        4,
+        74767,
+        "D",
+        "deep_wounds",
+        4
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        4,
+        74767,
+        "D",
+        "deep_wounds",
+        4
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 144,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        4,
+        74767,
+        "D",
+        "deep_wounds",
+        4
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        4,
+        74767,
+        "D",
+        "deep_wounds",
+        4
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 145,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        4,
+        74767,
+        "D",
+        "deep_wounds",
+        4
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        4,
+        74767,
+        "D",
+        "deep_wounds",
+        4
+      ],
+      "reason": "threshold"
+    }
+  },
+  {
+    "index": 146,
+    "anchor": 139,
+    "prediction": {
+      "key": [
+        18,
+        88432,
+        "D",
+        "deep_wounds",
+        2
+      ],
+      "reason": "threshold"
+    },
+    "observed": {
+      "key": [
+        18,
+        88432,
+        "D",
+        "deep_wounds",
+        2
+      ],
+      "reason": "threshold"
+    }
+  }
+]

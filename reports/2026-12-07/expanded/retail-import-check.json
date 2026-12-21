@@ -1,0 +1,59 @@
+{
+  "basis": "Synthetic SimC text from an EU profile, real item and live DEV simulation",
+  "rows": [
+    {
+      "search": "bags",
+      "source": "inventory",
+      "itemId": 159337,
+      "slotType": "HANDS",
+      "verification": "simulated",
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084
+    },
+    {
+      "search": "bags",
+      "source": "temple-of-sethraliss:mythic-plus:10",
+      "itemId": 159337,
+      "slotType": "HANDS",
+      "verification": "simulated",
+      "bonusIds": [
+        12843
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "deltaDps": 4121.36792877136,
+      "marginPercent": 1.4168694428389952
+    },
+    {
+      "search": "inventory",
+      "source": "personal-vault",
+      "itemId": 159337,
+      "slotType": "HANDS",
+      "verification": "simulated",
+      "bonusIds": [
+        12844
+      ],
+      "modifiers": [
+        {
+          "type": 9,
+          "value": 90
+        }
+      ],
+      "deltaDps": 4394.771305484959,
+      "marginPercent": 1.418374643893084
+    }
+  ]
+}

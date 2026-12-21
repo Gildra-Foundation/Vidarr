@@ -1,0 +1,114 @@
+[
+  {
+    "spec": "hunter-marksmanship",
+    "companion": null,
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "f12bdf19583dedc2c80cfb02b06ad67b02a1ac3e",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 1040.8016124944293,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 10410
+          },
+          "name": "Leggings of the Fang",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "wailing-caverns",
+              "kind": "dungeon",
+              "zone": "Wailing Caverns",
+              "zoneId": 718,
+              "boss": "Lord Cobrahn",
+              "npcId": 3669,
+              "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1047.8910694082902,
+      "gain": 7.089456913860886,
+      "gainPerGold": null,
+      "gainStandardError": 0.15519397846635288
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "wailing-caverns"
+    ],
+    "domainExhausted": true
+  },
+  {
+    "spec": "hunter-marksmanship",
+    "companion": 6473,
+    "foreignGuestHTTP": 404,
+    "source": "loot",
+    "engine": "WoWSims Forever",
+    "engineRevision": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+    "revision": "f12bdf19583dedc2c80cfb02b06ad67b02a1ac3e",
+    "mode": "full",
+    "slots": [
+      8
+    ],
+    "budgetCopper": 0,
+    "baselineDps": 985.8867184645617,
+    "bestDps": {
+      "changes": [
+        {
+          "slot": "Legs",
+          "item": {
+            "id": 10410
+          },
+          "name": "Leggings of the Fang",
+          "oldItem": {},
+          "oldName": null,
+          "acquisition": "loot",
+          "sources": [
+            {
+              "location": "wailing-caverns",
+              "kind": "dungeon",
+              "zone": "Wailing Caverns",
+              "zoneId": 718,
+              "boss": "Lord Cobrahn",
+              "npcId": 3669,
+              "evidence": "https://azeroth.wiki/forever/dungeons/wailing-caverns"
+            }
+          ]
+        }
+      ],
+      "lots": [],
+      "purchases": [],
+      "copper": 0,
+      "dps": 1000.33633329714,
+      "gain": 14.449614832578277,
+      "gainPerGold": null,
+      "gainStandardError": 0.2929903703493378
+    },
+    "native": {
+      "unsupported": true
+    },
+    "scored": 2,
+    "simulationFights": 1500,
+    "locations": [
+      "wailing-caverns"
+    ],
+    "domainExhausted": true
+  }
+]

@@ -1,0 +1,180 @@
+{
+  "spec": "warrior-fury",
+  "slot": "off_hand",
+  "item": "6d6ae140a4ec61d2ed5852958d9fed7dd861eba69534bca5673e63106bcb7983",
+  "trial": "f44ccb5119d30466b0a9281826890937e893def96aa16f70e323cf72d201cd83",
+  "row": "d81c158321734a39600a060fad99ff23305eee26035992a05f0bafedf7183e70",
+  "after": "6b83e74b4acbbadee16e69492ec8c361b62753968f2fc3f19f20f95b088dc329",
+  "rotation": "fdc649df49d2985918eeb73ce333c75acf245a35fb6f6efe4227692ae30cf0be",
+  "events": {
+    "actions": [
+      {
+        "id": {
+          "RawId": {
+            "ItemId": 13353
+          }
+        },
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ],
+        "spell_school": 1
+      }
+    ],
+    "auras": null,
+    "resources": null,
+    "skeleton": [
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 20
+          },
+          "tag": 1
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ]
+      },
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 3
+          },
+          "tag": 14
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ],
+        "spell_school": 1
+      },
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 3
+          },
+          "tag": 15
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ],
+        "spell_school": 1
+      },
+      {
+        "id": {
+          "RawId": {
+            "OtherId": 20
+          }
+        },
+        "is_melee": true,
+        "targets": [
+          {},
+          {
+            "unit_index": 1
+          },
+          {
+            "unit_index": 2
+          }
+        ]
+      }
+    ],
+    "skeletonDps": 0
+  },
+  "actions": {
+    "Bloodrage": [
+      1500.0,
+      0.0,
+      0.0
+    ],
+    "Bloodthirst": [
+      7921.0,
+      7385.0,
+      2491479.208319791
+    ],
+    "Death Wish": [
+      750.0,
+      0.0,
+      0.0
+    ],
+    "Deep Wounds": [
+      0.0,
+      16451.0,
+      1096123.607538514
+    ],
+    "Execute": [
+      7826.0,
+      7353.0,
+      3770912.309392266
+    ],
+    "Hamstring": [
+      17.0,
+      15.0,
+      450.4387390315241
+    ],
+    "Heroic Strike": [
+      2736.0,
+      2557.0,
+      1010711.72593142
+    ],
+    "Melee (Extra Attack)": [
+      423.0,
+      396.0,
+      88854.74271023029
+    ],
+    "Melee (Main-Hand)": [
+      33719.0,
+      31515.0,
+      7228192.679039614
+    ],
+    "Rage gains": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Reckless Swings": [
+      6000.0,
+      0.0,
+      0.0
+    ],
+    "Rend": [
+      4009.0,
+      26236.0,
+      709543.5799199941
+    ],
+    "Whirlwind": [
+      7166.0,
+      6699.0,
+      2176719.327607948
+    ]
+  },
+  "delta": 0.0,
+  "samples": 750,
+  "request": "7adf97d0a6150f41907e9334044d34bd92ffdb97829e3a988c7f60f982d0654a",
+  "primary": "cb96c73930cd6295f10cb1f0e8c050af6eb939e998201ec87b0be7f864f5beb9",
+  "baseline": "6b83e74b4acbbadee16e69492ec8c361b62753968f2fc3f19f20f95b088dc329"
+}

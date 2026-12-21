@@ -1,0 +1,146 @@
+{
+  "scope": "Full enhanced selection on a restricted saved Eversong market, one purchasable ring, already worn necklace, four stocked gem SKUs, 10000 gold, two pinned cores per HTTP job. Both ring slots initially empty. Independent raw gold scores use all 30 physical receipts at 750 iterations per seed. Timings on a shared host.",
+  "seeds": {
+    "31459": {
+      "exhaustiveNativeReferenceRows": 30,
+      "before": {
+        "wallSeconds": 40.567648016,
+        "affinity": "4-5",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 20
+        },
+        "winners": {
+          "dps": {
+            "seed": 31459,
+            "neck": 0,
+            "bought": true,
+            "gem": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          },
+          "value": {
+            "seed": 31459,
+            "neck": 0,
+            "bought": true,
+            "gem": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 31.619466088000003,
+        "affinity": "0-1",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 12
+        },
+        "winners": {
+          "dps": {
+            "seed": 31459,
+            "neck": 0,
+            "bought": true,
+            "gem": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          },
+          "value": {
+            "seed": 31459,
+            "neck": 0,
+            "bought": true,
+            "gem": 0,
+            "cost": 30000000,
+            "mean": 164742.78750833427,
+            "se": 214.55893294390827
+          }
+        }
+      }
+    },
+    "4862137": {
+      "exhaustiveNativeReferenceRows": 30,
+      "before": {
+        "wallSeconds": 39.550339011000005,
+        "affinity": "6-7",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 20
+        },
+        "winners": {
+          "dps": {
+            "seed": 4862137,
+            "neck": 0,
+            "bought": true,
+            "gem": 0,
+            "cost": 30000000,
+            "mean": 165027.328760725,
+            "se": 202.37702574371013
+          },
+          "value": {
+            "seed": 4862137,
+            "neck": 115804,
+            "bought": false,
+            "gem": 0,
+            "cost": 15000,
+            "mean": 158038.90992853526,
+            "se": 200.9456335078061
+          }
+        }
+      },
+      "after": {
+        "wallSeconds": 31.743005254000003,
+        "affinity": "2-3",
+        "nativeRows": {
+          "auction-candidate": 2,
+          "auction-finalist": 12
+        },
+        "winners": {
+          "dps": {
+            "seed": 4862137,
+            "neck": 0,
+            "bought": true,
+            "gem": 0,
+            "cost": 30000000,
+            "mean": 165027.328760725,
+            "se": 202.37702574371013
+          },
+          "value": {
+            "seed": 4862137,
+            "neck": 115804,
+            "bought": false,
+            "gem": 0,
+            "cost": 15000,
+            "mean": 158038.90992853526,
+            "se": 200.9456335078061
+          }
+        }
+      }
+    }
+  },
+  "full16At120s": {
+    "wallSeconds": 120.10606982499999,
+    "status": "cancelled",
+    "nativeRows": {
+      "auction-candidate": 5,
+      "auction-finalist": 7
+    }
+  },
+  "asWornDomain": {
+    "scope": "One saved, entirely retained equipment layout; raw enchant/gem Cartesian assignments prior to budget and compatibility. The ring reductions apply only under direct or absent enchants. Compact counts computed from archived axes, not an end-to-end speedup.",
+    "before": "186684978910510080",
+    "after": "115100995347538200",
+    "removed": "71583983562971880",
+    "gemChoiceCutsPerEligiblePosition": {
+      "FINGER_1": 23,
+      "FINGER_2": 23,
+      "NECK": 23
+    },
+    "ringEnchantChoicesCoveredPerSlot": {
+      "FINGER_1": 17,
+      "FINGER_2": 17
+    }
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "slot": "FINGER_2",
+    "a": 7964,
+    "b": 8022,
+    "identical": 0,
+    "different": 82
+  },
+  {
+    "slot": "HANDS",
+    "a": 0,
+    "b": 3238,
+    "identical": 81,
+    "different": 0
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 7964,
+    "b": 7994,
+    "identical": 0,
+    "different": 78
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7994,
+    "b": 8022,
+    "identical": 0,
+    "different": 78
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 0,
+    "b": 8022,
+    "identical": 0,
+    "different": 73
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 7994,
+    "b": 8022,
+    "identical": 0,
+    "different": 72
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 0,
+    "b": 7964,
+    "identical": 0,
+    "different": 70
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7964,
+    "b": 8022,
+    "identical": 0,
+    "different": 70
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 0,
+    "b": 7994,
+    "identical": 0,
+    "different": 68
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7964,
+    "b": 7994,
+    "identical": 0,
+    "different": 65
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 0,
+    "b": 7964,
+    "identical": 0,
+    "different": 64
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 0,
+    "b": 8022,
+    "identical": 0,
+    "different": 48
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 0,
+    "b": 7994,
+    "identical": 0,
+    "different": 45
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7994,
+    "b": 8020,
+    "identical": 0,
+    "different": 39
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 8020,
+    "b": 8022,
+    "identical": 0,
+    "different": 39
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 7964,
+    "b": 8020,
+    "identical": 0,
+    "different": 34
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7964,
+    "b": 8020,
+    "identical": 0,
+    "different": 32
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 7994,
+    "b": 8020,
+    "identical": 0,
+    "different": 32
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 0,
+    "b": 8020,
+    "identical": 0,
+    "different": 31
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 8020,
+    "b": 8022,
+    "identical": 0,
+    "different": 31
+  },
+  {
+    "slot": "FINGER_2",
+    "a": 0,
+    "b": 8020,
+    "identical": 0,
+    "different": 24
+  },
+  {
+    "slot": "LEGS",
+    "a": 0,
+    "b": 7938,
+    "identical": 20,
+    "different": 0
+  },
+  {
+    "slot": "HANDS",
+    "a": 5937,
+    "b": 6205,
+    "identical": 20,
+    "different": 0
+  },
+  {
+    "slot": "HANDS",
+    "a": 3238,
+    "b": 5937,
+    "identical": 19,
+    "different": 0
+  },
+  {
+    "slot": "HANDS",
+    "a": 3238,
+    "b": 6205,
+    "identical": 19,
+    "different": 0
+  },
+  {
+    "slot": "HANDS",
+    "a": 0,
+    "b": 6205,
+    "identical": 15,
+    "different": 0
+  },
+  {
+    "slot": "HANDS",
+    "a": 0,
+    "b": 5937,
+    "identical": 14,
+    "different": 0
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 0,
+    "b": 7965,
+    "identical": 0,
+    "different": 3
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7964,
+    "b": 7965,
+    "identical": 0,
+    "different": 3
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7965,
+    "b": 7994,
+    "identical": 0,
+    "different": 3
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7965,
+    "b": 8020,
+    "identical": 0,
+    "different": 3
+  },
+  {
+    "slot": "FINGER_1",
+    "a": 7965,
+    "b": 8022,
+    "identical": 0,
+    "different": 3
+  }
+]

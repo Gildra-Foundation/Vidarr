@@ -1,0 +1,298 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "iterations": 750,
+  "seed": 3241701,
+  "rows": [
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "druid-balance",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "disabled": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "active": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "removed": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "restored": "2badd811664dd71f2ebddc8d3fca785fe6a1aaf1f17ede4fe9cb3e375aef56e0",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "hunter-marksmanship",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 2646,
+        "id": 250619
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "ddf9bf720837cb9a0505dec683b8d1b9b758801502f393cb7d3da5509deda487",
+      "disabled": "ddf9bf720837cb9a0505dec683b8d1b9b758801502f393cb7d3da5509deda487",
+      "active": "c45a8c2465f7a7c372dd9b1a77a3cca753d99bd44e0242abc3b5c9e5639990c5",
+      "removed": "ddf9bf720837cb9a0505dec683b8d1b9b758801502f393cb7d3da5509deda487",
+      "restored": "101cf87f4aba172689d244cb7a4f1490f0c3bc15d29a5d47435970d76bd189de",
+      "gain": 5.9839058042226725,
+      "error": 0.01016162429186784,
+      "different": 750
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "mage-fire",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 944
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "disabled": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "active": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "removed": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "restored": "1c6dadd364f382decba2b8fa3f53114dbd61eb39dc841177554eeb55afd942e8",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "priest-shadow",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "disabled": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "active": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "removed": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "restored": "85d0863a6476e9df62f58f7d6a469a97ab1e22175ac10bcb623a76ec822300ed",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "ca81d6a4348e45d6aecfd523af59d10bb4d7e54b399a06862e9bc85a28ab1b6f",
+      "disabled": "ca81d6a4348e45d6aecfd523af59d10bb4d7e54b399a06862e9bc85a28ab1b6f",
+      "active": "2591e8a9fea6b5089aeaf560e1870552b2460796d15eae0655bb765c180ed463",
+      "removed": "ca81d6a4348e45d6aecfd523af59d10bb4d7e54b399a06862e9bc85a28ab1b6f",
+      "restored": "2591e8a9fea6b5089aeaf560e1870552b2460796d15eae0655bb765c180ed463",
+      "gain": 3.1250418107645017,
+      "error": 0.00456194195244414,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "off_hand",
+      "spec": "rogue-combat",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "12d700558b22fd12db4f84406a6c29127e4b64d3660bb24c29aaffadca6c4179",
+      "disabled": "12d700558b22fd12db4f84406a6c29127e4b64d3660bb24c29aaffadca6c4179",
+      "active": "9572b63b85070b8c07f92997ae993c7fab1e6df89656543fda986586ee8b3b0a",
+      "removed": "12d700558b22fd12db4f84406a6c29127e4b64d3660bb24c29aaffadca6c4179",
+      "restored": "9572b63b85070b8c07f92997ae993c7fab1e6df89656543fda986586ee8b3b0a",
+      "gain": 3.550084760982038,
+      "error": 0.00551125106889576,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "shaman-elemental",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "disabled": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "active": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "removed": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "restored": "b3844b8d917cbae4050704215dadeb870115f749aaddf1c376add64eca15183a",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "warlock-destruction",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 7662,
+        "id": 13937
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "disabled": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "active": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "removed": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "restored": "e858d20b213ac3fa790d83d7ad1e3fa4627738a7bf75eea5a3a75e5fe503aacd",
+      "gain": 0.0,
+      "error": 0.0,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "main_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 22384
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "d0ff78649a538cfb8ccf302627236c7bead1aa05789bc8dde0eccd0100bec215",
+      "disabled": "d0ff78649a538cfb8ccf302627236c7bead1aa05789bc8dde0eccd0100bec215",
+      "active": "0f67c27d366272ec8b31532e9f896866b3d200aed7846d8dc8a4dba67420d27d",
+      "removed": "d0ff78649a538cfb8ccf302627236c7bead1aa05789bc8dde0eccd0100bec215",
+      "restored": "0f67c27d366272ec8b31532e9f896866b3d200aed7846d8dc8a4dba67420d27d",
+      "gain": 3.7604872613448816,
+      "error": 0.008226017572955897,
+      "different": 0
+    },
+    {
+      "id": 276738,
+      "slot": "off_hand",
+      "spec": "warrior-fury",
+      "routes": [
+        [
+          "alcaz-prison",
+          257016
+        ]
+      ],
+      "creature": 6,
+      "other": 3,
+      "old": {
+        "enchant": 1900,
+        "id": 871
+      },
+      "bonus": {
+        "14": 21,
+        "15": 21
+      },
+      "inactive": "ecb14e7af2e8fa22ff2c790abd75b092340e7974ccd9bf3344afe9b99e0afa10",
+      "disabled": "ecb14e7af2e8fa22ff2c790abd75b092340e7974ccd9bf3344afe9b99e0afa10",
+      "active": "ec7895b5fbe133881e5d38e008de7d17548b82ffa2a5081d9a16dac4e0ee3781",
+      "removed": "ecb14e7af2e8fa22ff2c790abd75b092340e7974ccd9bf3344afe9b99e0afa10",
+      "restored": "ec7895b5fbe133881e5d38e008de7d17548b82ffa2a5081d9a16dac4e0ee3781",
+      "gain": 3.8875456982185734,
+      "error": 0.009436629572887845,
+      "different": 0
+    }
+  ]
+}

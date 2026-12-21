@@ -1,0 +1,260 @@
+{
+  "scope": "Four physical Eversong ring listings with a stocked gem. Both slots initially empty. All 21 actual configurations, purchase prices, tie keys, means and standard errors checked at 750 for each seed. Normal full-mode API, buying panel and both objectives. Other realm experiments cover the archived ring subset, not the whole market.",
+  "marketRuns": [
+    {
+      "label": "final-value-dps",
+      "seed": 31459,
+      "rawReceipts": 21,
+      "actualProfiles": 15,
+      "elapsedSeconds": 29.618015039,
+      "preciseConfigurations": 4,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 172336.26731993665,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          1207977460,
+          null
+        ],
+        "gems": [
+          1,
+          0
+        ],
+        "price": 30051800,
+        "mean": 165147.99998512628,
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    },
+    {
+      "label": "final-value-first",
+      "seed": 31459,
+      "rawReceipts": 21,
+      "actualProfiles": 15,
+      "elapsedSeconds": 32.844223694,
+      "preciseConfigurations": 4,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 172336.26731993665,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          1207977460,
+          null
+        ],
+        "gems": [
+          1,
+          0
+        ],
+        "price": 30051800,
+        "mean": 165147.99998512628,
+        "key": "527003c7ce6c64e0e04d09c29e5b643dbc59f3fdf228cabd7820e0c388610b0e"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    },
+    {
+      "label": "final-value-second",
+      "seed": 4862137,
+      "rawReceipts": 21,
+      "actualProfiles": 15,
+      "elapsedSeconds": 32.15339624400001,
+      "preciseConfigurations": 4,
+      "dpsReceipt": {
+        "lots": [
+          1207977460,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 60000000,
+        "mean": 171917.3695101903,
+        "key": "d0a0ab3341aa3cfba7f2cde6488f6d62aad6f4d72660ed2fc88a37c4ce78a158"
+      },
+      "valueReceipt": {
+        "lots": [
+          null,
+          1204211828
+        ],
+        "gems": [
+          0,
+          0
+        ],
+        "price": 30000000,
+        "mean": 165027.328760725,
+        "key": "584e8ee02df864cf21a25f50bd718fa9fc0e5f748327e758109177f7bbf30e4a"
+      },
+      "matchesIndependentOracleAndShoppingPanel": true
+    }
+  ],
+  "full": [
+    {
+      "mode": "enhanced",
+      "elapsedMs": 120246.205853,
+      "status": "cancelled",
+      "affinity": "2-3",
+      "nativeProfiles": 155
+    },
+    {
+      "mode": "equipment",
+      "elapsedMs": 120107.18941400001,
+      "status": "cancelled",
+      "affinity": "4-5",
+      "nativeProfiles": 106
+    }
+  ],
+  "normalValueBefore": 14,
+  "exhaustive750CacheStudy": [
+    {
+      "previous": {
+        "plan": "previous",
+        "seed": 31459,
+        "cores": 2,
+        "nativeCalls": 21,
+        "elapsed": 37.03713864600286,
+        "rawReceipts": 21
+      },
+      "current": {
+        "plan": "current",
+        "seed": 31459,
+        "cores": 2,
+        "nativeCalls": 11,
+        "elapsed": 31.460498560220003,
+        "rawReceipts": 21
+      }
+    },
+    {
+      "previous": {
+        "plan": "previous",
+        "seed": 4862137,
+        "cores": 2,
+        "nativeCalls": 21,
+        "elapsed": 56.57437556888908,
+        "rawReceipts": 21
+      },
+      "current": {
+        "plan": "current",
+        "seed": 4862137,
+        "cores": 2,
+        "nativeCalls": 11,
+        "elapsed": 36.21828375989571,
+        "rawReceipts": 21
+      }
+    }
+  ],
+  "otherRealms": [
+    {
+      "realm": "draenor",
+      "spec": "Eversong",
+      "seed": 31459,
+      "physical": 93,
+      "rawInputs": 32,
+      "certifiedGroups": 14,
+      "independent750Value": [
+        1206703399,
+        1206703405
+      ],
+      "independent750Dps": [
+        1206703399,
+        1206703405
+      ],
+      "bestPreliminary": [
+        1206703399,
+        1206703405
+      ],
+      "extraPriceEfficiencyNominations": [
+        [
+          0,
+          1206703399
+        ],
+        [
+          1206703399,
+          1206703405
+        ]
+      ],
+      "preciseValueAmongNominations": [
+        1206703399,
+        1206703405
+      ],
+      "identicalValueResult": true,
+      "scope": "Both bare ring slots. Entire archived affordable subset for this item and bonus list. Ordinary 100 and 750 measurements for all distinct native inputs."
+    },
+    {
+      "realm": "silvermoon",
+      "spec": "Mage_Fire",
+      "seed": 19791119,
+      "physical": 601,
+      "rawInputs": 61,
+      "certifiedGroups": 9,
+      "independent750Value": [
+        0,
+        1211476831
+      ],
+      "independent750Dps": [
+        1211476831,
+        1211560911
+      ],
+      "bestPreliminary": [
+        1211476831,
+        1211560911
+      ],
+      "extraPriceEfficiencyNominations": [
+        [
+          0,
+          1211476831
+        ],
+        [
+          1211476831,
+          1211560911
+        ]
+      ],
+      "preciseValueAmongNominations": [
+        0,
+        1211476831
+      ],
+      "identicalValueResult": true,
+      "scope": "Both bare ring slots. Entire archived affordable subset for this item and bonus list. Ordinary 100 and 750 measurements for all distinct native inputs."
+    }
+  ],
+  "weaponBudgets": [
+    {
+      "seed": 31459,
+      "raw151": 151,
+      "numExclusions": 21,
+      "withPrecisePositiveGain": 2260,
+      "correctAtScreening": 2260,
+      "winnerAmongValueNominations": 2260,
+      "hadCounterexample": false
+    },
+    {
+      "seed": 4862137,
+      "raw151": 151,
+      "numExclusions": 21,
+      "withPrecisePositiveGain": 2260,
+      "correctAtScreening": 2260,
+      "winnerAmongValueNominations": 2260,
+      "hadCounterexample": false
+    }
+  ],
+  "limit": "The two baseline endpoints nominate additional finalists. They do not prove that intermediate or other configurations cannot win at 750. Only identical verified native combat inputs justify sharing a measurement. Per-kernel times include shared-host variability."
+}

@@ -1,0 +1,12 @@
+{
+  "specializations": [
+    "Warrior_Fury",
+    "Mage_Fire",
+    "Death_Knight_Frost",
+    "Monk_Windwalker"
+  ],
+  "verifiedRanks": 16,
+  "nativeRuns": 128,
+  "swaps": 64,
+  "different": []
+}

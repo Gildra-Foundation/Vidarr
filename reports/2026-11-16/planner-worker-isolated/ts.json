@@ -1,0 +1,122 @@
+[
+  {
+    "round": 1,
+    "name": "item-search",
+    "wallMs": 3.687989000000016,
+    "cpuMs": 5.085
+  },
+  {
+    "round": 1,
+    "name": "equipment-assembly",
+    "wallMs": 3.0567810000002282,
+    "cpuMs": 15.493
+  },
+  {
+    "round": 1,
+    "name": "equipment-gems-enchants",
+    "wallMs": 2476.0977169999996,
+    "cpuMs": 2939.727
+  },
+  {
+    "round": 1,
+    "name": "two-ring-enumeration",
+    "wallMs": 113.17327599999953,
+    "cpuMs": 349.884
+  },
+  {
+    "round": 2,
+    "name": "item-search",
+    "wallMs": 2.6306460000005245,
+    "cpuMs": 10.599
+  },
+  {
+    "round": 2,
+    "name": "equipment-assembly",
+    "wallMs": 2.4098690000000715,
+    "cpuMs": 8.164
+  },
+  {
+    "round": 2,
+    "name": "equipment-gems-enchants",
+    "wallMs": 2453.512366,
+    "cpuMs": 2603.858
+  },
+  {
+    "round": 2,
+    "name": "two-ring-enumeration",
+    "wallMs": 143.4607020000003,
+    "cpuMs": 255.794
+  },
+  {
+    "round": 3,
+    "name": "item-search",
+    "wallMs": 4.989779999999882,
+    "cpuMs": 7.695
+  },
+  {
+    "round": 3,
+    "name": "equipment-assembly",
+    "wallMs": 3.4636940000000322,
+    "cpuMs": 3.448
+  },
+  {
+    "round": 3,
+    "name": "equipment-gems-enchants",
+    "wallMs": 2717.764047999999,
+    "cpuMs": 3122.726
+  },
+  {
+    "round": 3,
+    "name": "two-ring-enumeration",
+    "wallMs": 128.25669200000084,
+    "cpuMs": 215.372
+  },
+  {
+    "round": 4,
+    "name": "item-search",
+    "wallMs": 2.3512400000017806,
+    "cpuMs": 2.339
+  },
+  {
+    "round": 4,
+    "name": "equipment-assembly",
+    "wallMs": 1.799286999999822,
+    "cpuMs": 5.82
+  },
+  {
+    "round": 4,
+    "name": "equipment-gems-enchants",
+    "wallMs": 2472.713039,
+    "cpuMs": 2843.484
+  },
+  {
+    "round": 4,
+    "name": "two-ring-enumeration",
+    "wallMs": 99.78327600000011,
+    "cpuMs": 182.296
+  },
+  {
+    "round": 5,
+    "name": "item-search",
+    "wallMs": 2.6261990000002697,
+    "cpuMs": 2.614
+  },
+  {
+    "round": 5,
+    "name": "equipment-assembly",
+    "wallMs": 2.5657799999989948,
+    "cpuMs": 6.509
+  },
+  {
+    "round": 5,
+    "name": "equipment-gems-enchants",
+    "wallMs": 2288.192981,
+    "cpuMs": 2520.594
+  },
+  {
+    "round": 5,
+    "name": "two-ring-enumeration",
+    "wallMs": 86.20538899999883,
+    "cpuMs": 117.134
+  }
+]

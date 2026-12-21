@@ -1,0 +1,13 @@
+{
+  "revision": "cf683790d",
+  "snapshot": "public-eu-1925-20261118",
+  "mode": "equipment",
+  "limitSeconds": 110,
+  "client": "Real site-revision loopback, raw uncompressed bodies, instrumented in benchmark only. Result compared by content sha256, with separate hashes of each section. Total job wall time is not isolated network time. No version of the site was changed in this test.",
+  "gets": 50,
+  "getBytes": 88473347,
+  "identicalResultsToPreviousGet": 35,
+  "identicalRepeatedResultBytes": 61320927,
+  "allMethodsBytes": 92336250,
+  "rawDirectory": "outputs/full-market-runtime/private-replay/requested-slot-product/poll-result-payloads.Sgo6oq"
+}

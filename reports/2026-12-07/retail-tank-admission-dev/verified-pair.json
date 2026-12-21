@@ -1,0 +1,51 @@
+{
+  "pair": [
+    {
+      "spec": 268,
+      "waitMs": 8,
+      "elapsedMs": 292722,
+      "calls": 105,
+      "matched": 14,
+      "accepted": {
+        "WAIST": 251235,
+        "LEGS": 251198,
+        "CHEST": 193764,
+        "SHOULDER": 251146,
+        "FINGER_1": 162544,
+        "HANDS": 159337,
+        "WRIST": 251135,
+        "FEET": 251153,
+        "BACK": 268253
+      },
+      "responses": {
+        "catalog_200": 487,
+        "other_200": 12,
+        "blizzard_200": 93,
+        "fights_201": 105
+      },
+      "limited": true
+    },
+    {
+      "spec": 581,
+      "waitMs": 292723,
+      "elapsedMs": 401690,
+      "calls": 180,
+      "matched": 36,
+      "accepted": {
+        "HEAD": 193751,
+        "LEGS": 251198,
+        "WRIST": 251135,
+        "WAIST": 251235,
+        "HANDS": 159337,
+        "MAIN_HAND": 158714
+      },
+      "responses": {
+        "catalog_200": 487,
+        "blizzard_200": 10,
+        "other_200": 5,
+        "fights_201": 180
+      },
+      "limited": true
+    }
+  ]
+}

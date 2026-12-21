@@ -1,0 +1,179 @@
+[
+  {
+    "spec": "paladin-retribution",
+    "id": 18326,
+    "tank": false,
+    "shield": false,
+    "scores": "939d88371a0a28ea7f12dc7b8bb834b91149eda2efa9321efafdde62b5ed8690",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 0,
+    "mana": 0,
+    "procs": 0,
+    "taken": 10.471436747348266
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 276742,
+    "tank": false,
+    "shield": false,
+    "scores": "8be6ff46e2d3ec9ce093cc3a6e947889affa4d86410c89dea9d260c0f22e066b",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 0,
+    "mana": 0,
+    "procs": 0,
+    "taken": 10.440925839163105
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 274651,
+    "tank": false,
+    "shield": false,
+    "scores": "7e64f21d4930dc762fb743118dfba9cef6cf5b29555bfb5ba561a9f5ea5cd49a",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 0,
+    "mana": 0,
+    "procs": 0,
+    "taken": 10.459848088234786
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 276742,
+    "tank": false,
+    "shield": false,
+    "scores": "36cdc30d54aa62bbfff1d2b9584a1c3b5745addb512a4d901df2169866340ac6",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 0,
+    "mana": 0,
+    "procs": 0,
+    "taken": 0
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 274651,
+    "tank": false,
+    "shield": false,
+    "scores": "eb03abc3dc2d360d1c8185908eade5af3dac0ebc0f745f436b909a566fe54097",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 0,
+    "mana": 0,
+    "procs": 0,
+    "taken": 0
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 18326,
+    "tank": true,
+    "shield": false,
+    "scores": "2a7a58bb77219bf9f33ac8de6b9984c60cecfe85ddecf89d287740691242c95e",
+    "blocks": 0,
+    "damage": {
+      "1302193": 511780.5000000004
+    },
+    "enemyDamage": 624029.0442157999,
+    "mana": 0,
+    "procs": 0,
+    "taken": 14.211573013241448
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 276742,
+    "tank": true,
+    "shield": false,
+    "scores": "23f55ff87d8584fdfb882d287ace7c1c2abc29ab256cfc31fe697b322cd5bbec",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 627485.5343768377,
+    "mana": 0,
+    "procs": 0,
+    "taken": 14.165415157513312
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 276742,
+    "tank": true,
+    "shield": true,
+    "scores": "525501a9298981e536b20530ff535d6448f596628a1e9897a18244f8b36d7392",
+    "blocks": 3923,
+    "damage": {
+      "1308777": 116361.64273343603
+    },
+    "enemyDamage": 506871.55889673263,
+    "mana": 0,
+    "procs": 0,
+    "taken": 13.211675279024588
+  },
+  {
+    "spec": "paladin-retribution",
+    "id": 274651,
+    "tank": true,
+    "shield": false,
+    "scores": "a759a83143e460b038b95ef2a02ba29e1a69ac1da5ff3a1204f0f6b6a9eb4da7",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 635550.201811009,
+    "mana": 204586.44858734324,
+    "procs": 2325,
+    "taken": 13.315440079252893
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 18326,
+    "tank": true,
+    "shield": false,
+    "scores": "dabf826687bf3425ac8db40072b1d6154a87195e58f13971318ec2f7eaa2ec77",
+    "blocks": 0,
+    "damage": {
+      "1302193": 471359
+    },
+    "enemyDamage": 900132.0917086197,
+    "mana": 0,
+    "procs": 0,
+    "taken": 10.001467685651319
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 276742,
+    "tank": true,
+    "shield": false,
+    "scores": "73c20b60b2a2a60e3c7fcd6e2fc84a8e9b374b8acce16af0ea855892449b6af5",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 954407.2248655964,
+    "mana": 0,
+    "procs": 0,
+    "taken": 10.604524720728858
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 276742,
+    "tank": true,
+    "shield": true,
+    "scores": "260779bf27e5249df35e02b5f98e531d33dae1581a82170708d3de8d07e84176",
+    "blocks": 3995,
+    "damage": {
+      "1308777": 94605.09562099271
+    },
+    "enemyDamage": 745044.654740372,
+    "mana": 0,
+    "procs": 0,
+    "taken": 8.278273941559688
+  },
+  {
+    "spec": "warrior-fury",
+    "id": 274651,
+    "tank": true,
+    "shield": false,
+    "scores": "9adc765b19aa03f30aaae71035dcf777b7a42819083f360642bc34b5ccfae7cb",
+    "blocks": 0,
+    "damage": {},
+    "enemyDamage": 909993.2452932679,
+    "mana": 0,
+    "procs": 0,
+    "taken": 10.111036058814097
+  }
+]

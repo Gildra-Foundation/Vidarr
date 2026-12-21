@@ -1,0 +1,31 @@
+{
+  "spec": "warlock-destruction",
+  "samples": 96,
+  "item": "49b6a96571bc453bcad514289bfb74f14133c22a8d6382c320c667922204f635",
+  "trial": "641875a285f44e02cc88179384b939e603fb82d0e8f2f6e23099c9e960892fc3",
+  "before": "761591e7f432cbad21028bb271f0886a84e7e15b6681e936cf71634de5b2f07a",
+  "after": "7a5c5a31f450a1685da0dc99551517f0081994c31473440ac100a06dc05c783b",
+  "baseline": 889.811573791833,
+  "dps": 891.0662773383627,
+  "observed": {
+    "casts": 4839,
+    "damage": 12908.899999999992,
+    "crits": 852,
+    "misses": 294
+  },
+  "humanoid": {
+    "casts": 4839,
+    "damage": 12908.899999999992,
+    "crits": 852,
+    "misses": 294
+  },
+  "murloc": {
+    "casts": 4839,
+    "damage": 51635.59999999997,
+    "crits": 852,
+    "misses": 294
+  },
+  "dpsPerUnit": 1.2547035465297764,
+  "standardError": 5.2219920616204085,
+  "identicalFights": 0
+}

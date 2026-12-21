@@ -1,0 +1,157 @@
+{
+  "scope": "Both actual low-cost weapons, other slots fixed. Whole ranked ring group. Diagnostic native racial admission plus damage replay; not a general control-flow proof.",
+  "checked": 788,
+  "independentSeconds": 166.75905956793576,
+  "conditionalSeconds": 13.279018278000876,
+  "partitionSeconds": 3.180515585001558,
+  "guards": [
+    {
+      "size": 788,
+      "ambiguous": 100,
+      "rule": null
+    },
+    {
+      "size": 86,
+      "ambiguous": 0,
+      "rule": "strict"
+    },
+    {
+      "size": 697,
+      "ambiguous": 0,
+      "rule": "strict"
+    },
+    {
+      "size": 5,
+      "ambiguous": 100,
+      "rule": "identical_comparisons"
+    }
+  ],
+  "partitions": [
+    {
+      "rule": "strict",
+      "count": 86,
+      "lanes": 45,
+      "upper": 104066.48859153785
+    },
+    {
+      "rule": "strict",
+      "count": 697,
+      "lanes": 126,
+      "upper": 103021.54066142972
+    },
+    {
+      "rule": "identical_comparisons",
+      "count": 5,
+      "lanes": 6,
+      "upper": 102792.27456625242
+    }
+  ],
+  "maxMeanError": 1.8917489796876907e-10,
+  "maxSeError": 5.229594535194337e-12,
+  "underestimates": 0,
+  "recommendations": [
+    {
+      "mode": "as_worn",
+      "baseline": [
+        180478.89036971674,
+        656.5183830515474
+      ],
+      "priceDeduction": 0,
+      "confirmedNative": 0,
+      "predicted": [
+        null,
+        null
+      ],
+      "reference": [
+        null,
+        null
+      ],
+      "precisionPredicted": [
+        null,
+        null
+      ],
+      "precisionReference": [
+        null,
+        null
+      ],
+      "precision": [],
+      "precisionBase": [
+        180373.08095612383,
+        237.10109708865798
+      ]
+    },
+    {
+      "mode": "two_weapons_owned_empty_rings",
+      "baseline": [
+        101943.54808590651,
+        387.08650553474945
+      ],
+      "priceDeduction": 100000,
+      "confirmedNative": 54,
+      "predicted": [
+        [
+          1206253357,
+          1205788365
+        ],
+        [
+          1206253357,
+          1206252479
+        ]
+      ],
+      "reference": [
+        [
+          1206253357,
+          1205788365
+        ],
+        [
+          1206253357,
+          1206252479
+        ]
+      ],
+      "precisionPredicted": [
+        [
+          1206253357,
+          1205788365
+        ],
+        [
+          1206253357,
+          1206252479
+        ]
+      ],
+      "precisionReference": [
+        [
+          1206253357,
+          1205788365
+        ],
+        [
+          1206253357,
+          1206252479
+        ]
+      ],
+      "precision": [
+        {
+          "lots": [
+            1206253357,
+            1205788365
+          ],
+          "cost": 13015300,
+          "mean": 103254.06713262305,
+          "se": 148.11590928032297
+        },
+        {
+          "lots": [
+            1206253357,
+            1206252479
+          ],
+          "cost": 5000000,
+          "mean": 102718.7787786589,
+          "se": 147.38662919863467
+        }
+      ],
+      "precisionBase": [
+        102196.30453983322,
+        139.6259841599139
+      ]
+    }
+  ]
+}

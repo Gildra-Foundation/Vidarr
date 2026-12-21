@@ -1,0 +1,42 @@
+{
+  "baselineDps": 20123.453199082265,
+  "incumbentDps": 110202.35561970134,
+  "weaponCost": 636900,
+  "valueIncumbent": 101392.17597382196,
+  "minArmorCost": 6943500,
+  "requiredDpsAtMinimumCostWithWeapon": 987385.8587912266,
+  "samples": {
+    "owned": {
+      "groups": 33,
+      "observedMax": 20045.935754952723,
+      "comparisonEnvelopeMax": 20045.935754952723,
+      "mayWinDps": 0,
+      "mayWinValue": 0,
+      "mayWinEither": 0
+    },
+    "weapon": {
+      "groups": 33,
+      "observedMax": 100573.07550629905,
+      "comparisonEnvelopeMax": 100573.07550629905,
+      "mayWinDps": 0,
+      "mayWinValue": 0,
+      "mayWinEither": 0
+    },
+    "radiance": {
+      "groups": 31,
+      "observedMax": 100152.6905405373,
+      "comparisonEnvelopeMax": 100152.6905405373,
+      "mayWinDps": 0,
+      "mayWinValue": 0,
+      "mayWinEither": 0
+    },
+    "symbiosis": {
+      "groups": 31,
+      "observedMax": 99337.03167299372,
+      "comparisonEnvelopeMax": 99567.26088798768,
+      "mayWinDps": 0,
+      "mayWinValue": 0,
+      "mayWinEither": 0
+    }
+  }
+}

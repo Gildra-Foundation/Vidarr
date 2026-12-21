@@ -1,0 +1,546 @@
+{
+  "ringScope": "1 real ring, empty starting ring slots, 110 legal priced customizations and unchanged baseline. Frozen Eversong 18 Nov gear and region commodity timestamp matched. No price or DPS estimates.",
+  "ring": {
+    "31459": {
+      "before": {
+        "physicalReceipts": 111,
+        "endpoint": {
+          "seconds": 390.47087883899997,
+          "cpuSeconds": 543.276434,
+          "native": {
+            "100": 66,
+            "750": 111
+          },
+          "affinity": "6-7"
+        },
+        "preferred": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        },
+        "value": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        }
+      },
+      "after": {
+        "physicalReceipts": 111,
+        "endpoint": {
+          "seconds": 356.257240776,
+          "cpuSeconds": 469.385383,
+          "native": {
+            "100": 2,
+            "750": 111
+          },
+          "affinity": "2-3"
+        },
+        "preferred": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        },
+        "value": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        }
+      }
+    },
+    "4862137": {
+      "before": {
+        "physicalReceipts": 111,
+        "endpoint": {
+          "seconds": 261.693005621,
+          "cpuSeconds": 438.17415299999993,
+          "native": {
+            "100": 66,
+            "750": 111
+          },
+          "affinity": "2-3"
+        },
+        "preferred": {
+          "enchantGem": [
+            7964,
+            115807
+          ],
+          "mean": 165845.23443875558,
+          "se": 203.3131786449633,
+          "cost": 30015500
+        },
+        "value": {
+          "enchantGem": [
+            7964,
+            115807
+          ],
+          "mean": 165845.23443875558,
+          "se": 203.3131786449633,
+          "cost": 30015500
+        }
+      },
+      "after": {
+        "physicalReceipts": 111,
+        "endpoint": {
+          "seconds": 351.48467679199996,
+          "cpuSeconds": 476.228574,
+          "native": {
+            "100": 2,
+            "750": 111
+          },
+          "affinity": "4-5"
+        },
+        "preferred": {
+          "enchantGem": [
+            7964,
+            115807
+          ],
+          "mean": 165845.23443875558,
+          "se": 203.3131786449633,
+          "cost": 30015500
+        },
+        "value": {
+          "enchantGem": [
+            7964,
+            115807
+          ],
+          "mean": 165845.23443875558,
+          "se": 203.3131786449633,
+          "cost": 30015500
+        }
+      }
+    },
+    "paired31459": {
+      "before": {
+        "physicalReceipts": 111,
+        "endpoint": {
+          "seconds": 253.15009323,
+          "cpuSeconds": 434.59687099999996,
+          "native": {
+            "100": 66,
+            "750": 111
+          },
+          "affinity": "4-5"
+        },
+        "preferred": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        },
+        "value": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        }
+      },
+      "after": {
+        "physicalReceipts": 111,
+        "endpoint": {
+          "seconds": 263.446036103,
+          "cpuSeconds": 480.78444699999994,
+          "native": {
+            "100": 2,
+            "750": 111
+          },
+          "affinity": "4-5"
+        },
+        "preferred": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        },
+        "value": {
+          "enchantGem": [
+            7964,
+            115804
+          ],
+          "mean": 165726.5718242979,
+          "se": 217.66842979772682,
+          "cost": 30015500
+        }
+      }
+    }
+  },
+  "chestScope": "27 real chest suffixes from the saved 19 Nov Eversong market, 4 enchants at 750 each, includes a spell enchant that cannot be merged.",
+  "chestWindows": {
+    "control": {
+      "ms": 93260.064038,
+      "native": 108,
+      "receipts": 108,
+      "requests": 9,
+      "sizes": [
+        1,
+        25,
+        24,
+        1,
+        25,
+        24,
+        1,
+        4,
+        3
+      ]
+    },
+    "trial": {
+      "ms": 51784.219628,
+      "native": 51,
+      "receipts": 108,
+      "requests": 8,
+      "sizes": [
+        1,
+        14,
+        12,
+        1,
+        11,
+        10,
+        1,
+        1
+      ]
+    }
+  },
+  "crossSpec": [
+    {
+      "pair": 0,
+      "enchant": 6623,
+      "n": 750,
+      "seed": 31459,
+      "spec": "Death_Knight_Blood",
+      "scores": [
+        [
+          131419.6704749555,
+          240.8669564295025,
+          4212380
+        ],
+        [
+          131419.6704749555,
+          240.8669564295025,
+          4212380
+        ]
+      ],
+      "equal": true
+    },
+    {
+      "pair": 0,
+      "enchant": 6623,
+      "n": 750,
+      "seed": 4862137,
+      "spec": "Paladin_Retribution",
+      "scores": [
+        [
+          227064.91772302738,
+          337.77572217260536,
+          1790723
+        ],
+        [
+          227064.91772302738,
+          337.77572217260536,
+          1790723
+        ]
+      ],
+      "equal": true
+    },
+    {
+      "pair": 2,
+      "enchant": 15,
+      "n": 750,
+      "seed": 31459,
+      "spec": "Death_Knight_Blood",
+      "scores": [
+        [
+          131000.29525809445,
+          248.69073929024665,
+          4202252
+        ],
+        [
+          131000.29525809445,
+          248.69073929024665,
+          4202252
+        ]
+      ],
+      "equal": true
+    },
+    {
+      "pair": 2,
+      "enchant": 15,
+      "n": 750,
+      "seed": 4862137,
+      "spec": "Paladin_Retribution",
+      "scores": [
+        [
+          226703.9898186348,
+          337.29542013008614,
+          1790723
+        ],
+        [
+          226703.9898186348,
+          337.29542013008614,
+          1790723
+        ]
+      ],
+      "equal": true
+    },
+    {
+      "pair": 5,
+      "enchant": 6614,
+      "n": 750,
+      "seed": 31459,
+      "spec": "Death_Knight_Blood",
+      "scores": [
+        [
+          130805.44872601796,
+          259.206905315772,
+          4193596
+        ],
+        [
+          130805.44872601796,
+          259.206905315772,
+          4193596
+        ]
+      ],
+      "equal": true
+    },
+    {
+      "pair": 5,
+      "enchant": 6614,
+      "n": 750,
+      "seed": 4862137,
+      "spec": "Paladin_Retribution",
+      "scores": [
+        [
+          227763.21991288944,
+          356.0206862004853,
+          1795539
+        ],
+        [
+          227763.21991288944,
+          356.0206862004853,
+          1795539
+        ]
+      ],
+      "equal": true
+    }
+  ],
+  "chestMarketScope": "8 real Eversong lots, 19 Nov snapshot, removed starting chest and provided a controlled 1.3 gold quote for one scroll. Price is a reproducibility control.",
+  "chestMarket": {
+    "control": {
+      "native": 22,
+      "seconds": 18.54909469,
+      "objectives": {
+        "dps": {
+          "lots": [
+            1207330527
+          ],
+          "cost": 213000,
+          "configuration": "15c57ec081c2463b82354138e526227fc7bf251dc313277853b2b30b6f9bacd7",
+          "sim": {
+            "dps": 19486.442113950237,
+            "dpsError": 28.29370541526881,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "consumables": [
+            {
+              "itemId": 199946,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 13000,
+              "levels": [
+                {
+                  "unitCopper": 13000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        },
+        "value": {
+          "lots": [
+            1207330527
+          ],
+          "cost": 213000,
+          "configuration": "15c57ec081c2463b82354138e526227fc7bf251dc313277853b2b30b6f9bacd7",
+          "sim": {
+            "dps": 19486.442113950237,
+            "dpsError": 28.29370541526881,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "consumables": [
+            {
+              "itemId": 199946,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 13000,
+              "levels": [
+                {
+                  "unitCopper": 13000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        }
+      }
+    },
+    "trial": {
+      "native": 16,
+      "seconds": 17.67127637,
+      "objectives": {
+        "dps": {
+          "lots": [
+            1207330527
+          ],
+          "cost": 213000,
+          "configuration": "15c57ec081c2463b82354138e526227fc7bf251dc313277853b2b30b6f9bacd7",
+          "sim": {
+            "dps": 19486.442113950237,
+            "dpsError": 28.29370541526881,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "consumables": [
+            {
+              "itemId": 199946,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 13000,
+              "levels": [
+                {
+                  "unitCopper": 13000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        },
+        "value": {
+          "lots": [
+            1207330527
+          ],
+          "cost": 213000,
+          "configuration": "15c57ec081c2463b82354138e526227fc7bf251dc313277853b2b30b6f9bacd7",
+          "sim": {
+            "dps": 19486.442113950237,
+            "dpsError": 28.29370541526881,
+            "confidence": 95,
+            "iterations": 750,
+            "engine": "SimulationCraft 1210-01 · 18428cd"
+          },
+          "consumables": [
+            {
+              "itemId": 199946,
+              "kind": "enchant",
+              "quantity": 1,
+              "quotedCopper": 13000,
+              "levels": [
+                {
+                  "unitCopper": 13000,
+                  "quantity": 1
+                }
+              ],
+              "missingQuantity": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "full16": {
+    "enhanced": {
+      "observation": {
+        "status": "running",
+        "progress": {
+          "phase": "catalog",
+          "completed": 4729,
+          "total": 4729
+        },
+        "elapsedMs": 120002.331214,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "cpuAffinity": "6-7",
+      "nativeRowsAtDeadline": 56
+    },
+    "equipment": {
+      "observation": {
+        "status": "running",
+        "progress": {
+          "phase": "simulating",
+          "completed": 50,
+          "total": 50
+        },
+        "elapsedMs": 120151.934943,
+        "coverage": {
+          "affordableLots": 14970,
+          "matchedLots": 493,
+          "itemsTotal": 4729,
+          "itemsScanned": 4729,
+          "itemsDetailed": 4707,
+          "supportedModifierLots": 14596,
+          "unsupportedModifierLots": 0,
+          "variantsPending": 0,
+          "variantsResolved": 287,
+          "variantsRejected": 1909,
+          "referenceItemsVerified": 178,
+          "referenceItemsRejected": 1177,
+          "catalogItemsMissing": 0,
+          "catalogUnmatchedItemIds": 22,
+          "eligibilityUnverifiedItems": 17,
+          "discoveryComplete": false,
+          "dataComplete": false
+        }
+      },
+      "cpuAffinity": "6-7",
+      "nativeRowsAtDeadline": 105
+    }
+  }
+}

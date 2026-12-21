@@ -1,0 +1,23 @@
+{
+  "reference": "3e8c0ec07c76c20a0ca36284ecfc42a236276aa2",
+  "catalog": "1981c5fcee1e10265ba90436df9411c251892d39212f5aff98e3de3b44985234",
+  "id": 18392,
+  "item": "008cfc61427063a409677929cb0af962793d675ceb1ad810196226dc848a373d",
+  "spec": "hunter-marksmanship",
+  "slot": "off_hand",
+  "request": "f2a9598ae33061b0786f1cc11d8fd32ac946264fc45f50abf6ce9da20abada7e",
+  "sources": [
+    [
+      "dire-maul",
+      11486
+    ]
+  ],
+  "iterations": 750,
+  "full": "cb76588cb5fba23f1d8bfcf316d786f5ae779e02947743bb32761ebeed20db7d",
+  "checks": {
+    "original": "cb76588cb5fba23f1d8bfcf316d786f5ae779e02947743bb32761ebeed20db7d",
+    "withoutSkill": "cb76588cb5fba23f1d8bfcf316d786f5ae779e02947743bb32761ebeed20db7d",
+    "withoutExpertise": "cb76588cb5fba23f1d8bfcf316d786f5ae779e02947743bb32761ebeed20db7d",
+    "withoutBoth": "cb76588cb5fba23f1d8bfcf316d786f5ae779e02947743bb32761ebeed20db7d"
+  }
+}

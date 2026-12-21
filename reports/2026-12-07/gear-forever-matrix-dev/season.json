@@ -1,0 +1,15 @@
+{
+  "retrieved": "2026-12-09T16:16:25.106Z",
+  "base": "https://www.raidbots.com/static/data/",
+  "contentHash": "525770cc46caff0fd01e28d7b4182e94",
+  "build": "12.1.7.71319",
+  "hash": "1ce5ffa6eabe07d391c72191f332e3fbd70c9a1d8185e9b62ff60e725b28f6d4",
+  "files": {
+    "seasons": "27b324bf0f09fca9e5604cbc0cfc14f187bbfe395da103d2674fff88724827b4",
+    "instances": "991ffb59835f34dd2ab2e7a3c416a0c10296083512099b3158ebc51988602e70",
+    "encounter-items": "d7bfb79d49ee0f6fe769075fa156af0847955b351f46d23681104c7392798bc9",
+    "bonuses": "184f9c254187728c9e7d7cc4f2513ead0fd1928defcdf80e0e513451633d7d2d",
+    "bonus-upgrade-sets": "2e17045b1157a5eb4cc155d088151864bfc082f465e1b2cab7a8e2131096b49d",
+    "item-curves": "948e8011502b4ea1eb1e25e077e1c034a05765322f5f518eb2ae92a062a8e359"
+  }
+}

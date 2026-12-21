@@ -1,0 +1,924 @@
+[
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 310.40491939476277,
+    "dps": 302.8451104529051,
+    "gain": -7.559808941857673,
+    "standardError": 0.27201929558004384,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "druid-balance",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.24247708278426,
+    "dps": 302.8451104529051,
+    "gain": 4.602633370120861,
+    "standardError": 0.25247877864320944,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 284.80606369073564,
+    "dps": 281.53057217475936,
+    "gain": -3.2754915159762668,
+    "standardError": 0.2976752333512384,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "hunter-marksmanship",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 278.47689025502706,
+    "dps": 281.53057217475936,
+    "gain": 3.0536819197322975,
+    "standardError": 0.004065362962228253,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Gnomish Turban of Psychic Might",
+          "effect": "Equip: Reduces the hit chance of Silence effects against you by 10%."
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 254.11711155819657,
+    "dps": 250.23329531462562,
+    "gain": -3.883816243570951,
+    "standardError": 0.13171590146621942,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "mage-fire",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 247.41331098114094,
+    "dps": 250.23329531462562,
+    "gain": 2.819984333484688,
+    "standardError": 0.13095882236414996,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Field Marshal's Silk Spaulders",
+          "effect": "Equip: +3 Spell Penetration"
+        },
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 706.7693819917521,
+    "dps": 697.9356948979874,
+    "gain": -8.83368709376455,
+    "standardError": 1.5503064606032868,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 40.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "rangedAttackPower": 132.0,
+        "fireResistance": 30.0,
+        "rangedCrit": 6.0
+      }
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "paladin-retribution",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 693.0066840539373,
+    "dps": 697.9356948979874,
+    "gain": 4.929010844050242,
+    "standardError": 0.0174710723356972,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "fireResistance": 30.0,
+        "rangedCrit": 6.0,
+        "rangedAttackPower": 100.0
+      }
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Chance on hit: Hurls a fiery ball that causes 273 to 333 Fire damage and an additional 75 damage over 10 sec."
+        },
+        {
+          "item": "Sulfuras, Hand of Ragnaros",
+          "effect": "Equip: Deals 7 Fire damage to anyone who strikes you with a melee attack."
+        },
+        {
+          "item": "Marshal's Lamellar Gloves",
+          "effect": "Equip: Increases the Holy damage bonus of your Judgement of the Crusader by 20."
+        },
+        {
+          "item": "Libram of Fervor",
+          "effect": "Equip: Increases the melee attack power bonus of your Seal of the Crusader by 48 and the Holy damage increase of your Judgement of the Crusader by 33."
+        }
+      ],
+      "sets": null,
+      "stats": {
+        "rangedAttackPower": 132.0,
+        "fireResistance": 30.0,
+        "rangedCrit": 6.0
+      }
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 412.04316155083444,
+    "dps": 418.026840358675,
+    "gain": 5.983678807840509,
+    "standardError": 0.07585551034709927,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "priest-shadow",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 403.6605887650106,
+    "dps": 418.026840358675,
+    "gain": 14.366251593664412,
+    "standardError": 0.0628349435483767,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 329.20371565394646,
+    "dps": 326.2450463295009,
+    "gain": -2.9586693244455495,
+    "standardError": 0.6407671960888623,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "rogue-combat",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 321.0947915882651,
+    "dps": 326.2450463295009,
+    "gain": 5.150254741235798,
+    "standardError": 0.008926143978036555,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 219.92309118087732,
+    "dps": 217.28499050420518,
+    "gain": -2.638100676672117,
+    "standardError": 0.17006706626028445,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "shaman-elemental",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 213.84298311277334,
+    "dps": 217.28499050420518,
+    "gain": 3.442007391431844,
+    "standardError": 0.17081390789638026,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 294.6647723832931,
+    "dps": 283.31973532439804,
+    "gain": -11.345037058895032,
+    "standardError": 0.38486195904512394,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warlock-destruction",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 282.60303543611917,
+    "dps": 283.31973532439804,
+    "gain": 0.716699888278877,
+    "standardError": 0.3527105568785168,
+    "changes": {
+      "neck": 18691
+    },
+    "controlLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [
+        {
+          "item": "Weakness Analyzer",
+          "effect": "Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (2 Min Cooldown)"
+        }
+      ],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "scholomance",
+        "kind": "dungeon",
+        "zone": "Scholomance",
+        "zoneId": 2057,
+        "boss": "Vectus",
+        "npcId": 10432,
+        "evidence": "https://azeroth.wiki/forever/dungeons/scholomance"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 298.33144554753784,
+    "dps": 291.7104789482721,
+    "gain": -6.6209665992657145,
+    "standardError": 0.9135574481630121,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [],
+    "neckRemovedForControl": false,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  },
+  {
+    "engine": "ForeverSims",
+    "revision": "ea291ead6723893c4e491197b2b6eb0fcb7b35a7",
+    "preset": "warrior-fury",
+    "iterations": 750,
+    "seed": 3241701,
+    "duration": 120,
+    "baseline": 287.25391640280776,
+    "dps": 291.7104789482721,
+    "gain": 4.456562545464386,
+    "standardError": 0.012224017758693903,
+    "changes": {
+      "neck": 11933
+    },
+    "controlLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "trialLimitations": {
+      "effects": [],
+      "sets": [],
+      "stats": null
+    },
+    "emptySlots": [
+      "neck"
+    ],
+    "neckRemovedForControl": true,
+    "source": [
+      {
+        "location": "blackrock-depths",
+        "kind": "dungeon",
+        "zone": "Blackrock Depths",
+        "zoneId": 1584,
+        "boss": "Emperor Dagran Thaurissan",
+        "npcId": 9019,
+        "evidence": "https://azeroth.wiki/forever/dungeons/blackrock-depths"
+      }
+    ]
+  }
+]

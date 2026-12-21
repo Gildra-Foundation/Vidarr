@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "inputKey": "9eb2722248b1d80eca5e83afcfbbf18c57e11899fa8f7ae408848b366fa36065",
+  "cursor": {
+    "version": 1,
+    "inputKey": "6211cc118e9d2b5442c0fe4eb7e9676c53763af515a495ee321bd1d8a65fc6ac",
+    "cursor": [
+      0
+    ],
+    "exhausted": true,
+    "visited": "7"
+  },
+  "stage": {
+    "checkpoints": {},
+    "quotes": {
+      "prices": {
+        "243960": {
+          "ladder": [
+            [
+              74000,
+              114
+            ],
+            [
+              75000,
+              5
+            ],
+            [
+              78800,
+              7
+            ],
+            [
+              79000,
+              6
+            ],
+            [
+              79200,
+              2
+            ],
+            [
+              79400,
+              26
+            ],
+            [
+              79600,
+              2
+            ],
+            [
+              79800,
+              32
+            ],
+            [
+              80000,
+              34
+            ],
+            [
+              89800,
+              1
+            ],
+            [
+              97200,
+              2
+            ],
+            [
+              98300,
+              1
+            ],
+            [
+              98500,
+              14
+            ],
+            [
+              600000,
+              1
+            ],
+            [
+              39990000,
+              5
+            ],
+            [
+              499999400,
+              20
+            ]
+          ]
+        },
+        "243961": {
+          "ladder": [
+            [
+              149600,
+              4
+            ],
+            [
+              149700,
+              1
+            ],
+            [
+              149800,
+              474
+            ],
+            [
+              149900,
+              6
+            ],
+            [
+              150000,
+              4
+            ],
+            [
+              198700,
+              69
+            ],
+            [
+              200000,
+              13
+            ],
+            [
+              297700,
+              4
+            ],
+            [
+              430000,
+              2
+            ],
+            [
+              434400,
+              30
+            ],
+            [
+              434600,
+              3
+            ],
+            [
+              496500,
+              1
+            ],
+            [
+              584000,
+              6
+            ],
+            [
+              2009800,
+              2
+            ],
+            [
+              39997200,
+              5
+            ],
+            [
+              499999400,
+              13
+            ]
+          ]
+        },
+        "243962": {
+          "ladder": [
+            [
+              3001700,
+              108
+            ],
+            [
+              6631700,
+              1
+            ],
+            [
+              39990000,
+              5
+            ],
+            [
+              499999400,
+              5
+            ]
+          ]
+        },
+        "243963": {
+          "ladder": [
+            [
+              3591200,
+              97
+            ],
+            [
+              3891200,
+              1
+            ],
+            [
+              5501200,
+              101
+            ],
+            [
+              30001200,
+              2
+            ],
+            [
+              50001200,
+              2
+            ],
+            [
+              199001300,
+              1
+            ],
+            [
+              499999400,
+              5
+            ]
+          ]
+        },
+        "243988": {
+          "ladder": [
+            [
+              74900,
+              29
+            ],
+            [
+              75000,
+              53
+            ],
+            [
+              600000,
+              1
+            ],
+            [
+              39994300,
+              5
+            ],
+            [
+              499999400,
+              5
+            ]
+          ]
+        },
+        "243989": {
+          "ladder": [
+            [
+              349800,
+              5
+            ],
+            [
+              349900,
+              29
+            ],
+            [
+              350000,
+              322
+            ],
+            [
+              354400,
+              234
+            ],
+            [
+              354500,
+              12
+            ],
+            [
+              354600,
+              2
+            ],
+            [
+              354700,
+              56
+            ],
+            [
+              354800,
+              2
+            ],
+            [
+              434800,
+              2
+            ],
+            [
+              448800,
+              13
+            ],
+            [
+              850400,
+              30
+            ],
+            [
+              19989900,
+              10
+            ],
+            [
+              19990000,
+              10
+            ],
+            [
+              499999400,
+              20
+            ]
+          ]
+        },
+        "243990": {
+          "ladder": [
+            [
+              2596000,
+              20
+            ],
+            [
+              2632200,
+              2
+            ],
+            [
+              2982900,
+              12
+            ],
+            [
+              39991100,
+              5
+            ],
+            [
+              499999400,
+              5
+            ]
+          ]
+        },
+        "243991": {
+          "ladder": [
+            [
+              4155300,
+              2
+            ],
+            [
+              4155500,
+              7
+            ],
+            [
+              4199900,
+              161
+            ],
+            [
+              4299900,
+              1
+            ],
+            [
+              4959900,
+              14
+            ],
+            [
+              8989500,
+              149
+            ],
+            [
+              25005500,
+              1
+            ],
+            [
+              499999400,
+              5
+            ],
+            [
+              899122600,
+              2
+            ]
+          ]
+        },
+        "244018": {
+          "ladder": [
+            [
+              75000,
+              80
+            ],
+            [
+              600000,
+              11
+            ],
+            [
+              39990000,
+              5
+            ],
+            [
+              499999400,
+              20
+            ]
+          ]
+        },
+        "244019": {
+          "ladder": [
+            [
+              269800,
+              4
+            ],
+            [
+              269900,
+              3
+            ],
+            [
+              270000,
+              236
+            ],
+            [
+              270100,
+              3
+            ],
+            [
+              278700,
+              37
+            ],
+            [
+              278800,
+              1
+            ],
+            [
+              279900,
+              52
+            ],
+            [
+              280000,
+              3
+            ],
+            [
+              289500,
+              1
+            ],
+            [
+              289600,
+              5
+            ],
+            [
+              400000,
+              11
+            ],
+            [
+              19800500,
+              10
+            ],
+            [
+              499999400,
+              15
+            ]
+          ]
+        },
+        "244020": {
+          "ladder": [
+            [
+              1099900,
+              81
+            ],
+            [
+              1100000,
+              1
+            ],
+            [
+              1150000,
+              25
+            ],
+            [
+              1180100,
+              4
+            ],
+            [
+              1187800,
+              5
+            ],
+            [
+              1187900,
+              9
+            ],
+            [
+              39900000,
+              5
+            ],
+            [
+              499999400,
+              20
+            ]
+          ]
+        },
+        "244021": {
+          "ladder": [
+            [
+              3995300,
+              5
+            ],
+            [
+              3995400,
+              31
+            ],
+            [
+              3995500,
+              107
+            ],
+            [
+              3995600,
+              10
+            ],
+            [
+              3995700,
+              82
+            ],
+            [
+              25005500,
+              3
+            ],
+            [
+              199008600,
+              1
+            ],
+            [
+              499999400,
+              5
+            ]
+          ]
+        }
+      },
+      "sourceUpdatedAt": "2026-11-18T21:23:38Z",
+      "fetchedAt": "2026-11-18T21:58:35.460Z"
+    },
+    "quotedItemIds": [
+      243960,
+      243961,
+      243962,
+      243963,
+      243988,
+      243989,
+      243990,
+      243991,
+      244018,
+      244019,
+      244020,
+      244021
+    ]
+  },
+  "equipmentChecked": 7,
+  "reasons": [
+    "enhancement_catalog_subset",
+    "owned_equipment_preserved",
+    "over_budget",
+    "no_supported_enchant"
+  ],
+  "unavailable": true,
+  "quoteSignatures": {
+    "243960": "f72f3ba9db6bf4aa4a8980a17dd51ab8cb4f0c0954db8c89fb9c2d0f0e55b375",
+    "243961": "ca298becbb6aef075de07f7b5b46617f4c1a4de85be68334a7a9cf56b058e17b",
+    "243962": "c4b55444610344eddda8d9807c24f725277172fd5001ab8eb2245cab1b377477",
+    "243963": "05d20457fdd365d217c3238815424ab7e4fb50fea4f016049218c9beced3f7f9",
+    "243988": "674994ebcc2c2ad7cfdfba7acb70238739a6be59c4f0b83a1f3c6509263c4553",
+    "243989": "b8b40e0db6ec229158f49412c8176f05aedb9cf85e65373afc6fc47299e27e47",
+    "243990": "bd5ccaaded6e05b11f8d08301299c251846becebe4a02c3cf9b3d4d6b763b7f0",
+    "243991": "b9241535925fb79850cacab18d6e0a43607b4124d649809b634a434a49064fd4",
+    "244018": "d9f7cba6b0aadee12e91926ba777d268bb002cb6edc30605f442ae8131927c0a",
+    "244019": "aba9a10162a41aa1b354738527b12c1ba161d7434a9b5a90e30928da39f17026",
+    "244020": "3db30a6876c7f157d59184a5a2fa8e0e8b14061eed546752d863cfee9accb518",
+    "244021": "434014f59c12d8fa40e86eaab513f8392001814fb1f6a64955a6efeb9dc49504"
+  },
+  "measured": {
+    "recommendation": {
+      "label": "exhaustive",
+      "configuration": {
+        "key": "3a6bcb6d4e7db50e2008ae72b624497dc6115d79942025826fdb6bb1600c38ea",
+        "slots": [
+          {
+            "slotType": "BACK",
+            "variantKey": "owned:e0d5dc08d7b5184d156107801860ee01bd32ae3dfb8842b63b9ab7169bb52d26",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "CHEST",
+            "variantKey": "owned:4c2448134f23cb4f204b7bfccfccae28376ed716d16de6e82aff7454bb25729a",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FEET",
+            "variantKey": "owned:aff27fb194d9f2bc95cb87ece1c9fa3c43c7edd54e230981eb69fac3903591eb",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "FINGER_1",
+            "variantKey": "owned:c3a2accdaf55986d416e5390b699ba1366313f4027c5860ea616177089f8e604",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "FINGER_2",
+            "variantKey": "owned:3d3bab146bea778b711bad7430b26debc6c7a258d48b8576447a02daebafcd70",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "HANDS",
+            "variantKey": "owned:e6c13185c59270eec055ce02f211ff437637275d09e751e60c0d601d02803c18",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "HEAD",
+            "variantKey": "owned:8d8abe479f3fa5449fe1edd739c9865024b980f1cf983c7ab8029cdcfb27b6f6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "LEGS",
+            "variantKey": "owned:bc04d4e4afc6754b19dbeebbd959fcfc10415fc5f4c50492ce6c94503c4e2d0c",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "MAIN_HAND",
+            "variantKey": "owned:1d58460a7278301f63611e16c44d5a3acb4f3edfff1654c9da02c480ae55a283",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "NECK",
+            "variantKey": "owned:53125c43f4aef132a25f065ff11587393ae8b00a1481dc148d44b18587ed210e",
+            "enchantId": 0,
+            "gemIds": [
+              0
+            ]
+          },
+          {
+            "slotType": "OFF_HAND",
+            "variantKey": "owned:a08cdeacfd2d6efa9406f5a554aa6eedc2f1c9b416f259c8a0854acce4e3555d",
+            "enchantId": 7983,
+            "gemIds": []
+          },
+          {
+            "slotType": "SHOULDER",
+            "variantKey": "owned:cdb747e2d3d6c7c7ff2d46c25458435739cbaa1c206f7e994eb6dddfa7431bd7",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TABARD",
+            "variantKey": "owned:ec7be34678b61a10ff757b73bf6d80802448c84663ded099683c782d165d51e6",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_1",
+            "variantKey": "owned:224708e3c3db3bfa5e5c81b6c506626b265fc9a057ff5291cc32f35d8dba61a3",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "TRINKET_2",
+            "variantKey": "owned:301836c13e32ee9076757c39ec861710b9a069dba287b657f9cfe17bcda33ef4",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WAIST",
+            "variantKey": "owned:4e47c73702838e9c1b2f2600e68b466a04ebf68d3792c4907697ae6941f15e76",
+            "enchantId": 0,
+            "gemIds": []
+          },
+          {
+            "slotType": "WRIST",
+            "variantKey": "owned:2a88f40210dddeefff09adb52af7f4a51d4f7e89d48f349736455bd25d4bfbcb",
+            "enchantId": 0,
+            "gemIds": []
+          }
+        ],
+        "consumables": [],
+        "itemsCopper": 0,
+        "totalCopper": 0,
+        "fullyEnhanced": true,
+        "status": "priced",
+        "sourceUpdatedAt": "2026-11-18T21:23:38Z"
+      },
+      "simulation": {
+        "dps": 180267.23038177157,
+        "dpsError": 236.2091667416381,
+        "confidence": 95,
+        "iterations": 750,
+        "engine": "SimulationCraft 1210-01 · 18428cd"
+      },
+      "comparison": {
+        "baselineDps": 180267.23038177157,
+        "candidateDps": 180267.23038177157,
+        "deltaDps": 0,
+        "deltaPercent": 0,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 655,
+          "marginPercent": 0.36320434094018034,
+          "significant": false
+        }
+      },
+      "optionIds": [],
+      "removedSlots": [],
+      "purchases": [],
+      "enhancementNames": {
+        "gems": {},
+        "enchants": {
+          "7983": "Enchant Weapon - Berserker's Rage"
+        }
+      },
+      "consumableNames": {}
+    },
+    "options": []
+  }
+}
