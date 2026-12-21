@@ -175,6 +175,45 @@ class ActualCombat(unittest.TestCase):
         self.assertGreater(execute["spell_id:23894"], 0)
         self.assertGreaterEqual(float(re.search(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", logs, re.M)[1]), 96)
 
+    def test_movement_limits(self):
+        # APL movement is a player decision. It cannot force the cancellation
+        # of an active hardcast, even when the time gate has opened.
+        from combat_policy import compare
+
+        def walk(distance, start, end):
+            return {"action": {"move": {"rangeFromTarget": {"const": {"val": str(distance)}}},
+                    "condition": {"and": {"vals": [
+                        compare({"currentTime": {}}, "OpGe", str(start) + "s"),
+                        compare({"currentTime": {}}, "OpLt", str(end) + "s")]}}}}
+
+        for spec, button in (("mage-fire", "fireball"), ("warrior-fury", "bloodthirst")):
+            req = import_request(demos()[spec])
+            compile_policy(req, policy(button, spec=spec))
+            req["encounter"]["duration"] = 30
+            req["simOptions"] = dict(iterations=30, randomSeed="3241701",
+                                     useLabeledRands=True, debugFirstIteration=True)
+
+            def measure():
+                return json.loads(subprocess.check_output([os.environ["GILDRA_ROTATION_CASTS"]],
+                                  input=json.dumps(req).encode() + b"\n", timeout=15))
+
+            baseline = measure()
+            actor = req["raid"]["parties"][0]["players"][0]
+            actor["rotation"]["priorityList"][:0] = [walk(45, 1, 9), walk(actor["distanceFromTarget"], 9, 22)]
+            moved = measure()
+            log = moved["logs"]
+            print("walk", spec, mean(baseline["scores"]), mean(moved["scores"]))
+            if spec == "mage-fire":
+                self.assertNotIn("Walking from", log)
+                self.assertIn("[3.00] [ (#1)] Casting {SpellID: 10151}", log)
+                self.assertEqual(moved["scores"], baseline["scores"])
+            else:
+                self.assertIn("Walking from 5.00 to 45.00 yards", log)
+                self.assertIn("Stopped walking at 5.00 yards", log)
+                casts = re.findall(r"^\[([\d.]+)\].*Casting \{SpellID: 23894", log, re.M)
+                self.assertAlmostEqual(float(casts[1]), 14.71, delta=0.02)
+                self.assertLess(mean(moved["scores"]), mean(baseline["scores"]))
+
     def test_reaction(self):
         for value in (True, 0, 1501, "100"):
             with self.assertRaises(ValueError):
