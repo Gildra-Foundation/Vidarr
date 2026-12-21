@@ -38,14 +38,15 @@ func (input SimulationInput) gearMode() bool {
 }
 
 type CombatPolicy struct {
-	Version     int          `json:"version"`
-	Edition     string       `json:"edition"`
-	Spec        string       `json:"spec"`
-	Mode        string       `json:"mode"`
-	Rules       []CombatRule `json:"rules"`
-	Trinkets    bool         `json:"trinkets"`
-	Consumables bool         `json:"consumables"`
-	Buffs       []string     `json:"buffs"`
+	MovementYards *int         `json:"movementYards,omitempty"`
+	Version       int          `json:"version"`
+	Edition       string       `json:"edition"`
+	Spec          string       `json:"spec"`
+	Mode          string       `json:"mode"`
+	Rules         []CombatRule `json:"rules"`
+	Trinkets      bool         `json:"trinkets"`
+	Consumables   bool         `json:"consumables"`
+	Buffs         []string     `json:"buffs"`
 }
 
 type CombatRule struct {
@@ -154,6 +155,16 @@ func (p *CombatPolicy) compile() ([]string, error) {
 	}
 	args := []string{"default_actions=0", "optimal_raid=" + strconv.Itoa(len(p.Buffs)),
 		"actions.precombat=snapshot_stats"}
+	// One forced movement event at 10s, inside the shortest gear encounter.
+	// SimC computes actual travel and return times from each candidate's speed.
+	if p.MovementYards != nil {
+		distance := *p.MovementYards
+		if (p.Spec != "fury-warrior" && p.Spec != "fire-mage") ||
+			(distance != 14 && distance != 28 && distance != 42) {
+			return nil, errCombatPolicy
+		}
+		args = append(args, "raid_events=movement,first=10,cooldown=900,direction=away,distance="+strconv.Itoa(distance))
+	}
 	ref := supportedSpecs[p.Spec]
 	switch p.Spec {
 	case "fury-warrior":
