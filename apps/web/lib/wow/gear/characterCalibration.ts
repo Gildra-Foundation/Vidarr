@@ -42,11 +42,12 @@ export function defaultHouse(faction?: number) {
   return faction === 2 ? 113 : 111;
 }
 
-export function foreverCalibration({profile, demo, house, budgetGold, encounter}: {
+export function foreverCalibration({profile, demo, house, budgetGold, encounter, combatPolicy}: {
+  combatPolicy?:import("./combatPolicy").CombatPolicy;
   profile?: Profile; demo?: string; house: number; budgetGold: number;
   encounter?: {scenario:string;fightLengthSeconds:number;targets:number};
 }) {
-  return JSON.stringify({profile, demo, source:"market", house, mode:"quick", budgetGold, encounter});
+  return JSON.stringify({profile, demo, source:"market", house, mode:"quick", budgetGold, encounter, combatPolicy});
 }
 
 export function savedCalibration(profile?: Profile) {

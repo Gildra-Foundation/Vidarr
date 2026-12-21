@@ -1,4 +1,6 @@
 "use client";
+import {CombatEditor,DurationPresets} from "../combat/CombatEditor";
+import {parseCombatPolicy,type CombatPolicy} from "@/lib/wow/gear/combatPolicy";
 import { defaultHouse, foreverCalibration, foreverEndpoint as endpoint, foreverFaction } from "@/lib/wow/gear/characterCalibration";
 import { useAuctionCalibration } from "@/lib/wow/gear/useAuctionCalibration";
 import type { Hero } from "@/lib/arcana/model";
@@ -350,6 +352,24 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   const [upload,setFile]=useState<File|null>(null),
  [selected,setSelected]=useState<number[]>([]), [mode,setMode]=useState("quick");
   const file = useMemo(()=>useMain && forever ? new File([JSON.stringify(forever.profile)],"profile.json",{type:"application/json"}) : upload,[useMain,forever,upload]);
+  const [loaded,setLoaded]=useState<{file:File; profile:unknown}>();
+  useEffect(()=>{
+    if(!upload||upload.size>250*1024)return;
+    let active=true;
+    void upload.text().then(text=>{if(active)setLoaded({file:upload,profile:JSON.parse(text)});}).catch(()=>{});
+    return ()=>{active=false;};
+  },[upload]);
+  type Warrior={name?:string;dpsWarrior?:object;talentsString?:string};
+  const sourceProfile=(useMain?forever?.profile:loaded?.file===upload?loaded?.profile:undefined) as
+    {player?:Warrior;raid?:{parties?:{players?:Warrior[]}[]}}|undefined;
+  const actor=sourceProfile?.raid?.parties?.[0]?.players?.[0]??sourceProfile?.player;
+  const fury=demo==="warrior-fury"||(!demo&&actor?.dpsWarrior&&typeof actor.talentsString==="string"&&
+    /^[0-5]*-[0-5]{17}1(?:-[0-5]*)?$/.test(actor.talentsString));
+  const character=demo?"demo:"+demo:useMain?"hero:"+forever?.id:"file:"+(actor?.name||upload?.name);
+  const scope=JSON.stringify([character,demo?null:actor?.talentsString]);
+  const [rotation,changeRotation]=useState<{scope:string;policy?:CombatPolicy}>();
+  const combatPolicy=fury&&rotation?.scope===scope?rotation.policy:undefined;
+  const invalidPolicy=combatPolicy&&(!combatPolicy.rules.length||(!demo&&combatPolicy.rules.some(r=>r.ability==="death-wish")&&actor?.talentsString?.split("-")[1]?.[12]!=="1"));
   const [job,setJob]=useState<Job|null>(null), [jobId,setJobId]=useState(""), [busy,setBusy]=useState(false);
   const [error,setError]=useState(""), [reload,setReload]=useState({openCurrent:false});
   const stopWaiting=useRef<(()=>void)|null>(null);
@@ -419,10 +439,10 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
   // inventory remain in the browser until the player submits the search.
   const prepareProfile = useMain && options?.signedIn ? forever?.profile : undefined;
   const prepareDemo = demo && choice === demo ? demo : undefined;
-  const eligible = options && house && source==="market" && Number(budget)>0 && !busy && !pollId &&
+  const eligible = !invalidPolicy && options && house && source==="market" && Number(budget)>0 && !busy && !pollId &&
     (prepareProfile || prepareDemo);
   useAuctionCalibration(endpoint, !options && !error ? undefined : eligible ? foreverCalibration({
-    profile:prepareProfile, demo:prepareDemo, house, budgetGold:Number(budget), encounter:primary,
+    profile:prepareProfile, demo:prepareDemo, house, budgetGold:Number(budget), encounter:primary, combatPolicy,
   }) : null);
   useEffect(()=>{
     if(!pollId) return;
@@ -468,7 +488,8 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
           }else owned={format:"wowsims-bags",edition:"forever",name,confirmed:true,export:storage.data};
         } else owned=parseSimcExport(inventory,"forever");
       }
-      const body={source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
+      if(invalidPolicy)throw new Error(t("Check your selected abilities.","Проверьте выбранные способности."));
+      const body={combatPolicy:combatPolicy?parseCombatPolicy(combatPolicy,"forever"):undefined,source,locations:source==="market"?[]:locations,house,budgetGold:Number(budget),mode:mode==="enhanced"?"full":mode,
         ...(hasRolls&&randomProperties?{randomProperties:true}:{}),enhanced:mode==="enhanced",slots:selected,encounter:primary,compareScenarios:compare.filter(x=>!sameAsPrimary(x)).map(preset),
         ...(demo?{demo}:{profile,inventory:owned})};
       const j=await admit(()=>api<Job>(endpoint,"POST",body),ms=>new Promise<boolean>(resolve=>{
@@ -685,13 +706,23 @@ export function PickerForm({lang,dungeon,hero}:{lang:Lang;dungeon:string|null;he
         {scenario==="aoe" && <AtlasField htmlFor="fa-targets" label={t("Targets","Число целей")}>
           <AtlasInput id="fa-targets" type="number" required min={1} max={8} value={targets} onChange={e=>setTargets(e.target.value)}/>
         </AtlasField>}
+        <div className={styles.wide}><DurationPresets ru={ru} value={primary?.fightLengthSeconds} set={n=>{
+          if(scenario==="profile"){setScenario("single-target");setTargets("1");}setSeconds(String(n));
+        }}/></div>
+        {fury&&<CombatEditor key={scope} character={character} edition="forever" ru={ru} talents={demo?undefined:actor?.talentsString}
+          signedIn={!!options?.signedIn} locked={busy||pending} combatPolicy={combatPolicy} encounter={primary}
+          onChange={next=>{
+            changeRotation({scope,policy:next.combatPolicy});
+            setScenario(next.encounter?.scenario??"profile");
+            if(next.encounter){setSeconds(String(next.encounter.fightLengthSeconds));setTargets(String(next.encounter.targets));}
+          }}/>}
         <details className={styles.compare}>
           <summary>{t("Compare encounters","Сравнить бои")}</summary>
           <div>{scenarios.filter(x=>!sameAsPrimary(x)).map(name=>
             <AtlasCheckbox key={name} id={"fa-compare-"+name} label={encounterName(preset(name))} checked={compare.includes(name)}
               onCheckedChange={checked=>setCompare(old=>checked?[...old,name]:old.filter(x=>x!==name))}/>)}</div>
         </details>
-        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={(!demo&&(!file||!!storage&&!confirmedBags))||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{action}</AtlasButton></div>
+        <div className={styles.action}><AtlasButton type="submit" variant="primary" disabled={!!invalidPolicy||(!demo&&(!file||!!storage&&!confirmedBags))||!options||!selected.length||(source!=="loot"&&!house)||(source!=="market"&&!locations.length)||busy||pending}>{action}</AtlasButton></div>
       </form>
       {waiting && <div className={styles.action} data-admission>
         <span role="status">{t("Queue full. Retrying automatically…","Очередь заполнена. Повторим автоматически…")}</span>
