@@ -232,3 +232,11 @@ class ActualCombat(unittest.TestCase):
             first, second = replay["rows"]
             self.assertLess(first["delta"], -1.96 * first["se"])
             self.assertGreater(second["delta"], 1.96 * second["se"])
+
+    def test_maximum_scenarios(self):
+        for spec, spells in [("warrior-fury", FURY)]+[(s, c[2]) for s,c in CONTROLS.items()]:
+            with self.subTest(spec=spec):
+                scores, casts, _ = self.measure("max-"+spec, policy(*spells, spec=spec, mode="set",
+                                                                   trinkets=True), 600, 8)
+                self.assertGreater(mean(scores), 0)
+                self.assertTrue(any(key.startswith("spell_id:") for key in casts))
