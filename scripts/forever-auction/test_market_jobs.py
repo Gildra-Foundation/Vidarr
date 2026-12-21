@@ -275,6 +275,39 @@ class Dispatch(unittest.TestCase):
 
 
 class RotationPair(unittest.TestCase):
+    def test_select_value_from_owner_receipt(self):
+        import json
+        with TemporaryDirectory() as path:
+            jobs = Jobs(path, "v1")
+            jobs.initialize()
+            body = dict(comparisonKey="Fury", source="market")
+            ids = []
+            for index in range(2):
+                job = jobs.add("owner", dict(body, index=index))
+                self.assertEqual(jobs.take(), job)
+                jobs.checkpoint(job, dict(comparisonKey="Fury", revision="v1",
+                    bestDps=dict(changes=[index]), bestValue=dict(changes=[9]) if index else None))
+                jobs.finish(job, "done")
+                ids.append(job)
+            first, second = ids
+            value = dict(id=second, goal="bestValue")
+            for invalid in [dict(value, id=first), dict(value, changes=[]), dict(value, goal="native"),
+                            dict(value, id=[]), {}, None]:
+                with self.assertRaises(ValueError):
+                    jobs.compare_rotations("owner", body, [second, invalid])
+            with self.assertRaises(ValueError):
+                jobs.compare_rotations("owner", body, [value, value])
+            with self.assertRaises(ValueError):
+                jobs.compare_rotations("other", body, [first, value])
+            for refs, expected in [([first, value], [[0], [9]]), ([value, second], [[9], [1]]),
+                                   (ids, [[0], [1]])]:
+                replay = jobs.compare_rotations("owner", body, refs)
+                self.assertEqual(jobs.take(), replay)
+                with jobs.connect() as db:
+                    payload = db.execute("SELECT input FROM jobs WHERE id=?", (replay,)).fetchone()[0]
+                self.assertEqual([x["changes"] for x in json.loads(payload)["rotationPair"]], expected)
+                jobs.finish(replay, "done")
+
     def test_receipt_ownership_revision_and_latest(self):
         with TemporaryDirectory() as path:
             jobs = Jobs(path, "v1")

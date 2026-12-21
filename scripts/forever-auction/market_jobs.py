@@ -378,22 +378,32 @@ class Jobs:
     def compare_rotations(self, owner, body, ids):
         # Finished jobs deliberately discard the profile. Revalidate the submitted
         # original, and take gear and policy exclusively from this owner's receipts.
-        if (not isinstance(ids, list) or len(ids) != 2 or ids[0] == ids[1] or
-                not all(isinstance(i, str) and len(i) == 32 for i in ids) or "combatPolicy" in body):
+        if not isinstance(ids, list) or len(ids) != 2 or "combatPolicy" in body:
             raise ValueError("Invalid pair")
+        # A plain receipt still denotes maximum DPS. Older servers reject
+        # structured value requests instead of silently replaying maximum DPS.
+        selections = []
+        for ref in ids:
+            if isinstance(ref, dict) and set(ref) == {"id", "goal"} and ref["goal"] == "bestValue":
+                key, goal = ref["id"], "bestValue"
+            else:
+                key, goal = ref, "bestDps"
+            if not isinstance(key, str) or len(key) != 32 or (key, goal) in selections:
+                raise ValueError("Invalid pair")
+            selections.append((key, goal))
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             self.check_queue(db, owner)
             pair = []
-            for key in ids:
+            for key, goal in selections:
                 row = db.execute("""SELECT result FROM jobs WHERE id=? AND owner=?
                     AND state='done' AND json_extract(result,'$.rotationComparison') IS NULL AND created>?""", (key, owner, time.time()-7*86400)).fetchone()
                 result = json.loads(row[0]) if row else {}
                 if (not body.get("comparisonKey") or result.get("comparisonKey") != body["comparisonKey"]
-                        or result.get("revision") != self.revision or not result.get("bestDps")):
+                        or result.get("revision") != self.revision or not result.get(goal)):
                     raise ValueError("Incompatible searches")
                 pair.append(dict(policy=result.get("combatPolicy"), primary=result.get("primary"),
-                                 changes=result["bestDps"]["changes"]))
+                                 changes=result[goal]["changes"]))
             job = secrets.token_hex(16)
             db.execute("INSERT INTO jobs VALUES (?,?,?,'queued',?,?,NULL)",
                        (job, owner, time.time(), json.dumps(dict(body, rotationPair=pair), allow_nan=False),
