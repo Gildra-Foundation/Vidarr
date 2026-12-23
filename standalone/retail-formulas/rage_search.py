@@ -49,7 +49,7 @@ CHARGE_GRID = Grid(
 )
 
 
-def predict(ids, workers=WORKERS, grid=BASE_GRID):
+def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
     cache = json.loads(Path("tests/weapons.json").read_text())
     if (
         cache["revision"] != "18428cd"
@@ -69,7 +69,7 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID):
     command = [
         "target/release/examples/rage_search",
         str(workers),
-        str(TRIALS),
+        str(trials),
         str(grid.seed),
         *map(str, grid.entries),
     ]
@@ -79,9 +79,9 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID):
     scores = []
     for line in result.splitlines():
         dps, se, n = line.split()
-        if int(n) != TRIALS:
+        if int(n) != trials:
             raise ValueError("Incomplete simulation")
-        scores.append(dict(dps=float(dps), se=float(se), n=TRIALS, seed=grid.seed))
+        scores.append(dict(dps=float(dps), se=float(se), n=trials, seed=grid.seed))
     return scores
 
 
