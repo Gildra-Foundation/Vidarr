@@ -151,3 +151,5 @@ impl StrikePlan {
         Some(self.damage[row][enraged as usize])
     }
 }
+
+pub mod controlled;

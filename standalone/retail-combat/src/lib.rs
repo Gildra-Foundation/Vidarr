@@ -14,6 +14,7 @@ pub struct Phase {
 
 #[derive(Debug, PartialEq)]
 pub enum Error {
+    Unsupported,
     Empty,
     Duration,
     DuplicateTarget,
