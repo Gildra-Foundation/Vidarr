@@ -10,6 +10,7 @@ import tempfile
 
 
 from charge_reference import ENTRIES, talents
+from execute_reference import EXECUTE, build, priorities
 from prepare_weapons import WEAPONS
 from rating_search import NAMES
 
@@ -32,6 +33,7 @@ class Grid:
     seed: int
     offset: int
     entries: tuple = ()
+    execute: bool = False
 
 
 BASE_GRID = Grid("rage_search.json", tuple(ROWS), SEED, 0)
@@ -47,6 +49,22 @@ CHARGE_GRID = Grid(
     100000,
     tuple(ENTRIES),
 )
+
+
+EXECUTE_GRID = Grid(
+    "execute_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [(40, 240, 440, 580), (90, 210, 410, 590), (120, 180, 460, 540)]
+        for ratings in permutations(group)
+    ),
+    961235,
+    200000,
+    tuple(ENTRIES) + tuple(EXECUTE),
+    True,
+)
+GRIDS = {(): BASE_GRID, ("charges",): CHARGE_GRID, ("execute",): EXECUTE_GRID}
 
 
 def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
@@ -71,6 +89,7 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
         str(workers),
         str(trials),
         str(grid.seed),
+        *(["--execute"] if grid.execute else []),
         *map(str, grid.entries),
     ]
     result = subprocess.check_output(
@@ -88,7 +107,10 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
 def simulate(sim, i, n, seed, grid=BASE_GRID):
     main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
-    if grid.entries:
+    if grid.execute:
+        mask = sum(1 << list((*ENTRIES, *EXECUTE)).index(key) for key in grid.entries)
+        args.extend([build(mask), *priorities(True, True)])
+    elif grid.entries:
         mask = sum(1 << list(ENTRIES).index(key) for key in grid.entries)
         args.append(talents(mask))
     with tempfile.TemporaryDirectory() as root:
@@ -117,6 +139,10 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         for j, slot in ((main, "main_hand"), (1 - main, "off_hand"))
     ):
         raise ValueError("Mismatched SimC inputs")
+    if grid.execute and not any(
+        s["name"] == "execute" and s["num_executes"]["mean"] > 0 for s in p["stats"]
+    ):
+        raise ValueError("Missing Execute in reference")
     d = p["collected_data"]["dps"]
     return dict(
         n=d["count"],
@@ -132,7 +158,7 @@ def benchmark(sim, grid=BASE_GRID):
     def collect(i, n, seed):
         return simulate(sim, i, n, seed, grid)
 
-    data = dict(rows=grid.rows, entries=grid.entries)
+    data = dict(rows=grid.rows, entries=grid.entries, execute=grid.execute)
     for mode, score, base, budgets in [
         ("hybrid", lambda ids: predict(ids, grid=grid), 8110000, (500, 2000, 10000)),
         ("full", None, 8120000, (10000,)),
@@ -165,6 +191,4 @@ def benchmark(sim, grid=BASE_GRID):
 
 
 if __name__ == "__main__":
-    benchmark(
-        sys.argv[1], {(): BASE_GRID, ("charges",): CHARGE_GRID}[tuple(sys.argv[2:])]
-    )
+    benchmark(sys.argv[1], GRIDS[tuple(sys.argv[2:])])

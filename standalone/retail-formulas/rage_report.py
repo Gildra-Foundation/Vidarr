@@ -3,12 +3,14 @@
 import json
 from pathlib import Path
 from statistics import mean
-from rage_search import BASE_GRID, CHARGE_GRID, TRIALS
+from rage_search import BASE_GRID, GRIDS, TRIALS
 import sys
 from retail_search.audit import audit
 
 
 def report(data, grid=BASE_GRID):
+    if data.get("execute", False) != grid.execute:
+        raise ValueError("Unexpected policy")
     if tuple(data.get("entries", ())) != grid.entries:
         raise ValueError("Unexpected talents")
     if data["rows"] != list(map(list, grid.rows)):
@@ -78,5 +80,5 @@ def report(data, grid=BASE_GRID):
 
 
 if __name__ == "__main__":
-    grid = {(): BASE_GRID, ("charges",): CHARGE_GRID}[tuple(sys.argv[1:])]
+    grid = GRIDS[tuple(sys.argv[1:])]
     report(json.loads(Path(grid.path).read_text()), grid)
