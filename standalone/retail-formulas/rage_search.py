@@ -188,7 +188,7 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         raise ValueError("Missing Execute in reference")
     if grid in (STORM_GRID, DEMISE_GRID):
         used = {s["name"] for s in p["stats"] if s["num_executes"]["mean"] > 0}
-        if grid is DEMISE_GRID and "reap_the_storm" not in used:
+        if grid is DEMISE_GRID and "reap_the_storm_execute" not in used:
             raise ValueError("Missing Reap the Storm")
         if not {"slayers_strike", "odyns_fury", "bladestorm", "storm_bolt"} <= used:
             raise ValueError(f"Missing Slayer actions: {used}")
