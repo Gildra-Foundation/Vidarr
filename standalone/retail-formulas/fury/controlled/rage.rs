@@ -448,3 +448,86 @@ impl Actor for Fighter<'_> {
         Ok(event)
     }
 }
+
+#[test]
+fn shared_timer_matches_simc_trace() {
+    // SimC writes charges before the random refund, not the result of the roll.
+    // Keep both possibilities until a later cast or completion distinguishes them.
+    let mut total = 0;
+    for (mask, entries) in [(0, vec![]), (5, vec![(112259, 1), (112276, 1)])] {
+        let plan = RagePlan::with_talents(
+            CombatStats::probe(),
+            868.,
+            [Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            }; 2],
+            &entries,
+        )
+        .unwrap();
+        let mut r = plan.common.start();
+        let mut possible = vec![r.rb.clone()];
+        let mut seen = [0; 2];
+        for line in include_str!("../../tests/charge_trace.csv").lines().skip(1) {
+            let f: Vec<_> = line.split(',').collect();
+            let num = |n: usize| f[n].parse::<u64>().unwrap();
+            if num(0) != mask {
+                continue;
+            }
+            let now = num(1);
+            let mut candidates = vec![];
+            for pool in possible.drain(..) {
+                r.rb = pool;
+                if mask == 5
+                    && (r.rb.next_recharge().is_some_and(|t| t <= now) != (f[2] == "recharge"))
+                {
+                    continue;
+                }
+                if f[2] == "recharge" && r.rb.next_recharge() != Some(now) {
+                    continue;
+                }
+                r.rb.advance(now).unwrap();
+                match f[2] {
+                    "refund" => {
+                        assert_eq!(num(5), plan.blows.hack_icd);
+                        r.rb.refund(2);
+                    }
+                    "recharge" => {
+                        if u64::from(r.rb.available()) != num(3)
+                            || r.rb.next_recharge().unwrap_or(0) != num(6)
+                        {
+                            continue;
+                        }
+                    }
+                    "crushing_blow" | "raging_blow" => {
+                        assert_eq!(num(4), u64::from(plan.common.rb_capacity));
+                        assert_eq!(num(5), plan.common.rb_cd);
+                        if r.rb.spend().is_err() || r.rb_ready() != num(6) {
+                            continue;
+                        }
+                        // For single-charge skills SimC prints 1/1 even on cooldown.
+                        if mask == 5 {
+                            if u64::from(r.rb.available()) != num(3) {
+                                continue;
+                            }
+                            candidates.push(r.rb.clone());
+                            r.rb.refund(1);
+                        }
+                    }
+                    _ => panic!(),
+                }
+                candidates.push(r.rb.clone());
+            }
+            candidates.sort_by_key(|p| (p.available(), p.next_recharge()));
+            candidates.dedup_by_key(|p| (p.available(), p.next_recharge()));
+            assert!(!candidates.is_empty(), "{line}");
+            possible = candidates;
+            if f[2].ends_with("_blow") {
+                seen[usize::from(f[2] == "crushing_blow")] += 1;
+            }
+            total += 1;
+        }
+        assert!(seen.iter().all(|n| *n > 0));
+    }
+    assert_eq!(total, 46);
+}
