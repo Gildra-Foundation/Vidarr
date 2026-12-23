@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean
 
 from sweep import grid
-from sweep_final import finalists
+from sweep_final import finalists, outliers
 
 
 def evaluate(keys, ref, model):
@@ -74,6 +74,54 @@ def evaluate(keys, ref, model):
     return rows
 
 
+def weapon_errors(group, ref, model):
+    # Hold the ring fixed to separate the weapon effect from the ring swap.
+    errors = []
+    for k in group:
+        ring, hand = k.rsplit("-", 1)
+        if hand == "base":
+            continue
+        base = ring + "-base"
+        sim = ref[k]["dps"] / ref[base]["dps"]
+
+        def value(key, old):
+            return (model[key]["before"] if old else model[key])["dps"]
+
+        before, after = [
+            100 * (value(k, old) / value(base, old) - sim) for old in (True, False)
+        ]
+        errors.append(
+            dict(
+                name=k,
+                base=base,
+                simc_pct=100 * (sim - 1),
+                before_pp=before,
+                after_pp=after,
+            )
+        )
+    with Path("sweep_weapons.csv").open("w", newline="") as out:
+        w = csv.DictWriter(out, fieldnames=errors[0], lineterminator="\n")
+        w.writeheader()
+        for row in errors:
+            w.writerow(
+                {k: round(v, 5) if isinstance(v, float) else v for k, v in row.items()}
+            )
+    for label, subset in [
+        ("all", errors),
+        ("plain", [r for r in errors if not r["name"].endswith("_ench")]),
+        ("enchanted", [r for r in errors if r["name"].endswith("_ench")]),
+    ]:
+        print(
+            "matched",
+            label,
+            len(subset),
+            *[
+                round(mean(abs(r[c]) for r in subset), 4)
+                for c in ("before_pp", "after_pp")
+            ],
+        )
+
+
 def main():
     ref, model = [
         json.loads(Path(f"sweep_{e}.json").read_text()) for e in ("simc", "rust")
@@ -86,6 +134,7 @@ def main():
         group = [k for k in keys if k.startswith(name + "-")]
         current = evaluate(group, ref, model)
         if name == "MID2":
+            weapon_errors(group, ref, model)
             old = evaluate(group, ref, {k: model[k]["before"] for k in group})
             for a, b in zip(current, old, strict=True):
                 a["before_pp"] = b["error_pp"]
@@ -118,6 +167,16 @@ def main():
             w.writerow(
                 {k: round(v, 5) if isinstance(v, float) else v for k, v in row.items()}
             )
+    check = json.loads(Path("sweep_outliers.json").read_text())
+    if set(check) != set(outliers(ref, model)):
+        raise ValueError("Missing outliers")
+    for k in check:
+        base = k.split("-")[0] + "-base-base"
+        if k != base:
+            ds, dr = [
+                100 * (check[k][e] / check[base][e] - 1) for e in ("simc", "rust")
+            ]
+            print("repeat", k, round(ds, 4), round(dr, 4), round(dr - ds, 4))
     final = json.loads(Path("sweep_final.json").read_text())
     if set(final) != set(finalists(ref, model)):
         raise ValueError("Missing finalists")
