@@ -230,3 +230,29 @@ fn recklessness_crit_damage_is_targeted() {
         assert_eq!(bonus.critical_bonus_factor(id), None);
     }
 }
+#[test]
+fn rampage_cost_and_delayed_hit_order() {
+    let action = spell(184367).unwrap();
+    assert_eq!(
+        action.cost,
+        Cost::Fixed {
+            kind: 1,
+            resource: "Rage",
+            amount: 80.
+        }
+    );
+    assert_eq!(
+        action
+            .effects
+            .iter()
+            .skip(1)
+            .take(4)
+            .map(|e| (e.trigger, e.delay_ms))
+            .collect::<Vec<_>>(),
+        vec![(184707, 0), (184709, 300), (201364, 900), (201363, 900)]
+    );
+    assert!(SPELLS
+        .iter()
+        .any(|s| matches!(s.cost,Cost::BaseManaFraction(x) if x>0.)));
+    assert!(SPELLS.iter().any(|s| matches!(s.cost, Cost::Complex)));
+}

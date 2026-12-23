@@ -131,6 +131,32 @@ def timing(meta):
     return f'Timing{{duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},charges:{charges}}}'
 
 
+def cost(meta):
+    rows = meta.get("Resource", [])
+    if not rows:
+        return "Cost::Absent"
+    if len(rows) != 1:
+        return "Cost::Complex"
+    match = re.fullmatch(r"([0-9.]+)(%?) ([A-Za-z ]+) \((\d+)\) \(id=\d+\)", rows[0])
+    if not match:
+        return "Cost::Complex"
+    amount, percent, resource, kind = match.groups()
+    if percent:
+        if resource != "Base Mana":
+            return "Cost::Complex"
+        return f"Cost::BaseManaFraction({Decimal(amount)/100:.12f})"
+    return (
+        f"Cost::Fixed{{kind:{kind},resource:{quoted(resource)},amount:{float(amount)}}}"
+    )
+
+
+def delay(e):
+    ms = e.get("delay_ms", 0)
+    if ms < 0 or int(ms) != ms:
+        raise ValueError(ms)
+    return int(ms)
+
+
 def emit(out):
     manifest, spells, talents, book = catalog()
 
@@ -140,14 +166,14 @@ def emit(out):
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
         line(
-            f'Spell{{id:{i},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
+            f'Spell{{id:{i},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
         )
         for e in s["effects"]:
             op = classify(s, e)
             resource = e.get("resource", "")
             scale = divisor(manifest, e) if op == "Resource" else 1.0
             line(
-                f'Effect{{passive_scale:{passive_scale(s,e)},index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{scale},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
+                f'Effect{{delay_ms:{delay(e)},passive_scale:{passive_scale(s,e)},index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{scale},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
             )
         line("]},")
     line("];\npub static TALENTS: &[Talent] = &[")

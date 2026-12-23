@@ -22,6 +22,7 @@ pub enum Op {
     Unresolved,
 }
 pub struct Effect {
+    pub delay_ms: u32,
     pub passive_scale: f64,
     pub index: u16,
     pub id: u32,
@@ -54,7 +55,20 @@ pub struct Timing {
     pub gcd_ms: Option<u64>,
     pub charges: Option<Charges>,
 }
+/// One unconditional cost. Complex includes ranges, alternatives and gains.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Cost {
+    Absent,
+    Complex,
+    Fixed {
+        kind: u16,
+        resource: &'static str,
+        amount: f64,
+    },
+    BaseManaFraction(f64),
+}
 pub struct Spell {
+    pub cost: Cost,
     pub timing: Timing,
     pub id: u32,
     pub name: &'static str,
