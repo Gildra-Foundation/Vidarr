@@ -1,22 +1,21 @@
-"""One independent comparison of unresolved charge-search finalists."""
+"""One independent comparison of unresolved Fury search finalists."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 import json
 from math import comb, hypot
 from pathlib import Path
 from statistics import NormalDist
-import sys
 from time import perf_counter
-from rage_search import simulate, CHARGE_GRID
+from rage_search import simulate, CHARGE_GRID, EXECUTE_GRID
 from retail_search.final import Sample
 
 N = 40000
-BASE = 8240000
 
 
-def finalists():
-    d = json.loads(Path(CHARGE_GRID.path).read_text())
+def finalists(grid):
+    d = json.loads(Path(grid.path).read_text())
     return sorted(
         set().union(
             *(
@@ -27,12 +26,16 @@ def finalists():
     )
 
 
-def compare(ids, run):
+def compare(ids, run, grid):
     if not 0 < run["seconds"] < float("inf") or len(run["scores"]) != len(ids):
         raise ValueError("Invalid run")
     samples = {}
     for i, score in zip(ids, run["scores"], strict=True):
-        if (score["id"], score["seed"], score["n"]) != (i, BASE + i, N):
+        if (score["id"], score["seed"], score["n"]) != (
+            i,
+            8140000 + grid.offset + i,
+            N,
+        ):
             raise ValueError("Mismatched tie samples")
         samples[i] = Sample.from_simc(N, score["dps"], score["se"])
     z = NormalDist().inv_cdf(1 - 0.01 / (2 * comb(len(ids), 2)))
@@ -56,20 +59,27 @@ def compare(ids, run):
 
 
 if __name__ == "__main__":
-    ids = finalists()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("simc", nargs="?")
+    args = parser.parse_args()
+    grid = EXECUTE_GRID if args.execute else CHARGE_GRID
+    ids = finalists(grid)
     if len(ids) < 2:
         raise SystemExit("No tie")
-    path = Path("charge_ties.json")
-    if len(sys.argv) == 2:
+    path = Path("execute_ties.json" if grid.execute else "charge_ties.json")
+    if args.simc:
 
         def collect(i):
-            return dict(id=i, **simulate(sys.argv[1], i, N, BASE + i, CHARGE_GRID))
+            return dict(
+                id=i, **simulate(args.simc, i, N, 8140000 + grid.offset + i, grid)
+            )
 
         start = perf_counter()
         with ThreadPoolExecutor(max_workers=5) as pool:
             scores = list(pool.map(collect, ids))
         run = dict(scores=scores, seconds=perf_counter() - start)
-        compare(ids, run)
+        compare(ids, run, grid)
         path.write_text(json.dumps(run, indent=2, allow_nan=False) + "\n")
     else:
-        compare(ids, json.loads(path.read_text()))
+        compare(ids, json.loads(path.read_text()), grid)
