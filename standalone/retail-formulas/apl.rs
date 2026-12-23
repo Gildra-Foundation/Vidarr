@@ -24,7 +24,7 @@ impl<A: Copy> Policy<A> {
     pub fn prepare(
         spec: u16,
         root: &str,
-        mut slot: impl FnMut(&str) -> Option<usize>,
+        mut operand: impl FnMut(&'static str, &str) -> Option<usize>,
         mut action: impl FnMut(&'static str, &[(&'static str, &'static str)]) -> Option<A>,
     ) -> Result<Self, Error> {
         let id = spec.to_string();
@@ -64,6 +64,7 @@ impl<A: Copy> Policy<A> {
                 continue;
             }
             for &(name, opts) in &source[i] {
+                let mut slot = |key: &str| operand(name, key);
                 let mut options = vec![];
                 for field in opts.split(',').filter(|v| *v != "-") {
                     let pair = field.split_once('=').ok_or(Error::Syntax)?;
@@ -142,17 +143,19 @@ impl<A: Copy> Policy<A> {
             return Err(Error::Depth);
         }
         for rule in &self.groups[i] {
+            // Unavailable skills can have undefined local inputs (e.g. racial cooldown).
+            if let Op::Cast(a) = &rule.op {
+                if !ready(*a) {
+                    continue;
+                }
+            }
             if let Some(expr) = &rule.guard {
                 if expr.evaluate(slots)? == 0. {
                     continue;
                 }
             }
             match &rule.op {
-                Op::Cast(a) => {
-                    if ready(*a) {
-                        return Ok(Some(*a));
-                    }
-                }
+                Op::Cast(a) => return Ok(Some(*a)),
                 Op::Call(next, stop) => {
                     let result = self.visit(*next, slots, ready, depth + 1)?;
                     if *stop || result.is_some() {

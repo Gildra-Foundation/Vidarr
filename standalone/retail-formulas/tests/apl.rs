@@ -39,7 +39,7 @@ use retail_formulas::apl::Policy;
 #[test]
 fn fury_decisions() {
     let mut symbols = HashMap::new();
-    let mut bind = |name: &str| {
+    let mut bind = |_: &str, name: &str| {
         let next = symbols.len();
         Some(*symbols.entry(name.to_string()).or_insert(next))
     };
@@ -86,13 +86,38 @@ fn fury_decisions() {
 }
 #[test]
 fn reject_unsupported_bindings() {
-    assert!(Policy::prepare(72, "slayer", |_| None, |name, _| Some(name)).is_err());
+    assert!(Policy::prepare(72, "slayer", |_, _| None, |name, _| Some(name)).is_err());
     assert!(Policy::prepare(
         72,
         "default",
-        |_| Some(0),
+        |_, _| Some(0),
         |name, opts| opts.is_empty().then_some(name)
     )
     .is_err());
-    assert!(Policy::prepare(0, "default", |_| Some(0), |_, _| Some(())).is_err());
+    assert!(Policy::prepare(0, "default", |_, _| Some(0), |_, _| Some(())).is_err());
+}
+
+#[test]
+fn enhancement_binds_action_local_state() {
+    let policy = Policy::prepare(
+        263,
+        "single_sb",
+        |action, operand| match (action, operand) {
+            ("flame_shock", "ticking") => Some(1),
+            ("stormstrike", "charges_fractional") => Some(2),
+            (_, "ticking" | "charges_fractional") => None,
+            (_, "time") => Some(3),
+            _ => Some(0),
+        },
+        |name, options| {
+            (options.is_empty() || matches!(name, "use_item" | "invoke_external_buff"))
+                .then_some(name)
+        },
+    )
+    .unwrap();
+    let mut slots = [0., 0., 1.7, 30.];
+    let ready = |name| matches!(name, "flame_shock" | "stormstrike" | "lava_lash");
+    assert_eq!(policy.choose(&mut slots, ready), Ok(Some("flame_shock")));
+    slots[1] = 1.;
+    assert_eq!(policy.choose(&mut slots, ready), Ok(Some("stormstrike")));
 }
