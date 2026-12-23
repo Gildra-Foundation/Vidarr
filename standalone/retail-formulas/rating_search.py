@@ -15,8 +15,8 @@ NAMES = ("crit", "haste", "mastery", "versatility")
 WORKERS = 4
 
 
-def rust(workers):
-    data = "".join(" ".join(map(str, row)) + "\n" for row in ROWS)
+def rust(workers, rows=ROWS):
+    data = "".join(" ".join(map(str, row)) + "\n" for row in rows)
     result = subprocess.check_output(
         ["target/release/examples/rating_search", str(workers)], input=data, text=True
     )
@@ -24,9 +24,13 @@ def rust(workers):
 
 
 def simc(sim, i, final):
-    args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ROWS[i])]
     seed = (96100 if final else 94200) + i
     fights = 10000 if final else 3000
+    return sample(sim, ROWS[i], fights, seed)
+
+
+def sample(sim, ratings, fights, seed):
+    args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
     with tempfile.TemporaryDirectory() as root:
         path = Path(root) / "result.json"
         subprocess.run(
@@ -43,7 +47,13 @@ def simc(sim, i, final):
             stdout=subprocess.DEVNULL,
             check=True,
         )
-        p = json.loads(path.read_text())["sim"]["players"][0]
+        report = json.loads(path.read_text())
+        if (
+            report["git_revision"] != "18428cd"
+            or report["sim"]["options"]["seed"] != seed
+        ):
+            raise ValueError("Unexpected SimC revision or seed")
+        p = report["sim"]["players"][0]
         d = p["collected_data"]["dps"]
         if d["count"] != fights:
             raise ValueError(d["count"])
