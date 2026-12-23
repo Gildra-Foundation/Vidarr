@@ -27,6 +27,7 @@ enum Action {
     Omitted,
     Recklessness,
     Rampage,
+    Whirlwind,
     Strike(StrikeFamily, bool),
 }
 
@@ -128,6 +129,8 @@ pub struct RagePlan {
     common: Plan,
     hands: [Hand; 2],
     parts: [Part; 4],
+    whirlwind: [Part; 6],
+    whirlwind_gain: f64,
     mastery: f64,
     cost: f64,
     initial: f64,
@@ -184,10 +187,9 @@ impl RagePlan {
         else {
             unreachable!()
         };
-        let parts = std::array::from_fn(|i| {
-            let trigger = &ramp.effects[i + 1];
+        let impact = |trigger: &crate::Effect, off: bool| {
             let attack = spell(trigger.trigger).unwrap();
-            let off = i % 2 == 0;
+
             let effective_ap = if off { stats.off_ap } else { stats.main_ap };
             let Value::Number(Op::Damage, amount) = attack
                 .effects()
@@ -211,7 +213,10 @@ impl RagePlan {
                 delay: trigger.delay_ms.into(),
                 base: amount * aura * common.direct_factor * if off { 0.5 } else { 1. },
             }
-        });
+        };
+        let parts = std::array::from_fn(|i| impact(&ramp.effects[i + 1], i % 2 == 0));
+        let ww = spell(190411).unwrap();
+        let whirlwind = std::array::from_fn(|i| impact(&ww.effects[i + 3], i % 2 == 1));
         let gain = [23881, 85288].map(|id| {
             let e = &spell(id).unwrap().effects[1];
             assert_eq!(e.resource, "rage");
@@ -224,6 +229,8 @@ impl RagePlan {
             common,
             hands,
             parts,
+            whirlwind,
+            whirlwind_gain: raw(190411, 1),
             mastery,
             cost,
             gain,
@@ -235,7 +242,7 @@ impl RagePlan {
 
     /// Reorder only the actions of tests/rage.simc by the Live Slayer list.
     /// This explicit experiment is not a full Slayer character.
-    pub fn slayer_control(mut self) -> Result<Self, crate::Error> {
+    pub fn slayer_control(mut self, include_whirlwind: bool) -> Result<Self, crate::Error> {
         self.priority = crate::apl::Policy::prepare(
             72,
             "slayer",
@@ -245,6 +252,7 @@ impl RagePlan {
                     None
                 } else {
                     match name {
+                        "whirlwind" if include_whirlwind => Some(Action::Whirlwind),
                         "bladestorm" | "execute" | "odyns_fury" | "whirlwind" | "storm_bolt" => {
                             Some(Action::Omitted)
                         }
@@ -270,6 +278,8 @@ impl RagePlan {
             gained: 0.,
             rampages: 0,
             parts: [Ms::MAX; 4],
+            whirl: [Ms::MAX; 6],
+            spins: 0,
             queued: None,
             blows: [0; 2],
             hack_until: 0,
@@ -285,6 +295,8 @@ pub struct Fighter<'a> {
     rng: Stream,
     swings: [Ms; 2],
     parts: [Ms; 4],
+    whirl: [Ms; 6],
+    pub spins: usize,
     queued: Option<StrikeFamily>,
     pub rage: f64,
     pub gained: f64,
@@ -362,6 +374,7 @@ impl Actor for Fighter<'_> {
         let ready = now >= self.rotation.gcd;
         let mut strike = None;
         let mut rampage = false;
+        let mut spin = false;
         if ready {
             loop {
                 let r = &mut self.rotation;
@@ -397,6 +410,7 @@ impl Actor for Fighter<'_> {
                     .priority
                     .choose(&mut slots, |action| match action {
                         Action::Omitted => false,
+                        Action::Whirlwind => true,
                         Action::Recklessness => now >= r.reck_ready,
                         Action::Rampage => self.rage >= p.cost,
                         Action::Strike(skill, buffed) => {
@@ -410,6 +424,19 @@ impl Actor for Fighter<'_> {
                         r.activate(now);
                         self.gain(p.initial);
                         continue;
+                    }
+                    Some(Action::Whirlwind) => {
+                        self.spins += 1;
+                        spin = true;
+                        let bonus = if now < r.reck_until {
+                            p.swing_bonus
+                        } else {
+                            1.
+                        };
+                        self.gain(p.whirlwind_gain * bonus);
+                        for (time, part) in self.whirl.iter_mut().zip(&p.whirlwind) {
+                            *time = now + part.delay;
+                        }
                     }
                     Some(Action::Rampage) => {
                         self.rage -= p.cost;
@@ -474,11 +501,16 @@ impl Actor for Fighter<'_> {
             self.rotation.states.clear();
             self.rotation.states.push((now + p.common.enrage, 1.));
         }
-        if strike.is_some() || rampage {
+        if strike.is_some() || rampage || spin {
             self.rotation.gcd = now + p.common.gcd + self.rng.delay(5, 1, 0, 50);
         }
-        for (i, part) in p.parts.iter().enumerate() {
-            if self.parts[i] == now {
+        let hits = self
+            .parts
+            .iter_mut()
+            .zip(&p.parts)
+            .chain(self.whirl.iter_mut().zip(&p.whirlwind));
+        for (i, (time, part)) in hits.enumerate() {
+            if *time == now {
                 if i == 0
                     && b.hack_chance > 0.
                     && self.hack_ready <= now
@@ -505,12 +537,13 @@ impl Actor for Fighter<'_> {
                     spell: part.id,
                     amount,
                 })?;
-                self.parts[i] = Ms::MAX;
+                *time = Ms::MAX;
             }
         }
         let next = self
             .parts
             .iter()
+            .chain(&self.whirl)
             .chain(&self.swings)
             .copied()
             .fold(self.rotation.gcd, Ms::min);
