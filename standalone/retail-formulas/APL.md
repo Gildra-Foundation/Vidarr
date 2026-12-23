@@ -12,6 +12,8 @@
 * В боевой модели Fury общий исполнитель выбирает действия из сокращённого tests/rage.simc. После подключения f5c9bf8 все 48 оценок и стандартных ошибок точно совпали с архивом [поиска](RAGE_SEARCH.md). Время в этом архиве измерено до замены исполнителя.
 * Для расчёта полной ротации нужны реальные обработчики способностей, состояния целей, переменных и экипировки. Выбор цели по target_if, прерывания каналов и прочие специальные параметры требуют отдельной реализации в адаптерах. Синтаксическая проверка их числовых полей не включает выполнение.
 
+Отдельно проверены [заряды и сбросы](CHARGES.md), [порядок Slayer с Whirlwind](SLAYER.md) и [поиск с тремя талантами](CHARGE_SEARCH.md). После исправления очереди в 317776c текущая контрольная модель сравнивается с новой сеткой из 96 вариантов. Архив из 48 вариантов относится к предыдущей модели.
+
 ## Воспроизведение
 
 Из standalone/retail-formulas с путями к исходникам и бинарнику одной ревизии
@@ -22,5 +24,5 @@ python3 probe_apl.py "$SIMC" | cmp - apl_probes.json
 git diff --exit-code -- apl.tsv apl_coverage.tsv
 cargo test --release --offline --test apl
 cargo build --release --offline --example rage_search
-python3 -c 'from rage_search import *; assert predict(range(len(ROWS))) == list(json.loads(Path("rage_search.json").read_text())["hybrid"]["scores"].values())'
+python3 -c 'from rage_search import *; g=CHARGE_GRID; assert predict(range(len(g.rows)),grid=g)==list(json.loads(Path(g.path).read_text())["hybrid"]["scores"].values())'
 ```
