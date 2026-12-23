@@ -1,19 +1,47 @@
 //! Two-action reference model for tests/controlled.simc.
-//! Only the fixed level-90 probe stats are supported. No gear ranking.
+//! Takes already converted stats. Only the probe talents and action list are supported.
 use super::{Fury, Strike, StrikePlan};
 use retail_combat::{Actor, Error, Event, Kind, Ms, Output, Sink, Window};
 
-/// Timing and stats for the two identical weapons in the fixture.
-/// Haste reduces 4500/8000 ms cooldowns and 1500 ms GCD. No queue jitter.
-const BT_CD: Ms = 4466;
-const RB_CD: Ms = 7940;
-const GCD: Ms = 1488;
-const ENRAGE: Ms = 4000;
-const CRIT: f64 = 0.05 + 133. / 4600.;
-const AFTER_ARMOR: f64 = 0.7;
+/// Fully converted combat stats. Haste, crit and versatility are fractions.
+#[derive(Clone, Copy)]
+pub struct CombatStats {
+    pub main_ap: f64,
+    pub off_ap: f64,
+    pub mastery_points: f64,
+    pub crit: f64,
+    pub haste: f64,
+    pub versatility: f64,
+    pub armor_reduction: f64,
+}
+impl CombatStats {
+    pub fn probe() -> Self {
+        Self {
+            main_ap: 1427.,
+            off_ap: 1427.,
+            mastery_points: 8.,
+            crit: 0.05 + 133. / 4600.,
+            haste: 33. / 4400.,
+            versatility: 0.,
+            armor_reduction: 0.3,
+        }
+    }
+}
+fn duration(id: u32) -> Ms {
+    let Some(crate::Lifetime::Finite(t)) = crate::spell(id).unwrap().timing.duration else {
+        panic!("missing duration for {id}")
+    };
+    t
+}
 
 pub struct Plan {
     strikes: StrikePlan,
+    bt_cd: Ms,
+    rb_cd: Ms,
+    gcd: Ms,
+    enrage: Ms,
+    direct_factor: f64,
+    crit: f64,
     proc_chance: f64,
     crit_bonus: f64,
     bt_crit: f64,
@@ -22,6 +50,27 @@ pub struct Plan {
 
 impl Plan {
     pub fn prepare() -> Self {
+        Self::from_stats(CombatStats::probe()).unwrap()
+    }
+    pub fn from_stats(stats: CombatStats) -> Result<Self, crate::Error> {
+        if ![
+            stats.crit,
+            stats.armor_reduction,
+            stats.haste,
+            stats.versatility,
+        ]
+        .iter()
+        .all(|v| v.is_finite() && *v >= 0.)
+            || stats.crit > 1.
+            || stats.armor_reduction > 1.
+            || stats.haste > 1.
+            || stats.versatility > 1.
+        {
+            return Err(crate::Error::Stats);
+        }
+        let bt = crate::spell(23881).unwrap().timing;
+        let rb = crate::spell(85288).unwrap().timing;
+        let hasted = |t: Ms| (t as f64 / (1. + stats.haste)) as Ms;
         let build = Fury::new(&[(112266, 2), (112292, 2), (112299, 2)]).unwrap();
         let spite = build
             .entry(112266)
@@ -34,13 +83,19 @@ impl Plan {
         else {
             unreachable!()
         };
-        Self {
-            strikes: StrikePlan::prepare(1427., 1427., 8., 2, 2).unwrap(),
+        Ok(Self {
+            strikes: StrikePlan::prepare(stats.main_ap, stats.off_ap, stats.mastery_points, 2, 2)?,
+            bt_cd: hasted(bt.cooldown_ms.unwrap()),
+            rb_cd: hasted(rb.charges.unwrap().recharge_ms),
+            gcd: hasted(bt.gcd_ms.unwrap()).max(750),
+            enrage: duration(184362),
+            crit: stats.crit,
+            direct_factor: (1. - stats.armor_reduction) * (1. + stats.versatility),
             proc_chance: build.trigger_chance(Strike::Bloodthirst, false).unwrap(),
             crit_bonus,
-            bt_crit: CRIT + build.raw(112292, 1) / 100.,
+            bt_crit: (stats.crit + build.raw(112292, 1) / 100.).min(1.),
             extension: (build.extension_seconds(true, false) * 1000.) as Ms,
-        }
+        })
     }
 
     pub fn start(&self) -> Rotation<'_> {
@@ -73,7 +128,7 @@ impl Rotation<'_> {
         let p = self.plan;
         for &(until, mass) in &self.states {
             for (trigger, prob) in [(true, p.proc_chance), (false, 1. - p.proc_chance)] {
-                let end = if trigger { now + ENRAGE } else { until };
+                let end = if trigger { now + p.enrage } else { until };
                 for (n, crit) in [(1, 1. - p.bt_crit), (2, p.bt_crit)] {
                     let expiry = if end > now { end + n * p.extension } else { 0 };
                     let weight = mass * prob * crit;
@@ -117,21 +172,21 @@ impl Actor for Rotation<'_> {
                 target: w.phase.enemies[0],
                 spell,
                 kind: Kind::Damage,
-                amount: base * AFTER_ARMOR * (1. + crit * self.plan.crit_bonus),
+                amount: base * self.plan.direct_factor * (1. + crit * self.plan.crit_bonus),
             })
         };
         if now >= self.bt {
             hit(23881, self.plan.bt_crit)?;
             self.after_bloodthirst(now);
-            self.bt = now + BT_CD;
+            self.bt = now + self.plan.bt_cd;
             self.casts[0] += 1;
         } else {
-            hit(96103, CRIT)?;
-            hit(85384, CRIT)?;
-            self.rb = now + RB_CD;
+            hit(96103, self.plan.crit)?;
+            hit(85384, self.plan.crit)?;
+            self.rb = now + self.plan.rb_cd;
             self.casts[1] += 1;
         }
-        self.gcd = now + GCD;
+        self.gcd = now + self.plan.gcd;
         Ok(Some(self.gcd.max(self.bt.min(self.rb))))
     }
 }
@@ -145,14 +200,14 @@ mod tests {
         let plan = Plan::prepare();
         let mut actor = plan.start();
         for i in 0..800 {
-            let now = i * BT_CD;
+            let now = i * plan.bt_cd;
             actor.after_bloodthirst(now);
             let total: f64 = actor.states.iter().map(|(_, mass)| mass).sum();
             assert!((total - 1.).abs() < 1e-12);
             let active: f64 = actor
                 .states
                 .iter()
-                .filter(|(t, _)| *t > now + BT_CD)
+                .filter(|(t, _)| *t > now + plan.bt_cd)
                 .map(|(_, p)| p)
                 .sum();
             assert!((active - 0.3).abs() < 1e-12);
@@ -178,4 +233,21 @@ mod tests {
             Err(Error::Unsupported)
         );
     }
+}
+#[cfg(test)]
+#[test]
+fn prepared_stats_change_timing_and_damage_independently() {
+    let mut stats = CombatStats::probe();
+    let p = Plan::from_stats(stats).unwrap();
+    assert_eq!(
+        (p.bt_cd, p.rb_cd, p.gcd, p.enrage),
+        (4466, 7940, 1488, 4000)
+    );
+    stats.haste = 0.;
+    stats.versatility = 0.1;
+    let q = Plan::from_stats(stats).unwrap();
+    assert_eq!((q.bt_cd, q.rb_cd, q.gcd), (4500, 8000, 1500));
+    assert!((q.direct_factor / p.direct_factor - 1.1).abs() < 1e-12);
+    stats.crit = f64::NAN;
+    assert!(Plan::from_stats(stats).is_err());
 }
