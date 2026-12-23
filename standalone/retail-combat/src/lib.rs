@@ -157,4 +157,5 @@ impl Encounter {
         }
     }
 }
+pub mod batch;
 pub mod periodic;
