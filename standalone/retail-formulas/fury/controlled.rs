@@ -34,13 +34,57 @@ fn duration(id: u32) -> Ms {
     t
 }
 
+struct Bleed {
+    tick: [f64; 2],
+    ticks: retail_combat::periodic::ExtendedTicks,
+}
+
+impl Bleed {
+    fn prepare(id: u32, stats: CombatStats) -> Result<Self, crate::Error> {
+        use crate::{spell, Op, Stats, Value};
+        let dot = spell(id).unwrap();
+        let bleed = dot
+            .effects()
+            .find(|e| e.effect.op == Op::DamageTick)
+            .ok_or(crate::Error::Entry)?;
+        let input = Stats {
+            effective_ap: stats.main_ap,
+            mastery_points: stats.mastery_points,
+            ..Stats::default()
+        };
+        let Value::Number(Op::DamageTick, amount) = bleed.evaluate(input)? else {
+            unreachable!()
+        };
+        let aura = spell(137050)
+            .unwrap()
+            .effects()
+            .find_map(|e| e.amount_factor(dot, true))
+            .unwrap();
+        let mastery = spell(76856).unwrap().effects().nth(1).unwrap();
+        let Value::Number(Op::Mastery, m) = mastery.evaluate(input)? else {
+            unreachable!()
+        };
+        let tick = amount * aura * (1. + stats.versatility);
+        let interval = (bleed.effect.period * 1000.) as Ms;
+        Ok(Self {
+            tick: [tick, tick * (1. + m)],
+            ticks: retail_combat::periodic::ExtendedTicks::new(interval, duration(id))
+                .map_err(|_| crate::Error::Entry)?,
+        })
+    }
+
+    fn amount(&self, enraged: f64, crit: f64) -> f64 {
+        let [base, active] = self.tick;
+        (base + (active - base) * enraged) * (1. + crit)
+    }
+}
+
 struct Abandon {
     cooldown: Ms,
     duration: Ms,
     bonus_crit: f64,
     bonus_damage: [f64; 6],
-    tick: [f64; 2],
-    ticks: retail_combat::periodic::ExtendedTicks,
+    bleed: Bleed,
 }
 
 pub struct Plan {
@@ -112,29 +156,9 @@ impl Plan {
     }
 
     pub fn reckless_abandon(stats: CombatStats) -> Result<Self, crate::Error> {
-        use crate::{spell, Op, Stats, Value};
+        use crate::spell;
         let mut plan = Self::from_stats(stats)?;
-        let dot = spell(113344).unwrap();
-        let bleed = dot.effects().next().unwrap();
-        let input = Stats {
-            effective_ap: stats.main_ap,
-            mastery_points: stats.mastery_points,
-            ..Stats::default()
-        };
-        let Value::Number(Op::DamageTick, amount) = bleed.evaluate(input)? else {
-            unreachable!()
-        };
-        let aura = spell(137050)
-            .unwrap()
-            .effects()
-            .find_map(|e| e.amount_factor(dot, true))
-            .unwrap();
-        let mastery = spell(76856).unwrap().effects().nth(1).unwrap();
-        let Value::Number(Op::Mastery, m) = mastery.evaluate(input)? else {
-            unreachable!()
-        };
-        let tick = amount * aura * (1. + stats.versatility);
-        let interval = (bleed.effect.period * 1000.) as Ms;
+        let bleed = Bleed::prepare(113344, stats)?;
         plan.abandon = Some(Abandon {
             cooldown: spell(1719).unwrap().timing.cooldown_ms.unwrap(),
             duration: duration(1719),
@@ -146,8 +170,7 @@ impl Plan {
                     .filter_map(|m| m.critical_bonus_factor(id))
                     .product()
             }),
-            tick: [tick, tick * (1. + m)],
-            ticks: retail_combat::periodic::ExtendedTicks::new(interval, duration(113344)).unwrap(),
+            bleed,
         });
         Ok(plan)
     }
@@ -158,7 +181,7 @@ impl Plan {
             reck_ready: if self.abandon.is_some() { 0 } else { Ms::MAX },
             reck_until: 0,
             target: None,
-            dot: self.abandon.as_ref().map(|a| a.ticks.clone()),
+            dot: self.abandon.as_ref().map(|a| a.bleed.ticks.clone()),
             enrage_ms: 0.,
             reck_ms: 0,
             expected_crits: [0.; 7],
@@ -277,9 +300,9 @@ impl Rotation<'_> {
         };
         if let Some(dot) = &mut self.dot {
             if dot.consume(now)? {
-                let [base, active] = p.abandon.as_ref().unwrap().tick;
+                let bleed = &p.abandon.as_ref().unwrap().bleed;
                 // Bleeds bypass armor and do not inherit Spite or Cruelty.
-                emit(113344, (base + (active - base) * enraged) * (1. + crit))?;
+                emit(113344, bleed.amount(enraged, crit))?;
                 self.expected_crits[6] += crit;
             }
         }
