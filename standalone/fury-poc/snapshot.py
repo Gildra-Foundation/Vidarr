@@ -1,6 +1,7 @@
 """Isolate static gear inputs. Never open benchmark output in this step."""
 
 from trials import cases, opts
+from offline import BUILD
 from pathlib import Path
 import tempfile, subprocess, re, json, sys
 
@@ -33,7 +34,10 @@ def snapshot(name, data, *, details=False):
             capture_output=True,
             check=True,
         )
-        p = json.loads((t / "snap").read_text())["sim"]["players"][0]
+        report = json.loads((t / "snap").read_text())
+        if report["git_revision"] != BUILD:
+            raise ValueError("Unexpected SimC build")
+        p = report["sim"]["players"][0]
         s = p["collected_data"]["buffed_stats"]["stats"]
         l = p["level"]
         k = rows[l][6]

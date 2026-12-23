@@ -2,7 +2,7 @@
 
 import re, subprocess, sys, math, hashlib
 from pathlib import Path
-from snapshot import snapshot
+from offline import BUILD, arguments
 from trials import cases
 
 
@@ -10,7 +10,9 @@ def talents(data):
     return re.search(r"^talents=(.+)$", data, re.M)[1]
 
 
-def compile_profile(sim, name, data):
+def compile_profile(sim, name, data, *, coefficients=None):
+    from snapshot import snapshot
+
     stats, gear, log = snapshot(name, data, details=True)
     choice = int(re.search(r"adding selection talent .*node=99852 entry=(\d+)", log)[1])
     tree = {123392: "thane", 123389: "slayer"}[choice]
@@ -38,7 +40,7 @@ def compile_profile(sim, name, data):
         .split("{")[1]
     )
     cr = [float(x) for x in re.sub("//.*", "", table).split(",") if x.strip()]
-    cache = {}
+    cache = {} if coefficients is None else coefficients
 
     def effect(spell, slot, j=1):
         level = gear[slot]["ilevel"] if slot else 90
@@ -46,16 +48,15 @@ def compile_profile(sim, name, data):
             level = 90
         if spell == 1288183:
             level = 289
-        if (spell, level) not in cache:
+        key = f"{spell}@{level}"
+        if key not in cache:
             raw = subprocess.check_output(
                 [sim, f"spell_query=spell.id={spell}@{level}"], text=True
             )
-            if "18428cd" not in raw:
+            if BUILD not in raw:
                 raise ValueError("wrong SimC build")
-            cache[spell, level] = [
-                float(x) for x in re.findall("Scaled Value: ([-.0-9]+)", raw)
-            ]
-        value = cache[spell, level][j - 1]
+            cache[key] = [float(x) for x in re.findall("Scaled Value: ([-.0-9]+)", raw)]
+        value = cache[key][j - 1]
         if spell in (
             1236721,
             1236728,
@@ -117,15 +118,6 @@ def compile_profile(sim, name, data):
     mods = re.findall(r"all_crit_damage_multiplier by .*?now=.*?\[.*?/([.0-9]+)%", log)
     params[0] = float(mods[-1]) / 100 if mods else 1.0
     return tree, stats, params
-
-
-def arguments(profile):
-    tree, stats, params = profile
-    return [
-        tree,
-        *map(str, stats),
-        *(f"{key}={value}" for key, value in params.items()),
-    ]
 
 
 if __name__ == "__main__":
