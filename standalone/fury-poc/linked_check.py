@@ -1,13 +1,24 @@
 """Audit saved rotation results and replay them without loading any SimC data."""
 
+import argparse
 import csv
 import json
 import subprocess
-import sys
 from pathlib import Path
 
-details = json.loads(Path("linked_actions.json").read_text())
-with Path("linked.csv").open() as f:
+parser = argparse.ArgumentParser()
+parser.add_argument("rust", nargs="?")
+parser.add_argument("--cached", action="store_true")
+args = parser.parse_args()
+prefix = "cached" if args.cached else "linked"
+if args.cached:
+    from offline import load, resolve, arguments
+    from trials import cases
+
+    profiles = dict(cases())
+    cache = load()
+details = json.loads(Path(f"{prefix}_actions.json").read_text())
+with Path(f"{prefix}.csv").open() as f:
     rows = list(csv.DictReader(f))
 
 if [r["profile"] for r in rows] != ["Elkardia", "MID1", "MID2"]:
@@ -32,9 +43,13 @@ for row, detail in zip(rows, details, strict=True):
         expected = float(row[engine + "_dps"])
         if abs(total - expected) > 0.01:
             raise ValueError((name, engine, total, expected))
-    if len(sys.argv) > 1:
+    if args.cached:
+        inputs = arguments(resolve(cache, profiles[name + "-base"]))
+        if inputs != detail["inputs"]:
+            raise ValueError(f"{name}: cache differs from measured inputs")
+    if args.rust:
         result = subprocess.check_output(
-            [sys.argv[1], "100000", row["rust_seed"], *detail["inputs"]], text=True
+            [args.rust, "100000", row["rust_seed"], *detail["inputs"]], text=True
         )
         dps = float(result.splitlines()[-1].split()[1])
         if abs(dps - float(row["rust_dps"])) > 0.001:
