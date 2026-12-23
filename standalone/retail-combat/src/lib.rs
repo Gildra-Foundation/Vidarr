@@ -159,5 +159,6 @@ impl Encounter {
     }
 }
 pub mod batch;
+pub mod expression;
 pub mod periodic;
 pub mod trials;
