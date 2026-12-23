@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from statistics import mean
-from rage_search import BASE_GRID, GRIDS, STORM_GRID, TRIALS, predict
+from rage_search import BASE_GRID, DEMISE_GRID, GRIDS, STORM_GRID, TRIALS, predict
 import sys
 from retail_search.audit import audit
 
@@ -42,7 +42,12 @@ def report(data, grid=BASE_GRID):
             != final["shortlist"]
         ):
             raise ValueError("Wrong shortlist")
-        audit(final, budgets, seed + len(values))
+        audit(
+            final,
+            budgets,
+            seed + len(values),
+            split=grid is DEMISE_GRID and mode == "hybrid",
+        )
         if not (
             0 < run["screen_seconds"]
             and run["screen_seconds"] + final["seconds"]
@@ -112,7 +117,9 @@ def report(data, grid=BASE_GRID):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("grid", nargs="?", choices=("charges", "execute", "storm"))
+    parser.add_argument(
+        "grid", nargs="?", choices=("charges", "execute", "storm", "demise")
+    )
     parser.add_argument("--replay-model", action="store_true")
     args = parser.parse_args()
     grid = GRIDS[(args.grid,) if args.grid else ()]

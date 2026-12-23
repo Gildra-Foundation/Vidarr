@@ -8,7 +8,14 @@ from math import comb, hypot
 from pathlib import Path
 from statistics import NormalDist
 from time import perf_counter
-from rage_search import simulate, BASE_GRID, CHARGE_GRID, EXECUTE_GRID, STORM_GRID
+from rage_search import (
+    simulate,
+    BASE_GRID,
+    CHARGE_GRID,
+    EXECUTE_GRID,
+    STORM_GRID,
+    DEMISE_GRID,
+)
 from retail_search.final import Sample
 
 N = 40000
@@ -61,16 +68,17 @@ def compare(ids, run, grid):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--demise", action="store_true")
     mode.add_argument("--storm", action="store_true")
     mode.add_argument("--execute", action="store_true")
     mode.add_argument("--regression", action="store_true")
     parser.add_argument("simc", nargs="?")
     args = parser.parse_args()
     grid = EXECUTE_GRID if args.execute else CHARGE_GRID
-    if args.storm:
-        grid = STORM_GRID
+    if args.storm or args.demise:
+        grid = DEMISE_GRID if args.demise else STORM_GRID
         ids = finalists(grid)
-        path = Path("storm_ties.json")
+        path = Path("demise_ties.json" if args.demise else "storm_ties.json")
     elif args.regression:
         grid = BASE_GRID
         run = json.loads(Path("rage_regression.json").read_text())
