@@ -1,9 +1,10 @@
 """Recompute search quality and replay SimC eliminations from archived samples."""
 
+import argparse
 import json
 from pathlib import Path
 from statistics import mean
-from rage_search import BASE_GRID, GRIDS, TRIALS
+from rage_search import BASE_GRID, GRIDS, TRIALS, predict
 import sys
 from retail_search.audit import audit
 
@@ -110,5 +111,18 @@ def report(data, grid=BASE_GRID):
 
 
 if __name__ == "__main__":
-    grid = GRIDS[tuple(sys.argv[1:])]
-    report(json.loads(Path(grid.path).read_text()), grid)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("grid", nargs="?", choices=("charges", "execute"))
+    parser.add_argument("--replay-model", action="store_true")
+    args = parser.parse_args()
+    grid = GRIDS[(args.grid,) if args.grid else ()]
+    if args.replay_model and grid is BASE_GRID:
+        parser.error("Use rage_regression.py to replay the updated 48-set model")
+    data = json.loads(Path(grid.path).read_text())
+    report(data, grid)
+    if args.replay_model:
+        rows = predict(range(len(grid.rows)), grid=grid)
+        for i, row in enumerate(rows):
+            if row != data["hybrid"]["scores"][str(i)]:
+                raise ValueError(f"Rust score differs at {grid.path} row {i}")
+        print("replayed Rust scores", len(rows))
