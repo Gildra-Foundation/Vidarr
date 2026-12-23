@@ -297,6 +297,7 @@ impl Dot {
 #[path = "formulas/lib.rs"]
 mod book;
 mod combat;
+mod slayer;
 use book::fast::*;
 fn fight(r: &mut Rng, g: Gear) -> ResultRow {
     let [bt, bb, dot_spell, rb, ro, cb, co, ex, eo, dw, od, oo, ls, r1, r2, r3, r4, od2, bleed] =
@@ -628,7 +629,19 @@ fn main() {
     let n = args.next().unwrap_or("1000".into()).parse::<u32>().unwrap();
     let mut rng = Rng(args.next().unwrap_or("987654321".into()).parse().unwrap());
     assert!(n > 1 && rng.0 != 0);
-    let gear = Gear::read(args.collect());
+    let mut params: Vec<_> = args.collect();
+    if params.first().is_some_and(|s| s == "slayer") {
+        return slayer::run(
+            n,
+            &mut rng,
+            Gear::read(params[1..13].to_vec()),
+            &params[13..],
+        );
+    }
+    if params.first().is_some_and(|s| s == "thane") {
+        params.remove(0);
+    }
+    let gear = Gear::read(params);
     let start = Instant::now();
     let mut sum = ResultRow::default();
     let (mut mean, mut m2) = (0., 0.);
