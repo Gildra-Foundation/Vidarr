@@ -111,6 +111,16 @@ def chance(meta):
     return f"Some({percent})"
 
 
+def velocity(meta):
+    if "Velocity" not in meta:
+        return "None"
+    (text,) = meta["Velocity"]
+    speed = Decimal(re.fullmatch(r"([0-9.]+) yards/sec", text)[1])
+    if not speed.is_finite() or speed <= 0:
+        raise ValueError(text)
+    return f"Some({speed}f64)"
+
+
 def timing(meta):
     def ms(seconds):
         value = Decimal(seconds) * 1000
@@ -201,7 +211,7 @@ def emit(out):
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
         line(
-            f'Spell{{id:{i},real_ppm:{proc_rate(s["meta"])},max_stacks:{max_stacks(s["meta"])},proc_percent:{chance(s["meta"])},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
+            f'Spell{{id:{i},yards_per_second:{velocity(s["meta"])},real_ppm:{proc_rate(s["meta"])},max_stacks:{max_stacks(s["meta"])},proc_percent:{chance(s["meta"])},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
         )
         for e in s["effects"]:
             op = classify(s, e)

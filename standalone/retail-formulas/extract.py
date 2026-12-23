@@ -78,7 +78,7 @@ def spell(i, block):
     header, *parts = re.split(r"^#(?=\d+ \(id=)", block, flags=re.M)
     meta = defaultdict(list)
     for key, value in re.findall(
-        r"^(Duration|Range|GCD|Charges|Cooldown|Category Cooldown|Resource|Internal Cooldown|Real PPM|Stacks|Proc Chance|School|Cast Time|Category|Labels) *: (.+)",
+        r"^(Duration|Range|Velocity|GCD|Charges|Cooldown|Category Cooldown|Resource|Internal Cooldown|Real PPM|Stacks|Proc Chance|School|Cast Time|Category|Labels) *: (.+)",
         header,
         re.M,
     ):

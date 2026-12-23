@@ -85,6 +85,7 @@ pub struct ProcRate {
 }
 
 pub struct Spell {
+    pub yards_per_second: Option<f64>,
     pub real_ppm: Option<ProcRate>,
     pub max_stacks: Option<u16>,
     /// Unmodified DBC field. Some passive triggers use 101 percent.

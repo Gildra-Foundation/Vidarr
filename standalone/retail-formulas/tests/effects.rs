@@ -290,3 +290,9 @@ fn execute_and_sudden_death_metadata() {
         422
     );
 }
+
+#[test]
+fn missile_velocity_preserves_units() {
+    assert_eq!(spell(107570).unwrap().yards_per_second, Some(30.));
+    assert_eq!(spell(227847).unwrap().yards_per_second, None);
+}
