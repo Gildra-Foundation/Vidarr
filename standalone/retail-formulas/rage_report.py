@@ -1,0 +1,70 @@
+"""Recompute search quality and replay SimC eliminations from archived samples."""
+
+import json
+from pathlib import Path
+from statistics import mean
+from rage_search import ROWS, SEED, TRIALS
+from retail_search.audit import audit
+
+
+def report(data):
+    if data["rows"] != list(map(list, ROWS)):
+        raise ValueError("Unexpected grid")
+    estimates = []
+    for mode, method, n, seed, budgets in [
+        ("hybrid", "model", TRIALS, 8110000, (500, 2000, 10000)),
+        ("full", "reference", 3000, 8120000, (10000,)),
+    ]:
+        run = data[mode]
+        scores = run["scores"]
+        if len(scores) != len(ROWS) or run["method"] != method:
+            raise ValueError(mode)
+        values = []
+        for i in range(len(ROWS)):
+            row = scores[str(i)]
+            if (row["n"], row["seed"]) != (
+                n,
+                SEED if mode == "hybrid" else seed + i,
+            ) or not (0 < row["dps"] < float("inf") and 0 <= row["se"] < float("inf")):
+                raise ValueError((mode, i))
+            values.append(row["dps"])
+        estimates.append(values)
+        final = run["final"]
+        if (
+            sorted(range(len(values)), key=lambda i: -values[i])[:5]
+            != final["shortlist"]
+        ):
+            raise ValueError("Wrong shortlist")
+        audit(final, budgets, seed + len(values))
+        if not (
+            0 < run["screen_seconds"]
+            and run["screen_seconds"] + final["seconds"]
+            <= run["total_seconds"]
+            < float("inf")
+        ):
+            raise ValueError("Timing")
+        print(
+            mode,
+            final["shortlist"],
+            final["winner"],
+            final["resolved"],
+            run["total_seconds"],
+        )
+    audit(data["fixed"], (10000,), 8130000)
+    if data["fixed"]["shortlist"] != data["hybrid"]["final"]["shortlist"]:
+        raise ValueError("Fixed finalists")
+    print("fixed", data["fixed"]["winner"], data["fixed"]["resolved"])
+    a, b = estimates
+    pairs = range(len(ROWS) // 2)
+    for name, errors in [
+        ("DPS %", [abs(x / y - 1) * 100 for x, y in zip(a, b)]),
+        ("gain pp", [abs(x / a[0] - y / b[0]) * 100 for x, y in zip(a[1:], b[1:])]),
+        ("swap pp", [abs(a[i + 24] / a[i] - b[i + 24] / b[i]) * 100 for i in pairs]),
+    ]:
+        print(name, mean(errors), max(errors))
+    print("same hand", sum((a[i + 24] - a[i]) * (b[i + 24] - b[i]) > 0 for i in pairs))
+    print("speedup", data["full"]["total_seconds"] / data["hybrid"]["total_seconds"])
+
+
+if __name__ == "__main__":
+    report(json.loads(Path("rage_search.json").read_text()))
