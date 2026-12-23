@@ -31,9 +31,18 @@ pub struct Encounter {
 }
 
 pub struct Window<'a> {
+    pub encounter_end: Ms,
     pub start: Ms,
     pub end: Ms,
     pub phase: &'a Phase,
+}
+
+impl Window<'_> {
+    /// Fixed-time single boss with linear health loss across the entire fight.
+    /// Other health models (e.g. independent adds) must supply their own curve.
+    pub fn linear_boss_percent(&self, now: Ms) -> f64 {
+        100. * self.encounter_end.saturating_sub(now) as f64 / self.encounter_end as f64
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -129,7 +138,12 @@ impl Encounter {
         let mut start = 0;
         for phase in &self.phases {
             let end = start + phase.duration;
-            let window = Window { start, end, phase };
+            let window = Window {
+                encounter_end: self.duration,
+                start,
+                end,
+                phase,
+            };
             let mut now = start;
             while now < end {
                 let mut out = Output {

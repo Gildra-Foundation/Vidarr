@@ -96,3 +96,29 @@ fn reject_stalled_clock_and_invalid_events() {
     assert_eq!(e.dps(&mut Broken(3, 10.)), Err(Error::InvalidTarget));
     assert_eq!(e.dps(&mut Broken(2, f64::NAN)), Err(Error::InvalidAmount));
 }
+
+#[test]
+fn continuous_boss_health_across_phases() {
+    #[derive(Default)]
+    struct Probe(Vec<f64>);
+    impl Actor for Probe {
+        fn step<S: Sink>(
+            &mut self,
+            now: Ms,
+            w: &Window<'_>,
+            _: &mut Output<'_, S>,
+        ) -> Result<Option<Ms>, Error> {
+            self.0.push(w.linear_boss_percent(now));
+            Ok(None)
+        }
+    }
+    let fight = Encounter::new(vec![
+        phase(117000, &[1]),
+        phase(27000, &[1]),
+        phase(36000, &[1]),
+    ])
+    .unwrap();
+    let mut probe = Probe::default();
+    fight.dps(&mut probe).unwrap();
+    assert_eq!(probe.0, [100., 35., 20.]);
+}
