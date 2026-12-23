@@ -1,0 +1,86 @@
+"""Extract the rage-loop reference without giving simulation data to Rust."""
+
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+
+def reference(case):
+    seconds, rating = case
+    seed = 793000 + seconds + rating
+    args = (
+        []
+        if not rating
+        else [
+            f"gear_{stat}_rating={rating}"
+            for stat in ["crit", "haste", "mastery", "versatility"]
+        ]
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "fight.json"
+        subprocess.run(
+            [
+                sys.argv[1],
+                "tests/rage.simc",
+                "debug=0",
+                "iterations=10001",
+                f"max_time={seconds}",
+                f"seed={seed}",
+                *args,
+                f"json2={path}",
+            ],
+            stdout=subprocess.DEVNULL,
+            check=True,
+        )
+        doc = json.loads(path.read_text())
+    p = doc["sim"]["players"][0]
+    d = p["collected_data"]["dps"]
+    if (
+        doc["git_revision"] != "18428cd"
+        or doc["sim"]["options"]["seed"] != seed
+        or d["count"] != 10000
+    ):
+        raise ValueError(case)
+
+    def sources(stats):
+        for s in stats:
+            yield s
+            yield from sources(s.get("children", []))
+
+    by_name = {s["name"]: s for s in sources(p["stats"])}
+
+    def damage(*names):
+        return sum(by_name[name]["actual_amount"]["mean"] for name in names) / seconds
+
+    buffs = {b["name"]: b["uptime"] for b in p["buffs"]}
+    return dict(
+        seconds=seconds,
+        rating=rating,
+        seed=seed,
+        dps=d["mean"],
+        se=d["mean_std_dev"],
+        enrage=buffs["enrage"],
+        rage=sum(g["rage"]["actual"] for g in p["gains"] if "rage" in g),
+        rampages=by_name["rampage"]["num_executes"]["mean"],
+        auto=damage("auto_attack_mh", "auto_attack_oh"),
+        rampage=damage("rampage1", "rampage2", "rampage3", "rampage4"),
+        bt=damage("bloodthirst", "bloodbath"),
+        rb=damage(
+            "raging_blow_mh", "raging_blow_oh", "crushing_blow_mh", "crushing_blow_oh"
+        ),
+        dot=damage("bloodbath_dot"),
+    )
+
+
+if __name__ == "__main__":
+    with ThreadPoolExecutor(3) as pool:
+        rows = list(
+            pool.map(reference, [(60, 0), (180, 0), (300, 0), (180, 250), (180, 550)])
+        )
+    writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
