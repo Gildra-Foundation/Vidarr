@@ -68,6 +68,7 @@ def simulate(sim, name, data, seed, n):
     d = p["collected_data"]["dps"]
     if (
         report["git_revision"] != BUILD
+        or report["sim"]["options"]["seed"] != seed
         or d["count"] != n
         or any(a["name"] == "slayers_strike" for a in p["stats"])
         != name.startswith("MID")

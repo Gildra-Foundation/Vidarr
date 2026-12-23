@@ -26,10 +26,17 @@ class Sample:
         ):
             raise ValueError("Invalid SimC sample")
 
+    @classmethod
+    def from_simc(cls, n, dps, se):
+        # engine/util/sample_data.hpp divides the centered sum by n.
+        if type(n) is not int or n < 2:
+            raise ValueError("Invalid sample count")
+        return cls(n, dps, se * sqrt(n / (n - 1)))
+
     def merge(self, other):
         n = self.n + other.n
         gap = other.dps - self.dps
-        # SimC returns the standard error of the mean. Recover centered sums.
+        # Unbiased standard errors are converted back to centered sums.
         m2 = sum(x.se**2 * x.n * (x.n - 1) for x in (self, other))
         m2 += gap**2 * self.n * other.n / n
         return Sample(n, self.dps + gap * other.n / n, sqrt(m2 / (n * (n - 1))))
@@ -62,7 +69,7 @@ def verify(shortlist, simulate, budgets, seed_base):
                 row = simulate(k, n, seed)
                 if row["n"] != n or row["seed"] != seed:
                     raise ValueError("SimC count or seed mismatch")
-                return Sample(row["n"], row["dps"], row["se"])
+                return Sample.from_simc(row["n"], row["dps"], row["se"])
 
             batches = dict(zip(active, pool.map(collect, jobs), strict=True))
             for k, x in batches.items():

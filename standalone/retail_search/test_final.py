@@ -10,6 +10,7 @@ def row(n, seed, dps=100, se=1):
 
 class TestFinal(TestCase):
     def test_pooling(self):
+        self.assertAlmostEqual(Sample.from_simc(3, 6, sqrt(2)).se, sqrt(3))
         a, b = [3, 9, 6], [1, 3, 7, 9, 11]
 
         def sample(x):
