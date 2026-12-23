@@ -122,7 +122,7 @@
 1244088|Перехват урона союзников до достижения порога|redirect=incoming*e(1244091,1)/100,stop_at=hp*e(1244091,3)/100,seconds=t(1244091)
 1243660|Крики|duration_mul=m(E1)
 382764|Bloodthirst|damage_mul=m(E3),crit_bonus_mul=m(E4)
-5246|Основная цель замирает, остальные бегут. Урон может прервать страх|rooted=1,move_mul=m(E2),seconds=t(5246)
+5246|Основная цель замирает, остальные бегут. Урон может прервать страх|rooted=1,move_mul=m(E3),seconds=t(5246)
 12323|Piercing Howl|enemy_move_mul=m(E1),ally_move_mul=m(e(1244157,1)),enemy_s=t(12323),ally_s=t(1244157)
 1271948|Дальность бросков. Урон Spear, Shattering Throw и Wrecking Throw|range_add=E1,damage_mul=m(E2)
 1271926|Входящее лечение и дополнительный множитель самолечения|received_mul=m(E1),self_mul=m(E2)
