@@ -14,7 +14,7 @@ rows = {
 }
 
 
-def snapshot(name, data):
+def snapshot(name, data, *, details=False):
     with tempfile.TemporaryDirectory() as d:
         t = Path(d)
         f = t / "input.simc"
@@ -58,6 +58,12 @@ def snapshot(name, data):
             w = p["gear"][slot]["gildra_weapon"]
             v.extend(
                 [w["dps"], w["speedSeconds"], (w["minDamage"] + w["maxDamage"]) / 2]
+            )
+        if details:
+            return (
+                v,
+                p["gear"],
+                (t / "debug").read_text().split("Precombat begins", 1)[0],
             )
         return v
 
