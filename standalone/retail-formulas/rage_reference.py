@@ -9,6 +9,12 @@ import sys
 import tempfile
 
 
+def sources(stats):
+    for s in stats:
+        yield s
+        yield from sources(s.get("children", []))
+
+
 def reference(case, *, extra=(), seed_offset=0, demise=False):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -46,11 +52,6 @@ def reference(case, *, extra=(), seed_offset=0, demise=False):
         or d["count"] != 10000
     ):
         raise ValueError(case)
-
-    def sources(stats):
-        for s in stats:
-            yield s
-            yield from sources(s.get("children", []))
 
     by_name = {s["name"]: s for s in sources(p["stats"])}
 

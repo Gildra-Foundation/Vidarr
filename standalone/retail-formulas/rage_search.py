@@ -14,6 +14,7 @@ from execute_reference import EXECUTE, build, priorities
 from prepare_weapons import WEAPONS
 from storm_reference import actions as storm_actions, HERO
 from demise_reference import EXTRA, actions as demise_actions
+from rage_reference import sources
 from rating_search import NAMES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -187,7 +188,11 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
     ):
         raise ValueError("Missing Execute in reference")
     if grid in (STORM_GRID, DEMISE_GRID):
-        used = {s["name"] for s in p["stats"] if s["num_executes"]["mean"] > 0}
+        used = {
+            s["name"]
+            for s in sources(p["stats"])
+            if s.get("num_executes", {}).get("mean", 0) > 0
+        }
         if grid is DEMISE_GRID and "reap_the_storm_execute" not in used:
             raise ValueError("Missing Reap the Storm")
         if not {"slayers_strike", "odyns_fury", "bladestorm", "storm_bolt"} <= used:
