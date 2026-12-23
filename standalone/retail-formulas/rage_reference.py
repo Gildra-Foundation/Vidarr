@@ -121,6 +121,7 @@ def reference(case, *, extra=(), seed_offset=0):
         )
     if "bladestorm" in by_name:
         bolt = by_name.get("storm_bolt")
+        slayer = by_name.get("slayers_strike")
         result.update(
             blade_mh=damage("bladestorm_mh"),
             blade_oh=damage("bladestorm_oh"),
@@ -128,6 +129,9 @@ def reference(case, *, extra=(), seed_offset=0):
             hits=by_name["bladestorm_mh"]["num_direct_results"]["mean"],
             bolt=damage("storm_bolt") if bolt else 0,
             bolts=bolt["num_executes"]["mean"] if bolt else 0,
+            slayer=damage("slayers_strike") if slayer else 0,
+            slayer_hits=slayer["num_executes"]["mean"] if slayer else 0,
+            executioner=buffs.get("executioner",0),
         )
     return result
 
