@@ -1,9 +1,5 @@
-use retail_combat::{Encounter, Event, Ms, Phase, Sink};
-use retail_formulas::fury::controlled::{
-    rage::{RagePlan, Weapon},
-    CombatStats,
-};
-
+use retail_combat::{Event, Ms, Sink};
+mod support;
 #[derive(Default)]
 struct Log {
     sum: f64,
@@ -29,38 +25,8 @@ fn execute_rotations() {
     for line in include_str!("execute.csv").lines().skip(1) {
         let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
         let mask = row[0] as u8;
-        let entries: Vec<_> = [112259, 112255, 112276, 112300, 112279, 112301]
-            .into_iter()
-            .enumerate()
-            .filter(|(i, _)| mask & (1 << i) != 0)
-            .map(|(_, id)| (id, 1))
-            .collect();
-        let mut stats = CombatStats::probe();
-        if row[2] > 0. {
-            let rating = row[2] * 1.02;
-            stats.crit = 0.05 + rating / 4600.;
-            stats.haste = rating / 4400.;
-            stats.mastery_points = 8. + rating / 46.;
-            stats.versatility = rating / 5400.;
-        }
-        let model = RagePlan::execute_control(
-            stats,
-            868.,
-            [Weapon {
-                speed_ms: 3600,
-                average: 335.5,
-            }; 2],
-            &entries,
-        )
-        .unwrap();
+        let (fight, model) = support::slayer(&row, &[]);
         let duration = (row[1] * 1000.) as u64;
-        let fight = Encounter::new(vec![Phase {
-            duration,
-            enemies: vec![1],
-            moving: false,
-            in_melee: true,
-        }])
-        .unwrap();
         let mut log = Log::default();
         let (mut casts, mut spent, mut uptime, mut procs, mut rage) = (0, 0., 0, 0, 0.);
         let trials = 10000;
