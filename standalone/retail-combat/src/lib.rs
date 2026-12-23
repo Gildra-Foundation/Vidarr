@@ -179,4 +179,5 @@ pub mod expression;
 pub mod periodic;
 pub mod prd;
 pub mod rppm;
+pub mod stacks;
 pub mod trials;
