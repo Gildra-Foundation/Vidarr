@@ -222,7 +222,132 @@ struct Tier {
     crit: f64,
     cap: f64,
 }
+// Inverse cumulative hazard of real_ppm_t in the continuous-attempt limit.
+fn wait_proc(r: &mut Rng, ppm: f64) -> f64 {
+    let x = -(1. - r.unit()).ln();
+    let interval = if x <= 1.5 {
+        x
+    } else {
+        1.5 + ((1. + 6. * (x - 1.5)).sqrt() - 1.) / 3.
+    };
+    interval * 60. / ppm
+}
+
+// DBC secondary rating curve 21024. Values are fractions before class modifiers.
+fn dr(x: f64) -> f64 {
+    let mut y = x;
+    for limit in [0.30, 0.40, 0.50, 0.60, 0.80] {
+        y -= 0.1 * (x - limit).max(0.);
+    }
+    y
+}
+fn inverse_dr(y: f64) -> f64 {
+    let mut x = y;
+    for (i, limit) in [0.30, 0.39, 0.47, 0.54, 0.66].into_iter().enumerate() {
+        let slope = 1. - 0.1 * i as f64;
+        x += (y - limit).max(0.) * 0.1 / (slope * (slope - 0.1));
+    }
+    x
+}
+struct Procs {
+    base: [f64; 4],
+    rite: f64,
+    ritual: f64,
+    venom: [f64; 2],
+    asc: [f64; 2],
+    rune: f64,
+}
+impl Procs {
+    fn new(g: Gear, val: impl Fn(u32) -> f64) -> Self {
+        Self {
+            base: [
+                inverse_dr(g.crit - 0.07) * 4600.,
+                inverse_dr((1. + g.haste) / wild::haste_mul_r2() - 1.) * 4400.,
+                inverse_dr(g.mastery / 1.4 - 0.08) * 4600.,
+                inverse_dr(g.vers) * 5400.,
+            ],
+            rite: val(1297652),
+            ritual: val(1297382),
+            venom: [val(13079062), val(1307906)],
+            asc: [val(13175822), val(1317582)],
+            rune: val(1279612),
+        }
+    }
+}
+#[derive(Default)]
+struct Buffs {
+    next: [f64; 5],
+    rites: [f64; 4],
+    rituals: [f64; 4],
+    venom: f64,
+    asc: f64,
+    chosen: usize,
+    runes: [f64; 20],
+}
+impl Buffs {
+    fn ratings(&self, t: f64, p: &Procs) -> [f64; 4] {
+        let mut v = p.base;
+        for (i, x) in v.iter_mut().enumerate() {
+            *x += flag(self.rites[i] > t) * p.rite
+                + flag(self.rituals[i] > t) * p.ritual
+                + flag(self.venom > t) * p.venom[(i == 0) as usize]
+                + flag(self.asc > t) * p.asc[(i == self.chosen) as usize];
+        }
+        v[2] += p.rune * stacks(t, &self.runes);
+        v
+    }
+    fn update(&mut self, t: f64, p: &Procs, r: &mut Rng, mut g: Gear) -> Gear {
+        let rates = [2., 2., 3., rune_of_unleashed_fire_1279599::rate(), 3.];
+        if self.next[0] == 0. {
+            for (i, ppm) in rates.into_iter().enumerate() {
+                self.next[i] = wait_proc(r, ppm);
+            }
+        }
+        // Process overlapping procs chronologically so a later buff cannot
+        // change which rating was highest when Rite triggered.
+        while self.next.iter().any(|&v| v <= t) {
+            let i = (0..5)
+                .min_by(|&a, &b| self.next[a].total_cmp(&self.next[b]))
+                .unwrap();
+            let ppm = rates[i];
+            let at = self.next[i];
+            self.next[i] += wait_proc(r, ppm);
+            match i {
+                0 => self.venom = at + 12.,
+                1 => {
+                    self.asc = at + 12.;
+                    self.chosen = (r.unit() * 4.) as usize;
+                }
+                2 => self.rituals[(r.unit() * 4.) as usize] = at + 15.,
+                3 => add(
+                    &mut self.runes,
+                    at + rune_of_masterful_cunning_1279612::seconds(),
+                ),
+                _ => {
+                    self.rites[0] = 0.;
+                    let ratings = self.ratings(at, p);
+                    let selected = if r.roll(0.6) {
+                        (0..4)
+                            .max_by(|&a, &b| ratings[a].total_cmp(&ratings[b]))
+                            .unwrap()
+                    } else {
+                        (r.unit() * 4.) as usize
+                    };
+                    self.rites[selected] = at + 15.;
+                }
+            }
+        }
+        let [crit, haste, mastery, vers] = self.ratings(t, p);
+        g.crit = 0.07 + dr(crit / 4600.);
+        g.haste = (1. + dr(haste / 4400.)) * wild::haste_mul_r2() - 1.;
+        g.mastery = (0.08 + dr(mastery / 4600.)) * 1.4;
+        g.vers = dr(vers / 5400.);
+        g
+    }
+}
+
 struct Loadout {
+    procs: Option<Procs>,
     gear: Gear,
     tier: Tier,
     crit_mult: f64,
@@ -240,34 +365,18 @@ impl Loadout {
         let val = |id| e.get(&id).copied().unwrap_or(0.);
         let uptime = |ppm: f64, dur: f64| 1. - (-ppm * dur / 60.).exp();
         let u = uptime(3., 15.);
-        let venom_uptime = uptime(2. * RPPM_FACTOR, 12.);
-        // Ascendance chooses one positive and three negative ratings.
-        let random = val(1297382) * uptime(3. * RPPM_FACTOR / 4., 15.)
-            + (val(1317582) + 3. * val(13175822)) * venom_uptime / 4.;
-        let penalty = val(13079062) * venom_uptime;
+
         let hunt = val(1245054) * uptime(4., 15.);
-        let crit = hunt * 3. / 8.
-            + val(1251822) * uptime(2., 12.) * 6.5 / 12.
-            + val(1307906) * venom_uptime
-            + random;
-        let haste = val(1236728) * u + random + penalty;
-        let mastery = val(1236721) * u
-            + random
-            + penalty
-            + val(1279612)
-                * rune_of_unleashed_fire_1279599::rate()
-                * RPPM_FACTOR
-                * rune_of_masterful_cunning_1279612::seconds()
-                / 60.;
-        // 12.1 raid_random has five humanoids and three beasts/mechanical targets.
-        // Different Rite buffs can coexist. Only crit expires on every new proc.
-        let rite = |p| val(1297652) * uptime(3. * RPPM_FACTOR * p, 15.);
-        g.crit += (crit + val(1297652) * uptime(3. * RPPM_FACTOR, 15.) * 0.1) / 4600.;
-        g.haste += (haste + rite(0.7)) / 4400. * wild::haste_mul_r2();
-        g.mastery += (mastery + hunt * 5. / 8. + rite(0.1)) / 4600. * 1.4;
-        g.vers += (random + penalty + rite(0.1)) / 5400.;
+        g.crit += (hunt * 3. / 8. + val(1251822) * uptime(2., 12.) * 6.5 / 12.) / 4600.;
+        g.haste += val(1236728) * u / 4400. * wild::haste_mul_r2();
+        g.mastery += (val(1236721) * u + hunt * 5. / 8.) / 4600. * 1.4;
+        let procs = [1297652, 1297382, 1307906, 1317582, 1279612]
+            .iter()
+            .any(|id| val(*id) > 0.)
+            .then(|| Procs::new(g, val));
         g.ap += 1.05 * (val(1283697) * 0.8 * uptime(2., 20.));
         Self {
+            procs,
             gear: g,
             tier: Tier {
                 ramp: 1. + val(12648771) / 100.,
@@ -337,7 +446,13 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
     let mut wound_end = 0.;
     let mut swing_speed = speed_before;
 
+    let mut buffs = Buffs::default();
     while t < END {
+        let g = if let Some(p) = &load.procs {
+            buffs.update(t, p, r, g)
+        } else {
+            g
+        };
         if t >= s.over_end {
             s.over = 0.
         }
@@ -354,6 +469,15 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
                 add(&mut s.berserk, t + berserk::seconds());
             }
             row.hit(17, 0.);
+        }
+        // Dynamic haste samples all due stat changes before choosing the GCD.
+        // Keep the existing averaged rotation for builds without these effects.
+        if load.procs.is_some() {
+            for &when in &pending {
+                if when <= t {
+                    add(&mut s.frenzy, when + frenzy_335077::seconds());
+                }
+            }
         }
         let speed = s.speed(g, t);
         let gcd = hasted(GCD, speed).max(0.75);
@@ -471,7 +595,10 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
         swing_speed = swing;
         for when in &mut pending {
             if *when <= t {
-                add(&mut s.frenzy, *when + frenzy_335077::seconds());
+                if load.procs.is_none() {
+                    add(&mut s.frenzy, *when + frenzy_335077::seconds());
+                }
+
                 strike(&mut s, r, &mut row, *when, mh, phys, normal);
                 *when = INF;
             }
@@ -818,11 +945,54 @@ mod tests {
     #[test]
     fn mastery_rune_stacks_and_venom_penalizes_other_ratings() {
         let base = Gear::default();
-        let rune = Loadout::new(base, Effects::from([(1279612, 78.2)])).gear;
+        let load = Loadout::new(
+            base,
+            Effects::from([(1279612, 78.2), (1307906, 377.), (13079062, -62.)]),
+        );
+        let p = load.procs.as_ref().unwrap();
+        let mut b = Buffs {
+            next: [100.; 5],
+            ..Default::default()
+        };
+        b.runes[..2].fill(10.);
+        let rune = b.update(1., p, &mut Rng(1), base);
         assert!(rune.mastery > base.mastery + 78.2 * 1.4 / 4600.);
-        let penalty = Loadout::new(base, Effects::from([(1307906, 377.), (13079062, -62.)])).gear;
+        b.venom = 20.;
+        let penalty = b.update(11., p, &mut Rng(1), base);
         assert!(penalty.crit > base.crit && penalty.vers < base.vers);
         assert!(penalty.mastery < base.mastery && penalty.haste < base.haste);
+    }
+    #[test]
+    fn dr_round_trip_and_thresholds() {
+        for (x, y) in [
+            (0.23, 0.23),
+            (0.3, 0.3),
+            (0.4, 0.39),
+            (0.5, 0.47),
+            (0.6, 0.54),
+            (0.8, 0.66),
+            (1., 0.76),
+        ] {
+            assert!((dr(x) - y).abs() < 1e-10);
+            assert!((inverse_dr(y) - x).abs() < 1e-10);
+        }
+    }
+    #[test]
+    fn rite_uses_current_ratings_and_expires_crit() {
+        let base = Gear::default();
+        let mut p = Procs::new(base, |_| 0.);
+        p.base = [800., 900., 850., 300.];
+        p.rite = 141.;
+        p.rune = 78.;
+        let mut b = Buffs {
+            next: [100., 100., 100., 100., 1.],
+            ..Default::default()
+        };
+        b.runes[0] = 10.;
+        b.rites[0] = 9.;
+        b.update(1., &p, &mut Rng(1), base);
+        assert_eq!(b.rites, [0., 0., 16., 0.]);
+        assert_eq!(b.ratings(17., &p), p.base);
     }
     #[test]
     fn physical_item_damage_obeys_armor() {
