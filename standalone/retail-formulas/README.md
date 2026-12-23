@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Автоатаки, ярость и Rampage](RAGE.md) · [Адаптивная проверка пятёрки](../retail_search/README.md)
+
 [Гибридный поиск по 24 распределениям рейтингов](RATINGS.md)
 
 [Reckless Abandon и Bloodbath](ABANDON.md)
