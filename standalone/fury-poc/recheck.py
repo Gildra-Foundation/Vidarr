@@ -9,10 +9,14 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-from profiles import compile_profile, arguments
+from offline import load, resolve, arguments
 from trials import cases, opts
 
-sim, src, rust = sys.argv[1:]
+sim, src, rust, *flags = sys.argv[1:]
+if flags not in ([], ["--cached"]):
+    raise ValueError(flags)
+cache = load() if flags else None
+prefix = "cached" if flags else "linked"
 profiles = dict(cases())
 saved = json.loads(Path("inputs/stats.json").read_text())
 
@@ -21,11 +25,19 @@ def measure(pair):
     i, name = pair
     key = name + "-base"
     data = profiles[key]
-    build = compile_profile(sim, key, data)
+    if cache is None:
+        from profiles import compile_profile
+
+        build = compile_profile(sim, key, data)
+    else:
+        build = resolve(cache, data)
     tree, v, _ = build
     if v != saved[key]:
         raise ValueError(f"{name}: starting stats changed")
     sim_seed, rust_seed = 295710 + i, 1095710 + i
+    if flags:
+        sim_seed += 50000
+        rust_seed += 50000
     result = subprocess.check_output(
         [rust, "100000", str(rust_seed), *arguments(build)], text=True
     )
@@ -97,8 +109,8 @@ def measure(pair):
 
 with ThreadPoolExecutor(3) as pool:
     rows, details = zip(*pool.map(measure, enumerate(["Elkardia", "MID1", "MID2"])))
-Path("linked_actions.json").write_text(json.dumps(details, indent=2) + "\n")
-with Path("linked.csv").open("w", newline="") as f:
+Path(f"{prefix}_actions.json").write_text(json.dumps(details, indent=2) + "\n")
+with Path(f"{prefix}.csv").open("w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)

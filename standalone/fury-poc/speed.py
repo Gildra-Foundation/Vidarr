@@ -8,10 +8,15 @@ import tempfile
 import time
 from pathlib import Path
 
-from profiles import arguments, compile_profile
+from offline import arguments, load, resolve
 from trials import cases, opts
 
-sim, src, rust = sys.argv[1:]
+sim, src, rust, *flags = sys.argv[1:]
+if flags not in ([], ["--cached"]):
+    raise ValueError(flags)
+if not flags:
+    from profiles import compile_profile
+path = Path("cached_speed.json" if flags else "speed.json")
 profiles = dict(cases())
 samples = {}
 with tempfile.TemporaryDirectory() as folder:
@@ -22,7 +27,8 @@ with tempfile.TemporaryDirectory() as folder:
             key = name + "-base"
             data = profiles[key]
             start = time.perf_counter()
-            args = arguments(compile_profile(sim, key, data))
+            build = resolve(load(), data) if flags else compile_profile(sim, key, data)
+            args = arguments(build)
             prep = time.perf_counter() - start
             assert args == profile["inputs"]
             f = tmp / "base.simc"
@@ -60,4 +66,4 @@ with tempfile.TemporaryDirectory() as folder:
 for name, runs in samples.items():
     m = {k: statistics.median(r[k] for r in runs) for k in runs[0]}
     print(name, m, m["simc"] / m["rust"], m["simc"] / m["total"])
-Path("speed.json").write_text(json.dumps(samples, indent=2) + "\n")
+path.write_text(json.dumps(samples, indent=2) + "\n")
