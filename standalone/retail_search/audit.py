@@ -5,21 +5,26 @@ import json
 from .final import _run, Sample
 
 
-def audit(run, limits, seed):
+def audit(run, limits, seed, *, split=False):
+    if run.get("split", False) is not split:
+        raise ValueError("Unexpected split policy")
     batches = [b for r in run["rounds"] for b in r["batches"]]
     records = {b["seed"]: b for b in batches}
     if len(records) != len(batches):
         raise ValueError("Repeated seed")
 
     def lookup(key, n, s):
+        if s not in records:
+            raise ValueError("Missing seed")
         sample = records[s]
         if sample["key"] != key:
             raise ValueError("Wrong candidate")
         return sample
 
-    replay = _run(run["shortlist"], lookup, limits, seed, Sample)
+    replay = _run(run["shortlist"], lookup, limits, seed, Sample, split=split)
     # JSON object keys turn numeric IDs into strings.
     replay = json.loads(json.dumps(replay))
+    run = json.loads(json.dumps(run))
     if not 0 < run["seconds"] < float("inf"):
         raise ValueError("Invalid wall time")
     for field in replay:

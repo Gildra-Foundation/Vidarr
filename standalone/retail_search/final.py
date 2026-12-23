@@ -42,13 +42,31 @@ class Sample:
         return Sample(n, self.dps + gap * other.n / n, sqrt(m2 / (n * (n - 1))))
 
 
-def verify(shortlist, simulate, budgets, seed_base):
+def verify(shortlist, simulate, budgets, seed_base, *, split=False):
     """simulate(key, n, seed) must return the actual n, seed, dps and se."""
-    return _run(shortlist, simulate, budgets, seed_base, Sample.from_simc)
+    return _run(shortlist, simulate, budgets, seed_base, Sample.from_simc, split=split)
 
 
-def _run(shortlist, simulate, budgets, seed_base, decode):
+def _jobs(keys, active, n, seed, split):
+    """Divide each candidate's incremental budget equally across spare slots.
+
+    Keep five distinct seeds reserved per round, including after eliminations.
+    Avoid tiny processes, and preserve the original first seed for each key.
+    """
+    parts = min(5 // len(active), max(1, n // 500)) if split else 1
+    spare = iter(i for i in range(5) if i >= len(keys) or keys[i] not in active)
+    base, extra = divmod(n, parts)
+    return [
+        (k, seed + (keys.index(k) if j == 0 else next(spare)), base + int(j < extra))
+        for j in range(parts)
+        for k in active
+    ]
+
+
+def _run(shortlist, simulate, budgets, seed_base, decode, *, split=False):
     start = perf_counter()
+    if type(split) is not bool:
+        raise ValueError("Invalid split policy")
     keys = list(shortlist)
     if not 1 <= len(keys) <= 5 or len(set(keys)) != len(keys):
         raise ValueError("Expected one to five distinct finalists")
@@ -63,21 +81,24 @@ def _run(shortlist, simulate, budgets, seed_base, decode):
     totals = {}
     rounds = []
     previous = 0
-    with ThreadPoolExecutor(max_workers=len(keys)) as pool:
+    with ThreadPoolExecutor(max_workers=5 if split else len(keys)) as pool:
         for index, limit in enumerate(budgets):
             n = limit - previous
-            jobs = [(k, seed_base + 5 * index + keys.index(k)) for k in active]
+            jobs = _jobs(keys, active, n, seed_base + 5 * index, split)
 
             def collect(job):
-                k, seed = job
-                row = simulate(k, n, seed)
-                if row["n"] != n or row["seed"] != seed:
+                k, seed, count = job
+                row = simulate(k, count, seed)
+                if row["n"] != count or row["seed"] != seed:
                     raise ValueError("SimC count or seed mismatch")
                 return decode(row["n"], row["dps"], row["se"])
 
-            batches = dict(zip(active, pool.map(collect, jobs), strict=True))
-            for k, x in batches.items():
+            batches = []
+            for (k, seed, _), x in zip(jobs, pool.map(collect, jobs), strict=True):
+                batches.append(dict(key=k, seed=seed, **asdict(x)))
                 totals[k] = totals[k].merge(x) if k in totals else x
+            if any(totals[k].n != limit for k in active):
+                raise ValueError("Incomplete round")
             leader = max(active, key=lambda k: totals[k].dps)
             best = totals[leader]
             active = [
@@ -90,15 +111,14 @@ def _run(shortlist, simulate, budgets, seed_base, decode):
                     limit=limit,
                     leader=leader,
                     remaining=active,
-                    batches=[
-                        dict(key=k, seed=seed, **asdict(batches[k])) for k, seed in jobs
-                    ],
+                    batches=batches,
                 )
             )
             if len(active) == 1:
                 break
             previous = limit
     return dict(
+        **({"split": True} if split else {}),
         shortlist=keys,
         winner=leader,
         resolved=len(active) == 1,

@@ -35,3 +35,19 @@ class TestSearch(TestCase):
             with self.assertRaises(ValueError):
                 run(lambda _: rows, [1])
         self.assertEqual(run(None, [1, 2])["final"]["shortlist"], [2, 1])
+
+    def test_split_final_after_screen(self):
+        from .audit import audit
+
+        r = search(
+            [1, 2],
+            None,
+            simulate,
+            seed=100,
+            budgets=(1000,),
+            reference_n=20,
+            workers=2,
+            split=True,
+        )
+        self.assertEqual(len(r["final"]["rounds"][0]["batches"]), 4)
+        audit(r["final"], (1000,), 102, split=True)

@@ -10,7 +10,7 @@ class Unsupported(Exception):
     """Signal that the entire candidate set needs an external screen."""
 
 
-def search(keys, score, simulate, *, seed, budgets, reference_n, workers):
+def search(keys, score, simulate, *, seed, budgets, reference_n, workers, split=False):
     start = perf_counter()
     keys = list(keys)
     if not keys or len(set(keys)) != len(keys):
@@ -43,12 +43,12 @@ def search(keys, score, simulate, *, seed, budgets, reference_n, workers):
         ):
             raise ValueError("Invalid candidate estimate")
     shortlist = sorted(keys, key=lambda k: -scores[k]["dps"])[:5]
-    split = perf_counter()
-    final = verify(shortlist, simulate, budgets, seed + len(keys))
+    screen_end = perf_counter()
+    final = verify(shortlist, simulate, budgets, seed + len(keys), split=split)
     return dict(
         method=method,
         scores=scores,
-        screen_seconds=split - start,
+        screen_seconds=screen_end - start,
         final=final,
         total_seconds=perf_counter() - start,
     )

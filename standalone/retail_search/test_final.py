@@ -90,3 +90,43 @@ class TestFinal(TestCase):
         run["rounds"][1]["batches"][0]["seed"] = 1
         with self.assertRaises(ValueError):
             audit(run, (10, 100), 1)
+
+    def test_split_preserves_budgets_and_replays_odd_samples(self):
+        from retail_search.audit import audit
+
+        def sample(k, n, s):
+            return row(n, s, 100 if k in "bd" else 10)
+
+        limits = (500, 2001, 10000)
+        run = verify("abcde", sample, limits, 1, split=True)
+        self.assertEqual([len(r["batches"]) for r in run["rounds"]], [5, 4, 4])
+        self.assertEqual(
+            [b["n"] for b in run["rounds"][1]["batches"]], [751, 751, 750, 750]
+        )
+        self.assertEqual(run["remaining"], ["b", "d"])
+        self.assertEqual(run["fights"], 21500)
+        self.assertEqual(run["scores"]["b"]["n"], 10000)
+        self.assertEqual(run["z"], verify("abcde", sample, limits, 1)["z"])
+        audit(run, limits, 1, split=True)
+        with self.assertRaises(ValueError):
+            audit(run, limits, 1)
+        run["rounds"][2]["batches"][3]["n"] -= 1
+        with self.assertRaises(ValueError):
+            audit(run, limits, 1, split=True)
+
+    def test_split_seed_range_and_failure(self):
+        for size in range(1, 6):
+            run = verify(
+                range(size), lambda k, n, s: row(n, s), (501, 2501), 10, split=True
+            )
+            seeds = [b["seed"] for r in run["rounds"] for b in r["batches"]]
+            self.assertEqual(len(seeds), len(set(seeds)))
+            self.assertTrue(all(10 <= s < 20 for s in seeds))
+        with self.assertRaises(ValueError):
+            verify(
+                "ab",
+                lambda k, n, s: row(n, s if s != 13 else 12),
+                (2000,),
+                10,
+                split=True,
+            )
