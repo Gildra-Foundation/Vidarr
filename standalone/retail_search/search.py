@@ -1,0 +1,54 @@
+"""Shared ranking boundary. Numerical models never receive reference results."""
+
+from concurrent.futures import ThreadPoolExecutor
+from math import isfinite
+from time import perf_counter
+from .final import verify
+
+
+class Unsupported(Exception):
+    """Signal that the entire candidate set needs an external screen."""
+
+
+def search(keys, score, simulate, *, seed, budgets, reference_n, workers):
+    start = perf_counter()
+    keys = list(keys)
+    if not keys or len(set(keys)) != len(keys):
+        raise ValueError("Invalid candidate set")
+    try:
+        if score is None:
+            raise Unsupported("reference requested")
+        rows = score(keys)
+        method = "model"
+    except Unsupported:
+        method = "reference"
+
+        def collect(pair):
+            i, k = pair
+            row = simulate(k, reference_n, seed + i)
+            if row["n"] != reference_n or row["seed"] != seed + i:
+                raise ValueError("Reference sample mismatch")
+            return row
+
+        with ThreadPoolExecutor(workers) as pool:
+            rows = list(pool.map(collect, enumerate(keys)))
+    scores = dict(zip(keys, rows, strict=True))
+    for row in scores.values():
+        if not (
+            isfinite(row["dps"])
+            and row["dps"] > 0
+            and isfinite(row["se"])
+            and row["se"] >= 0
+            and row["n"] >= 2
+        ):
+            raise ValueError("Invalid candidate estimate")
+    shortlist = sorted(keys, key=lambda k: -scores[k]["dps"])[:5]
+    split = perf_counter()
+    final = verify(shortlist, simulate, budgets, seed + len(keys))
+    return dict(
+        method=method,
+        scores=scores,
+        screen_seconds=split - start,
+        final=final,
+        total_seconds=perf_counter() - start,
+    )

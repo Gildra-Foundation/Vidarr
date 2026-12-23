@@ -1,0 +1,37 @@
+from unittest import TestCase
+from .search import search, Unsupported
+
+
+def simulate(k, n, seed):
+    return dict(dps=100 + k, se=1, n=n, seed=seed)
+
+
+def run(score, keys=range(8)):
+    return search(
+        keys, score, simulate, seed=100, budgets=(100,), reference_n=20, workers=2
+    )
+
+
+class TestSearch(TestCase):
+    def test_shortlist(self):
+        r = run(lambda ks: [dict(dps=100 - k, se=0, n=100) for k in ks])
+        self.assertEqual(r["final"]["shortlist"], list(range(5)))
+        self.assertEqual(r["final"]["winner"], 4)
+        self.assertFalse(r["final"]["resolved"])
+
+    def test_fallback(self):
+        def bad(keys):
+            raise Unsupported()
+
+        for score in [None, bad]:
+            r = run(score)
+            self.assertEqual(r["method"], "reference")
+            self.assertEqual(r["final"]["winner"], 7)
+            self.assertEqual(len(r["scores"]), 8)
+            self.assertEqual(r["final"]["rounds"][0]["batches"][0]["seed"], 108)
+
+    def test_incomplete_or_invalid_screen(self):
+        for rows in [[], [dict(dps=float("nan"), n=10, se=0)]]:
+            with self.assertRaises(ValueError):
+                run(lambda _: rows, [1])
+        self.assertEqual(run(None, [1, 2])["final"]["shortlist"], [2, 1])
