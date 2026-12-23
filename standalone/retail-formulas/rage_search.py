@@ -12,6 +12,7 @@ import tempfile
 from charge_reference import ENTRIES, talents
 from execute_reference import EXECUTE, build, priorities
 from prepare_weapons import WEAPONS
+from storm_reference import actions as storm_actions, HERO
 from rating_search import NAMES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -64,7 +65,30 @@ EXECUTE_GRID = Grid(
     tuple(ENTRIES) + tuple(EXECUTE),
     True,
 )
-GRIDS = {(): BASE_GRID, ("charges",): CHARGE_GRID, ("execute",): EXECUTE_GRID}
+STORM_GRID = Grid(
+    "storm_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [
+            (30, 250, 430, 590),
+            (70, 190, 480, 560),
+            (110, 220, 420, 550),
+            (150, 200, 450, 500),
+        ]
+        for ratings in permutations(group)
+    ),
+    986708,
+    500000,
+    EXECUTE_GRID.entries + (136735, 112284, 112198, *HERO),
+    True,
+)
+GRIDS = {
+    (): BASE_GRID,
+    ("charges",): CHARGE_GRID,
+    ("execute",): EXECUTE_GRID,
+    ("storm",): STORM_GRID,
+}
 
 
 def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
@@ -107,7 +131,9 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
 def simulate(sim, i, n, seed, grid=BASE_GRID):
     main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
-    if grid.execute:
+    if grid is STORM_GRID:
+        args.extend(storm_actions(3))
+    elif grid.execute:
         mask = sum(1 << list((*ENTRIES, *EXECUTE)).index(key) for key in grid.entries)
         args.extend([build(mask), *priorities(True, True)])
     elif grid.entries:
@@ -143,6 +169,10 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         s["name"] == "execute" and s["num_executes"]["mean"] > 0 for s in p["stats"]
     ):
         raise ValueError("Missing Execute in reference")
+    if grid is STORM_GRID:
+        used = {s["name"] for s in p["stats"] if s["num_executes"]["mean"] > 0}
+        if not {"slayers_strike", "odyns_fury", "bladestorm", "storm_bolt"} <= used:
+            raise ValueError(f"Missing Slayer actions: {used}")
     d = p["collected_data"]["dps"]
     return dict(
         n=d["count"],
