@@ -28,6 +28,11 @@ def catalog():
     return manifest, spells, talents, book
 
 
+def passive_scale(s, e):
+    # sc_warrior.cpp:7893-7898, register_passive_effect_override after rank scaling.
+    return 0.1 if s["id"] == 383852 and e["index"] in (1, 2) else 1.0
+
+
 def classify(s, e):
     kind, aura = e["type"], e["aura"]
     if s["meta"].get("mastery") and e.get("sp"):
@@ -110,7 +115,7 @@ def emit(out):
             resource = e.get("resource", "")
             scale = divisor(manifest, e) if op == "Resource" else 1.0
             line(
-                f'Effect{{index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{scale},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
+                f'Effect{{passive_scale:{passive_scale(s,e)},index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{scale},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
             )
         line("]},")
     line("];\npub static TALENTS: &[Talent] = &[")

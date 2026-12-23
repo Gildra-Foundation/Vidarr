@@ -22,6 +22,7 @@ pub enum Op {
     Unresolved,
 }
 pub struct Effect {
+    pub passive_scale: f64,
     pub index: u16,
     pub id: u32,
     pub op: Op,
@@ -126,7 +127,7 @@ impl Bound {
             // Only the mastery-dependent contribution, before class-specific rules.
             Mastery => e.sp * s.mastery_points / 100.,
             Resource => self.base / e.divisor,
-            Multiplier => 1. + self.base / 100.,
+            Multiplier => 1. + self.base * e.passive_scale / 100.,
             Seconds => self.base / 1000.,
             Fraction | HealthFraction | ResourceFraction | WeaponFraction | CritChance | Leech => {
                 self.base / 100.
@@ -148,7 +149,7 @@ impl Bound {
             "Spell Direct Amount (0)"
         };
         (e.op == Op::Multiplier && e.title.ends_with(suffix) && e.targets.contains(&target.id))
-            .then(|| 1. + self.base / 100.)
+            .then(|| 1. + self.base * e.passive_scale / 100.)
     }
 }
 pub struct Selected {

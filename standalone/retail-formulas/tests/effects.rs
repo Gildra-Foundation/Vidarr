@@ -174,3 +174,18 @@ fn fury_conditions() {
     assert_eq!(f.extension_seconds(true, false), 1.);
     assert_eq!(f.extension_seconds(true, true), 2.);
 }
+#[test]
+fn spite_override_applies_after_rank_curve() {
+    for rank in [1, 2] {
+        let expected = 1. + 0.025 * f64::from(rank);
+        let b = select(72, &[(112266, rank)]).unwrap();
+        for m in b[0].effects() {
+            assert_eq!(m.raw(), 25. * f64::from(rank));
+            check(m, Op::Multiplier, expected);
+            assert_eq!(
+                m.amount_factor(spell(23881).unwrap(), false),
+                (m.effect.index == 1).then_some(expected)
+            );
+        }
+    }
+}

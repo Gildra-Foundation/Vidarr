@@ -2,7 +2,7 @@
 
 import csv
 from collections import Counter
-from compile import catalog, classify, divisor
+from compile import catalog, classify, divisor, passive_scale
 
 
 def formula(s, e, v, m):
@@ -22,6 +22,7 @@ def formula(s, e, v, m):
     elif op == "Flat":
         expr = str(v)
     elif op == "Multiplier":
+        v *= passive_scale(s, e)
         expr = f"1+({v})/100"
     elif op == "Seconds":
         expr = f"{v}/1000"

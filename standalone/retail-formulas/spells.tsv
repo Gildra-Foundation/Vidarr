@@ -2257,7 +2257,7 @@ Spell	Name	Status	Effects
 383811	Fevered Incantation	raw	#1 Unresolved(raw(0.0))
 383843	Crusader's Resolve	raw	#1 Unresolved(raw(10.0))
 383848	Frenzied Enrage	raw	#1 Unresolved(raw(0.0))
-383852	Spite	numeric	#1 Multiplier(1+(25.0)/100) | #2 Multiplier(1+(25.0)/100)
+383852	Spite	numeric	#1 Multiplier(1+(2.5)/100) | #2 Multiplier(1+(2.5)/100)
 383854	Improved Raging Blow	numeric	#1 Flat(1.0)
 383873	Hack and Slash	mixed	#1 Multiplier(1+(20.0)/100) | #2 Unresolved(raw(1.0))
 383874	Hyperthermia	numeric	#1 Multiplier(1+(-100.0)/100) | #2 Flat(100.0)
