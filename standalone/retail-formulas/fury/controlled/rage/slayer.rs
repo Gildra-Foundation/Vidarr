@@ -4,13 +4,14 @@ use super::{spell, CombatStats, Ms, Part};
 use crate::fury::Fury;
 use retail_combat::{
     prd::{Attempts, LinearProc},
+    stacks::{StackRule, TimedStacks},
     trials::Stream,
 };
 
 pub(super) struct Plan {
     strike: Part,
     proc: LinearProc,
-    lifetime: Ms,
+    executioner: StackRule,
     execution_bonus: f64,
     reduction: Ms,
     per_stack: u16,
@@ -31,9 +32,6 @@ impl Plan {
         let proc = spell(444767).unwrap();
         let execution = spell(445584).unwrap();
         let debuff = spell(445836).unwrap();
-        if execution.max_stacks != Some(5) {
-            return Err(crate::Error::Entry);
-        }
         Ok(Some(Self {
             strike: Part::direct(445579, false, stats, direct),
             proc: LinearProc::new(
@@ -41,7 +39,11 @@ impl Plan {
                 proc.timing.internal_ms.unwrap(),
             )
             .map_err(|_| crate::Error::Entry)?,
-            lifetime: super::super::duration(execution.id),
+            executioner: StackRule::new(
+                execution.max_stacks.ok_or(crate::Error::Entry)?,
+                super::super::duration(execution.id),
+            )
+            .map_err(|_| crate::Error::Entry)?,
             execution_bonus: execution.effects[0].value / 100.,
             reduction: (1000. * build.raw(117417, 1)) as Ms,
             per_stack: build.raw(117417, 2) as u16,
@@ -55,19 +57,23 @@ impl Plan {
 #[derive(Default)]
 pub(super) struct State {
     attempts: Attempts,
-    // Activation times, with independent expiration per stack.
-    starts: [Option<Ms>; 5],
+    executioner: Option<TimedStacks>,
     debuff: u16,
     until: Ms,
 }
 
 impl State {
-    fn stacks(&self, plan: &Plan, now: Ms) -> u16 {
-        self.starts
-            .iter()
-            .flatten()
-            .filter(|&&start| start <= now && now < start + plan.lifetime)
-            .count() as u16
+    pub fn advance(&mut self, time: Ms) -> Result<(), retail_combat::Error> {
+        if let Some(stacks) = &mut self.executioner {
+            stacks.advance(time)?;
+        }
+        Ok(())
+    }
+    pub fn uptime(&self) -> Ms {
+        self.executioner.as_ref().map_or(0, TimedStacks::uptime)
+    }
+    fn stacks(&self) -> u16 {
+        self.executioner.as_ref().map_or(0, TimedStacks::active)
     }
     pub fn target(&self, plan: &Plan, now: Ms) -> f64 {
         if now < self.until {
@@ -76,11 +82,11 @@ impl State {
             1.
         }
     }
-    pub fn execute_factor(&self, plan: &Plan, now: Ms) -> f64 {
-        1. + plan.execution_bonus * f64::from(self.stacks(plan, now))
+    pub fn execute_factor(&self, plan: &Plan) -> f64 {
+        1. + plan.execution_bonus * f64::from(self.stacks())
     }
     pub fn on_sudden_execute(&mut self, plan: &Plan, now: Ms, ready: &mut Ms) {
-        let stacks = self.stacks(plan, now);
+        let stacks = self.stacks();
         if stacks == 0 || plan.per_stack == 0 {
             return;
         }
@@ -91,18 +97,19 @@ impl State {
         self.debuff = (self.debuff + plan.per_stack * stacks).min(plan.debuff_cap);
         self.until = now + plan.debuff_duration;
     }
-    pub fn attempt(&mut self, plan: &Plan, now: Ms, rng: &mut Stream) -> Option<f64> {
+    pub fn attempt(
+        &mut self,
+        plan: &Plan,
+        now: Ms,
+        rng: &mut Stream,
+    ) -> Result<Option<f64>, retail_combat::Error> {
         if !self.attempts.attempt(&plan.proc, now, |x| rng.roll(x)) {
-            return None;
+            return Ok(None);
         }
         let start = now + rng.delay(30, 5, 0, 100);
-        if let Some(slot) = self
-            .starts
-            .iter_mut()
-            .find(|t| t.is_none_or(|t| t + plan.lifetime <= start))
-        {
-            *slot = Some(start);
-        }
-        Some(plan.strike.base)
+        self.executioner
+            .get_or_insert_with(|| plan.executioner.start())
+            .schedule(start)?;
+        Ok(Some(plan.strike.base))
     }
 }

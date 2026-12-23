@@ -50,12 +50,14 @@ fn storm_control() {
         }
         let (fight, model) = support::slayer(&row, &extra);
         let mut log = Log::default();
+        let mut executioner = 0;
         let mut rage = 0.;
         let trials = 10000;
         for i in 0..trials {
             log.last = None;
             let mut a = model.start(985607, i);
             fight.run(&mut a, &mut log).unwrap();
+            executioner += a.executioner_ms();
             rage += a.gained;
             assert!((a.gained - a.rage - 80. * a.rampages as f64 - a.execute.spent).abs() < 1e-7);
         }
@@ -76,14 +78,16 @@ fn storm_control() {
         let dt = log.hits[0] as f64 / n - row[33];
         let db = log.hits[2] as f64 / n - row[35];
         let ds = log.hits[3] as f64 / n - row[37];
+        let du = executioner as f64 / 10. / row[1] / n - row[38];
         let dr = rage / n - row[7];
-        println!("{hero} {}s +{} DPS {dps:.3} {error:+.4}% parts {parts:.3?} casts {dc:.4} ticks {dt:.4} bolts {db:.4} strikes {ds:.4} rage {dr:.3}",row[1],row[2]);
+        println!("{hero} {}s +{} DPS {dps:.3} {error:+.4}% parts {parts:.3?} casts {dc:.4} ticks {dt:.4} bolts {db:.4} strikes {ds:.4} uptime {du:.4} rage {dr:.3}",row[1],row[2]);
         if error.abs() > 0.5
             || parts.iter().any(|e| e.abs() > 1.)
             || dc.abs() > 0.01
             || dt.abs() > 0.05
             || db.abs() > 0.01
             || ds.abs() > 0.15
+            || du.abs() > 0.5
             || dr.abs() > 10.
         {
             failures.push((hero, row[1], row[2]));

@@ -407,6 +407,9 @@ fn observe_expiry(r: &mut Rotation<'_>, rng: &mut Stream) -> Ms {
 }
 
 impl Fighter<'_> {
+    pub fn executioner_ms(&self) -> Ms {
+        self.slayer.uptime()
+    }
     fn gain(&mut self, amount: f64) {
         let actual = amount.min(100. - self.rage);
         self.gained += actual;
@@ -656,7 +659,7 @@ impl Actor for Fighter<'_> {
                 let execution_bonus = p
                     .slayer
                     .as_ref()
-                    .map_or(1., |plan| self.slayer.execute_factor(plan, now));
+                    .map_or(1., |plan| self.slayer.execute_factor(plan));
                 for hand in &exec.hands {
                     emit(
                         hand.id,
@@ -682,7 +685,7 @@ impl Actor for Fighter<'_> {
                 _ => usize::from(executing),
             };
             for _ in 0..eligible {
-                if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng) {
+                if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng)? {
                     emit(445579, base * damage_factor(empowered))?;
                 }
             }
@@ -752,7 +755,7 @@ impl Actor for Fighter<'_> {
                     (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
                 if i == 3 {
                     if let Some(plan) = &p.slayer {
-                        if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng) {
+                        if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng)? {
                             out.emit(Event {
                                 source: 0,
                                 target,
@@ -790,7 +793,9 @@ impl Actor for Fighter<'_> {
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
         let event = self.rotation.finish(now, w, self.storm.next(next))?;
-        self.execute.finish(now, event.unwrap_or(w.end).min(w.end));
+        let until = event.unwrap_or(w.end).min(w.end);
+        self.execute.finish(now, until);
+        self.slayer.advance(until)?;
         self.hack_ms += self
             .hack_until
             .min(event.unwrap_or(w.end))

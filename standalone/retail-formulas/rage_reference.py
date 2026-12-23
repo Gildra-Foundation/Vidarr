@@ -131,7 +131,7 @@ def reference(case, *, extra=(), seed_offset=0):
             bolts=bolt["num_executes"]["mean"] if bolt else 0,
             slayer=damage("slayers_strike") if slayer else 0,
             slayer_hits=slayer["num_executes"]["mean"] if slayer else 0,
-            executioner=buffs.get("executioner",0),
+            executioner=buffs.get("executioner", 0),
         )
     return result
 
