@@ -56,3 +56,49 @@ fn same_trials_on_one_and_many_workers() {
     assert_ne!(x[0], x[1]);
     assert!(x.iter().all(|v| v[0] >= 10 && v[0] <= 1800));
 }
+
+/// Sample mean and standard error, accumulated in trajectory order.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Estimate {
+    pub mean: f64,
+    pub se: f64,
+    pub count: u64,
+}
+pub fn estimate(
+    count: u64,
+    mut trial: impl FnMut(u64) -> Result<f64, crate::Error>,
+) -> Result<Estimate, crate::Error> {
+    if count < 2 {
+        return Err(crate::Error::TrialCount);
+    }
+    let (mut mean, mut m2) = (0., 0.);
+    for i in 0..count {
+        let value = trial(i)?;
+        if !value.is_finite() {
+            return Err(crate::Error::InvalidAmount);
+        }
+        let delta = value - mean;
+        mean += delta / ((i + 1) as f64);
+        m2 += delta * (value - mean);
+    }
+    let se = (m2 / ((count - 1) as f64) / count as f64).sqrt();
+    if !se.is_finite() {
+        return Err(crate::Error::InvalidAmount);
+    }
+    Ok(Estimate { mean, se, count })
+}
+#[test]
+fn estimate_rejects_bad_trials_and_uses_sample_variance() {
+    let x = estimate(3, |i| Ok(10. + 3. * i as f64)).unwrap();
+    assert_eq!(x.mean, 13.);
+    assert_eq!(x.se, 3f64.sqrt());
+    assert_eq!(estimate(1, |_| Ok(0.)), Err(crate::Error::TrialCount));
+    assert_eq!(
+        estimate(2, |_| Ok(f64::NAN)),
+        Err(crate::Error::InvalidAmount)
+    );
+    assert_eq!(
+        estimate(3, |_| Err(crate::Error::Unsupported)),
+        Err(crate::Error::Unsupported)
+    );
+}
