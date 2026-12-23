@@ -7,6 +7,7 @@ from statistics import mean
 from rage_search import BASE_GRID, DEMISE_GRID, GRIDS, STORM_GRID, TRIALS, predict
 import sys
 from retail_search.audit import audit
+from retail_search.quality import measure
 
 
 def report(data, grid=BASE_GRID):
@@ -84,6 +85,12 @@ def report(data, grid=BASE_GRID):
     )
     hybrid = data["hybrid"]
     full = data["full"]
+
+    # JSON object keys are strings while shortlist IDs are numbers.
+    def numeric(run):
+        return dict(run, scores={int(k): v for k, v in run["scores"].items()})
+
+    print(measure(numeric(hybrid), numeric(full), 0))
     top = hybrid["final"]["shortlist"]
     exhaustive = full["final"]["shortlist"]
     print(
