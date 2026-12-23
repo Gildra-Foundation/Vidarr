@@ -8,12 +8,14 @@ from charge_reference import talents
 from rage_reference import reference
 
 
-def priorities():
+def priorities(spin=False):
     names = {
         line.split("=/")[1]
         for line in Path("tests/rage.simc").read_text().splitlines()
         if line.startswith("actions+=/")
     }
+    if spin:
+        names.add("whirlwind")
     result = ["actions=auto_attack", "actions+=/run_action_list,name=slayer"]
     with open("apl.tsv") as src:
         for row in csv.DictReader(src, delimiter="\t"):
@@ -28,21 +30,24 @@ def priorities():
 
 
 def evaluate(case):
-    mask, rating = case
+    mask, rating, spin = case
     return dict(
         mask=mask,
         **reference(
             (180, rating),
-            extra=[talents(mask), *priorities()],
-            seed_offset=32000 + mask * 1000,
+            extra=[talents(mask), *priorities(spin)],
+            seed_offset=32000 + mask * 1000 + 10000 * spin,
         ),
     )
 
 
 if __name__ == "__main__":
+    spin = {(): False, ("whirlwind",): True}[tuple(sys.argv[2:])]
     with ThreadPoolExecutor(3) as pool:
         rows = list(
-            pool.map(evaluate, [(mask, r) for mask in [0, 1, 7] for r in [0, 550]])
+            pool.map(
+                evaluate, [(mask, r, spin) for mask in [0, 1, 7] for r in [0, 550]]
+            )
         )
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), lineterminator="\n")
     writer.writeheader()

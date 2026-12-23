@@ -82,6 +82,16 @@ def reference(case, *, extra=(), seed_offset=0):
             crushing=by_name["crushing_blow"]["num_executes"]["mean"],
             hack=buffs.get("hack_and_slash", 0),
         )
+    if "whirlwind" in by_name:
+        result.update(
+            whirlwind=damage(
+                "whirlwind_mh_first",
+                "whirlwind_oh_first",
+                "whirlwind_mh_others",
+                "whirlwind_oh_others",
+            ),
+            spins=by_name["whirlwind"]["num_executes"]["mean"],
+        )
     return result
 
 
