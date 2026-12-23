@@ -26,7 +26,7 @@
 
 ```sh
 python3 rage_report.py
-python3 prepare_weapons.py "$SIMC"
+python3 prepare_weapons.py "$SIMC" | cmp - tests/weapons.json
 cargo build --offline --release --example rage_search
 python3 rage_search.py "$SIMC"
 python3 rage_report.py
