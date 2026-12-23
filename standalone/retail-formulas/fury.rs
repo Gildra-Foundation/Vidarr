@@ -75,3 +75,79 @@ fn raw(id: u32, index: u16) -> f64 {
         .unwrap()
         .raw()
 }
+
+/// Pre-crit, pre-armor terms for a controlled weapon-only build.
+/// Other talents, items, versatility and encounter debuffs are outside this model.
+pub struct StrikePlan {
+    damage: [[f64; 2]; 6],
+}
+
+impl StrikePlan {
+    pub const IDS: [u32; 6] = [23881, 335096, 96103, 85384, 335098, 335100];
+
+    pub fn prepare(
+        main_ap: f64,
+        off_ap: f64,
+        mastery_points: f64,
+        spite: u8,
+        cruelty: u8,
+    ) -> Result<Self, Error> {
+        use crate::{Op, Stats, Value};
+        let ranks = [(112266, spite), (112299, cruelty)];
+        let entries: Vec<_> = ranks.into_iter().filter(|x| x.1 > 0).collect();
+        let fury = Fury::new(&entries)?;
+        let stats = Stats {
+            effective_ap: main_ap,
+            mastery_points,
+            ..Stats::default()
+        };
+        let Value::Number(Op::Mastery, mastery) = spell(76856)
+            .unwrap()
+            .effects()
+            .next()
+            .unwrap()
+            .evaluate(stats)?
+        else {
+            unreachable!()
+        };
+        let mut damage = [[0.; 2]; 6];
+        for (row, id) in damage.iter_mut().zip(Self::IDS) {
+            let hit = spell(id).unwrap();
+            let off = matches!(id, 85384 | 335100);
+            let power = if off { off_ap } else { main_ap };
+            let Value::Number(Op::Damage, base) =
+                hit.effects().next().unwrap().evaluate(Stats {
+                    effective_ap: power,
+                    ..stats
+                })?
+            else {
+                unreachable!()
+            };
+            let class = spell(137050)
+                .unwrap()
+                .effects()
+                .next()
+                .unwrap()
+                .amount_factor(hit, false)
+                .expect("Fury direct aura");
+            let bonus = fury.entry(112266).map_or(1., |t| {
+                t.effects()
+                    .next()
+                    .unwrap()
+                    .amount_factor(hit, false)
+                    .expect("Spite direct aura")
+            });
+            row[0] = base * class * bonus * if off { 0.5 } else { 1. };
+            row[1] = row[0] * fury.cruelty(true) * (1. + mastery);
+            if row.iter().any(|d| !d.is_finite()) {
+                return Err(Error::Overflow);
+            }
+        }
+        Ok(Self { damage })
+    }
+
+    pub fn direct(&self, spell: u32, enraged: bool) -> Option<f64> {
+        let row = Self::IDS.iter().position(|&id| id == spell)?;
+        Some(self.damage[row][enraged as usize])
+    }
+}
