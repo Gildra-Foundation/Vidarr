@@ -53,6 +53,8 @@ pub struct Charges {
 pub struct Timing {
     pub duration: Option<Lifetime>,
     pub cooldown_ms: Option<u64>,
+    pub category_ms: Option<u64>,
+    pub internal_ms: Option<u64>,
     pub gcd_ms: Option<u64>,
     pub charges: Option<Charges>,
 }
@@ -69,6 +71,8 @@ pub enum Cost {
     BaseManaFraction(f64),
 }
 pub struct Spell {
+    /// Unmodified DBC field. Some passive triggers use 101 percent.
+    pub proc_percent: Option<u16>,
     pub cost: Cost,
     pub timing: Timing,
     pub id: u32,

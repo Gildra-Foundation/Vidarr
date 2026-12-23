@@ -256,3 +256,14 @@ fn rampage_cost_and_delayed_hit_order() {
         .any(|s| matches!(s.cost,Cost::BaseManaFraction(x) if x>0.)));
     assert!(SPELLS.iter().any(|s| matches!(s.cost, Cost::Complex)));
 }
+
+#[test]
+fn separate_proc_and_category_timers() {
+    let proc = spell(383877).unwrap();
+    assert_eq!(proc.proc_percent, Some(75));
+    assert_eq!(proc.timing.internal_ms, Some(500));
+    assert_eq!(proc.timing.cooldown_ms, None);
+    assert_eq!(proc.timing.category_ms, None);
+    assert_eq!(spell(383873).unwrap().proc_percent, Some(101));
+    assert_eq!(spell(17).unwrap().timing.category_ms, Some(7500));
+}

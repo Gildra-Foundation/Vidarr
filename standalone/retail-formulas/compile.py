@@ -103,6 +103,14 @@ def divisor(manifest, e):
     return manifest["divisors"][aliases.get(resource, resource)]
 
 
+def chance(meta):
+    if "Proc Chance" not in meta:
+        return "None"
+    (text,) = meta["Proc Chance"]
+    percent = int(re.fullmatch(r"(\d+)%", text)[1])
+    return f"Some({percent})"
+
+
 def timing(meta):
     def ms(seconds):
         value = Decimal(seconds) * 1000
@@ -128,7 +136,7 @@ def timing(meta):
             r"(\d+) \(([0-9.]+) seconds cooldown\)", text
         ).groups()
         charges = f"Some(Charges{{count:{count},recharge_ms:{ms(cooldown)}}})"
-    return f'Timing{{duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},charges:{charges}}}'
+    return f'Timing{{duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},internal_ms:{field("Internal Cooldown")},category_ms:{field("Category Cooldown")},charges:{charges}}}'
 
 
 def cost(meta):
@@ -166,7 +174,7 @@ def emit(out):
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
         line(
-            f'Spell{{id:{i},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
+            f'Spell{{id:{i},proc_percent:{chance(s["meta"])},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
         )
         for e in s["effects"]:
             op = classify(s, e)
