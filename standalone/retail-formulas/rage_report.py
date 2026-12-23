@@ -76,7 +76,37 @@ def report(data, grid=BASE_GRID):
         "same hand",
         sum((a[i + hands] - a[i]) * (b[i + hands] - b[i]) > 0 for i in pairs),
     )
-    print("speedup", data["full"]["total_seconds"] / data["hybrid"]["total_seconds"])
+    hybrid = data["hybrid"]
+    full = data["full"]
+    top = hybrid["final"]["shortlist"]
+    exhaustive = full["final"]["shortlist"]
+    print(
+        "shortlist overlap",
+        len(set(top).intersection(exhaustive)),
+        "same order",
+        top == exhaustive,
+    )
+    print(
+        "all remaining reference leaders retained",
+        set(full["final"]["remaining"]).issubset(top),
+    )
+    errors = [abs(x / y - 1) * 100 for x, y in zip(a, b)]
+    worst = max(range(len(errors)), key=errors.__getitem__)
+    print("DPS above 0.5%", sum(e > 0.5 for e in errors), "worst ID", worst)
+    for name, run, elapsed in [
+        ("adaptive", hybrid["final"], hybrid["total_seconds"]),
+        ("fixed", data["fixed"], hybrid["screen_seconds"] + data["fixed"]["seconds"]),
+    ]:
+        resolved = run["resolved"] and full["final"]["resolved"]
+        print(
+            name,
+            "seconds",
+            elapsed,
+            "ratio",
+            full["total_seconds"] / elapsed,
+            "confirmed match",
+            run["winner"] == full["final"]["winner"] if resolved else "unresolved",
+        )
 
 
 if __name__ == "__main__":
