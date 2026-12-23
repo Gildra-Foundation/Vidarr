@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[Гибридный поиск по 24 распределениям рейтингов](RATINGS.md)
+
 [Reckless Abandon и Bloodbath](ABANDON.md)
 
 [Первый контроль DPS Fury на общей шкале времени](CONTROLLED.md) · [цель и критерии](../../docs/gildra-engine/retail-goal.md)
