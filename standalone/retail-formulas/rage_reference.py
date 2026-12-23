@@ -92,6 +92,17 @@ def reference(case, *, extra=(), seed_offset=0):
             ),
             spins=by_name["whirlwind"]["num_executes"]["mean"],
         )
+    if "execute" in by_name:
+        sd = next((b for b in p["buffs"] if b["name"] == "sudden_death"), {})
+        result.update(
+            execute_mh=damage("execute_mainhand"),
+            execute_oh=damage("execute_offhand"),
+            executes=by_name["execute"]["num_executes"]["mean"],
+            spent=p["collected_data"]["resource_lost"]["rage"]["mean"]
+            - 80 * result["rampages"],
+            sudden=sd.get("uptime", 0),
+            procs=sd.get("start_count", 0) + sd.get("refresh_count", 0),
+        )
     return result
 
 
