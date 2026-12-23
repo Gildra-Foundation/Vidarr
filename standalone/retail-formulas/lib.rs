@@ -17,6 +17,8 @@ pub enum Op {
     Flat,
     CritChance,
     Leech,
+    Fraction,
+    Seconds,
     Unresolved,
 }
 pub struct Effect {
@@ -125,7 +127,8 @@ impl Bound {
             Mastery => e.sp * s.mastery_points / 100.,
             Resource => self.base / e.divisor,
             Multiplier => 1. + self.base / 100.,
-            HealthFraction | ResourceFraction | WeaponFraction | CritChance | Leech => {
+            Seconds => self.base / 1000.,
+            Fraction | HealthFraction | ResourceFraction | WeaponFraction | CritChance | Leech => {
                 self.base / 100.
             }
             Flat => self.base,

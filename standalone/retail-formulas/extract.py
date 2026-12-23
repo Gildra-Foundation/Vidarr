@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 
+from units import annotate
 from source import BUILD, LEVEL, REVISION, fetch, inventory, module_links, table
 
 NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
@@ -165,6 +166,7 @@ def generate(dbc, raw):
     specs, traits, books = inventory(dbc)
     spells = {k: spell(k, raw[k]) for k in sorted(raw)}
     rows = list(talents(dbc, specs, traits, spells))
+    annotate(dbc, specs, rows, spells)
     heroes = {k: n for k, n, _ in table(dbc, "trait_data", 3)}
     book = [
         dict(

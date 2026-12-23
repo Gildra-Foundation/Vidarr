@@ -132,3 +132,15 @@ fn hero_selectors_override_incomplete_entry_metadata() {
     assert!(select(1468, &[(117551, 1)]).is_ok());
     assert_eq!(select(1467, &[(117551, 1)]).err(), Some(Error::Spec));
 }
+#[test]
+fn units_from_class_modules() {
+    check(first(85288), Op::Fraction, 0.25);
+    for rank in [1, 2] {
+        let build = select(72, &[(112292, rank)]).unwrap();
+        check(
+            build[0].effects().nth(1).unwrap(),
+            Op::Seconds,
+            0.5 * rank as f64,
+        );
+    }
+}

@@ -69,6 +69,8 @@ def classify(s, e):
         259,
     ):
         return "Multiplier"
+    if "read" in e:
+        return {"percent": "Fraction", "time_value": "Seconds"}[e["read"]]
     if aura == 443:
         return "Leech"
     if aura in (418, 110, 107, 219, 411, 453, 341):
@@ -84,6 +86,16 @@ def quoted(text):
     return json.dumps(text, ensure_ascii=False)
 
 
+def divisor(manifest, e):
+    aliases = {
+        "rune": "runes",
+        "soul_shard": "soul_shards",
+        "astral_power": "lunar_power",
+    }
+    resource = e["resource"]
+    return manifest["divisors"][aliases.get(resource, resource)]
+
+
 def emit(out):
     manifest, spells, talents, book = catalog()
 
@@ -91,23 +103,14 @@ def emit(out):
         print(s, file=out)
 
     line("pub static SPELLS: &[Spell] = &[")
-    aliases = {
-        "rune": "runes",
-        "soul_shard": "soul_shards",
-        "astral_power": "lunar_power",
-    }
     for i, s in sorted(spells.items()):
         line(f'Spell{{id:{i},name:{quoted(s["name"])},effects:&[')
         for e in s["effects"]:
             op = classify(s, e)
             resource = e.get("resource", "")
-            divisor = (
-                manifest["divisors"][aliases.get(resource, resource)]
-                if op == "Resource"
-                else 1.0
-            )
+            scale = divisor(manifest, e) if op == "Resource" else 1.0
             line(
-                f'Effect{{index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{divisor},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
+                f'Effect{{index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{scale},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
             )
         line("]},")
     line("];\npub static TALENTS: &[Talent] = &[")
