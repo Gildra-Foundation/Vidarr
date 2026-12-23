@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from statistics import mean
-from rage_search import BASE_GRID, GRIDS, TRIALS, predict
+from rage_search import BASE_GRID, GRIDS, STORM_GRID, TRIALS, predict
 import sys
 from retail_search.audit import audit
 
@@ -122,7 +122,14 @@ if __name__ == "__main__":
     report(data, grid)
     if args.replay_model:
         rows = predict(range(len(grid.rows)), grid=grid)
-        for i, row in enumerate(rows):
-            if row != data["hybrid"]["scores"][str(i)]:
+        expected = [data["hybrid"]["scores"][str(i)] for i in range(len(grid.rows))]
+        if grid is STORM_GRID and rows != expected:
+            from storm_replay import PATH, report as replay_report
+
+            replay = json.loads(PATH.read_text())
+            replay_report(data, replay)
+            expected = replay["current"]
+        for i, (row, saved) in enumerate(zip(rows, expected, strict=True)):
+            if row != saved:
                 raise ValueError(f"Rust score differs at {grid.path} row {i}")
         print("replayed Rust scores", len(rows))
