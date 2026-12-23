@@ -232,7 +232,8 @@ pub const CASES: &[(u32,u8,&[&str])] = &[
 (1279614, 1, &[]),
 (1279615, 1, &[]),
 (1279616, 1, &["core_total", "lingering_total"]),
-(1287555, 1, &[])
+(1287555, 1, &[]),
+(446035, 1, &["mh_power", "n", "oh_power", "speed"])
 ];
 #[allow(unused_parens)]
 pub fn evaluate(id:u32,rank:u8,input:&[(&str,f64)])->Result<Vec<(&'static str,f64)>,Error>{
@@ -247,7 +248,7 @@ vec![("damage", (4.24203 * mh_power)), ("heal", ((hp * 3.0) / 100.0)), ("rage", 
 let hp = get("hp")?;
 let left = get("left")?;
 let mh_power = get("mh_power")?;
-vec![("damage", (4.45413 * mh_power)), ("heal", ((hp * 3.0) / 100.0)), ("rage", (80.0 / 10.0)), ("enrage_p", (30.0 / 100.0)), ("bleed_left", (left + 6.0)), ("tick_damage", (0.9363 * mh_power))]
+vec![("damage", (4.45413 * mh_power)), ("heal", ((hp * 3.0) / 100.0)), ("rage", (80.0 / 10.0)), ("enrage_p", (30.0 / 100.0)), ("bleed_left", (left + 6.0)), ("tick_damage", (0.9363 * mh_power)), ("period", 3.0)]
 }
 (85288, 1) => {
 let mh_power = get("mh_power")?;
@@ -311,7 +312,7 @@ vec![("miss_p", (miss * (1.0 - enraged)))]
 }
 (393950, 1) => {
 let k = get("k")?;
-vec![("stacks", min((k + 1.0), 5.0)), ("bt_mul", m((k * 5.0)))]
+vec![("stacks", min((k + 1.0), 5.0)), ("bt_mul", m((k * 5.0))), ("seconds", 20.0)]
 }
 (335077, 1) => {
 let k = get("k")?;
@@ -341,7 +342,7 @@ let mh_power = get("mh_power")?;
 let n = get("n")?;
 let oh_power = get("oh_power")?;
 let speed = get("speed")?;
-vec![("tick_damage", (((2.71635 * mh_power) + (2.71635 * oh_power)) * aoe(n, 8.0))), ("rage_tick", (50.0 / 10.0)), ("immune_cc", 1.0), ("period", (1.0 / speed))]
+vec![("tick_damage", (((2.71635 * mh_power) + (2.71635 * oh_power)) * aoe(n, 8.0))), ("rage_tick", (50.0 / 10.0)), ("immune_cc", 1.0), ("period", (1.0 / speed)), ("base_duration", 6.0)]
 }
 (383295, 1) => {
 let crit = get("crit")?;
@@ -501,7 +502,7 @@ vec![("damage_mul", m(15.0))]
 (444780, 1) => {
 let k = get("k")?;
 let left = get("left")?;
-vec![("bladestorm_cd", max(0.0, (left - (5.0 * k)))), ("overwhelmed_add", (1.0 * k)), ("bladestorm_mul", m(20.0)), ("interrupt_allowed", 1.0)]
+vec![("bladestorm_cd", max(0.0, (left - (5.0 * k)))), ("overwhelmed_add", (1.0 * k)), ("bladestorm_id", 446035.0), ("bladestorm_mul", m(20.0)), ("interrupt_allowed", 1.0)]
 }
 (446085, 1) => {
 vec![("rampage_mul", m(50.0)), ("seconds", 10.0)]
@@ -554,7 +555,7 @@ let base_p = get("base_p")?;
 vec![("chance", min(1.0, (base_p * m(30.0))))]
 }
 (436707, 1) => {
-vec![("nature_mul", m(5.0)), ("stormstrike_mul", m(5.0)), ("storm_armor_mul", 1.0), ("clap_mul", m(10.0)), ("clap_cost", 0.0), ("clap_rage", (80.0 / 10.0))]
+vec![("nature_mul", m(5.0)), ("stormstrike_mul", m(5.0)), ("storm_armor_mul", 1.0), ("clap_mul", m(10.0)), ("clap_cost", 0.0), ("clap_rage", (80.0 / 10.0)), ("blast_extra_rage", (80.0 / 10.0))]
 }
 (437068, 1) => {
 vec![("shield_mul", m(15.0)), ("bt_mul", m(25.0)), ("rampage_mul", m(25.0))]
@@ -931,6 +932,13 @@ vec![("echo", (((core_total + lingering_total) * 50.0) / 100.0)), ("seconds", 10
 }
 (1287555, 1) => {
 vec![("damage", ((24.90831 * 977.0) / 100.0)), ("heal", ((24.90831 * 2051.0) / 100.0)), ("seconds", 8.0)]
+}
+(446035, 1) => {
+let mh_power = get("mh_power")?;
+let n = get("n")?;
+let oh_power = get("oh_power")?;
+let speed = get("speed")?;
+vec![("tick_damage", (((2.71635 * mh_power) + (2.71635 * oh_power)) * aoe(n, 8.0))), ("rage_tick", (50.0 / 10.0)), ("immune_cc", 1.0), ("period", (1.0 / speed)), ("base_duration", 6.0)]
 }
 _=>return Err(Error::UnknownRule),
 };

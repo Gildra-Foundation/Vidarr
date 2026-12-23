@@ -1,6 +1,6 @@
 # spell | event (Russian) | outputs evaluated independently
 23881|Bloodthirst при попадании|damage=mh(23881),heal=hp*e(117313,1)/100,rage=E2/10,enrage_p=E3/100
-335096|Bloodbath вместо Bloodthirst. Повтор продлевает кровотечение|damage=mh(335096),heal=hp*e(117313,1)/100,rage=E2/10,enrage_p=E3/100,bleed_left=left+t(113344),tick_damage=dot(113344,1)
+335096|Bloodbath вместо Bloodthirst. Повтор продлевает кровотечение|damage=mh(335096),heal=hp*e(117313,1)/100,rage=E2/10,enrage_p=E3/100,bleed_left=left+t(113344),tick_damage=dot(113344,1),period=period(113344,1)
 85288|Raging Blow при попадании|damage=mh(96103)+oh(85384),rage=E2/10
 335097|Crushing Blow вместо Raging Blow|damage=mh(335098)+oh(335100),rage=E2/10
 383854|Raging Blow и Crushing Blow|charges=1+E1,reset_p=e(85288,1)/100
@@ -15,14 +15,14 @@
 385703|Bloodthirst усиливает кровотечения|bleed_mul=m(e(1265406,1)),seconds=t(1265406)
 383959|Крит Bloodthirst. Gushing Wound возвращает нанесённый урон здоровьем|rage=e(383978,1)/10,tick_damage=dot(385042,1),tick_heal=dealt,seconds=t(385042)
 383486|Белые атаки во время Enrage|miss_p=miss*(1-enraged)
-393950|Raging Blow накапливает бонус следующего Bloodthirst|stacks=min(k+1,cap(393951)),bt_mul=m(k*e(393951,1))
+393950|Raging Blow накапливает бонус следующего Bloodthirst|stacks=min(k+1,cap(393951)),bt_mul=m(k*e(393951,1)),seconds=t(393951)
 335077|Rampage. Срок каждого стака независим|haste_mul=m(k*E1),seconds=t(335082),stacks=min(k+1,cap(335082))
 383877|Rampage. При успехе вернуть заряд и усилить следующий Raging Blow|chance=p(383877),charges=min(limit,k+e(383873,2)),rb_mul=m(e(383873,1)),seconds=t(383873)
 184367|Rampage. Удары OH MH OH MH, Enrage при применении|damage=oh(184707)+mh(184709)+oh(201364)+mh(201363),cost=cost(184367),enrage_s=t(184362)
 206315|Execute|hp_threshold=E2/100,cd_delta=-E3/1000
 1719|Recklessness|rage_mul=m(E1),crit_add=E4/100,seconds=t(1719)
 107574|Avatar снимает ограничение движения|damage_mul=m(E1),move_mul=m(E7),seconds=t(107574),rooted=0
-227847|Bladestorm. Начальный удар сразу, затем по таймеру. Защитные действия разрешены|tick_damage=(mh(50622)+oh(95738))*aoe(n,E1),rage_tick=e(50622,3)/10,immune_cc=1,period=period(227847,1)/speed
+227847|Bladestorm. Начальный удар сразу, затем по таймеру. Защитные действия разрешены|tick_damage=(mh(50622)+oh(95738))*aoe(n,E1),rage_tick=e(50622,3)/10,immune_cc=1,period=period(227847,1)/speed,base_duration=t(227847)
 383295|Bloodthirst продлевает действующий Enrage. crit означает крит по основной цели|crit_add=E1/100,extend_s=enraged*(1+crit)*E2/1000
 383297|Raging Blow|crit_add=E1/100,crit_bonus_mul=m(E2)
 12950|Whirlwind даёт заряды. Расход одного на подходящую атаку|charges=cap(85739),secondary=min(n-1,e(85739,1)),secondary_mul=e(85739,2)/100,seconds=t(85739)
@@ -57,7 +57,7 @@
 444777|Взаимное сокращение перезарядки при Leap и Charge|charge_cd=max(0,charge_left-E1),leap_cd=max(0,leap_left-E2)
 444778|Каждый удар Bladestorm|damage_mul=m(E1/n)
 444779|Raging Blow и Execute|damage_mul=m(E2)
-444780|Расход Sudden Death при k стаках Executioner. Во время Bladestorm разрешены Pummel и Storm Bolt|bladestorm_cd=max(0,left-E1*k),overwhelmed_add=E2*k,bladestorm_mul=m(E4),interrupt_allowed=1
+444780|Расход Sudden Death при k стаках Executioner. Во время Bladestorm разрешены Pummel и Storm Bolt|bladestorm_cd=max(0,left-E1*k),overwhelmed_add=E2*k,bladestorm_id=E3,bladestorm_mul=m(E4),interrupt_allowed=1
 446085|После Bladestorm усилить следующий Rampage|rampage_mul=m(e(446918,2)),seconds=t(446918)
 386628|Bladestorm вызывает Bloodthirst либо Bloodbath на нечётных тиках SimC|cast=eq(index%E1,1),damage_mul=E2/100
 1270718|Продление Executioner|seconds=t(445584)+E1/1000
@@ -70,8 +70,8 @@
 436148|Lightning Strike наносит соседним целям урон|damage=mh(460670)*aoe(n,e(460670,2))
 436152|При Lightning Strike дать ярость. Бонус для Raging Blow и Execute|rage=E1/10,damage_mul=m(E2)
 436162|Дополнительные цели Storm Bolt|secondary=min(n-1,E1),stun_s=E2,cd_delta=E3/1000
-436201|По описанию таланта. Дополнительный множитель в sc_warrior.cpp не подтверждён|chance=min(1,base_p*m(E1))
-436707|Stormstrike игнорирует броню. Thunder Clap наследует Improved Whirlwind, Meat Cleaver, Storm of Blood и Barbaric Training|nature_mul=m(E1),stormstrike_mul=m(E1),storm_armor_mul=1,clap_mul=m(E4),clap_cost=0,clap_rage=E5/10
+436201|Усиление Lightning Strikes по метке 3168 до проверки шанса|chance=min(1,base_p*m(E1))
+436707|Stormstrike игнорирует броню. Thunder Clap наследует Improved Whirlwind, Meat Cleaver, Storm of Blood и Barbaric Training|nature_mul=m(E1),stormstrike_mul=m(E1),storm_armor_mul=1,clap_mul=m(E4),clap_cost=0,clap_rage=E5/10,blast_extra_rage=E5/10
 437068|Shield Slam отдельно от Bloodthirst и Rampage|shield_mul=m(E1),bt_mul=m(E4),rampage_mul=m(E4)
 437079|Thunder Blast вызывает один Lightning Strike при попадании|strikes=ge(n,1),damage=mh(435791)
 437118|Lightning Strike. Следующие Bloodthirst не запускают перезарядку|chance=p(437118),charges=E1,cd=0,damage_mul=m(e(437121,2)),extra_rage=e(437121,3)/10,seconds=t(437121)
@@ -171,3 +171,4 @@
 1279615|Урон и лечение Lingering|lingering_mul=m(E1)
 1279616|Накопить отдельно урон или лечение по цели. При истечении повторить накопленное|echo=(core_total+lingering_total)*E1/100,seconds=t(1289063)
 1287555|Сумма за время действия. Приоритет целей без Lingering|damage=e(1288183,1)*e(1286970,2)/100,heal=e(1288183,1)*e(1287665,2)/100,seconds=t(1287663)
+446035|Bladestorm при Unrelenting Onslaught. Разрешены Pummel и Storm Bolt|tick_damage=(mh(50622)+oh(95738))*aoe(n,E1),rage_tick=e(50622,3)/10,immune_cc=1,period=period(446035,1)/speed,base_duration=t(446035)
