@@ -215,7 +215,7 @@ def emit(out):
     for t in sorted(talents, key=lambda t: t["entry"]):
         if not t["spell"]:
             continue
-        row = f'Talent{{tree:{t["tree"]},entry:{t["entry"]},choice:{str(t["kind"]==2).lower()},node:{t["node"]},spell:{t["spell"]},name:{quoted(t["name"])},specs:&{t["specs"]},hero:{t["hero"]},ranks:{t["ranks"]},overrides:&['
+        row = f'Talent{{tree:{t["tree"]},entry:{t["entry"]},choice:{str(t["kind"]==2).lower()},node:{t["node"]},spell:{t["spell"]},name:{quoted(t["name"])},specs:&{t["specs"]},granted:&{t["granted"]},hero:{t["hero"]},ranks:{t["ranks"]},overrides:&['
         for idx, c in t["curves"].items():
             if len(c["values"]) != t["ranks"]:
                 raise ValueError(t)

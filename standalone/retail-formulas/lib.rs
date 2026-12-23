@@ -103,6 +103,7 @@ pub struct Talent {
     pub spell: u32,
     pub name: &'static str,
     pub specs: &'static [u16],
+    pub granted: &'static [u16],
     pub hero: u16,
     pub ranks: u8,
     pub overrides: &'static [(u16, &'static [f64])],
@@ -268,6 +269,39 @@ pub fn select(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
         result.push(Selected { talent: t, rank });
     }
     Ok(result)
+}
+
+/// Add the automatically granted starting nodes of the selected hero tree.
+/// Keep explicit selection available for inspecting individual formulas.
+pub fn select_hero_build(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
+    let selected = select(id, entries)?;
+    let Some(hero) = selected.iter().map(|s| s.talent().hero).find(|&h| h != 0) else {
+        return Ok(selected);
+    };
+    let mut expanded = entries.to_vec();
+    for t in TALENTS
+        .iter()
+        .filter(|t| t.tree == 3 && t.hero == hero && t.granted.contains(&id))
+    {
+        if !entries.iter().any(|&(e, _)| e == t.entry) {
+            expanded.push((t.entry, 1));
+        }
+    }
+    if expanded.len() == entries.len() {
+        Ok(selected)
+    } else {
+        select(id, &expanded)
+    }
+}
+
+#[test]
+fn hero_starter_is_granted_once_and_only_in_its_tree() {
+    for entries in [vec![(117417, 1)], vec![(117417, 1), (117411, 1)]] {
+        let selected = select_hero_build(72, &entries).unwrap();
+        assert_eq!(selected.len(), 2);
+        assert!(selected.iter().any(|s| s.talent().entry == 117411));
+    }
+    assert_eq!(select_hero_build(72, &[(112284, 1)]).unwrap().len(), 1);
 }
 
 pub mod fury;
