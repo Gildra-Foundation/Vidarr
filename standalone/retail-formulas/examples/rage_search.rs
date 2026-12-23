@@ -6,7 +6,7 @@ use retail_formulas::fury::controlled::{
 };
 use std::io::{self, BufRead};
 
-fn prepare(row: &[f64; 12]) -> Result<RagePlan, retail_formulas::Error> {
+fn prepare(row: &[f64; 12], entries: &[(u32, u8)]) -> Result<RagePlan, retail_formulas::Error> {
     let [crit, haste, mastery, vers, mstr, mdps, ms, mavg, ostr, odps, os, oavg] = *row;
     if row.iter().any(|x| !x.is_finite() || *x < 0.)
         || row[..4].iter().any(|x| *x > 600. || x.fract() != 0.)
@@ -25,7 +25,7 @@ fn prepare(row: &[f64; 12]) -> Result<RagePlan, retail_formulas::Error> {
         versatility: rating(vers) / 5400.,
         armor_reduction: 0.30,
     };
-    RagePlan::prepare(
+    RagePlan::with_talents(
         stats,
         ap,
         [
@@ -38,6 +38,7 @@ fn prepare(row: &[f64; 12]) -> Result<RagePlan, retail_formulas::Error> {
                 average: oavg,
             },
         ],
+        entries,
     )
 }
 fn main() {
@@ -45,6 +46,7 @@ fn main() {
     let workers = args.next().unwrap().parse().unwrap();
     let trials = args.next().unwrap().parse().unwrap();
     let seed = args.next().unwrap().parse().unwrap();
+    let entries: Vec<_> = args.map(|id| (id.parse().unwrap(), 1u8)).collect();
     let fight = Encounter::new(vec![Phase {
         duration: 210000,
         enemies: vec![1],
@@ -65,7 +67,7 @@ fn main() {
         })
         .collect();
     let scores = batch::evaluate(&rows, workers, |row| {
-        let plan = prepare(row).map_err(|_| retail_combat::Error::Unsupported)?;
+        let plan = prepare(row, &entries).map_err(|_| retail_combat::Error::Unsupported)?;
         estimate(trials, |trial| fight.dps(&mut plan.start(seed, trial)))
     })
     .unwrap();

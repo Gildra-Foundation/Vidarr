@@ -1,5 +1,6 @@
 """Live comparison of resource-driven Fury screening with exhaustive SimC."""
 
+from dataclasses import dataclass
 from itertools import permutations
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ import sys
 import tempfile
 
 
+from charge_reference import ENTRIES, talents
 from prepare_weapons import WEAPONS
 from rating_search import NAMES
 
@@ -23,7 +25,31 @@ SEED = 801234
 WORKERS = 4
 
 
-def predict(ids, workers=WORKERS):
+@dataclass(frozen=True)
+class Grid:
+    path: str
+    rows: tuple
+    seed: int
+    offset: int
+    entries: tuple = ()
+
+
+BASE_GRID = Grid("rage_search.json", tuple(ROWS), SEED, 0)
+CHARGE_GRID = Grid(
+    "charge_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [(25, 225, 475, 575), (75, 175, 500, 550)]
+        for ratings in permutations(group)
+    ),
+    901234,
+    100000,
+    tuple(ENTRIES),
+)
+
+
+def predict(ids, workers=WORKERS, grid=BASE_GRID):
     cache = json.loads(Path("tests/weapons.json").read_text())
     if (
         cache["revision"] != "18428cd"
@@ -32,7 +58,7 @@ def predict(ids, workers=WORKERS):
         raise ValueError("Unexpected weapon metadata")
 
     def encode(i):
-        main, *ratings = ROWS[i]
+        main, *ratings = grid.rows[i]
         values = ratings + [
             cache["weapons"][j][k]
             for j in (main, 1 - main)
@@ -44,7 +70,8 @@ def predict(ids, workers=WORKERS):
         "target/release/examples/rage_search",
         str(workers),
         str(TRIALS),
-        str(SEED),
+        str(grid.seed),
+        *map(str, grid.entries),
     ]
     result = subprocess.check_output(
         command, input="".join(map(encode, ids)), text=True
@@ -54,13 +81,16 @@ def predict(ids, workers=WORKERS):
         dps, se, n = line.split()
         if int(n) != TRIALS:
             raise ValueError("Incomplete simulation")
-        scores.append(dict(dps=float(dps), se=float(se), n=TRIALS, seed=SEED))
+        scores.append(dict(dps=float(dps), se=float(se), n=TRIALS, seed=grid.seed))
     return scores
 
 
-def simulate(sim, i, n, seed):
-    main, *ratings = ROWS[i]
+def simulate(sim, i, n, seed, grid=BASE_GRID):
+    main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
+    if grid.entries:
+        mask = sum(1 << list(ENTRIES).index(key) for key in grid.entries)
+        args.append(talents(mask))
     with tempfile.TemporaryDirectory() as root:
         path = Path(root) / "result.json"
         subprocess.run(
@@ -96,22 +126,22 @@ def simulate(sim, i, n, seed):
     )
 
 
-def benchmark(sim):
-    keys = range(len(ROWS))
+def benchmark(sim, grid=BASE_GRID):
+    keys = range(len(grid.rows))
 
     def collect(i, n, seed):
-        return simulate(sim, i, n, seed)
+        return simulate(sim, i, n, seed, grid)
 
-    data = dict(rows=ROWS)
+    data = dict(rows=grid.rows, entries=grid.entries)
     for mode, score, base, budgets in [
-        ("hybrid", predict, 8110000, (500, 2000, 10000)),
+        ("hybrid", lambda ids: predict(ids, grid=grid), 8110000, (500, 2000, 10000)),
         ("full", None, 8120000, (10000,)),
     ]:
         run = search(
             keys,
             score,
             collect,
-            seed=base,
+            seed=base + grid.offset,
             budgets=budgets,
             reference_n=3000,
             workers=WORKERS,
@@ -126,15 +156,15 @@ def benchmark(sim):
             flush=True,
         )
     data["fixed"] = verify(
-        data["hybrid"]["final"]["shortlist"], collect, (10000,), 8130000
+        data["hybrid"]["final"]["shortlist"], collect, (10000,), 8130000 + grid.offset
     )
     print("fixed", data["fixed"]["seconds"], data["fixed"]["remaining"], flush=True)
-    if predict(keys, 1) != list(data["hybrid"]["scores"].values()):
+    if predict(keys, 1, grid) != list(data["hybrid"]["scores"].values()):
         raise ValueError("Serial and parallel scores disagree")
-    Path("rage_search.json").write_text(
-        json.dumps(data, indent=2, allow_nan=False) + "\n"
-    )
+    Path(grid.path).write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
-    benchmark(sys.argv[1])
+    benchmark(
+        sys.argv[1], {(): BASE_GRID, ("charges",): CHARGE_GRID}[tuple(sys.argv[2:])]
+    )

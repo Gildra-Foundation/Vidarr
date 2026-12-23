@@ -3,28 +3,32 @@
 import json
 from pathlib import Path
 from statistics import mean
-from rage_search import ROWS, SEED, TRIALS
+from rage_search import BASE_GRID, CHARGE_GRID, TRIALS
+import sys
 from retail_search.audit import audit
 
 
-def report(data):
-    if data["rows"] != list(map(list, ROWS)):
+def report(data, grid=BASE_GRID):
+    if tuple(data.get("entries", ())) != grid.entries:
+        raise ValueError("Unexpected talents")
+    if data["rows"] != list(map(list, grid.rows)):
         raise ValueError("Unexpected grid")
     estimates = []
     for mode, method, n, seed, budgets in [
         ("hybrid", "model", TRIALS, 8110000, (500, 2000, 10000)),
         ("full", "reference", 3000, 8120000, (10000,)),
     ]:
+        seed += grid.offset
         run = data[mode]
         scores = run["scores"]
-        if len(scores) != len(ROWS) or run["method"] != method:
+        if len(scores) != len(grid.rows) or run["method"] != method:
             raise ValueError(mode)
         values = []
-        for i in range(len(ROWS)):
+        for i in range(len(grid.rows)):
             row = scores[str(i)]
             if (row["n"], row["seed"]) != (
                 n,
-                SEED if mode == "hybrid" else seed + i,
+                grid.seed if mode == "hybrid" else seed + i,
             ) or not (0 < row["dps"] < float("inf") and 0 <= row["se"] < float("inf")):
                 raise ValueError((mode, i))
             values.append(row["dps"])
@@ -50,21 +54,29 @@ def report(data):
             final["resolved"],
             run["total_seconds"],
         )
-    audit(data["fixed"], (10000,), 8130000)
+    audit(data["fixed"], (10000,), 8130000 + grid.offset)
     if data["fixed"]["shortlist"] != data["hybrid"]["final"]["shortlist"]:
         raise ValueError("Fixed finalists")
     print("fixed", data["fixed"]["winner"], data["fixed"]["resolved"])
     a, b = estimates
-    pairs = range(len(ROWS) // 2)
+    hands = len(grid.rows) // 2
+    pairs = range(hands)
     for name, errors in [
         ("DPS %", [abs(x / y - 1) * 100 for x, y in zip(a, b)]),
         ("gain pp", [abs(x / a[0] - y / b[0]) * 100 for x, y in zip(a[1:], b[1:])]),
-        ("swap pp", [abs(a[i + 24] / a[i] - b[i + 24] / b[i]) * 100 for i in pairs]),
+        (
+            "swap pp",
+            [abs(a[i + hands] / a[i] - b[i + hands] / b[i]) * 100 for i in pairs],
+        ),
     ]:
         print(name, mean(errors), max(errors))
-    print("same hand", sum((a[i + 24] - a[i]) * (b[i + 24] - b[i]) > 0 for i in pairs))
+    print(
+        "same hand",
+        sum((a[i + hands] - a[i]) * (b[i + hands] - b[i]) > 0 for i in pairs),
+    )
     print("speedup", data["full"]["total_seconds"] / data["hybrid"]["total_seconds"])
 
 
 if __name__ == "__main__":
-    report(json.loads(Path("rage_search.json").read_text()))
+    grid = {(): BASE_GRID, ("charges",): CHARGE_GRID}[tuple(sys.argv[1:])]
+    report(json.loads(Path(grid.path).read_text()), grid)
