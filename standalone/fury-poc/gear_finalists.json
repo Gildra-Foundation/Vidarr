@@ -1,0 +1,18 @@
+{
+  "Elkardia-bifurcation": {
+    "rust": 8898.80397,
+    "rust_se": 0.680561224489796,
+    "rust_seed": 1455210,
+    "simc": 8908.974266607587,
+    "simc_se": 2.6972588136759663,
+    "simc_seed": 755210
+  },
+  "Elkardia-light_whirl": {
+    "rust": 8890.9283,
+    "rust_se": 0.7068367346938775,
+    "rust_seed": 1455211,
+    "simc": 8894.556822970977,
+    "simc_se": 2.7414417499053747,
+    "simc_seed": 755211
+  }
+}
