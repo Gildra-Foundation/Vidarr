@@ -206,3 +206,5 @@ pub fn select(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
     }
     Ok(result)
 }
+
+pub mod fury;

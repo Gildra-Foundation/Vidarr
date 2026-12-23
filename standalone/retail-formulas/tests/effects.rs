@@ -144,3 +144,33 @@ fn units_from_class_modules() {
         );
     }
 }
+#[test]
+fn fury_conditions() {
+    use retail_formulas::fury::{Fury, Strike::*};
+    let base = Fury::new(&[]).unwrap();
+    let f = Fury::new(&[
+        (112268, 1),
+        (112299, 2),
+        (112259, 1),
+        (112255, 1),
+        (112292, 2),
+    ])
+    .unwrap();
+    for hit in [Bloodthirst, Bloodbath] {
+        assert_eq!(base.trigger_chance(hit, true), Some(0.30));
+        assert_eq!(f.trigger_chance(hit, true), Some(1.));
+        assert_eq!(f.trigger_chance(hit, false), Some(0.30));
+        assert_eq!(f.reset_chance(hit, true), None);
+    }
+    for hit in [RagingBlow, CrushingBlow] {
+        assert_eq!(base.reset_chance(hit, true), Some(0.));
+        assert_eq!(f.reset_chance(hit, false), Some(0.25));
+        assert_eq!(f.reset_chance(hit, true), Some(0.35));
+        assert_eq!(f.trigger_chance(hit, true), None);
+    }
+    assert_eq!(f.cruelty(true), 1.10);
+    assert_eq!(f.cruelty(false), 1.);
+    assert_eq!(f.extension_seconds(false, true), 0.);
+    assert_eq!(f.extension_seconds(true, false), 1.);
+    assert_eq!(f.extension_seconds(true, true), 2.);
+}
