@@ -8,7 +8,7 @@ from charge_reference import talents
 from rage_reference import reference
 
 
-def priorities(spin=False, execute=False):
+def priorities(spin=False, execute=False, odyn=False):
     names = {
         line.split("=/")[1]
         for line in Path("tests/rage.simc").read_text().splitlines()
@@ -18,6 +18,8 @@ def priorities(spin=False, execute=False):
         names.add("whirlwind")
     if execute:
         names.add("execute")
+    if odyn:
+        names.add("odyns_fury")
     result = ["actions=auto_attack", "actions+=/run_action_list,name=slayer"]
     with open("apl.tsv") as src:
         for row in csv.DictReader(src, delimiter="\t"):

@@ -103,6 +103,22 @@ def reference(case, *, extra=(), seed_offset=0):
             sudden=sd.get("uptime", 0),
             procs=sd.get("start_count", 0) + sd.get("refresh_count", 0),
         )
+    if "odyns_fury" in by_name:
+        mh = by_name["odyns_fury_mh"]
+        dot = (
+            sum(
+                bucket["fight_actual_amount"]["mean"]
+                for bucket in mh["tick_results"].values()
+            )
+            / seconds
+        )
+        result.update(
+            odyn_mh=damage("odyns_fury_mh") - dot,
+            odyn_oh=damage("odyns_fury_oh"),
+            odyn_dot=dot,
+            odyn_casts=by_name["odyns_fury"]["num_executes"]["mean"],
+            odyn_ticks=mh["num_ticks"]["mean"],
+        )
     return result
 
 
