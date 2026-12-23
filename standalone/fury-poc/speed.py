@@ -16,13 +16,13 @@ if flags not in ([], ["--cached"]):
     raise ValueError(flags)
 if not flags:
     from profiles import compile_profile
-path = Path("cached_speed.json" if flags else "speed.json")
+path = Path("revised_speed.json" if flags else "speed.json")
 profiles = dict(cases())
 samples = {}
 with tempfile.TemporaryDirectory() as folder:
     tmp = Path(folder)
     for i in range(3):
-        for profile in json.loads(Path("linked_actions.json").read_text()):
+        for profile in json.loads(Path("revised_actions.json").read_text()):
             name = profile["profile"]
             key = name + "-base"
             data = profiles[key]

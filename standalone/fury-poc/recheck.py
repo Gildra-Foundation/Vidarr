@@ -16,7 +16,7 @@ sim, src, rust, *flags = sys.argv[1:]
 if flags not in ([], ["--cached"]):
     raise ValueError(flags)
 cache = load() if flags else None
-prefix = "cached" if flags else "linked"
+prefix = "revised" if flags else "linked"
 profiles = dict(cases())
 saved = json.loads(Path("inputs/stats.json").read_text())
 
@@ -36,8 +36,8 @@ def measure(pair):
         raise ValueError(f"{name}: starting stats changed")
     sim_seed, rust_seed = 295710 + i, 1095710 + i
     if flags:
-        sim_seed += 50000
-        rust_seed += 50000
+        sim_seed += 100000
+        rust_seed += 100000
     result = subprocess.check_output(
         [rust, "100000", str(rust_seed), *arguments(build)], text=True
     )

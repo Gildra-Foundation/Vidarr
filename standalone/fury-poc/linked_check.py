@@ -10,7 +10,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("rust", nargs="?")
 parser.add_argument("--cached", action="store_true")
 args = parser.parse_args()
-prefix = "cached" if args.cached else "linked"
+prefix = "revised" if args.cached else "linked"
 if args.cached:
     from offline import load, resolve, arguments
     from trials import cases
