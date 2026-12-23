@@ -214,7 +214,7 @@ impl RagePlan {
                 _ => return Err(crate::Error::Entry),
             }
         }
-        crate::select_hero_build(72, entries).map(super::Fury)
+        crate::select_build(72, entries).map(super::Fury)
     }
 
     fn from_build(

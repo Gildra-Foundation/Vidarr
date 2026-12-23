@@ -240,11 +240,16 @@ def emit(out):
         heroes = sorted(
             t["hero"] for t in talents if t["tree"] == 4 and spec in t["specs"]
         )
+        grants = sorted(
+            (t["hero"], t["entry"])
+            for t in talents
+            if t["spell"] and spec in t["specs"] and spec in t["granted"]
+        )
         (mastery,) = [
             b["spell"] for b in book if b["source"] == "mastery" and b["spec"] == spec
         ]
         line(
-            f"Spec{{mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes}}},"
+            f"Spec{{mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes},grants:&{grants}}},"
         )
     line("];")
 

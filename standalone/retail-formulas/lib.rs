@@ -115,6 +115,7 @@ pub struct Spec {
     pub mastery: u32,
     pub book: &'static [u32],
     pub heroes: &'static [u16],
+    pub grants: &'static [(u16, u32)],
 }
 include!(concat!(env!("OUT_DIR"), "/tables.rs"));
 pub fn spell(id: u32) -> Option<&'static Spell> {
@@ -272,20 +273,16 @@ pub fn select(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
     Ok(result)
 }
 
-/// Add the automatically granted starting nodes of the selected hero tree.
-/// Keep explicit selection available for inspecting individual formulas.
-pub fn select_hero_build(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
+/// Resolve eligible starter nodes once per profile. Hero grants are active
+/// only in the selected tree. This does not validate paths or point budgets.
+pub fn select_build(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
+    let spec = spec(id).ok_or(Error::Spec)?;
     let selected = select(id, entries)?;
-    let Some(hero) = selected.iter().map(|s| s.talent().hero).find(|&h| h != 0) else {
-        return Ok(selected);
-    };
+    let hero = selected.iter().map(|s| s.talent().hero).find(|&h| h != 0);
     let mut expanded = entries.to_vec();
-    for t in TALENTS
-        .iter()
-        .filter(|t| t.tree == 3 && t.hero == hero && t.granted.contains(&id))
-    {
-        if !entries.iter().any(|&(e, _)| e == t.entry) {
-            expanded.push((t.entry, 1));
+    for &(tree, entry) in spec.grants {
+        if (tree == 0 || Some(tree) == hero) && !entries.iter().any(|&(e, _)| e == entry) {
+            expanded.push((entry, 1));
         }
     }
     if expanded.len() == entries.len() {
@@ -298,11 +295,42 @@ pub fn select_hero_build(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>
 #[test]
 fn hero_starter_is_granted_once_and_only_in_its_tree() {
     for entries in [vec![(117417, 1)], vec![(117417, 1), (117411, 1)]] {
-        let selected = select_hero_build(72, &entries).unwrap();
-        assert_eq!(selected.len(), 2);
-        assert!(selected.iter().any(|s| s.talent().entry == 117411));
+        let selected = select_build(72, &entries).unwrap();
+        assert_eq!(selected.len(), 4);
+        for id in [117417, 117411, 112182, 114644] {
+            assert!(selected.iter().any(|s| s.talent().entry == id));
+        }
     }
-    assert_eq!(select_hero_build(72, &[(112284, 1)]).unwrap().len(), 1);
+    assert!(select_build(72, &[(112284, 1)])
+        .unwrap()
+        .iter()
+        .all(|s| s.talent().hero == 0));
+}
+
+#[test]
+fn starter_index_agrees_with_eligible_rows_in_all_specs() {
+    let mut pairs = 0;
+    for s in SPECS {
+        for &hero in s.heroes {
+            let starter = TALENTS
+                .iter()
+                .find(|t| t.hero == hero && t.specs.contains(&s.id))
+                .unwrap();
+            let nodes = select_build(s.id, &[(starter.entry, 1)]).unwrap();
+            for t in TALENTS {
+                let expected = t.entry == starter.entry
+                    || (t.granted.contains(&s.id)
+                        && t.specs.contains(&s.id)
+                        && (t.hero == 0 || t.hero == hero));
+                assert_eq!(
+                    nodes.iter().filter(|n| n.talent().entry == t.entry).count(),
+                    usize::from(expected)
+                );
+            }
+            pairs += 1;
+        }
+    }
+    assert_eq!(pairs, 80);
 }
 
 pub mod fury;
