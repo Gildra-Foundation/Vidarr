@@ -53,7 +53,7 @@ impl Plan {
                 Part::prepare(main, false, stats, direct * multiplier),
                 Part::prepare(off, true, stats, direct * multiplier),
             ],
-            interval: (period / (1. + stats.haste)) as Ms,
+            interval: (period / (1. + stats.haste)).round() as Ms,
             count: 1 + (length / period) as u32,
             cooldown: blade.timing.cooldown_ms.unwrap(),
             gain: resource.value / resource.divisor,
@@ -124,5 +124,54 @@ impl State {
             }
         }
         Ok(0.)
+    }
+}
+
+#[test]
+fn live_opening_ticks_and_projectile() {
+    for (haste, hero, interval) in [(0., false, 1000), (561. / 4400., true, 887)] {
+        let mut stats = CombatStats::probe();
+        stats.haste = haste;
+        let mut entries = vec![(112198, 1), (112284, 1)];
+        if hero {
+            entries.push((117417, 1));
+        }
+        let build = Fury::new(&entries).unwrap();
+        let p = Plan::prepare(&build, stats, 0.7).unwrap().unwrap();
+        let mut state = State::default();
+        state.cast(&p, 0).unwrap();
+        assert_eq!(state.ready, 90000);
+        for i in 0..5 {
+            let time = i * interval;
+            assert_eq!(state.next(Ms::MAX), time);
+            let mut ids = Vec::new();
+            let gain = state
+                .resolve(&p, time, 1., &mut |id, _| {
+                    ids.push(id);
+                    Ok(())
+                })
+                .unwrap();
+            assert_eq!((ids, gain), (vec![50622, 95738], 5.));
+            if i == 1 {
+                assert_eq!(state.can_bolt(&p, 1332), hero);
+                if hero {
+                    state.bolt(&p, 1332, 1.);
+                    assert!(!state.can_bolt(&p, 1333));
+                    assert_eq!(state.next(Ms::MAX), 1498);
+                    let mut hit = None;
+                    state
+                        .resolve(&p, 1498, 1., &mut |id, amount| {
+                            hit = Some((id, amount));
+                            Ok(())
+                        })
+                        .unwrap();
+                    let (id, amount) = hit.unwrap();
+                    assert_eq!(id, 107570);
+                    assert!((amount * 2. - 694.635060).abs() < 1e-5);
+                }
+            }
+        }
+        assert!(!state.active());
+        assert_eq!(state.next(Ms::MAX), Ms::MAX);
     }
 }
