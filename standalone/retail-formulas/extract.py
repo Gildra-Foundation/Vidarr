@@ -82,6 +82,8 @@ def spell(i, block):
         re.M,
     ):
         meta[key].append(value)
+    if "Mastery Affects Points (285)" in header:
+        meta["mastery"] = True
     effects = [effect(part) for part in parts]
     if not effects or len(effects) != len({a["index"] for a in effects}):
         raise ValueError(i)
@@ -110,9 +112,10 @@ def talents(dbc, specs, traits, spells):
     for t in traits:
         tree, cls, entry, node, ranks, _, definition, sid, replace, override = t[:10]
         active = {i for i, (owner, _) in specs.items() if not cls or owner == cls}
-        if any(t[14]):
+        if tree != 3 and any(t[14]):
             active.intersection_update(t[14])
         if tree == 3:
+            # trait_data_t::is_hero_trait_available uses the selector (e.g. Chronowarden).
             active.intersection_update(choices[cls, t[16]])
         if not active:
             raise ValueError(("unreachable", entry))
@@ -129,6 +132,7 @@ def talents(dbc, specs, traits, spells):
             hero=t[16],
             kind=t[17],
             specs=sorted(active),
+            declared_specs=sorted(set(t[14]) - {0}),
             granted=sorted(set(t[15]) - {0}),
         )
         if sid:
