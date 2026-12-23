@@ -1,0 +1,1034 @@
+{"source":"class_spells","cls":1,"spec":0,"spell":100,"replace":0,"name":"Charge"}
+{"source":"class_spells","cls":1,"spec":0,"spell":355,"replace":0,"name":"Taunt"}
+{"source":"class_spells","cls":1,"spec":0,"spell":1464,"replace":0,"name":"Slam"}
+{"source":"class_spells","cls":1,"spec":0,"spell":1680,"replace":0,"name":"Whirlwind"}
+{"source":"class_spells","cls":1,"spec":0,"spell":1715,"replace":0,"name":"Hamstring"}
+{"source":"class_spells","cls":1,"spec":0,"spell":2565,"replace":0,"name":"Shield Block"}
+{"source":"class_spells","cls":1,"spec":0,"spell":6552,"replace":0,"name":"Pummel"}
+{"source":"class_spells","cls":1,"spec":0,"spell":6673,"replace":0,"name":"Battle Shout"}
+{"source":"class_spells","cls":1,"spec":0,"spell":18499,"replace":0,"name":"Berserker Rage"}
+{"source":"class_spells","cls":1,"spec":0,"spell":23922,"replace":0,"name":"Shield Slam"}
+{"source":"class_spells","cls":1,"spec":0,"spell":34428,"replace":0,"name":"Victory Rush"}
+{"source":"class_spells","cls":1,"spec":0,"spell":57755,"replace":0,"name":"Heroic Throw"}
+{"source":"class_spells","cls":1,"spec":0,"spell":88163,"replace":0,"name":"Attack"}
+{"source":"class_spells","cls":1,"spec":0,"spell":163201,"replace":0,"name":"Execute"}
+{"source":"class_spells","cls":1,"spec":71,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":1,"spec":72,"spell":5308,"replace":163201,"name":"Execute"}
+{"source":"class_spells","cls":1,"spec":72,"spell":190411,"replace":1680,"name":"Whirlwind"}
+{"source":"class_spells","cls":1,"spec":72,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":1,"spec":73,"spell":1161,"replace":0,"name":"Challenging Shout"}
+{"source":"class_spells","cls":1,"spec":73,"spell":20243,"replace":0,"name":"Devastate"}
+{"source":"class_spells","cls":1,"spec":73,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":2,"spec":0,"spell":642,"replace":0,"name":"Divine Shield"}
+{"source":"class_spells","cls":2,"spec":0,"spell":853,"replace":0,"name":"Hammer of Justice"}
+{"source":"class_spells","cls":2,"spec":0,"spell":5502,"replace":0,"name":"Sense Undead"}
+{"source":"class_spells","cls":2,"spec":0,"spell":7328,"replace":0,"name":"Redemption"}
+{"source":"class_spells","cls":2,"spec":0,"spell":13819,"replace":0,"name":"Summon Warhorse"}
+{"source":"class_spells","cls":2,"spec":0,"spell":19750,"replace":0,"name":"Flash of Light"}
+{"source":"class_spells","cls":2,"spec":0,"spell":20271,"replace":0,"name":"Judgment"}
+{"source":"class_spells","cls":2,"spec":0,"spell":23214,"replace":0,"name":"Summon Charger"}
+{"source":"class_spells","cls":2,"spec":0,"spell":26573,"replace":0,"name":"Consecration"}
+{"source":"class_spells","cls":2,"spec":0,"spell":34767,"replace":0,"name":"Summon Thalassian Charger"}
+{"source":"class_spells","cls":2,"spec":0,"spell":34769,"replace":0,"name":"Summon Thalassian Warhorse"}
+{"source":"class_spells","cls":2,"spec":0,"spell":35395,"replace":0,"name":"Crusader Strike"}
+{"source":"class_spells","cls":2,"spec":0,"spell":53600,"replace":0,"name":"Shield of the Righteous"}
+{"source":"class_spells","cls":2,"spec":0,"spell":62124,"replace":0,"name":"Hand of Reckoning"}
+{"source":"class_spells","cls":2,"spec":0,"spell":69820,"replace":0,"name":"Summon Sunwalker Kodo"}
+{"source":"class_spells","cls":2,"spec":0,"spell":69826,"replace":0,"name":"Summon Great Sunwalker Kodo"}
+{"source":"class_spells","cls":2,"spec":0,"spell":73629,"replace":0,"name":"Summon Exarch's Elekk"}
+{"source":"class_spells","cls":2,"spec":0,"spell":73630,"replace":0,"name":"Summon Great Exarch's Elekk"}
+{"source":"class_spells","cls":2,"spec":0,"spell":85673,"replace":0,"name":"Word of Glory"}
+{"source":"class_spells","cls":2,"spec":0,"spell":270562,"replace":0,"name":"Summon Darkforge Ram"}
+{"source":"class_spells","cls":2,"spec":0,"spell":270564,"replace":0,"name":"Summon Dawnforge Ram"}
+{"source":"class_spells","cls":2,"spec":0,"spell":290608,"replace":0,"name":"Crusader's Direhorn"}
+{"source":"class_spells","cls":2,"spec":0,"spell":363613,"replace":0,"name":"Summon Lightforged Ruinstrider"}
+{"source":"class_spells","cls":2,"spec":0,"spell":391054,"replace":0,"name":"Intercession"}
+{"source":"class_spells","cls":2,"spec":0,"spell":453785,"replace":0,"name":"Earthen Ordinant's Ramolith"}
+{"source":"class_spells","cls":2,"spec":65,"spell":498,"replace":0,"name":"Divine Protection"}
+{"source":"class_spells","cls":2,"spec":65,"spell":4987,"replace":440013,"name":"Cleanse"}
+{"source":"class_spells","cls":2,"spec":65,"spell":53563,"replace":0,"name":"Beacon of Light"}
+{"source":"class_spells","cls":2,"spec":65,"spell":82326,"replace":0,"name":"Holy Light"}
+{"source":"class_spells","cls":2,"spec":65,"spell":212056,"replace":0,"name":"Absolution"}
+{"source":"class_spells","cls":2,"spec":65,"spell":275773,"replace":20271,"name":"Judgment"}
+{"source":"class_spells","cls":2,"spec":65,"spell":415091,"replace":53600,"name":"Shield of the Righteous"}
+{"source":"class_spells","cls":2,"spec":65,"spell":440013,"replace":0,"name":"Cleanse Toxins"}
+{"source":"class_spells","cls":2,"spec":65,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":2,"spec":66,"spell":275779,"replace":20271,"name":"Judgment"}
+{"source":"class_spells","cls":2,"spec":66,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":2,"spec":70,"spell":85256,"replace":0,"name":"Templar's Verdict"}
+{"source":"class_spells","cls":2,"spec":70,"spell":403876,"replace":0,"name":"Divine Protection"}
+{"source":"class_spells","cls":2,"spec":70,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":3,"spec":0,"spell":136,"replace":0,"name":"Mend Pet"}
+{"source":"class_spells","cls":3,"spec":0,"spell":781,"replace":0,"name":"Disengage"}
+{"source":"class_spells","cls":3,"spec":0,"spell":883,"replace":0,"name":"Call Pet 1"}
+{"source":"class_spells","cls":3,"spec":0,"spell":982,"replace":0,"name":"Revive Pet"}
+{"source":"class_spells","cls":3,"spec":0,"spell":1462,"replace":0,"name":"Beast Lore"}
+{"source":"class_spells","cls":3,"spec":0,"spell":1515,"replace":0,"name":"Tame Beast"}
+{"source":"class_spells","cls":3,"spec":0,"spell":1543,"replace":0,"name":"Flare"}
+{"source":"class_spells","cls":3,"spec":0,"spell":2641,"replace":0,"name":"Dismiss Pet"}
+{"source":"class_spells","cls":3,"spec":0,"spell":5384,"replace":0,"name":"Feign Death"}
+{"source":"class_spells","cls":3,"spec":0,"spell":6991,"replace":0,"name":"Feed Pet"}
+{"source":"class_spells","cls":3,"spec":0,"spell":56641,"replace":0,"name":"Steady Shot"}
+{"source":"class_spells","cls":3,"spec":0,"spell":109304,"replace":0,"name":"Exhilaration"}
+{"source":"class_spells","cls":3,"spec":0,"spell":175686,"replace":0,"name":"Stopping Power"}
+{"source":"class_spells","cls":3,"spec":0,"spell":185358,"replace":0,"name":"Arcane Shot"}
+{"source":"class_spells","cls":3,"spec":0,"spell":186257,"replace":0,"name":"Aspect of the Cheetah"}
+{"source":"class_spells","cls":3,"spec":0,"spell":186265,"replace":0,"name":"Aspect of the Turtle"}
+{"source":"class_spells","cls":3,"spec":0,"spell":187650,"replace":0,"name":"Freezing Trap"}
+{"source":"class_spells","cls":3,"spec":0,"spell":195645,"replace":0,"name":"Wing Clip"}
+{"source":"class_spells","cls":3,"spec":0,"spell":257284,"replace":0,"name":"Hunter's Mark"}
+{"source":"class_spells","cls":3,"spec":0,"spell":272651,"replace":0,"name":"Command Pet"}
+{"source":"class_spells","cls":3,"spec":253,"spell":321297,"replace":0,"name":"Eyes of the Beast"}
+{"source":"class_spells","cls":3,"spec":253,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":3,"spec":254,"spell":6197,"replace":0,"name":"Eagle Eye"}
+{"source":"class_spells","cls":3,"spec":254,"spell":257620,"replace":0,"name":"Multi-Shot"}
+{"source":"class_spells","cls":3,"spec":254,"spell":466904,"replace":0,"name":"Harrier's Cry"}
+{"source":"class_spells","cls":3,"spec":254,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":3,"spec":255,"spell":186289,"replace":0,"name":"Aspect of the Eagle"}
+{"source":"class_spells","cls":3,"spec":255,"spell":190925,"replace":0,"name":"Harpoon"}
+{"source":"class_spells","cls":3,"spec":255,"spell":193265,"replace":185358,"name":"Hatchet Toss"}
+{"source":"class_spells","cls":3,"spec":255,"spell":321297,"replace":0,"name":"Eyes of the Beast"}
+{"source":"class_spells","cls":3,"spec":255,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":4,"spec":0,"spell":408,"replace":0,"name":"Kidney Shot"}
+{"source":"class_spells","cls":4,"spec":0,"spell":921,"replace":0,"name":"Pick Pocket"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1725,"replace":0,"name":"Distract"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1752,"replace":0,"name":"Sinister Strike"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1766,"replace":0,"name":"Kick"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1784,"replace":0,"name":"Stealth"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1804,"replace":0,"name":"Pick Lock"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1833,"replace":0,"name":"Cheap Shot"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1856,"replace":0,"name":"Vanish"}
+{"source":"class_spells","cls":4,"spec":0,"spell":1966,"replace":0,"name":"Feint"}
+{"source":"class_spells","cls":4,"spec":0,"spell":2983,"replace":0,"name":"Sprint"}
+{"source":"class_spells","cls":4,"spec":0,"spell":3408,"replace":0,"name":"Crippling Poison"}
+{"source":"class_spells","cls":4,"spec":0,"spell":6770,"replace":0,"name":"Sap"}
+{"source":"class_spells","cls":4,"spec":0,"spell":8676,"replace":0,"name":"Ambush"}
+{"source":"class_spells","cls":4,"spec":0,"spell":8679,"replace":0,"name":"Wound Poison"}
+{"source":"class_spells","cls":4,"spec":0,"spell":114018,"replace":0,"name":"Shroud of Concealment"}
+{"source":"class_spells","cls":4,"spec":0,"spell":185311,"replace":0,"name":"Crimson Vial"}
+{"source":"class_spells","cls":4,"spec":0,"spell":196819,"replace":0,"name":"Eviscerate"}
+{"source":"class_spells","cls":4,"spec":0,"spell":315496,"replace":0,"name":"Slice and Dice"}
+{"source":"class_spells","cls":4,"spec":0,"spell":315584,"replace":0,"name":"Instant Poison"}
+{"source":"class_spells","cls":4,"spec":259,"spell":703,"replace":0,"name":"Garrote"}
+{"source":"class_spells","cls":4,"spec":259,"spell":1329,"replace":1752,"name":"Mutilate"}
+{"source":"class_spells","cls":4,"spec":259,"spell":1943,"replace":0,"name":"Rupture"}
+{"source":"class_spells","cls":4,"spec":259,"spell":32645,"replace":196819,"name":"Envenom"}
+{"source":"class_spells","cls":4,"spec":259,"spell":51723,"replace":0,"name":"Fan of Knives"}
+{"source":"class_spells","cls":4,"spec":259,"spell":185565,"replace":0,"name":"Poisoned Knife"}
+{"source":"class_spells","cls":4,"spec":259,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":4,"spec":260,"spell":2098,"replace":196819,"name":"Dispatch"}
+{"source":"class_spells","cls":4,"spec":260,"spell":13877,"replace":0,"name":"Blade Flurry"}
+{"source":"class_spells","cls":4,"spec":260,"spell":185763,"replace":0,"name":"Pistol Shot"}
+{"source":"class_spells","cls":4,"spec":260,"spell":193315,"replace":1752,"name":"Sinister Strike"}
+{"source":"class_spells","cls":4,"spec":260,"spell":195457,"replace":0,"name":"Grappling Hook"}
+{"source":"class_spells","cls":4,"spec":260,"spell":199736,"replace":0,"name":"Find Treasure"}
+{"source":"class_spells","cls":4,"spec":260,"spell":315341,"replace":0,"name":"Between the Eyes"}
+{"source":"class_spells","cls":4,"spec":260,"spell":1214909,"replace":0,"name":"Roll the Bones"}
+{"source":"class_spells","cls":4,"spec":260,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":4,"spec":261,"spell":53,"replace":1752,"name":"Backstab"}
+{"source":"class_spells","cls":4,"spec":261,"spell":114014,"replace":0,"name":"Shuriken Toss"}
+{"source":"class_spells","cls":4,"spec":261,"spell":185313,"replace":0,"name":"Shadow Dance"}
+{"source":"class_spells","cls":4,"spec":261,"spell":185438,"replace":8676,"name":"Shadowstrike"}
+{"source":"class_spells","cls":4,"spec":261,"spell":197835,"replace":0,"name":"Shuriken Storm"}
+{"source":"class_spells","cls":4,"spec":261,"spell":280719,"replace":0,"name":"Secret Technique"}
+{"source":"class_spells","cls":4,"spec":261,"spell":319175,"replace":0,"name":"Black Powder"}
+{"source":"class_spells","cls":4,"spec":261,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":5,"spec":0,"spell":17,"replace":0,"name":"Power Word: Shield"}
+{"source":"class_spells","cls":5,"spec":0,"spell":453,"replace":0,"name":"Mind Soothe"}
+{"source":"class_spells","cls":5,"spec":0,"spell":585,"replace":0,"name":"Smite"}
+{"source":"class_spells","cls":5,"spec":0,"spell":589,"replace":0,"name":"Shadow Word: Pain"}
+{"source":"class_spells","cls":5,"spec":0,"spell":1706,"replace":0,"name":"Levitate"}
+{"source":"class_spells","cls":5,"spec":0,"spell":2006,"replace":0,"name":"Resurrection"}
+{"source":"class_spells","cls":5,"spec":0,"spell":2061,"replace":0,"name":"Flash Heal"}
+{"source":"class_spells","cls":5,"spec":0,"spell":2096,"replace":0,"name":"Mind Vision"}
+{"source":"class_spells","cls":5,"spec":0,"spell":21562,"replace":0,"name":"Power Word: Fortitude"}
+{"source":"class_spells","cls":5,"spec":256,"spell":527,"replace":440006,"name":"Purify"}
+{"source":"class_spells","cls":5,"spec":256,"spell":47540,"replace":0,"name":"Penance"}
+{"source":"class_spells","cls":5,"spec":256,"spell":200829,"replace":0,"name":"Plea"}
+{"source":"class_spells","cls":5,"spec":256,"spell":212036,"replace":0,"name":"Mass Resurrection"}
+{"source":"class_spells","cls":5,"spec":256,"spell":440006,"replace":0,"name":"Purify Disease"}
+{"source":"class_spells","cls":5,"spec":256,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":5,"spec":257,"spell":527,"replace":440006,"name":"Purify"}
+{"source":"class_spells","cls":5,"spec":257,"spell":33076,"replace":17,"name":"Prayer of Mending"}
+{"source":"class_spells","cls":5,"spec":257,"spell":212036,"replace":0,"name":"Mass Resurrection"}
+{"source":"class_spells","cls":5,"spec":257,"spell":440006,"replace":0,"name":"Purify Disease"}
+{"source":"class_spells","cls":5,"spec":257,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":5,"spec":258,"spell":15286,"replace":0,"name":"Vampiric Embrace"}
+{"source":"class_spells","cls":5,"spec":258,"spell":15407,"replace":585,"name":"Mind Flay"}
+{"source":"class_spells","cls":5,"spec":258,"spell":15487,"replace":0,"name":"Silence"}
+{"source":"class_spells","cls":5,"spec":258,"spell":34914,"replace":0,"name":"Vampiric Touch"}
+{"source":"class_spells","cls":5,"spec":258,"spell":47585,"replace":0,"name":"Dispersion"}
+{"source":"class_spells","cls":5,"spec":258,"spell":232698,"replace":0,"name":"Shadowform"}
+{"source":"class_spells","cls":5,"spec":258,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":6,"spec":0,"spell":3714,"replace":0,"name":"Path of Frost"}
+{"source":"class_spells","cls":6,"spec":0,"spell":43265,"replace":0,"name":"Death and Decay"}
+{"source":"class_spells","cls":6,"spec":0,"spell":45524,"replace":0,"name":"Chains of Ice"}
+{"source":"class_spells","cls":6,"spec":0,"spell":47541,"replace":0,"name":"Death Coil"}
+{"source":"class_spells","cls":6,"spec":0,"spell":48265,"replace":0,"name":"Death's Advance"}
+{"source":"class_spells","cls":6,"spec":0,"spell":48707,"replace":0,"name":"Anti-Magic Shell"}
+{"source":"class_spells","cls":6,"spec":0,"spell":49039,"replace":0,"name":"Lichborne"}
+{"source":"class_spells","cls":6,"spec":0,"spell":49576,"replace":0,"name":"Death Grip"}
+{"source":"class_spells","cls":6,"spec":0,"spell":50977,"replace":0,"name":"Death Gate"}
+{"source":"class_spells","cls":6,"spec":0,"spell":56222,"replace":0,"name":"Dark Command"}
+{"source":"class_spells","cls":6,"spec":0,"spell":61999,"replace":0,"name":"Raise Ally"}
+{"source":"class_spells","cls":6,"spec":0,"spell":316239,"replace":0,"name":"Rune Strike"}
+{"source":"class_spells","cls":6,"spec":250,"spell":195292,"replace":0,"name":"Death's Caress"}
+{"source":"class_spells","cls":6,"spec":250,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":6,"spec":251,"spell":194913,"replace":0,"name":"Glacial Advance"}
+{"source":"class_spells","cls":6,"spec":251,"spell":196770,"replace":0,"name":"Remorseless Winter"}
+{"source":"class_spells","cls":6,"spec":251,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":6,"spec":252,"spell":46584,"replace":46585,"name":"Raise Dead"}
+{"source":"class_spells","cls":6,"spec":252,"spell":85948,"replace":316239,"name":"Festering Strike"}
+{"source":"class_spells","cls":6,"spec":252,"spell":207317,"replace":0,"name":"Epidemic"}
+{"source":"class_spells","cls":6,"spec":252,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":7,"spec":0,"spell":546,"replace":0,"name":"Water Walking"}
+{"source":"class_spells","cls":7,"spec":0,"spell":556,"replace":0,"name":"Astral Recall"}
+{"source":"class_spells","cls":7,"spec":0,"spell":2008,"replace":0,"name":"Ancestral Spirit"}
+{"source":"class_spells","cls":7,"spec":0,"spell":2484,"replace":0,"name":"Earthbind Totem"}
+{"source":"class_spells","cls":7,"spec":0,"spell":2645,"replace":0,"name":"Ghost Wolf"}
+{"source":"class_spells","cls":7,"spec":0,"spell":2825,"replace":0,"name":"Bloodlust"}
+{"source":"class_spells","cls":7,"spec":0,"spell":6196,"replace":0,"name":"Far Sight"}
+{"source":"class_spells","cls":7,"spec":0,"spell":8004,"replace":0,"name":"Healing Surge"}
+{"source":"class_spells","cls":7,"spec":0,"spell":32182,"replace":0,"name":"Heroism"}
+{"source":"class_spells","cls":7,"spec":0,"spell":73899,"replace":0,"name":"Primal Strike"}
+{"source":"class_spells","cls":7,"spec":0,"spell":188196,"replace":0,"name":"Lightning Bolt"}
+{"source":"class_spells","cls":7,"spec":0,"spell":192106,"replace":0,"name":"Lightning Shield"}
+{"source":"class_spells","cls":7,"spec":0,"spell":462854,"replace":0,"name":"Skyfury"}
+{"source":"class_spells","cls":7,"spec":0,"spell":470411,"replace":0,"name":"Flame Shock"}
+{"source":"class_spells","cls":7,"spec":262,"spell":51490,"replace":0,"name":"Thunderstorm"}
+{"source":"class_spells","cls":7,"spec":262,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":7,"spec":263,"spell":17364,"replace":73899,"name":"Stormstrike"}
+{"source":"class_spells","cls":7,"spec":263,"spell":196884,"replace":0,"name":"Feral Lunge"}
+{"source":"class_spells","cls":7,"spec":263,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":7,"spec":264,"spell":52127,"replace":0,"name":"Water Shield"}
+{"source":"class_spells","cls":7,"spec":264,"spell":77130,"replace":440012,"name":"Purify Spirit"}
+{"source":"class_spells","cls":7,"spec":264,"spell":77472,"replace":8004,"name":"Healing Wave"}
+{"source":"class_spells","cls":7,"spec":264,"spell":212048,"replace":0,"name":"Ancestral Vision"}
+{"source":"class_spells","cls":7,"spec":264,"spell":440012,"replace":0,"name":"Cleanse Spirit"}
+{"source":"class_spells","cls":7,"spec":264,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":8,"spec":0,"spell":66,"replace":0,"name":"Invisibility"}
+{"source":"class_spells","cls":8,"spec":0,"spell":116,"replace":0,"name":"Frostbolt"}
+{"source":"class_spells","cls":8,"spec":0,"spell":120,"replace":0,"name":"Cone of Cold"}
+{"source":"class_spells","cls":8,"spec":0,"spell":122,"replace":0,"name":"Frost Nova"}
+{"source":"class_spells","cls":8,"spec":0,"spell":130,"replace":0,"name":"Slow Fall"}
+{"source":"class_spells","cls":8,"spec":0,"spell":1449,"replace":0,"name":"Arcane Explosion"}
+{"source":"class_spells","cls":8,"spec":0,"spell":1459,"replace":0,"name":"Arcane Intellect"}
+{"source":"class_spells","cls":8,"spec":0,"spell":1953,"replace":0,"name":"Blink"}
+{"source":"class_spells","cls":8,"spec":0,"spell":2139,"replace":0,"name":"Counterspell"}
+{"source":"class_spells","cls":8,"spec":0,"spell":80353,"replace":0,"name":"Time Warp"}
+{"source":"class_spells","cls":8,"spec":0,"spell":190336,"replace":0,"name":"Conjure Refreshment"}
+{"source":"class_spells","cls":8,"spec":0,"spell":319836,"replace":0,"name":"Fire Blast"}
+{"source":"class_spells","cls":8,"spec":0,"spell":343127,"replace":0,"name":"Teleport"}
+{"source":"class_spells","cls":8,"spec":0,"spell":343140,"replace":0,"name":"Portal"}
+{"source":"class_spells","cls":8,"spec":62,"spell":30451,"replace":116,"name":"Arcane Blast"}
+{"source":"class_spells","cls":8,"spec":62,"spell":44425,"replace":319836,"name":"Arcane Barrage"}
+{"source":"class_spells","cls":8,"spec":62,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":8,"spec":63,"spell":133,"replace":116,"name":"Fireball"}
+{"source":"class_spells","cls":8,"spec":63,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":8,"spec":64,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":9,"spec":0,"spell":126,"replace":0,"name":"Eye of Kilrogg"}
+{"source":"class_spells","cls":9,"spec":0,"spell":172,"replace":0,"name":"Corruption"}
+{"source":"class_spells","cls":9,"spec":0,"spell":686,"replace":0,"name":"Shadow Bolt"}
+{"source":"class_spells","cls":9,"spec":0,"spell":688,"replace":0,"name":"Summon Imp"}
+{"source":"class_spells","cls":9,"spec":0,"spell":691,"replace":0,"name":"Summon Felhunter"}
+{"source":"class_spells","cls":9,"spec":0,"spell":697,"replace":0,"name":"Summon Voidwalker"}
+{"source":"class_spells","cls":9,"spec":0,"spell":698,"replace":0,"name":"Ritual of Summoning"}
+{"source":"class_spells","cls":9,"spec":0,"spell":702,"replace":0,"name":"Curse of Weakness"}
+{"source":"class_spells","cls":9,"spec":0,"spell":1098,"replace":0,"name":"Subjugate Demon"}
+{"source":"class_spells","cls":9,"spec":0,"spell":5697,"replace":0,"name":"Unending Breath"}
+{"source":"class_spells","cls":9,"spec":0,"spell":5782,"replace":0,"name":"Fear"}
+{"source":"class_spells","cls":9,"spec":0,"spell":5784,"replace":0,"name":"Felsteed"}
+{"source":"class_spells","cls":9,"spec":0,"spell":6201,"replace":0,"name":"Create Healthstone"}
+{"source":"class_spells","cls":9,"spec":0,"spell":20707,"replace":0,"name":"Soulstone"}
+{"source":"class_spells","cls":9,"spec":0,"spell":23161,"replace":0,"name":"Dreadsteed"}
+{"source":"class_spells","cls":9,"spec":0,"spell":29893,"replace":0,"name":"Create Soulwell"}
+{"source":"class_spells","cls":9,"spec":0,"spell":104773,"replace":0,"name":"Unending Resolve"}
+{"source":"class_spells","cls":9,"spec":0,"spell":119898,"replace":0,"name":"Command Demon"}
+{"source":"class_spells","cls":9,"spec":0,"spell":234153,"replace":0,"name":"Drain Life"}
+{"source":"class_spells","cls":9,"spec":0,"spell":342601,"replace":0,"name":"Ritual of Doom"}
+{"source":"class_spells","cls":9,"spec":0,"spell":366222,"replace":0,"name":"Summon Sayaad"}
+{"source":"class_spells","cls":9,"spec":265,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":9,"spec":266,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":9,"spec":267,"spell":348,"replace":172,"name":"Immolate"}
+{"source":"class_spells","cls":9,"spec":267,"spell":29722,"replace":686,"name":"Incinerate"}
+{"source":"class_spells","cls":9,"spec":267,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":10,"spec":0,"spell":100780,"replace":0,"name":"Tiger Palm"}
+{"source":"class_spells","cls":10,"spec":0,"spell":100784,"replace":0,"name":"Blackout Kick"}
+{"source":"class_spells","cls":10,"spec":0,"spell":101546,"replace":0,"name":"Spinning Crane Kick"}
+{"source":"class_spells","cls":10,"spec":0,"spell":109132,"replace":0,"name":"Roll"}
+{"source":"class_spells","cls":10,"spec":0,"spell":115178,"replace":0,"name":"Resuscitate"}
+{"source":"class_spells","cls":10,"spec":0,"spell":115546,"replace":0,"name":"Provoke"}
+{"source":"class_spells","cls":10,"spec":0,"spell":116670,"replace":0,"name":"Vivify"}
+{"source":"class_spells","cls":10,"spec":0,"spell":117952,"replace":0,"name":"Crackling Jade Lightning"}
+{"source":"class_spells","cls":10,"spec":0,"spell":119381,"replace":0,"name":"Leg Sweep"}
+{"source":"class_spells","cls":10,"spec":0,"spell":125883,"replace":0,"name":"Zen Flight"}
+{"source":"class_spells","cls":10,"spec":0,"spell":322101,"replace":0,"name":"Expel Harm"}
+{"source":"class_spells","cls":10,"spec":0,"spell":322109,"replace":0,"name":"Touch of Death"}
+{"source":"class_spells","cls":10,"spec":268,"spell":322729,"replace":101546,"name":"Spinning Crane Kick"}
+{"source":"class_spells","cls":10,"spec":268,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":10,"spec":269,"spell":101545,"replace":0,"name":"Flying Serpent Kick"}
+{"source":"class_spells","cls":10,"spec":269,"spell":122470,"replace":0,"name":"Touch of Karma"}
+{"source":"class_spells","cls":10,"spec":269,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":10,"spec":270,"spell":115151,"replace":0,"name":"Renewing Mist"}
+{"source":"class_spells","cls":10,"spec":270,"spell":115450,"replace":0,"name":"Detox"}
+{"source":"class_spells","cls":10,"spec":270,"spell":212051,"replace":0,"name":"Reawaken"}
+{"source":"class_spells","cls":10,"spec":270,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":11,"spec":0,"spell":339,"replace":0,"name":"Entangling Roots"}
+{"source":"class_spells","cls":11,"spec":0,"spell":768,"replace":0,"name":"Cat Form"}
+{"source":"class_spells","cls":11,"spec":0,"spell":783,"replace":0,"name":"Travel Form"}
+{"source":"class_spells","cls":11,"spec":0,"spell":1126,"replace":0,"name":"Mark of the Wild"}
+{"source":"class_spells","cls":11,"spec":0,"spell":1850,"replace":0,"name":"Dash"}
+{"source":"class_spells","cls":11,"spec":0,"spell":5176,"replace":0,"name":"Wrath"}
+{"source":"class_spells","cls":11,"spec":0,"spell":5215,"replace":0,"name":"Prowl"}
+{"source":"class_spells","cls":11,"spec":0,"spell":5221,"replace":0,"name":"Shred"}
+{"source":"class_spells","cls":11,"spec":0,"spell":5225,"replace":0,"name":"Track Humanoids"}
+{"source":"class_spells","cls":11,"spec":0,"spell":5487,"replace":0,"name":"Bear Form"}
+{"source":"class_spells","cls":11,"spec":0,"spell":6795,"replace":0,"name":"Growl"}
+{"source":"class_spells","cls":11,"spec":0,"spell":8921,"replace":0,"name":"Moonfire"}
+{"source":"class_spells","cls":11,"spec":0,"spell":8936,"replace":0,"name":"Regrowth"}
+{"source":"class_spells","cls":11,"spec":0,"spell":20484,"replace":0,"name":"Rebirth"}
+{"source":"class_spells","cls":11,"spec":0,"spell":22568,"replace":0,"name":"Ferocious Bite"}
+{"source":"class_spells","cls":11,"spec":0,"spell":22812,"replace":0,"name":"Barkskin"}
+{"source":"class_spells","cls":11,"spec":0,"spell":33917,"replace":0,"name":"Mangle"}
+{"source":"class_spells","cls":11,"spec":0,"spell":50769,"replace":0,"name":"Revive"}
+{"source":"class_spells","cls":11,"spec":0,"spell":77758,"replace":0,"name":"Thrash"}
+{"source":"class_spells","cls":11,"spec":102,"spell":190984,"replace":5176,"name":"Wrath"}
+{"source":"class_spells","cls":11,"spec":102,"spell":191034,"replace":0,"name":"Starfall"}
+{"source":"class_spells","cls":11,"spec":102,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":11,"spec":103,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":11,"spec":104,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":11,"spec":105,"spell":88423,"replace":440015,"name":"Nature's Cure"}
+{"source":"class_spells","cls":11,"spec":105,"spell":212040,"replace":0,"name":"Revitalize"}
+{"source":"class_spells","cls":11,"spec":105,"spell":440015,"replace":0,"name":"Remove Corruption"}
+{"source":"class_spells","cls":11,"spec":105,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":12,"spec":0,"spell":131347,"replace":0,"name":"Glide"}
+{"source":"class_spells","cls":12,"spec":0,"spell":183752,"replace":0,"name":"Disrupt"}
+{"source":"class_spells","cls":12,"spec":0,"spell":185123,"replace":0,"name":"Throw Glaive"}
+{"source":"class_spells","cls":12,"spec":0,"spell":185245,"replace":0,"name":"Torment"}
+{"source":"class_spells","cls":12,"spec":0,"spell":188501,"replace":0,"name":"Spectral Sight"}
+{"source":"class_spells","cls":12,"spec":0,"spell":191427,"replace":0,"name":"Metamorphosis"}
+{"source":"class_spells","cls":12,"spec":0,"spell":258920,"replace":0,"name":"Immolation Aura"}
+{"source":"class_spells","cls":12,"spec":0,"spell":344859,"replace":0,"name":"Demon's Bite"}
+{"source":"class_spells","cls":12,"spec":0,"spell":344862,"replace":0,"name":"Chaos Strike"}
+{"source":"class_spells","cls":12,"spec":0,"spell":344865,"replace":0,"name":"Fel Rush"}
+{"source":"class_spells","cls":12,"spec":577,"spell":162243,"replace":344859,"name":"Demon's Bite"}
+{"source":"class_spells","cls":12,"spec":577,"spell":162794,"replace":344862,"name":"Chaos Strike"}
+{"source":"class_spells","cls":12,"spec":577,"spell":188499,"replace":0,"name":"Blade Dance"}
+{"source":"class_spells","cls":12,"spec":577,"spell":195072,"replace":344865,"name":"Fel Rush"}
+{"source":"class_spells","cls":12,"spec":577,"spell":198589,"replace":0,"name":"Blur"}
+{"source":"class_spells","cls":12,"spec":577,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":12,"spec":581,"spell":187827,"replace":191427,"name":"Metamorphosis"}
+{"source":"class_spells","cls":12,"spec":581,"spell":189110,"replace":344865,"name":"Infernal Strike"}
+{"source":"class_spells","cls":12,"spec":581,"spell":202138,"replace":0,"name":"Sigil of Chains"}
+{"source":"class_spells","cls":12,"spec":581,"spell":203720,"replace":0,"name":"Demon Spikes"}
+{"source":"class_spells","cls":12,"spec":581,"spell":204157,"replace":185123,"name":"Throw Glaive"}
+{"source":"class_spells","cls":12,"spec":581,"spell":204596,"replace":0,"name":"Sigil of Flame"}
+{"source":"class_spells","cls":12,"spec":581,"spell":228477,"replace":344862,"name":"Soul Cleave"}
+{"source":"class_spells","cls":12,"spec":581,"spell":263642,"replace":344859,"name":"Fracture"}
+{"source":"class_spells","cls":12,"spec":581,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":198589,"replace":0,"name":"Blur"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":473662,"replace":344859,"name":"Consume"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":1217605,"replace":191427,"name":"Void Metamorphosis"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":1226019,"replace":344862,"name":"Reap"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":1234796,"replace":344865,"name":"Shift"}
+{"source":"class_spells","cls":12,"spec":1480,"spell":1251417,"replace":188501,"name":"Spectral Sight"}
+{"source":"class_spells","cls":13,"spec":0,"spell":355913,"replace":0,"name":"Emerald Blossom"}
+{"source":"class_spells","cls":13,"spec":0,"spell":356995,"replace":0,"name":"Disintegrate"}
+{"source":"class_spells","cls":13,"spec":0,"spell":357208,"replace":0,"name":"Fire Breath"}
+{"source":"class_spells","cls":13,"spec":0,"spell":357210,"replace":0,"name":"Deep Breath"}
+{"source":"class_spells","cls":13,"spec":0,"spell":358267,"replace":0,"name":"Hover"}
+{"source":"class_spells","cls":13,"spec":0,"spell":361227,"replace":0,"name":"Return"}
+{"source":"class_spells","cls":13,"spec":0,"spell":361469,"replace":0,"name":"Living Flame"}
+{"source":"class_spells","cls":13,"spec":0,"spell":362969,"replace":0,"name":"Azure Strike"}
+{"source":"class_spells","cls":13,"spec":0,"spell":364342,"replace":0,"name":"Blessing of the Bronze"}
+{"source":"class_spells","cls":13,"spec":0,"spell":368970,"replace":0,"name":"Tail Swipe"}
+{"source":"class_spells","cls":13,"spec":0,"spell":390386,"replace":0,"name":"Fury of the Aspects"}
+{"source":"class_spells","cls":13,"spec":1467,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":13,"spec":1468,"spell":360823,"replace":365585,"name":"Naturalize"}
+{"source":"class_spells","cls":13,"spec":1468,"spell":361178,"replace":0,"name":"Mass Return"}
+{"source":"class_spells","cls":13,"spec":1468,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"class_spells","cls":13,"spec":1473,"spell":361021,"replace":0,"name":"Sense Power"}
+{"source":"class_spells","cls":13,"spec":1473,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":86101,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":137049,"replace":0,"name":"Arms Warrior"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":162698,"replace":0,"name":"Stat Negation Aura - Strength DPS"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":260708,"replace":0,"name":"Sweeping Strikes"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":279423,"replace":0,"name":"Seasoned Soldier"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":462115,"replace":0,"name":"Arms Warrior"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":462116,"replace":0,"name":"Warrior"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":1256919,"replace":0,"name":"Arms Warrior"}
+{"source":"specialization_spells","cls":1,"spec":71,"spell":1258398,"replace":0,"name":"Mastery: Master of Arms"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":5308,"replace":163201,"name":"Execute"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":46917,"replace":0,"name":"Titan's Grip"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":76856,"replace":0,"name":"Mastery: Unshackled Fury"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":81099,"replace":0,"name":"Titan's Grip: Single-Minded Fury"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":86110,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":137050,"replace":0,"name":"Fury Warrior"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":162698,"replace":0,"name":"Stat Negation Aura - Strength DPS"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":184361,"replace":0,"name":"Enrage"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":190411,"replace":1680,"name":"Whirlwind"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":231842,"replace":0,"name":"Dual Wield"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":462116,"replace":0,"name":"Warrior"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":462117,"replace":0,"name":"Fury Warrior"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":1,"spec":72,"spell":1257520,"replace":0,"name":"Fury Warrior"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":71,"replace":0,"name":"Vanguard"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":1161,"replace":0,"name":"Challenging Shout"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":5301,"replace":0,"name":"Revenge Trigger"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":20243,"replace":0,"name":"Devastate"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":76857,"replace":0,"name":"Mastery: Critical Block"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":86535,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":137048,"replace":0,"name":"Protection Warrior"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":161798,"replace":0,"name":"Riposte"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":162702,"replace":0,"name":"Stat Negation Aura - Strength Tank"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":231847,"replace":0,"name":"Shield Block"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":397708,"replace":0,"name":"Improved Execute"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":462116,"replace":0,"name":"Warrior"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":462119,"replace":0,"name":"Protection Warrior"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":1256935,"replace":0,"name":"Protection Warrior"}
+{"source":"specialization_spells","cls":1,"spec":73,"spell":1258163,"replace":0,"name":"Protection Warrior"}
+{"source":"specialization_spells","cls":1,"spec":1446,"spell":325446,"replace":0,"name":"Initial Warrior"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":498,"replace":0,"name":"Divine Protection"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":4987,"replace":440013,"name":"Cleanse"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":53563,"replace":0,"name":"Beacon of Light"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":53651,"replace":0,"name":"Light's Beacon"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":82326,"replace":0,"name":"Holy Light"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":86103,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":137029,"replace":0,"name":"Holy Paladin"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":162701,"replace":0,"name":"Stat Negation Aura - Intellect Healer"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":183997,"replace":0,"name":"Mastery: Lightbringer"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":212056,"replace":0,"name":"Absolution"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":231642,"replace":0,"name":"Tower of Radiance"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":275773,"replace":20271,"name":"Judgment"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":289941,"replace":0,"name":"Holy Shock"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":315867,"replace":0,"name":"Judgment"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":376996,"replace":0,"name":"Seasoned Warhorse"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":415091,"replace":53600,"name":"Shield of the Righteous"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":428076,"replace":0,"name":"Holy Paladin"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":440013,"replace":0,"name":"Cleanse Toxins"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":462092,"replace":0,"name":"Paladin"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":462093,"replace":0,"name":"Holy Paladin"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":2,"spec":65,"spell":1258016,"replace":0,"name":"Holy Paladin"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":25780,"replace":0,"name":"Righteous Fury"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":76671,"replace":0,"name":"Mastery: Divine Bulwark"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":86102,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":105805,"replace":0,"name":"Sanctuary"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":137028,"replace":0,"name":"Protection Paladin"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":161800,"replace":0,"name":"Riposte"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":162702,"replace":0,"name":"Stat Negation Aura - Strength Tank"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":275779,"replace":20271,"name":"Judgment"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":315867,"replace":0,"name":"Judgment"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":315921,"replace":0,"name":"Word of Glory"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":317907,"replace":0,"name":"Mastery: Divine Bulwark"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":327980,"replace":0,"name":"Consecration"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":342348,"replace":0,"name":"Crusader Strike"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":353367,"replace":0,"name":"Aegis of Light"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":358934,"replace":0,"name":"Aegis of Light"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":376996,"replace":0,"name":"Seasoned Warhorse"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":384376,"replace":0,"name":"Avenging Wrath"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":462092,"replace":0,"name":"Paladin"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":462095,"replace":0,"name":"Protection Paladin"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":1256936,"replace":0,"name":"Protection Paladin"}
+{"source":"specialization_spells","cls":2,"spec":66,"spell":1305063,"replace":0,"name":"Protection Paladin"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":85256,"replace":0,"name":"Templar's Verdict"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":86539,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":137027,"replace":0,"name":"Retribution Paladin"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":162698,"replace":0,"name":"Stat Negation Aura - Strength DPS"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":267316,"replace":0,"name":"Mastery: Highlord's Judgment"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":315867,"replace":0,"name":"Judgment"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":342348,"replace":0,"name":"Crusader Strike"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":376996,"replace":0,"name":"Seasoned Warhorse"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":384376,"replace":0,"name":"Avenging Wrath"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":403876,"replace":0,"name":"Divine Protection"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":404752,"replace":0,"name":"Instrument of Retribution"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":404834,"replace":0,"name":"Consecrated Blade"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":412314,"replace":0,"name":"Retribution Paladin"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":462092,"replace":0,"name":"Paladin"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":462096,"replace":0,"name":"Retribution Paladin"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":2,"spec":70,"spell":1258011,"replace":0,"name":"Retribution Paladin"}
+{"source":"specialization_spells","cls":2,"spec":1451,"spell":417383,"replace":0,"name":"Initial Paladin"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":53270,"replace":0,"name":"Exotic Beasts"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":76657,"replace":0,"name":"Mastery: Master of Beasts"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":137015,"replace":0,"name":"Beast Mastery Hunter"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":321297,"replace":0,"name":"Eyes of the Beast"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":462079,"replace":0,"name":"Beast Mastery Hunter"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":462080,"replace":0,"name":"Hunter"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":1244920,"replace":0,"name":"Track Pets"}
+{"source":"specialization_spells","cls":3,"spec":253,"spell":1256939,"replace":0,"name":"Beast Mastery Hunter"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":6197,"replace":0,"name":"Eagle Eye"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":137016,"replace":0,"name":"Marksmanship Hunter"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":193468,"replace":0,"name":"Mastery: Sniper Training"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":257620,"replace":0,"name":"Multi-Shot"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":462080,"replace":0,"name":"Hunter"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":462081,"replace":0,"name":"Marksmanship Hunter"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":466904,"replace":0,"name":"Harrier's Cry"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":1217788,"replace":0,"name":"Manhunter"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":1219616,"replace":0,"name":"Spotter's Mark"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":3,"spec":254,"spell":1256940,"replace":0,"name":"Marksmanship Hunter"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":137017,"replace":0,"name":"Survival Hunter"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":186289,"replace":0,"name":"Aspect of the Eagle"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":190925,"replace":0,"name":"Harpoon"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":193265,"replace":185358,"name":"Hatchet Toss"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":263135,"replace":0,"name":"Mastery: Spirit Bond"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":321297,"replace":0,"name":"Eyes of the Beast"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":462080,"replace":0,"name":"Hunter"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":462082,"replace":0,"name":"Survival Hunter"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":1244920,"replace":0,"name":"Track Pets"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":1256941,"replace":0,"name":"Survival Hunter"}
+{"source":"specialization_spells","cls":3,"spec":255,"spell":1277760,"replace":0,"name":"Dual Wield"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":703,"replace":0,"name":"Garrote"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":1329,"replace":1752,"name":"Mutilate"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":1943,"replace":0,"name":"Rupture"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":32645,"replace":196819,"name":"Envenom"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":51667,"replace":0,"name":"Cut to the Chase"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":51723,"replace":0,"name":"Fan of Knives"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":76803,"replace":0,"name":"Mastery: Potent Assassin"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":137037,"replace":0,"name":"Assassination Rogue"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":185565,"replace":0,"name":"Poisoned Knife"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":319473,"replace":0,"name":"Mastery: Potent Assassin"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":394932,"replace":0,"name":"Shadowstep"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":462102,"replace":0,"name":"Assassination Rogue"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":462103,"replace":0,"name":"Rogue"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":4,"spec":259,"spell":1256950,"replace":0,"name":"Assassination Rogue"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":2098,"replace":196819,"name":"Dispatch"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":13877,"replace":0,"name":"Blade Flurry"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":51667,"replace":0,"name":"Cut to the Chase"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":76806,"replace":0,"name":"Mastery: Main Gauche"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":79096,"replace":0,"name":"Restless Blades"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":137036,"replace":0,"name":"Outlaw Rogue"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":185763,"replace":0,"name":"Pistol Shot"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":193315,"replace":1752,"name":"Sinister Strike"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":195457,"replace":0,"name":"Grappling Hook"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":199736,"replace":0,"name":"Find Treasure"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":315341,"replace":0,"name":"Between the Eyes"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":462103,"replace":0,"name":"Rogue"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":462104,"replace":0,"name":"Outlaw Rogue"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":1214909,"replace":0,"name":"Roll the Bones"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":4,"spec":260,"spell":1256947,"replace":0,"name":"Outlaw Rogue"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":53,"replace":1752,"name":"Backstab"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":51667,"replace":0,"name":"Cut to the Chase"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":76808,"replace":0,"name":"Mastery: Executioner"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":114014,"replace":0,"name":"Shuriken Toss"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":137035,"replace":0,"name":"Subtlety Rogue"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":185313,"replace":0,"name":"Shadow Dance"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":185438,"replace":8676,"name":"Shadowstrike"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":196912,"replace":0,"name":"Shadow Techniques"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":197835,"replace":0,"name":"Shuriken Storm"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":280719,"replace":0,"name":"Secret Technique"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":319175,"replace":0,"name":"Black Powder"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":394935,"replace":0,"name":"Shadowstep"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":462103,"replace":0,"name":"Rogue"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":462105,"replace":0,"name":"Subtlety Rogue"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":1256946,"replace":0,"name":"Subtlety Rogue"}
+{"source":"specialization_spells","cls":4,"spec":261,"spell":1279401,"replace":0,"name":"Shuriken Storm"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":527,"replace":440006,"name":"Purify"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":47540,"replace":0,"name":"Penance"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":137032,"replace":0,"name":"Discipline Priest"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":162701,"replace":0,"name":"Stat Negation Aura - Intellect Healer"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":197419,"replace":0,"name":"Penance"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":200829,"replace":0,"name":"Plea"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":212036,"replace":0,"name":"Mass Resurrection"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":271534,"replace":0,"name":"Mastery: Grace"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":440006,"replace":0,"name":"Purify Disease"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":462097,"replace":0,"name":"Priest"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":462098,"replace":0,"name":"Discipline Priest"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":5,"spec":256,"spell":1256903,"replace":0,"name":"Discipline Priest"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":527,"replace":440006,"name":"Purify"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":20711,"replace":0,"name":"Spirit of Redemption"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":33076,"replace":17,"name":"Prayer of Mending"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":63733,"replace":0,"name":"Serendipity"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":77485,"replace":0,"name":"Mastery: Echo of Light"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":137031,"replace":0,"name":"Holy Priest"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":162701,"replace":0,"name":"Stat Negation Aura - Intellect Healer"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":212036,"replace":0,"name":"Mass Resurrection"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":440006,"replace":0,"name":"Purify Disease"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":462097,"replace":0,"name":"Priest"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":462099,"replace":0,"name":"Holy Priest"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":5,"spec":257,"spell":1238052,"replace":0,"name":"Holy Priest"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":15286,"replace":0,"name":"Vampiric Embrace"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":15407,"replace":585,"name":"Mind Flay"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":15487,"replace":0,"name":"Silence"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":34914,"replace":0,"name":"Vampiric Touch"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":47585,"replace":0,"name":"Dispersion"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":137033,"replace":0,"name":"Shadow Priest"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":232698,"replace":0,"name":"Shadowform"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":280752,"replace":0,"name":"Hallucinations"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":343690,"replace":0,"name":"Mastery: Shadow Weaving"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":397527,"replace":0,"name":"Insanity"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":462097,"replace":0,"name":"Priest"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":462101,"replace":0,"name":"Shadow Priest"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":5,"spec":258,"spell":1256905,"replace":0,"name":"Shadow Priest"}
+{"source":"specialization_spells","cls":5,"spec":1452,"spell":417191,"replace":0,"name":"Initial Priest"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":77513,"replace":0,"name":"Mastery: Blood Shield"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":81136,"replace":0,"name":"Crimson Scourge"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":86537,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":137008,"replace":0,"name":"Blood Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":161797,"replace":0,"name":"Riposte"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":162702,"replace":0,"name":"Stat Negation Aura - Strength Tank"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":195292,"replace":0,"name":"Death's Caress"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":195621,"replace":0,"name":"Frost Fever"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":374721,"replace":0,"name":"Blood Fortification"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":462061,"replace":0,"name":"Blood Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":462062,"replace":0,"name":"Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":6,"spec":250,"spell":1256916,"replace":0,"name":"Blood Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":674,"replace":0,"name":"Dual Wield"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":59057,"replace":0,"name":"Rime"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":77514,"replace":0,"name":"Mastery: Frozen Heart"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":81229,"replace":0,"name":"Runic Empowerment"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":81333,"replace":0,"name":"Might of the Frozen Wastes"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":86113,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":137006,"replace":0,"name":"Frost Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":162698,"replace":0,"name":"Stat Negation Aura - Strength DPS"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":178819,"replace":0,"name":"Dark Succor"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":194913,"replace":0,"name":"Glacial Advance"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":195621,"replace":0,"name":"Frost Fever"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":196770,"replace":0,"name":"Remorseless Winter"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":317214,"replace":0,"name":"Frostreaper"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":462062,"replace":0,"name":"Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":462063,"replace":0,"name":"Frost Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":6,"spec":251,"spell":1256915,"replace":0,"name":"Frost Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":46584,"replace":46585,"name":"Raise Dead"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":51462,"replace":0,"name":"Runic Corruption"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":77515,"replace":0,"name":"Mastery: Dreadblade"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":85948,"replace":316239,"name":"Festering Strike"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":86536,"replace":0,"name":"Plate Specialization"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":137007,"replace":0,"name":"Unholy Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":162698,"replace":0,"name":"Stat Negation Aura - Strength DPS"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":178819,"replace":0,"name":"Dark Succor"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":195621,"replace":0,"name":"Frost Fever"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":207317,"replace":0,"name":"Epidemic"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":325554,"replace":0,"name":"Dark Transformation"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":462062,"replace":0,"name":"Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":462064,"replace":0,"name":"Unholy Death Knight"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":1255830,"replace":0,"name":"Lesser Ghoul"}
+{"source":"specialization_spells","cls":6,"spec":252,"spell":1256918,"replace":0,"name":"Unholy Death Knight"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":51490,"replace":0,"name":"Thunderstorm"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":77756,"replace":0,"name":"Lava Surge"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":86108,"replace":0,"name":"Mail Specialization"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":137040,"replace":0,"name":"Elemental Shaman"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":168534,"replace":0,"name":"Mastery: Elemental Overload"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":187828,"replace":0,"name":"Maelstrom"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":343725,"replace":0,"name":"Maelstrom"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":378776,"replace":0,"name":"Inundate"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":462106,"replace":0,"name":"Shaman"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":462107,"replace":0,"name":"Elemental Shaman"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":7,"spec":262,"spell":1231772,"replace":0,"name":"Elemental Shaman"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":17364,"replace":73899,"name":"Stormstrike"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":77223,"replace":0,"name":"Mastery: Enhanced Elements"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":86099,"replace":0,"name":"Mail Specialization"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":86629,"replace":0,"name":"Dual Wield"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":137041,"replace":0,"name":"Enhancement Shaman"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":157444,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":196884,"replace":0,"name":"Feral Lunge"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":201845,"replace":0,"name":"Stormsurge"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":462106,"replace":0,"name":"Shaman"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":462108,"replace":0,"name":"Enhancement Shaman"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":1214207,"replace":0,"name":"Enhancement Shaman"}
+{"source":"specialization_spells","cls":7,"spec":263,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":52127,"replace":0,"name":"Water Shield"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":77130,"replace":440012,"name":"Purify Spirit"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":77226,"replace":0,"name":"Mastery: Deep Healing"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":77472,"replace":8004,"name":"Healing Wave"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":77756,"replace":0,"name":"Lava Surge"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":86100,"replace":0,"name":"Mail Specialization"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":137039,"replace":0,"name":"Restoration Shaman"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":162701,"replace":0,"name":"Stat Negation Aura - Intellect Healer"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":212048,"replace":0,"name":"Ancestral Vision"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":440012,"replace":0,"name":"Cleanse Spirit"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":462106,"replace":0,"name":"Shaman"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":462110,"replace":0,"name":"Restoration Shaman"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":7,"spec":264,"spell":1256945,"replace":0,"name":"Restoration Shaman"}
+{"source":"specialization_spells","cls":7,"spec":1444,"spell":417374,"replace":0,"name":"Initial Shaman"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":30451,"replace":116,"name":"Arcane Blast"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":44425,"replace":319836,"name":"Arcane Barrage"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":79684,"replace":0,"name":"Clearcasting"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":137021,"replace":0,"name":"Arcane Mage"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":190427,"replace":0,"name":"Arcane Charge"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":190740,"replace":0,"name":"Mastery: Savant"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":462083,"replace":0,"name":"Arcane Mage"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":462084,"replace":0,"name":"Mage"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":8,"spec":62,"spell":1256909,"replace":0,"name":"Arcane Mage"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":133,"replace":116,"name":"Fireball"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":12846,"replace":0,"name":"Mastery: Ignite"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":44448,"replace":0,"name":"Pyroblast Clearcasting Driver"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":137019,"replace":0,"name":"Fire Mage"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":195283,"replace":0,"name":"Hot Streak"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":462084,"replace":0,"name":"Mage"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":462085,"replace":0,"name":"Fire Mage"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":8,"spec":63,"spell":1256911,"replace":0,"name":"Fire Mage"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":137020,"replace":0,"name":"Frost Mage"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":462084,"replace":0,"name":"Mage"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":462086,"replace":0,"name":"Frost Mage"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":1246752,"replace":0,"name":"Mastery: Freeze and Shatter"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":1246769,"replace":0,"name":"Shatter"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":1247775,"replace":0,"name":"Winter's End"}
+{"source":"specialization_spells","cls":8,"spec":64,"spell":1256913,"replace":0,"name":"Frost Mage"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":77215,"replace":0,"name":"Mastery: Potent Afflictions"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":137043,"replace":0,"name":"Affliction Warlock"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":231811,"replace":0,"name":"Soulstone"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":462111,"replace":0,"name":"Affliction Warlock"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":462112,"replace":0,"name":"Warlock"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":9,"spec":265,"spell":1256906,"replace":0,"name":"Affliction Warlock"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":77219,"replace":0,"name":"Mastery: Master Demonologist"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":137044,"replace":0,"name":"Demonology Warlock"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":231811,"replace":0,"name":"Soulstone"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":334591,"replace":0,"name":"Fel Firebolt"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":462112,"replace":0,"name":"Warlock"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":462113,"replace":0,"name":"Demonology Warlock"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":1245325,"replace":0,"name":"Track Pets"}
+{"source":"specialization_spells","cls":9,"spec":266,"spell":1256907,"replace":0,"name":"Demonology Warlock"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":348,"replace":172,"name":"Immolate"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":29722,"replace":686,"name":"Incinerate"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":77220,"replace":0,"name":"Mastery: Chaotic Energies"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":137046,"replace":0,"name":"Destruction Warlock"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":157903,"replace":0,"name":"Warlock"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":193541,"replace":0,"name":"Immolate"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":231811,"replace":0,"name":"Soulstone"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":462112,"replace":0,"name":"Warlock"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":462114,"replace":0,"name":"Destruction Warlock"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":9,"spec":267,"spell":1256908,"replace":0,"name":"Destruction Warlock"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":115069,"replace":0,"name":"Stagger"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":117906,"replace":0,"name":"Mastery: Elusive Brawler"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":120225,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":124146,"replace":0,"name":"Dual Wield"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":137023,"replace":0,"name":"Brewmaster Monk"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":157445,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":162700,"replace":0,"name":"Stat Negation Aura - Agility Tank"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":216519,"replace":0,"name":"Celestial Fortune"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":231602,"replace":0,"name":"Improved Vivify"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":245013,"replace":0,"name":"Brewmaster's Balance"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":322102,"replace":0,"name":"Expel Harm"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":322729,"replace":101546,"name":"Spinning Crane Kick"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":325095,"replace":0,"name":"Touch of Death"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":346104,"replace":0,"name":"Windwalker Monk Two-Hand Adjustment"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":462087,"replace":0,"name":"Brewmaster Monk"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":462088,"replace":0,"name":"Monk"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":1256978,"replace":0,"name":"Brewmaster Monk"}
+{"source":"specialization_spells","cls":10,"spec":268,"spell":1258153,"replace":0,"name":"Brewmaster Monk"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":115151,"replace":0,"name":"Renewing Mist"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":115450,"replace":0,"name":"Detox"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":116645,"replace":0,"name":"Teachings of the Monastery"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":117907,"replace":0,"name":"Mastery: Gust of Mists"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":120224,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":137024,"replace":0,"name":"Mistweaver Monk"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":162701,"replace":0,"name":"Stat Negation Aura - Intellect Healer"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":202577,"replace":0,"name":"Dome of Mist"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":212051,"replace":0,"name":"Reawaken"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":388023,"replace":0,"name":"Ancient Teachings"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":428200,"replace":0,"name":"Mistweaver Monk"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":440008,"replace":0,"name":"Peer Into Peace"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":462088,"replace":0,"name":"Monk"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":462090,"replace":0,"name":"Mistweaver Monk"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":1258138,"replace":0,"name":"Mistweaver Monk"}
+{"source":"specialization_spells","cls":10,"spec":270,"spell":1285660,"replace":0,"name":"Serene Vitality"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":101545,"replace":0,"name":"Flying Serpent Kick"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":115636,"replace":0,"name":"Mastery: Combo Strikes"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":116092,"replace":0,"name":"Afterlife"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":120227,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":122470,"replace":0,"name":"Touch of Karma"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":124146,"replace":0,"name":"Dual Wield"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":128595,"replace":0,"name":"Combat Conditioning"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":137025,"replace":0,"name":"Windwalker Monk"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":157445,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":261916,"replace":0,"name":"Blackout Kick"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":322719,"replace":0,"name":"Afterlife"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":323999,"replace":0,"name":"Empowered Tiger Lightning"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":325215,"replace":0,"name":"Touch of Death"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":343730,"replace":0,"name":"Spinning Crane Kick"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":343731,"replace":0,"name":"Disable"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":346104,"replace":0,"name":"Windwalker Monk Two-Hand Adjustment"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":462088,"replace":0,"name":"Monk"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":462091,"replace":0,"name":"Windwalker Monk"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":1222923,"replace":0,"name":"Windwalker Monk"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":10,"spec":269,"spell":1258122,"replace":0,"name":"Windwalker Monk"}
+{"source":"specialization_spells","cls":10,"spec":1450,"spell":362170,"replace":0,"name":"Initial Monk"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":86104,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":137013,"replace":0,"name":"Balance Druid"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":190984,"replace":5176,"name":"Wrath"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":191034,"replace":0,"name":"Starfall"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":197490,"replace":0,"name":"Feral Affinity"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":197911,"replace":0,"name":"Astral Power"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":228545,"replace":0,"name":"Shapeshift Form"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":231042,"replace":0,"name":"Owlkin Frenzy"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":326646,"replace":0,"name":"Moonfire"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":393014,"replace":0,"name":"Mastery: Astral Invocation"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":405834,"replace":0,"name":"Improved Prowl"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":462068,"replace":0,"name":"Balance Druid"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":462069,"replace":0,"name":"Druid"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":1256996,"replace":0,"name":"Balance Druid"}
+{"source":"specialization_spells","cls":11,"spec":102,"spell":1297521,"replace":0,"name":"Stellar Protection"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":16949,"replace":0,"name":"Feral Instinct"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":16974,"replace":0,"name":"Predatory Swiftness"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":77493,"replace":0,"name":"Mastery: Razor Claws"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":86097,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":137011,"replace":0,"name":"Feral Druid"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":157447,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":197692,"replace":0,"name":"Feral Overrides Passive"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":228545,"replace":0,"name":"Shapeshift Form"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":300349,"replace":0,"name":"Feline Adept"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":462069,"replace":0,"name":"Druid"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":462070,"replace":0,"name":"Feral Druid"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":1249752,"replace":0,"name":"Waiting for Energy"}
+{"source":"specialization_spells","cls":11,"spec":103,"spell":1256992,"replace":0,"name":"Feral Druid"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":86096,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":137010,"replace":0,"name":"Guardian Druid"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":155783,"replace":0,"name":"Mastery: Nature's Guardian"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":157447,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":159195,"replace":0,"name":"Mastery: Nature's Guardian"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":162700,"replace":0,"name":"Stat Negation Aura - Agility Tank"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":197490,"replace":0,"name":"Feral Affinity"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":228545,"replace":0,"name":"Shapeshift Form"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":231065,"replace":0,"name":"Lightning Reflexes"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":270100,"replace":0,"name":"Bear Form"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":300346,"replace":0,"name":"Ursine Adept"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":405834,"replace":0,"name":"Improved Prowl"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":462069,"replace":0,"name":"Druid"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":462071,"replace":0,"name":"Guardian Druid"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":11,"spec":104,"spell":1256993,"replace":0,"name":"Guardian Druid"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":77495,"replace":0,"name":"Mastery: Harmony"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":86093,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":88423,"replace":440015,"name":"Nature's Cure"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":137012,"replace":0,"name":"Restoration Druid"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":162701,"replace":0,"name":"Stat Negation Aura - Intellect Healer"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":197490,"replace":0,"name":"Feral Affinity"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":212040,"replace":0,"name":"Revitalize"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":405834,"replace":0,"name":"Improved Prowl"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":440015,"replace":0,"name":"Remove Corruption"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":462069,"replace":0,"name":"Druid"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":462073,"replace":0,"name":"Restoration Druid"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":468146,"replace":0,"name":"Reactive Resin"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":11,"spec":105,"spell":1256995,"replace":0,"name":"Restoration Druid"}
+{"source":"specialization_spells","cls":11,"spec":1447,"spell":417382,"replace":0,"name":"Initial Druid"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":162243,"replace":344859,"name":"Demon's Bite"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":162697,"replace":0,"name":"Stat Negation Aura - Agility DPS"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":162794,"replace":344862,"name":"Chaos Strike"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":178940,"replace":0,"name":"Shattered Souls"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":178976,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":185164,"replace":0,"name":"Mastery: Demonic Presence"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":188499,"replace":0,"name":"Blade Dance"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":195072,"replace":344865,"name":"Fel Rush"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":197125,"replace":0,"name":"Chaos Strike"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":198589,"replace":0,"name":"Blur"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":203555,"replace":0,"name":"Demon Blades"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":206478,"replace":0,"name":"Demonic Appetite"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":212612,"replace":0,"name":"Havoc Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":221351,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":278386,"replace":0,"name":"Demonic Wards"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":320377,"replace":0,"name":"Immolation Aura"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":320402,"replace":0,"name":"Blade Dance"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":462065,"replace":0,"name":"Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":462066,"replace":0,"name":"Havoc Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":12,"spec":577,"spell":1256955,"replace":0,"name":"Havoc Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":162700,"replace":0,"name":"Stat Negation Aura - Agility Tank"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":187827,"replace":191427,"name":"Metamorphosis"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":189110,"replace":344865,"name":"Infernal Strike"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":189926,"replace":0,"name":"Increased Threat"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":202138,"replace":0,"name":"Sigil of Chains"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":203513,"replace":0,"name":"Demonic Wards"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":203720,"replace":0,"name":"Demon Spikes"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":203747,"replace":0,"name":"Mastery: Fel Blood"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":203783,"replace":0,"name":"Shear"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":204157,"replace":185123,"name":"Throw Glaive"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":204254,"replace":0,"name":"Shattered Souls"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":204596,"replace":0,"name":"Sigil of Flame"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":207197,"replace":0,"name":"Riposte"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":212611,"replace":0,"name":"Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":212613,"replace":0,"name":"Vengeance Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":221351,"replace":0,"name":"Critical Strikes"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":226359,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":228477,"replace":344862,"name":"Soul Cleave"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":263642,"replace":344859,"name":"Fracture"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":320378,"replace":0,"name":"Immolation Aura"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":320380,"replace":0,"name":"Thick Skin"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":320639,"replace":0,"name":"Fel Devastation"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":320794,"replace":0,"name":"Sigil of Flame"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":320962,"replace":0,"name":"Fiery Brand"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":321028,"replace":0,"name":"Demon Spikes"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":321067,"replace":0,"name":"Metamorphosis"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":321068,"replace":0,"name":"Metamorphosis"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":321299,"replace":0,"name":"Mastery: Fel Blood"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":462065,"replace":0,"name":"Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":462067,"replace":0,"name":"Vengeance Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":12,"spec":581,"spell":1256959,"replace":0,"name":"Vengeance Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":162699,"replace":0,"name":"Stat Negation Aura - Intellect DPS"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":198589,"replace":0,"name":"Blur"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":462065,"replace":0,"name":"Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":473662,"replace":344859,"name":"Consume"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1213636,"replace":0,"name":"Devourer Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1217605,"replace":191427,"name":"Void Metamorphosis"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1226019,"replace":344862,"name":"Reap"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1227619,"replace":0,"name":"Shattered Souls"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1234796,"replace":344865,"name":"Shift"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1238855,"replace":0,"name":"Mastery: Monster Within"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1251417,"replace":188501,"name":"Spectral Sight"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1256964,"replace":0,"name":"Devourer Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1256968,"replace":0,"name":"Devourer Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1260008,"replace":0,"name":"Grim Focus"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1277734,"replace":0,"name":"Leather Specialization"}
+{"source":"specialization_spells","cls":12,"spec":1480,"spell":1277736,"replace":0,"name":"Demonic Wards"}
+{"source":"specialization_spells","cls":12,"spec":1456,"spell":1285383,"replace":0,"name":"Initial Demon Hunter"}
+{"source":"specialization_spells","cls":12,"spec":1456,"spell":1285387,"replace":0,"name":"Shattered Souls"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":356809,"replace":0,"name":"Devastation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":362980,"replace":0,"name":"Mastery: Giantkiller"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":365261,"replace":0,"name":"Emerald Blossom"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":462075,"replace":0,"name":"Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":462076,"replace":0,"name":"Devastation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":1256943,"replace":0,"name":"Devastation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1467,"spell":1286123,"replace":0,"name":"Devastation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":356810,"replace":0,"name":"Preservation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":360823,"replace":365585,"name":"Naturalize"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":361178,"replace":0,"name":"Mass Return"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":363510,"replace":0,"name":"Mastery: Life-Binder"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":365262,"replace":0,"name":"Improved Emerald Blossom"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":462075,"replace":0,"name":"Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":462078,"replace":0,"name":"Preservation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":13,"spec":1468,"spell":1256944,"replace":0,"name":"Preservation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":361021,"replace":0,"name":"Sense Power"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":365261,"replace":0,"name":"Emerald Blossom"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":395153,"replace":0,"name":"Sands of Time"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":396043,"replace":0,"name":"Close as Clutchmates"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":396186,"replace":0,"name":"Augmentation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":406041,"replace":0,"name":"Nourishing Sands"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":406380,"replace":0,"name":"Mastery: Timewalker"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":462074,"replace":0,"name":"Augmentation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":462075,"replace":0,"name":"Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":1229376,"replace":0,"name":"Single-Button Assistant"}
+{"source":"specialization_spells","cls":13,"spec":1473,"spell":1256942,"replace":0,"name":"Augmentation Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1465,"spell":356816,"replace":0,"name":"Initial Evoker"}
+{"source":"specialization_spells","cls":13,"spec":1465,"spell":365261,"replace":0,"name":"Emerald Blossom"}
+{"source":"rank_spells","cls":1,"spec":0,"spell":319158,"replace":0,"name":"Victory Rush"}
+{"source":"rank_spells","cls":2,"spec":0,"spell":327977,"replace":0,"name":"Judgment"}
+{"source":"rank_spells","cls":2,"spec":65,"spell":315867,"replace":0,"name":"Judgment"}
+{"source":"rank_spells","cls":2,"spec":66,"spell":358934,"replace":0,"name":"Aegis of Light"}
+{"source":"rank_spells","cls":2,"spec":66,"spell":327980,"replace":0,"name":"Consecration"}
+{"source":"rank_spells","cls":2,"spec":66,"spell":342348,"replace":0,"name":"Crusader Strike"}
+{"source":"rank_spells","cls":2,"spec":66,"spell":315867,"replace":0,"name":"Judgment"}
+{"source":"rank_spells","cls":2,"spec":66,"spell":317907,"replace":0,"name":"Mastery: Divine Bulwark"}
+{"source":"rank_spells","cls":2,"spec":66,"spell":315921,"replace":0,"name":"Word of Glory"}
+{"source":"rank_spells","cls":2,"spec":70,"spell":342348,"replace":0,"name":"Crusader Strike"}
+{"source":"rank_spells","cls":2,"spec":70,"spell":315867,"replace":0,"name":"Judgment"}
+{"source":"rank_spells","cls":4,"spec":259,"spell":319473,"replace":0,"name":"Mastery: Potent Assassin"}
+{"source":"rank_spells","cls":4,"spec":261,"spell":1279401,"replace":0,"name":"Shuriken Storm"}
+{"source":"rank_spells","cls":6,"spec":252,"spell":325554,"replace":0,"name":"Dark Transformation"}
+{"source":"rank_spells","cls":7,"spec":0,"spell":318044,"replace":0,"name":"Lightning Bolt"}
+{"source":"rank_spells","cls":9,"spec":0,"spell":342914,"replace":0,"name":"Fear"}
+{"source":"rank_spells","cls":9,"spec":265,"spell":231811,"replace":0,"name":"Soulstone"}
+{"source":"rank_spells","cls":9,"spec":266,"spell":334591,"replace":0,"name":"Fel Firebolt"}
+{"source":"rank_spells","cls":9,"spec":266,"spell":231811,"replace":0,"name":"Soulstone"}
+{"source":"rank_spells","cls":9,"spec":267,"spell":231811,"replace":0,"name":"Soulstone"}
+{"source":"rank_spells","cls":10,"spec":268,"spell":322102,"replace":0,"name":"Expel Harm"}
+{"source":"rank_spells","cls":10,"spec":268,"spell":325095,"replace":0,"name":"Touch of Death"}
+{"source":"rank_spells","cls":10,"spec":269,"spell":322719,"replace":0,"name":"Afterlife"}
+{"source":"rank_spells","cls":10,"spec":269,"spell":261916,"replace":0,"name":"Blackout Kick"}
+{"source":"rank_spells","cls":10,"spec":269,"spell":343731,"replace":0,"name":"Disable"}
+{"source":"rank_spells","cls":10,"spec":269,"spell":343730,"replace":0,"name":"Spinning Crane Kick"}
+{"source":"rank_spells","cls":10,"spec":269,"spell":325215,"replace":0,"name":"Touch of Death"}
+{"source":"rank_spells","cls":11,"spec":0,"spell":343238,"replace":0,"name":"Entangling Roots"}
+{"source":"rank_spells","cls":11,"spec":0,"spell":159456,"replace":0,"name":"Travel Form"}
+{"source":"rank_spells","cls":11,"spec":102,"spell":326646,"replace":0,"name":"Moonfire"}
+{"source":"rank_spells","cls":11,"spec":104,"spell":270100,"replace":0,"name":"Bear Form"}
+{"source":"rank_spells","cls":12,"spec":0,"spell":320364,"replace":0,"name":"Immolation Aura"}
+{"source":"rank_spells","cls":12,"spec":577,"spell":320402,"replace":0,"name":"Blade Dance"}
+{"source":"rank_spells","cls":12,"spec":577,"spell":320377,"replace":0,"name":"Immolation Aura"}
+{"source":"rank_spells","cls":12,"spec":581,"spell":321028,"replace":0,"name":"Demon Spikes"}
+{"source":"rank_spells","cls":12,"spec":581,"spell":320639,"replace":0,"name":"Fel Devastation"}
+{"source":"rank_spells","cls":12,"spec":581,"spell":320962,"replace":0,"name":"Fiery Brand"}
+{"source":"rank_spells","cls":12,"spec":581,"spell":321299,"replace":0,"name":"Mastery: Fel Blood"}
+{"source":"rank_spells","cls":12,"spec":581,"spell":321068,"replace":0,"name":"Metamorphosis"}
+{"source":"rank_spells","cls":12,"spec":581,"spell":321067,"replace":0,"name":"Metamorphosis"}
+{"source":"mastery","cls":8,"spec":62,"spell":190740,"replace":0,"name":"Mastery: Savant"}
+{"source":"mastery","cls":8,"spec":63,"spell":12846,"replace":0,"name":"Mastery: Ignite"}
+{"source":"mastery","cls":8,"spec":64,"spell":1246752,"replace":0,"name":"Mastery: Freeze and Shatter"}
+{"source":"mastery","cls":2,"spec":65,"spell":183997,"replace":0,"name":"Mastery: Lightbringer"}
+{"source":"mastery","cls":2,"spec":66,"spell":76671,"replace":0,"name":"Mastery: Divine Bulwark"}
+{"source":"mastery","cls":2,"spec":70,"spell":267316,"replace":0,"name":"Mastery: Highlord's Judgment"}
+{"source":"mastery","cls":1,"spec":71,"spell":1258398,"replace":0,"name":"Mastery: Master of Arms"}
+{"source":"mastery","cls":1,"spec":72,"spell":76856,"replace":0,"name":"Mastery: Unshackled Fury"}
+{"source":"mastery","cls":1,"spec":73,"spell":76857,"replace":0,"name":"Mastery: Critical Block"}
+{"source":"mastery","cls":11,"spec":102,"spell":393014,"replace":0,"name":"Mastery: Astral Invocation"}
+{"source":"mastery","cls":11,"spec":103,"spell":77493,"replace":0,"name":"Mastery: Razor Claws"}
+{"source":"mastery","cls":11,"spec":104,"spell":155783,"replace":0,"name":"Mastery: Nature's Guardian"}
+{"source":"mastery","cls":11,"spec":105,"spell":77495,"replace":0,"name":"Mastery: Harmony"}
+{"source":"mastery","cls":6,"spec":250,"spell":77513,"replace":0,"name":"Mastery: Blood Shield"}
+{"source":"mastery","cls":6,"spec":251,"spell":77514,"replace":0,"name":"Mastery: Frozen Heart"}
+{"source":"mastery","cls":6,"spec":252,"spell":77515,"replace":0,"name":"Mastery: Dreadblade"}
+{"source":"mastery","cls":3,"spec":253,"spell":76657,"replace":0,"name":"Mastery: Master of Beasts"}
+{"source":"mastery","cls":3,"spec":254,"spell":193468,"replace":0,"name":"Mastery: Sniper Training (desc=Mastery)"}
+{"source":"mastery","cls":3,"spec":255,"spell":263135,"replace":0,"name":"Mastery: Spirit Bond"}
+{"source":"mastery","cls":5,"spec":256,"spell":271534,"replace":0,"name":"Mastery: Grace"}
+{"source":"mastery","cls":5,"spec":257,"spell":77485,"replace":0,"name":"Mastery: Echo of Light"}
+{"source":"mastery","cls":5,"spec":258,"spell":343690,"replace":0,"name":"Mastery: Shadow Weaving"}
+{"source":"mastery","cls":4,"spec":259,"spell":76803,"replace":0,"name":"Mastery: Potent Assassin"}
+{"source":"mastery","cls":4,"spec":260,"spell":76806,"replace":0,"name":"Mastery: Main Gauche"}
+{"source":"mastery","cls":4,"spec":261,"spell":76808,"replace":0,"name":"Mastery: Executioner"}
+{"source":"mastery","cls":7,"spec":262,"spell":168534,"replace":0,"name":"Mastery: Elemental Overload"}
+{"source":"mastery","cls":7,"spec":263,"spell":77223,"replace":0,"name":"Mastery: Enhanced Elements"}
+{"source":"mastery","cls":7,"spec":264,"spell":77226,"replace":0,"name":"Mastery: Deep Healing"}
+{"source":"mastery","cls":9,"spec":265,"spell":77215,"replace":0,"name":"Mastery: Potent Afflictions"}
+{"source":"mastery","cls":9,"spec":266,"spell":77219,"replace":0,"name":"Mastery: Master Demonologist"}
+{"source":"mastery","cls":9,"spec":267,"spell":77220,"replace":0,"name":"Mastery: Chaotic Energies"}
+{"source":"mastery","cls":10,"spec":268,"spell":117906,"replace":0,"name":"Mastery: Elusive Brawler"}
+{"source":"mastery","cls":10,"spec":269,"spell":115636,"replace":0,"name":"Mastery: Combo Strikes"}
+{"source":"mastery","cls":10,"spec":270,"spell":117907,"replace":0,"name":"Mastery: Gust of Mists"}
+{"source":"mastery","cls":12,"spec":577,"spell":185164,"replace":0,"name":"Mastery: Demonic Presence"}
+{"source":"mastery","cls":12,"spec":581,"spell":203747,"replace":0,"name":"Mastery: Fel Blood"}
+{"source":"mastery","cls":13,"spec":1467,"spell":362980,"replace":0,"name":"Mastery: Giantkiller"}
+{"source":"mastery","cls":13,"spec":1468,"spell":363510,"replace":0,"name":"Mastery: Life-Binder"}
+{"source":"mastery","cls":13,"spec":1473,"spell":406380,"replace":0,"name":"Mastery: Timewalker"}
+{"source":"mastery","cls":12,"spec":1480,"spell":1238855,"replace":0,"name":"Mastery: Monster Within"}

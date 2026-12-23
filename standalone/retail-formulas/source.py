@@ -1,0 +1,109 @@
+"""Read the pinned Live tables and query the matching SimC executable."""
+
+import ast
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import re
+import subprocess
+
+REVISION = "18428cd"
+BUILD = "12.1.0.69587"
+LEVEL = 90
+
+
+def table(dbc, name, index=0):
+    body = (dbc / (name + ".inc")).read_text().split("static ")[index + 1]
+    result = []
+    for line in body.splitlines()[1:]:
+        if line.startswith("  { "):
+            fields = line.split(" //")[0].strip().rstrip(",")
+            result.append(ast.literal_eval(fields.replace("{", "[").replace("}", "]")))
+    if len(result) != int(re.search(r", (\d+)>", body)[1]):
+        raise ValueError(name)
+    return result
+
+
+def inventory(dbc):
+    if BUILD not in (dbc / "trait_data.inc").read_text().splitlines()[0]:
+        raise ValueError("Wrong DBC build")
+    names = {
+        k: int(v)
+        for k, v in re.findall(
+            r"(\w+)\s*=\s*(\d+)", (dbc / "sc_specialization_data.inc").read_text()
+        )
+    }
+    groups = re.findall(
+        r"^  \{\n([^}]+)\}", (dbc / "sc_spec_list.inc").read_text(), re.M
+    )
+    specs = {
+        names[n]: (c, n)
+        for c, g in enumerate(groups)
+        if c
+        for n in re.findall(r"\w+", g)
+        if n != "SPEC_NONE"
+    }
+    talents = table(dbc, "trait_data")
+    books = [
+        (source, *row[:5])
+        for source in ("class_spells", "specialization_spells", "rank_spells")
+        for row in table(dbc, source)
+        if row[0]
+    ]
+    books.extend(
+        ("mastery", specs[s][0], s, i, 0, "") for s, i in table(dbc, "mastery_spells")
+    )
+    if len(specs) != 40:
+        raise ValueError(specs)
+    return specs, talents, books
+
+
+def query(sim, ids):
+    arg = "|".join(f"spell.id={i}" for i in ids)
+    raw = subprocess.check_output([sim, f"spell_query={arg}@{LEVEL}"], text=True)
+    if REVISION not in raw or BUILD + " Live" not in raw:
+        raise ValueError("Expected Live SimC " + REVISION)
+    return {
+        int(re.search(r"id=(\d+)", b)[1]): b
+        for b in raw.split("Name             : ")[1:]
+    }
+
+
+def module_links(dbc):
+    # Static references are candidates for review, not proof of spec availability.
+    root = dbc.parents[1] / "class_modules"
+    links = {}
+    for path in sorted(root.rglob("*.cpp")):
+        if path.name == "sc_enemy.cpp" or "apl" in path.parts:
+            continue
+        code = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
+        ids = set(
+            map(
+                int,
+                re.findall(r"\bfind_spell\(\s*(\d+)\s*\)", re.sub("//.*", "", code)),
+            )
+        )
+        if ids:
+            links[str(path.relative_to(root))] = sorted(ids - {0})
+    return links
+
+
+def fetch(sim, dbc):
+    _, talents, books = inventory(dbc)
+    pending = {i for t in talents for i in t[7:10]} | {i for b in books for i in b[3:5]}
+    pending.update(i for ids in module_links(dbc).values() for i in ids)
+    seen = {0}
+    raw = {}
+    with ThreadPoolExecutor(4) as pool:
+        while pending - seen:
+            ids = sorted(pending - seen)
+            seen.update(ids)
+            pending = set()
+            for batch in pool.map(
+                lambda x: query(sim, x),
+                [ids[i : i + 70] for i in range(0, len(ids), 70)],
+            ):
+                raw.update(batch)
+                for block in batch.values():
+                    pending.update(map(int, re.findall(r"Trigger Spell: (\d+)", block)))
+            print(len(raw), "spells", len(seen) - len(raw) - 1, "missing", flush=True)
+    return raw
