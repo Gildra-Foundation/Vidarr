@@ -24,6 +24,7 @@ struct Part {
 
 #[derive(Clone, Copy)]
 enum Action {
+    Omitted,
     Recklessness,
     Rampage,
     Strike(StrikeFamily, bool),
@@ -43,24 +44,33 @@ fn priority() -> Result<crate::apl::Policy<Action>, crate::Error> {
         let name = line.strip_prefix("actions+=/").ok_or(crate::Error::Entry)?;
         rows.push(("default", "+=", name, "-"));
     }
-    crate::apl::Policy::from_rows(
-        rows,
-        "default",
-        |_, _| None,
-        |name, _| {
-            Some(match name {
-                "recklessness" => Action::Recklessness,
-                "rampage" => Action::Rampage,
-                "bloodthirst" => Action::Strike(StrikeFamily::Bloodthirst, false),
-                "bloodbath" => Action::Strike(StrikeFamily::Bloodthirst, true),
-                "raging_blow" => Action::Strike(StrikeFamily::RagingBlow, false),
-                "crushing_blow" => Action::Strike(StrikeFamily::RagingBlow, true),
-                _ => return None,
-            })
-        },
-    )
-    .map_err(|_| crate::Error::Entry)
+    crate::apl::Policy::from_rows(rows, "default", |_, _| None, |name, _| attack(name))
+        .map_err(|_| crate::Error::Entry)
 }
+
+fn attack(name: &str) -> Option<Action> {
+    Some(match name {
+        "recklessness" => Action::Recklessness,
+        "rampage" => Action::Rampage,
+        "bloodthirst" => Action::Strike(StrikeFamily::Bloodthirst, false),
+        "bloodbath" => Action::Strike(StrikeFamily::Bloodthirst, true),
+        "raging_blow" => Action::Strike(StrikeFamily::RagingBlow, false),
+        "crushing_blow" => Action::Strike(StrikeFamily::RagingBlow, true),
+        _ => return None,
+    })
+}
+
+const SLAYER_INPUTS: [&str; 9] = [
+    "buff.enrage.remains",
+    "gcd",
+    "buff.recklessness.up",
+    "rage",
+    "cooldown.bladestorm.ready",
+    "buff.hack_and_slash.up",
+    "target.time_to_die",
+    "buff.sudden_death.up",
+    "buff.bladestorm.up",
+];
 
 struct BlowPlan {
     reset: [[f64; 2]; 2],
@@ -112,6 +122,7 @@ impl BlowPlan {
 }
 
 pub struct RagePlan {
+    slayer_control: bool,
     blows: BlowPlan,
     priority: crate::apl::Policy<Action>,
     common: Plan,
@@ -208,6 +219,7 @@ impl RagePlan {
         });
         Ok(Self {
             priority: priority()?,
+            slayer_control: false,
             blows,
             common,
             hands,
@@ -219,6 +231,31 @@ impl RagePlan {
             swing_bonus: 1. + raw(1719, 1) / 100.,
             ability_bonus: 1. + raw(1719, 6) / 100.,
         })
+    }
+
+    /// Reorder only the actions of tests/rage.simc by the Live Slayer list.
+    /// This explicit experiment is not a full Slayer character.
+    pub fn slayer_control(mut self) -> Result<Self, crate::Error> {
+        self.priority = crate::apl::Policy::prepare(
+            72,
+            "slayer",
+            |_, key| SLAYER_INPUTS.iter().position(|&s| s == key),
+            |name, opts| {
+                if !opts.is_empty() {
+                    None
+                } else {
+                    match name {
+                        "bladestorm" | "execute" | "odyns_fury" | "whirlwind" | "storm_bolt" => {
+                            Some(Action::Omitted)
+                        }
+                        _ => attack(name),
+                    }
+                }
+            },
+        )
+        .map_err(|_| crate::Error::Entry)?;
+        self.slayer_control = true;
+        Ok(self)
     }
 
     pub fn start(&self, seed: u64, trial: u64) -> Fighter<'_> {
@@ -256,6 +293,26 @@ pub struct Fighter<'a> {
     hack_until: Ms,
     hack_ready: Ms,
     pub hack_ms: Ms,
+}
+
+// A decision based on remaining time needs a single consistent expiry.
+// Draw from the conditional distribution only when Rampage is affordable.
+fn observe_expiry(r: &mut Rotation<'_>, rng: &mut Stream) -> Ms {
+    let mut remaining = 1.;
+    let mut chosen = r.states.last().unwrap().0;
+    for &(expiry, mass) in &r.states {
+        if mass <= 0. {
+            continue;
+        }
+        if mass >= remaining || rng.roll((mass / remaining).min(1.)) {
+            chosen = expiry;
+            break;
+        }
+        remaining -= mass;
+    }
+    r.states.clear();
+    r.states.push((chosen, 1.));
+    chosen
 }
 
 impl Fighter<'_> {
@@ -312,6 +369,22 @@ impl Actor for Fighter<'_> {
                     strike = Some(skill);
                     break;
                 }
+                // The controlled profile never starts a Bladestorm cooldown.
+                let mut slots = [0.; SLAYER_INPUTS.len()];
+                if p.slayer_control && self.rage >= p.cost {
+                    let remains = observe_expiry(r, &mut self.rng).saturating_sub(now);
+                    slots = [
+                        remains as f64 / 1000.,
+                        p.common.gcd as f64 / 1000.,
+                        f64::from(now < r.reck_until),
+                        self.rage,
+                        1.,
+                        f64::from(now < self.hack_until),
+                        0.,
+                        0.,
+                        0.,
+                    ];
+                }
                 let ready_at = |skill| match skill {
                     StrikeFamily::Bloodthirst => r.bt,
                     StrikeFamily::RagingBlow => r.rb_ready(),
@@ -322,7 +395,8 @@ impl Actor for Fighter<'_> {
                 }
                 let selected = p
                     .priority
-                    .choose(&mut [], |action| match action {
+                    .choose(&mut slots, |action| match action {
+                        Action::Omitted => false,
                         Action::Recklessness => now >= r.reck_ready,
                         Action::Rampage => self.rage >= p.cost,
                         Action::Strike(skill, buffed) => {
@@ -331,6 +405,7 @@ impl Actor for Fighter<'_> {
                     })
                     .map_err(|_| Error::Unsupported)?;
                 match selected {
+                    Some(Action::Omitted) => return Err(Error::Unsupported),
                     Some(Action::Recklessness) => {
                         r.activate(now);
                         self.gain(p.initial);
@@ -374,7 +449,7 @@ impl Actor for Fighter<'_> {
             if base > 0. {
                 // A reset is evidence about Enrage. Condition the distribution
                 // on the sampled result before it affects future choices.
-                let chance = base + (up - base) * active;
+                let chance = base + (up - base) * self.rotation.enraged(now);
                 let refund = self.rng.roll(chance);
                 if refund {
                     self.rotation.rb.refund(1);

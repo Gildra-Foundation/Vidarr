@@ -21,15 +21,23 @@ impl Sink for Damage {
 }
 #[test]
 fn compare_rage_sources() {
-    compare(include_str!("rage.csv"), false);
+    compare(include_str!("rage.csv"), false, false);
 }
 
 #[test]
 fn charge_and_reset_talents() {
-    compare(include_str!("charges.csv"), true);
+    compare(include_str!("charges.csv"), true, false);
 }
-fn compare(data: &str, charges: bool) {
-    let trials = if cfg!(debug_assertions) { 500 } else { 10000 };
+#[test]
+fn slayer_control() {
+    compare(include_str!("slayer.csv"), true, true);
+}
+fn compare(data: &str, charges: bool, slayer: bool) {
+    let trials = if cfg!(debug_assertions) && !slayer {
+        500
+    } else {
+        10000
+    };
     let mut worst = 0f64;
     for line in data.lines().skip(1) {
         let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
@@ -59,6 +67,11 @@ fn compare(data: &str, charges: bool) {
             &entries,
         )
         .unwrap();
+        let model = if slayer {
+            model.slayer_control().unwrap()
+        } else {
+            model
+        };
         let fight = Encounter::new(vec![Phase {
             duration: (row[0] * 1000.) as u64,
             enemies: vec![1],
