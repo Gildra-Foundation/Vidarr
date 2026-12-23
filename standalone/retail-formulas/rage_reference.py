@@ -119,6 +119,16 @@ def reference(case, *, extra=(), seed_offset=0):
             odyn_casts=by_name["odyns_fury"]["num_executes"]["mean"],
             odyn_ticks=mh["num_ticks"]["mean"],
         )
+    if "bladestorm" in by_name:
+        bolt = by_name.get("storm_bolt")
+        result.update(
+            blade_mh=damage("bladestorm_mh"),
+            blade_oh=damage("bladestorm_oh"),
+            storms=by_name["bladestorm"]["num_executes"]["mean"],
+            hits=by_name["bladestorm_mh"]["num_direct_results"]["mean"],
+            bolt=damage("storm_bolt") if bolt else 0,
+            bolts=bolt["num_executes"]["mean"] if bolt else 0,
+        )
     return result
 
 
