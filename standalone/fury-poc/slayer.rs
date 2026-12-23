@@ -21,6 +21,9 @@ use surge_of_adrenaline_1265359 as surge;
 use unrelenting_onslaught_444780 as onslaught;
 use wild_strikes_382946 as wild;
 
+// Continuous limit of real_ppm_t::proc_chance with bad luck protection.
+// Reciprocal mean wait = 1 / integral exp(-x - 1.5*max(x-1.5,0)^2) dx, x >= 0.
+const RPPM_FACTOR: f64 = 1.13073;
 type Effects = BTreeMap<u32, f64>;
 fn flag(b: bool) -> f64 {
     b as u8 as f64
@@ -237,20 +240,32 @@ impl Loadout {
         let val = |id| e.get(&id).copied().unwrap_or(0.);
         let uptime = |ppm: f64, dur: f64| 1. - (-ppm * dur / 60.).exp();
         let u = uptime(3., 15.);
-        let random = val(1297382) * u / 4. + val(1317582) * uptime(2., 12.) / 8.;
+        let venom_uptime = uptime(2. * RPPM_FACTOR, 12.);
+        // Ascendance chooses one positive and three negative ratings.
+        let random = val(1297382) * uptime(3. * RPPM_FACTOR / 4., 15.)
+            + (val(1317582) + 3. * val(13175822)) * venom_uptime / 4.;
+        let penalty = val(13079062) * venom_uptime;
         let hunt = val(1245054) * uptime(4., 15.);
         let crit = hunt * 3. / 8.
             + val(1251822) * uptime(2., 12.) * 6.5 / 12.
-            + val(1307906) * uptime(2., 12.)
+            + val(1307906) * venom_uptime
             + random;
-        let haste = val(1236728) * u + random;
-        let mastery = val(1236721) * u + random + val(1279612) * uptime(9., 10.);
+        let haste = val(1236728) * u + random + penalty;
+        let mastery = val(1236721) * u
+            + random
+            + penalty
+            + val(1279612)
+                * rune_of_unleashed_fire_1279599::rate()
+                * RPPM_FACTOR
+                * rune_of_masterful_cunning_1279612::seconds()
+                / 60.;
         // 12.1 raid_random has five humanoids and three beasts/mechanical targets.
-        let rite = val(1297652) * u;
-        g.crit += (crit + rite * 0.1) / 4600.;
-        g.haste += (haste + rite * 0.7) / 4400. * wild::haste_mul_r2();
-        g.mastery += (mastery + hunt * 5. / 8. + rite * 0.1) / 4600. * 1.4;
-        g.vers += (random + rite * 0.1) / 5400.;
+        // Different Rite buffs can coexist. Only crit expires on every new proc.
+        let rite = |p| val(1297652) * uptime(3. * RPPM_FACTOR * p, 15.);
+        g.crit += (crit + val(1297652) * uptime(3. * RPPM_FACTOR, 15.) * 0.1) / 4600.;
+        g.haste += (haste + rite(0.7)) / 4400. * wild::haste_mul_r2();
+        g.mastery += (mastery + hunt * 5. / 8. + rite(0.1)) / 4600. * 1.4;
+        g.vers += (random + penalty + rite(0.1)) / 5400.;
         g.ap += 1.05 * (val(1283697) * 0.8 * uptime(2., 20.));
         Self {
             gear: g,
@@ -364,11 +379,12 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
         let crit = g.crit + flag(rc) * (reck::crit_add() + s.crit_stacks * load.tier.crit);
         let crit_mul = |p: f64, bonus: f64| 1. + p.min(1.) * ((1. + bonus) * load.crit_mult - 1.);
         let normal = crit_mul(crit, 1.);
+        let passive_crit = crit_mul(g.crit + flag(rc) * s.crit_stacks * load.tier.crit, 1.);
         let dt = t - last_time;
         last_time = t;
         let heart_time = t % 90.;
         let extra = if heart_time < 20. {
-            load.heart + load.stack * heart_time * speed * 18. / 60.
+            load.heart + load.stack * heart_time * speed * 18. * RPPM_FACTOR / 60.
         } else {
             0.
         };
@@ -409,10 +425,13 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
         } else {
             0.
         };
+        // Physical trinket damage is reduced by armor. Venom is Nature.
+        // Recklessness affects attacks, the tier crit buff also affects procs.
+        // Overwhelmed is parsed only by warrior attacks, not generic item procs.
         row.damage[16] += dt / 60.
-            * damage
-            * crit_mul(g.crit, 1.)
-            * (speed * (guillotine + venom + morsel + 5. * load.void)
+            * (1. + g.vers)
+            * RPPM_FACTOR
+            * (passive_crit * speed * ((guillotine + morsel) * g.armor + venom + 5. * load.void)
                 + rune_of_unleashed_fire_1279599::rate()
                     * load.rune
                     * (rune_of_overload_1279614::core_mul() + 1.));
@@ -444,7 +463,7 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
                         * mult
                         * g.armor
                         * active(t, s.surge, surge::auto_mul())
-                        * (crit_mul(g.crit, 1.) - miss),
+                        * (passive_crit - miss),
                 );
                 swings[i] += delay / swing;
             }
@@ -643,7 +662,10 @@ fn fight(r: &mut Rng, load: &Loadout) -> Row {
                 let until = (t + storm_of_blood_1299025::seconds()).min(END);
                 row.hit(
                     14,
-                    storm_of_blood_1299025::tick_damage(mh) * bleed * (until - s.rend_end.max(t))
+                    storm_of_blood_1299025::tick_damage(mh)
+                        * bleed
+                        * speed
+                        * (until - s.rend_end.max(t))
                         / storm_of_blood_1299025::period(),
                 );
                 s.rend_end = until;
@@ -781,6 +803,40 @@ mod tests {
         assert_eq!(s.ex, 1.);
         assert_eq!(stacks(1., &s.executioner), 1.);
         assert_eq!(stacks(19., &s.executioner), 0.);
+    }
+    #[test]
+    fn renewal_factor_matches_integrated_wait() {
+        let step = 0.0001;
+        let wait: f64 = (0..60000)
+            .map(|i| {
+                let x = (i as f64 + 0.5) * step;
+                step * (-x - 1.5 * (x - 1.5).max(0.).powi(2)).exp()
+            })
+            .sum();
+        assert!((RPPM_FACTOR * wait - 1.).abs() < 0.00001);
+    }
+    #[test]
+    fn mastery_rune_stacks_and_venom_penalizes_other_ratings() {
+        let base = Gear::default();
+        let rune = Loadout::new(base, Effects::from([(1279612, 78.2)])).gear;
+        assert!(rune.mastery > base.mastery + 78.2 * 1.4 / 4600.);
+        let penalty = Loadout::new(base, Effects::from([(1307906, 377.), (13079062, -62.)])).gear;
+        assert!(penalty.crit > base.crit && penalty.vers < base.vers);
+        assert!(penalty.mastery < base.mastery && penalty.haste < base.haste);
+    }
+    #[test]
+    fn physical_item_damage_obeys_armor() {
+        let run = |armor, id| {
+            let gear = Gear {
+                armor,
+                ..Gear::default()
+            };
+            let load = Loadout::new(gear, Effects::from([(id, 100.)]));
+            fight(&mut Rng(712), &load).damage[16]
+        };
+        assert!(run(1., 1291728) > 0.);
+        assert_eq!(run(0.5, 1291728), run(1., 1291728) * 0.5);
+        assert_eq!(run(0.5, 1291718), run(1., 1291718));
     }
     #[test]
     fn tier_effects_follow_equipment() {
