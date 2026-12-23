@@ -207,6 +207,7 @@ impl RagePlan {
             match id {
                 112259 | 112255 | 112276 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
+                | 117381 | 117407 | 117385 | 117406
                     if slayer =>
                 {
                     ()
@@ -407,6 +408,44 @@ fn observe_expiry(r: &mut Rotation<'_>, rng: &mut Stream) -> Ms {
 }
 
 impl Fighter<'_> {
+    pub fn imminent_ms(&self) -> Ms {
+        self.slayer.imminent_ms
+    }
+
+    fn storm_hits(
+        &mut self,
+        now: Ms,
+        empowered: bool,
+        factor: f64,
+        emit: &mut impl FnMut(u32, f64) -> Result<(), Error>,
+    ) -> Result<(), Error> {
+        let p = self.plan;
+        let Some(plan) = &p.storm else {
+            return Ok(());
+        };
+        let gain = self.storm.resolve(plan, now, factor, &mut |id, base| {
+            // Storm Bolt snapshots at launch. For each blade hit, take
+            // the target's current multiplier before applying its debuff.
+            let mut amount = base;
+            if id != 107570 {
+                if let Some(hero) = &p.slayer {
+                    amount *= self.slayer.target(hero, now);
+                    if id == 50622 {
+                        self.slayer.after_hit(hero, now);
+                    }
+                }
+            }
+            emit(id, amount)
+        })?;
+        if gain > 0. {
+            self.gain(gain * if empowered { p.swing_bonus } else { 1. });
+            if !self.storm.active() {
+                self.slayer.end_storm();
+            }
+        }
+        Ok(())
+    }
+
     pub fn executioner_ms(&self) -> Ms {
         self.slayer.uptime()
     }
@@ -428,21 +467,13 @@ impl Actor for Fighter<'_> {
         let p = self.plan;
         self.rotation.rb.advance(now)?;
         let active = self.rotation.enraged(now);
-        let target_factor = p
-            .slayer
-            .as_ref()
-            .map_or(1., |plan| self.slayer.target(plan, now));
         let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount: if spell == 0 {
-                    amount
-                } else {
-                    amount * target_factor
-                },
+                amount,
             })
         };
         for (i, h) in p.hands.iter().enumerate() {
@@ -470,15 +501,8 @@ impl Actor for Fighter<'_> {
             (1. + (p.common.crit + bonus).min(1.)) * (1. + active * p.mastery)
         };
         // Finish a due pulse before deciding which actions are locked.
-        if let Some(plan) = &p.storm {
-            let empowered = now < self.rotation.reck_until;
-            let gain = self
-                .storm
-                .resolve(plan, now, damage_factor(empowered), &mut emit)?;
-            if gain > 0. {
-                self.gain(gain * if empowered { p.swing_bonus } else { 1. });
-            }
-        }
+        let empowered = now < self.rotation.reck_until;
+        self.storm_hits(now, empowered, damage_factor(empowered), &mut emit)?;
         let ready = now >= self.rotation.gcd;
         let mut strike = None;
         let mut rampage = false;
@@ -628,16 +652,21 @@ impl Actor for Fighter<'_> {
         .min(1.);
         if blade {
             let plan = p.storm.as_ref().unwrap();
-            self.storm.cast(plan, now)?;
-            let gain = self
-                .storm
-                .resolve(plan, now, damage_factor(empowered), &mut emit)?;
-            self.gain(gain * if empowered { p.swing_bonus } else { 1. });
+            self.storm.cast(plan, now, self.slayer.extra(now))?;
+            self.storm_hits(now, empowered, damage_factor(empowered), &mut emit)?;
         }
+        let target_factor = p
+            .slayer
+            .as_ref()
+            .map_or(1., |plan| self.slayer.target(plan, now));
         if bolt {
-            self.storm
-                .bolt(p.storm.as_ref().unwrap(), now, damage_factor(empowered));
+            self.storm.bolt(
+                p.storm.as_ref().unwrap(),
+                now,
+                damage_factor(empowered) * target_factor,
+            );
         }
+        let mut emit = |id, amount| emit(id, amount * target_factor);
         if let (Some(plan), Some(state)) = (&p.odyn, &mut self.odyn) {
             if state.ticks.consume(now)? {
                 emit(plan.hits[0].id, plan.bleed.amount(active, crit))?;
@@ -656,24 +685,19 @@ impl Actor for Fighter<'_> {
             if executing {
                 self.execute.cast(exec, now, &mut self.rage);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
-                let execution_bonus = p
-                    .slayer
-                    .as_ref()
-                    .map_or(1., |plan| self.slayer.execute_factor(plan));
+                let (expected, execution_bonus) =
+                    p.slayer.as_ref().map_or((1. + crit, 1.), |plan| {
+                        self.slayer.execute_factors(plan, crit)
+                    });
                 for hand in &exec.hands {
                     emit(
                         hand.id,
-                        hand.base * (1. + crit) * (1. + active * p.mastery) * execution_bonus,
+                        hand.base * expected * (1. + active * p.mastery) * execution_bonus,
                     )?;
                 }
             }
             if special {
-                if self.execute.special(exec, now, executing, &mut self.rng)? {
-                    if let Some(plan) = &p.slayer {
-                        self.slayer
-                            .on_sudden_execute(plan, now, &mut self.storm.ready);
-                    }
-                }
+                self.execute.special(exec, now, &mut self.rng)?;
             }
         }
         if let Some(plan) = &p.slayer {
@@ -685,8 +709,21 @@ impl Actor for Fighter<'_> {
                 _ => usize::from(executing),
             };
             for _ in 0..eligible {
-                if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng)? {
+                if let Some((base, trigger)) = self.slayer.attempt(plan, now, &mut self.rng)? {
+                    if trigger {
+                        self.execute.trigger(p.execute.as_ref().unwrap(), now);
+                    }
                     emit(445579, base * damage_factor(empowered))?;
+                }
+            }
+        }
+        if executing && self.execute.consume(now) {
+            if let Some(plan) = &p.slayer {
+                if let Some(base) =
+                    self.slayer
+                        .on_sudden_execute(plan, now, &mut self.storm.ready, &mut self.rng)
+                {
+                    emit(446005, base * damage_factor(empowered))?;
                 }
             }
         }
@@ -755,7 +792,12 @@ impl Actor for Fighter<'_> {
                     (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
                 if i == 3 {
                     if let Some(plan) = &p.slayer {
-                        if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng)? {
+                        if let Some((base, trigger)) =
+                            self.slayer.attempt(plan, now, &mut self.rng)?
+                        {
+                            if trigger {
+                                self.execute.trigger(p.execute.as_ref().unwrap(), now);
+                            }
                             out.emit(Event {
                                 source: 0,
                                 target,
@@ -795,6 +837,7 @@ impl Actor for Fighter<'_> {
         let event = self.rotation.finish(now, w, self.storm.next(next))?;
         let until = event.unwrap_or(w.end).min(w.end);
         self.execute.finish(now, until);
+        self.slayer.finish(now, until);
         self.slayer.advance(until)?;
         self.hack_ms += self
             .hack_until

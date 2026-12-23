@@ -4,8 +4,8 @@ use retail_combat::{Event, Ms, Sink};
 #[derive(Default)]
 struct Log {
     sum: f64,
-    hits: [usize; 4],
-    parts: [f64; 4],
+    hits: [usize; 7],
+    parts: [f64; 7],
     last: Option<Ms>,
     casts: usize,
 }
@@ -27,6 +27,9 @@ impl Sink for Log {
             }
             107570 => 2,
             445579 => 3,
+            280849 => 4,
+            163558 => 5,
+            446005 => 6,
             _ => return,
         };
         self.hits[i] += 1;
@@ -36,27 +39,44 @@ impl Sink for Log {
 
 #[test]
 fn storm_control() {
+    check(include_str!("storm.csv"), false, 985607);
+}
+#[test]
+fn demise_control() {
+    check(include_str!("demise.csv"), true, 1123045);
+}
+fn check(csv: &str, demise: bool, seed: u64) {
     let mut failures = Vec::new();
     let mut count = 0;
-    for line in include_str!("storm.csv").lines().skip(1) {
+    for line in csv.lines().skip(1) {
         count += 1;
         let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
-        let hero = row[39] as usize;
+        let hero = if demise { 3 } else { row[39] as usize };
+        let mask = if demise { row[42] as usize } else { 0 };
         let mut extra = vec![(136735, 1), (112198, 1), (112284, 1)];
         for (i, id) in [117417, 117383].into_iter().enumerate() {
             if hero & (1 << i) != 0 {
                 extra.push((id, 1));
             }
         }
+        for (i, id) in [117381, 117407, 117385, 117406].into_iter().enumerate() {
+            if mask & (1 << i) != 0 {
+                extra.push((id, 1));
+            }
+        }
         let (fight, model) = support::slayer(&row, &extra);
         let mut log = Log::default();
+        let mut imminent = 0;
+        let mut procs = 0;
         let mut executioner = 0;
         let mut rage = 0.;
         let trials = 10000;
         for i in 0..trials {
             log.last = None;
-            let mut a = model.start(985607, i);
+            let mut a = model.start(seed, i);
             fight.run(&mut a, &mut log).unwrap();
+            imminent += a.imminent_ms();
+            procs += a.execute.procs;
             executioner += a.executioner_ms();
             rage += a.gained;
             assert!((a.gained - a.rage - 80. * a.rampages as f64 - a.execute.spent).abs() < 1e-7);
@@ -64,8 +84,11 @@ fn storm_control() {
         let n = trials as f64;
         let dps = log.sum / n / row[1];
         let error = 100. * (dps / row[4] - 1.);
-        let parts = [0, 1, 2, 3].map(|i| {
-            let base = row[[30, 31, 34, 36][i]];
+        let parts = [0, 1, 2, 3, 4, 5, 6].map(|i| {
+            if i >= 4 && !demise {
+                return 0.;
+            }
+            let base = row[[30, 31, 34, 36, 19, 20, 40][i]];
             if base == 0. {
                 assert_eq!(log.parts[i], 0.);
                 0.
@@ -79,8 +102,19 @@ fn storm_control() {
         let db = log.hits[2] as f64 / n - row[35];
         let ds = log.hits[3] as f64 / n - row[37];
         let du = executioner as f64 / 10. / row[1] / n - row[38];
+        let di = if demise {
+            imminent as f64 / 10. / row[1] / n - row[39]
+        } else {
+            0.
+        };
+        let dp = procs as f64 / n - row[24];
+        let reaps = if demise {
+            log.hits[6] as f64 / n - row[41]
+        } else {
+            0.
+        };
         let dr = rage / n - row[7];
-        println!("{hero} {}s +{} DPS {dps:.3} {error:+.4}% parts {parts:.3?} casts {dc:.4} ticks {dt:.4} bolts {db:.4} strikes {ds:.4} uptime {du:.4} rage {dr:.3}",row[1],row[2]);
+        println!("{hero}/{mask} {}s +{} DPS {dps:.3} {error:+.4}% parts {parts:.3?} casts {dc:.4} ticks {dt:.4} bolts {db:.4} strikes {ds:.4} uptime {du:.4} rage {dr:.3} demise {di:.4} procs {dp:.4} reaps {reaps:.4}",row[1],row[2]);
         if error.abs() > 0.5
             || parts.iter().any(|e| e.abs() > 1.)
             || dc.abs() > 0.01
@@ -89,8 +123,9 @@ fn storm_control() {
             || ds.abs() > 0.15
             || du.abs() > 0.5
             || dr.abs() > 10.
+            || (demise && (di.abs() > 0.5 || dp.abs() > 0.15 || reaps.abs() > 0.15))
         {
-            failures.push((hero, row[1], row[2]));
+            failures.push((hero, mask, row[1], row[2]));
         }
     }
     assert_eq!(count, 12);

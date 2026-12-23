@@ -88,31 +88,39 @@ impl State {
         self.casts += 1;
         self.ready = now + p.cooldown;
     }
+    pub(super) fn trigger(&mut self, p: &Plan, now: Ms) {
+        self.procs += 1;
+        self.ready = now;
+        if self.expires <= now {
+            self.stacks = 0;
+        }
+        self.stacks = (self.stacks + 1).min(p.cap);
+        self.expires = now + p.lifetime;
+    }
+
     pub(super) fn special(
         &mut self,
         p: &Plan,
         now: Ms,
-        execute: bool,
         rng: &mut Stream,
-    ) -> Result<bool, retail_combat::Error> {
-        if self.expires <= now {
-            self.stacks = 0;
-        }
+    ) -> Result<(), retail_combat::Error> {
         if self
             .timer
             .attempt(now, p.rate, p.icd, true, |chance| rng.roll(chance))?
         {
-            self.procs += 1;
-            self.ready = now;
-            self.stacks = (self.stacks + 1).min(p.cap);
-            self.expires = now + p.lifetime;
+            self.trigger(p, now);
         }
-        // The parent special rolls before Execute consumes its stack.
-        let consumed = execute && self.stacks > 0;
-        if execute {
-            self.stacks = self.stacks.saturating_sub(1);
+        Ok(())
+    }
+
+    // Both the parent's RPPM roll and the main hand's Slayer strike
+    // are resolved before Execute consumes Sudden Death.
+    pub(super) fn consume(&mut self, now: Ms) -> bool {
+        if !self.up(now) {
+            return false;
         }
-        Ok(consumed)
+        self.stacks -= 1;
+        true
     }
     pub(super) fn finish(&mut self, now: Ms, end: Ms) {
         if self.up(now) {

@@ -13,6 +13,15 @@ pub(super) struct Plan {
     proc: LinearProc,
     executioner: StackRule,
     execution_bonus: f64,
+    crit_chance: f64,
+    crit_bonus: f64,
+    blades: bool,
+    threshold: u16,
+    duration: Ms,
+    cap: u16,
+    reap: Option<Part>,
+    reap_icd: Ms,
+    reap_chance: f64,
     reduction: Ms,
     per_stack: u16,
     debuff_duration: Ms,
@@ -32,7 +41,32 @@ impl Plan {
         let proc = spell(444767).unwrap();
         let execution = spell(445584).unwrap();
         let debuff = spell(445836).unwrap();
+        let mercy = build.entry(117381).is_some();
+        let demise = spell(445606).unwrap();
+        let threshold = if build.entry(112301).is_some() {
+            build.raw(117385, 1) as u16
+        } else {
+            0
+        };
         Ok(Some(Self {
+            crit_chance: if mercy {
+                execution.effects[1].value / 100.
+            } else {
+                0.
+            },
+            crit_bonus: if mercy {
+                execution.effects[2].value / 100.
+            } else {
+                0.
+            },
+            blades: build.entry(117407).is_some(),
+            threshold,
+            duration: super::super::duration(demise.id),
+            cap: demise.max_stacks.unwrap(),
+            reap: (threshold > 0 && build.entry(117406).is_some())
+                .then(|| Part::direct(446005, false, stats, direct)),
+            reap_icd: spell(444775).unwrap().timing.internal_ms.unwrap(),
+            reap_chance: build.raw(117385, 2) / 100.,
             strike: Part::direct(445579, false, stats, direct),
             proc: LinearProc::new(
                 build.raw(117411, 1) / 100.,
@@ -58,6 +92,11 @@ impl Plan {
 pub(super) struct State {
     attempts: Attempts,
     executioner: Option<TimedStacks>,
+    strikes: u16,
+    imminent: u16,
+    expires: Ms,
+    pub imminent_ms: Ms,
+    reap_ready: Ms,
     debuff: u16,
     until: Ms,
 }
@@ -82,27 +121,74 @@ impl State {
             1.
         }
     }
-    pub fn execute_factor(&self, plan: &Plan) -> f64 {
-        1. + plan.execution_bonus * f64::from(self.stacks())
+    pub fn execute_factors(&self, plan: &Plan, crit: f64) -> (f64, f64) {
+        let n = f64::from(self.stacks());
+        let chance = (crit + n * plan.crit_chance).min(1.);
+        (
+            1. + chance * (1. + n * plan.crit_bonus),
+            1. + n * plan.execution_bonus,
+        )
     }
-    pub fn on_sudden_execute(&mut self, plan: &Plan, now: Ms, ready: &mut Ms) {
-        let stacks = self.stacks();
-        if stacks == 0 || plan.per_stack == 0 {
-            return;
-        }
-        *ready = ready.saturating_sub(plan.reduction * u64::from(stacks));
+    fn overwhelm(&mut self, plan: &Plan, now: Ms, amount: u16) {
         if now >= self.until {
             self.debuff = 0;
         }
-        self.debuff = (self.debuff + plan.per_stack * stacks).min(plan.debuff_cap);
+        self.debuff = (self.debuff + amount).min(plan.debuff_cap);
         self.until = now + plan.debuff_duration;
+    }
+    pub fn after_hit(&mut self, plan: &Plan, now: Ms) {
+        if plan.blades {
+            self.overwhelm(plan, now, 1);
+        }
+    }
+    pub fn extra(&self, now: Ms) -> u16 {
+        if now < self.expires {
+            self.imminent
+        } else {
+            0
+        }
+    }
+    pub fn end_storm(&mut self) {
+        self.imminent = 0;
+    }
+    pub fn finish(&mut self, now: Ms, end: Ms) {
+        if self.imminent > 0 {
+            self.imminent_ms += end.min(self.expires).saturating_sub(now);
+        }
+    }
+    pub fn on_sudden_execute(
+        &mut self,
+        plan: &Plan,
+        now: Ms,
+        ready: &mut Ms,
+        rng: &mut Stream,
+    ) -> Option<f64> {
+        let mut hit = None;
+        if plan.threshold > 0 {
+            self.imminent = (self.extra(now) + 1).min(plan.cap);
+            self.expires = now + plan.duration;
+            if let Some(reap) = &plan.reap {
+                if now >= self.reap_ready && (plan.reap_chance >= 1. || rng.roll(plan.reap_chance))
+                {
+                    self.reap_ready = now + plan.reap_icd;
+                    hit = Some(reap.base);
+                    self.after_hit(plan, now);
+                }
+            }
+        }
+        let stacks = self.stacks();
+        if stacks > 0 && plan.per_stack > 0 {
+            *ready = ready.saturating_sub(plan.reduction * u64::from(stacks));
+            self.overwhelm(plan, now, plan.per_stack * stacks);
+        }
+        hit
     }
     pub fn attempt(
         &mut self,
         plan: &Plan,
         now: Ms,
         rng: &mut Stream,
-    ) -> Result<Option<f64>, retail_combat::Error> {
+    ) -> Result<Option<(f64, bool)>, retail_combat::Error> {
         if !self.attempts.attempt(&plan.proc, now, |x| rng.roll(x)) {
             return Ok(None);
         }
@@ -110,6 +196,13 @@ impl State {
         self.executioner
             .get_or_insert_with(|| plan.executioner.start())
             .schedule(start)?;
-        Ok(Some(plan.strike.base))
+        if plan.threshold > 0 {
+            self.strikes += 1;
+        }
+        let trigger = plan.threshold > 0 && self.strikes == plan.threshold;
+        if trigger {
+            self.strikes = 0;
+        }
+        Ok(Some((plan.strike.base, trigger)))
     }
 }

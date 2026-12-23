@@ -91,9 +91,14 @@ impl State {
             .map_or(fallback, |t| t.min(fallback));
         self.projectile.map_or(t, |(hit, _)| hit.min(t))
     }
-    pub fn cast(&mut self, plan: &Plan, now: Ms) -> Result<(), Error> {
+    pub fn cast(&mut self, plan: &Plan, now: Ms, extra: u16) -> Result<(), Error> {
         self.ready = now + plan.cooldown;
-        self.pulses = Some(PulseTrain::new(now, plan.interval, plan.count)?);
+        // action_t rounds the hasted base interval first. Imminent
+        // Demise then scales that integer interval with truncation.
+        let gaps = plan.count - 1;
+        let count = gaps + u32::from(extra);
+        let interval = plan.interval * u64::from(gaps) / u64::from(count);
+        self.pulses = Some(PulseTrain::new(now, interval, count + 1)?);
         Ok(())
     }
     pub fn bolt(&mut self, plan: &Plan, now: Ms, factor: f64) {
@@ -139,7 +144,7 @@ fn live_opening_ticks_and_projectile() {
         let build = Fury::new(&entries).unwrap();
         let p = Plan::prepare(&build, stats, 0.7).unwrap().unwrap();
         let mut state = State::default();
-        state.cast(&p, 0).unwrap();
+        state.cast(&p, 0, 0).unwrap();
         assert_eq!(state.ready, 90000);
         for i in 0..5 {
             let time = i * interval;
