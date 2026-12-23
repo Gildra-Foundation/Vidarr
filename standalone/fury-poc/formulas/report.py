@@ -44,7 +44,7 @@ for g, title in zip(groups, titles):
     )
 page.append('</select><span id="count"></span></nav>')
 with (out / "fury-formulas.csv").open("w", encoding="utf-8-sig", newline="") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(
         ["group", "spell", "name", "rank", "event", "inputs", "outputs", "source"]
     )

@@ -21,7 +21,7 @@ assert set(data) == set(refs) == set(dict(cases()))
 def summarize(rows, output):
     errors = []
     with open(output, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(
             [
                 "Профиль",

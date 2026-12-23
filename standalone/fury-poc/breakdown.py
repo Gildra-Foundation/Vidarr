@@ -52,7 +52,7 @@ for i, (k, _) in enumerate(cases()):
     out[k] = d
 a, b = out.values()
 with open("breakdown.csv", "w", encoding="utf-8-sig", newline="") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(
         [
             "Источник",

@@ -114,7 +114,7 @@ for group in [False, True, None]:
     keys = [k for k in raw if group is None or raw[k]["holdout"] == group]
     metrics(keys)
 with open("deltas.csv", "w", encoding="utf-8-sig", newline="") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(
         [
             "Профиль",
@@ -174,7 +174,7 @@ for name in ["Elkardia", "Panda81", "Human90"]:
     )
 # Isolate the effect of replacing the ring while keeping the main hand fixed.
 with open("rings.csv", "w", encoding="utf-8-sig", newline="") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(
         [
             "Профиль",
