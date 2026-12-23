@@ -211,13 +211,8 @@ impl Rotation<'_> {
     }
 }
 
-impl Actor for Rotation<'_> {
-    fn step<S: Sink>(
-        &mut self,
-        now: Ms,
-        w: &Window<'_>,
-        out: &mut Output<'_, S>,
-    ) -> Result<Option<Ms>, Error> {
+impl Rotation<'_> {
+    fn target(&mut self, w: &Window<'_>) -> Result<u32, Error> {
         if w.phase.enemies.len() != 1 || !w.phase.in_melee || w.phase.moving || w.end > 3_600_000 {
             return Err(Error::Unsupported);
         }
@@ -225,6 +220,9 @@ impl Actor for Rotation<'_> {
         if self.target.replace(target).is_some_and(|id| id != target) {
             return Err(Error::Unsupported);
         }
+        Ok(target)
+    }
+    fn activate(&mut self, now: Ms) {
         let p = self.plan;
         // Recklessness has no GCD here, but the APL can only start it when available.
         if now >= self.reck_ready.max(self.gcd) {
@@ -232,6 +230,22 @@ impl Actor for Rotation<'_> {
             self.reck_ready = now + rec.cooldown;
             self.reck_until = now + rec.duration;
         }
+    }
+    fn enraged(&self, now: Ms) -> f64 {
+        self.states
+            .iter()
+            .filter(|(t, _)| *t > now)
+            .map(|(_, m)| m)
+            .sum()
+    }
+    fn resolve<S: Sink>(
+        &mut self,
+        now: Ms,
+        target: u32,
+        out: &mut Output<'_, S>,
+        strike: bool,
+    ) -> Result<(), Error> {
+        let p = self.plan;
         let empowered = now < self.reck_until;
         let extra = if empowered {
             p.abandon.as_ref().unwrap().bonus_crit
@@ -239,12 +253,7 @@ impl Actor for Rotation<'_> {
             0.
         };
         let crit = (p.crit + extra).min(1.);
-        let enraged: f64 = self
-            .states
-            .iter()
-            .filter(|(t, _)| *t > now)
-            .map(|(_, mass)| mass)
-            .sum();
+        let enraged = self.enraged(now);
         let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
@@ -262,7 +271,7 @@ impl Actor for Rotation<'_> {
                 self.expected_crits[6] += crit;
             }
         }
-        if now >= self.gcd.max(self.bt.min(self.rb)) {
+        if strike {
             let mut hit = |i: usize, chance: f64| {
                 let id = StrikePlan::IDS[i];
                 let damage = |active| p.strikes.direct(id, active).unwrap();
@@ -294,9 +303,10 @@ impl Actor for Rotation<'_> {
                 self.rb = now + p.rb_cd;
                 self.casts[1] += 1;
             }
-            self.gcd = now + p.gcd;
         }
-        let action = self.gcd.max(self.bt.min(self.rb).min(self.reck_ready));
+        Ok(())
+    }
+    fn finish(&mut self, now: Ms, w: &Window<'_>, action: Ms) -> Result<Option<Ms>, Error> {
         let next = self
             .dot
             .as_ref()
@@ -310,6 +320,25 @@ impl Actor for Rotation<'_> {
             .map(|&(t, mass)| t.min(end).saturating_sub(now) as f64 * mass)
             .sum::<f64>();
         Ok(Some(next))
+    }
+}
+
+impl Actor for Rotation<'_> {
+    fn step<S: Sink>(
+        &mut self,
+        now: Ms,
+        w: &Window<'_>,
+        out: &mut Output<'_, S>,
+    ) -> Result<Option<Ms>, Error> {
+        let target = self.target(w)?;
+        self.activate(now);
+        let strike = now >= self.gcd.max(self.bt.min(self.rb));
+        self.resolve(now, target, out, strike)?;
+        if strike {
+            self.gcd = now + self.plan.gcd;
+        }
+        let action = self.gcd.max(self.bt.min(self.rb).min(self.reck_ready));
+        self.finish(now, w, action)
     }
 }
 
