@@ -17,12 +17,7 @@ pub(super) struct Plan {
 }
 
 impl Plan {
-    pub fn prepare(
-        stats: CombatStats,
-        direct: f64,
-        entries: &[(u32, u8)],
-    ) -> Result<Self, crate::Error> {
-        let build = Fury::new(entries)?;
+    pub fn prepare(stats: CombatStats, direct: f64, build: &Fury) -> Result<Self, crate::Error> {
         let execute = spell(5308).unwrap();
         let Cost::Range {
             kind: 1,
@@ -128,7 +123,7 @@ impl State {
 #[test]
 fn thresholds_and_dynamic_cost() {
     let stats = CombatStats::probe();
-    let base = Plan::prepare(stats, 0.7, &[]).unwrap();
+    let base = Plan::prepare(stats, 0.7, &Fury::new(&[]).unwrap()).unwrap();
     let mut state = State::default();
     assert!(!state.eligible(&base, 0, 20.01, 100.));
     assert!(!state.eligible(&base, 0, 20., 19.99));
@@ -136,7 +131,7 @@ fn thresholds_and_dynamic_cost() {
     let mut rage = 27.95;
     state.cast(&base, 0, &mut rage);
     assert_eq!((rage, state.spent, state.ready), (0., 27.95, 5955));
-    let mass = Plan::prepare(stats, 0.7, &[(112279, 1), (112300, 1)]).unwrap();
+    let mass = Plan::prepare(stats, 0.7, &Fury::new(&[(112279, 1), (112300, 1)]).unwrap()).unwrap();
     assert!(!state.eligible(&mass, 6000, 35.01, 0.));
     assert!(state.eligible(&mass, 6000, 35., 0.));
     assert_eq!((mass.maximum, mass.gain, mass.cooldown), (0., 20., 4466));
