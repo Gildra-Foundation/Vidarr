@@ -9,7 +9,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-from snapshot import snapshot
+from profiles import compile_profile, arguments
 from trials import cases, opts
 
 sim, src, rust = sys.argv[1:]
@@ -21,13 +21,26 @@ def measure(pair):
     i, name = pair
     key = name + "-base"
     data = profiles[key]
-    v = snapshot(key, data)
+    build = compile_profile(sim, key, data)
+    tree, v, _ = build
     if v != saved[key]:
         raise ValueError(f"{name}: starting stats changed")
-    sim_seed, rust_seed = 185710 + i, 985710 + i
+    sim_seed, rust_seed = 295710 + i, 1095710 + i
     result = subprocess.check_output(
-        [rust, "100000", str(rust_seed), *map(str, v)], text=True
+        [rust, "100000", str(rust_seed), *arguments(build)], text=True
     )
+    actions = {
+        line.split()[0]: [float(line.split()[1]), float(line.split()[2])]
+        for line in result.splitlines()[:-1]
+        if not line.startswith("Enrage ")
+    }
+    has_slayer = all(
+        actions.get(k, [0.0])[0] > 0.0
+        for k in ("SlayersStrike", "Bladestorm", "ReapTheStorm")
+    )
+    has_thane = actions.get("Lightning", [0.0])[0] > 0.0
+    if has_slayer != (tree == "slayer") or has_thane != (tree == "thane"):
+        raise ValueError(f"{name}: wrong Rust actions")
     last = result.splitlines()[-1].split()
     prediction, rust_ci = float(last[1]), float(last[3])
     with tempfile.TemporaryDirectory() as d:
@@ -54,7 +67,7 @@ def measure(pair):
     if ref["count"] != 10000:
         raise ValueError(ref["count"])
     slayer = any(a["name"] == "slayers_strike" for a in p["stats"])
-    if slayer != name.startswith("MID"):
+    if slayer != has_slayer:
         raise ValueError(f"{name}: unexpected hero tree")
     diff = prediction - ref["mean"]
     ci = math.hypot(1.96 * ref["mean_std_dev"], rust_ci)
@@ -62,7 +75,7 @@ def measure(pair):
         profile=name,
         level=p["level"],
         simc_tree="Slayer" if slayer else "Mountain Thane",
-        rust_tree="Mountain Thane",
+        rust_tree="Slayer" if has_slayer else "Mountain Thane",
         simc_seed=sim_seed,
         rust_seed=rust_seed,
         simc_dps=round(ref["mean"], 3),
@@ -70,12 +83,22 @@ def measure(pair):
         delta=round(diff, 3),
         delta_ci95_halfwidth=round(ci, 3),
         error_pct=round(100 * diff / ref["mean"], 4),
+    ), dict(
+        profile=name,
+        inputs=arguments(build),
+        rust=actions,
+        simc={
+            a["name"]: [a["num_executes"]["mean"], a["compound_amount"] / 300]
+            for a in p["stats"]
+            if a.get("compound_amount", 0) > 0
+        },
     )
 
 
 with ThreadPoolExecutor(3) as pool:
-    rows = list(pool.map(measure, enumerate(["Elkardia", "MID1", "MID2"])))
-with Path("recheck.csv").open("w", newline="") as f:
+    rows, details = zip(*pool.map(measure, enumerate(["Elkardia", "MID1", "MID2"])))
+Path("linked_actions.json").write_text(json.dumps(details, indent=2) + "\n")
+with Path("linked.csv").open("w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
