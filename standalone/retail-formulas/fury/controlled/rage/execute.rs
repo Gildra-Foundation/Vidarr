@@ -1,0 +1,147 @@
+//! Execute in the weapon-only Slayer control. sc_warrior.cpp:4484 and 1712.
+use super::{spell, CombatStats, Cost, Ms, Part};
+use crate::fury::Fury;
+use retail_combat::{rppm::RealPpm, trials::Stream};
+
+pub(super) struct Plan {
+    pub hands: [Part; 2],
+    threshold: f64,
+    cooldown: Ms,
+    minimum: f64,
+    maximum: f64,
+    pub gain: f64,
+    rate: f64,
+    icd: Ms,
+    lifetime: Ms,
+    cap: u16,
+}
+
+impl Plan {
+    pub fn prepare(
+        stats: CombatStats,
+        direct: f64,
+        entries: &[(u32, u8)],
+    ) -> Result<Self, crate::Error> {
+        let build = Fury::new(entries)?;
+        let execute = spell(5308).unwrap();
+        let Cost::Range {
+            kind: 1,
+            minimum,
+            maximum,
+            ..
+        } = execute.cost
+        else {
+            return Err(crate::Error::Entry);
+        };
+        let divisor = execute.effects[2].divisor;
+        let base = minimum * (1. + build.raw(112300, 1) / 100.);
+        let extra = maximum - minimum + build.raw(112300, 2) / divisor;
+        let sd = spell(29725).unwrap();
+        let buff = spell(52437).unwrap();
+        let rate = sd.real_ppm.unwrap();
+        // This profile has no tier gear, so the set modifier is inactive.
+        let rate = if build.entry(112301).is_some() {
+            rate.base * if rate.haste { 1. + stats.haste } else { 1. }
+        } else {
+            0.
+        };
+        let cd = execute.timing.cooldown_ms.unwrap() as f64 - build.raw(112279, 3);
+        Ok(Self {
+            hands: std::array::from_fn(|i| {
+                Part::prepare(&execute.effects[i], i == 1, stats, direct)
+            }),
+            threshold: if build.entry(112279).is_some() {
+                build.raw(112279, 2)
+            } else {
+                20.
+            },
+            cooldown: (cd / (1. + stats.haste)) as Ms,
+            minimum: base,
+            maximum: base + extra,
+            gain: (execute.effects[2].value + build.raw(112300, 3)) / divisor,
+            rate,
+            icd: sd.timing.internal_ms.unwrap(),
+            lifetime: super::super::duration(buff.id),
+            cap: buff.max_stacks.unwrap(),
+        })
+    }
+}
+
+#[derive(Default)]
+pub struct State {
+    timer: RealPpm,
+    pub(super) ready: Ms,
+    stacks: u16,
+    expires: Ms,
+    pub casts: usize,
+    pub spent: f64,
+    pub procs: usize,
+    pub uptime_ms: Ms,
+}
+
+impl State {
+    pub(super) fn up(&self, now: Ms) -> bool {
+        self.stacks != 0 && now < self.expires
+    }
+    pub(super) fn eligible(&self, p: &Plan, now: Ms, health: f64, rage: f64) -> bool {
+        (self.up(now) || health <= p.threshold) && rage >= p.minimum && self.ready <= now + 250
+    }
+    pub(super) fn cast(&mut self, p: &Plan, now: Ms, rage: &mut f64) {
+        let cost = rage.min(p.maximum);
+        *rage -= cost;
+        self.spent += cost;
+        self.casts += 1;
+        self.ready = now + p.cooldown;
+    }
+    pub(super) fn special(
+        &mut self,
+        p: &Plan,
+        now: Ms,
+        execute: bool,
+        rng: &mut Stream,
+    ) -> Result<(), retail_combat::Error> {
+        if self.expires <= now {
+            self.stacks = 0;
+        }
+        if self
+            .timer
+            .attempt(now, p.rate, p.icd, true, |chance| rng.roll(chance))?
+        {
+            self.procs += 1;
+            self.ready = now;
+            self.stacks = (self.stacks + 1).min(p.cap);
+            self.expires = now + p.lifetime;
+        }
+        // The parent special rolls before Execute consumes its stack.
+        if execute {
+            self.stacks = self.stacks.saturating_sub(1);
+        }
+        Ok(())
+    }
+    pub(super) fn finish(&mut self, now: Ms, end: Ms) {
+        if self.up(now) {
+            self.uptime_ms += end.min(self.expires) - now;
+        }
+    }
+}
+
+#[test]
+fn thresholds_and_dynamic_cost() {
+    let stats = CombatStats::probe();
+    let base = Plan::prepare(stats, 0.7, &[]).unwrap();
+    let mut state = State::default();
+    assert!(!state.eligible(&base, 0, 20.01, 100.));
+    assert!(!state.eligible(&base, 0, 20., 19.99));
+    assert!(state.eligible(&base, 0, 20., 20.));
+    let mut rage = 27.95;
+    state.cast(&base, 0, &mut rage);
+    assert_eq!((rage, state.spent, state.ready), (0., 27.95, 5955));
+    let mass = Plan::prepare(stats, 0.7, &[(112279, 1), (112300, 1)]).unwrap();
+    assert!(!state.eligible(&mass, 6000, 35.01, 0.));
+    assert!(state.eligible(&mass, 6000, 35., 0.));
+    assert_eq!((mass.maximum, mass.gain, mass.cooldown), (0., 20., 4466));
+    state.stacks = 1;
+    state.expires = 8000;
+    assert!(state.eligible(&mass, 7999, 100., 0.));
+    assert!(!state.eligible(&mass, 8000, 100., 0.));
+}
