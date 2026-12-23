@@ -21,10 +21,26 @@ impl Sink for Damage {
 }
 #[test]
 fn compare_rage_sources() {
+    compare(include_str!("rage.csv"), false);
+}
+
+#[test]
+fn charge_and_reset_talents() {
+    compare(include_str!("charges.csv"), true);
+}
+fn compare(data: &str, charges: bool) {
     let trials = if cfg!(debug_assertions) { 500 } else { 10000 };
     let mut worst = 0f64;
-    for line in include_str!("rage.csv").lines().skip(1) {
+    for line in data.lines().skip(1) {
         let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
+        let mask = if charges { row[0] as u8 } else { 0 };
+        let row = &row[usize::from(charges)..];
+        let entries: Vec<_> = [112259, 112255, 112276]
+            .into_iter()
+            .enumerate()
+            .filter(|(bit, _)| mask & (1 << bit) != 0)
+            .map(|(_, id)| (id, 1))
+            .collect();
         let mut stats = CombatStats::probe();
         if row[1] > 0. {
             let rating = row[1] * 1.02;
@@ -33,13 +49,14 @@ fn compare_rage_sources() {
             stats.mastery_points = 8. + rating / 46.;
             stats.versatility = rating / 5400.;
         }
-        let model = RagePlan::prepare(
+        let model = RagePlan::with_talents(
             stats,
             868.,
             [Weapon {
                 speed_ms: 3600,
                 average: 335.5,
             }; 2],
+            &entries,
         )
         .unwrap();
         let fight = Encounter::new(vec![Phase {
@@ -51,11 +68,18 @@ fn compare_rage_sources() {
         .unwrap();
         let mut damage = Damage::default();
         let (mut enrage, mut rage, mut rampages) = (0., 0., 0.);
+        let mut blows = [0usize; 2];
+        let mut hack = 0.;
         for n in 0..trials {
             let mut actor = model.start(971114, n);
             fight.run(&mut actor, &mut damage).unwrap();
             enrage += actor.rotation.enrage_ms / row[0] / 10.;
             rage += actor.gained;
+            hack += actor.hack_ms as f64 / row[0] / 10.;
+            for (i, total) in blows.iter_mut().enumerate() {
+                *total += actor.blows[i]
+            }
+            assert_eq!(actor.blows.iter().sum::<usize>(), actor.rotation.casts[1]);
             rampages += actor.rampages as f64;
             assert!((actor.gained - actor.rage - 80. * actor.rampages as f64).abs() < 1e-7);
         }
@@ -69,6 +93,19 @@ fn compare_rage_sources() {
             .map(|(i, x)| 100. * (x / n / row[0] / row[8 + i] - 1.))
             .collect();
         println!("{}s +{} DPS {dps:.3} {error:+.4}% enrage {:.3} rage {:.3} rampages {:.4} errors {diff:.3?}",row[0],row[1],enrage/n,rage/n,rampages/n);
+        if charges {
+            let count = blows.map(|v| v as f64 / n);
+            println!(
+                "mask {mask} delta casts {:.4} {:.4} hack {:.4}",
+                count[0] - row[13],
+                count[1] - row[14],
+                hack / n - row[15]
+            );
+            for i in 0..2 {
+                assert!((count[i] - row[13 + i]).abs() < 0.5);
+            }
+            assert!((hack / n - row[15]).abs() < 0.5);
+        }
         assert!(diff.iter().all(|v| v.abs() < 1.0));
         assert!((rage / n / row[6] - 1.).abs() < 0.01);
         assert!((rampages / n / row[7] - 1.).abs() < 0.01);
