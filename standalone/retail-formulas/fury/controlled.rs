@@ -243,7 +243,7 @@ impl Rotation<'_> {
         now: Ms,
         target: u32,
         out: &mut Output<'_, S>,
-        strike: bool,
+        strike: Option<StrikeFamily>,
     ) -> Result<(), Error> {
         let p = self.plan;
         let empowered = now < self.reck_until;
@@ -271,7 +271,7 @@ impl Rotation<'_> {
                 self.expected_crits[6] += crit;
             }
         }
-        if strike {
+        if let Some(selected) = strike {
             let mut hit = |i: usize, chance: f64| {
                 let id = StrikePlan::IDS[i];
                 let damage = |active| p.strikes.direct(id, active).unwrap();
@@ -287,7 +287,7 @@ impl Rotation<'_> {
                     base * p.direct_factor * (1. + chance * p.crit_bonus * bonus),
                 )
             };
-            if now >= self.bt {
+            if matches!(selected, StrikeFamily::Bloodthirst) {
                 let chance = (p.bt_crit + extra).min(1.);
                 hit(usize::from(empowered), chance)?;
                 if empowered {
@@ -333,7 +333,16 @@ impl Actor for Rotation<'_> {
         let target = self.target(w)?;
         self.activate(now);
         let strike = now >= self.gcd.max(self.bt.min(self.rb));
-        self.resolve(now, target, out, strike)?;
+        self.resolve(
+            now,
+            target,
+            out,
+            strike.then_some(if now >= self.bt {
+                StrikeFamily::Bloodthirst
+            } else {
+                StrikeFamily::RagingBlow
+            }),
+        )?;
         if strike {
             self.gcd = now + self.plan.gcd;
         }
@@ -402,4 +411,10 @@ fn prepared_stats_change_timing_and_damage_independently() {
     stats.crit = f64::NAN;
     assert!(Plan::from_stats(stats).is_err());
 }
+#[derive(Clone, Copy)]
+enum StrikeFamily {
+    Bloodthirst,
+    RagingBlow,
+}
+
 pub mod rage;

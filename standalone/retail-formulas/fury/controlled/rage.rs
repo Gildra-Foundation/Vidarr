@@ -1,6 +1,6 @@
 //! Single-target tests/rage.simc policy. Integrate Enrage analytically
 //! conditional on a sampled history of swings and action delays.
-use super::{CombatStats, Plan, Rotation};
+use super::{CombatStats, Plan, Rotation, StrikeFamily};
 use crate::{spell, Cost, Op, Stats, Value};
 use retail_combat::{trials::Stream, Actor, Error, Event, Kind, Ms, Output, Sink, Window};
 
@@ -22,7 +22,48 @@ struct Part {
     base: f64,
 }
 
+#[derive(Clone, Copy)]
+enum Action {
+    Recklessness,
+    Rampage,
+    Strike(StrikeFamily, bool),
+}
+
+fn priority() -> Result<crate::apl::Policy<Action>, crate::Error> {
+    // White swings are scheduled independently. Reject profile changes that
+    // would invalidate the queue or add an unimplemented action.
+    let mut lines = include_str!("../../tests/rage.simc")
+        .lines()
+        .filter(|s| s.starts_with("actions"));
+    if lines.next() != Some("actions=auto_attack") {
+        return Err(crate::Error::Entry);
+    }
+    let mut rows = vec![];
+    for line in lines {
+        let name = line.strip_prefix("actions+=/").ok_or(crate::Error::Entry)?;
+        rows.push(("default", "+=", name, "-"));
+    }
+    crate::apl::Policy::from_rows(
+        rows,
+        "default",
+        |_, _| None,
+        |name, _| {
+            Some(match name {
+                "recklessness" => Action::Recklessness,
+                "rampage" => Action::Rampage,
+                "bloodthirst" => Action::Strike(StrikeFamily::Bloodthirst, false),
+                "bloodbath" => Action::Strike(StrikeFamily::Bloodthirst, true),
+                "raging_blow" => Action::Strike(StrikeFamily::RagingBlow, false),
+                "crushing_blow" => Action::Strike(StrikeFamily::RagingBlow, true),
+                _ => return None,
+            })
+        },
+    )
+    .map_err(|_| crate::Error::Entry)
+}
+
 pub struct RagePlan {
+    priority: crate::apl::Policy<Action>,
     common: Plan,
     hands: [Hand; 2],
     parts: [Part; 4],
@@ -105,6 +146,7 @@ impl RagePlan {
             e.value / e.divisor
         });
         Ok(Self {
+            priority: priority()?,
             common,
             hands,
             parts,
@@ -190,45 +232,70 @@ impl Actor for Fighter<'_> {
             }
         }
         let ready = now >= self.rotation.gcd;
-        if ready && !self.queued && now >= self.rotation.reck_ready {
-            self.rotation.activate(now);
-            self.gain(p.initial);
-        }
-        let empowered = now < self.rotation.reck_until;
-        let mut strike = false;
+        let mut strike = None;
         let mut rampage = false;
         if ready {
-            let r = &mut self.rotation;
-            let cast = r.bt.min(r.rb);
-            if !self.queued && r.reck_ready > now && r.reck_ready <= now + 250 {
-                r.gcd = r.reck_ready;
-            } else if !self.queued && self.rage >= p.cost {
-                self.rage -= p.cost;
-                self.rampages += 1;
-                rampage = true;
-                for (i, part) in p.parts.iter().enumerate() {
-                    self.parts[i] = now + part.delay;
+            loop {
+                let r = &mut self.rotation;
+                let cast = r.bt.min(r.rb);
+                if !self.queued && r.reck_ready > now && r.reck_ready <= now + 250 {
+                    r.gcd = r.reck_ready;
+                    break;
                 }
-            } else if cast <= now {
-                strike = true;
-                self.queued = false;
-            } else if cast <= now + 250 {
-                self.queued = true;
-                r.gcd = cast;
-            } else {
-                r.gcd = now + self.rng.delay(100, 10, 1, 300);
+                let selected = p
+                    .priority
+                    .choose(&mut [], |action| match action {
+                        Action::Recklessness => !self.queued && now >= r.reck_ready,
+                        Action::Rampage => !self.queued && self.rage >= p.cost,
+                        Action::Strike(skill, buffed) => {
+                            buffed == (now < r.reck_until)
+                                && now
+                                    >= match skill {
+                                        StrikeFamily::Bloodthirst => r.bt,
+                                        StrikeFamily::RagingBlow => r.rb,
+                                    }
+                        }
+                    })
+                    .map_err(|_| Error::Unsupported)?;
+                match selected {
+                    Some(Action::Recklessness) => {
+                        r.activate(now);
+                        self.gain(p.initial);
+                        continue;
+                    }
+                    Some(Action::Rampage) => {
+                        self.rage -= p.cost;
+                        self.rampages += 1;
+                        rampage = true;
+                        for (i, part) in p.parts.iter().enumerate() {
+                            self.parts[i] = now + part.delay;
+                        }
+                    }
+                    Some(Action::Strike(skill, _)) => {
+                        strike = Some(skill);
+                        self.queued = false;
+                    }
+                    None if cast <= now => return Err(Error::Unsupported),
+                    None if cast <= now + 250 => {
+                        self.queued = true;
+                        r.gcd = cast;
+                    }
+                    None => r.gcd = now + self.rng.delay(100, 10, 1, 300),
+                }
+                break;
             }
         }
-        let family = usize::from(now < self.rotation.bt);
+        let empowered = now < self.rotation.reck_until;
         self.rotation.resolve(now, target, out, strike)?;
-        if strike {
+        if let Some(skill) = strike {
+            let family = usize::from(matches!(skill, StrikeFamily::RagingBlow));
             self.gain(p.gain[family] * if empowered { p.ability_bonus } else { 1. });
         }
         if rampage {
             self.rotation.states.clear();
             self.rotation.states.push((now + p.common.enrage, 1.));
         }
-        if strike || rampage {
+        if strike.is_some() || rampage {
             self.rotation.gcd = now + p.common.gcd + self.rng.delay(5, 1, 0, 50);
         }
         for (i, part) in p.parts.iter().enumerate() {

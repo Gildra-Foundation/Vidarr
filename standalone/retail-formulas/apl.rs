@@ -24,31 +24,45 @@ impl<A: Copy> Policy<A> {
     pub fn prepare(
         spec: u16,
         root: &str,
+        operand: impl FnMut(&'static str, &str) -> Option<usize>,
+        action: impl FnMut(&'static str, &[(&'static str, &'static str)]) -> Option<A>,
+    ) -> Result<Self, Error> {
+        let id = spec.to_string();
+        let rows = include_str!("apl.tsv").lines().skip(1).filter_map(|line| {
+            let mut fields = line.split('\t');
+            if fields.next() != Some(id.as_str()) {
+                return None;
+            }
+            fields.next()?;
+            Some((
+                fields.next()?,
+                fields.next()?,
+                fields.next()?,
+                fields.next()?,
+            ))
+        });
+        Self::from_rows(rows, root, operand, action)
+    }
+
+    pub(crate) fn from_rows(
+        rows: impl IntoIterator<Item = (&'static str, &'static str, &'static str, &'static str)>,
+        root: &str,
         mut operand: impl FnMut(&'static str, &str) -> Option<usize>,
         mut action: impl FnMut(&'static str, &[(&'static str, &'static str)]) -> Option<A>,
     ) -> Result<Self, Error> {
-        let id = spec.to_string();
         let mut ids = HashMap::new();
         let mut source: Vec<Vec<_>> = vec![];
-        for line in include_str!("apl.tsv").lines().skip(1) {
-            let mut fields = line.split('\t');
-            if fields.next() != Some(id.as_str()) {
-                continue;
-            }
-            let group = fields.nth(1).ok_or(Error::Syntax)?;
+        for (group, mode, name, opts) in rows {
             let index = *ids.entry(group).or_insert_with(|| {
                 source.push(vec![]);
                 source.len() - 1
             });
-            match fields.next() {
-                Some("=") => source[index].clear(),
-                Some("+=") => {}
+            match mode {
+                "=" => source[index].clear(),
+                "+=" => {}
                 _ => return Err(Error::Syntax),
             }
-            source[index].push((
-                fields.next().ok_or(Error::Syntax)?,
-                fields.next().ok_or(Error::Syntax)?,
-            ));
+            source[index].push((name, opts));
         }
         let lookup = |name: &str| {
             ids.get(name)
