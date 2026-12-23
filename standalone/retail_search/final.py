@@ -44,6 +44,10 @@ class Sample:
 
 def verify(shortlist, simulate, budgets, seed_base):
     """simulate(key, n, seed) must return the actual n, seed, dps and se."""
+    return _run(shortlist, simulate, budgets, seed_base, Sample.from_simc)
+
+
+def _run(shortlist, simulate, budgets, seed_base, decode):
     start = perf_counter()
     keys = list(shortlist)
     if not 1 <= len(keys) <= 5 or len(set(keys)) != len(keys):
@@ -69,7 +73,7 @@ def verify(shortlist, simulate, budgets, seed_base):
                 row = simulate(k, n, seed)
                 if row["n"] != n or row["seed"] != seed:
                     raise ValueError("SimC count or seed mismatch")
-                return Sample.from_simc(row["n"], row["dps"], row["se"])
+                return decode(row["n"], row["dps"], row["se"])
 
             batches = dict(zip(active, pool.map(collect, jobs), strict=True))
             for k, x in batches.items():

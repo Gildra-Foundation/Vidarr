@@ -77,3 +77,16 @@ class TestFinal(TestCase):
         ]:
             with self.assertRaises(ValueError):
                 verify("a", lambda *args: result, (10,), 1)
+
+    def test_audit_rejects_repeated_seed_and_changed_winner(self):
+        from retail_search.audit import audit
+
+        run = verify("abc", lambda k, n, s: row(n, s), (10, 100), 1)
+        audit(run, (10, 100), 1)
+        run["winner"] = "c"
+        with self.assertRaises(ValueError):
+            audit(run, (10, 100), 1)
+        run["winner"] = "a"
+        run["rounds"][1]["batches"][0]["seed"] = 1
+        with self.assertRaises(ValueError):
+            audit(run, (10, 100), 1)
