@@ -41,6 +41,12 @@ def reference(pair):
     i, (name, data) = pair
     seed = 2745000 + i
     n = 3000 if name.endswith("-base-base") else 400
+    result = simulate(sim, name, data, seed, n)
+    print(name, flush=True)
+    return result
+
+
+def simulate(sim, name, data, seed, n):
     with tempfile.TemporaryDirectory() as folder:
         f = Path(folder) / "input.simc"
         out = f.with_suffix(".json")
@@ -67,7 +73,6 @@ def reference(pair):
         != name.startswith("MID")
     ):
         raise ValueError(name)
-    print(name, flush=True)
     return name, dict(dps=d["mean"], se=d["mean_std_dev"], seed=seed, n=n)
 
 
