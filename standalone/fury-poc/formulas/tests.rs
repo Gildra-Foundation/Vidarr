@@ -233,3 +233,23 @@ fn live_precombat_modifiers() {
         );
     }
 }
+
+#[test]
+fn cast_costs_and_timers() {
+    let cast = |id| catalog::base_cast(id).unwrap();
+    let speed = 1.1269873379863218;
+    for id in [23881, 335096] {
+        let bt = cast(id).timed(speed).unwrap();
+        close(bt.gcd, 1.330);
+        close(bt.cd, hasted(CD23881, speed));
+        close(bt.category_cd, bt.cd);
+    }
+    for id in [85288, 335097] {
+        let rb = cast(id).timed(speed).unwrap();
+        close(rb.recharge, hasted(RB_CD, speed));
+        assert_eq!(rb.charges, 1);
+    }
+    close(cast(1719).timed(speed).unwrap().cd, CD1719);
+    assert_eq!(cast(5308).rage, (20., 40.));
+    assert_eq!(cast(184367).rage, (COST, COST));
+}

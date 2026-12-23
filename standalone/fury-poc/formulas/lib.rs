@@ -73,3 +73,36 @@ const fn prd_constant(p: f64) -> f64 {
     hi
 }
 include!("generated.rs");
+
+/// DBC costs and lockouts before applying talents, procs or haste.
+/// The rage tuple gives the minimum and maximum cost.
+#[derive(Clone, Copy, Debug)]
+pub struct Cast {
+    pub rage: (f64, f64),
+    pub charges: u8,
+    pub gcd: f64,
+    pub cd: f64,
+    pub category_cd: f64,
+    pub recharge: f64,
+    haste: (bool, bool, bool),
+}
+impl Cast {
+    /// Apply once, after flat adjustments such as Massacre.
+    pub fn timed(mut self, speed: f64) -> Result<Self, Error> {
+        if !speed.is_finite() || speed <= 0. {
+            return Err(Error::Invalid("speed"));
+        }
+        let scale = |t: f64| (1000. * t / speed).floor() / 1000.;
+        if self.haste.0 && self.gcd > 0. {
+            self.gcd = scale(self.gcd).max(0.75);
+        }
+        if self.haste.1 {
+            self.cd = scale(self.cd);
+            self.category_cd = scale(self.category_cd);
+        }
+        if self.haste.2 {
+            self.recharge = scale(self.recharge);
+        }
+        Ok(self)
+    }
+}

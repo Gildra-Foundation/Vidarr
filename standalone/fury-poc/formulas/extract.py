@@ -119,7 +119,8 @@ def query(ids):
             ],
             text=True,
         )
-        assert "18428cd" in q
+        if "18428cd" not in q or "12.1.0.69587 Live" not in q:
+            raise ValueError("Expected SimC 18428cd / 12.1.0.69587 Live")
         for x in q.split("Name             : ")[1:]:
             sp[int(re.search(r"id=(\d+)", x)[1])] = x
     if set(ids) != set(sp):
@@ -199,6 +200,7 @@ for i, x in sorted(raw.items()):
             re.M,
         )
     )
+    row["category"] = int(number("^Category +: ", x))
     row["effects"] = []
     blocks = re.split(r"^#\d+ \(id=", x, flags=re.M)[1:]
     if len(blocks) != len(effects(x)) or not blocks:
