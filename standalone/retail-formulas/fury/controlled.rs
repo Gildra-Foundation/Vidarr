@@ -402,3 +402,4 @@ fn prepared_stats_change_timing_and_damage_independently() {
     stats.crit = f64::NAN;
     assert!(Plan::from_stats(stats).is_err());
 }
+pub mod rage;

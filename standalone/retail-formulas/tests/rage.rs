@@ -1,0 +1,125 @@
+use retail_combat::{Encounter, Event, Ms, Phase, Sink};
+use retail_formulas::fury::controlled::{
+    rage::{RagePlan, Weapon},
+    CombatStats,
+};
+
+#[derive(Default)]
+struct Damage([f64; 5]);
+impl Sink for Damage {
+    fn record(&mut self, _: Ms, e: Event) {
+        let i = match e.spell {
+            0 => 0,
+            184707 | 184709 | 201364 | 201363 => 1,
+            23881 | 335096 => 2,
+            96103 | 85384 | 335098 | 335100 => 3,
+            113344 => 4,
+            _ => panic!("unexpected source"),
+        };
+        self.0[i] += e.amount;
+    }
+}
+#[test]
+fn compare_rage_sources() {
+    let trials = if cfg!(debug_assertions) { 500 } else { 10000 };
+    let mut worst = 0f64;
+    for line in include_str!("rage.csv").lines().skip(1) {
+        let row: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
+        let mut stats = CombatStats::probe();
+        if row[1] > 0. {
+            let rating = row[1] * 1.02;
+            stats.crit = 0.05 + rating / 4600.;
+            stats.haste = rating / 4400.;
+            stats.mastery_points = 8. + rating / 46.;
+            stats.versatility = rating / 5400.;
+        }
+        let model = RagePlan::prepare(
+            stats,
+            868.,
+            [Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            }; 2],
+        )
+        .unwrap();
+        let fight = Encounter::new(vec![Phase {
+            duration: (row[0] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut damage = Damage::default();
+        let (mut enrage, mut rage, mut rampages) = (0., 0., 0.);
+        for n in 0..trials {
+            let mut actor = model.start(971114, n);
+            fight.run(&mut actor, &mut damage).unwrap();
+            enrage += actor.rotation.enrage_ms / row[0] / 10.;
+            rage += actor.gained;
+            rampages += actor.rampages as f64;
+            assert!((actor.gained - actor.rage - 80. * actor.rampages as f64).abs() < 1e-7);
+        }
+        let n = trials as f64;
+        let dps = damage.0.iter().sum::<f64>() / n / row[0];
+        let error = 100. * (dps / row[3] - 1.);
+        let diff: Vec<_> = damage
+            .0
+            .iter()
+            .enumerate()
+            .map(|(i, x)| 100. * (x / n / row[0] / row[8 + i] - 1.))
+            .collect();
+        println!("{}s +{} DPS {dps:.3} {error:+.4}% enrage {:.3} rage {:.3} rampages {:.4} errors {diff:.3?}",row[0],row[1],enrage/n,rage/n,rampages/n);
+        assert!(diff.iter().all(|v| v.abs() < 1.0));
+        assert!((rage / n / row[6] - 1.).abs() < 0.01);
+        assert!((rampages / n / row[7] - 1.).abs() < 0.01);
+        assert!((enrage / n - row[5]).abs() < 0.5);
+        worst = worst.max(error.abs());
+    }
+    assert!(worst <= 0.5, "worst error {worst}");
+}
+
+#[test]
+fn rampage_impacts_respect_time_order_and_encounter_cutoff() {
+    #[derive(Default)]
+    struct Trace(Vec<(Ms, u32)>);
+    impl Sink for Trace {
+        fn record(&mut self, ms: Ms, e: Event) {
+            if matches!(e.spell, 184707 | 184709 | 201364 | 201363) {
+                self.0.push((ms, e.spell));
+            }
+        }
+    }
+    let plan = RagePlan::prepare(
+        CombatStats::probe(),
+        868.,
+        [Weapon {
+            speed_ms: 3600,
+            average: 335.5,
+        }; 2],
+    )
+    .unwrap();
+    let run = |duration| {
+        let mut hits = Trace::default();
+        let fight = Encounter::new(vec![Phase {
+            duration,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        fight.run(&mut plan.start(734, 0), &mut hits).unwrap();
+        hits.0
+    };
+    let hits = run(15000);
+    let start = hits[0].0;
+    assert_eq!(
+        &hits[..4],
+        &[
+            (start, 184707),
+            (start + 300, 184709),
+            (start + 900, 201364),
+            (start + 900, 201363)
+        ]
+    );
+    assert_eq!(run(start + 900), hits[..2]);
+}
