@@ -737,3 +737,75 @@ pub fn run(n: u32, r: &mut Rng, g: Gear, args: &[String]) {
         1.96 * (m2 / n / (n - 1.)).sqrt()
     );
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn slayer_priority_respects_enrage_and_sudden_death() {
+        let mut s = State {
+            rage: 100.,
+            reck: 18.,
+            ..State::default()
+        };
+        assert_eq!(s.choose(0., 1.), Rampage);
+        s.rage = 40.;
+        assert_eq!(s.choose(0., 1.), Bladestorm);
+        s.bs = 90.;
+        s.sudden(0.);
+        assert_eq!(s.choose(0., 1.), Execute);
+        s.enrage = 4.;
+        s.rage = 60.;
+        s.sd = 0.;
+        assert_eq!(s.choose(0., 1.), Rampage);
+        s.hack = 4.;
+        s.charges = 1;
+        assert_eq!(s.choose(0., 1.), Crushing);
+    }
+    #[test]
+    fn two_hands_share_one_proc_lockout() {
+        let mut s = State {
+            attempts: 100.,
+            counter: 2.,
+            ex: 50.,
+            ..State::default()
+        };
+        let mut row = Row::default();
+        let mut r = Rng(31);
+        for _ in 0..2 {
+            strike(&mut s, &mut r, &mut row, 1., 100., 1., 1.)
+        }
+        assert_eq!(row.casts[10], 1);
+        assert_eq!(s.attempts, 0.);
+        assert_eq!(s.sd, 1.);
+        assert_eq!(s.ex, 1.);
+        assert_eq!(stacks(1., &s.executioner), 1.);
+        assert_eq!(stacks(19., &s.executioner), 0.);
+    }
+    #[test]
+    fn tier_effects_follow_equipment() {
+        let new = |e| Loadout::new(Gear::default(), e);
+        let empty = new(Effects::new());
+        assert_eq!(empty.tier.ramp, 1.);
+        assert_eq!(empty.tier.extension, 0.);
+        let first = new(Effects::from([(12648771, 10.), (12648781, 2500.)]));
+        assert_eq!(first.tier.ramp, 1.1);
+        assert_eq!(first.tier.reduction, 2.5);
+        assert_eq!(first.tier.max_extensions, 0);
+        let second = new(Effects::from([(12966452, 2000.), (12966453, 3.)]));
+        assert_eq!(second.tier.reduction, 0.);
+        assert_eq!(second.tier.extension, 2.);
+        assert_eq!(second.tier.max_extensions, 3);
+    }
+    #[test]
+    fn slayer_actions_do_damage_without_items() {
+        let l = Loadout::new(Gear::default(), Effects::new());
+        let a = fight(&mut Rng(712), &l);
+        let b = fight(&mut Rng(712), &l);
+        assert_eq!(a.damage, b.damage);
+        for i in [6, 10, 18, 19] {
+            assert!(a.damage[i] > 0., "{}", NAMES[i]);
+        }
+        assert_eq!(a.damage[16], 0.);
+    }
+}
