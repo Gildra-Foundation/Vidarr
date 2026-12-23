@@ -85,3 +85,65 @@ mod tests {
         assert_eq!(dot.consume(1001), Err(Error::NonAdvancing));
     }
 }
+
+/// Fixed-count sequence, e.g. a hasted ability with an immediate first hit.
+/// Actors control which actions it locks and whether swings continue.
+#[derive(Clone, Copy, Debug)]
+pub struct PulseTrain {
+    next: Ms,
+    interval: Ms,
+    remaining: u32,
+}
+
+impl PulseTrain {
+    pub fn new(first: Ms, interval: Ms, count: u32) -> Result<Self, Error> {
+        if interval == 0 || count == 0 {
+            return Err(Error::Duration);
+        }
+        let span = interval
+            .checked_mul(u64::from(count - 1))
+            .ok_or(Error::Duration)?;
+        first.checked_add(span).ok_or(Error::Duration)?;
+        Ok(Self {
+            next: first,
+            interval,
+            remaining: count,
+        })
+    }
+
+    pub fn next_tick(&self) -> Option<Ms> {
+        (self.remaining != 0).then_some(self.next)
+    }
+
+    pub fn consume(&mut self, now: Ms) -> Result<bool, Error> {
+        if self.remaining == 0 || now < self.next {
+            return Ok(false);
+        }
+        if now > self.next {
+            return Err(Error::NonAdvancing);
+        }
+        self.remaining -= 1;
+        if self.remaining > 0 {
+            self.next += self.interval;
+        }
+        Ok(true)
+    }
+}
+
+#[test]
+fn fixed_count_preserves_first_and_last_hits() {
+    let mut train = PulseTrain::new(0, 887, 5).unwrap();
+    for time in [0, 887, 1774, 2661, 3548] {
+        assert_eq!(train.next_tick(), Some(time));
+        assert!(train.consume(time).unwrap());
+        assert!(!train.consume(time).unwrap());
+    }
+    assert_eq!(train.next_tick(), None);
+    assert!(PulseTrain::new(Ms::MAX, 1, 2).is_err());
+    assert!(PulseTrain::new(0, 1, 0).is_err());
+    assert!(PulseTrain::new(0, 0, 1).is_err());
+    assert_eq!(
+        PulseTrain::new(123, 1, 1).unwrap().consume(124),
+        Err(Error::NonAdvancing)
+    );
+}
