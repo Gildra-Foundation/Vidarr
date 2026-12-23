@@ -33,13 +33,25 @@ def compile_profile(sim, name, data, *, coefficients=None):
         )
     )
     scales = (Path(sys.argv[2]) / "engine/dbc/generated/sc_scale_data.inc").read_text()
-    table = (
-        scales.split("__combat_ratings_mult_by_ilvl")[1]
-        .split("// Trinket Multiplier")[1]
-        .split("}")[0]
-        .split("{")[1]
-    )
-    cr = [float(x) for x in re.sub("//.*", "", table).split(",") if x.strip()]
+
+    def ratings(slot_type):
+        table = (
+            scales.split("__combat_ratings_mult_by_ilvl")[1]
+            .split(f"// {slot_type} Multiplier")[1]
+            .split("}")[0]
+            .split("{")[1]
+        )
+        return [float(x) for x in re.sub("//.*", "", table).split(",") if x.strip()]
+
+    cr = ratings("Trinket")
+    jewelry = ratings("Jewelry")
+    points = (
+        Path(sys.argv[2]) / "engine/dbc/generated/rand_prop_points.inc"
+    ).read_text()
+    epic = {
+        int(lvl): float(budget)
+        for lvl, budget in re.findall(r"\{\s*(\d+),[^{}]*?\{\s*([0-9.]+)f", points)
+    }
     cache = {} if coefficients is None else coefficients
 
     def effect(spell, slot, j=1):
@@ -55,17 +67,26 @@ def compile_profile(sim, name, data, *, coefficients=None):
             )
             if BUILD not in raw:
                 raise ValueError("wrong SimC build")
-            cache[key] = [float(x) for x in re.findall("Scaled Value: ([-.0-9]+)", raw)]
+            if spell == 1245054:
+                cache[key] = [
+                    float(re.search(r"coefficient=([0-9.]+)", raw)[1])
+                    * epic[level]
+                    * cr[level - 1]
+                ]
+            else:
+                cache[key] = [
+                    float(x) for x in re.findall("Scaled Value: ([-.0-9]+)", raw)
+                ]
         value = cache[key][j - 1]
-        if spell in (
+        # spell_query already includes the trinket rating multiplier for
+        # item scaling. Hunt caps its item budget at 90, unlike enchants.
+        if spell == 1317582:
+            value *= jewelry[level - 1] / cr[level - 1]
+        elif spell in (
             1236721,
             1236728,
             1297652,
             1297382,
-            1245054,
-            1251822,
-            1307906,
-            1317582,
         ) or (spell == 1288183 and j == 3):
             value *= cr[level - 1]
         return value
@@ -92,6 +113,8 @@ def compile_profile(sim, name, data, *, coefficients=None):
         params[spell] = effect(
             253797 if spell == 253793 else spell, slot, 2 if spell == 1297382 else 1
         )
+        if spell in (1307906, 1317582):
+            params[spell * 10 + 2] = effect(spell, slot, 2)
         if spell == 1297760:
             params[1305374] = effect(spell, slot, 2)
             params[1305376] = effect(spell, slot, 3)

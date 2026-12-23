@@ -26,7 +26,29 @@ class OfflineTests(unittest.TestCase):
         profiles = dict(cases())
         for row in json.loads(Path("linked_actions.json").read_text()):
             data = profiles[row["profile"] + "-base"]
-            self.assertEqual(arguments(resolve(load(), data)), row["inputs"])
+            build = resolve(load(), data)
+            self.assertEqual(arguments(build)[:13], row["inputs"][:13])
+            old = {
+                int(k): float(v) for k, v in (a.split("=") for a in row["inputs"][13:])
+            }
+            changed = {1245054, 1251822, 1307906, 1317582, 13079062, 13175822}
+            for k in (old.keys() | build[2].keys()) - changed:
+                self.assertEqual(old[k], build[2][k])
+
+    def test_equipment_ratings(self):
+        # Integer stat changes in the 18428cd debug trace.
+        profiles = dict(cases())
+        first = resolve(load(), profiles["MID1-base"])[2]
+        self.assertAlmostEqual(first[1245054], 85, places=3)
+        self.assertEqual(int(first[1251822]), 757)
+        second = resolve(load(), profiles["MID2-base"])[2]
+        for k, rating in [
+            (1307906, 377),
+            (13079062, -62),
+            (1317582, 433),
+            (13175822, -73),
+        ]:
+            self.assertEqual(int(second[k]), rating)
 
     def test_unknown_gear(self):
         with self.assertRaisesRegex(ValueError, "Unknown loadout"):

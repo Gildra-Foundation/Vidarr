@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 BUILD = "18428cd"
-SCHEMA = 1
+SCHEMA = 2
 DEFAULT = Path(__file__).with_name("inputs") / "fury-cache.json"
 
 
