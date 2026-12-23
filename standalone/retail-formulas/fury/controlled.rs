@@ -48,6 +48,7 @@ pub struct Plan {
     strikes: StrikePlan,
     bt_cd: Ms,
     rb_cd: Ms,
+    rb_capacity: u16,
     gcd: Ms,
     enrage: Ms,
     direct_factor: f64,
@@ -97,6 +98,7 @@ impl Plan {
             abandon: None,
             strikes: StrikePlan::prepare(stats.main_ap, stats.off_ap, stats.mastery_points, 2, 2)?,
             bt_cd: hasted(bt.cooldown_ms.unwrap()),
+            rb_capacity: rb.charges.unwrap().count,
             rb_cd: hasted(rb.charges.unwrap().recharge_ms),
             gcd: hasted(bt.gcd_ms.unwrap()).max(750),
             enrage: duration(184362),
@@ -161,7 +163,8 @@ impl Plan {
             reck_ms: 0,
             expected_crits: [0.; 7],
             bt: 0,
-            rb: 0,
+            rb: retail_combat::charges::Pool::new(self.rb_capacity, self.rb_cd).unwrap(),
+            rb_factor: 1.,
             gcd: 0,
             states: vec![(0, 1.)],
             scratch: Vec::with_capacity(8),
@@ -181,7 +184,8 @@ pub struct Rotation<'a> {
     /// StrikePlan::IDS order, then Bloodbath bleed.
     pub expected_crits: [f64; 7],
     bt: Ms,
-    rb: Ms,
+    rb: retail_combat::charges::Pool,
+    rb_factor: f64,
     gcd: Ms,
     // Distribution of absolute Enrage expiration times.
     states: Vec<(Ms, f64)>,
@@ -190,6 +194,14 @@ pub struct Rotation<'a> {
 }
 
 impl Rotation<'_> {
+    fn rb_ready(&self) -> Ms {
+        if self.rb.available() > 0 {
+            0
+        } else {
+            // SimC queues the next cast one millisecond after a multi-charge event.
+            self.rb.next_recharge().unwrap() + u64::from(self.plan.rb_capacity > 1)
+        }
+    }
     fn after_bloodthirst(&mut self, now: Ms, chance: f64) {
         self.scratch.clear();
         let p = self.plan;
@@ -275,7 +287,8 @@ impl Rotation<'_> {
             let mut hit = |i: usize, chance: f64| {
                 let id = StrikePlan::IDS[i];
                 let damage = |active| p.strikes.direct(id, active).unwrap();
-                let base = damage(false) * (1. - enraged) + damage(true) * enraged;
+                let base = (damage(false) * (1. - enraged) + damage(true) * enraged)
+                    * if i >= 2 { self.rb_factor } else { 1. };
                 self.expected_crits[i] += chance;
                 let bonus = if empowered {
                     p.abandon.as_ref().unwrap().bonus_damage[i]
@@ -300,7 +313,7 @@ impl Rotation<'_> {
                 let main = if empowered { 4 } else { 2 };
                 hit(main, crit)?;
                 hit(main + 1, crit)?;
-                self.rb = now + p.rb_cd;
+                self.rb.spend()?;
                 self.casts[1] += 1;
             }
         }
@@ -331,8 +344,9 @@ impl Actor for Rotation<'_> {
         out: &mut Output<'_, S>,
     ) -> Result<Option<Ms>, Error> {
         let target = self.target(w)?;
+        self.rb.advance(now)?;
         self.activate(now);
-        let strike = now >= self.gcd.max(self.bt.min(self.rb));
+        let strike = now >= self.gcd.max(self.bt.min(self.rb_ready()));
         self.resolve(
             now,
             target,
@@ -346,7 +360,9 @@ impl Actor for Rotation<'_> {
         if strike {
             self.gcd = now + self.plan.gcd;
         }
-        let action = self.gcd.max(self.bt.min(self.rb).min(self.reck_ready));
+        let action = self
+            .gcd
+            .max(self.bt.min(self.rb_ready()).min(self.reck_ready));
         self.finish(now, w, action)
     }
 }

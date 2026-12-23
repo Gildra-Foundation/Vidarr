@@ -62,7 +62,57 @@ fn priority() -> Result<crate::apl::Policy<Action>, crate::Error> {
     .map_err(|_| crate::Error::Entry)
 }
 
+struct BlowPlan {
+    reset: [[f64; 2]; 2],
+
+    hack_chance: f64,
+    hack_factor: f64,
+    hack_duration: Ms,
+    hack_icd: Ms,
+}
+
+impl BlowPlan {
+    fn prepare(entries: &[(u32, u8)], common: &mut Plan) -> Result<Self, crate::Error> {
+        if entries
+            .iter()
+            .any(|(id, _)| !matches!(id, 112259 | 112255 | 112276))
+        {
+            return Err(crate::Error::Entry);
+        }
+        let build = super::Fury::new(entries)?;
+        common.rb_capacity += build.raw(112259, 1) as u16;
+        let reset = [super::Strike::RagingBlow, super::Strike::CrushingBlow]
+            .map(|s| [false, true].map(|up| build.reset_chance(s, up).unwrap()));
+        let hack = spell(383877).unwrap();
+        let buff = hack.effects[0].trigger;
+        let factor = |id| {
+            spell(id)
+                .unwrap()
+                .effects()
+                .find_map(|e| e.amount_factor(spell(96103).unwrap(), false))
+                .unwrap()
+        };
+        if build.entry(112255).is_some() {
+            for row in &mut common.strikes.damage[2..] {
+                row[1] *= factor(392936);
+            }
+        }
+        Ok(Self {
+            reset,
+            hack_chance: if build.entry(112276).is_some() {
+                f64::from(hack.proc_percent.unwrap()) / 100.
+            } else {
+                0.
+            },
+            hack_factor: factor(buff),
+            hack_duration: super::duration(buff),
+            hack_icd: hack.timing.internal_ms.unwrap(),
+        })
+    }
+}
+
 pub struct RagePlan {
+    blows: BlowPlan,
     priority: crate::apl::Policy<Action>,
     common: Plan,
     hands: [Hand; 2],
@@ -81,6 +131,16 @@ impl RagePlan {
         ap: f64,
         weapons: [Weapon; 2],
     ) -> Result<Self, crate::Error> {
+        Self::with_talents(stats, ap, weapons, &[])
+    }
+
+    /// The fixed control build plus an explicitly supported set of extra ranks.
+    pub fn with_talents(
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        entries: &[(u32, u8)],
+    ) -> Result<Self, crate::Error> {
         if !ap.is_finite()
             || ap < 0.
             || weapons.iter().any(|w| {
@@ -89,7 +149,8 @@ impl RagePlan {
         {
             return Err(crate::Error::Stats);
         }
-        let common = Plan::reckless_abandon(stats)?;
+        let mut common = Plan::reckless_abandon(stats)?;
+        let blows = BlowPlan::prepare(entries, &mut common)?;
         let raw = super::super::raw;
         let mastery = spell(76856).unwrap().effects[2].sp * stats.mastery_points / 100.;
         let auto = 1. + raw(137050, 5) / 100.;
@@ -147,6 +208,7 @@ impl RagePlan {
         });
         Ok(Self {
             priority: priority()?,
+            blows,
             common,
             hands,
             parts,
@@ -171,7 +233,11 @@ impl RagePlan {
             gained: 0.,
             rampages: 0,
             parts: [Ms::MAX; 4],
-            queued: false,
+            queued: None,
+            blows: [0; 2],
+            hack_until: 0,
+            hack_ready: 0,
+            hack_ms: 0,
         }
     }
 }
@@ -182,10 +248,14 @@ pub struct Fighter<'a> {
     rng: Stream,
     swings: [Ms; 2],
     parts: [Ms; 4],
-    queued: bool,
+    queued: Option<StrikeFamily>,
     pub rage: f64,
     pub gained: f64,
     pub rampages: usize,
+    pub blows: [usize; 2],
+    hack_until: Ms,
+    hack_ready: Ms,
+    pub hack_ms: Ms,
 }
 
 impl Fighter<'_> {
@@ -205,6 +275,7 @@ impl Actor for Fighter<'_> {
     ) -> Result<Option<Ms>, Error> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
+        self.rotation.rb.advance(now)?;
         let active = self.rotation.enraged(now);
         let mut emit = |spell, amount| {
             out.emit(Event {
@@ -237,23 +308,25 @@ impl Actor for Fighter<'_> {
         if ready {
             loop {
                 let r = &mut self.rotation;
-                let cast = r.bt.min(r.rb);
-                if !self.queued && r.reck_ready > now && r.reck_ready <= now + 250 {
+                if let Some(skill) = self.queued.take() {
+                    strike = Some(skill);
+                    break;
+                }
+                let ready_at = |skill| match skill {
+                    StrikeFamily::Bloodthirst => r.bt,
+                    StrikeFamily::RagingBlow => r.rb_ready(),
+                };
+                if r.reck_ready > now && r.reck_ready <= now + 250 {
                     r.gcd = r.reck_ready;
                     break;
                 }
                 let selected = p
                     .priority
                     .choose(&mut [], |action| match action {
-                        Action::Recklessness => !self.queued && now >= r.reck_ready,
-                        Action::Rampage => !self.queued && self.rage >= p.cost,
+                        Action::Recklessness => now >= r.reck_ready,
+                        Action::Rampage => self.rage >= p.cost,
                         Action::Strike(skill, buffed) => {
-                            buffed == (now < r.reck_until)
-                                && now
-                                    >= match skill {
-                                        StrikeFamily::Bloodthirst => r.bt,
-                                        StrikeFamily::RagingBlow => r.rb,
-                                    }
+                            buffed == (now < r.reck_until) && now + 250 >= ready_at(skill)
                         }
                     })
                     .map_err(|_| Error::Unsupported)?;
@@ -272,13 +345,13 @@ impl Actor for Fighter<'_> {
                         }
                     }
                     Some(Action::Strike(skill, _)) => {
-                        strike = Some(skill);
-                        self.queued = false;
-                    }
-                    None if cast <= now => return Err(Error::Unsupported),
-                    None if cast <= now + 250 => {
-                        self.queued = true;
-                        r.gcd = cast;
+                        let t = ready_at(skill);
+                        if t > now {
+                            self.queued = Some(skill);
+                            r.gcd = t;
+                        } else {
+                            strike = Some(skill);
+                        }
                     }
                     None => r.gcd = now + self.rng.delay(100, 10, 1, 300),
                 }
@@ -286,7 +359,38 @@ impl Actor for Fighter<'_> {
             }
         }
         let empowered = now < self.rotation.reck_until;
+        let b = &p.blows;
+        self.rotation.rb_factor = if now < self.hack_until {
+            b.hack_factor
+        } else {
+            1.
+        };
         self.rotation.resolve(now, target, out, strike)?;
+        if let Some(StrikeFamily::RagingBlow) = strike {
+            self.hack_until = 0;
+            let index = usize::from(empowered);
+            self.blows[index] += 1;
+            let [base, up] = b.reset[index];
+            if base > 0. {
+                // A reset is evidence about Enrage. Condition the distribution
+                // on the sampled result before it affects future choices.
+                let chance = base + (up - base) * active;
+                let refund = self.rng.roll(chance);
+                if refund {
+                    self.rotation.rb.refund(1);
+                }
+                if base != up {
+                    for (end, mass) in &mut self.rotation.states {
+                        let conditional = if *end > now { up } else { base };
+                        *mass *= if refund {
+                            conditional / chance
+                        } else {
+                            (1. - conditional) / (1. - chance)
+                        };
+                    }
+                }
+            }
+        }
         if let Some(skill) = strike {
             let family = usize::from(matches!(skill, StrikeFamily::RagingBlow));
             self.gain(p.gain[family] * if empowered { p.ability_bonus } else { 1. });
@@ -300,6 +404,16 @@ impl Actor for Fighter<'_> {
         }
         for (i, part) in p.parts.iter().enumerate() {
             if self.parts[i] == now {
+                if i == 0
+                    && b.hack_chance > 0.
+                    && self.hack_ready <= now
+                    && self.rng.roll(b.hack_chance)
+                {
+                    // SimC resets both aliases, each refunding one charge.
+                    self.rotation.rb.refund(2);
+                    self.hack_ready = now + b.hack_icd;
+                    self.hack_until = now + b.hack_duration;
+                }
                 let crit = (p.common.crit
                     + if empowered {
                         p.common.abandon.as_ref().unwrap().bonus_crit
@@ -325,6 +439,12 @@ impl Actor for Fighter<'_> {
             .chain(&self.swings)
             .copied()
             .fold(self.rotation.gcd, Ms::min);
-        self.rotation.finish(now, w, next)
+        let event = self.rotation.finish(now, w, next)?;
+        self.hack_ms += self
+            .hack_until
+            .min(event.unwrap_or(w.end))
+            .min(w.end)
+            .saturating_sub(now);
+        Ok(event)
     }
 }
