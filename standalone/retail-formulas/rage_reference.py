@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 
-def reference(case, *, extra=(), seed_offset=0):
+def reference(case, *, extra=(), seed_offset=0, demise=False):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
     args = (
@@ -132,6 +132,13 @@ def reference(case, *, extra=(), seed_offset=0):
             slayer=damage("slayers_strike") if slayer else 0,
             slayer_hits=slayer["num_executes"]["mean"] if slayer else 0,
             executioner=buffs.get("executioner", 0),
+        )
+    if demise:
+        reap = by_name.get("reap_the_storm_execute")
+        result.update(
+            imminent=buffs.get("imminent_demise", 0),
+            reap=damage("reap_the_storm_execute") if reap else 0,
+            reaps=reap["num_executes"]["mean"] if reap else 0,
         )
     return result
 
