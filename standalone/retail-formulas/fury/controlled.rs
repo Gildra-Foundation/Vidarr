@@ -1,4 +1,4 @@
-//! Two-action reference model for tests/controlled.simc.
+//! Controlled APLs in tests/controlled.simc and tests/probe.simc.
 //! Takes already converted stats. Only the probe talents and action list are supported.
 use super::{Fury, Strike, StrikePlan};
 use retail_combat::{Actor, Error, Event, Kind, Ms, Output, Sink, Window};
@@ -34,7 +34,17 @@ fn duration(id: u32) -> Ms {
     t
 }
 
+struct Abandon {
+    cooldown: Ms,
+    duration: Ms,
+    bonus_crit: f64,
+    bonus_damage: [f64; 6],
+    tick: [f64; 2],
+    ticks: retail_combat::periodic::ExtendedTicks,
+}
+
 pub struct Plan {
+    abandon: Option<Abandon>,
     strikes: StrikePlan,
     bt_cd: Ms,
     rb_cd: Ms,
@@ -84,6 +94,7 @@ impl Plan {
             unreachable!()
         };
         Ok(Self {
+            abandon: None,
             strikes: StrikePlan::prepare(stats.main_ap, stats.off_ap, stats.mastery_points, 2, 2)?,
             bt_cd: hasted(bt.cooldown_ms.unwrap()),
             rb_cd: hasted(rb.charges.unwrap().recharge_ms),
@@ -98,9 +109,57 @@ impl Plan {
         })
     }
 
+    pub fn reckless_abandon(stats: CombatStats) -> Result<Self, crate::Error> {
+        use crate::{spell, Op, Stats, Value};
+        let mut plan = Self::from_stats(stats)?;
+        let dot = spell(113344).unwrap();
+        let bleed = dot.effects().next().unwrap();
+        let input = Stats {
+            effective_ap: stats.main_ap,
+            mastery_points: stats.mastery_points,
+            ..Stats::default()
+        };
+        let Value::Number(Op::DamageTick, amount) = bleed.evaluate(input)? else {
+            unreachable!()
+        };
+        let aura = spell(137050)
+            .unwrap()
+            .effects()
+            .find_map(|e| e.amount_factor(dot, true))
+            .unwrap();
+        let mastery = spell(76856).unwrap().effects().nth(1).unwrap();
+        let Value::Number(Op::Mastery, m) = mastery.evaluate(input)? else {
+            unreachable!()
+        };
+        let tick = amount * aura * (1. + stats.versatility);
+        let interval = (bleed.effect.period * 1000.) as Ms;
+        plan.abandon = Some(Abandon {
+            cooldown: spell(1719).unwrap().timing.cooldown_ms.unwrap(),
+            duration: duration(1719),
+            bonus_crit: super::raw(1719, 4) / 100.,
+            bonus_damage: StrikePlan::IDS.map(|id| {
+                spell(1719)
+                    .unwrap()
+                    .effects()
+                    .filter_map(|m| m.critical_bonus_factor(id))
+                    .product()
+            }),
+            tick: [tick, tick * (1. + m)],
+            ticks: retail_combat::periodic::ExtendedTicks::new(interval, duration(113344)).unwrap(),
+        });
+        Ok(plan)
+    }
+
     pub fn start(&self) -> Rotation<'_> {
         Rotation {
             plan: self,
+            reck_ready: if self.abandon.is_some() { 0 } else { Ms::MAX },
+            reck_until: 0,
+            target: None,
+            dot: self.abandon.as_ref().map(|a| a.ticks.clone()),
+            enrage_ms: 0.,
+            reck_ms: 0,
+            expected_crits: [0.; 7],
             bt: 0,
             rb: 0,
             gcd: 0,
@@ -113,6 +172,14 @@ impl Plan {
 
 pub struct Rotation<'a> {
     plan: &'a Plan,
+    target: Option<u32>,
+    reck_ready: Ms,
+    reck_until: Ms,
+    dot: Option<retail_combat::periodic::ExtendedTicks>,
+    pub enrage_ms: f64,
+    pub reck_ms: Ms,
+    /// StrikePlan::IDS order, then Bloodbath bleed.
+    pub expected_crits: [f64; 7],
     bt: Ms,
     rb: Ms,
     gcd: Ms,
@@ -123,13 +190,13 @@ pub struct Rotation<'a> {
 }
 
 impl Rotation<'_> {
-    fn after_bloodthirst(&mut self, now: Ms) {
+    fn after_bloodthirst(&mut self, now: Ms, chance: f64) {
         self.scratch.clear();
         let p = self.plan;
         for &(until, mass) in &self.states {
             for (trigger, prob) in [(true, p.proc_chance), (false, 1. - p.proc_chance)] {
                 let end = if trigger { now + p.enrage } else { until };
-                for (n, crit) in [(1, 1. - p.bt_crit), (2, p.bt_crit)] {
+                for (n, crit) in [(1, 1. - chance), (2, chance)] {
                     let expiry = if end > now { end + n * p.extension } else { 0 };
                     let weight = mass * prob * crit;
                     if let Some((_, w)) = self.scratch.iter_mut().find(|(t, _)| *t == expiry) {
@@ -154,40 +221,95 @@ impl Actor for Rotation<'_> {
         if w.phase.enemies.len() != 1 || !w.phase.in_melee || w.phase.moving || w.end > 3_600_000 {
             return Err(Error::Unsupported);
         }
-        let ready = self.gcd.max(self.bt.min(self.rb));
-        if ready > now {
-            return Ok(Some(ready));
+        let target = w.phase.enemies[0];
+        if self.target.replace(target).is_some_and(|id| id != target) {
+            return Err(Error::Unsupported);
         }
+        let p = self.plan;
+        // Recklessness has no GCD here, but the APL can only start it when available.
+        if now >= self.reck_ready.max(self.gcd) {
+            let rec = p.abandon.as_ref().unwrap();
+            self.reck_ready = now + rec.cooldown;
+            self.reck_until = now + rec.duration;
+        }
+        let empowered = now < self.reck_until;
+        let extra = if empowered {
+            p.abandon.as_ref().unwrap().bonus_crit
+        } else {
+            0.
+        };
+        let crit = (p.crit + extra).min(1.);
         let enraged: f64 = self
             .states
             .iter()
             .filter(|(t, _)| *t > now)
             .map(|(_, mass)| mass)
             .sum();
-        let mut hit = |spell, crit: f64| {
-            let damage = |active| self.plan.strikes.direct(spell, active).unwrap();
-            let base = damage(false) * (1. - enraged) + damage(true) * enraged;
+        let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
-                target: w.phase.enemies[0],
+                target,
                 spell,
                 kind: Kind::Damage,
-                amount: base * self.plan.direct_factor * (1. + crit * self.plan.crit_bonus),
+                amount,
             })
         };
-        if now >= self.bt {
-            hit(23881, self.plan.bt_crit)?;
-            self.after_bloodthirst(now);
-            self.bt = now + self.plan.bt_cd;
-            self.casts[0] += 1;
-        } else {
-            hit(96103, self.plan.crit)?;
-            hit(85384, self.plan.crit)?;
-            self.rb = now + self.plan.rb_cd;
-            self.casts[1] += 1;
+        if let Some(dot) = &mut self.dot {
+            if dot.consume(now)? {
+                let [base, active] = p.abandon.as_ref().unwrap().tick;
+                // Bleeds bypass armor and do not inherit Spite or Cruelty.
+                emit(113344, (base + (active - base) * enraged) * (1. + crit))?;
+                self.expected_crits[6] += crit;
+            }
         }
-        self.gcd = now + self.plan.gcd;
-        Ok(Some(self.gcd.max(self.bt.min(self.rb))))
+        if now >= self.gcd.max(self.bt.min(self.rb)) {
+            let mut hit = |i: usize, chance: f64| {
+                let id = StrikePlan::IDS[i];
+                let damage = |active| p.strikes.direct(id, active).unwrap();
+                let base = damage(false) * (1. - enraged) + damage(true) * enraged;
+                self.expected_crits[i] += chance;
+                let bonus = if empowered {
+                    p.abandon.as_ref().unwrap().bonus_damage[i]
+                } else {
+                    1.
+                };
+                emit(
+                    id,
+                    base * p.direct_factor * (1. + chance * p.crit_bonus * bonus),
+                )
+            };
+            if now >= self.bt {
+                let chance = (p.bt_crit + extra).min(1.);
+                hit(usize::from(empowered), chance)?;
+                if empowered {
+                    self.dot.as_mut().unwrap().apply(now)?;
+                }
+                self.after_bloodthirst(now, chance);
+                self.bt = now + p.bt_cd;
+                self.casts[0] += 1;
+            } else {
+                let main = if empowered { 4 } else { 2 };
+                hit(main, crit)?;
+                hit(main + 1, crit)?;
+                self.rb = now + p.rb_cd;
+                self.casts[1] += 1;
+            }
+            self.gcd = now + p.gcd;
+        }
+        let action = self.gcd.max(self.bt.min(self.rb).min(self.reck_ready));
+        let next = self
+            .dot
+            .as_ref()
+            .and_then(|d| d.next_tick())
+            .map_or(action, |t| t.min(action));
+        let end = next.min(w.end);
+        self.reck_ms += self.reck_until.min(end).saturating_sub(now);
+        self.enrage_ms += self
+            .states
+            .iter()
+            .map(|&(t, mass)| t.min(end).saturating_sub(now) as f64 * mass)
+            .sum::<f64>();
+        Ok(Some(next))
     }
 }
 
@@ -201,7 +323,7 @@ mod tests {
         let mut actor = plan.start();
         for i in 0..800 {
             let now = i * plan.bt_cd;
-            actor.after_bloodthirst(now);
+            actor.after_bloodthirst(now, plan.bt_crit);
             let total: f64 = actor.states.iter().map(|(_, mass)| mass).sum();
             assert!((total - 1.).abs() < 1e-12);
             let active: f64 = actor
