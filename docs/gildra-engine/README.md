@@ -88,3 +88,7 @@
 rustc --edition 2021 -O -C target-cpu=native main.rs -o /tmp/fury-recheck
 python3 recheck.py "$SIMC" "$SRC" /tmp/fury-recheck
 ```
+
+### 23 декабря 2026 · подключение формул к двум ротациям
+
+[Сравнение с SimC и автономный повтор](../../standalone/fury-poc/LINKED.md). Ветка experiment/fury-formulas. Генератор b9ca03b, Thane e064fb7, выбор дерева f939fc2, Slayer 23ff1d3, регрессии a4c7090, сравнение 89c5f19. В паре с SimC пройдены 23 теста. По 10 000 боёв SimC и 100 000 траекторий Rust на профиль. Элкардия −0,17%, MID1 +2,69%, MID2 −1,31%. Для MID1 оставлены таланты MID2. Ограничения — две фиксированные строки талантов, приближённые эффекты предметов и периодический урон. Следующая проверка — разложить урон Execute, Crushing Blow и Rampage по фазам Recklessness, затем проверить дельты на отложенных комплектах Slayer. Gear Picker не менялся.

@@ -1,0 +1,4 @@
+profile,level,simc_tree,rust_tree,simc_seed,rust_seed,simc_dps,rust_dps,delta,delta_ci95_halfwidth,error_pct
+Elkardia,81,Mountain Thane,Mountain Thane,295710,1095710,8712.254,8697.853,-14.402,5.32,-0.1653
+MID1,90,Slayer,Slayer,295711,1095711,90558.716,92993.783,2435.067,51.825,2.6889
+MID2,90,Slayer,Slayer,295712,1095712,188273.461,185802.334,-2471.128,95.756,-1.3125
