@@ -24,7 +24,14 @@ struct Part {
 
 impl Part {
     fn prepare(trigger: &crate::Effect, off: bool, stats: CombatStats, direct: f64) -> Self {
-        let attack = spell(trigger.trigger).unwrap();
+        Self {
+            delay: trigger.delay_ms.into(),
+            ..Self::direct(trigger.trigger, off, stats, direct)
+        }
+    }
+
+    fn direct(id: u32, off: bool, stats: CombatStats, direct: f64) -> Self {
+        let attack = spell(id).unwrap();
 
         let effective_ap = if off { stats.off_ap } else { stats.main_ap };
         let Value::Number(Op::Damage, amount) = attack
@@ -46,7 +53,7 @@ impl Part {
             .unwrap();
         Part {
             id: attack.id,
-            delay: trigger.delay_ms.into(),
+            delay: 0,
             base: amount * aura * direct * if off { 0.5 } else { 1. },
         }
     }
@@ -54,10 +61,14 @@ impl Part {
 
 pub mod execute;
 mod odyn;
+mod slayer;
+mod storm;
 
 #[derive(Clone, Copy)]
 enum Action {
     Omitted,
+    Blade,
+    Bolt,
     Odyn,
     Execute,
     Recklessness,
@@ -154,6 +165,8 @@ pub struct RagePlan {
     slayer_control: bool,
     execute: Option<execute::Plan>,
     odyn: Option<odyn::Plan>,
+    storm: Option<storm::Plan>,
+    slayer: Option<slayer::Plan>,
     blows: BlowPlan,
     priority: crate::apl::Policy<Action>,
     common: Plan,
@@ -193,11 +206,15 @@ impl RagePlan {
         for &(id, _) in entries {
             match id {
                 112259 | 112255 | 112276 => (),
-                112279 | 112300 | 112301 | 136735 if slayer => (),
+                112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
+                    if slayer =>
+                {
+                    ()
+                }
                 _ => return Err(crate::Error::Entry),
             }
         }
-        super::Fury::new(entries)
+        crate::select_hero_build(72, entries).map(super::Fury)
     }
 
     fn from_build(
@@ -252,6 +269,8 @@ impl RagePlan {
             slayer_control: false,
             execute: None,
             odyn: None,
+            storm: None,
+            slayer: None,
             blows,
             common,
             hands,
@@ -283,6 +302,8 @@ impl RagePlan {
         if build.entry(136735).is_some() {
             plan.odyn = Some(odyn::Plan::prepare(stats, plan.common.direct_factor)?);
         }
+        plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
+        plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.slayer_control(true)
     }
 
@@ -298,6 +319,8 @@ impl RagePlan {
                     None
                 } else {
                     match name {
+                        "bladestorm" if self.storm.is_some() => Some(Action::Blade),
+                        "storm_bolt" if self.storm.is_some() => Some(Action::Bolt),
                         "odyns_fury" if self.odyn.is_some() => Some(Action::Odyn),
                         "execute" if self.execute.is_some() => Some(Action::Execute),
                         "whirlwind" if include_whirlwind => Some(Action::Whirlwind),
@@ -331,6 +354,8 @@ impl RagePlan {
             queued: None,
             execute: execute::State::default(),
             odyn: self.odyn.as_ref().map(odyn::Plan::start),
+            storm: storm::State::default(),
+            slayer: slayer::State::default(),
             blows: [0; 2],
             hack_until: 0,
             hack_ready: 0,
@@ -350,6 +375,8 @@ pub struct Fighter<'a> {
     queued: Option<Action>,
     pub execute: execute::State,
     odyn: Option<odyn::State>,
+    storm: storm::State,
+    slayer: slayer::State,
     pub rage: f64,
     pub gained: f64,
     pub rampages: usize,
@@ -398,13 +425,21 @@ impl Actor for Fighter<'_> {
         let p = self.plan;
         self.rotation.rb.advance(now)?;
         let active = self.rotation.enraged(now);
+        let target_factor = p
+            .slayer
+            .as_ref()
+            .map_or(1., |plan| self.slayer.target(plan, now));
         let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount,
+                amount: if spell == 0 {
+                    amount
+                } else {
+                    amount * target_factor
+                },
             })
         };
         for (i, h) in p.hands.iter().enumerate() {
@@ -423,12 +458,32 @@ impl Actor for Fighter<'_> {
                 }
             }
         }
+        let damage_factor = |empowered: bool| {
+            let bonus = if empowered {
+                p.common.abandon.as_ref().unwrap().bonus_crit
+            } else {
+                0.
+            };
+            (1. + (p.common.crit + bonus).min(1.)) * (1. + active * p.mastery)
+        };
+        // Finish a due pulse before deciding which actions are locked.
+        if let Some(plan) = &p.storm {
+            let empowered = now < self.rotation.reck_until;
+            let gain = self
+                .storm
+                .resolve(plan, now, damage_factor(empowered), &mut emit)?;
+            if gain > 0. {
+                self.gain(gain * if empowered { p.swing_bonus } else { 1. });
+            }
+        }
         let ready = now >= self.rotation.gcd;
         let mut strike = None;
         let mut rampage = false;
         let mut spin = false;
         let mut executing = false;
         let mut odyn_cast = false;
+        let mut blade = false;
+        let mut bolt = false;
         if ready {
             loop {
                 let r = &mut self.rotation;
@@ -437,12 +492,13 @@ impl Actor for Fighter<'_> {
                         Action::Strike(skill, _) => strike = Some(skill),
                         Action::Execute => executing = true,
                         Action::Odyn => odyn_cast = true,
+                        Action::Blade => blade = true,
                         _ => unreachable!(),
                     }
                     break;
                 }
-                // The controlled profile never starts a Bladestorm cooldown.
-                let remains = if p.slayer_control && self.rage >= p.cost {
+                let locked = self.storm.active();
+                let remains = if !locked && p.slayer_control && self.rage >= p.cost {
                     observe_expiry(r, &mut self.rng).saturating_sub(now)
                 } else {
                     0
@@ -452,23 +508,29 @@ impl Actor for Fighter<'_> {
                     p.common.gcd as f64 / 1000.,
                     f64::from(now < r.reck_until),
                     self.rage,
-                    1.,
+                    f64::from(self.storm.ready <= now),
                     f64::from(now < self.hack_until),
                     (w.encounter_end - now) as f64 / 1000.,
                     f64::from(self.execute.up(now)),
-                    0.,
+                    f64::from(locked),
                 ];
                 let ready_at = |skill| match skill {
                     StrikeFamily::Bloodthirst => r.bt,
                     StrikeFamily::RagingBlow => r.rb_ready(),
                 };
-                if r.reck_ready > now && r.reck_ready <= now + 250 {
+                if !locked && r.reck_ready > now && r.reck_ready <= now + 250 {
                     r.gcd = r.reck_ready;
                     break;
                 }
                 let selected = p
                     .priority
                     .choose(&mut slots, |action| match action {
+                        Action::Bolt => p
+                            .storm
+                            .as_ref()
+                            .is_some_and(|plan| self.storm.can_bolt(plan, now)),
+                        _ if locked => false,
+                        Action::Blade => self.storm.ready <= now + 250,
                         Action::Omitted => false,
                         Action::Execute => p.execute.as_ref().is_some_and(|e| {
                             self.execute
@@ -489,6 +551,15 @@ impl Actor for Fighter<'_> {
                         r.activate(now);
                         self.gain(p.initial);
                         continue;
+                    }
+                    Some(Action::Bolt) => bolt = true,
+                    Some(Action::Blade) => {
+                        if self.storm.ready > now {
+                            self.queued = selected;
+                            r.gcd = self.storm.ready;
+                        } else {
+                            blade = true;
+                        }
                     }
                     Some(Action::Odyn) => {
                         let time = self.odyn.as_ref().unwrap().ready;
@@ -543,7 +614,8 @@ impl Actor for Fighter<'_> {
             }
         }
         let empowered = now < self.rotation.reck_until;
-        let special = strike.is_some() || rampage || spin || executing || odyn_cast;
+        let special =
+            strike.is_some() || rampage || spin || executing || odyn_cast || blade || bolt;
         let crit = (p.common.crit
             + if empowered {
                 p.common.abandon.as_ref().unwrap().bonus_crit
@@ -551,6 +623,18 @@ impl Actor for Fighter<'_> {
                 0.
             })
         .min(1.);
+        if blade {
+            let plan = p.storm.as_ref().unwrap();
+            self.storm.cast(plan, now)?;
+            let gain = self
+                .storm
+                .resolve(plan, now, damage_factor(empowered), &mut emit)?;
+            self.gain(gain * if empowered { p.swing_bonus } else { 1. });
+        }
+        if bolt {
+            self.storm
+                .bolt(p.storm.as_ref().unwrap(), now, damage_factor(empowered));
+        }
         if let (Some(plan), Some(state)) = (&p.odyn, &mut self.odyn) {
             if state.ticks.consume(now)? {
                 emit(plan.hits[0].id, plan.bleed.amount(active, crit))?;
@@ -569,12 +653,38 @@ impl Actor for Fighter<'_> {
             if executing {
                 self.execute.cast(exec, now, &mut self.rage);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
+                let execution_bonus = p
+                    .slayer
+                    .as_ref()
+                    .map_or(1., |plan| self.slayer.execute_factor(plan, now));
                 for hand in &exec.hands {
-                    emit(hand.id, hand.base * (1. + crit) * (1. + active * p.mastery))?;
+                    emit(
+                        hand.id,
+                        hand.base * (1. + crit) * (1. + active * p.mastery) * execution_bonus,
+                    )?;
                 }
             }
             if special {
-                self.execute.special(exec, now, executing, &mut self.rng)?;
+                if self.execute.special(exec, now, executing, &mut self.rng)? {
+                    if let Some(plan) = &p.slayer {
+                        self.slayer
+                            .on_sudden_execute(plan, now, &mut self.storm.ready);
+                    }
+                }
+            }
+        }
+        if let Some(plan) = &p.slayer {
+            // Strike-eligible impacts in sc_warrior.cpp. Rampage checks
+            // only its fourth strike, Bloodbath does not inherit Bloodthirst.
+            let eligible = match strike {
+                Some(StrikeFamily::RagingBlow) => 2,
+                Some(StrikeFamily::Bloodthirst) if !empowered => 1,
+                _ => usize::from(executing),
+            };
+            for _ in 0..eligible {
+                if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng) {
+                    emit(445579, base * damage_factor(empowered))?;
+                }
             }
         }
         let b = &p.blows;
@@ -583,7 +693,8 @@ impl Actor for Fighter<'_> {
         } else {
             1.
         };
-        self.rotation.resolve(now, target, out, strike)?;
+        self.rotation
+            .resolve(now, target, out, strike, target_factor)?;
         if let Some(StrikeFamily::RagingBlow) = strike {
             self.hack_until = 0;
             let index = usize::from(empowered);
@@ -637,8 +748,25 @@ impl Actor for Fighter<'_> {
                     self.hack_ready = now + b.hack_icd;
                     self.hack_until = now + b.hack_duration;
                 }
-                let amount =
-                    part.base * (1. + crit) * (1. + p.mastery * self.rotation.enraged(now));
+                let factor =
+                    (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
+                if i == 3 {
+                    if let Some(plan) = &p.slayer {
+                        if let Some(base) = self.slayer.attempt(plan, now, &mut self.rng) {
+                            out.emit(Event {
+                                source: 0,
+                                target,
+                                kind: Kind::Damage,
+                                spell: 445579,
+                                amount: base * factor,
+                            })?;
+                        }
+                    }
+                }
+                let amount = part.base
+                    * (1. + crit)
+                    * (1. + p.mastery * self.rotation.enraged(now))
+                    * target_factor;
                 out.emit(Event {
                     source: 0,
                     target,
@@ -661,7 +789,7 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
-        let event = self.rotation.finish(now, w, next)?;
+        let event = self.rotation.finish(now, w, self.storm.next(next))?;
         self.execute.finish(now, event.unwrap_or(w.end).min(w.end));
         self.hack_ms += self
             .hack_until

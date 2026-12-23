@@ -94,7 +94,7 @@ impl State {
         now: Ms,
         execute: bool,
         rng: &mut Stream,
-    ) -> Result<(), retail_combat::Error> {
+    ) -> Result<bool, retail_combat::Error> {
         if self.expires <= now {
             self.stacks = 0;
         }
@@ -108,10 +108,11 @@ impl State {
             self.expires = now + p.lifetime;
         }
         // The parent special rolls before Execute consumes its stack.
+        let consumed = execute && self.stacks > 0;
         if execute {
             self.stacks = self.stacks.saturating_sub(1);
         }
-        Ok(())
+        Ok(consumed)
     }
     pub(super) fn finish(&mut self, now: Ms, end: Ms) {
         if self.up(now) {

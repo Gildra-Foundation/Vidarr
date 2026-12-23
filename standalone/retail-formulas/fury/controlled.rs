@@ -279,6 +279,7 @@ impl Rotation<'_> {
         target: u32,
         out: &mut Output<'_, S>,
         strike: Option<StrikeFamily>,
+        target_factor: f64,
     ) -> Result<(), Error> {
         let p = self.plan;
         let empowered = now < self.reck_until;
@@ -295,7 +296,7 @@ impl Rotation<'_> {
                 target,
                 spell,
                 kind: Kind::Damage,
-                amount,
+                amount: amount * target_factor,
             })
         };
         if let Some(dot) = &mut self.dot {
@@ -379,6 +380,7 @@ impl Actor for Rotation<'_> {
             } else {
                 StrikeFamily::RagingBlow
             }),
+            1.,
         )?;
         if strike {
             self.gcd = now + self.plan.gcd;
