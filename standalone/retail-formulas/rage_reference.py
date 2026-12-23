@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 
-def reference(case):
+def reference(case, *, extra=(), seed_offset=0):
     seconds, rating = case
-    seed = 793000 + seconds + rating
+    seed = 793000 + seconds + rating + seed_offset
     args = (
         []
         if not rating
@@ -31,6 +31,7 @@ def reference(case):
                 f"max_time={seconds}",
                 f"seed={seed}",
                 *args,
+                *extra,
                 f"json2={path}",
             ],
             stdout=subprocess.DEVNULL,
@@ -57,7 +58,7 @@ def reference(case):
         return sum(by_name[name]["actual_amount"]["mean"] for name in names) / seconds
 
     buffs = {b["name"]: b["uptime"] for b in p["buffs"]}
-    return dict(
+    result = dict(
         seconds=seconds,
         rating=rating,
         seed=seed,
@@ -74,6 +75,14 @@ def reference(case):
         ),
         dot=damage("bloodbath_dot"),
     )
+
+    if extra:
+        result.update(
+            raging=by_name["raging_blow"]["num_executes"]["mean"],
+            crushing=by_name["crushing_blow"]["num_executes"]["mean"],
+            hack=buffs.get("hack_and_slash", 0),
+        )
+    return result
 
 
 if __name__ == "__main__":
