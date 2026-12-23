@@ -1,0 +1,45 @@
+{
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "level": 90,
+  "role": "spell",
+  "probes": {
+    "PALADIN_HOLY": {
+      "status": "unsupported",
+      "actions": []
+    },
+    "PRIEST_DISCIPLINE": {
+      "status": "unsupported",
+      "actions": []
+    },
+    "PRIEST_HOLY": {
+      "status": "unsupported",
+      "actions": []
+    },
+    "SHAMAN_RESTORATION": {
+      "status": "profile-specific",
+      "actions": [
+        "actions.precombat=snapshot_stats",
+        "actions.precombat+=/potion",
+        "actions=potion",
+        "actions+=/use_items",
+        "actions+=/flame_shock,if=!ticking",
+        "actions+=/blood_fury",
+        "actions+=/berserking",
+        "actions+=/fireblood",
+        "actions+=/ancestral_call",
+        "actions+=/bag_of_tricks",
+        "actions+=/lightning_bolt,if=spell_targets.chain_lightning<3",
+        "actions+=/flame_shock,moving=1"
+      ]
+    },
+    "MONK_MISTWEAVER": {
+      "status": "unsupported",
+      "actions": []
+    },
+    "EVOKER_PRESERVATION": {
+      "status": "empty",
+      "actions": []
+    }
+  }
+}
