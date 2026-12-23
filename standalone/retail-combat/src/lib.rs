@@ -177,5 +177,6 @@ pub mod batch;
 pub mod charges;
 pub mod expression;
 pub mod periodic;
+pub mod prd;
 pub mod rppm;
 pub mod trials;
