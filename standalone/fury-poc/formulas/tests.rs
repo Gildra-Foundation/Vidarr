@@ -1,7 +1,6 @@
 // Pull in the original build-specific SimC snapshot and its regression tests.
 include!("../main.rs");
-#[path = "lib.rs"]
-mod catalog;
+use book as catalog;
 use catalog::{ap_coefficient, evaluate, Error, CASES};
 fn close(x: f64, y: f64) {
     assert!((x - y).abs() < 1e-10, "{x} vs {y}")

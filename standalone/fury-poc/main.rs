@@ -223,7 +223,8 @@ impl State {
             }
     }
     fn cost(&self, t: f64) -> f64 {
-        COST + if self.reck > t { E1269309_1 / 10. } else { 0. }
+        rampage_184367::cost()
+            + rampaging_berserker_1269309::cost_delta_r2((self.reck > t) as u8 as f64)
     }
     fn cooldown(&self, a: Action) -> f64 {
         match a {
@@ -239,7 +240,7 @@ impl State {
             Rampage => self.rage >= self.cost(t),
             Bloodbath | CrushingBlow => self.reck > t,
             Bloodthirst | RagingBlow => self.reck <= t,
-            Execute => self.sudden > t || t >= END * (1. - E206315_2 / 100.),
+            Execute => self.sudden > t || t >= END * (1. - massacre_206315::hp_threshold()),
             OdynsFury => true,
         }
     }
@@ -292,18 +293,29 @@ impl Dot {
         self.end = t + self.duration + (self.end - t).clamp(0., 0.3 * self.duration)
     }
 }
+#[allow(dead_code)]
+#[path = "formulas/lib.rs"]
+mod book;
+mod combat;
+use book::fast::*;
 fn fight(r: &mut Rng, g: Gear) -> ResultRow {
+    let [bt, bb, dot_spell, rb, ro, cb, co, ex, eo, dw, od, oo, ls, r1, r2, r3, r4, od2, bleed] =
+        combat::thane();
     let mut out = ResultRow::default();
     let mut s = State {
         gear: g,
-        rage: E100_2 / 10.,
-        charges: CHARGES as i32,
+        rage: charge_100::rage(),
+        charges: improved_raging_blow_383854::charges() as i32,
         rb: INF,
         ..Default::default()
     };
     out.add(
         12,
-        CHARGE * (g.ap.floor() + (g.mh * POWER).floor()) * g.armor * (1. + g.vers) * (1. + g.crit),
+        charge_100::damage(1.)
+            * (g.ap.floor() + (g.mh * POWER).floor())
+            * g.armor
+            * (1. + g.vers)
+            * (1. + g.crit),
     );
     let speed = 1. + g.haste;
     let gcd = hasted(GCD, speed);
@@ -314,7 +326,7 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
             next: INF,
             period: T113344,
             duration: D113344,
-            spell: DOT,
+            spell: dot_spell,
             idx: 10,
         },
         Dot {
@@ -323,7 +335,7 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
             next: INF,
             period: T262115,
             duration: D262115,
-            spell: DW,
+            spell: dw,
             idx: 11,
         },
         Dot {
@@ -332,7 +344,7 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
             next: INF,
             period: T385060,
             duration: D385060,
-            spell: BLEED,
+            spell: bleed,
             idx: 6,
         },
     ];
@@ -346,8 +358,8 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
         let mut gen = bonus(reck, E1719_1);
         if t >= s.rb {
             s.charges += 1;
-            s.rb = if s.charges < CHARGES as i32 {
-                t + hasted(RB_CD, speed)
+            s.rb = if s.charges < improved_raging_blow_383854::charges() as i32 {
+                t + hasted(combat::timer(85288).recharge, speed)
             } else {
                 INF
             };
@@ -360,8 +372,11 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
             if *swing <= t {
                 let hand = if i == 0 { 1. } else { 0.5 };
                 let miss = if enr { 0. } else { 0.19 };
-                let dmg =
-                    (avg + base * s.power(t) / POWER) * hand * AUTO * g.armor * s.multiplier(t);
+                let dmg = (avg + base * s.power(t) / POWER)
+                    * hand
+                    * combat::auto()
+                    * g.armor
+                    * s.multiplier(t);
                 out.add(8 + i, dmg * (1. - miss + g.crit));
                 if !r.roll(miss) {
                     s.gain((base * 1.75 * bonus(true, E262231_3) * hand * 10.).round() / 10. * gen);
@@ -374,16 +389,21 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
             ready = s.next_reck;
         }
         if queued.is_none() && t >= s.next_reck && t >= ready {
-            s.gain(E1719_3 / 10.);
-            s.reck = t + RECK;
-            s.next_reck = t + CD1719;
+            s.gain(reckless_abandon_396749::rage());
+            s.reck = t + recklessness_1719::seconds() * rampaging_berserker_1269310::duration_mul();
+            s.next_reck = t + combat::timer(1719).cd;
             out.reck += 1.;
             s.request_berserk(t, E1269310_2 as usize, r);
             reck = true;
             gen = bonus(true, E1719_1);
         }
         if ready <= t || dots.iter().any(|d| d.next <= t) {
-            let crit = g.crit + if reck { E1719_4 / 100. } else { 0. };
+            let crit = g.crit
+                + if reck {
+                    recklessness_1719::crit_add()
+                } else {
+                    0.
+                };
             let ap = s.power(t);
             let mh = ap + (POWER * g.mh).floor();
             let oh = (ap + (POWER * g.oh).floor()) * 0.5;
@@ -423,25 +443,25 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                 let cost = s.cost(t);
                                 s.rage -= cost;
                                 s.next_reck = (s.next_reck - cost / E152278_3).max(t + 0.001);
-                                if r.roll(REFUND) {
+                                if r.roll(frothing_berserker_392792::chance()) {
                                     s.gain(cost * E392792_2 / 100.)
                                 }
-                                s.enrage = t + D184362;
+                                s.enrage = t + enrage_184361::seconds();
                                 if t >= s.scent_exp {
                                     s.scent = 0
                                 }
                                 s.scent = (s.scent + 1).min(2);
                                 s.scent_exp = t + D1265399;
-                                let damage = hit(R1, oh, 1.);
+                                let damage = hit(r1, oh, 1.);
                                 out.add(
                                     idx,
                                     damage * g.armor * s.multiplier(t) * bonus(reck, E1269309_2),
                                 );
                                 s.request_berserk(t + 0.001, 1, r);
                                 for (spell, delay, off) in [
-                                    (R2, DELAY184709, false),
-                                    (R3, DELAY201364, true),
-                                    (R4, DELAY201363, false),
+                                    (r2, DELAY184709, false),
+                                    (r3, DELAY201364, true),
+                                    (r4, DELAY201363, false),
                                 ] {
                                     let at = t + delay;
                                     if at < END {
@@ -451,8 +471,12 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                         } else {
                                             power + (g.mh * POWER).floor()
                                         };
-                                        let crit =
-                                            g.crit + if at < s.reck { E1719_4 / 100. } else { 0. };
+                                        let crit = g.crit
+                                            + if at < s.reck {
+                                                recklessness_1719::crit_add()
+                                            } else {
+                                                0.
+                                            };
                                         out.damage[idx] += spell.0
                                             * weapon
                                             * (1. + (crit + spell.1) * spell.2)
@@ -463,7 +487,7 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                 }
                             }
                             Bloodthirst | Bloodbath => {
-                                let b = if reck { BB } else { BT };
+                                let b = if reck { bb } else { bt };
                                 let scent = s.scent > 0 && s.scent_exp > t;
                                 let burst = s.burst > 0 && s.burst_exp > t;
                                 out.add(
@@ -481,8 +505,8 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                     dots[0].refresh(t);
                                     out.casts[10] += 1
                                 }
-                                s.bt = t + hasted(CD23881, speed);
-                                s.gain(E23881_2 / 10. * gen);
+                                s.bt = t + hasted(combat::timer(23881).cd, speed);
+                                s.gain(bloodthirst_23881::rage() * gen);
                                 if burst {
                                     s.burst -= 1;
                                     s.bt = t;
@@ -492,16 +516,19 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                 if critical {
                                     s.drinker = t + D1265403
                                 }
-                                if first || r.roll(E23881_3 / 100.) {
-                                    s.enrage = t + D184362
+                                if first || r.roll(fresh_meat_215568::enrage_p(0.)) {
+                                    s.enrage = t + enrage_184361::seconds()
                                 }
                                 first = false;
                                 if s.enrage > t {
-                                    s.enrage += E383295_2 / 1000. * if critical { 2. } else { 1. }
+                                    s.enrage += deft_experience_383295::extend_s_r2(
+                                        critical as u8 as f64,
+                                        1.,
+                                    )
                                 }
                             }
                             RagingBlow | CrushingBlow => {
-                                let (m, o) = if reck { (CB, CO) } else { (RB, RO) };
+                                let (m, o) = if reck { (cb, co) } else { (rb, ro) };
                                 let cm = bonus(reck, E1719_13);
                                 out.add(
                                     idx,
@@ -511,33 +538,36 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                         * bonus(enr, E392936_2)
                                         * bonus(t < s.drinker, E1265403_1),
                                 );
-                                s.gain(E85288_2 / 10. * gen);
+                                s.gain(raging_blow_85288::rage() * gen);
                                 s.charges -= 1;
                                 if s.rb == INF {
-                                    s.rb = t + hasted(RB_CD, speed)
+                                    s.rb = t + hasted(combat::timer(85288).recharge, speed)
                                 }
                                 if r.roll((E85288_1 + if enr { E392936_1 } else { 0. }) / 100.) {
                                     s.charges += 1;
-                                    if s.charges == CHARGES as i32 {
+                                    if s.charges == improved_raging_blow_383854::charges() as i32 {
                                         s.rb = INF;
                                     }
                                 }
                             }
                             Execute => {
                                 s.sudden = 0.;
-                                s.ex = t + hasted(CD5308 - E206315_3 / 1000., speed);
-                                s.gain(E5308_3 / 10. * gen);
-                                out.add(idx, (hit(EX, mh, 1.) + hit(EO, oh, 1.)) * phys);
+                                s.ex = t + hasted(
+                                    combat::timer(5308).cd + massacre_206315::cd_delta(),
+                                    speed,
+                                );
+                                s.gain(improved_execute_316402::rage() * gen);
+                                out.add(idx, (hit(ex, mh, 1.) + hit(eo, oh, 1.)) * phys);
                                 out.casts[11] += 1;
                                 dots[1].refresh(t)
                             }
                             OdynsFury => {
-                                s.od = t + CD385059;
-                                s.enrage = t + D184362;
-                                s.gain(E385059_5 / 10. * gen);
+                                s.od = t + combat::timer(385059).cd;
+                                s.enrage = t + enrage_184361::seconds();
+                                s.gain(odyns_fury_385059::rage() * gen);
                                 out.add(
                                     idx,
-                                    (hit(OD, mh, 1.) + hit(OD2, mh, 1.) + 2. * hit(OO, oh, 1.))
+                                    (hit(od, mh, 1.) + hit(od2, mh, 1.) + 2. * hit(oo, oh, 1.))
                                         * g.armor
                                         * s.multiplier(t),
                                 );
@@ -545,11 +575,13 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                             }
                         }
                         if matches!(a, Execute | CrushingBlow | RagingBlow)
-                            && r.roll(E434969_1 / 100. * bonus(s.avatar > t, E434969_2))
+                            && r.roll(lightning_strikes_434969::chance(
+                                (s.avatar > t) as u8 as f64,
+                            ))
                         {
-                            s.gain(E436152_1 / 10.);
-                            out.add(7, hit(LS, mh, 1.) * mult);
-                            if r.roll(BURST) {
+                            s.gain(thorims_might_436152::rage());
+                            out.add(7, hit(ls, mh, 1.) * mult);
+                            if r.roll(burst_of_power_437118::chance()) {
                                 s.burst = 2;
                                 s.burst_exp = t + D437121
                             }
@@ -557,7 +589,7 @@ fn fight(r: &mut Rng, g: Gear) -> ResultRow {
                                 s.avatar = t + E437134_3
                             }
                         }
-                        let rate = SUDDEN * speed / 60.;
+                        let rate = sudden_death_29725::rate(speed) / 60.;
                         let blp = (1. + 3. * ((t - last_proc) * rate - 1.5)).max(1.);
                         if t - last_proc >= SD_ICD || last_proc == 0. {
                             if r.roll(rate * (t - last_roll).min(10.) * blp) {
