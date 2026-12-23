@@ -159,6 +159,14 @@ impl Bound {
             Err(Error::Overflow)
         }
     }
+    /// Bonus damage only. A 20% modifier turns a 2x critical into 2.2x.
+    pub fn critical_bonus_factor(&self, target: u32) -> Option<f64> {
+        let e = self.effect;
+        (e.op == Op::Multiplier
+            && e.title.ends_with("Spell Critical Bonus Multiplier (15)")
+            && e.targets.contains(&target))
+        .then(|| 1. + self.base * e.passive_scale / 100.)
+    }
     /// For a confirmed active aura with explicit spell targets. Labels require other rules.
     pub fn amount_factor(&self, target: &Spell, periodic: bool) -> Option<f64> {
         let e = self.effect;

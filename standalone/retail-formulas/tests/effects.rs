@@ -216,3 +216,17 @@ fn base_timers_preserve_units_and_infinite_auras() {
         164
     );
 }
+#[test]
+fn recklessness_crit_damage_is_targeted() {
+    let bonus = spell(1719)
+        .unwrap()
+        .effects()
+        .find(|e| e.effect.index == 13)
+        .unwrap();
+    for id in [335098, 335100, 85384, 96103] {
+        assert_eq!(bonus.critical_bonus_factor(id), Some(1.2));
+    }
+    for id in [23881, 335096, 113344] {
+        assert_eq!(bonus.critical_bonus_factor(id), None);
+    }
+}
