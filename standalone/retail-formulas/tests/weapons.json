@@ -1,0 +1,23 @@
+{
+  "revision": "18428cd",
+  "weapons": [
+    {
+      "encoded": "bellamys_final_judgement,id=249277,bonus_id=12806/13335",
+      "id": 249277,
+      "level": 289,
+      "strength": 124.0,
+      "dps": 93.32467651367188,
+      "speed_ms": 3600,
+      "average": 335.5
+    },
+    {
+      "encoded": ",id=251117,ilevel=299",
+      "id": 251117,
+      "level": 299,
+      "strength": 136.0,
+      "dps": 102.43816375732422,
+      "speed_ms": 3600,
+      "average": 368.5
+    }
+  ]
+}
