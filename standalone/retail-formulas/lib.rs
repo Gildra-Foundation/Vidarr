@@ -58,7 +58,7 @@ pub struct Timing {
     pub gcd_ms: Option<u64>,
     pub charges: Option<Charges>,
 }
-/// One unconditional cost. Complex includes ranges, alternatives and gains.
+/// Raw costs before conditional modifiers. Complex includes alternatives and gains.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Cost {
     Absent,
@@ -68,9 +68,25 @@ pub enum Cost {
         resource: &'static str,
         amount: f64,
     },
+    Range {
+        kind: u16,
+        resource: &'static str,
+        minimum: f64,
+        maximum: f64,
+    },
     BaseManaFraction(f64),
 }
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ProcRate {
+    pub base: f64,
+    pub haste: bool,
+    /// Additional modifiers must be bound for the selected equipment or talents.
+    pub modifiers: &'static str,
+}
+
 pub struct Spell {
+    pub real_ppm: Option<ProcRate>,
+    pub max_stacks: Option<u16>,
     /// Unmodified DBC field. Some passive triggers use 101 percent.
     pub proc_percent: Option<u16>,
     pub cost: Cost,

@@ -139,12 +139,39 @@ def timing(meta):
     return f'Timing{{duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},internal_ms:{field("Internal Cooldown")},category_ms:{field("Category Cooldown")},charges:{charges}}}'
 
 
+def proc_rate(meta):
+    if "Real PPM" not in meta:
+        return "None"
+    (text,) = meta["Real PPM"]
+    number, options = re.fullmatch(r"([0-9.]+)(?: \((.*)\))?", text).groups()
+    modifiers = (options or "").split(", ")
+    haste = "Haste multiplier" in modifiers
+    rest = ", ".join(v for v in modifiers if v != "Haste multiplier")
+    return f"Some(ProcRate{{base:{float(number)},haste:{str(haste).lower()},modifiers:{quoted(rest)}}})"
+
+
+def max_stacks(meta):
+    if "Stacks" not in meta:
+        return "None"
+    (text,) = meta["Stacks"]
+    maximum = re.fullmatch(r"(?:\d+ initial, )?(\d+) maximum", text)[1]
+    return f"Some({maximum})"
+
+
 def cost(meta):
     rows = meta.get("Resource", [])
     if not rows:
         return "Cost::Absent"
     if len(rows) != 1:
         return "Cost::Complex"
+    span = re.fullmatch(
+        r"([0-9.]+) - ([0-9.]+) ([A-Za-z ]+) \((\d+)\) \(id=\d+\)", rows[0]
+    )
+    if span:
+        low, high, resource, kind = span.groups()
+        if float(low) > float(high):
+            raise ValueError(rows)
+        return f"Cost::Range{{kind:{kind},resource:{quoted(resource)},minimum:{float(low)},maximum:{float(high)}}}"
     match = re.fullmatch(r"([0-9.]+)(%?) ([A-Za-z ]+) \((\d+)\) \(id=\d+\)", rows[0])
     if not match:
         return "Cost::Complex"
@@ -174,7 +201,7 @@ def emit(out):
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
         line(
-            f'Spell{{id:{i},proc_percent:{chance(s["meta"])},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
+            f'Spell{{id:{i},real_ppm:{proc_rate(s["meta"])},max_stacks:{max_stacks(s["meta"])},proc_percent:{chance(s["meta"])},cost:{cost(s["meta"])},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
         )
         for e in s["effects"]:
             op = classify(s, e)

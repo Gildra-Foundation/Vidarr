@@ -267,3 +267,26 @@ fn separate_proc_and_category_timers() {
     assert_eq!(spell(383873).unwrap().proc_percent, Some(101));
     assert_eq!(spell(17).unwrap().timing.category_ms, Some(7500));
 }
+
+#[test]
+fn execute_and_sudden_death_metadata() {
+    let rate = spell(29725).unwrap().real_ppm.unwrap();
+    assert_eq!(rate.base, 1.7);
+    assert!(rate.haste);
+    assert!(rate.modifiers.contains("393709"));
+    assert_eq!(spell(52437).unwrap().max_stacks, Some(2));
+    assert_eq!(
+        spell(5308).unwrap().cost,
+        Cost::Range {
+            kind: 1,
+            resource: "Rage",
+            minimum: 20.,
+            maximum: 40.
+        }
+    );
+    assert_eq!(SPELLS.iter().filter(|s| s.real_ppm.is_some()).count(), 44);
+    assert_eq!(
+        SPELLS.iter().filter(|s| s.max_stacks.is_some()).count(),
+        422
+    );
+}
