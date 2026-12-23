@@ -1,0 +1,173 @@
+# spell | event (Russian) | outputs evaluated independently
+23881|Bloodthirst при попадании|damage=mh(23881),heal=hp*e(117313,1)/100,rage=E2/10,enrage_p=E3/100
+335096|Bloodbath вместо Bloodthirst. Повтор продлевает кровотечение|damage=mh(335096),heal=hp*e(117313,1)/100,rage=E2/10,enrage_p=E3/100,bleed_left=left+t(113344),tick_damage=dot(113344,1)
+85288|Raging Blow при попадании|damage=mh(96103)+oh(85384),rage=E2/10
+335097|Crushing Blow вместо Raging Blow|damage=mh(335098)+oh(335100),rage=E2/10
+383854|Raging Blow и Crushing Blow|charges=1+E1,reset_p=e(85288,1)/100
+392936|Raging Blow при Enrage по реализации SimC|damage_mul=m(E2*enraged),reset_bonus=enraged*E1/100
+1265357|Последний удар Rampage с активным Improved Whirlwind|damage=cleave*mh(1299944)*aoe(n,e(1299944,2))
+208154|Во время Enrage|taken_mul=m(enraged*E1)
+184364|Enraged Regeneration. Можно активировать в оглушении|taken_mul=m(E1),extra_bt_heal=hp*E2/100,seconds=t(184364)
+383852|Bloodthirst и Raging Blow. Делитель SimC из register_passive_effect_override|damage_mul=m(E1/10),crit_bonus_mul=m(E2/10)
+383848|Вариант Enrage со скоростью|haste_mul=m(e(184362,1)),move_mul=m(e(184362,2))
+440277|Вариант Enrage с искусностью|mastery_pct=e(184362,5),leech_add=e(184362,6)/100
+215568|Bloodthirst по цели. first равен 1 при первом попадании|enrage_p=max(first,min(1,(e(23881,3)+E1)/100))
+385703|Bloodthirst усиливает кровотечения|bleed_mul=m(e(1265406,1)),seconds=t(1265406)
+383959|Крит Bloodthirst. Gushing Wound возвращает нанесённый урон здоровьем|rage=e(383978,1)/10,tick_damage=dot(385042,1),tick_heal=dealt,seconds=t(385042)
+383486|Белые атаки во время Enrage|miss_p=miss*(1-enraged)
+393950|Raging Blow накапливает бонус следующего Bloodthirst|stacks=min(k+1,cap(393951)),bt_mul=m(k*e(393951,1))
+335077|Rampage. Срок каждого стака независим|haste_mul=m(k*E1),seconds=t(335082),stacks=min(k+1,cap(335082))
+383877|Rampage. При успехе вернуть заряд и усилить следующий Raging Blow|chance=p(383877),charges=min(limit,k+e(383873,2)),rb_mul=m(e(383873,1)),seconds=t(383873)
+184367|Rampage. Удары OH MH OH MH, Enrage при применении|damage=oh(184707)+mh(184709)+oh(201364)+mh(201363),cost=cost(184367),enrage_s=t(184362)
+206315|Execute|hp_threshold=E2/100,cd_delta=-E3/1000
+1719|Recklessness|rage_mul=m(E1),crit_add=E4/100,seconds=t(1719)
+107574|Avatar снимает ограничение движения|damage_mul=m(E1),move_mul=m(E7),seconds=t(107574),rooted=0
+227847|Bladestorm. Начальный удар сразу, затем по таймеру. Защитные действия разрешены|tick_damage=(mh(50622)+oh(95738))*aoe(n,E1),rage_tick=e(50622,3)/10,immune_cc=1,period=period(227847,1)/speed
+383295|Bloodthirst продлевает действующий Enrage. crit означает крит по основной цели|crit_add=E1/100,extend_s=enraged*(1+crit)*E2/1000
+383297|Raging Blow|crit_add=E1/100,crit_bonus_mul=m(E2)
+12950|Whirlwind даёт заряды. Расход одного на подходящую атаку|charges=cap(85739),secondary=min(n-1,e(85739,1)),secondary_mul=e(85739,2)/100,seconds=t(85739)
+392931|Bloodthirst и Raging Blow|damage_mul=m(enraged*E1)
+316402|Execute|cost=0,rage=E3/10
+29725|Sudden Death. Эффективный RPPM до защиты от неудач, Execute игнорирует порог здоровья|rate=rppm(29725)*speed,charges=min(k+1,cap(52437)),seconds=t(52437),hp_threshold=1,icd=icd(29725)
+1265356|Крит Bloodthirst|heal=hp*e(1283442,1)/100,rb_mul=m(e(1265403,1)),seconds=t(1265403)
+383885|Bloodthirst по цели с долей здоровья target_hp|damage_mul=m(E1*lt(target_hp,0.35))
+1265359|Самосброс Raging Blow|swing_mul=m(e(1265560,1)),auto_mul=m(e(1265560,2)),seconds=t(1265560)
+1265361|Смертельный удар от живого врага вне ICD. На выходе killed означает победу над ним|immune_s=t(1265600),icd=t(1265598),health_after=killed*max(current_hp,hp*e(1265600,5)/100)
+1261060|Execute накладывает Deep Wounds|tick_damage=dot(262115,1),seconds=t(262115),period=period(262115,1)
+280392|Whirlwind и Thunder Clap с Crashing Thunder|damage_mul=m(E1*ge(n,E2))
+1300463|Whirlwind|damage_mul=m(E1*eq(n,E2))
+1265570|Execute|rage=E1/10,rampage_mul=m(e(1265575,1)),seconds=t(1265575)
+1265355|Rampage добавляет стак для следующего Bloodthirst|stacks=min(k+1,cap(1265399)),bt_mul=m(k*e(1265399,1)),seconds=t(1265399)
+385059|Odyn’s Fury. Прямой урон и отдельное кровотечение|damage=(mh(385060)+mh(385062)+2*oh(385061))*aoe(n,E6),tick_damage=dot(385060,2)*aoe(n,E6),seconds=t(385060),rage=E5/10,enrage_s=t(184362)
+383468|При применении Enraged Regeneration|duration_add=E1/1000,heal=hp*E2/100
+1269308|Rampage добавляет Berserk с независимым временем жизни|rampage_mul=m(E1),strength_mul=m(k*e(1269349,1)),stacks=min(k+1,cap(1269349)),seconds=t(1269349)
+1269309|Rampage при Recklessness|cost_delta=reck*E1/10,damage_mul=m(reck*E2)
+1269310|Активация Recklessness|stacks=min(k+E2,cap(1269349)),duration_mul=m(E1)
+396749|Recklessness даёт ярость и заменяет Raging Blow и Bloodthirst|rage=E1/10,rb_id=e(1719,11),bt_id=e(1719,12)
+# Slayer
+444767|Допустимая атака по основной цели вне ICD. failures сбрасывается при успехе, Executioner имеет независимые стаки|chance=min(1,prd(E1/100)*(failures+1)),damage=mh(445579),stacks=min(k+1,cap(445584)),execute_mul=m(k*e(445584,1)),seconds=t(445584),icd=icd(444767)
+444769|Slayer’s Strike даёт Sudden Death по счётчику. Расход Sudden Death ускоряет Bladestorm и может запустить Reap при готовности|sudden=ge(counter+1,E1),counter_next=(counter+1)%E1,stacks=min(k+1,cap(445606)),period_mul=duration/(duration+k),reap_p=E2/100
+444770|Execute с Sudden Death|heal=dealt*E1/100
+444771|Executioner усиливает Execute|crit_add=k*e(445584,2)/100,crit_bonus_mul=m(k*e(445584,3))
+444772|Каждый удар Bladestorm на каждой цели|stacks=min(k+1,cap(445836)),damage_mul=m(k*e(445836,1)),seconds=t(445836)
+444773|Крит Bloodthirst усиливает следующий Bloodthirst|bt_mul=m(e(458689,2)),seconds=t(458689)
+444774|Самосброс Raging Blow усиливает следующий удар|stacks=min(k+1,cap(456120)),damage_mul=m(k*e(456120,1)),crit_bonus_mul=m(k*e(456120,2)),seconds=t(456120)
+444775|Rampage по n целям с Improved Whirlwind. При успехе поражает всех nearby и добавляет Overwhelmed|chance=cleave*ge(n,E2)*E4/100,damage=mh(446005)*aoe(nearby,E1),stacks=min(k+1,cap(445836)),icd=icd(444775)
+444776|Charge. Снятие замедления при готовности|move_mul=m(e(446044,1)),seconds=t(446044),cleanse_icd=t(458386)
+444777|Взаимное сокращение перезарядки при Leap и Charge|charge_cd=max(0,charge_left-E1),leap_cd=max(0,leap_left-E2)
+444778|Каждый удар Bladestorm|damage_mul=m(E1/n)
+444779|Raging Blow и Execute|damage_mul=m(E2)
+444780|Расход Sudden Death при k стаках Executioner. Во время Bladestorm разрешены Pummel и Storm Bolt|bladestorm_cd=max(0,left-E1*k),overwhelmed_add=E2*k,bladestorm_mul=m(E4),interrupt_allowed=1
+446085|После Bladestorm усилить следующий Rampage|rampage_mul=m(e(446918,2)),seconds=t(446918)
+386628|Bladestorm вызывает Bloodthirst либо Bloodbath на нечётных тиках SimC|cast=eq(index%E1,1),damage_mul=E2/100
+1270718|Продление Executioner|seconds=t(445584)+E1/1000
+1270717|После завершения Bladestorm|haste_mul=m(e(1270731,1)),seconds=t(1270731)
+# Mountain Thane
+434969|Thunder Clap, Raging Blow или Execute. Бонус Avatar мультипликативный|chance=min(1,E1*m(avatar*E2)/100),damage=mh(435791)
+434970|Victory Rush или Impending Victory. При истечении вернуть избыточное лечение|stamina_mul=m(E1),hp_mul=m(e(437152,3)),seconds=t(437152),heal_end=max(0,heal+current_hp-hp)
+435607|Bloodthirst или Shield Slam. При успехе заменить следующий Thunder Clap на Thunder Blast|chance=E1/100,charges=min(k+1,cap(435615)),seconds=t(435615),spell=e(435615,1)
+435222|Thunder Blast расходует один заряд|damage=mh(435222)*aoe(n,E5),rage=E4/10,charges=max(0,k-1),move_mul=m(e(435203,1))
+436148|Lightning Strike наносит соседним целям урон|damage=mh(460670)*aoe(n,e(460670,2))
+436152|При Lightning Strike дать ярость. Бонус для Raging Blow и Execute|rage=E1/10,damage_mul=m(E2)
+436162|Дополнительные цели Storm Bolt|secondary=min(n-1,E1),stun_s=E2,cd_delta=E3/1000
+436201|По описанию таланта. Дополнительный множитель в sc_warrior.cpp не подтверждён|chance=min(1,base_p*m(E1))
+436707|Stormstrike игнорирует броню. Thunder Clap наследует Improved Whirlwind, Meat Cleaver, Storm of Blood и Barbaric Training|nature_mul=m(E1),stormstrike_mul=m(E1),storm_armor_mul=1,clap_mul=m(E4),clap_cost=0,clap_rage=E5/10
+437068|Shield Slam отдельно от Bloodthirst и Rampage|shield_mul=m(E1),bt_mul=m(E4),rampage_mul=m(E4)
+437079|Thunder Blast вызывает один Lightning Strike при попадании|strikes=ge(n,1),damage=mh(435791)
+437118|Lightning Strike. Следующие Bloodthirst не запускают перезарядку|chance=p(437118),charges=E1,cd=0,damage_mul=m(e(437121,2)),extra_rage=e(437121,3)/10,seconds=t(437121)
+437134|Ручной Avatar даёт заряды и сбрасывает Thunder Clap. Lightning Strike может включить короткий Avatar|charges=min(cap(435615),k+E1),clap_cd=0,avatar_p=(1-avatar)*E2/100,seconds=E3
+438590|Постоянное снижение физического урона и временный эффект Thunder Blast|physical_mul=m(E2),taken_mul=m(e(438591,1)),seconds=t(438591)
+438597|Intervene накладывает магический щит|absorb=armor*E1,seconds=t(438598)
+456270|Recklessness добавляет заряд Thunder Blast|charges=min(k+1,cap(435615)),seconds=t(435615)
+1270723|Lightning Strike|damage_mul=m(E1),crit_bonus_mul=m(E2)
+1270724|Thunder Blast продлевает активный Avatar|extend_s=avatar*E1/1000
+275336|Во время Avatar для Thunder Clap|damage_mul=m(e(107574,9)),cd_mul=m(e(107574,10))
+# Warrior
+386196|Berserker Stance до смены стойки. Страх, ошеломление и недееспособность|auto_mul=m(E1),cc_duration_mul=m(E2),defensive=0
+202168|Impending Victory. Убийство с опытом или честью сбрасывает CD|damage=mh(202168),heal=hp*e(202166,1)/100,cd_after_kill=0
+262231|Автоатаки Fury и убийство|auto_rage_mul=m(E3),kill_rage=e(262232,1)/10,move_mul=m(e(262232,2)),seconds=t(262232)
+97462|Rallying Cry на каждого союзника. raid равен 1 в рейде|temporary_hp=hp*E1*m((1-raid)*E2)/100,seconds=t(97463)
+29838|Second Wind. Нижняя граница лечения при низком здоровье. Кривая усиления не задана DBC|idle_heal=ge(idle,E1/1000)*hp*e(202147,1)/100,low_heal_min=lt(current_hp/hp,e(458245,2)/100)*hp*e(458245,3)/100,idle_period=period(202147,1),low_period=period(458245,1)
+107570|Storm Bolt по основной цели|damage=mh(107570),stun_s=t(132169)
+6343|Thunder Clap по каждой цели|damage=mh(6343)*aoe(n,E5),move_mul=m(e(435203,1)),seconds=t(435203)
+382260|Постоянное перемещение|move_mul=m(E1)
+6544|Heroic Leap при приземлении|damage=mh(52174)*aoe(n,E2)
+383082|Whirlwind, Raging Blow и Thunder Clap при Crashing Thunder|damage_mul=m(E5),crit_bonus_mul=m(E6)
+384100|Снять страх группы, у себя также Sap и Incapacitate|ally_fear=0,immune_s=t(384100)
+1271925|Berserker Rage снимает ограничение движения|cd_mul=m(E1),rooted=0
+384110|Wrecking Throw игнорирует броню. Предел по щиту|damage=mh(394354),shield_damage_max=mh(394354)*m(e(394354,3)),armor_mul=1
+64382|Shattering Throw снимает магическую неуязвимость|immune_magic=0,damage=mh(394352),shield_damage_max=mh(394352)*m(e(394352,3)),armor_mul=1
+392792|Rampage при расходе ярости|chance=p(392792),refund=spent*E2/100
+382549|После входящего урона вне ICD|heal=hp*e(382551,1)/1000,icd=icd(382549)
+202163|Heroic Leap|cd_delta=E1/1000,move_mul=m(e(202164,1)),seconds=t(202164)
+382946|Постоянная скорость и временное ускорение после крита автоатаки|haste_mul=m(E1),swing_mul=m(E2),seconds=t(392778),icd=icd(382946)
+384124|Бонус силы от брони|strength_add=armor*E2/100
+382939|Пассивно|stamina_mul=m(E1),armor_mul=m(E2)
+382258|Пассивно|leech_add=E1/100
+382900|При оружии в обеих руках|damage_mul=m(E1),move_mul=m(E4)
+275339|Shockwave|range_add=E3,cd_delta=-ge(n,E1)*E2
+46968|Shockwave по каждой цели в конусе|damage=mh(46968),stun_s=t(132168)
+382767|Запас ярости|rage_cap_add=E1/10
+376079|Champion’s Spear приковывает цели. Повторный запуск во время действия даёт прыжок|damage=mh(376080)*aoe(n,5),tick_damage=dot(376080,4)*aoe(n,5),seconds=t(376081),rage=e(376080,3)/10,leap_damage=mh(1271985)*aoe(n,5)
+392777|Общий крит и критический бонус Execute|crit_add=E1/100,execute_crit_bonus_mul=m(E2)
+103827|Charge|charge_add=E1,cd_delta=E2/1000
+23920|Отразить первое подходящее заклинание|reflect_p=E1/100,magic_taken_mul=m(e(385391,1)),seconds=t(23920)
+386208|Defensive Stance|taken_mul=m(E1),damage_mul=m(E2),berserker=0
+391271|Enraged Regeneration, Intervene, Interpose, Reflection, Storm Bolt, Pummel. После прерывания бонус против цели|cd_mul=m(E1),damage_mul=m(e(1271964,1)),seconds=t(1271964)
+203201|Thunder Clap|radius_mul=m(E1),slow_delta=E2/100
+1280961|В Berserker ускорить атаки. В Defensive ослабить сильный удар|swing_mul=m(e(386196,6)),large_taken_mul=m(-ge(incoming,hp*e(386208,5)/100)*e(386208,6))
+152278|При расходе ярости на атаки. Применяется к Avatar и Recklessness|remaining=max(0,left-spent/E3)
+424742|Berserker Shout, Intimidating Shout, Piercing Howl, Rallying Cry и Battle Shout|berserker_radius_mul=m(E1),intimidating_cd_delta=E2/1000,howl_radius_mul=m(E3),rally_hp_add=E4/100,rally_time_add=E5/1000,battle_ap_add=E6/100
+3411|Перехват физических атак по союзнику в радиусе|redirect=in_range*incoming,seconds=t(147833)
+1244088|Перехват урона союзников до достижения порога|redirect=incoming*e(1244091,1)/100,stop_at=hp*e(1244091,3)/100,seconds=t(1244091)
+1243660|Крики|duration_mul=m(E1)
+382764|Bloodthirst|damage_mul=m(E3),crit_bonus_mul=m(E4)
+5246|Основная цель замирает, остальные бегут. Урон может прервать страх|rooted=1,move_mul=m(E2),seconds=t(5246)
+12323|Piercing Howl|enemy_move_mul=m(E1),ally_move_mul=m(e(1244157,1)),enemy_s=t(12323),ally_s=t(1244157)
+1271948|Дальность бросков. Урон Spear, Shattering Throw и Wrecking Throw|range_add=E1,damage_mul=m(E2)
+1271926|Входящее лечение и дополнительный множитель самолечения|received_mul=m(E1),self_mul=m(E2)
+1299025|Whirlwind и Thunder Clap при Crashing Thunder накладывают Rend|tick_damage=dot(388539,1),seconds=t(388539),period=period(388539,1)
+# Spellbook
+100|Charge|damage=mh(126664),rage=E2/10,root_s=t(105771)
+355|Taunt принудительно меняет цель|forced_s=t(355),threat_mul=m(E2)
+1464|Slam до изучения Rampage|damage=mh(1464)
+1680|Базовый Whirlwind до замены версией Fury|damage=mh(199658)+mh(199850)+mh(411547)
+1715|Hamstring|damage=mh(1715,2),move_mul=m(E1),seconds=t(1715)
+2565|Shield Block со щитом|block_p=e(132404,1)/100,seconds=t(132404)
+6552|Успешное прерывание блокирует школу|casting=0,lock_s=t(6552)
+6673|Battle Shout на участника группы|ap_mul=m(E1),seconds=t(6673)
+18499|Berserker Rage снимает страх, Sap и недееспособность|cc_active=0,immune_s=t(18499)
+23922|Shield Slam при наличии щита|damage=mh(23922),rage=E3/10
+34428|Victory Rush в окне после убийства|damage=mh(34428),heal=hp*e(118779,1)/100,window_s=t(32216)
+57755|Heroic Throw|damage=mh(57755)
+88163|Автоатака одной руки. hand равен 1 или 0.5. До пассивок и таблицы попаданий|damage=(weapon_avg+swing*ap/6)*hand,rage=round10(1.75*swing*hand),interval=swing/speed
+163201|Базовый Execute до замены версией Fury|damage=mh(260798)*spent/20,hp_threshold=0.2
+5308|Execute Fury. Вторая рука срабатывает после попадания первой при наличии оружия|damage=mh(280849)+offhand*oh(163558),hp_threshold=0.2
+190411|Whirlwind Fury. improved равен 1 при Improved Whirlwind|damage=(mh(199667)+oh(44949)+2*(mh(199852)+oh(199851)))*aoe(n,E3),rage=E1+improved*E2*min(n,E3)
+1229376|Single-Button Assistant применяет первое доступное действие из внешнего списка|gcd_mul=m(E1)
+46917|Titan’s Grip разрешает двуручное оружие в обеих руках|two_hand_slots=2
+76856|Искусность при Enrage. mastery в очках|damage_mul=m(enraged*mastery*sp(76856,1))
+81099|Только внешний вид одноручного оружия|one_hand_skin=1,damage_mul=1
+86110|При латах во всех подходящих слотах|strength_mul=m(E1*all_plate)
+137050|Пассивные модификаторы Fury только для соответствующих масок DBC|direct_mul=m(E1),periodic_mul=m(E2),pet_mul=m(E3),guardian_mul=m(E4),auto_mul=m(E5),category1672_cd_mul=1/speed,bladestorm_time_add=E8/1000,resource_mul=m(E9),label3164_mul=m(E11)
+162698|Обнуление бонусов интеллекта и ловкости|int_bonus_mul=m(E1),agi_bonus_mul=m(E2),armor_mul=m(E3)
+184361|Успешный прок Bloodthirst или Rampage или Odyn’s Fury|enraged=1,seconds=t(184362)
+231842|Dual Wield. Дополнительный промах белых атак|offhand_enabled=1,miss_add=E2/100
+462116|GCD для метки 640|gcd_mul=1/speed
+462117|Метка 3959|effect_mul=m(E1)
+1257520|В PvE игнорировать PvP-множители. Отдельная поправка метки 7157|pve_mul=1,label7157_delta=E6
+319158|Дополнительное лечение Victory Rush|extra_heal=hp*E1/100
+# Omnium
+1279596|Притянуть сферу по таймеру. Атака или лечение расходует k сфер|period=period(1279596,1),orbs=min(k+1,cap(1287425)),damage=k*e(1288183,1)*e(1286716,2)/100,heal=k*e(1288183,1)*e(1286721,2)/100,after=0
+1279599|При срабатывании выбрать урон или исцеление наиболее раненого союзника|rate=rppm(1279599),damage=e(1288183,1)*e(1286970,2)/100,heal=e(1288183,1)*e(1263002,2)/100
+1279603|После действия основной руны|heal=lt(current_hp,hp*E1/100)*e(1288183,1)*e(1287908,2)/100
+1279604|При крупном ударе вне ICD дать щит и периодический самоурон|activate=lt(hp*E1/100,incoming),shield=e(1288183,1)*e(1287955,2)/100,self_damage=e(1288183,1)*e(1287955,4)/100,seconds=t(1287955),icd=icd(1279604)
+1279605|При входящем уроне|speed_rating=e(1288183,3)*e(1287978,2)/100,seconds=t(1287978),icd=icd(1279605)
+1279609|Основная руна|crit_rating=e(1288183,3)*e(1287772,2)/100,seconds=t(1287772)
+1279610|Основная руна|haste_rating=e(1288183,3)*e(1287774,2)/100,seconds=t(1287774)
+1279612|Основная руна|mastery_rating=e(1288183,3)*e(1287771,2)/100,seconds=t(1287771)
+1279613|Основная руна|vers_rating=e(1288183,3)*e(1287770,2)/100,seconds=t(1287770)
+1279614|Урон и лечение основной руны|core_mul=m(E1)
+1279615|Урон и лечение Lingering|lingering_mul=m(E1)
+1279616|Накопить отдельно урон или лечение по цели. При истечении повторить накопленное|echo=(core_total+lingering_total)*E1/100,seconds=t(1289063)
+1287555|Сумма за время действия. Приоритет целей без Lingering|damage=e(1288183,1)*e(1286970,2)/100,heal=e(1288183,1)*e(1287665,2)/100,seconds=t(1287663)
