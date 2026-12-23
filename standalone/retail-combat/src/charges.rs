@@ -1,0 +1,121 @@
+//! Sequential recharge at a fixed rate. All aliases of a spell share one pool.
+//! Calling advance at an event boundary processes due completions first.
+use crate::{Error, Ms};
+
+#[derive(Clone, Debug)]
+pub struct Pool {
+    capacity: u16,
+    available: u16,
+    interval: Ms,
+    now: Ms,
+    next: Option<Ms>,
+}
+
+impl Pool {
+    pub fn new(capacity: u16, interval: Ms) -> Result<Self, Error> {
+        if capacity == 0 || interval == 0 {
+            return Err(Error::Duration);
+        }
+        Ok(Self {
+            capacity,
+            available: capacity,
+            interval,
+            now: 0,
+            next: None,
+        })
+    }
+    pub fn advance(&mut self, now: Ms) -> Result<(), Error> {
+        if now < self.now {
+            return Err(Error::NonAdvancing);
+        }
+        if let Some(t) = self.next.filter(|&t| t <= now) {
+            let due = 1 + (now - t) / self.interval;
+            if due >= u64::from(self.capacity - self.available) {
+                self.available = self.capacity;
+                self.next = None;
+            } else {
+                self.next = Some(
+                    t.checked_add(due.checked_mul(self.interval).ok_or(Error::Duration)?)
+                        .ok_or(Error::Duration)?,
+                );
+                self.available += due as u16;
+            }
+        }
+        self.now = now;
+        Ok(())
+    }
+    pub fn available(&self) -> u16 {
+        self.available
+    }
+    pub fn fractional(&self) -> f64 {
+        let progress = self
+            .next
+            .map_or(0., |t| 1. - (t - self.now) as f64 / self.interval as f64);
+        f64::from(self.available) + progress
+    }
+    pub fn next_recharge(&self) -> Option<Ms> {
+        self.next
+    }
+    pub fn spend(&mut self) -> Result<(), Error> {
+        if self.available == 0 {
+            return Err(Error::Unavailable);
+        }
+        if self.next.is_none() {
+            self.next = Some(self.now.checked_add(self.interval).ok_or(Error::Duration)?);
+        }
+        self.available -= 1;
+        Ok(())
+    }
+    /// Returning one charge to an empty two-charge pool keeps its existing timer.
+    pub fn refund(&mut self, count: u16) {
+        self.available = self.available.saturating_add(count).min(self.capacity);
+        if self.available == self.capacity {
+            self.next = None;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn shared_timer_and_partial_refund() {
+        let mut p = Pool::new(2, 7940).unwrap();
+        p.advance(1490).unwrap();
+        p.spend().unwrap();
+        p.advance(5965).unwrap();
+        p.spend().unwrap();
+        assert_eq!(p.spend(), Err(Error::Unavailable));
+        p.refund(1);
+        p.advance(7458).unwrap();
+        p.spend().unwrap();
+        assert_eq!(p.next_recharge(), Some(9430));
+        p.advance(8950).unwrap();
+        p.refund(2);
+        assert_eq!(p.next_recharge(), None);
+        p.advance(11933).unwrap();
+        p.spend().unwrap();
+        p.advance(13425).unwrap();
+        p.spend().unwrap();
+        p.advance(19873).unwrap();
+        assert_eq!(p.available(), 1);
+        assert_eq!(p.next_recharge(), Some(27813));
+    }
+    #[test]
+    fn skip_boundaries_and_validate_clock() {
+        let mut p = Pool::new(4, 100).unwrap();
+        for _ in 0..4 {
+            p.spend().unwrap();
+        }
+        p.advance(250).unwrap();
+        assert_eq!(p.fractional(), 2.5);
+        p.advance(400).unwrap();
+        assert_eq!(p.fractional(), 4.);
+        assert_eq!(p.advance(399), Err(Error::NonAdvancing));
+        p.advance(Ms::MAX).unwrap();
+        assert_eq!(p.spend(), Err(Error::Duration));
+        assert_eq!(p.available(), 4);
+        assert!(Pool::new(0, 100).is_err());
+        assert!(Pool::new(1, 0).is_err());
+    }
+}

@@ -16,6 +16,7 @@ pub struct Phase {
 pub enum Error {
     TrialCount,
     Unsupported,
+    Unavailable,
     Empty,
     Duration,
     DuplicateTarget,
@@ -159,6 +160,7 @@ impl Encounter {
     }
 }
 pub mod batch;
+pub mod charges;
 pub mod expression;
 pub mod periodic;
 pub mod trials;
