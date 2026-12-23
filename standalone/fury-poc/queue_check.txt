@@ -1,0 +1,5 @@
+3 [('bloodbath', 28.52), ('bloodthirst', 45.92), ('rampage', 56.56)] 8952
+4 [('bloodbath', 28.52), ('bloodthirst', 45.93), ('rampage', 56.52)] 8918
+5 [('bloodbath', 27.93), ('bloodthirst', 46.13), ('rampage', 56.48)] 8881
+6 [('bloodbath', 26.95), ('bloodthirst', 46.33), ('rampage', 56.8)] 8891
+7 [('bloodbath', 26.62), ('bloodthirst', 46.44), ('rampage', 56.85)] 8871
