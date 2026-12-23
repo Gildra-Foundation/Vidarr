@@ -32,3 +32,7 @@ python3 -m retail_search.audit
 (cd retail-formulas && cargo build --offline --release --example rating_search && python3 adaptive_ratings.py "$SIMC")
 python3 -m retail_search.audit
 ```
+
+## Свободные потоки в финале
+
+У verify и search есть параметр split=True. Он делит добавочные бои поровну между свободными процессами с отдельными семенами. Пять первых кандидатов по-прежнему проверяются, пороги и бюджеты по каждому сохраняются. Нового решения об исключении между частями одной серии нет. Для аудита такой записи передать тот же параметр в audit. [Протокол и время на трёх известных парах Fury](../retail-formulas/SPLIT.md). Режим по умолчанию остаётся прежним.
