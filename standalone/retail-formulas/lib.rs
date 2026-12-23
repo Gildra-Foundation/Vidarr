@@ -36,7 +36,26 @@ pub struct Effect {
     pub trigger: u32,
     pub targets: &'static [u32],
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Lifetime {
+    Infinite,
+    Finite(u64),
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Charges {
+    pub count: u16,
+    pub recharge_ms: u64,
+}
+/// Unmodified Live timings. Missing, zero and infinite are distinct.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Timing {
+    pub duration: Option<Lifetime>,
+    pub cooldown_ms: Option<u64>,
+    pub gcd_ms: Option<u64>,
+    pub charges: Option<Charges>,
+}
 pub struct Spell {
+    pub timing: Timing,
     pub id: u32,
     pub name: &'static str,
     pub effects: &'static [Effect],

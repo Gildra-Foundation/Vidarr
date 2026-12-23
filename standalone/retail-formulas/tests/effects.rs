@@ -189,3 +189,30 @@ fn spite_override_applies_after_rank_curve() {
         }
     }
 }
+#[test]
+fn base_timers_preserve_units_and_infinite_auras() {
+    let timing = |id| spell(id).unwrap().timing;
+    assert_eq!(timing(23881).cooldown_ms, Some(4500));
+    assert_eq!(timing(23881).gcd_ms, Some(1500));
+    assert_eq!(
+        timing(85288).charges,
+        Some(Charges {
+            count: 1,
+            recharge_ms: 8000
+        })
+    );
+    assert_eq!(timing(1719).duration, Some(Lifetime::Finite(12000)));
+    assert_eq!(timing(1719).cooldown_ms, Some(90000));
+    assert_eq!(timing(113344).duration, Some(Lifetime::Finite(6000)));
+    assert_eq!(
+        SPELLS
+            .iter()
+            .filter(|s| s.timing.duration == Some(Lifetime::Infinite))
+            .count(),
+        152
+    );
+    assert_eq!(
+        SPELLS.iter().filter(|s| s.timing.charges.is_some()).count(),
+        164
+    );
+}

@@ -1,6 +1,8 @@
 """Compile normalized Live data into Rust constants without starting SimC."""
 
 import json
+import re
+from decimal import Decimal
 from pathlib import Path
 import sys
 
@@ -101,6 +103,34 @@ def divisor(manifest, e):
     return manifest["divisors"][aliases.get(resource, resource)]
 
 
+def timing(meta):
+    def ms(seconds):
+        value = Decimal(seconds) * 1000
+        if not value.is_finite() or value < 0 or value != int(value):
+            raise ValueError(seconds)
+        return int(value)
+
+    def field(name):
+        if name not in meta:
+            return "None"
+        (text,) = meta[name]
+        if name == "Duration" and text == "Aura (infinite)":
+            return "Some(Lifetime::Infinite)"
+        value = ms(re.fullmatch(r"([0-9.]+) seconds", text)[1])
+        if name == "Duration":
+            return f"Some(Lifetime::Finite({value}))"
+        return f"Some({value})"
+
+    charges = "None"
+    if "Charges" in meta:
+        (text,) = meta["Charges"]
+        count, cooldown = re.fullmatch(
+            r"(\d+) \(([0-9.]+) seconds cooldown\)", text
+        ).groups()
+        charges = f"Some(Charges{{count:{count},recharge_ms:{ms(cooldown)}}})"
+    return f'Timing{{duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},charges:{charges}}}'
+
+
 def emit(out):
     manifest, spells, talents, book = catalog()
 
@@ -109,7 +139,9 @@ def emit(out):
 
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
-        line(f'Spell{{id:{i},name:{quoted(s["name"])},effects:&[')
+        line(
+            f'Spell{{id:{i},timing:{timing(s["meta"])},name:{quoted(s["name"])},effects:&['
+        )
         for e in s["effects"]:
             op = classify(s, e)
             resource = e.get("resource", "")
