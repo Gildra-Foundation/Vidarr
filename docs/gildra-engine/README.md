@@ -1,5 +1,7 @@
 # Gildra Engine · рабочий план
 
+**Текущая цель Retail** — [движок DPS и критерии проверки](retail-goal.md) в experiment/fury-formulas. Ниже сохранён отдельный план Forever и Rotation Lab.
+
 Состояние на 21 декабря 2026, основа dev c7f70e47e7. [Очередь и критерии](roadmap.md) · [Модели и решения](architecture.md) · [Контроль качества](validation.md) · [Эксперименты](research.md).
 
 [Реализация ротаций](rotations.md) · [Измерения, воспроизведение и ограничения](2026-12-21-rotations.md)
