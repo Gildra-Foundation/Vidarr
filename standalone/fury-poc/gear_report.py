@@ -9,6 +9,7 @@ from statistics import mean
 
 from trials import cases
 from ring_check import rings
+from gear_finalists import FINALS
 
 
 def compare(rows, profile, group):
@@ -28,6 +29,9 @@ def compare(rows, profile, group):
 
     valid = [(a, b) for a, b in combinations(sim, 2) if gap(a, b) > ci(a, b)]
     correct = sum(rust.index(a) < rust.index(b) for a, b in valid)
+    for a, b in valid:
+        if rust.index(a) > rust.index(b):
+            print(profile, group, "reversed", a, b)
     errors = []
     for k in sim:
         if k == "base":
@@ -109,6 +113,12 @@ def main():
             w.writerow(
                 {k: round(v, 5) if isinstance(v, float) else v for k, v in row.items()}
             )
+    for (a, b), (_, path) in FINALS.items():
+        sample = json.loads(Path(path).read_text())
+        for engine in ("simc", "rust"):
+            diff = sample[a][engine] - sample[b][engine]
+            half = 1.96 * hypot(sample[a][engine + "_se"], sample[b][engine + "_se"])
+            print(a, b, engine, round(diff, 2), "±", round(half, 2))
     print("MAE pp", mean(abs(r["error_pp"]) for r in results))
     print("within 0.5", sum(abs(r["error_pp"]) <= 0.5 for r in results))
     print(
