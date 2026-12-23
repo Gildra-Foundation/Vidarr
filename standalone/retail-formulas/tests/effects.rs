@@ -1,0 +1,134 @@
+use retail_formulas::*;
+const STATS: Stats = Stats {
+    effective_ap: 1000.,
+    spell_power: 2000.,
+    mastery_points: 20.,
+};
+fn check(bound: Bound, expected: Op, n: f64) {
+    let Value::Number(op, v) = bound.evaluate(STATS).unwrap() else {
+        panic!("expected a number")
+    };
+    assert_eq!(op, expected);
+    assert!((v - n).abs() < 1e-8, "{v} vs {n}");
+}
+fn first(id: u32) -> Bound {
+    spell(id).unwrap().effects().next().unwrap()
+}
+#[test]
+fn all_ranks_and_specs() {
+    assert_eq!(SPECS.len(), 40);
+    assert_eq!(TALENTS.len(), 3350);
+    assert_eq!(
+        TALENTS.iter().map(|t| t.ranks as usize).sum::<usize>(),
+        3608
+    );
+    for s in SPECS {
+        assert_eq!(s.heroes.len(), 2);
+        assert!(spell(s.mastery)
+            .unwrap()
+            .effects()
+            .any(|e| e.effect.op == Op::Mastery));
+        for t in TALENTS.iter().filter(|t| t.specs.contains(&s.id)) {
+            for r in 1..=t.ranks {
+                let a = select(s.id, &[(t.entry, r)]).unwrap();
+                for e in a[0].effects() {
+                    e.evaluate(STATS).unwrap();
+                }
+            }
+        }
+    }
+    assert_eq!(SPELLS.iter().map(|s| s.effects.len()).sum::<usize>(), 12227);
+    for s in SPELLS {
+        for e in s.effects() {
+            e.evaluate(STATS).unwrap();
+        }
+    }
+}
+#[test]
+fn base_amounts() {
+    check(first(133), Op::Damage, 7762.5);
+    check(first(12294), Op::Damage, 5201.21);
+    check(first(335096), Op::Damage, 4454.13);
+    check(
+        spell(335096).unwrap().effects().nth(1).unwrap(),
+        Op::Resource,
+        8.,
+    );
+    check(first(2061), Op::Heal, 13640.);
+    check(first(17), Op::Absorb, 9276.);
+    check(first(146739), Op::DamageTick, 760.21);
+    assert_eq!(first(146739).effect.period, 2.);
+    check(first(76856), Op::Mastery, 0.28);
+    assert_eq!(
+        first(116).evaluate(STATS),
+        Ok(Value::Link(Op::Trigger, 228597))
+    );
+    assert_eq!(
+        spell(335096)
+            .unwrap()
+            .effects()
+            .nth(2)
+            .unwrap()
+            .evaluate(STATS),
+        Ok(Value::Unresolved(30.))
+    );
+    assert_eq!(
+        first(133).evaluate(Stats {
+            spell_power: f64::NAN,
+            ..STATS
+        }),
+        Err(Error::Stats)
+    );
+}
+#[test]
+fn revenge_with_active_one_handed_specialization() {
+    let revenge = spell(6572).unwrap();
+    for (r, expected) in [(1, 2901.1392), (2, 2985.6384)] {
+        let build = select(73, &[(112181, r)]).unwrap();
+        let factor: f64 = build[0]
+            .effects()
+            .filter_map(|m| m.amount_factor(revenge, false))
+            .product();
+        let Value::Number(Op::Damage, base) = first(6572).evaluate(STATS).unwrap() else {
+            panic!()
+        };
+        assert!((base * factor - expected).abs() < 1e-7);
+        assert!(build[0]
+            .effects()
+            .all(|m| m.amount_factor(spell(133).unwrap(), false).is_none()));
+    }
+}
+#[test]
+fn incompatible_entries() {
+    assert_eq!(select(72, &[(112181, 1)]).err(), Some(Error::Spec));
+    for r in [0, 3] {
+        assert_eq!(select(73, &[(112181, r)]).err(), Some(Error::Rank));
+    }
+    assert_eq!(
+        select(73, &[(112181, 1), (112181, 2)]).err(),
+        Some(Error::Choice)
+    );
+    for s in SPECS {
+        let ids: Vec<_> = s
+            .heroes
+            .iter()
+            .map(|h| {
+                (
+                    TALENTS
+                        .iter()
+                        .find(|t| t.hero == *h && t.specs.contains(&s.id))
+                        .unwrap()
+                        .entry,
+                    1,
+                )
+            })
+            .collect();
+        assert_eq!(select(s.id, &ids).err(), Some(Error::Hero));
+    }
+}
+#[test]
+fn hero_selectors_override_incomplete_entry_metadata() {
+    assert!(select(1473, &[(117551, 1)]).is_ok());
+    assert!(select(1468, &[(117551, 1)]).is_ok());
+    assert_eq!(select(1467, &[(117551, 1)]).err(), Some(Error::Spec));
+}

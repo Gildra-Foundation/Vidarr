@@ -1,0 +1,143 @@
+"""Compile normalized Live data into Rust constants without starting SimC."""
+
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).parent / "data"
+
+
+def read(name):
+    return [
+        json.loads(line) for line in (ROOT / (name + ".jsonl")).read_text().splitlines()
+    ]
+
+
+def catalog():
+    manifest = json.loads((ROOT / "manifest.json").read_text())
+    spells = {s["id"]: s for s in read("spells")}
+    talents = read("talents")
+    book = read("book")
+    if (
+        len(spells) != 5541
+        or len(talents) != 3435
+        or manifest["revision"] != "18428cd"
+        or manifest["level"] != 90
+    ):
+        raise ValueError("Unexpected snapshot")
+    return manifest, spells, talents, book
+
+
+def classify(s, e):
+    kind, aura = e["type"], e["aura"]
+    if s["meta"].get("mastery") and e.get("sp"):
+        return "Mastery"
+    if kind in (64, 32) and e.get("trigger"):
+        return "Trigger"
+    if kind == 30 and e.get("resource") not in (None, "none"):
+        return "Resource"
+    if kind == 136 or aura == 20:
+        return "HealthFraction"
+    if kind == 137:
+        return "ResourceFraction"
+    if kind == 31:
+        return "WeaponFraction"
+    amount = {2: "Damage", 10: "Heal"}.get(kind) or {
+        3: "DamageTick",
+        8: "HealTick",
+        69: "Absorb",
+    }.get(aura)
+    if amount and (e["value"] or e.get("sp") or e.get("ap")):
+        return amount
+    if e.get("sp") or e.get("ap"):
+        return "Unresolved"
+    if aura in (
+        193,
+        271,
+        118,
+        133,
+        379,
+        108,
+        218,
+        87,
+        137,
+        429,
+        531,
+        344,
+        454,
+        79,
+        259,
+    ):
+        return "Multiplier"
+    if aura == 443:
+        return "Leech"
+    if aura in (418, 110, 107, 219, 411, 453, 341):
+        return "Flat"
+    if aura == 290:
+        return "CritChance"
+    if aura in (42, 23) and e.get("trigger"):
+        return "ProcLink"
+    return "Unresolved"
+
+
+def quoted(text):
+    return json.dumps(text, ensure_ascii=False)
+
+
+def emit(out):
+    manifest, spells, talents, book = catalog()
+
+    def line(s):
+        print(s, file=out)
+
+    line("pub static SPELLS: &[Spell] = &[")
+    aliases = {
+        "rune": "runes",
+        "soul_shard": "soul_shards",
+        "astral_power": "lunar_power",
+    }
+    for i, s in sorted(spells.items()):
+        line(f'Spell{{id:{i},name:{quoted(s["name"])},effects:&[')
+        for e in s["effects"]:
+            op = classify(s, e)
+            resource = e.get("resource", "")
+            divisor = (
+                manifest["divisors"][aliases.get(resource, resource)]
+                if op == "Resource"
+                else 1.0
+            )
+            line(
+                f'Effect{{index:{e["index"]},id:{e["id"]},op:Op::{op},title:{quoted(e["title"])},value:{float(e["value"])},ap:{float(e.get("ap",0))},sp:{float(e.get("sp",0))},period:{float(e.get("period",0))},resource:{quoted(resource)},divisor:{divisor},trigger:{e.get("trigger",0)},targets:&{e.get("targets",[])}}},'
+            )
+        line("]},")
+    line("];\npub static TALENTS: &[Talent] = &[")
+    for t in sorted(talents, key=lambda t: t["entry"]):
+        if not t["spell"]:
+            continue
+        row = f'Talent{{tree:{t["tree"]},entry:{t["entry"]},choice:{str(t["kind"]==2).lower()},node:{t["node"]},spell:{t["spell"]},name:{quoted(t["name"])},specs:&{t["specs"]},hero:{t["hero"]},ranks:{t["ranks"]},overrides:&['
+        for idx, c in t["curves"].items():
+            if len(c["values"]) != t["ranks"]:
+                raise ValueError(t)
+            row += f'({idx},&{c["values"]}),'
+        line(row + "]},")
+    line("];\npub static SPECS: &[Spec] = &[")
+    for spec, (cls, name) in manifest["specs"].items():
+        spec = int(spec)
+        ids = sorted(
+            {b["spell"] for b in book if b["cls"] == cls and b["spec"] in (0, spec)}
+        )
+        heroes = sorted(
+            t["hero"] for t in talents if t["tree"] == 4 and spec in t["specs"]
+        )
+        (mastery,) = [
+            b["spell"] for b in book if b["source"] == "mastery" and b["spec"] == spec
+        ]
+        line(
+            f"Spec{{mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes}}},"
+        )
+    line("];")
+
+
+if __name__ == "__main__":
+    with open(sys.argv[1], "w") as out:
+        emit(out)

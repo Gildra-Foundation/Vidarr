@@ -1,0 +1,205 @@
+//! Level-90 effect primitives. Activation, event timing and stacking belong to the caller.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Op {
+    Mastery,
+    Trigger,
+    ProcLink,
+    Resource,
+    HealthFraction,
+    ResourceFraction,
+    WeaponFraction,
+    Damage,
+    Heal,
+    DamageTick,
+    HealTick,
+    Absorb,
+    Multiplier,
+    Flat,
+    CritChance,
+    Leech,
+    Unresolved,
+}
+pub struct Effect {
+    pub index: u16,
+    pub id: u32,
+    pub op: Op,
+    pub title: &'static str,
+    pub value: f64,
+    pub ap: f64,
+    pub sp: f64,
+    pub period: f64,
+    pub resource: &'static str,
+    pub divisor: f64,
+    pub trigger: u32,
+    pub targets: &'static [u32],
+}
+pub struct Spell {
+    pub id: u32,
+    pub name: &'static str,
+    pub effects: &'static [Effect],
+}
+pub struct Talent {
+    pub tree: u8,
+    pub entry: u32,
+    pub choice: bool,
+    pub node: u32,
+    pub spell: u32,
+    pub name: &'static str,
+    pub specs: &'static [u16],
+    pub hero: u16,
+    pub ranks: u8,
+    pub overrides: &'static [(u16, &'static [f64])],
+}
+pub struct Spec {
+    pub id: u16,
+    pub name: &'static str,
+    pub mastery: u32,
+    pub book: &'static [u32],
+    pub heroes: &'static [u16],
+}
+include!(concat!(env!("OUT_DIR"), "/tables.rs"));
+pub fn spell(id: u32) -> Option<&'static Spell> {
+    SPELLS
+        .binary_search_by_key(&id, |x| x.id)
+        .ok()
+        .map(|i| &SPELLS[i])
+}
+pub fn spec(id: u16) -> Option<&'static Spec> {
+    SPECS.iter().find(|x| x.id == id)
+}
+#[derive(Clone, Copy, Default)]
+pub struct Stats {
+    pub effective_ap: f64,
+    pub spell_power: f64,
+    pub mastery_points: f64,
+}
+#[derive(Debug, PartialEq)]
+pub enum Value {
+    Number(Op, f64),
+    Link(Op, u32),
+    Unresolved(f64),
+}
+#[derive(Debug, PartialEq)]
+pub enum Error {
+    Spec,
+    Entry,
+    Rank,
+    Choice,
+    Hero,
+    Stats,
+    Overflow,
+}
+#[derive(Clone, Copy)]
+pub struct Bound {
+    pub effect: &'static Effect,
+    base: f64,
+}
+impl Spell {
+    pub fn effects(&'static self) -> impl Iterator<Item = Bound> {
+        self.effects.iter().map(|effect| Bound {
+            effect,
+            base: effect.value,
+        })
+    }
+}
+impl Bound {
+    pub fn raw(&self) -> f64 {
+        self.base
+    }
+    pub fn evaluate(&self, s: Stats) -> Result<Value, Error> {
+        use Op::*;
+        if [s.effective_ap, s.spell_power, s.mastery_points]
+            .iter()
+            .any(|v| !v.is_finite() || *v < 0.)
+        {
+            return Err(Error::Stats);
+        }
+        let e = self.effect;
+        let v = match e.op {
+            Trigger | ProcLink => return Ok(Value::Link(e.op, e.trigger)),
+            Unresolved => return Ok(Value::Unresolved(self.base)),
+            Damage | DamageTick | Heal | HealTick | Absorb => {
+                self.base + e.ap * s.effective_ap + e.sp * s.spell_power
+            }
+            // Only the mastery-dependent contribution, before class-specific rules.
+            Mastery => e.sp * s.mastery_points / 100.,
+            Resource => self.base / e.divisor,
+            Multiplier => 1. + self.base / 100.,
+            HealthFraction | ResourceFraction | WeaponFraction | CritChance | Leech => {
+                self.base / 100.
+            }
+            Flat => self.base,
+        };
+        if v.is_finite() {
+            Ok(Value::Number(e.op, v))
+        } else {
+            Err(Error::Overflow)
+        }
+    }
+    /// For a confirmed active aura with explicit spell targets. Labels require other rules.
+    pub fn amount_factor(&self, target: &Spell, periodic: bool) -> Option<f64> {
+        let e = self.effect;
+        let suffix = if periodic {
+            "Spell Periodic Amount (22)"
+        } else {
+            "Spell Direct Amount (0)"
+        };
+        (e.op == Op::Multiplier && e.title.ends_with(suffix) && e.targets.contains(&target.id))
+            .then(|| 1. + self.base / 100.)
+    }
+}
+pub struct Selected {
+    talent: &'static Talent,
+    rank: u8,
+}
+impl Selected {
+    pub fn talent(&self) -> &'static Talent {
+        self.talent
+    }
+    pub fn effects(&self) -> impl Iterator<Item = Bound> + '_ {
+        let t = self.talent;
+        spell(t.spell)
+            .expect("validated talent spell")
+            .effects()
+            .map(move |mut bound| {
+                if let Some((_, values)) =
+                    t.overrides.iter().find(|(i, _)| *i == bound.effect.index)
+                {
+                    bound.base = values[self.rank as usize - 1];
+                }
+                bound
+            })
+    }
+}
+/// Check local constraints only. Paths and point budgets are not validated.
+pub fn select(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
+    let spec = spec(id).ok_or(Error::Spec)?;
+    let mut result: Vec<Selected> = vec![];
+    let mut hero = None;
+    for &(entry, rank) in entries {
+        let i = TALENTS
+            .binary_search_by_key(&entry, |x| x.entry)
+            .map_err(|_| Error::Entry)?;
+        let t = &TALENTS[i];
+        if !t.specs.contains(&id) {
+            return Err(Error::Spec);
+        }
+        if rank == 0 || rank > t.ranks {
+            return Err(Error::Rank);
+        }
+        if result
+            .iter()
+            .any(|x| x.talent.entry == entry || (t.choice && x.talent.node == t.node))
+        {
+            return Err(Error::Choice);
+        }
+        if t.hero != 0 {
+            if !spec.heroes.contains(&t.hero) || hero.is_some() && hero != Some(t.hero) {
+                return Err(Error::Hero);
+            }
+            hero = Some(t.hero);
+        }
+        result.push(Selected { talent: t, rank });
+    }
+    Ok(result)
+}
