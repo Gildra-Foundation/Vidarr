@@ -151,6 +151,27 @@ impl SlayerTalents {
         let mut stats = stats;
         stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
+        if let Some(level) = effects.ulatek_level {
+            let u = &crate::ULATEK;
+            if level != u.level
+                || effects.trinkets.iter().any(Option::is_some)
+                || effects.arcanoweave_level.is_some()
+                || plan.speed.is_none()
+            {
+                return Err(Error::Entry);
+            }
+            let curve = plan.berserk.as_ref().ok_or(Error::Entry)?;
+            plan.ulatek = Some(UlatekProfile {
+                damage: u.damage * (1. - stats.armor_reduction) * (1. + stats.versatility),
+                scales: (0..=u.cap)
+                    .map(|i| {
+                        curve.with_strength(
+                            u.strength(i) * crate::fury::equipped::plate_factor(true),
+                        )
+                    })
+                    .collect(),
+            });
+        }
         if effects.venomfang_level.is_some() || effects.guillotine_level.is_some() {
             if [effects.venomfang_level, effects.guillotine_level]
                 .into_iter()
@@ -332,6 +353,7 @@ impl SlayerTalents {
 /// Optional on-use/equip effects must be explicitly decoded from the item.
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
+    pub ulatek_level: Option<u32>,
     pub ritual_level: Option<u32>,
     pub venomfang_level: Option<u32>,
     pub guillotine_level: Option<u32>,
@@ -416,4 +438,9 @@ pub(super) struct RiteProfile {
     pub crit: [f64; 4],
     pub vers: [f64; 4],
     pub ritual: bool,
+}
+
+pub(super) struct UlatekProfile {
+    pub damage: f64,
+    pub scales: Vec<Vec<super::berserk::Scale>>,
 }

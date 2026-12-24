@@ -351,6 +351,7 @@ pub struct RagePlan {
     rite: Option<plate::RiteProfile>,
     heart: Option<[Vec<f64>; 2]>,
     gaze: Option<Vec<Vec<berserk::Scale>>>,
+    ulatek: Option<plate::UlatekProfile>,
     zuljan: Option<crate::zuljan::Loadout>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
@@ -501,6 +502,7 @@ impl RagePlan {
             heart: None,
             gaze: None,
             glove: None,
+            ulatek: None,
             zuljan: None,
             lining: None,
             priority: priority()?,
@@ -722,6 +724,10 @@ impl RagePlan {
                 .lining
                 .as_ref()
                 .map(|_| plate::Insight::new(seed, trial)),
+            ulatek: self
+                .ulatek
+                .as_ref()
+                .map(|_| crate::trinkets::Ulatek::new(seed, trial)),
             zuljan: self.zuljan.map(|z| z.start(seed, trial)),
             glove_timer: Default::default(),
             glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
@@ -770,6 +776,7 @@ pub struct Fighter<'a> {
     pub hunt_proc: Option<(bool, crate::enchants::Proc)>,
     pub mastery_proc: Option<crate::enchants::Proc>,
     pub haste_proc: Option<crate::enchants::Proc>,
+    pub ulatek: Option<crate::trinkets::Ulatek>,
     pub zuljan: Option<crate::zuljan::State>,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
@@ -959,12 +966,25 @@ impl Actor for Fighter<'_> {
             observe_expiry(&mut self.rotation, &mut self.rng);
         }
         let active = self.rotation.enraged(now);
+        // Native Slayer evaluates use_item on the APL pass under
+        // Recklessness, including the off-GCD opening activation.
+        if let Some(u) = &mut self.ulatek {
+            if now >= self.rotation.gcd
+                && self.queued.is_none()
+                && !self.storm.active()
+                && (now < self.rotation.reck_until || now >= self.rotation.reck_ready)
+            {
+                u.activate(now);
+            }
+        }
         let scale = match (&p.berserk, &mut self.berserk) {
             (Some(plan), Some(state)) => {
                 let base = state.advance(plan, now)?;
                 let lining = self.insight.as_ref().is_some_and(|s| now < s.end);
                 let stacks = self.gaze.as_mut().map_or(0, |g| g.stacks(now));
-                if stacks > 0 {
+                if let Some(n) = self.ulatek.as_ref().and_then(|u| u.active(now)) {
+                    p.ulatek.as_ref().unwrap().scales[n][state.count()]
+                } else if stacks > 0 {
                     p.gaze.as_ref().unwrap()[2 * (stacks - 1) + usize::from(lining)][state.count()]
                 } else if lining {
                     p.lining.as_ref().unwrap().scales[state.count()]
@@ -989,6 +1009,16 @@ impl Actor for Fighter<'_> {
                     amount,
                 })
             })?;
+        }
+        if let Some(amount) = self.ulatek.as_mut().and_then(|u| u.resolve(now)) {
+            out.emit(Event {
+                source: 0,
+                target,
+                kind: Kind::Damage,
+                spell: 1305374,
+                amount,
+            })?;
+            item_hit = true;
         }
         let mut emit = |spell, amount| {
             out.emit(Event {
@@ -1576,6 +1606,16 @@ impl Actor for Fighter<'_> {
                 z.attack(now, haste, w.linear_boss_percent(now), mul)?;
             }
         }
+        if let (Some(rule), Some(u)) = (&p.ulatek, &mut self.ulatek) {
+            if landed || direct {
+                let haste = 1. / p.speed.as_ref().unwrap().clocks[self.speed.index].multiplier;
+                let mul = vers
+                    * common
+                        .critical
+                        .expected((base_crit + self.rotation.jade_crit(now)).min(1.));
+                u.attempt(now, haste, rule.damage * mul, 5.)?;
+            }
+        }
         weapon_event |= item_hit;
         if self.mastery_proc.is_some()
             || self.haste_proc.is_some()
@@ -1635,6 +1675,7 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
+        let next = self.ulatek.as_ref().map_or(next, |u| next.min(u.next()));
         let next = self.zuljan.as_ref().map_or(next, |z| next.min(z.next()));
         let next = self.berserk.as_ref().map_or(next, |b| next.min(b.next()));
         let event = self.rotation.finish(
@@ -1644,6 +1685,9 @@ impl Actor for Fighter<'_> {
                 .next(next.min(self.speed.next()).min(self.bleeds.next())),
         )?;
         let until = event.unwrap_or(w.end).min(w.end);
+        if let Some(u) = &mut self.ulatek {
+            u.account(now, until);
+        }
         if self.berserk.as_ref().is_some_and(|b| b.active()) {
             self.berserk_ms += until - now;
         }

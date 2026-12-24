@@ -108,6 +108,7 @@ fn plate() {
 
 #[derive(Clone, Copy, Default)]
 struct Setup {
+    ulatek: bool,
     venom: bool,
     guillotine: bool,
     trinkets: u8,
@@ -129,6 +130,7 @@ fn prepare(
     expected: &[f64],
 ) -> RagePlan {
     let Setup {
+        ulatek,
         venom,
         guillotine,
         trinkets,
@@ -148,6 +150,9 @@ fn prepare(
     if venom {
         ratings = [180., 131., 160., 0.];
         strength = 207. + 183.;
+    }
+    if ulatek {
+        ratings[0] += 149.;
     }
     if guillotine {
         strength += 197.;
@@ -213,6 +218,7 @@ fn prepare(
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
     let effects = EquipmentEffects {
+        ulatek_level: ulatek.then_some(344),
         ritual_level: venom.then_some(331),
         venomfang_level: venom.then_some(344),
         guillotine_level: guillotine.then_some(344),
@@ -513,7 +519,7 @@ fn lining() {
 #[derive(Default)]
 struct RingLog {
     total: f64,
-    parts: [f64; 11],
+    parts: [f64; 12],
 }
 impl Sink for RingLog {
     fn record(&mut self, _: Ms, e: Event) {
@@ -530,6 +536,7 @@ impl Sink for RingLog {
             1306624 => 8,
             1306635 => 9,
             1306639 => 10,
+            1305374 => 11,
             _ => return,
         };
         self.parts[part] += e.amount;
@@ -1084,4 +1091,86 @@ fn zuljan() {
         / 3.;
     println!("max {max:.5} gain {gains:.5} counts {counts:.4} parts {parts:.4}");
     assert!(max <= 0.5 && gains <= 0.2 && counts <= 0.5 && parts < 2.);
+}
+
+#[test]
+fn ulatek() {
+    let profile = include_str!("../../fury-poc/inputs/MID2.simc");
+    let race = ProbeRace::from_profile(profile).unwrap();
+    let text = profile
+        .lines()
+        .filter(|s| !s.starts_with("omnium_talents="))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let tree = SlayerTalents::from_profile(&text).unwrap();
+    let mut totals = Vec::new();
+    let mut ratios = Vec::new();
+    let mut max = 0_f64;
+    let mut parts = 0_f64;
+    let mut timing = 0_f64;
+    for (i, row) in include_str!("ulatek.csv").lines().skip(1).enumerate() {
+        let v: Vec<f64> = row.split(',').map(|x| x.parse().unwrap()).collect();
+        let plan = prepare(
+            &tree,
+            race,
+            Setup {
+                jade: true,
+                venom: true,
+                guillotine: true,
+                ulatek: true,
+                rings: Some([7967; 2]),
+                enchants: [(v[1] > 0.).then_some(v[1] as u32); 2],
+                ..Default::default()
+            },
+            4,
+            v[0] > 0.,
+            0,
+            &v[2..6],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[6] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut log = RingLog::default();
+        let n = 10000;
+        let mut sums = [0.; 4];
+        for t in 0..n {
+            let mut a = plan.start(7700788, t);
+            fight.run(&mut a, &mut log).unwrap();
+            let u = a.ulatek.unwrap();
+            sums[0] += u.procs as f64;
+            sums[1] += u.uptime as f64 / (10. * v[6]);
+            sums[2] += u.uses as f64;
+            sums[3] += u.stacking as f64 / (10. * v[6]);
+        }
+        let sec = n as f64 * v[6];
+        let dps = log.total / sec;
+        let err = 100. * (dps / v[8] - 1.);
+        assert!(err.is_finite());
+        max = max.max(err.abs());
+        let diff = std::array::from_fn::<_, 4, _>(|k| sums[k] / n as f64 - v[18 + k]);
+        for (x, limit) in diff.into_iter().zip([0.5, 0.5, 0.02, 0.5]) {
+            timing = timing.max(x.abs() / limit);
+        }
+        let components = std::array::from_fn::<_, 8, _>(|k| {
+            100. * (log.parts[[0, 1, 2, 3, 8, 9, 10, 11][k]] / sec / v[10 + k] - 1.)
+        });
+        for x in components {
+            assert!(x.is_finite());
+            parts = parts.max(x.abs());
+        }
+        println!("{i} dps {dps:.3} err {err:.5} timing {diff:.3?} parts {components:.3?}");
+        totals.push(dps);
+        ratios.push(v[8]);
+    }
+    assert_eq!(totals.len(), 8);
+    let gains = (4..7)
+        .map(|i| 100. * (totals[i] / totals[3] - ratios[i] / ratios[3]).abs())
+        .sum::<f64>()
+        / 3.;
+    println!("max {max:.5} gain {gains:.5} timing {timing:.4} parts {parts:.4}");
+    assert!(max <= 0.5 && gains <= 0.2 && timing <= 1. && parts < 2.);
 }
