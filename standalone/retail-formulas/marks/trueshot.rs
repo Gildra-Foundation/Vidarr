@@ -46,6 +46,7 @@ pub(super) struct Trueshot {
     pub normal_interval: Ms,
     pub fast_interval: Ms,
     pub crit: [[f64; 3]; 4],
+    pub item_crit: [(f64, f64); 2],
     pub crit_state: [(f64, f64); 4],
 }
 
@@ -136,6 +137,12 @@ impl Trueshot {
             aimed,
             normal_interval: base as Ms,
             fast_interval: (base * aimed) as Ms,
+            // Generic item actions inherit the crit chance and Penetrating
+            // Shots but not Trueshot's class-specific bonus damage.
+            item_crit: [
+                (crit, critical.bonus(0.)),
+                (crit + chance, critical.bonus(chance)),
+            ],
             crit_state,
             crit: factors,
         })
@@ -182,6 +189,13 @@ impl Marks<'_> {
     }
 
     pub(super) fn snapshot(&self, mut shot: Shot) -> Shot {
+        if let Some(n) = self
+            .accessories
+            .as_ref()
+            .and_then(|a| a.stacks(self.updated))
+        {
+            shot.amount *= self.plan.accessories.as_ref().unwrap().ap[n];
+        }
         shot.buffed = self.venom.as_ref().is_some_and(|v| v.active);
         if self.ts_end.is_some() {
             shot.spell |= finish::LAUNCH;

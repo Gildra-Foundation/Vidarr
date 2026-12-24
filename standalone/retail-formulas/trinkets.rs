@@ -205,6 +205,9 @@ impl<T> Ulatek<T> {
             self.stacks = 0;
         }
     }
+    pub(crate) fn remaining(&self, now: Ms) -> Ms {
+        self.end.saturating_sub(now)
+    }
     pub fn active(&self, now: Ms) -> Option<usize> {
         (now < self.end).then_some(self.stacks)
     }

@@ -19,6 +19,7 @@ pub(super) struct RingGroup {
     linings: u8,
     colors: u8,
     weapon_enchant: Option<u32>,
+    accessories: Accessories,
 }
 
 pub(super) struct Effect {
@@ -161,6 +162,7 @@ impl Plan {
             linings: armor.linings_331,
             colors: armor.diamond_colors,
             weapon_enchant: armor.weapon_enchant,
+            accessories: armor.accessories,
         };
         let ring_bonus = crate::critical::CriticalDamage::default()
             .with_rings(armor.rings)
@@ -375,6 +377,7 @@ mod tests {
                 rings: [Some(7967); 2],
                 diamond_colors: 4,
                 weapon_enchant: None,
+                accessories: Accessories::None,
                 linings_331: 2,
             },
         )
@@ -455,6 +458,7 @@ mod tests {
                     rings,
                     diamond_colors: 4,
                     weapon_enchant: None,
+                    accessories: Accessories::None,
                     linings_331: linings,
                 },
             )

@@ -1,5 +1,7 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! Supports level-344 Venomcursed Critical Strike. No pet or queue latency.
+mod accessories;
+pub use accessories::Accessories;
 pub mod batch;
 mod chakram;
 mod class;
@@ -323,6 +325,7 @@ struct KillShot {
     cooldown: Ms,
 }
 pub struct Plan {
+    accessories: Option<accessories::Factors>,
     set_reduction: Option<Ms>,
     venom: Option<Box<venom::Effect>>,
     runes: Option<omnium::Factors>,
@@ -368,6 +371,7 @@ pub struct ArmorEffects {
     pub diamond_colors: u8,
     pub linings_331: u8,
     pub weapon_enchant: Option<u32>,
+    pub accessories: Accessories,
 }
 
 impl Plan {
@@ -773,7 +777,18 @@ impl Plan {
                 )
             })
             .transpose()?;
+        if armor.accessories != Accessories::None
+            && !(build.is_some_and(|b| b.runes) && trueshot.is_some())
+        {
+            return Err(Error::Unsupported);
+        }
         Ok(Self {
+            accessories: accessories::Factors::new(
+                armor.accessories,
+                f64::from(base.agility) + f64::from(agility),
+                class.agility * mail,
+                f64::from(min_plus_max),
+            ),
             set_reduction: None,
             venom: None,
             build,
@@ -902,6 +917,7 @@ impl Plan {
     }
     pub fn start(&self, source: Unit) -> Marks<'_> {
         Marks {
+            accessories: accessories::State::new(self, 0, 0),
             venom: venom::State::new(self, 0, 0),
             plan: self,
             runes: self.runes.as_ref().map(|_| omnium::State::new(0, 0)),
@@ -965,6 +981,7 @@ impl Plan {
 }
 
 pub struct Marks<'a> {
+    accessories: Option<accessories::State>,
     venom: Option<venom::State<'a>>,
     runes: Option<omnium::State>,
     bullseye: finish::Bullseye,
@@ -1058,6 +1075,7 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.accessories = accessories::State::new(self.plan, seed, trial);
         self.venom = venom::State::new(self.plan, seed, trial);
         self.runes = self
             .plan
@@ -1304,6 +1322,12 @@ impl Actor for Marks<'_> {
                 lining.account(self.updated, now);
             }
         }
+        if let Some(a) = &mut self.accessories {
+            a.account(self.updated, now);
+            if self.ready == now && self.queued.is_none() && w.encounter_end - now < 21000 {
+                a.activate(now)
+            }
+        }
         self.updated = now;
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
         if let Some(pool) = &mut self.pool {
@@ -1323,10 +1347,17 @@ impl Actor for Marks<'_> {
                     .unwrap_or(now);
             }
         }
+        let ground = self.ground.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+            || self.bounces.as_ref().and_then(PulseTrain::next_tick) == Some(now);
+        let mut landed = ground;
+        let mut launched = ground
+            || self.next_auto == Some(now) && self.channel.is_none()
+            || self.channel.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+            || self.casting.is_some_and(|(t, _)| t == now)
+            || self.second_unload == Some(now);
         let mut weapon_attempt = self.venom.is_some()
             && (self.stars.as_ref().and_then(TimedStacks::next_application) == Some(now)
-                || self.ground.as_ref().and_then(PulseTrain::next_tick) == Some(now)
-                || self.bounces.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+                || ground
                 || self.second_unload == Some(now)
                 || self
                     .runes
@@ -1451,6 +1482,7 @@ impl Actor for Marks<'_> {
                 continue;
             }
             if let Some(a) = &p.aimed {
+                landed = true;
                 match finish::base(hit.spell) {
                     ARCANE | KILL if hit.rolls_mark => self.roll_mark(now, a)?,
                     AIMED => {
@@ -1567,6 +1599,10 @@ impl Actor for Marks<'_> {
                 } else {
                     self.queued = None;
                     self.set_trueshot(now, t, true)?;
+                    launched = true;
+                    if let Some(a) = &mut self.accessories {
+                        a.activate(now)
+                    }
                     if let Some(r) = &mut self.runes {
                         // SimC targets the enemy for the Trueshot cast, before its self aura.
                         r.offer(true);
@@ -1709,11 +1745,19 @@ impl Actor for Marks<'_> {
             }
             weapon_attempt |= self.rune_event(rune_tick, now, target, out)?;
         }
+        if self.accessories.is_some() {
+            launched |= self.spends != before.0
+                || self.rapid_ready > before.1
+                || self.volley_ready != before.2
+                || before.3 > self.chakram_until;
+            self.accessory_events(now, w, launched, landed, out)?;
+        }
         if let Some(v) = self.venom.as_mut().filter(|_| weapon_attempt) {
             v.attempt(now)?;
             self.switch_venom(now)?;
         }
         Ok([
+            self.accessories.as_ref().and_then(accessories::State::next),
             self.venom.as_ref().and_then(venom::State::next),
             self.runes.as_ref().and_then(omnium::State::next_event),
             Some(self.ready),
