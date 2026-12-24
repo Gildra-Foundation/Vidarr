@@ -24,6 +24,14 @@ CACHE = Path("tests/marks_mid2_weapons.json")
 REFERENCE = Path("tests/marks_mid2_reference.json")
 N = 16000
 SEED = 315000000
+TIER = ("head", "shoulders", "chest", "hands", "legs")
+STREAM = {0: 0, 2: 4000000, 5: 6000000}
+
+
+def tier_items(cache, pieces):
+    if pieces not in STREAM:
+        raise ValueError("Unsupported control")
+    return {slot: cache["rest"][slot]["item"] for slot in TIER[:pieces]}
 
 
 def native(sim, gear, n, seed):
@@ -139,14 +147,21 @@ def totals(cache, bow):
     ]
 
 
-def sample(sim, cache, index, n, seed):
+def sample(sim, cache, index, n, seed, pieces=0):
     bow = cache["bows"][index]
     values = totals(cache, bow)
+    tier = tier_items(cache, pieces)
     gear = [
         "main_hand=" + bow["item"],
+        *[f"{slot}={value}" for slot, value in tier.items()],
         *[f"gear_{key}={value}" for key, value in zip(FIELDS, values, strict=True)],
     ]
     p = native(sim, gear, n, seed)
+    if any(
+        p["gear"][slot]["set_id"] != 2059 or p["gear"][slot]["encoded_item"] != item
+        for slot, item in tier.items()
+    ):
+        raise ValueError("Unexpected tier item")
     if weapon(p["gear"]["main_hand"]) != bow:
         raise ValueError("Stale bow")
     d = p["collected_data"]["dps"]
@@ -178,6 +193,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("sim")
     parser.add_argument("--extract")
+    parser.add_argument("--pieces", type=int, choices=STREAM, default=0)
     args = parser.parse_args()
     if args.extract:
         result = extract(args.sim, args.extract)
@@ -186,7 +202,15 @@ if __name__ == "__main__":
         with ThreadPoolExecutor(4) as pool:
             result = list(
                 pool.map(
-                    lambda i: sample(args.sim, cache, i, N, SEED + i), range(len(BOWS))
+                    lambda i: sample(
+                        args.sim,
+                        cache,
+                        i,
+                        N,
+                        SEED + STREAM[args.pieces] + i,
+                        args.pieces,
+                    ),
+                    range(len(BOWS)),
                 )
             )
     print(json.dumps(result, indent=2, allow_nan=False))
