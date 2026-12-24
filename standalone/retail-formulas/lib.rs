@@ -1,5 +1,6 @@
 //! Level-90 effect primitives. Activation, event timing and stacking belong to the caller.
 pub mod apl;
+pub mod loadout;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Op {
     Mastery,
@@ -100,6 +101,7 @@ pub struct Talent {
     pub tree: u8,
     pub entry: u32,
     pub choice: bool,
+    pub tiered: bool,
     pub node: u32,
     pub spell: u32,
     pub name: &'static str,
@@ -110,6 +112,7 @@ pub struct Talent {
     pub overrides: &'static [(u16, &'static [f64])],
 }
 pub struct Spec {
+    pub nodes: &'static [&'static [u32]],
     pub id: u16,
     pub name: &'static str,
     pub mastery: u32,
@@ -222,14 +225,17 @@ pub struct Selected {
     rank: u8,
 }
 impl Selected {
+    pub fn rank(&self) -> u8 {
+        self.rank
+    }
     pub fn talent(&self) -> &'static Talent {
         self.talent
     }
     pub fn effects(&self) -> impl Iterator<Item = Bound> + '_ {
         let t = self.talent;
         spell(t.spell)
-            .expect("validated talent spell")
-            .effects()
+            .into_iter()
+            .flat_map(Spell::effects)
             .map(move |mut bound| {
                 if let Some((_, values)) =
                     t.overrides.iter().find(|(i, _)| *i == bound.effect.index)
@@ -240,16 +246,22 @@ impl Selected {
             })
     }
 }
+/// Tree selectors are metadata and have no spell effects.
+pub fn talent(entry: u32) -> Option<&'static Talent> {
+    [TALENTS, SELECTORS].into_iter().find_map(|table| {
+        table
+            .binary_search_by_key(&entry, |x| x.entry)
+            .ok()
+            .map(|i| &table[i])
+    })
+}
 /// Check local constraints only. Paths and point budgets are not validated.
 pub fn select(id: u16, entries: &[(u32, u8)]) -> Result<Vec<Selected>, Error> {
     let spec = spec(id).ok_or(Error::Spec)?;
     let mut result: Vec<Selected> = vec![];
     let mut hero = None;
     for &(entry, rank) in entries {
-        let i = TALENTS
-            .binary_search_by_key(&entry, |x| x.entry)
-            .map_err(|_| Error::Entry)?;
-        let t = &TALENTS[i];
+        let t = talent(entry).ok_or(Error::Entry)?;
         if !t.specs.contains(&id) {
             return Err(Error::Spec);
         }

@@ -225,13 +225,34 @@ def emit(out):
     for t in sorted(talents, key=lambda t: t["entry"]):
         if not t["spell"]:
             continue
-        row = f'Talent{{tree:{t["tree"]},entry:{t["entry"]},choice:{str(t["kind"]==2).lower()},node:{t["node"]},spell:{t["spell"]},name:{quoted(t["name"])},specs:&{t["specs"]},granted:&{t["granted"]},hero:{t["hero"]},ranks:{t["ranks"]},overrides:&['
+        row = f'Talent{{tree:{t["tree"]},entry:{t["entry"]},choice:{str(t["kind"]==2).lower()},tiered:{str(t["kind"]==1).lower()},node:{t["node"]},spell:{t["spell"]},name:{quoted(t["name"])},specs:&{t["specs"]},granted:&{t["granted"]},hero:{t["hero"]},ranks:{t["ranks"]},overrides:&['
         for idx, c in t["curves"].items():
             if len(c["values"]) != t["ranks"]:
                 raise ValueError(t)
             row += f'({idx},&{c["values"]}),'
         line(row + "]},")
-    line("];\npub static SPECS: &[Spec] = &[")
+    line("];")
+    line("pub static SELECTORS: &[Talent] = &[")
+    for t in sorted(talents, key=lambda t: t["entry"]):
+        if t["tree"] == 4:
+            line(
+                f'Talent{{tree:4,entry:{t["entry"]},choice:true,tiered:false,node:{t["node"]},spell:0,name:"",specs:&{t["specs"]},granted:&[],hero:{t["hero"]},ranks:1,overrides:&[]}},'
+            )
+    line("];")
+    # SimC generates nodes for the entire class, ordered by node ID.
+    # Within each node the DBC order decides which choice index to use.
+    nodes = {}
+    for t in talents:
+        if t["tree"] == 6:
+            continue  # global Omnium nodes have their own import field
+        (cls,) = {manifest["specs"][str(i)][0] for i in t["specs"]}
+        nodes.setdefault(cls, {}).setdefault(t["node"], []).append(t["entry"])
+    for cls, tree in sorted(nodes.items()):
+        line(f"static NODES_{cls}: &[&[u32]] = &[")
+        for _, entries in sorted(tree.items()):
+            line(f"&{entries},")
+        line("];")
+    line("pub static SPECS: &[Spec] = &[")
     for spec, (cls, name) in manifest["specs"].items():
         spec = int(spec)
         ids = sorted(
@@ -249,7 +270,7 @@ def emit(out):
             b["spell"] for b in book if b["source"] == "mastery" and b["spec"] == spec
         ]
         line(
-            f"Spec{{mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes},grants:&{grants}}},"
+            f"Spec{{nodes:NODES_{cls},mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes},grants:&{grants}}},"
         )
     line("];")
 
