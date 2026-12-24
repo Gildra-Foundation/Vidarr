@@ -1288,17 +1288,24 @@ impl Actor for Marks<'_> {
             stacks.advance(now)?;
         }
         let rune_tick = if let Some(r) = &mut self.runes {
+            if self.casting.is_some_and(|(t, _)| t == now)
+                || self.channel.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+                || self.storm.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+            {
+                r.offer(true);
+            }
             if self
                 .residuals
                 .as_ref()
                 .and_then(finish::Residuals::next_event)
                 == Some(now)
-                || self.casting.is_some_and(|(t, _)| t == now)
-                || self.channel.as_ref().and_then(PulseTrain::next_tick) == Some(now)
-                || self.storm.as_ref().and_then(PulseTrain::next_tick) == Some(now)
-                || self.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
             {
-                r.offer(true);
+                r.periodic();
+                weapon_attempt |= self.venom.is_some()
+                    && self.residuals.as_ref().is_some_and(|d| d.applies_at(now));
+            }
+            if self.dot.as_ref().and_then(|d| d.next_tick()) == Some(now) {
+                r.periodic();
             }
             r.clock.advance(now)
         } else {
@@ -1649,11 +1656,10 @@ impl Actor for Marks<'_> {
             {
                 r.offer(true);
             }
-            weapon_attempt |= r.attempt.is_some();
-            self.rune_event(rune_tick, now, target, out)?;
+            weapon_attempt |= self.rune_event(rune_tick, now, target, out)?;
         }
-        if weapon_attempt && self.venom.is_some() {
-            self.venom.as_mut().unwrap().attempt(now)?;
+        if let Some(v) = self.venom.as_mut().filter(|_| weapon_attempt) {
+            v.attempt(now)?;
             self.switch_venom(now)?;
         }
         Ok([

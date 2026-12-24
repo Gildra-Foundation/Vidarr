@@ -319,6 +319,12 @@ pub(super) struct Residuals {
     armaments: Option<Periodic>,
 }
 impl Residuals {
+    pub fn applies_at(&self, now: Ms) -> bool {
+        [&self.bleed, &self.armaments]
+            .into_iter()
+            .flatten()
+            .any(|dot| dot.queue.next_event() == Some(now))
+    }
     pub fn next_event(&self) -> Option<Ms> {
         let a = self.bleed.as_ref().and_then(Periodic::next_event);
         let b = self.armaments.as_ref().and_then(Periodic::next_event);

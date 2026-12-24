@@ -98,17 +98,25 @@ impl Factors {
 }
 pub(super) struct State {
     pub clock: Rune,
-    pub(super) attempt: Option<bool>,
+    attempt: Option<bool>,
+    pub weapon_attempt: bool,
 }
 impl State {
     pub fn new(seed: u64, trial: u64) -> Self {
         Self {
             clock: Rune::new(seed, trial),
             attempt: None,
+            weapon_attempt: false,
         }
     }
     pub fn offer(&mut self, enemy: bool) {
+        self.weapon_attempt = true;
         self.attempt.get_or_insert(enemy);
+    }
+    // Periodic damage rolls Omnium. Venomcursed only sees the aura
+    // application and any action caused by a successful rune proc.
+    pub fn periodic(&mut self) {
+        self.attempt.get_or_insert(true);
     }
     pub fn next_event(&self) -> Option<Ms> {
         let t = self.clock.next();
@@ -127,9 +135,9 @@ impl Marks<'_> {
         now: Ms,
         target: Unit,
         out: &mut Output<'_, S>,
-    ) -> Result<(), Error> {
+    ) -> Result<bool, Error> {
         let Some(r) = &mut self.runes else {
-            return Ok(());
+            return Ok(false);
         };
         let factor = if self.plan.batch {
             1.
@@ -148,11 +156,13 @@ impl Marks<'_> {
         if tick {
             emit(DOT, MID2.tick * factor)?;
         }
+        let mut eligible = std::mem::take(&mut r.weapon_attempt);
         if let Some(enemy) = r.attempt.take() {
             if r.clock.attempt(now, enemy)? {
                 emit(FIRE, MID2.fire * factor)?;
+                eligible = true;
             }
         }
-        Ok(())
+        Ok(eligible)
     }
 }
