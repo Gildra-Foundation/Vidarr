@@ -11,13 +11,22 @@ from retail_search.quality import finalist_losses
 
 PROFILE = "MID2"
 APPROACH = __name__ == "__main__" and "--approach" in sys.argv
-OUTPUT = Path("approach_MID2_ties.json" if APPROACH else "gems_MID2_ties.json")
+PACK = __name__ == "__main__" and "--pack" in sys.argv
+if PACK and APPROACH:
+    raise ValueError("Unsupported movement in pack probe")
+OUTPUT = Path(
+    "pack5_MID2_ties.json"
+    if PACK
+    else "approach_MID2_ties.json" if APPROACH else "gems_MID2_ties.json"
+)
 N = 20000
-SEED = 39000000 if APPROACH else 28000000
+SEED = 64000000 if PACK else 39000000 if APPROACH else 28000000
 
 
 def finalists():
-    grids = [json.loads(g.path(PROFILE, m, APPROACH).read_text()) for m in g.MODES]
+    grids = [
+        json.loads(g.path(PROFILE, m, APPROACH, PACK).read_text()) for m in g.MODES
+    ]
     if any(list(map(tuple, d["rows"])) != g.rows(PROFILE) for d in grids):
         raise ValueError("Grid")
     return sorted(set().union(*(d["final"]["remaining"] for d in grids)))
@@ -28,7 +37,12 @@ def sample(i):
     gem, *hands = grid[i]
     batch = g.PROFILES[PROFILE]
     return batch.sample(
-        batch.ROWS.index(tuple(hands)), N, SEED + i, gem=gem, approach=APPROACH
+        batch.ROWS.index(tuple(hands)),
+        N,
+        SEED + i,
+        gem=gem,
+        approach=APPROACH,
+        targets=5 if PACK else 1,
     )
 
 
@@ -50,7 +64,7 @@ def report(data):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] != "--approach":
+    if len(sys.argv) > 1 and sys.argv[1] not in ("--approach", "--pack"):
         keys = finalists()
         if len(keys) < 2:
             raise ValueError("No tie")
