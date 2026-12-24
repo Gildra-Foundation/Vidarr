@@ -1,5 +1,5 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
-//! No pet, equipment procs or queue latency.
+//! Supports level-344 Venomcursed Critical Strike. No pet or queue latency.
 pub mod batch;
 mod chakram;
 mod class;

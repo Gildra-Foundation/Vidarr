@@ -1,4 +1,4 @@
-//! Venomcursed Critical Strike on the level-344 Caustic Repose Greatbow.
+//! Venomcursed Critical Strike from level-344 equipment.
 //! A trial borrows prepared plans. Switching ratings never allocates a plan.
 use super::*;
 use crate::{enchants::Proc, MID2};
@@ -60,7 +60,7 @@ impl Plan {
         Self::venomcursed_344(agility, weapon_sum, ratings, yards, build, race, 1)
     }
     /// Count distinct level-344 sources with driver 1307906. They share
-    /// one proc clock and one buff, including when both are equipped.
+    /// one proc clock and one buff, including the scaled necklace contribution.
     pub fn venomcursed_344(
         agility: u32,
         weapon_sum: u32,
@@ -68,13 +68,9 @@ impl Plan {
         yards: f64,
         build: Sentinel,
         race: Race,
-        sources: u8,
+        sources: impl Into<crate::mid2::VenomSources>,
     ) -> Result<Self, Error> {
-        let (up, down) = match sources {
-            1 => (MID2.leg_up, MID2.leg_down),
-            2 => (MID2.double_up, MID2.double_down),
-            _ => return Err(Error::Unsupported),
-        };
+        let (up, down) = sources.into().ratings()?;
         if !build.runes || build.critical {
             return Err(Error::Unsupported);
         }
