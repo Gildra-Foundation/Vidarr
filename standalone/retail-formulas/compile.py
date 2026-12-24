@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from rating_data import emit_ratings
 from stock_compile import emit_items
+from caster_data import emit_cloth
 from specialization_data import emit_roster
 
 ROOT = Path(__file__).parent / "data"
@@ -223,6 +224,7 @@ def emit(out):
         print(s, file=out)
 
     emit_items(ROOT / "stock_items.tsv", manifest, line)
+    emit_cloth(ROOT, manifest, line)
     emit_roster(ROOT, manifest, book, spells, talents, line)
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
     mid2 = json.loads((ROOT / "mid2_effects.json").read_text())

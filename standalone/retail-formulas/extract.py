@@ -7,6 +7,7 @@ import re
 import sys
 
 from units import annotate
+from caster_data import cloth
 from rating_data import write_ratings
 from source import (
     BUILD,
@@ -247,6 +248,7 @@ if __name__ == "__main__":
     dbc = Path(root) / "engine/dbc/generated"
     write(generate(dbc, fetch(sim, dbc)), Path("data"))
     write_ratings(dbc, Path("data"))
+    Path("data/cloth.json").write_text(json.dumps(cloth(sim), indent=2) + "\n")
     Path("data/voidclaw.json").write_text(json.dumps(voidclaw(sim), indent=2) + "\n")
     Path("data/arcanoweave.json").write_text(
         json.dumps(arcanoweave(sim), indent=2) + "\n"
