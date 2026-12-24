@@ -1,0 +1,1615 @@
+{
+  "spec": 251,
+  "profile": "MID2_Death_Knight_Frost.simc",
+  "sha256": "e4b1548df5fe2a13aaa6be8bcfa12694870f360e612655db373e8f047e566e1a",
+  "market_sha256": "ddf507a629cfd48a3c2089b2a5c4f8b4c8e4eff74f817962af889d6e7f7d2ddb",
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "workers": 6,
+  "rows": [
+    {
+      "purchases": {},
+      "gem": 0,
+      "cost": 0,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100000,
+        "dps": 237510.3178408774,
+        "se": 1116.8654041722657
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500000,
+        "dps": 238762.38864093498,
+        "se": 302.09022118481664
+      }
+    },
+    {
+      "purchases": {
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 55000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100001,
+        "dps": 218842.4728088672,
+        "se": 890.2349954794582
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500001,
+        "dps": 219149.94055264787,
+        "se": 268.3500859750222
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 30000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100002,
+        "dps": 259984.579809459,
+        "se": 1129.0788311043439
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500002,
+        "dps": 260958.96898934047,
+        "se": 316.26941013430405
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100003,
+        "dps": 238845.81969923404,
+        "se": 1134.8036842202287
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500003,
+        "dps": 238318.05748761093,
+        "se": 271.95525392691076
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 45000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100004,
+        "dps": 245092.93897292684,
+        "se": 1114.5153720160422
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500004,
+        "dps": 245389.18038966786,
+        "se": 296.95489867908736
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 305,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100005,
+        "dps": 225471.22809153527,
+        "se": 1053.1501628032688
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500005,
+        "dps": 226342.030473484,
+        "se": 268.6233186633138
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 30000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100006,
+        "dps": 263294.0468274658,
+        "se": 1227.8245470082095
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500006,
+        "dps": 265731.2259235472,
+        "se": 316.9555413936902
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100007,
+        "dps": 241696.46518670965,
+        "se": 980.5182246157797
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500007,
+        "dps": 241133.17969361471,
+        "se": 266.7149361227133
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 75000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100008,
+        "dps": 272521.92631169816,
+        "se": 1062.5693171738844
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500008,
+        "dps": 272045.0175604575,
+        "se": 301.08582031989187
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 45000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100009,
+        "dps": 251315.8196761317,
+        "se": 1071.497342553704
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500009,
+        "dps": 250267.7081085312,
+        "se": 292.0108598841815
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 305,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100010,
+        "dps": 229339.2015662954,
+        "se": 922.206544313775
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500010,
+        "dps": 229347.1726890228,
+        "se": 264.3098225950535
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 75000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100011,
+        "dps": 273326.9637637052,
+        "se": 1260.1382295767987
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500011,
+        "dps": 272368.4360829558,
+        "se": 311.4309604482072
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303
+      },
+      "gem": 0,
+      "cost": 35000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100012,
+        "dps": 244823.5309251785,
+        "se": 1259.4002820963092
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500012,
+        "dps": 247502.56060089418,
+        "se": 312.3475519069662
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303
+      },
+      "gem": 240900,
+      "cost": 40000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100013,
+        "dps": 248516.13158139764,
+        "se": 1072.0154551276164
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500013,
+        "dps": 248424.90180616188,
+        "se": 318.38303768328575
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 90000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100014,
+        "dps": 225937.99660506484,
+        "se": 1058.2223178781194
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500014,
+        "dps": 224805.0148797905,
+        "se": 281.7464559706363
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 240900,
+      "cost": 95000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100015,
+        "dps": 227042.37122719188,
+        "se": 1027.7836303038805
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500015,
+        "dps": 225902.038502396,
+        "se": 271.524407641671
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 65000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100016,
+        "dps": 270707.30798685644,
+        "se": 1169.9734233057616
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500016,
+        "dps": 269335.90979709063,
+        "se": 319.98512987823875
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 240900,
+      "cost": 70000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100017,
+        "dps": 271563.7704683857,
+        "se": 1216.576605330475
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500017,
+        "dps": 270381.5914883413,
+        "se": 332.61732143537637
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 120000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100018,
+        "dps": 244868.07513706296,
+        "se": 1075.9520984321828
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500018,
+        "dps": 244697.91630155992,
+        "se": 271.4951959844852
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 80000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100019,
+        "dps": 254011.16106243117,
+        "se": 1212.5633066160547
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500019,
+        "dps": 253658.65566819938,
+        "se": 305.88097270467625
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 240900,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100020,
+        "dps": 255444.34211706772,
+        "se": 1008.7235661936796
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500020,
+        "dps": 254468.6660969598,
+        "se": 304.43121660421184
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 65000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100021,
+        "dps": 272839.1420252207,
+        "se": 1191.8593220583268
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500021,
+        "dps": 273495.5491972588,
+        "se": 323.9573575207609
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 240900,
+      "cost": 70000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100022,
+        "dps": 275354.5214553352,
+        "se": 1352.8953510265853
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500022,
+        "dps": 274336.96848676045,
+        "se": 310.9060419014337
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 120000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100023,
+        "dps": 247951.76361752473,
+        "se": 1062.0924621833083
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500023,
+        "dps": 247924.1761706659,
+        "se": 272.9242384724788
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100024,
+        "dps": 279521.73710143927,
+        "se": 1247.7591543047852
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500024,
+        "dps": 281111.0937390924,
+        "se": 317.85131033104994
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 240900,
+      "cost": 115000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100025,
+        "dps": 280838.33897432144,
+        "se": 1118.619243323755
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500025,
+        "dps": 281015.91697284684,
+        "se": 313.5521531842224
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 80000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100026,
+        "dps": 258227.22061112235,
+        "se": 1234.479707575154
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500026,
+        "dps": 258114.65575938602,
+        "se": 303.89792993861226
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 240900,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100027,
+        "dps": 259827.19128086529,
+        "se": 1133.004873151775
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500027,
+        "dps": 259251.65494314086,
+        "se": 299.8339540934227
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100028,
+        "dps": 281793.32628741406,
+        "se": 1150.1103264109925
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500028,
+        "dps": 280087.2481861597,
+        "se": 310.6542205087236
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 240900,
+      "cost": 115000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100029,
+        "dps": 281262.2294975961,
+        "se": 1219.9374475828686
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500029,
+        "dps": 281836.39360410365,
+        "se": 309.6077459188222
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302
+      },
+      "gem": 0,
+      "cost": 25000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100030,
+        "dps": 243133.69541485133,
+        "se": 1131.2687490191465
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500030,
+        "dps": 241795.10352904993,
+        "se": 310.3073305520867
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 80000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100031,
+        "dps": 222492.03650558222,
+        "se": 1095.649986582407
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500031,
+        "dps": 221510.1504445832,
+        "se": 269.30448868113206
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 55000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100032,
+        "dps": 263665.8335062466,
+        "se": 1136.4182425295317
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500032,
+        "dps": 263915.44286749687,
+        "se": 319.66374395746834
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_2": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100033,
+        "dps": 241114.59382759908,
+        "se": 1032.9909695903389
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500033,
+        "dps": 241230.75034010614,
+        "se": 272.47833906936023
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 70000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100034,
+        "dps": 246754.31483162404,
+        "se": 1146.2195425319157
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500034,
+        "dps": 247468.64756173056,
+        "se": 299.08146367941174
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 55000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100035,
+        "dps": 266943.01269480755,
+        "se": 1152.6751671552217
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500035,
+        "dps": 268111.3621287229,
+        "se": 320.40474664950943
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100036,
+        "dps": 242944.11473874358,
+        "se": 995.7390385522089
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500036,
+        "dps": 244378.60241013876,
+        "se": 269.4408171845361
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100037,
+        "dps": 274431.56255647447,
+        "se": 1348.2223476491347
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500037,
+        "dps": 274268.3806276715,
+        "se": 308.4751867546598
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 70000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100038,
+        "dps": 252033.5113908261,
+        "se": 1011.5293455490461
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500038,
+        "dps": 252233.8054712292,
+        "se": 311.5005098073539
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100039,
+        "dps": 272858.5462828196,
+        "se": 1208.7700493898246
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500039,
+        "dps": 274616.1036141402,
+        "se": 312.5810922109722
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303
+      },
+      "gem": 0,
+      "cost": 60000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100040,
+        "dps": 249752.10211373004,
+        "se": 1157.4253361367266
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500040,
+        "dps": 249732.73901910143,
+        "se": 313.43417511380096
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303
+      },
+      "gem": 240900,
+      "cost": 65000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100041,
+        "dps": 248311.43118484822,
+        "se": 1168.116993832707
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500041,
+        "dps": 251076.8194598956,
+        "se": 322.15883835240476
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 115000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100042,
+        "dps": 227889.592073713,
+        "se": 968.8866979280572
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500042,
+        "dps": 227692.78231663076,
+        "se": 271.381917394791
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 240900,
+      "cost": 120000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+        "off_hand": "none"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100043,
+        "dps": 229587.53009993827,
+        "se": 1062.9726932421008
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500043,
+        "dps": 228559.7081954398,
+        "se": 273.4333493323143
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 90000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100044,
+        "dps": 271912.35032379115,
+        "se": 1068.1204306379004
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500044,
+        "dps": 272107.8048094144,
+        "se": 322.01806702994116
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 240900,
+      "cost": 95000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100045,
+        "dps": 276151.3705072593,
+        "se": 1283.6734854052393
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500045,
+        "dps": 273194.1104366395,
+        "se": 327.0490657970374
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 105000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100046,
+        "dps": 255718.96080778464,
+        "se": 1078.083919757511
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500046,
+        "dps": 255872.6032316949,
+        "se": 314.19998808368985
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 240900,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100047,
+        "dps": 256592.37520654206,
+        "se": 1134.8279650929403
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500047,
+        "dps": 256555.5964516272,
+        "se": 321.02644672710437
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 90000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100048,
+        "dps": 277420.36836743203,
+        "se": 1280.814050958093
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500048,
+        "dps": 276014.22635371395,
+        "se": 325.6716059988174
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 240900,
+      "cost": 95000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100049,
+        "dps": 278403.9261312741,
+        "se": 1064.0001781754875
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500049,
+        "dps": 278142.83787314803,
+        "se": 335.23363594599357
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 105000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100050,
+        "dps": 264121.56892934215,
+        "se": 1198.9271956851617
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500050,
+        "dps": 260792.28194156662,
+        "se": 321.9473120105325
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 240900,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 590100051,
+        "dps": 259329.7490482477,
+        "se": 1320.5378074355854
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 591500051,
+        "dps": 261836.5293620328,
+        "se": 315.5575087566715
+      }
+    }
+  ],
+  "loadout": {
+    "FEET": {
+      "id": 249381,
+      "name": "greaves_of_the_unformed",
+      "inventory_type": 8,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335"
+    },
+    "WAIST": {
+      "id": 249380,
+      "name": "hatetied_waistchain",
+      "inventory_type": 6,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "hatetied_waistchain,id=249380,bonus_id=12806/13335"
+    },
+    "TRINKET_1": {
+      "id": 249343,
+      "name": "gaze_of_the_alnseer",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335"
+    },
+    "TRINKET_2": {
+      "id": 249342,
+      "name": "heart_of_ancient_hunger",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+    },
+    "MAIN_HAND": {
+      "id": 268209,
+      "name": "amanmuso_warlords_vengeance",
+      "inventory_type": 21,
+      "item_class": 2,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "amanmuso_warlords_vengeance,id=268209,bonus_id=13335/13848,enchant_id=3368,content_tuning=883"
+    },
+    "OFF_HAND": {
+      "id": 268202,
+      "name": "jaw_of_the_shackled_goddess",
+      "inventory_type": 13,
+      "item_class": 2,
+      "item_subclass": 7,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "jaw_of_the_shackled_goddess,id=268202,bonus_id=13847/13848,enchant_id=3847"
+    }
+  },
+  "screen_seconds": 14.719794500619173,
+  "catalog": {
+    "268213": {
+      "id": 268213,
+      "name": "mazeroa_warlords_fury",
+      "inventory_type": 17,
+      "item_class": 2,
+      "item_subclass": 1,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+      "set_id": 2070,
+      "gildra_no_item_effects": false
+    },
+    "270175": {
+      "id": 270175,
+      "name": "voracious_heart_of_ulatek",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": false
+    },
+    "270173": {
+      "id": 270173,
+      "name": "zuljins_guillotine_technique",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+      "set_id": 2070,
+      "gildra_no_item_effects": false
+    },
+    "268259": {
+      "id": 268259,
+      "name": "girdle_of_toxic_regret",
+      "inventory_type": 6,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        7,
+        0,
+        0
+      ],
+      "encoded_item": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "268260": {
+      "id": 268260,
+      "name": "scaled_fiends_warboots",
+      "inventory_type": 8,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    }
+  },
+  "max_child_rss_kib": 136112,
+  "reference_seconds": 117.67104939278215
+}

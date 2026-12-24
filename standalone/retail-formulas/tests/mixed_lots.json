@@ -1,0 +1,14 @@
+{
+  "budgetCopper": 120000,
+  "auctions": [
+    {"id": 301, "item": {"id": 268213, "bonus_lists": [13335, 13848]}, "quantity": 1, "buyout": 55000},
+    {"id": 302, "item": {"id": 268260, "bonus_lists": [12854, 13335]}, "quantity": 1, "buyout": 25000},
+    {"id": 303, "item": {"id": 268259, "bonus_lists": [13335, 13750, 13848]}, "quantity": 1, "buyout": 35000},
+    {"id": 304, "item": {"id": 270175, "bonus_lists": [13335, 13848]}, "quantity": 1, "buyout": 30000},
+    {"id": 305, "item": {"id": 270173, "bonus_lists": [13335, 13848]}, "quantity": 1, "buyout": 45000},
+    {"id": 306, "item": {"id": 268260, "bonus_lists": [12854, 13335]}, "quantity": 1, "buyout": 28000},
+    {"id": 307, "item": {"id": 268213, "bonus_lists": [13335, 13848]}, "quantity": 1, "buyout": 125000},
+    {"id": 308, "item": {"id": 270175}, "quantity": 1, "bid": 5000}
+  ],
+  "regional": {"auctions": [{"id": 401, "item": {"id": 240900}, "quantity": 1, "unit_price": 5000}]}
+}

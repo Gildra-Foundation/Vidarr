@@ -1,0 +1,1621 @@
+{
+  "spec": 71,
+  "profile": "MID2_Warrior_Arms.simc",
+  "sha256": "847080503d43467467dc6102416f61397f9f2a9cbb2160da614b636a7e088afc",
+  "market_sha256": "ddf507a629cfd48a3c2089b2a5c4f8b4c8e4eff74f817962af889d6e7f7d2ddb",
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "workers": 6,
+  "rows": [
+    {
+      "purchases": {},
+      "gem": 0,
+      "cost": 0,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100000,
+        "dps": 199346.72088671898,
+        "se": 1010.8394591515195
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500000,
+        "dps": 198290.5895481111,
+        "se": 264.9357453373562
+      }
+    },
+    {
+      "purchases": {
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 55000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100001,
+        "dps": 223526.4821790845,
+        "se": 1204.0967617488116
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500001,
+        "dps": 224393.4194922926,
+        "se": 284.73709683171774
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 30000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100002,
+        "dps": 206615.37005176407,
+        "se": 1100.06823541159
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500002,
+        "dps": 207583.08497250153,
+        "se": 267.7669987144613
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100003,
+        "dps": 235194.0652455819,
+        "se": 1041.9847136664798
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500003,
+        "dps": 233768.42957593102,
+        "se": 298.1458992298189
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 45000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100004,
+        "dps": 205636.14885889195,
+        "se": 931.4861783250132
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500004,
+        "dps": 206450.06863041274,
+        "se": 271.35854650107
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_2": 305,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100005,
+        "dps": 232491.26298796723,
+        "se": 1158.6058365408433
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500005,
+        "dps": 233124.58288360835,
+        "se": 301.77679541686456
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 30000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100006,
+        "dps": 208099.83867987368,
+        "se": 1024.220077805374
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500006,
+        "dps": 209436.10520787523,
+        "se": 275.9517667368296
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100007,
+        "dps": 235708.50637026076,
+        "se": 1127.3187127774481
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500007,
+        "dps": 235504.09496211563,
+        "se": 287.81228426481846
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 75000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100008,
+        "dps": 218105.01167939033,
+        "se": 1106.2143198023464
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500008,
+        "dps": 217470.85509015011,
+        "se": 261.21341681824964
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 45000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100009,
+        "dps": 209323.9860706744,
+        "se": 892.7176573015317
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500009,
+        "dps": 207766.68302907303,
+        "se": 270.11485430970555
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 305,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100010,
+        "dps": 232575.57461428083,
+        "se": 1225.8778522337952
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500010,
+        "dps": 235680.07787695603,
+        "se": 288.23195461059885
+      }
+    },
+    {
+      "purchases": {
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 75000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100011,
+        "dps": 216329.89734274882,
+        "se": 1045.7347167239368
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500011,
+        "dps": 217207.53257883686,
+        "se": 269.4880380582689
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303
+      },
+      "gem": 0,
+      "cost": 35000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100012,
+        "dps": 203941.7428903984,
+        "se": 1014.4622368696982
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500012,
+        "dps": 203662.4789416713,
+        "se": 266.53494985839654
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303
+      },
+      "gem": 240900,
+      "cost": 40000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100013,
+        "dps": 204997.78169331088,
+        "se": 1188.1763297704983
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500013,
+        "dps": 205214.37220034504,
+        "se": 271.71859595393744
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 90000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100014,
+        "dps": 232449.21233490238,
+        "se": 1114.7378490317446
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500014,
+        "dps": 230108.5806874565,
+        "se": 290.70033115423047
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 240900,
+      "cost": 95000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100015,
+        "dps": 229876.6895026496,
+        "se": 1136.9282663556419
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500015,
+        "dps": 231378.82209745108,
+        "se": 293.38326897975276
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 65000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100016,
+        "dps": 213917.3988158418,
+        "se": 1164.5934681590925
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500016,
+        "dps": 212810.57387806947,
+        "se": 269.6203446627959
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 240900,
+      "cost": 70000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100017,
+        "dps": 214435.77744792282,
+        "se": 1135.591433372089
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500017,
+        "dps": 214181.26015431067,
+        "se": 274.4840999485666
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 120000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100018,
+        "dps": 240365.78608070634,
+        "se": 1112.0983898549057
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500018,
+        "dps": 239674.27977504928,
+        "se": 306.18867306739224
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 80000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100019,
+        "dps": 210847.96296595305,
+        "se": 1119.4123938846406
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500019,
+        "dps": 211671.58121330698,
+        "se": 275.26435256155685
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 240900,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100020,
+        "dps": 213328.88748144833,
+        "se": 877.4216317988246
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500020,
+        "dps": 212207.55081868052,
+        "se": 266.70003046759416
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 65000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100021,
+        "dps": 214494.4257522356,
+        "se": 1202.8196834443584
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500021,
+        "dps": 214939.82832382663,
+        "se": 269.5112490721064
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 240900,
+      "cost": 70000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100022,
+        "dps": 214884.52845467083,
+        "se": 1024.5459941265397
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500022,
+        "dps": 216019.64851080423,
+        "se": 266.97098246905006
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 120000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100023,
+        "dps": 240109.87376058675,
+        "se": 1110.0661086370878
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500023,
+        "dps": 241352.33560656835,
+        "se": 296.37816097053013
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100024,
+        "dps": 222954.41532262243,
+        "se": 1101.1841845792176
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500024,
+        "dps": 223264.8460422737,
+        "se": 272.29531938752876
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 240900,
+      "cost": 115000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100025,
+        "dps": 223654.32036772082,
+        "se": 1149.1737571132896
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500025,
+        "dps": 223786.21555359106,
+        "se": 285.3591234376252
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 80000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100026,
+        "dps": 214135.85029554114,
+        "se": 1007.5383940742097
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500026,
+        "dps": 213677.60245823042,
+        "se": 261.563969822933
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 240900,
+      "cost": 85000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100027,
+        "dps": 213271.45684931776,
+        "se": 970.3163270660466
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500027,
+        "dps": 215000.52428072985,
+        "se": 268.6033421449305
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100028,
+        "dps": 221366.26717213658,
+        "se": 1076.745759644307
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500028,
+        "dps": 223199.27017184635,
+        "se": 278.44541720696367
+      }
+    },
+    {
+      "purchases": {
+        "WAIST": 303,
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 240900,
+      "cost": 115000,
+      "gear": {
+        "feet": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100029,
+        "dps": 224948.65897090096,
+        "se": 1085.837249398832
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500029,
+        "dps": 224423.14040875935,
+        "se": 276.15726704907513
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302
+      },
+      "gem": 0,
+      "cost": 25000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100030,
+        "dps": 201914.52773635578,
+        "se": 1075.2996596029354
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500030,
+        "dps": 202198.0067752552,
+        "se": 269.38847811881624
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 80000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100031,
+        "dps": 227576.45539060413,
+        "se": 1168.1825852456595
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500031,
+        "dps": 228711.78110543586,
+        "se": 294.15001093467487
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 55000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100032,
+        "dps": 210826.31207707108,
+        "se": 1069.0295139969046
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500032,
+        "dps": 212123.0801374448,
+        "se": 281.6285254633345
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_2": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100033,
+        "dps": 238359.58185472188,
+        "se": 1110.7972291506298
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500033,
+        "dps": 237654.322334119,
+        "se": 298.7344340042593
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 70000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100034,
+        "dps": 210750.11741428927,
+        "se": 1102.6405313263524
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500034,
+        "dps": 210260.3353159393,
+        "se": 278.0665858165278
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 55000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100035,
+        "dps": 215039.2927860913,
+        "se": 1113.8482968955323
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500035,
+        "dps": 213334.78500182222,
+        "se": 271.13222389863546
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 304,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100036,
+        "dps": 240055.67931692666,
+        "se": 1144.6160847056242
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500036,
+        "dps": 239945.78272473105,
+        "se": 303.3089556878319
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 304,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100037,
+        "dps": 221205.6797691387,
+        "se": 1093.9596642345668
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500037,
+        "dps": 221353.57437827738,
+        "se": 276.2794808633813
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 70000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100038,
+        "dps": 212561.5006733425,
+        "se": 1066.9904310371157
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500038,
+        "dps": 211894.4149473574,
+        "se": 272.46716733879356
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "TRINKET_1": 305,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 100000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "hatetied_waistchain,id=249380,bonus_id=12806/13335",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100039,
+        "dps": 222614.77916708626,
+        "se": 913.0932389605356
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500039,
+        "dps": 221013.9521466176,
+        "se": 276.3382938203373
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303
+      },
+      "gem": 0,
+      "cost": 60000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100040,
+        "dps": 207266.91616476077,
+        "se": 977.5692575485313
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500040,
+        "dps": 207970.53896987202,
+        "se": 276.06036236816414
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303
+      },
+      "gem": 240900,
+      "cost": 65000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100041,
+        "dps": 209943.0946603479,
+        "se": 979.0277295838612
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500041,
+        "dps": 208986.19387020843,
+        "se": 276.7484612123119
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 0,
+      "cost": 115000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100042,
+        "dps": 235873.72109036468,
+        "se": 1099.242866984279
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500042,
+        "dps": 234522.58712218594,
+        "se": 305.54475321038643
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "MAIN_HAND": 301
+      },
+      "gem": 240900,
+      "cost": 120000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100043,
+        "dps": 234716.31392089196,
+        "se": 1133.66679439801
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500043,
+        "dps": 235576.60653173566,
+        "se": 307.61518189216093
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 0,
+      "cost": 90000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100044,
+        "dps": 217802.49395544984,
+        "se": 1151.0933754384075
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500044,
+        "dps": 218079.99452997537,
+        "se": 284.7205579679157
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 304
+      },
+      "gem": 240900,
+      "cost": 95000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100045,
+        "dps": 218761.27966117722,
+        "se": 1131.073403389988
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500045,
+        "dps": 218683.3826246029,
+        "se": 288.3393443215789
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 0,
+      "cost": 105000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100046,
+        "dps": 217217.6861860308,
+        "se": 1101.1957371803771
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500046,
+        "dps": 215766.53868815445,
+        "se": 281.46192489381025
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_2": 305
+      },
+      "gem": 240900,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335",
+        "trinket2": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100047,
+        "dps": 215117.541899575,
+        "se": 1127.8491160080316
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500047,
+        "dps": 216318.4217591799,
+        "se": 281.9869193393829
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 0,
+      "cost": 90000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100048,
+        "dps": 219871.0528014268,
+        "se": 962.7829014924802
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500048,
+        "dps": 219341.14600589793,
+        "se": 274.970429431961
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 304
+      },
+      "gem": 240900,
+      "cost": 95000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100049,
+        "dps": 219291.85275118507,
+        "se": 1151.699840889413
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500049,
+        "dps": 220345.16159984533,
+        "se": 271.81725618164944
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 0,
+      "cost": 105000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100050,
+        "dps": 219249.1836175191,
+        "se": 1088.6573501612022
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500050,
+        "dps": 218241.87973730278,
+        "se": 275.5164039294694
+      }
+    },
+    {
+      "purchases": {
+        "FEET": 302,
+        "WAIST": 303,
+        "TRINKET_1": 305
+      },
+      "gem": 240900,
+      "cost": 110000,
+      "gear": {
+        "feet": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+        "waist": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900",
+        "trinket1": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+        "trinket2": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335",
+        "main_hand": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+      },
+      "screen": {
+        "n": 100,
+        "seed": 580100051,
+        "dps": 219962.35838066644,
+        "se": 984.896801242896
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 581500051,
+        "dps": 218499.36183442097,
+        "se": 283.5809641595573
+      }
+    }
+  ],
+  "loadout": {
+    "FEET": {
+      "id": 249381,
+      "name": "greaves_of_the_unformed",
+      "inventory_type": 8,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "greaves_of_the_unformed,id=249381,bonus_id=12806/13335"
+    },
+    "WAIST": {
+      "id": 249380,
+      "name": "hatetied_waistchain",
+      "inventory_type": 6,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "hatetied_waistchain,id=249380,bonus_id=12806/13335"
+    },
+    "TRINKET_1": {
+      "id": 249343,
+      "name": "gaze_of_the_alnseer",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "gaze_of_the_alnseer,id=249343,bonus_id=12806/13335"
+    },
+    "TRINKET_2": {
+      "id": 249342,
+      "name": "heart_of_ancient_hunger",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "heart_of_ancient_hunger,id=249342,bonus_id=12806/13335"
+    },
+    "MAIN_HAND": {
+      "id": 249277,
+      "name": "bellamys_final_judgement",
+      "inventory_type": 17,
+      "item_class": 2,
+      "item_subclass": 5,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 289,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "bellamys_final_judgement,id=249277,bonus_id=12806/13335,enchant_id=8041"
+    }
+  },
+  "screen_seconds": 6.1598041439428926,
+  "catalog": {
+    "268213": {
+      "id": 268213,
+      "name": "mazeroa_warlords_fury",
+      "inventory_type": 17,
+      "item_class": 2,
+      "item_subclass": 1,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848",
+      "set_id": 2070,
+      "gildra_no_item_effects": false
+    },
+    "270175": {
+      "id": 270175,
+      "name": "voracious_heart_of_ulatek",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": false
+    },
+    "270173": {
+      "id": 270173,
+      "name": "zuljins_guillotine_technique",
+      "inventory_type": 12,
+      "item_class": 4,
+      "item_subclass": 0,
+      "unique_equipped": true,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848",
+      "set_id": 2070,
+      "gildra_no_item_effects": false
+    },
+    "268259": {
+      "id": 268259,
+      "name": "girdle_of_toxic_regret",
+      "inventory_type": 6,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        7,
+        0,
+        0
+      ],
+      "encoded_item": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "268260": {
+      "id": 268260,
+      "name": "scaled_fiends_warboots",
+      "inventory_type": 8,
+      "item_class": 4,
+      "item_subclass": 4,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    }
+  },
+  "max_child_rss_kib": 136112,
+  "reference_seconds": 74.99456085730344
+}
