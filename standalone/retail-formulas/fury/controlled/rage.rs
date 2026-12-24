@@ -174,6 +174,7 @@ impl BlowPlan {
 pub struct RagePlan {
     charge: Option<opening::Charge>,
     slayer_control: bool,
+    focus: bool,
     execute: Option<execute::Plan>,
     odyn: Option<odyn::Plan>,
     storm: Option<storm::Plan>,
@@ -223,7 +224,7 @@ impl RagePlan {
                 112259 | 112255 | 112276 | 112245 | 112216 | 112268 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
-                | 112275 | 112267
+                | 112275 | 112267 | 112272 | 136449
                     if slayer =>
                 {
                     ()
@@ -289,6 +290,7 @@ impl RagePlan {
             priority: priority()?,
             charge: None,
             slayer_control: false,
+            focus: build.entry(112272).is_some(),
             execute: None,
             odyn: None,
             storm: None,
@@ -364,7 +366,7 @@ impl RagePlan {
         }
         plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
-        if [136076, 112275, 112267]
+        if [136076, 112275, 112267, 136449]
             .iter()
             .any(|&id| build.entry(id).is_some())
         {
@@ -447,6 +449,7 @@ impl RagePlan {
             speed: speed::State::new(self.speed.as_ref()),
             euphoria_ms: 0,
             frenzy_ms: 0,
+            surge_ms: 0,
             slayer: slayer::State::default(),
             blows: [0; 2],
             unhinged: [0; 2],
@@ -473,6 +476,7 @@ pub struct Fighter<'a> {
     storm: storm::State,
     speed: speed::State,
     pub frenzy_ms: Ms,
+    pub surge_ms: Ms,
     pub euphoria_ms: Ms,
     slayer: slayer::State,
     pub rage: f64,
@@ -582,6 +586,9 @@ impl Actor for Fighter<'_> {
         if self.speed.next() == now {
             self.update_speed(now)?;
         }
+        if p.focus && self.swings.contains(&now) && self.rotation.states.len() > 1 {
+            observe_expiry(&mut self.rotation, &mut self.rng);
+        }
         let active = self.rotation.enraged(now);
         let mut emit = |spell, amount| {
             out.emit(Event {
@@ -594,15 +601,26 @@ impl Actor for Fighter<'_> {
         };
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
-                self.swings[i] += if self.speed.index != 0 {
+                self.swings[i] += if self.speed.surge_active {
+                    p.speed.as_ref().unwrap().clocks[self.speed.index].accelerated[i]
+                } else if self.speed.index != 0 {
                     p.speed.as_ref().unwrap().clocks[self.speed.index].swings[i]
                 } else {
                     h.interval
                 };
                 // A single white attack table has mutually exclusive crit and miss.
-                if !self.rng.roll(0.19) {
-                    let crit = (p.common.crit / 0.81).min(1.);
-                    emit(0, h.damage * (1. + crit) * (1. + active * p.mastery))?;
+                let guaranteed = p.focus && active > 0.;
+                if guaranteed || !self.rng.roll(0.19) {
+                    let crit = (p.common.crit / if guaranteed { 1. } else { 0.81 }).min(1.);
+                    let factor = if self.speed.surge_active {
+                        p.speed.as_ref().unwrap().surge.as_ref().unwrap().damage
+                    } else {
+                        1.
+                    };
+                    emit(
+                        0,
+                        h.damage * factor * (1. + crit) * (1. + active * p.mastery),
+                    )?;
                     let bonus = if now < self.rotation.reck_until {
                         p.swing_bonus
                     } else {
@@ -928,6 +946,10 @@ impl Actor for Fighter<'_> {
                 }
                 if refund {
                     self.rotation.rb.refund(1);
+                    if let Some(surge) = p.speed.as_ref().and_then(|s| s.surge.as_ref()) {
+                        self.speed.surge_end = now + surge.duration;
+                        self.update_speed(now)?;
+                    }
                 }
                 if base != up {
                     for (end, mass) in &mut self.rotation.states {
@@ -1028,6 +1050,9 @@ impl Actor for Fighter<'_> {
         }
         if self.speed.euphoria_end != Ms::MAX {
             self.euphoria_ms += until - now;
+        }
+        if self.speed.surge_active {
+            self.surge_ms += until - now;
         }
         self.execute.finish(now, until);
         self.opportunity.finish(now, until);

@@ -10,13 +10,20 @@ use retail_combat::{
 pub(super) struct Clock {
     multiplier: f64,
     pub swings: [Ms; 2],
+    pub accelerated: [Ms; 2],
     pub gcd: Ms,
     bt: Ms,
     rb: Ms,
     pub execute: execute::Clock,
 }
+pub(super) struct Surge {
+    pub duration: Ms,
+    pub damage: f64,
+    speed: f64,
+}
 pub(super) struct Plan {
     pub duration: Option<Ms>,
+    pub surge: Option<Surge>,
     pub frenzy: Option<StackRule>,
     enrage_offset: usize,
     euphoria_offset: usize,
@@ -31,6 +38,11 @@ impl Plan {
     ) -> Result<Self, crate::Error> {
         let has = |id| build.entry(id).is_some();
         let duration = has(136076).then(|| super::super::duration(1270731));
+        let surge = has(136449).then(|| Surge {
+            duration: super::super::duration(1265560),
+            damage: 1. + super::super::super::raw(1265560, 2) / 100.,
+            speed: 1. + super::super::super::raw(1265560, 1) / 100.,
+        });
         let cap = if has(112275) {
             spell(335082)
                 .and_then(|s| s.max_stacks)
@@ -68,6 +80,10 @@ impl Plan {
                     let interval = |ms: Ms| (ms as f64 / rate) as Ms;
                     clocks.push(Clock {
                         multiplier: rate.recip(),
+                        accelerated: weapons.map(|w| {
+                            (w.speed_ms as f64 / (rate * surge.as_ref().map_or(1., |s| s.speed)))
+                                as Ms
+                        }),
                         swings: weapons.map(|w| interval(w.speed_ms)),
                         gcd: interval(bt.gcd_ms.unwrap()).max(750),
                         bt: interval(bt.cooldown_ms.unwrap()),
@@ -79,6 +95,7 @@ impl Plan {
         }
         Ok(Self {
             duration,
+            surge,
             frenzy,
             enrage_offset,
             euphoria_offset,
@@ -91,6 +108,8 @@ pub(super) struct State {
     pub index: usize,
     pub enrage_end: Ms,
     pub euphoria_end: Ms,
+    pub surge_end: Ms,
+    pub surge_active: bool,
 }
 impl State {
     pub fn new(plan: Option<&Plan>) -> Self {
@@ -99,15 +118,20 @@ impl State {
             index: 0,
             enrage_end: Ms::MAX,
             euphoria_end: Ms::MAX,
+            surge_end: Ms::MAX,
+            surge_active: false,
         }
     }
     pub fn next(&self) -> Ms {
-        self.enrage_end.min(self.euphoria_end).min(
-            self.frenzy
-                .as_ref()
-                .and_then(TimedStacks::next_event)
-                .unwrap_or(Ms::MAX),
-        )
+        self.enrage_end
+            .min(self.euphoria_end)
+            .min(self.surge_end)
+            .min(
+                self.frenzy
+                    .as_ref()
+                    .and_then(TimedStacks::next_event)
+                    .unwrap_or(Ms::MAX),
+            )
     }
 }
 fn swing_at(delta: Change, now: Ms, due: Ms) -> Result<Ms, Error> {
@@ -160,21 +184,37 @@ impl Fighter<'_> {
         let index = count
             + plan.enrage_offset * usize::from(state.enrage_end != Ms::MAX)
             + plan.euphoria_offset * usize::from(state.euphoria_end != Ms::MAX);
-        if index == state.index {
+        if state.surge_end <= now {
+            state.surge_end = Ms::MAX;
+        }
+        let surge = state.surge_end != Ms::MAX;
+        if index == state.index && surge == state.surge_active {
             return Ok(());
         }
         let clock = &plan.clocks[index];
         let old = plan.clocks[state.index].multiplier;
+        let attack_rate = |active| {
+            if active {
+                plan.surge.as_ref().unwrap().speed
+            } else {
+                1.
+            }
+        };
+        let swings = Change::new(
+            old / attack_rate(state.surge_active),
+            clock.multiplier / attack_rate(surge),
+        )?;
+        for swing in &mut self.swings {
+            *swing = swing_at(swings, now, *swing)?;
+        }
         state.index = index;
+        state.surge_active = surge;
         if old == clock.multiplier {
             return Ok(());
         }
         let delta = Change::new(old, clock.multiplier)?;
         if let Some(storm) = &p.storm {
             self.storm.haste(storm, clock.multiplier)?;
-        }
-        for swing in &mut self.swings {
-            *swing = swing_at(delta, now, *swing)?;
         }
         let r = &mut self.rotation;
         r.bt = delta.cooldown(now, r.bt)?;
