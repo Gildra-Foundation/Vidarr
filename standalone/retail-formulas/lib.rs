@@ -357,6 +357,7 @@ fn starter_index_agrees_with_eligible_rows_in_all_specs() {
 }
 
 pub mod critical;
+pub mod enchants;
 pub mod fury;
 
 /// Compile one modifier for a group only if every attack has the same value.

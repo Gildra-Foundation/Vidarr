@@ -211,6 +211,25 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    weapons = json.loads((ROOT / "weapon_ratings.json").read_text())
+    if (weapons["revision"], weapons["level"]) != (
+        manifest["revision"],
+        manifest["level"],
+    ):
+        raise ValueError("Mismatched enchant data")
+    line("pub const WEAPON_RATINGS:&[enchants::RatingProc]=&[")
+    for e in weapons["effects"]:
+        if (
+            e["stat"] not in ("Haste", "Mastery")
+            or min(e["rate"], e["duration"], e["rating"]) <= 0
+        ):
+            raise ValueError(e)
+        line(
+            "enchants::RatingProc{{id:{id},trigger:{proc},buff:{buff},stat:enchants::Stat::{stat},rate:{rate},duration:{duration},rating:{rating}}},".format(
+                **e
+            )
+        )
+    line("];")
     crit = json.loads((ROOT / "critical_damage.json").read_text())
     if (
         crit["revision"] != manifest["revision"]

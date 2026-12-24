@@ -1,0 +1,47 @@
+{
+  "revision": "18428cd",
+  "level": 90,
+  "multiplier": 1.518390657,
+  "effects": [
+    {
+      "id": 7982,
+      "driver": 1236727,
+      "proc": 1241723,
+      "buff": 1241762,
+      "stat": "Haste",
+      "rate": 3.0,
+      "duration": 15000,
+      "rating": 100.71924042780874
+    },
+    {
+      "id": 7983,
+      "driver": 1236728,
+      "proc": 1241723,
+      "buff": 1241762,
+      "stat": "Haste",
+      "rate": 3.0,
+      "duration": 15000,
+      "rating": 125.89889489971858
+    },
+    {
+      "id": 8040,
+      "driver": 1236712,
+      "proc": 1241729,
+      "buff": 1241759,
+      "stat": "Mastery",
+      "rate": 3.0,
+      "duration": 15000,
+      "rating": 100.71924042780874
+    },
+    {
+      "id": 8041,
+      "driver": 1236721,
+      "proc": 1241729,
+      "buff": 1241759,
+      "stat": "Mastery",
+      "rate": 3.0,
+      "duration": 15000,
+      "rating": 125.89889489971858
+    }
+  ]
+}

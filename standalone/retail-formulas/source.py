@@ -241,3 +241,61 @@ def critical_damage(sim, dbc):
     return dict(
         revision=REVISION, dwarf=dict(spell=59224, percent=percent(59224)), rings=rows
     )
+
+
+def weapon_ratings(sim, dbc):
+    # spelleffect_data_t::average(player) applies the level-90 trinket
+    # multiplier to secondary rating (-7) after spell_query's scaled value.
+    text = (dbc / "sc_scale_data.inc").read_text()
+    block = (
+        text.split("__combat_ratings_mult_by_ilvl", 1)[1]
+        .split("// Trinket Multiplier", 1)[1]
+        .split("}", 1)[0]
+        .split("{", 1)[1]
+    )
+    mult = float(re.sub(r"//[^\n]*", "", block).replace(",", " ").split()[LEVEL - 1])
+    effects = []
+    for line in (dbc / "spell_item_enchantment.inc").read_text().splitlines():
+        if not any(
+            f'"Enchant Weapon - {label} ' in line
+            for label in ("Arcane Mastery", "Berserker's Rage")
+        ):
+            continue
+        row = re.match(
+            r"\s*\{\s*(\d+),.*?\{\s*3,\s*0,\s*0\s*\},\s*\{[^}]+\},\s*\{\s*(\d+),", line
+        )
+        if not row:
+            raise ValueError("Unexpected enchant layout")
+        key, driver = map(int, row.groups())
+        raw = item_spell(sim, driver, LEVEL)
+        if (
+            "Secondary Rating (-7)" not in raw
+            or "Scales with Casting Item's Level" in raw
+        ):
+            raise ValueError(driver)
+        value, proc = re.search(
+            r"Scaled Value: ([\d.]+) .*Trigger Spell: (\d+)", raw
+        ).groups()
+        trigger = item_spell(sim, int(proc), LEVEL)
+        if "Yellow Melee" not in trigger or "Periodic" in trigger:
+            raise ValueError(proc)
+        rate = float(re.search(r"Real PPM\s+: ([\d.]+)$", trigger, re.M)[1])
+        spell = int(re.search(r"Trigger Spell: (\d+)", trigger)[1])
+        buff = item_spell(sim, spell, LEVEL)
+        duration = int(re.search(r"Duration\s+: (\d+) seconds", buff)[1]) * 1000
+        stat = re.search(r"Rating: (Haste|Mastery) ", buff)[1]
+        effects.append(
+            dict(
+                id=key,
+                driver=driver,
+                proc=int(proc),
+                buff=spell,
+                stat=stat,
+                rate=rate,
+                duration=duration,
+                rating=float(value) * mult,
+            )
+        )
+    if {r["id"] for r in effects} != {7982, 7983, 8040, 8041} or len(effects) != 4:
+        raise ValueError(effects)
+    return dict(revision=REVISION, level=LEVEL, multiplier=mult, effects=effects)

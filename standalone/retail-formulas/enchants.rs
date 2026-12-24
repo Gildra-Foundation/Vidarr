@@ -1,0 +1,113 @@
+//! Rating procs shared by weapon slots. The driver owns one timer even
+//! when both weapons have different ranks of the same enchantment.
+use crate::{Error, WEAPON_RATINGS};
+use retail_combat::{rppm::RealPpm, trials::Stream, Ms};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Stat {
+    Mastery,
+    Haste,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct RatingProc {
+    pub id: u32,
+    pub trigger: u32,
+    pub buff: u32,
+    pub stat: Stat,
+    pub rate: f64,
+    pub duration: Ms,
+    pub rating: f64,
+}
+
+#[derive(Default, Debug, PartialEq)]
+pub struct Pair {
+    pub mastery: Option<RatingProc>,
+    pub haste: Option<RatingProc>,
+}
+impl Pair {
+    pub fn prepare(ids: [Option<u32>; 2]) -> Result<Self, Error> {
+        let mut rules = Self::default();
+        for id in ids.into_iter().flatten() {
+            let rule = WEAPON_RATINGS
+                .iter()
+                .find(|r| r.id == id)
+                .ok_or(Error::Entry)?;
+            let slot = match rule.stat {
+                Stat::Mastery => &mut rules.mastery,
+                Stat::Haste => &mut rules.haste,
+            };
+            if let Some(old) = slot {
+                if (old.trigger, old.buff, old.rate, old.duration)
+                    != (rule.trigger, rule.buff, rule.rate, rule.duration)
+                {
+                    return Err(Error::Entry);
+                }
+                old.rating += rule.rating;
+                old.id = old.id.min(id);
+            } else {
+                *slot = Some(*rule);
+            }
+        }
+        for r in [&mut rules.mastery, &mut rules.haste].into_iter().flatten() {
+            r.rating = r.rating.floor();
+        }
+        Ok(rules)
+    }
+}
+
+pub struct Proc {
+    rng: Stream,
+    timer: RealPpm,
+    pub end: Ms,
+    pub starts: u32,
+    pub refreshes: u32,
+    pub uptime: Ms,
+}
+impl Proc {
+    pub fn new(seed: u64, trial: u64, rule: RatingProc) -> Self {
+        Self {
+            rng: Stream::new(seed ^ 0x454e434800000000 ^ u64::from(rule.trigger), trial),
+            timer: Default::default(),
+            end: 0,
+            starts: 0,
+            refreshes: 0,
+            uptime: 0,
+        }
+    }
+    pub fn attempt(&mut self, rule: RatingProc, now: Ms) -> Result<bool, retail_combat::Error> {
+        if !self
+            .timer
+            .attempt(now, rule.rate, 0, true, |p| self.rng.roll(p))?
+        {
+            return Ok(false);
+        }
+        if now < self.end {
+            self.refreshes += 1;
+        } else {
+            self.starts += 1;
+        }
+        self.end = now + rule.duration;
+        Ok(true)
+    }
+    pub fn account(&mut self, now: Ms, until: Ms) {
+        self.uptime += until.min(self.end).saturating_sub(now);
+    }
+}
+
+#[test]
+fn same_driver_merges_before_rounding() {
+    for high in [7983, 8041] {
+        let amount = |a, b| {
+            let pair = Pair::prepare([a, b]).unwrap();
+            pair.mastery.or(pair.haste).unwrap().rating
+        };
+        assert_eq!(amount(Some(high), None), 125.);
+        assert_eq!(amount(Some(high), Some(high)), 251.);
+        assert_eq!(amount(Some(high - 1), Some(high)), 226.);
+    }
+    assert_eq!(
+        Pair::prepare([Some(7983), Some(8041)]).unwrap(),
+        Pair::prepare([Some(8041), Some(7983)]).unwrap()
+    );
+    assert!(Pair::prepare([None, Some(7967)]).is_err());
+}

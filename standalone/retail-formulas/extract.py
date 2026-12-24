@@ -19,6 +19,7 @@ from source import (
     tier_sets,
     arcanoweave,
     critical_damage,
+    weapon_ratings,
     voidclaw,
 )
 
@@ -248,4 +249,7 @@ if __name__ == "__main__":
     )
     Path("data/critical_damage.json").write_text(
         json.dumps(critical_damage(sim, dbc), indent=2) + "\n"
+    )
+    Path("data/weapon_ratings.json").write_text(
+        json.dumps(weapon_ratings(sim, dbc), indent=2) + "\n"
     )
