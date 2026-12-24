@@ -1,7 +1,7 @@
 //! Human level 90, weapon-only tests/rage.simc, total secondary ratings before racial modifiers.
 use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::fury::controlled::{
-    rage::{RagePlan, Weapon},
+    rage::{RagePlan, SlayerTalents, Weapon},
     CombatStats,
 };
 use std::io::{self, BufRead};
@@ -9,6 +9,7 @@ use std::io::{self, BufRead};
 fn prepare(
     row: &[f64; 12],
     entries: &[(u32, u8)],
+    talents: Option<&SlayerTalents>,
     execute: bool,
     native: bool,
 ) -> Result<RagePlan, retail_formulas::Error> {
@@ -26,6 +27,19 @@ fn prepare(
         ..CombatStats::probe()
     }
     .human_ratings([crit, haste, mastery, vers])?;
+    let weapons = [
+        Weapon {
+            speed_ms: ms as u64,
+            average: mavg,
+        },
+        Weapon {
+            speed_ms: os as u64,
+            average: oavg,
+        },
+    ];
+    if let Some(tree) = talents {
+        return tree.prepare(stats, ap, weapons);
+    }
     let build = if native {
         RagePlan::default_control
     } else if execute {
@@ -33,21 +47,7 @@ fn prepare(
     } else {
         RagePlan::with_talents
     };
-    build(
-        stats,
-        ap,
-        [
-            Weapon {
-                speed_ms: ms as u64,
-                average: mavg,
-            },
-            Weapon {
-                speed_ms: os as u64,
-                average: oavg,
-            },
-        ],
-        entries,
-    )
+    build(stats, ap, weapons, entries)
 }
 fn parse_entry(arg: &str) -> Result<(u32, u8), String> {
     let (key, rank) = arg.split_once(':').unwrap_or((arg, "1"));
@@ -82,6 +82,18 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
+    let talents = if args.next_if(|arg| arg == "--talents").is_some() {
+        assert!(native, "Talent imports require --native and a duration");
+        let text =
+            std::fs::read_to_string(args.next().expect("Expected a talent profile")).unwrap();
+        assert!(
+            args.peek().is_none(),
+            "Cannot mix an imported build with overrides"
+        );
+        Some(SlayerTalents::from_profile(&text).expect("Unsupported Slayer build"))
+    } else {
+        None
+    };
     let execute = args.next_if(|arg| arg == "--execute").is_some();
     let entries: Vec<_> = args
         .map(|arg| parse_entry(&arg))
@@ -108,7 +120,7 @@ fn main() {
         })
         .collect();
     let scores = batch::evaluate(&rows, workers, |row| {
-        let plan = prepare(row, &entries, execute, native)
+        let plan = prepare(row, &entries, talents.as_ref(), execute, native)
             .map_err(|_| retail_combat::Error::Unsupported)?;
         estimate(trials, |trial| fight.dps(&mut plan.start(seed, trial)))
     })

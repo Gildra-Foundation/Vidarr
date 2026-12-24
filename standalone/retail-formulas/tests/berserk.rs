@@ -100,3 +100,37 @@ fn live_export_retains_ranked_nodes() {
         );
     }
 }
+
+#[test]
+fn export_and_explicit_nodes_match_on_identical_trials() {
+    use retail_formulas::fury::controlled::{
+        rage::{SlayerTalents, Weapon},
+        CombatStats,
+    };
+    let talents = SlayerTalents::from_profile(include_str!("berserk.simc")).unwrap();
+    let mut entries = support::bleed_build(7);
+    entries.extend([
+        (112296, 2),
+        (136453, 1),
+        (137004, 1),
+        (137003, 2),
+        (137002, 1),
+    ]);
+    let (fight, short) = support::control(&[63., 150., 0.], &entries, true);
+    let imported = talents
+        .prepare(
+            CombatStats::probe(),
+            868.,
+            [Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            }; 2],
+        )
+        .unwrap();
+    for trial in 0..64 {
+        assert_eq!(
+            fight.dps(&mut short.start(105, trial)).unwrap(),
+            fight.dps(&mut imported.start(105, trial)).unwrap()
+        );
+    }
+}

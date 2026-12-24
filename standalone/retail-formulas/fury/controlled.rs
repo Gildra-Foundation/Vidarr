@@ -116,11 +116,18 @@ pub struct Plan {
     extension: Ms,
 }
 
+// Historical fixtures assume these ranks. Imported trees use only their selected ranks.
+const CONTROL_RANKS: [(u32, u8); 3] = [(112266, 2), (112292, 2), (112299, 2)];
+
 impl Plan {
     pub fn prepare() -> Self {
         Self::from_stats(CombatStats::probe()).unwrap()
     }
     pub fn from_stats(stats: CombatStats) -> Result<Self, crate::Error> {
+        Self::from_talents(stats, &Fury::new(&CONTROL_RANKS)?)
+    }
+
+    fn from_talents(stats: CombatStats, build: &Fury) -> Result<Self, crate::Error> {
         if ![
             stats.crit,
             stats.armor_reduction,
@@ -139,21 +146,25 @@ impl Plan {
         let bt = crate::spell(23881).unwrap().timing;
         let rb = crate::spell(85288).unwrap().timing;
         let hasted = |t: Ms| (t as f64 / (1. + stats.haste)) as Ms;
-        let build = Fury::new(&[(112266, 2), (112292, 2), (112299, 2)]).unwrap();
-        let spite = build
-            .entry(112266)
-            .unwrap()
-            .effects()
-            .find(|e| e.effect.index == 2)
-            .unwrap();
-        let Ok(crate::Value::Number(crate::Op::Multiplier, crit_bonus)) =
-            spite.evaluate(crate::Stats::default())
-        else {
-            unreachable!()
+        let rank = |key| build.entry(key).map_or(0, |t| t.rank());
+        let crit_bonus = if let Some(spite) = build.entry(112266) {
+            crate::shared_modifier(&StrikePlan::IDS, |target| {
+                spite
+                    .effects()
+                    .find_map(|e| e.critical_bonus_factor(target.id))
+            })?
+        } else {
+            1.
         };
         Ok(Self {
             abandon: None,
-            strikes: StrikePlan::prepare(stats.main_ap, stats.off_ap, stats.mastery_points, 2, 2)?,
+            strikes: StrikePlan::prepare(
+                stats.main_ap,
+                stats.off_ap,
+                stats.mastery_points,
+                rank(112266),
+                rank(112299),
+            )?,
             bt_cd: hasted(bt.cooldown_ms.unwrap()),
             rb_capacity: rb.charges.unwrap().count,
             rb_cd: hasted(rb.charges.unwrap().recharge_ms),
@@ -171,8 +182,11 @@ impl Plan {
     }
 
     pub fn reckless_abandon(stats: CombatStats) -> Result<Self, crate::Error> {
+        Self::abandon_for(stats, &Fury::new(&CONTROL_RANKS)?)
+    }
+    fn abandon_for(stats: CombatStats, build: &Fury) -> Result<Self, crate::Error> {
         use crate::spell;
-        let mut plan = Self::from_stats(stats)?;
+        let mut plan = Self::from_talents(stats, build)?;
         let bleed = Bleed::prepare(113344, stats)?;
         plan.abandon = Some(Abandon {
             cooldown: spell(1719).unwrap().timing.cooldown_ms.unwrap(),

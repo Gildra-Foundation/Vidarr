@@ -74,7 +74,9 @@ impl Plan {
             .map_err(|_| crate::Error::Entry)?,
             executioner: StackRule::new(
                 execution.max_stacks.ok_or(crate::Error::Entry)?,
-                super::super::duration(execution.id),
+                // Deadly Focus is applied by the label-based passive parser
+                // (5931, spell 445584), even though the class declares it NYI.
+                super::super::duration(execution.id) + build.raw(136075, 1) as Ms,
             )
             .map_err(|_| crate::Error::Entry)?,
             execution_bonus: execution.effects[0].value / 100.,

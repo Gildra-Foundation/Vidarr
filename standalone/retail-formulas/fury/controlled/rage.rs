@@ -191,6 +191,69 @@ impl BlowPlan {
     }
 }
 
+/// Validated talent input for the stationary Human Slayer rotation. Gear,
+/// encounter and race must still be checked separately by the caller.
+pub struct SlayerTalents(super::Fury);
+
+#[derive(Debug, PartialEq)]
+pub struct Coverage {
+    pub unsupported: Vec<u32>,
+    pub missing: Vec<u32>,
+}
+impl SlayerTalents {
+    // The control always uses stance, both core generators, Rampage,
+    // Recklessness, Reckless Abandon and the Slayer hero tree.
+    const REQUIRED: [u32; 8] = [
+        112182, 112261, 112265, 112277, 112281, 119139, 117411, 123389,
+    ];
+
+    pub fn coverage(build: &crate::loadout::Loadout) -> Coverage {
+        let keys = build
+            .active
+            .iter()
+            .map(|t| t.talent().entry)
+            .collect::<Vec<_>>();
+        let missing = Self::REQUIRED
+            .into_iter()
+            .filter(|k| !keys.contains(k))
+            .collect();
+        let unsupported = keys
+            .into_iter()
+            .filter(|&k| {
+                // Defensive, healing and movement effects have no outgoing
+                // damage on this stationary, incoming-damage-free encounter.
+                let inactive = matches!(k, 114644 | 112263 | 112264 | 117392 | 117410);
+                !inactive
+                    && !Self::REQUIRED.contains(&k)
+                    && !super::CONTROL_RANKS.iter().any(|&(id, _)| id == k)
+                    && !RagePlan::supports_node(k, true)
+            })
+            .collect();
+        Coverage {
+            unsupported,
+            missing,
+        }
+    }
+
+    pub fn from_profile(text: &str) -> Result<Self, crate::Error> {
+        let build = crate::loadout::from_profile(72, text)?;
+        let coverage = Self::coverage(&build);
+        if !coverage.unsupported.is_empty() || !coverage.missing.is_empty() {
+            return Err(crate::Error::Entry);
+        }
+        Ok(Self(super::Fury(build.active)))
+    }
+
+    pub fn prepare(
+        &self,
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+    ) -> Result<RagePlan, crate::Error> {
+        RagePlan::with_opening(stats, ap, weapons, &self.0)
+    }
+}
+
 pub struct RagePlan {
     charge: Option<opening::Charge>,
     slayer_control: bool,
@@ -241,21 +304,26 @@ impl RagePlan {
     }
 
     fn control_build(entries: &[(u32, u8)], slayer: bool) -> Result<super::Fury, crate::Error> {
-        for &(id, _) in entries {
-            match id {
-                112259 | 112255 | 112276 | 112245 | 112216 | 112268 => (),
-                112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
-                | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
-                | 112275 | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296
-                | 136453 | 137004 | 137003 | 137002
-                    if slayer =>
-                {
-                    ()
-                }
-                _ => return Err(crate::Error::Entry),
-            }
+        if entries
+            .iter()
+            .any(|&(id, _)| !Self::supports_node(id, slayer))
+        {
+            return Err(crate::Error::Entry);
         }
-        crate::select_build(72, entries).map(super::Fury)
+        let mut ranks = entries.to_vec();
+        ranks.extend(super::CONTROL_RANKS);
+        crate::select_build(72, &ranks).map(super::Fury)
+    }
+
+    fn supports_node(id: u32, slayer: bool) -> bool {
+        match id {
+            112259 | 112255 | 112276 | 112245 | 112216 | 112268 => true,
+            112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
+            | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076 | 112275
+            | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296 | 136453 | 137004
+            | 137003 | 137002 | 136075 => slayer,
+            _ => false,
+        }
     }
 
     fn from_build(
@@ -272,7 +340,7 @@ impl RagePlan {
         {
             return Err(crate::Error::Stats);
         }
-        let mut common = Plan::reckless_abandon(stats)?;
+        let mut common = Plan::abandon_for(stats, build)?;
         let blows = BlowPlan::prepare(build, &mut common)?;
         common.fresh_meat = build.entry(112268).is_some();
         common.proc_chance = build
@@ -356,11 +424,20 @@ impl RagePlan {
         entries: &[(u32, u8)],
     ) -> Result<Self, crate::Error> {
         let build = Self::control_build(entries, true)?;
-        let mut plan = Self::from_build(stats, ap, weapons, &build)?;
+        Self::with_execute(stats, ap, weapons, &build)
+    }
+
+    fn with_execute(
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        build: &super::Fury,
+    ) -> Result<Self, crate::Error> {
+        let mut plan = Self::from_build(stats, ap, weapons, build)?;
         plan.execute = Some(execute::Plan::prepare(
             stats,
             plan.common.direct_factor,
-            &build,
+            build,
         )?);
         // sc_warrior.cpp:7876 disables effect 1 for Fury. Both effects
         // list Execute. Applying both would double-count the modifier.
@@ -389,9 +466,9 @@ impl RagePlan {
         if build.entry(136735).is_some() {
             plan.odyn = Some(odyn::Plan::prepare(stats, plan.common.direct_factor)?);
         }
-        plan.bleeds = bleeds::Plan::prepare(&build, stats)?;
-        plan.slayer = slayer::Plan::prepare(&build, stats, plan.common.direct_factor)?;
-        plan.storm = storm::Plan::prepare(&build, stats, plan.common.direct_factor)?;
+        plan.bleeds = bleeds::Plan::prepare(build, stats)?;
+        plan.slayer = slayer::Plan::prepare(build, stats, plan.common.direct_factor)?;
+        plan.storm = storm::Plan::prepare(build, stats, plan.common.direct_factor)?;
         if [136076, 112275, 112267, 136449]
             .iter()
             .any(|&id| build.entry(id).is_some())
@@ -399,7 +476,7 @@ impl RagePlan {
             if build.entry(136076).is_some() && plan.storm.is_none() {
                 return Err(crate::Error::Entry);
             }
-            plan.speed = Some(speed::Plan::prepare(stats, weapons, &build)?);
+            plan.speed = Some(speed::Plan::prepare(stats, weapons, build)?);
         }
         plan.slayer_control(true)
     }
@@ -411,7 +488,17 @@ impl RagePlan {
         weapons: [Weapon; 2],
         entries: &[(u32, u8)],
     ) -> Result<Self, crate::Error> {
-        let mut plan = Self::execute_control(stats, ap, weapons, entries)?;
+        let build = Self::control_build(entries, true)?;
+        Self::with_opening(stats, ap, weapons, &build)
+    }
+
+    fn with_opening(
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        build: &super::Fury,
+    ) -> Result<Self, crate::Error> {
+        let mut plan = Self::with_execute(stats, ap, weapons, build)?;
         if plan.slayer.is_none() {
             return Err(crate::Error::Hero);
         }
