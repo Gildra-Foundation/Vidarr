@@ -4,13 +4,25 @@ from concurrent.futures import ThreadPoolExecutor
 from math import isfinite
 from time import perf_counter
 from .final import verify
+from . import paired
 
 
 class Unsupported(Exception):
     """Signal that the entire candidate set needs an external screen."""
 
 
-def search(keys, score, simulate, *, seed, budgets, reference_n, workers, split=False):
+def search(
+    keys,
+    score,
+    simulate,
+    *,
+    seed,
+    budgets,
+    reference_n,
+    workers,
+    split=False,
+    paired_block=None
+):
     start = perf_counter()
     keys = list(keys)
     if not keys or len(set(keys)) != len(keys):
@@ -54,7 +66,14 @@ def search(keys, score, simulate, *, seed, budgets, reference_n, workers, split=
             raise ValueError("Invalid candidate estimate")
     shortlist = sorted(keys, key=lambda k: -scores[k]["dps"])[:5]
     screen_end = perf_counter()
-    final = verify(shortlist, simulate, budgets, seed + len(keys), split=split)
+    if paired_block is None:
+        final = verify(shortlist, simulate, budgets, seed + len(keys), split=split)
+    else:
+        if split:
+            raise ValueError("Cannot split paired blocks")
+        final = paired.verify(
+            shortlist, simulate, budgets, seed + len(keys), paired_block
+        )
     return dict(
         method=method,
         scores=scores,

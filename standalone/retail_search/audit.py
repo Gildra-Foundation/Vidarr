@@ -3,25 +3,37 @@
 from pathlib import Path
 import json
 from .final import _run, Sample
+from . import paired
 
 
-def audit(run, limits, seed, *, split=False):
+def audit(run, limits, seed, *, split=False, paired_block=None):
     if run.get("split", False) is not split:
         raise ValueError("Unexpected split policy")
     batches = [b for r in run["rounds"] for b in r["batches"]]
-    records = {b["seed"]: b for b in batches}
+    if run.get("paired_block") != paired_block or (paired_block is not None and split):
+        raise ValueError("Unexpected pairing policy")
+
+    def index(key, seed):
+        return seed if paired_block is None else (key, seed)
+
+    records = {index(b["key"], b["seed"]): b for b in batches}
     if len(records) != len(batches):
         raise ValueError("Repeated seed")
 
     def lookup(key, n, s):
-        if s not in records:
+        if index(key, s) not in records:
             raise ValueError("Missing seed")
-        sample = records[s]
+        sample = records[index(key, s)]
         if sample["key"] != key:
             raise ValueError("Wrong candidate")
         return sample
 
-    replay = _run(run["shortlist"], lookup, limits, seed, Sample, split=split)
+    if paired_block is None:
+        replay = _run(run["shortlist"], lookup, limits, seed, Sample, split=split)
+    else:
+        replay = paired._run(
+            run["shortlist"], lookup, limits, seed, paired_block, Sample
+        )
     # JSON object keys turn numeric IDs into strings.
     replay = json.loads(json.dumps(replay))
     run = json.loads(json.dumps(run))
