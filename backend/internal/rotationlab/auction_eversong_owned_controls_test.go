@@ -138,7 +138,14 @@ func ownedGemInput(t *testing.T, actor SimulationInput, id int) SimulationInput 
 
 // Use a separate deterministic stream per precision, shared across items.
 // Only this offline experiment overrides the normal confirmation seed.
-func TestEversongSocketStreams(t *testing.T) {
+func TestEversongSocketStreams(t *testing.T) { runSocketStreams(t, false) }
+
+// The only pairwise significant omission in the second confirmation
+// stream. Freeze the original five challengers before this follow-up.
+func TestEversongSocketMiss(t *testing.T) { runSocketStreams(t, true) }
+
+func runSocketStreams(t *testing.T, followup bool) {
+
 	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_EVERSONG_REPLAY")
 	if binary == "" || dir == "" {
 		t.Skip("requires native SimC and prepared Eversong slices")
@@ -147,10 +154,17 @@ func TestEversongSocketStreams(t *testing.T) {
 	_, actor := readEversongInput(t, dir, "neck100-v3")
 	ids, sources := socketPairGems(t, sources)
 	ids = append([]int{0}, ids...)
-	for _, run := range []struct {
-		precision string
-		seed      int
-	}{{auctionFinalistPrecision, 1729012401}, {auctionConfirmPrecision, 1729012402}} {
+	type stream struct {
+		precision  string
+		seed       int
+		iterations int
+	}
+	runs := []stream{{auctionFinalistPrecision, 1729012401, 750}, {auctionConfirmPrecision, 1729012402, 2000}}
+	if followup {
+		ids = []int{240971, 240891, 240893, 240860, 240899, 240862}
+		runs = []stream{{auctionConfirmPrecision, 1729012403, 10000}}
+	}
+	for _, run := range runs {
 		scores := make([]batchMeasurement, len(ids))
 		t.Run(run.precision, func(t *testing.T) {
 			for i, id := range ids {
@@ -172,11 +186,11 @@ func TestEversongSocketStreams(t *testing.T) {
 					}
 					var params []string
 					for _, arg := range args {
-						if !strings.HasPrefix(arg, "seed=") {
+						if !strings.HasPrefix(arg, "seed=") && !strings.HasPrefix(arg, "iterations=") {
 							params = append(params, arg)
 						}
 					}
-					params = append(params, fmt.Sprintf("seed=%d", run.seed))
+					params = append(params, fmt.Sprintf("seed=%d", run.seed), fmt.Sprintf("iterations=%d", run.iterations))
 					ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
 					defer cancel()
 					cmd := exec.CommandContext(ctx, binary, params...)
@@ -194,7 +208,7 @@ func TestEversongSocketStreams(t *testing.T) {
 					if err != nil {
 						t.Fatal(err)
 					}
-					n := e.iterationBudget(input)
+					n := run.iterations
 					result, err := parseSimulationBatchBudgets(input, data, 1, n, n, false)
 					if err != nil {
 						t.Fatal(err)
