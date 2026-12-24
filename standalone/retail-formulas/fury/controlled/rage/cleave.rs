@@ -176,6 +176,7 @@ pub(super) struct State {
     end: Ms,
     remaining: u16,
     debuffs: Vec<(Unit, slayer::Overwhelmed)>,
+    due: Option<Ms>,
     wounds: Vec<(Unit, bleeds::State)>,
     dots: Vec<(Unit, ExtendedTicks)>,
 }
@@ -269,6 +270,9 @@ impl State {
                 self.dots.push((target, dot));
             }
         }
+        if !targets.is_empty() {
+            self.reschedule();
+        }
         Ok(())
     }
     pub fn apply_wound(
@@ -291,12 +295,22 @@ impl State {
                 Wound::Deep => state.execute(now)?,
             }
         }
+        if !targets.is_empty() {
+            self.reschedule();
+        }
         Ok(())
+    }
+    // Encounter::run starts every phase at its boundary. Enemy membership
+    // stays fixed until the next boundary, including between bleed ticks.
+    pub fn enter_phase(&mut self, targets: &[Unit]) {
+        self.debuffs.retain(|(id, _)| targets.contains(id));
+        self.wounds.retain(|(id, _)| targets.contains(id));
+        self.dots.retain(|(id, _)| targets.contains(id));
+        self.reschedule();
     }
     pub fn tick<S: Sink>(
         &mut self,
         now: Ms,
-        targets: &[Unit],
         amount: f64,
         plan: &bleeds::Plan,
         hero: Option<&slayer::Plan>,
@@ -305,8 +319,9 @@ impl State {
         cadence: f64,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
-        self.debuffs.retain(|(id, _)| targets.contains(id));
-        self.wounds.retain(|(id, _)| targets.contains(id));
+        if self.due != Some(now) {
+            return Ok(());
+        }
         for (target, state) in &mut self.wounds {
             if state.next() == now {
                 state.tick(plan, now, active, crit, cadence, &mut |spell, amount| {
@@ -321,7 +336,6 @@ impl State {
             }
         }
         self.wounds.retain(|(_, state)| state.next() != Ms::MAX);
-        self.dots.retain(|(id, _)| targets.contains(id));
         for (target, dot) in &mut self.dots {
             if dot.consume(now)? {
                 out.emit(Event {
@@ -334,15 +348,20 @@ impl State {
             }
         }
         self.dots.retain(|(_, dot)| dot.next_tick().is_some());
+        self.reschedule();
         Ok(())
     }
-    pub fn next(&self) -> Ms {
-        self.dots
+    fn reschedule(&mut self) {
+        self.due = self
+            .dots
             .iter()
             .filter_map(|(_, dot)| dot.next_tick())
             .chain(self.wounds.iter().map(|(_, state)| state.next()))
             .min()
-            .unwrap_or(Ms::MAX)
+            .filter(|&t| t != Ms::MAX);
+    }
+    pub fn next(&self) -> Ms {
+        self.due.unwrap_or(Ms::MAX)
     }
 }
 
@@ -366,4 +385,17 @@ fn refresh_spend_and_expire_whirlwind() {
     s.refill(&r, 1000);
     assert_eq!(s.stacks(20999), 4);
     assert_eq!(s.stacks(21000), 0);
+}
+
+#[test]
+fn phase_change_drops_departed_bleeds_and_preserves_survivors() {
+    let mut state = State::default();
+    let template = ExtendedTicks::new(1000, 4000).unwrap();
+    state.apply(0, &[2], &template).unwrap();
+    state.apply(500, &[3], &template).unwrap();
+    assert_eq!(state.next(), 1000);
+    state.enter_phase(&[1, 3, 4]);
+    assert_eq!(state.next(), 1500);
+    state.enter_phase(&[1, 2]);
+    assert_eq!(state.next(), Ms::MAX);
 }

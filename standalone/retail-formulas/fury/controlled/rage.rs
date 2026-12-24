@@ -1145,9 +1145,11 @@ impl Actor for Fighter<'_> {
             } else {
                 0.
             };
+            if now == w.start {
+                self.cleave.enter_phase(enemies);
+            }
             self.cleave.tick(
                 now,
-                enemies,
                 rec.bleed.amount(active, (base_crit + extra).min(1.)),
                 wounds,
                 p.slayer.as_ref(),
@@ -1547,7 +1549,9 @@ impl Actor for Fighter<'_> {
             if rampage && state.ready > now {
                 state.ready = state.ready.saturating_sub(plan.rampage_reduction).max(now);
             }
-            state.secondary.retain(|unit| enemies.contains(unit));
+            if now == w.start {
+                state.secondary.retain(|unit| enemies.contains(unit));
+            }
             if state.ticks.consume(now)? {
                 eligible = true;
                 let tick =
