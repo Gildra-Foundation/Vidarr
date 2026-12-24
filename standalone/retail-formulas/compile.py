@@ -244,6 +244,14 @@ def emit(out):
             **weapons["hunt"]
         )
     )
+    rite = weapons["rite"]
+    line(
+        "pub const RITE:enchants::RiteRule=enchants::RiteRule{{trigger:{trigger},rate:{rate},duration:{duration},favor:{favor},ranks:[".format(
+            **rite
+        )
+        + ",".join("({id},{value})".format(**r) for r in rite["ranks"])
+        + "]};"
+    )
     line("pub const WEAPON_RATINGS:&[enchants::RatingProc]=&[")
     for e in weapons["effects"]:
         if (

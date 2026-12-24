@@ -153,3 +153,103 @@ impl Hunt {
         (mastery, Proc::for_trigger(seed, trial, crate::HUNT.trigger))
     }
 }
+
+pub struct RiteRule {
+    pub trigger: u32,
+    pub rate: f64,
+    pub duration: Ms,
+    pub favor: f64,
+    pub ranks: [(u32, f64); 2],
+}
+impl RiteRule {
+    pub fn amount(&self, ids: [Option<u32>; 2]) -> Result<Option<f64>, Error> {
+        let mut total = 0.;
+        let mut count = 0;
+        for id in ids.into_iter().flatten() {
+            if let Some((_, value)) = self.ranks.iter().find(|r| r.0 == id) {
+                // spell_query prints 120.999944 for the integral 121 rating.
+                total += value.round();
+                count += 1;
+            }
+        }
+        if count == 0 {
+            return Ok(None);
+        }
+        if count != ids.into_iter().flatten().count() {
+            return Err(Error::Entry);
+        }
+        Ok(Some(total))
+    }
+}
+
+pub struct Rite {
+    clock: Proc,
+    rng: Stream,
+    pub ends: [Ms; 4],
+    pub uptime: [Ms; 4],
+}
+impl Rite {
+    pub fn new(seed: u64, trial: u64) -> Self {
+        Self {
+            clock: Proc::for_trigger(seed, trial, crate::RITE.trigger),
+            rng: Stream::new(seed ^ 0x52495445, trial),
+            ends: [0; 4],
+            uptime: [0; 4],
+        }
+    }
+    fn highest(&self, now: Ms, ratings: [f64; 4], amount: f64) -> usize {
+        // Match secondary_ratings tie order. SimC removes crit before choosing.
+        let rating = |i: usize| {
+            ratings[i]
+                + if i != 0 && self.ends[i] > now {
+                    amount
+                } else {
+                    0.
+                }
+        };
+        (0..3)
+            .rev()
+            .fold(3, |best, i| if rating(i) > rating(best) { i } else { best })
+    }
+    pub fn attempt(
+        &mut self,
+        now: Ms,
+        ratings: [f64; 4],
+        amount: f64,
+    ) -> Result<bool, retail_combat::Error> {
+        let r = &crate::RITE;
+        if !self.clock.trigger(r.rate, r.duration, now)? {
+            return Ok(false);
+        }
+        self.ends[0] = 0;
+        let index = if self.rng.roll(r.favor) {
+            self.highest(now, ratings, amount)
+        } else {
+            usize::from(self.rng.roll(0.5)) * 2 + usize::from(self.rng.roll(0.5))
+        };
+        self.ends[index] = self.clock.end;
+        Ok(index == 1)
+    }
+    pub fn account(&mut self, now: Ms, until: Ms) {
+        for (total, end) in self.uptime.iter_mut().zip(self.ends) {
+            *total += until.min(end).saturating_sub(now);
+        }
+    }
+}
+
+#[test]
+fn rite_favors_current_ratings_after_removing_crit() {
+    let mut r = Rite::new(0, 0);
+    let base = [652., 1015., 838., 139.];
+    assert_eq!(r.highest(1, [0.; 4], 282.), 3);
+    r.ends = [1000, 0, 1000, 0];
+    assert_eq!(r.highest(1, base, 282.), 2);
+    assert_eq!(r.highest(1, base, 141.), 1);
+    assert_eq!(r.highest(1000, base, 282.), 1);
+    assert_eq!(r.highest(1, [950., 1015., 838., 139.], 141.), 1);
+    assert_eq!(
+        crate::RITE.amount([Some(8688), Some(8689)]).unwrap(),
+        Some(262.)
+    );
+    assert!(crate::RITE.amount([Some(8688), Some(8041)]).is_err());
+}

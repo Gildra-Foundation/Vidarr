@@ -304,6 +304,7 @@ def weapon_ratings(sim, dbc):
         multiplier=mult,
         effects=effects,
         hunt=hunt_rating(sim, dbc),
+        rite=rite_rules(sim, dbc, mult),
     )
 
 
@@ -406,3 +407,62 @@ def mid1_trinkets(sim):
     )
     heart = item(249342, 1251822, 1262753)
     return dict(revision=REVISION, gaze=gaze, heart=heart)
+
+
+def rite_rules(sim, dbc, mult):
+    base = dbc.parents[1] / "player"
+    uptime = float(
+        re.search(
+            r"double rite_of_the_hashey_uptime = ([\d.]+);",
+            (base / "player.hpp").read_text(),
+        )[1]
+    )
+    order = re.findall(
+        r"STAT_(\w+)_RATING",
+        re.search(
+            r"secondary_ratings = \{([^}]+)", (base / "unique_gear.hpp").read_text()
+        )[1],
+    )
+    if order != ["VERSATILITY", "MASTERY", "HASTE", "CRIT"] or not 0 <= uptime <= 1:
+        raise ValueError(order)
+    ranks = []
+    for row in (dbc / "spell_item_enchantment.inc").read_text().splitlines():
+        if "\"Rite of the Hash'ey " not in row:
+            continue
+        key, driver = map(
+            int,
+            re.match(
+                r"\s*\{\s*(\d+),.*?\{\s*3,\s*0,\s*0\s*\},\s*\{[^}]+\},\s*\{\s*(\d+),",
+                row,
+            ).groups(),
+        )
+        raw = item_spell(sim, driver, LEVEL)
+        if (
+            "Secondary Rating (-7)" not in raw
+            or "Scales with Casting Item's Level" in raw
+        ):
+            raise ValueError(driver)
+        value = float(
+            re.search(r"Scaled Value: ([\d.]+) .*Trigger Spell: 1297654", raw)[1]
+        )
+        ranks.append(dict(id=key, driver=driver, value=value * mult))
+    if [r["id"] for r in ranks] != [8688, 8689]:
+        raise ValueError(ranks)
+    trigger = item_spell(sim, 1297654, LEVEL)
+    if "Yellow Melee" not in trigger or "Periodic" in trigger:
+        raise ValueError(trigger)
+    rate = float(re.search(r"Real PPM\s+: ([\d.]+)$", trigger, re.M)[1])
+    durations = set()
+    for buff, stat in zip(
+        (1297663, 1297655, 1297664, 1297665),
+        ("Crit", "Haste", "Mastery", "Vers"),
+        strict=True,
+    ):
+        raw = item_spell(sim, buff, LEVEL)
+        if "Rating: " + stat + " " not in raw:
+            raise ValueError(buff)
+        durations.add(int(re.search(r"Duration\s+: (\d+) seconds", raw)[1]) * 1000)
+    (duration,) = durations
+    return dict(
+        trigger=1297654, rate=rate, duration=duration, favor=uptime, ranks=ranks
+    )
