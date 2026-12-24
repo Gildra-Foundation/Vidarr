@@ -37,6 +37,7 @@ impl Critical {
         self.base_bonus + (1. + self.base_bonus) * self.penetrating * (self.chance + buff)
     }
 }
+#[derive(Clone)]
 pub(super) struct Trueshot {
     pub duration: Ms,
     pub cooldown: Ms,
@@ -181,6 +182,7 @@ impl Marks<'_> {
     }
 
     pub(super) fn snapshot(&self, mut shot: Shot) -> Shot {
+        shot.buffed = self.venom.as_ref().is_some_and(|v| v.active);
         if self.ts_end.is_some() {
             shot.spell |= finish::LAUNCH;
         }

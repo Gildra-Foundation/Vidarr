@@ -108,6 +108,9 @@ impl Rune {
     pub(crate) fn stacks(&self) -> usize {
         self.stacks.len()
     }
+    pub(crate) fn next_application(&self) -> Option<Ms> {
+        self.adds.front().copied()
+    }
     pub(crate) fn grants(&self) -> u32 {
         self.applied
     }

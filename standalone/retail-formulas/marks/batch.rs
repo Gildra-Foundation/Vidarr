@@ -108,8 +108,19 @@ pub fn score(
     if count < 2 {
         return Err(Error::TrialCount);
     }
+    // Rating procs change the cast timeline. Run those plans independently
+    // alongside the groups that can safely share a trajectory.
+    enum Job {
+        Shared(Group),
+        Independent(usize, Plan),
+    }
+    let mut jobs = Vec::new();
     let mut groups = BTreeMap::new();
     for (index, mut plan) in plans.into_iter().enumerate() {
+        if plan.venom.is_some() {
+            jobs.push(Job::Independent(index, plan));
+            continue;
+        }
         let rapid = plan.rapid.as_mut().ok_or(Error::Unsupported)?;
         let aimed = plan.aimed.as_mut().ok_or(Error::Unsupported)?;
         let damage = [
@@ -179,8 +190,17 @@ pub fn score(
         });
     }
     let duration = fight.duration() as f64 / 1000.;
-    let groups: Vec<_> = groups.into_values().collect();
-    let scores = batch::evaluate(&groups, workers, |group| {
+    jobs.extend(groups.into_values().map(Job::Shared));
+    let scores = batch::evaluate(&jobs, workers, |job| {
+        let group = match job {
+            Job::Independent(index, plan) => {
+                let estimate = retail_combat::trials::estimate(count, |trial| {
+                    fight.dps(&mut plan.start(7).with_channel_lag(seed, trial))
+                })?;
+                return Ok(vec![(*index, estimate)]);
+            }
+            Job::Shared(group) => group,
+        };
         let mut candidates = group.candidates.clone();
         let mut sink = Apply {
             end: fight.duration(),

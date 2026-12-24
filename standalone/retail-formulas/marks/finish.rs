@@ -483,21 +483,26 @@ impl<'a> Marks<'a> {
         &mut self,
         now: Ms,
         w: &Window<'_>,
+        buffed: bool,
         mut event: Event,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
         if self.ts_end.is_some() {
             event.spell |= IMPACT;
         }
+        let crossing = self.venom.as_ref().filter(|v| v.active != buffed);
+        let launch = crossing.map_or(self.plan, |v| v.at(buffed));
+        let cross = crossing.map(|v| &v.effect.crossing[usize::from(buffed)]);
         if !self.plan.batch {
-            if let Some(r) = &self.plan.runes {
+            if let Some(r) = &launch.runes {
                 event.amount *= r.factor(event.spell);
             }
             if let Some(t) = &self.plan.trueshot {
-                event.amount *= t.crit[state(event.spell)][kind(event.spell)];
+                event.amount *=
+                    cross.map_or(&t.crit, |c| &c.crit)[state(event.spell)][kind(event.spell)];
             }
         }
-        if let Some(p) = &self.plan.finish {
+        if let Some(p) = cross.map(|c| &c.finish).or(self.plan.finish.as_ref()) {
             let expires = self.bullseye.expires;
             self.bullseye.hit(now, w, event.spell, p)?;
             if expires != self.bullseye.expires {

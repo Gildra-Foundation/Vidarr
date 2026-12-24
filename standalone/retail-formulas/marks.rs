@@ -11,6 +11,7 @@ mod omnium;
 mod passives;
 mod storm;
 mod trueshot;
+mod venom;
 mod volley;
 use crate::Lifetime;
 use retail_combat::{
@@ -307,6 +308,7 @@ const STEADY: u32 = 56641;
 struct Shot {
     spell: u32,
     rolls_mark: bool,
+    buffed: bool,
     amount: f64,
     travel: Ms,
     gcd: Ms,
@@ -320,6 +322,7 @@ struct KillShot {
     cooldown: Ms,
 }
 pub struct Plan {
+    venom: Option<Box<venom::Effect>>,
     runes: Option<omnium::Factors>,
     unnatural: Option<class::Unnatural>,
     finish: Option<finish::Finish>,
@@ -453,6 +456,7 @@ impl Plan {
         // Sniper Training only multiplies foreground shots.
         let mut auto = Shot {
             spell: 75,
+            buffed: false,
             rolls_mark: false,
             amount: stats.effective_ap
                 * 0.5
@@ -472,6 +476,7 @@ impl Plan {
             let s = get(id)?;
             Ok(Shot {
                 spell: id,
+                buffed: false,
                 rolls_mark: id == ARCANE,
                 amount: value(id, 1, Op::Damage)?
                     * multiplier
@@ -494,6 +499,7 @@ impl Plan {
         let mut arcane = shot(ARCANE, 1.)?;
         let plain = Shot {
             spell: batch::PLAIN_ARCANE,
+            buffed: false,
             rolls_mark: false,
             ..arcane
         };
@@ -660,6 +666,7 @@ impl Plan {
                 },
                 tick: Shot {
                     spell: tick.id,
+                    buffed: false,
                     rolls_mark: false,
                     amount: value(tick.id, 1, Op::Damage)?
                         * factor
@@ -728,6 +735,7 @@ impl Plan {
             })
             .transpose()?;
         Ok(Self {
+            venom: None,
             build,
             runes: if build.is_some_and(|b| b.runes) {
                 Some(omnium::Factors::new(
@@ -853,6 +861,7 @@ impl Plan {
     }
     pub fn start(&self, source: Unit) -> Marks<'_> {
         Marks {
+            venom: venom::State::new(self, 0, 0),
             plan: self,
             runes: self.runes.as_ref().map(|_| omnium::State::new(0, 0)),
             bullseye: finish::Bullseye::default(),
@@ -915,6 +924,7 @@ impl Plan {
 }
 
 pub struct Marks<'a> {
+    venom: Option<venom::State<'a>>,
     runes: Option<omnium::State>,
     bullseye: finish::Bullseye,
     stars: Option<TimedStacks>,
@@ -994,6 +1004,7 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.venom = venom::State::new(self.plan, seed, trial);
         self.runes = self
             .plan
             .runes
@@ -1238,11 +1249,22 @@ impl Actor for Marks<'_> {
         let p = self.plan;
         self.focus =
             (self.focus + (now - self.updated) as f64 * p.regen / 1000.).min(self.plan.max_focus);
+        if let Some(v) = &mut self.venom {
+            v.clock.account(self.updated, now);
+        }
         self.updated = now;
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
         if let Some(pool) = &mut self.pool {
             pool.advance(now)?;
         }
+        if self
+            .venom
+            .as_ref()
+            .is_some_and(|v| v.active && v.clock.end == now)
+        {
+            self.switch_venom(now)?;
+        }
+        let p = self.plan;
         if self.ts_end == Some(now) {
             self.set_trueshot(now, p.trueshot.as_ref().ok_or(Error::Unavailable)?, false)?;
             if self.queued == Some(Queued::Aimed) {
@@ -1253,6 +1275,15 @@ impl Actor for Marks<'_> {
                     .unwrap_or(now);
             }
         }
+        let mut weapon_attempt = self.venom.is_some()
+            && (self.stars.as_ref().and_then(TimedStacks::next_application) == Some(now)
+                || self.ground.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+                || self.bounces.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+                || self.second_unload == Some(now)
+                || self
+                    .runes
+                    .as_ref()
+                    .is_some_and(|r| r.clock.next_application() == Some(now)));
         if let Some(stacks) = &mut self.stars {
             stacks.advance(now)?;
         }
@@ -1284,6 +1315,7 @@ impl Actor for Marks<'_> {
             self.impact(
                 now,
                 w,
+                tick.buffed,
                 Event {
                     source: self.source,
                     target,
@@ -1300,6 +1332,7 @@ impl Actor for Marks<'_> {
                 self.impact(
                     now,
                     w,
+                    tick.buffed,
                     Event {
                         source: self.source,
                         target,
@@ -1320,6 +1353,7 @@ impl Actor for Marks<'_> {
                 self.impact(
                     now,
                     w,
+                    tick.buffed,
                     Event {
                         source: self.source,
                         target,
@@ -1338,6 +1372,7 @@ impl Actor for Marks<'_> {
                 self.impact(
                     now,
                     w,
+                    tick.buffed,
                     Event {
                         source: self.source,
                         target,
@@ -1389,6 +1424,7 @@ impl Actor for Marks<'_> {
             self.impact(
                 now,
                 w,
+                hit.buffed,
                 Event {
                     source: self.source,
                     target,
@@ -1613,9 +1649,18 @@ impl Actor for Marks<'_> {
             {
                 r.offer(true);
             }
+            weapon_attempt |= r.attempt.is_some();
             self.rune_event(rune_tick, now, target, out)?;
         }
+        if weapon_attempt && self.venom.is_some() {
+            self.venom.as_mut().unwrap().attempt(now)?;
+            self.switch_venom(now)?;
+        }
         Ok([
+            self.venom
+                .as_ref()
+                .filter(|v| v.active)
+                .map(|v| v.clock.end),
             self.runes.as_ref().and_then(omnium::State::next_event),
             Some(self.ready),
             self.ts_end,

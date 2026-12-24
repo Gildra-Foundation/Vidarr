@@ -59,6 +59,7 @@ impl Explosive {
             tick: Shot {
                 spell: ID,
                 rolls_mark: false,
+                buffed: false,
                 amount: base * multiplier,
                 travel: (yards * 1000. / data.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
                 gcd: ((data.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)

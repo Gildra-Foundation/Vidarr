@@ -29,6 +29,7 @@ impl Storm {
                 spell: KEY,
                 amount,
                 rolls_mark: false,
+                buffed: false,
                 travel: 0,
                 gcd: 0,
             },

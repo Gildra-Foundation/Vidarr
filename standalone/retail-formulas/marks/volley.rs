@@ -44,6 +44,7 @@ impl Volley {
             tick: Shot {
                 spell: DAMAGE,
                 rolls_mark: false,
+                buffed: false,
                 amount,
                 travel: 0,
                 gcd: ((data.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)

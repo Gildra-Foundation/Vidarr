@@ -50,6 +50,7 @@ impl Chakram {
                 spell: KEY,
                 amount,
                 rolls_mark: false,
+                buffed: false,
                 travel: (yards * 1000. / cast.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
                 gcd: ((cast.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)
                     .max(750),

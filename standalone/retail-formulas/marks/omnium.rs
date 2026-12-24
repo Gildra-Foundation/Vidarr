@@ -98,7 +98,7 @@ impl Factors {
 }
 pub(super) struct State {
     pub clock: Rune,
-    attempt: Option<bool>,
+    pub(super) attempt: Option<bool>,
 }
 impl State {
     pub fn new(seed: u64, trial: u64) -> Self {
