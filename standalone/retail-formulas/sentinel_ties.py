@@ -15,6 +15,7 @@ SEEDS = {
     "take_aim": 86000000,
     "lock": 100000000,
     "trueshot": 104000000,
+    "tensile": 108000000,
 }
 
 
