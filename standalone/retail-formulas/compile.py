@@ -211,6 +211,16 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    glove = json.loads((ROOT / "voidclaw.json").read_text())
+    if (
+        glove["revision"] != manifest["revision"]
+        or (glove["driver"], glove["spell"]) != (253793, 253797)
+        or not (glove["rate"] > 0 and glove["damage"] > 0)
+    ):
+        raise ValueError(glove)
+    line(
+        f'pub const VOIDCLAW:(u32,u32,f64,f64)=({glove["item"]},{glove["ilevel"]},{glove["rate"]},{float(glove["damage"])});'
+    )
     line("pub static TIER_SETS:&[tier::TierSet]=&[")
     for row in manifest["tier_sets"]:
         bonuses = [row["2"], row["4"]]

@@ -140,3 +140,43 @@ def fetch(sim, dbc):
                     pending.update(map(int, re.findall(r"Trigger Spell: (\d+)", block)))
             print(len(raw), "spells", len(seen) - len(raw) - 1, "missing", flush=True)
     return raw
+
+
+def voidclaw(sim):
+    """Query the casting item's level, not the character's level."""
+
+    def query_spell(key):
+        text = subprocess.check_output(
+            [sim, f"spell_query=spell.id={key}@289"], text=True
+        )
+        if REVISION not in text or BUILD not in text or f"(id={key})" not in text:
+            raise ValueError("Unexpected SimC build or spell")
+        return text
+
+    driver = query_spell(253793)
+    hit = query_spell(253797)
+    if (
+        not all(
+            s in driver
+            for s in (
+                "Trigger Spell: 253797",
+                "White Melee, White Ranged",
+                "Scales with Casting Item's Level",
+            )
+        )
+        or "School Damage (2): shadow" not in hit
+    ):
+        raise ValueError("Voidclaw proc changed")
+    ppm = re.search(r"Real PPM\s+: ([\d.]+) \(Haste multiplier\)", driver)
+    amount = re.search(r"Scaled Value: ([\d.]+) \(coefficient=", hit)
+    if not ppm or not amount:
+        raise ValueError("Unrecognized Voidclaw coefficients")
+    return dict(
+        revision=REVISION,
+        item=151332,
+        ilevel=289,
+        driver=253793,
+        spell=253797,
+        rate=float(ppm[1]),
+        damage=round(float(amount[1])),
+    )
