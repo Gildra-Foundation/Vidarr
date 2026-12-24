@@ -180,3 +180,19 @@ fn live_opening_ticks_and_projectile() {
         assert_eq!(state.next(Ms::MAX), Ms::MAX);
     }
 }
+
+#[test]
+fn demise_uses_rounded_base_then_truncates() {
+    let mut stats = CombatStats::probe();
+    stats.haste = 561. / 4400.;
+    let build = Fury::new(&[(112284, 1), (117417, 1), (117385, 1)]).unwrap();
+    let plan = Plan::prepare(&build, stats, 0.7).unwrap().unwrap();
+    let mut s = State::default();
+    s.cast(&plan, 91657, 3).unwrap();
+    for i in 0..8 {
+        let now = 91657 + i * 506;
+        assert_eq!(s.next(Ms::MAX), now);
+        assert_eq!(s.resolve(&plan, now, 1., &mut |_, _| Ok(())).unwrap(), 5.);
+    }
+    assert!(!s.active());
+}

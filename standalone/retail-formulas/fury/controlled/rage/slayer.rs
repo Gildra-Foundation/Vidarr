@@ -206,3 +206,65 @@ impl State {
         Ok(Some((plan.strike.base, trigger)))
     }
 }
+
+#[test]
+fn mercy_reap_and_onslaught_order() {
+    let build = super::RagePlan::control_build(
+        &[
+            (112301, 1),
+            (117381, 1),
+            (117407, 1),
+            (117385, 1),
+            (117406, 1),
+            (117417, 1),
+        ],
+        true,
+    )
+    .unwrap();
+    let p = Plan::prepare(&build, CombatStats::probe(), 0.7)
+        .unwrap()
+        .unwrap();
+    let mut s = State::default();
+    let mut rng = Stream::new(1, 0);
+    let mut ready = 90000;
+    let mut stacks = p.executioner.start();
+    for time in [15621, 17856, 26294] {
+        stacks.schedule(time).unwrap();
+    }
+    s.executioner = Some(stacks);
+    s.advance(27599).unwrap();
+    let (critical, direct) = s.execute_factors(&p, 0.2);
+    assert!((critical - (1. + 0.29 * 1.09)).abs() < 1e-10);
+    assert_eq!(direct, 1.09);
+    assert_eq!(s.execute_factors(&p, 0.99).0, 2.09);
+    assert_eq!(s.target(&p, 27599), 1.);
+    assert!(s
+        .on_sudden_execute(&p, 27599, &mut ready, &mut rng)
+        .is_some());
+    assert_eq!(ready, 75000);
+    assert_eq!(s.target(&p, 27599), 1.04);
+    assert!(s
+        .on_sudden_execute(&p, 28098, &mut ready, &mut rng)
+        .is_none());
+    assert!(s
+        .on_sudden_execute(&p, 28099, &mut ready, &mut rng)
+        .is_some());
+    assert_eq!(s.target(&p, 48098), 1.05);
+    assert_eq!(s.target(&p, 48099), 1.);
+    assert_eq!(s.extra(88098), 3);
+    assert_eq!(s.extra(88099), 0);
+    s.finish(27599, 92000);
+    assert_eq!(s.imminent_ms, 60500);
+    s.end_storm();
+    assert_eq!(s.extra(88098), 0);
+}
+
+#[test]
+fn demise_needs_sudden_death() {
+    let build = super::RagePlan::control_build(&[(117385, 1), (117406, 1)], true).unwrap();
+    let p = Plan::prepare(&build, CombatStats::probe(), 0.7)
+        .unwrap()
+        .unwrap();
+    assert_eq!(p.threshold, 0);
+    assert!(p.reap.is_none());
+}
