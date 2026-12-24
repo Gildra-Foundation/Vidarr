@@ -42,3 +42,20 @@ pub fn control(row: &[f64], extra: &[(u32, u8)], native: bool) -> (Encounter, Ra
     .unwrap();
     (fight, model)
 }
+
+#[allow(dead_code)]
+pub fn bleed_build(mask: u8) -> Vec<(u32, u8)> {
+    let mut extra: Vec<_> = [
+        136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406, 136074, 123770,
+        117398, 136076, 112245, 112216, 112275, 112267, 112268, 112272, 136449,
+    ]
+    .into_iter()
+    .map(|id| (id, 1))
+    .collect();
+    for (i, id) in [112271, 112270, 136451].into_iter().enumerate() {
+        if mask & (1 << i) != 0 {
+            extra.push((id, 1));
+        }
+    }
+    extra
+}

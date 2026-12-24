@@ -22,18 +22,7 @@ fn bleed_controls() {
         let mut base = None;
         for &line in pair {
             let v: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
-            let mut extra: Vec<_> = [
-                136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406, 136074,
-                123770, 117398, 136076, 112245, 112216, 112275, 112267, 112268, 112272, 136449,
-            ]
-            .into_iter()
-            .map(|id| (id, 1))
-            .collect();
-            for (i, id) in [112271, 112270, 136451].into_iter().enumerate() {
-                if v[10] as u8 & (1 << i) != 0 {
-                    extra.push((id, 1));
-                }
-            }
+            let extra = support::bleed_build(v[10] as u8);
             let (fight, plan) = support::control(&v, &extra, true);
             let mut log = Log::default();
             let mut rage = 0.;
