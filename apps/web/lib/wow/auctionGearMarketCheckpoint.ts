@@ -13,6 +13,7 @@ export type MarketPage = {
   identity: string;
   cursor: MarketCursor;
   partial: Record<string, Checkpoints>;
+  primary: Record<string, AuctionEnhancementStageResult>;
   prices: Record<string,string>;
   best: Row[];
   reasons: string[];
@@ -26,7 +27,7 @@ export type MarketContinuation = {
 
 function identity(context: AuctionGearContext, options: AuctionGearOption[], baseline: GearPlanSimulation) {
   const hash = createHash("sha256");
-  hash.update(JSON.stringify(["market-preview-v1",auctionEnhancementCatalogInfo.revision,context.market.id,
+  hash.update(JSON.stringify(["market-preview-v2",auctionEnhancementCatalogInfo.revision,context.market.id,
     context.profileFingerprint,context.input.selectedSlots,context.input.budgetCopper,context.input.scenario,
     context.input.combatPolicy,context.encounter,context.specId,context.loadout,baseline]));
   // Include input order: effect groups and tie-breaking depend on it. Hash
@@ -66,14 +67,15 @@ export async function openMarketPage(context: AuctionGearContext, options: Aucti
       initial.quotes = await quote(context.character.region,ids,{refresh:true,signal});
     }
     let fresh = ids.every(id=>prices[id] === old.prices[id]);
-    for (const row of old.best) {
+    const primaryRows = Object.values(old.primary).flatMap(stage=>stage.recommendations);
+    for (const row of [...old.best,...primaryRows]) {
       try { assertFreshMarket({sourceUpdatedAt:row.configuration.sourceUpdatedAt ?? ""}); }
       catch { fresh = false; }
     }
     if (fresh) return session(structuredClone(old));
   }
   if (old) continuation.save(undefined);
-  return session({identity:key,cursor:newMarketCursor(),partial:{},prices,best:[],reasons:[],evaluated:0});
+  return session({identity:key,cursor:newMarketCursor(),partial:{},primary:{},prices,best:[],reasons:[],evaluated:0});
 
   function session(page: MarketPage) {
     let nextSave = 0;

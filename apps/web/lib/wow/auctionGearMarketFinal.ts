@@ -93,18 +93,28 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     });
     for (const reason of stage.reasons) reasons.add(reason);
     if (!stage.complete) reasons.add("market_preview_timeout");
-    if (primary) rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
     return stage;
   }
   let stage: AuctionEnhancementStageResult | undefined;
   // Spend unused time from the unchanged equipment preview on additional
   // purchases. Preserve the same combined deadline for these two steps.
   const completed = new Set<string>();
+  // Only keep the current primary seeds. Replaying a completed stage is
+  // safe after the same price and input checks as the supplemental cursor.
+  const primaryStages = session?.page.primary;
+  if (primaryStages) for (const key of Object.keys(primaryStages)) {
+    if (!unique.has(key)) delete primaryStages[key];
+  }
   let spare = 0;
   for (const [key,selected] of unique) {
     const until = Date.now()+9000;
-    stage = await preview(selected,until,true);
-    if (stage.complete) completed.add(key);
+    signal.throwIfAborted();
+    stage = primaryStages?.[key] ?? await preview(selected,until,true);
+    rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
+    if (stage.complete) {
+      completed.add(key);
+      if (primaryStages) primaryStages[key] = stage;
+    }
     if (!selected.length) spare = Math.max(0,until-Date.now());
   }
   if (!stage) throw new Error("search_not_ready");
@@ -155,9 +165,9 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       session?.save(shortlist.best,reasons,true);
     }
     if (cursor.count) {
-      stage.marketProgress = {positions:String(BigInt(cursor.count)-1n),
+      stage = {...stage,marketProgress:{positions:String(BigInt(cursor.count)-1n),
         processed:String(BigInt(cursor.next)-1n-BigInt(cursor.pending.length)),evaluated,
-        pending:cursor.pending.length};
+        pending:cursor.pending.length}};
     }
     const retained = new Map<string, MarketRow>();
     for (const row of [...shortlist.best, ...rows]) {
