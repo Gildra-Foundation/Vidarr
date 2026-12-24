@@ -84,3 +84,21 @@ class BaselineSensitivity(TestCase):
         row["sample"]["seed"] += 1
         with self.assertRaises(ValueError):
             b.compare(row, model, reference)
+
+
+class WorkerParity(TestCase):
+    def test_numeric_keys_and_timing_are_normalized(self):
+        import json
+        from paired_workers import signature
+
+        actual = dict(
+            final=dict(seconds=1, scores={2: 15, 11: 14}), processes=[{"seed": 11}]
+        )
+        stored = json.loads(json.dumps(actual))
+        stored["final"]["seconds"] = 2
+        self.assertEqual(signature(stored), signature(actual))
+        stored["final"]["scores"]["2"] += 1
+        self.assertNotEqual(signature(stored), signature(actual))
+        stored["final"]["scores"]["2"] -= 1
+        stored["processes"][0]["seed"] += 1
+        self.assertNotEqual(signature(stored), signature(actual))
