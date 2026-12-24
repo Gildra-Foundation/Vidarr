@@ -20,6 +20,10 @@ from marks_batch import (
     EXECUTE,
     FINISH,
     BLEEDS,
+    CHAKRAM,
+    WITH_ARMAMENTS,
+    WITH_MOON,
+    WITH_STARS,
     controls,
 )
 from marks_reference import HIT, SPEND
@@ -36,17 +40,7 @@ def trace(sim, build, haste, yards, seconds):
                 f"max_time={seconds}",
                 f"distance={yards}",
                 *(["channel_lag=0"] if build in CHANNELS else []),
-                *(
-                    ["default_aura_delay_stddev=0"]
-                    if build
-                    in (
-                        "stargazer",
-                        "moons_blessing",
-                        "lunar_storm",
-                        "sanctified_armaments",
-                    )
-                    else []
-                ),
+                *(["default_aura_delay_stddev=0"] if build in WITH_STARS else []),
                 "debug=1",
                 f"json2={report}",
             ],
@@ -65,7 +59,7 @@ def trace(sim, build, haste, yards, seconds):
         if not residual:
             raise ValueError("Missing residual ticks")
     armaments = []
-    if build == "sanctified_armaments":
+    if build in WITH_ARMAMENTS:
         armaments = re.findall(
             r"^([0-9.]+) Player 'Marks' Action 'sanctified_armaments' \(1253836\) ticks .*? on Enemy 'Fluffy_Pillow' for ([0-9.]+) arcane damage \(hit\)$",
             log,
@@ -113,14 +107,14 @@ def trace(sim, build, haste, yards, seconds):
             events.append((when, "h" + a))
         for t, a in armaments:
             events.append((int(Decimal(t) * 1000), "u" + a))
-    if build in ("stargazer", "moons_blessing", "lunar_storm", "sanctified_armaments"):
+    if build in WITH_STARS:
         for t, count in re.findall(
             r"^([0-9.]+) Player 'Marks' gains Buff 'stargazer' \(1253750\) \(stacks=(\d+)\)",
             log,
             re.M,
         ):
             events.append((int(Decimal(t) * 1000), "g" + count))
-    if build in ("moons_blessing", "lunar_storm", "sanctified_armaments"):
+    if build in WITH_MOON:
         grants = re.findall(r"^([0-9.]+) \[PROC\] Sentinel's Mark:", log, re.M)
         if len(grants) != sum(
             x["count"] for x in p["procs"] if x["name"] == "Sentinel's Mark"
@@ -148,7 +142,7 @@ def trace(sim, build, haste, yards, seconds):
         if spell == "288613" and float(amount) == 0:
             events.append((int(Decimal(t) * 1000), "ts"))
             continue
-        if spell in ("257044", "212431") and float(amount) == 0:
+        if spell in ("257044", "212431", "1264949") and float(amount) == 0:
             continue
         events.append((int(Decimal(t) * 1000), spell))
     # Aimed Shot completion and instant Arcane Shot may share a timestamp.
@@ -191,6 +185,18 @@ def trace(sim, build, haste, yards, seconds):
             if times.intersection(autos):
                 raise ValueError("Ambiguous auto and channel proc")
             procs -= times
+        if build in CHAKRAM:
+            casts = {
+                int(Decimal(t) * 1000)
+                for t in re.findall(
+                    r"^([0-9.]+) Player 'Marks' performs Action 'moonlight_chakram' \(1264949\)",
+                    log,
+                    re.M,
+                )
+            }
+            if casts.intersection(autos) or not casts.issubset(procs):
+                raise ValueError("Ambiguous Stalk and Strike")
+            procs -= casts
         if not procs.issubset(autos):
             raise ValueError("Proc without auto impact")
         outcomes = ["".join("1" if t in procs else "0" for t in autos)]

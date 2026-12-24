@@ -63,11 +63,15 @@ def sample(args):
         raise ValueError("Unexpected talent string")
     sums = dict.fromkeys(
         SOURCES
-        + (("lunar_storm",) if build in m.STORM or build in m.ARMAMENTS else ())
-        + (("sanctified_armaments",) if build in m.ARMAMENTS else ()),
+        + (("lunar_storm",) if build in m.WITH_STORM else ())
+        + (("sanctified_armaments",) if build in m.WITH_ARMAMENTS else ())
+        + (("moonlight_chakram_damage",) if build in m.CHAKRAM else ()),
         0.0,
     )
     for s in p["stats"]:
+        if s["name"] == "moonlight_chakram":
+            (child,) = s["children"]
+            sums[child["name"]] += child["portion_aps"]["mean"]
         if "portion_aps" in s:
             sums[s["name"].removesuffix("_unload")] += s["portion_aps"]["mean"]
     if abs(sum(sums.values()) - d["mean"]) > 1e-6:
@@ -131,7 +135,13 @@ def cases():
 
 
 if __name__ == "__main__":
-    if "--armaments" in sys.argv:
+    if "--chakram" in sys.argv:
+        rows = [
+            (b, "", r, 304000000 + 100 * i + j)
+            for i, b in enumerate(m.CHAKRAM)
+            for j, r in enumerate(m.RATINGS)
+        ]
+    elif "--armaments" in sys.argv:
         rows = [
             ("sanctified_armaments", "", r, 300000000 + i)
             for i, r in enumerate(m.RATINGS)
@@ -163,9 +173,13 @@ if __name__ == "__main__":
             "n",
             *SOURCES,
             *(
-                ["lunar_storm", "sanctified_armaments"]
-                if "--armaments" in sys.argv
-                else ["lunar_storm"] if "--storm" in sys.argv else []
+                ["lunar_storm", "sanctified_armaments", "moonlight_chakram_damage"]
+                if "--chakram" in sys.argv
+                else (
+                    ["lunar_storm", "sanctified_armaments"]
+                    if "--armaments" in sys.argv
+                    else ["lunar_storm"] if "--storm" in sys.argv else []
+                )
             ),
             "dps",
             "se",

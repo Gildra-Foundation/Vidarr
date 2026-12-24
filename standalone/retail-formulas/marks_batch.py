@@ -105,16 +105,21 @@ STORM = {
 ARMAMENTS = {
     "sanctified_armaments": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAYbDGgNmZbGD"
 }
-FINISH = BASE_FINISH | HERO | STARS | MOON | STORM | ARMAMENTS
+CHAKRAM = {
+    "moonlight_chakram": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAGbbwAsxMbzYA",
+    "radiant_edge": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAzYbDGgNmZbGD",
+}
+WITH_ARMAMENTS = ARMAMENTS | CHAKRAM
+WITH_STORM = STORM | WITH_ARMAMENTS
+WITH_MOON = MOON | WITH_STORM
+WITH_STARS = STARS | WITH_MOON
+FINISH = BASE_FINISH | HERO | WITH_STARS
 BLEEDS = (
     "master",
     "both_procs",
     "mid2_class",
     *HERO,
-    *STARS,
-    *MOON,
-    *STORM,
-    *ARMAMENTS,
+    *WITH_STARS,
 )
 
 VOLUME = {
@@ -211,6 +216,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--chakram": (CHAKRAM, 303000000),
         "--armaments": (ARMAMENTS, 299000000),
         "--storm": (STORM, 295000000),
         "--moon": (MOON, 291000000),
@@ -254,6 +260,14 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in CHAKRAM:
+        extra = "/moonlight_chakram:1" + (
+            "/radiant_edge:1" if build == "radiant_edge" else ""
+        )
+        return [
+            s + extra if s.startswith("hero_talents=") else s
+            for s in profile("sanctified_armaments")
+        ]
     if build in ARMAMENTS:
         return [
             s + "/sanctified_armaments:1" if s.startswith("hero_talents=") else s
@@ -451,7 +465,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
                 for s in p["stats"]
                 if s["name"] == "master_marksman"
             )
-        if build in ARMAMENTS:
+        if build in WITH_ARMAMENTS:
             expected.add("sanctified_armaments")
             expected_ticks.add("sanctified_armaments")
         if set(ticks) != expected_ticks:
@@ -465,8 +479,18 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         for name in ("kill_shot", "kill_shot_unload"):
             expected.add(name)
             shots.setdefault(name, 0)
-    if build in STORM or build in ARMAMENTS:
+    if build in WITH_STORM:
         expected.add("lunar_storm")
+    if build in CHAKRAM:
+        (child,) = [
+            c
+            for s in p["stats"]
+            if s["name"] == "moonlight_chakram"
+            for c in s["children"]
+            if c["id"] == 1266081
+        ]
+        shots["moonlight_chakram_damage"] = child["num_direct_results"]["mean"]
+        expected.add("moonlight_chakram_damage")
     if set(shots) != expected:
         raise ValueError(shots)
     row = (
@@ -490,8 +514,9 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
             if build in FINISH
             else []
         ),
-        *([shots["lunar_storm"]] if build in STORM or build in ARMAMENTS else []),
-        *([shots["sanctified_armaments"]] if build in ARMAMENTS else []),
+        *([shots["lunar_storm"]] if build in WITH_STORM else []),
+        *([shots["sanctified_armaments"]] if build in WITH_ARMAMENTS else []),
+        *([shots["moonlight_chakram_damage"]] if build in CHAKRAM else []),
         d["mean"],
         d["mean_std_dev"],
     )
