@@ -60,7 +60,7 @@ def compile_plan(folder, spec, out):
             visits[key] += 1
             dwell[key] += end - t
             if j + 1 < len(seq):
-                transitions[key][seq[j + 1]] += 1
+                transitions[key][seq[j + 1] * 18 + end // 10000] += 1
             while cursor < len(events) and events[cursor][0] < end:
                 at, pet, name, spell, tick, outcome, value = events[cursor]
                 if at < t:

@@ -1,6 +1,6 @@
 use retail_formulas::caster_rotation::Rotation;
 fn main() -> Result<(), retail_formulas::Error> {
-    println!("spec\tprofile\tremoved\tdps\tperiodic\tpet\tfallback");
+    println!("spec\tprofile\tremoved\tdps\tperiodic\tpet\tseconds");
     for spec in [63, 64, 258, 265, 266] {
         let plan = Rotation::stock(spec)?;
         for removed in [false, true] {
@@ -16,7 +16,7 @@ fn main() -> Result<(), retail_formulas::Error> {
             }
             println!(
                 "{spec}\t{}\t{}\t{:.6}\t{ticks:.6}\t{pets:.6}\t{:.6}",
-                plan.profile_hash, removed as u8, result.dps, result.extrapolated_fraction
+                plan.profile_hash, removed as u8, result.dps, result.mean_seconds
             );
         }
     }

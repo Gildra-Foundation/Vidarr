@@ -5,7 +5,6 @@ use crate::Error;
 use std::collections::BTreeMap;
 
 const BANDS: usize = 18;
-const END: f64 = 180000.;
 
 #[derive(Debug)]
 pub struct State {
@@ -67,7 +66,7 @@ pub struct Estimate {
     pub dps: f64,
     pub per_source: Vec<f64>,
     pub actions: BTreeMap<&'static str, f64>,
-    pub extrapolated_fraction: f64,
+    pub mean_seconds: f64,
 }
 
 fn number<T: std::str::FromStr>(field: &str) -> Result<T, Error> {
@@ -174,14 +173,16 @@ impl Rotation {
                     let mut next = Choices::default();
                     for edge in pairs(edges) {
                         let (to, count) = edge?;
-                        if to >= plan.states.len() {
+                        if to / BANDS >= plan.states.len() || to % BANDS < band {
                             return Err(Error::Entry);
                         }
                         next.add(to, count);
                     }
-                    if next.total > n {
+                    if next.total > n || (next.total < n && band != BANDS - 1) {
                         return Err(Error::Entry);
                     }
+                    // The missing probability mass is combat end.
+                    next.add(usize::MAX, n - next.total);
                     let mut effects = vec![];
                     for rate in pairs(rates) {
                         let (src, count) = rate?;
@@ -208,6 +209,17 @@ impl Rotation {
         if elapsed != 384 * 180000 || plan.start.total != 384 {
             return Err(Error::Entry);
         }
+        // Resolve sparse state/phase pairs once, outside the sampling loop.
+        for step in &mut plan.steps {
+            for (to, _) in &mut step.next.edges {
+                if *to != usize::MAX {
+                    *to = plan.lookup[*to / BANDS][*to % BANDS];
+                    if *to == usize::MAX {
+                        return Err(Error::Entry);
+                    }
+                }
+            }
+        }
         Ok(plan)
     }
 
@@ -224,51 +236,27 @@ impl Rotation {
             return Err(Error::Stats);
         }
         let mut visits = vec![0.; self.steps.len()];
-        let mut fallback = 0u64;
-        let mut decisions = 0u64;
+        let mut elapsed = 0.;
         for trial in 0..trials {
             let mut rng = seed.wrapping_add(u64::from(trial));
-            let mut state = self.start.sample(&mut rng).ok_or(Error::Entry)?;
-            let mut now = 0.;
+            let start = self.start.sample(&mut rng).ok_or(Error::Entry)?;
+            let mut index = self.lookup[start][0];
             for _ in 0..2048 {
-                let band = (now / 10000.) as usize;
-                let choices = &self.lookup[state];
-                let mut index = choices[band];
+                let step = self.steps.get(index).ok_or(Error::Entry)?;
+                visits[index] += 1.;
+                elapsed += step.ms;
+                index = step.next.sample(&mut rng).ok_or(Error::Entry)?;
                 if index == usize::MAX {
-                    fallback += 1;
-                    index = choices
-                        .iter()
-                        .enumerate()
-                        .filter(|(_, v)| **v != usize::MAX)
-                        .min_by_key(|(i, _)| i.abs_diff(band))
-                        .ok_or(Error::Entry)?
-                        .1
-                        .to_owned();
-                }
-                let step = &self.steps[index];
-                decisions += 1;
-                // Truncate the expected impacts of the last partial interval.
-                visits[index] += if now + step.ms > END {
-                    (END - now) / step.ms
-                } else {
-                    1.
-                };
-                now += step.ms;
-                if now >= END {
                     break;
                 }
-                match step.next.sample(&mut rng) {
-                    Some(next) => state = next,
-                    None => {
-                        now = END;
-                        break;
-                    }
-                }
             }
-            if now < END {
+            if index != usize::MAX {
                 return Err(Error::Entry);
             }
         }
+        // Holding times vary across paths. Estimate the reward rate across
+        // the ensemble, without truncating actions at artificial band edges.
+        let mean_seconds = elapsed / f64::from(trials) / 1000.;
         let mut actions = BTreeMap::new();
         let mut per_source = vec![0.; self.sources.len()];
         for (step, visits) in self.steps.iter().zip(visits) {
@@ -288,14 +276,14 @@ impl Rotation {
                 } else {
                     1.
                 };
-                per_source[src] += mean * scale * count / 180.;
+                per_source[src] += mean * scale * count / mean_seconds;
             }
         }
         Ok(Estimate {
             dps: per_source.iter().sum(),
             per_source,
             actions,
-            extrapolated_fraction: fallback as f64 / decisions as f64,
+            mean_seconds,
         })
     }
 }
