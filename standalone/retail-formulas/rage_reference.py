@@ -185,6 +185,7 @@ def reference(
             regular_bb=by_name["bloodbath"]["num_executes"]["mean"],
         )
     if euphoria:
+        result.update(frenzy=buffs.get("frenzy", 0.0))
         result.update(euphoria=buffs["violent_euphoria"])
     if resources:
         gains = {g["name"]: g["rage"] for g in p["gains"] if "rage" in g}
