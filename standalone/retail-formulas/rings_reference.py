@@ -10,7 +10,7 @@ from plate_reference import options
 from rage_reference import reference
 
 
-def measure(row, trials=5000):
+def loadout_args(row):
     season, first, second = row
     lines = Path(f"../fury-poc/inputs/MID{season}.simc").read_text().splitlines()
     if season == 1:
@@ -29,6 +29,12 @@ def measure(row, trials=5000):
             ring.removesuffix(",enchant_id=7967")
             + (f",enchant_id={enchant}" if enchant else "")
         )
+    return args
+
+
+def measure(row, trials=5000):
+    season, first, second = row
+    args = loadout_args(row)
     d = reference(
         (150, 0),
         extra=args,

@@ -136,6 +136,12 @@ def reference(
             "arcanoweave_insight" in buffs
         ) != lining:
             raise ValueError("Unexpected item proc")
+    if equipped:
+        for name in ("genius_insight", "frenzied_focus"):
+            b = next((b for b in p["buffs"] if b["name"] == name), {})
+            result[name] = b.get("uptime", 0)
+            result[name + "_starts"] = b.get("start_count", 0)
+            result[name + "_refreshes"] = b.get("refresh_count", 0)
     if lining:
         b = next(b for b in p["buffs"] if b["name"] == "arcanoweave_insight")
         result.update(
