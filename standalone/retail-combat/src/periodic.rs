@@ -86,13 +86,14 @@ mod tests {
     }
 }
 
-/// Fixed-count sequence, e.g. a hasted ability with an immediate first hit.
+/// Periodic hits with a fixed end time and an immediate first hit.
 /// Actors control which actions it locks and whether swings continue.
 #[derive(Clone, Copy, Debug)]
 pub struct PulseTrain {
     next: Ms,
     interval: Ms,
-    remaining: u32,
+    end: Ms,
+    finished: bool,
 }
 
 impl PulseTrain {
@@ -103,28 +104,39 @@ impl PulseTrain {
         let span = interval
             .checked_mul(u64::from(count - 1))
             .ok_or(Error::Duration)?;
-        first.checked_add(span).ok_or(Error::Duration)?;
+        let end = first.checked_add(span).ok_or(Error::Duration)?;
         Ok(Self {
             next: first,
             interval,
-            remaining: count,
+            end,
+            finished: false,
         })
     }
 
+    /// Keep the scheduled tick. Future gaps follow the new interval,
+    /// with a final hit at the original deadline even for a short gap.
+    pub fn set_interval(&mut self, interval: Ms) -> Result<(), Error> {
+        if interval == 0 {
+            return Err(Error::Duration);
+        }
+        self.interval = interval;
+        Ok(())
+    }
+
     pub fn next_tick(&self) -> Option<Ms> {
-        (self.remaining != 0).then_some(self.next)
+        (!self.finished).then_some(self.next)
     }
 
     pub fn consume(&mut self, now: Ms) -> Result<bool, Error> {
-        if self.remaining == 0 || now < self.next {
+        if self.finished || now < self.next {
             return Ok(false);
         }
         if now > self.next {
             return Err(Error::NonAdvancing);
         }
-        self.remaining -= 1;
-        if self.remaining > 0 {
-            self.next += self.interval;
+        self.finished = now == self.end;
+        if !self.finished {
+            self.next = now + self.interval.min(self.end - now);
         }
         Ok(true)
     }
@@ -146,4 +158,26 @@ fn fixed_count_preserves_first_and_last_hits() {
         PulseTrain::new(123, 1, 1).unwrap().consume(124),
         Err(Error::NonAdvancing)
     );
+}
+
+#[test]
+fn live_bladestorm_haste_changes_preserve_deadline() {
+    let mut pulses = PulseTrain::new(0, 993, 5).unwrap();
+    for at in [0, 993, 1986, 2849, 3712, 3972] {
+        assert_eq!(pulses.next_tick(), Some(at));
+        assert!(pulses.consume(at).unwrap());
+        if at == 993 {
+            pulses.set_interval(863).unwrap();
+        }
+    }
+    assert_eq!(pulses.next_tick(), None);
+    let mut slow = PulseTrain::new(92155, 465, 8).unwrap();
+    for i in 0..8 {
+        if i == 6 {
+            slow.set_interval(474).unwrap();
+        }
+        assert!(slow.consume(92155 + 465 * i).unwrap());
+    }
+    assert_eq!(slow.next_tick(), None);
+    assert_eq!(slow.set_interval(0), Err(Error::Duration));
 }
