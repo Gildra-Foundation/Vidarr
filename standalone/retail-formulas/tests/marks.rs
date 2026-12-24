@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("explosive_trace.txt").lines())
         .chain(include_str!("aim_trace.txt").lines())
         .chain(include_str!("quiver_trace.txt").lines())
         .chain(include_str!("fire_trace.txt").lines())
@@ -372,7 +373,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 114);
+    assert_eq!(cases, 132);
 }
 
 #[test]
@@ -385,6 +386,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("explosive.csv").lines().skip(1))
         .chain(include_str!("aim.csv").lines().skip(1))
         .chain(include_str!("quiver.csv").lines().skip(1))
         .chain(include_str!("fire.csv").lines().skip(1))
@@ -409,6 +411,13 @@ fn rapid_fire_default_latency() {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "explosive" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGGD",
+            "detonation" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGzYA"
+            }
+            "unstable" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYmtZMA"
+            }
             "aim2a" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAcBDMA",
             "aim2b" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8BDMA",
             "aim3" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAMDMA",
@@ -436,6 +445,7 @@ fn rapid_fire_default_latency() {
             _ => panic!(),
         };
         let mut v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        let explosive_ticks = if v.len() == 18 { v.remove(15) } else { 0. };
         if v.len() == 17 {
             v[10] += v.remove(14);
         }
@@ -449,7 +459,7 @@ fn rapid_fire_default_latency() {
         )
         .unwrap();
         let mut hits = Hits::default();
-        let mut counts = [0.; 5];
+        let mut counts = [0.; 6];
         let mut ticks = retail_combat::trials::Accumulator::default();
         let n = if matches!(
             build,
@@ -462,6 +472,9 @@ fn rapid_fire_default_latency() {
                 | "aim3"
                 | "aim_mid"
                 | "aim_base"
+                | "explosive"
+                | "detonation"
+                | "unstable"
         ) {
             20000
         } else {
@@ -483,6 +496,7 @@ fn rapid_fire_default_latency() {
                     56641 => 2,
                     19434 => 3,
                     257045 => 4,
+                    212431 => 5,
                     _ => panic!(),
                 }] += 1.;
                 damage += amount;
@@ -494,7 +508,7 @@ fn rapid_fire_default_latency() {
         let error = 100. * (result.mean / v[14] - 1.);
         let delta: Vec<_> = counts
             .iter()
-            .zip(&v[9..14])
+            .zip(v[9..14].iter().chain([&explosive_ticks]))
             .map(|(x, y)| x / n as f64 - y)
             .collect();
         println!(
@@ -517,6 +531,9 @@ fn rapid_fire_default_latency() {
                 | "aim3"
                 | "aim_mid"
                 | "aim_base"
+                | "explosive"
+                | "detonation"
+                | "unstable"
         ) {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
@@ -524,11 +541,12 @@ fn rapid_fire_default_latency() {
         };
         good &= delta[..4].iter().all(|x| x.abs() < 0.10)
             && delta[4].abs() < tick_limit
+            && delta[5].abs() < 0.1
             && error.abs() <= 0.5
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 162);
+    assert_eq!(cases, 180);
     assert!(good);
 }
 
@@ -577,7 +595,13 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let aim =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGYA")
             .unwrap();
+    let unstable = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYmtZMA",
+    )
+    .unwrap();
     let inputs = [
+        (unstable, 40., 930., 420),
+        (unstable, 40., 930., 260),
         (aim, 40., 930., 420),
         (aim, 40., 930., 260),
         (quiver, 40., 930., 420),
@@ -644,4 +668,44 @@ fn shared_trajectories_preserve_single_candidate_results() {
         batch::score(&fight, vec![control], 1.try_into().unwrap(), 100, 42),
         Err(Error::Unsupported)
     );
+}
+
+#[test]
+fn explosive_refresh_on_either_side_of_first_tick() {
+    // Live 18428cd, 298 bow, no channel latency. The second projectile
+    // refreshes at 1.539 or 1.227. Trueshot affects ticks dynamically.
+    let build = retail_formulas::marks::Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYmtZMA",
+    )
+    .unwrap();
+    for (haste, trueshot, weights) in [
+        (1050., 2412, vec![1., 1.4, 1.4, 1.4, 1.4, 1.4]),
+        (3600., 1788, vec![1.6; 5]),
+    ] {
+        let ratings = Ratings::secondary([137., haste, 0., 0.]);
+        let crit = 0.1 + ratings.human().unwrap().crit;
+        let plan = Plan::sentinel_bow(135, 608, ratings, 40., build).unwrap();
+        let mut hits = Hits::default();
+        let mut trace = Trace(plan.start(7), vec![], vec![]);
+        Encounter::new(vec![phase(7000)])
+            .unwrap()
+            .run(&mut trace, &mut hits)
+            .unwrap();
+        assert_eq!(trace.2, vec![trueshot]);
+        let ticks: Vec<_> = hits.0.into_iter().filter(|x| x.1 == 212431).collect();
+        assert_eq!(ticks.len(), weights.len());
+        for (i, ((time, _, amount), weight)) in ticks.into_iter().zip(weights).enumerate() {
+            assert_eq!(time, 1333 + i as Ms * 1000);
+            let extra = if time < trueshot {
+                crit * 1.10
+            } else {
+                (crit + 0.1) * 1.32
+            };
+            let expected = 4932.247755 * weight * (1. + extra);
+            assert!(
+                (amount - expected).abs() < 0.00001,
+                "{haste} {time}: {amount} vs {expected}"
+            );
+        }
+    }
 }

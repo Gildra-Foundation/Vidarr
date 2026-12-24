@@ -1,6 +1,7 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! No pet, equipment procs or queue latency.
 pub mod batch;
+mod explosive;
 mod mark;
 mod passives;
 mod trueshot;
@@ -32,6 +33,9 @@ pub struct Sentinel {
     rapid: bool,
     take_aim: bool,
     rapid_mark: bool,
+    explosive: bool,
+    detonation: bool,
+    unstable: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -77,7 +81,15 @@ impl Sentinel {
         if fire && !surging {
             return Err(Error::Unsupported);
         }
+        let explosive = entries.contains(&(137378, 1));
+        let detonation = entries.contains(&(137377, 1));
+        let unstable = entries.contains(&(137635, 1));
         let rapid_mark = entries.contains(&(137056, 1));
+        if ((detonation || unstable) && !explosive)
+            || (explosive && !(rapid_mark && tensile && fire))
+        {
+            return Err(Error::Unsupported);
+        }
         if (focused || surging) && !calling && !(rapid_mark && tensile) {
             return Err(Error::Unsupported);
         }
@@ -120,7 +132,10 @@ impl Sentinel {
                         | 128716
                         | 128717
                         | 128401
-                        | 128372,
+                        | 128372
+                        | 137378
+                        | 137377
+                        | 137635,
                     1
                 )
             )
@@ -142,6 +157,9 @@ impl Sentinel {
             rapid,
             take_aim,
             rapid_mark,
+            explosive,
+            detonation,
+            unstable,
             no_scope,
             unload,
             lock,
@@ -202,6 +220,7 @@ pub struct Plan {
     haste: f64,
     yards: f64,
     rapid: Option<Rapid>,
+    explosive: Option<explosive::Explosive>,
     trueshot: Option<Trueshot>,
     batch: bool,
     aimed: Option<Aimed>,
@@ -467,6 +486,18 @@ impl Plan {
             haste,
             yards,
             rapid,
+            explosive: build
+                .filter(|b| b.explosive)
+                .map(|b| {
+                    explosive::Explosive::new(
+                        b,
+                        stats,
+                        haste,
+                        yards,
+                        multiplier * modifiers.periodic,
+                    )
+                })
+                .transpose()?,
             trueshot: if build.is_some_and(|b| b.trueshot) {
                 Some(Trueshot::new(
                     haste,
@@ -519,6 +550,9 @@ impl Plan {
             last_balance: 100.,
             first_auto: true,
             rapid_ready: 0,
+            explosive_ready: 0,
+            free_until: 0,
+            dot: self.explosive.as_ref().map(|x| x.ticks.clone()),
             rapid_react: 0,
             fire_until: 0,
             ts_end: None,
@@ -555,6 +589,9 @@ pub struct Marks<'a> {
     last_balance: f64,
     first_auto: bool,
     rapid_ready: Ms,
+    explosive_ready: Ms,
+    free_until: Ms,
+    dot: Option<retail_combat::periodic::RefreshedTicks>,
     rapid_react: Ms,
     fire_until: Ms,
     ts_end: Option<Ms>,
@@ -598,6 +635,39 @@ impl<'a> Marks<'a> {
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
+    }
+    fn channel_tick(&mut self, now: Ms, r: &Rapid) -> Result<(), Error> {
+        let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
+        let mut tick = self.snapshot(r.tick);
+        if let Some(channel) = &mut self.channel {
+            if channel.consume(now)? {
+                // Snapshot before the last tick expires the buff. Missiles keep it.
+                let mut factor = if now < self.fire_until {
+                    r.focus_fire.ok_or(Error::Unavailable)?.1
+                } else {
+                    1.
+                };
+                if let Some((_, bonus)) = r.mark {
+                    factor *= 1. + self.rapid_mark.tick(now) * bonus;
+                }
+                tick.amount *= factor;
+                self.focus = (self.focus + r.gain).min(100.);
+                self.pending.schedule(after(r.tick.travel)?, tick)?;
+                self.pool
+                    .as_mut()
+                    .ok_or(Error::Unavailable)?
+                    .reduce((r.reduction as f64 * self.aimed_rate) as Ms)?;
+                if channel.next_tick().is_none() {
+                    self.fire_until = 0;
+                    self.rapid_mark.end();
+                    self.channel = None;
+                    if self.plan.unload_factor.is_some() {
+                        self.second_unload = Some(after(10)?);
+                    }
+                }
+            }
+        }
+        Ok(())
     }
     fn roll_mark(&mut self, now: Ms, a: &Aimed) -> Result<(), Error> {
         self.mark.roll(
@@ -731,7 +801,24 @@ impl Actor for Marks<'_> {
                     .unwrap_or(now);
             }
         }
+        // Resolve an already due tick before refreshing the same target.
+        if let Some(dot) = &mut self.dot {
+            if let Some(weight) = dot.consume(now)? {
+                let tick = self.snapshot(p.explosive.as_ref().ok_or(Error::Unavailable)?.tick);
+                out.emit(Event {
+                    source: self.source,
+                    target,
+                    kind: Kind::Damage,
+                    spell: tick.spell,
+                    amount: tick.amount * weight,
+                })?;
+            }
+        }
         while let Some(hit) = self.pending.pop_due(now)? {
+            if hit.spell == explosive::ID {
+                self.dot.as_mut().ok_or(Error::Unavailable)?.apply(now)?;
+                continue;
+            }
             if let Some(a) = &p.aimed {
                 match hit.spell & !batch::BOOSTED {
                     ARCANE if hit.rolls_mark => self.roll_mark(now, a)?,
@@ -793,6 +880,15 @@ impl Actor for Marks<'_> {
                 self.ready = after(prep.cast.max(a.shot.gcd))?;
             }
         }
+        // The channel's final gain precedes any same-time focus spender.
+        if self.channel.is_some() {
+            self.channel_tick(now, p.rapid.as_ref().ok_or(Error::Unavailable)?)?;
+        }
+        if self.ready == now {
+            if let Some(shot) = &p.explosive {
+                self.try_explosive(now, shot)?;
+            }
+        }
         // The precombat Aimed Shot is released before the first Trueshot.
         if self.ready == now && self.ts_ready.saturating_sub(now) <= 250 {
             if let Some(t) = &p.trueshot {
@@ -838,35 +934,7 @@ impl Actor for Marks<'_> {
                         .as_mut()
                         .map_or(0, |rng| rng.delay(250, 62, 0, Ms::MAX));
                     self.ready = after(duration.max(r.tick.gcd) + lag)?;
-                }
-            }
-            let mut tick = self.snapshot(r.tick);
-            if let Some(channel) = &mut self.channel {
-                if channel.consume(now)? {
-                    // Snapshot before the last tick expires the buff. Missiles keep it.
-                    let mut factor = if now < self.fire_until {
-                        r.focus_fire.ok_or(Error::Unavailable)?.1
-                    } else {
-                        1.
-                    };
-                    if let Some((_, bonus)) = r.mark {
-                        factor *= 1. + self.rapid_mark.tick(now) * bonus;
-                    }
-                    tick.amount *= factor;
-                    self.focus = (self.focus + r.gain).min(100.);
-                    self.pending.schedule(after(r.tick.travel)?, tick)?;
-                    self.pool
-                        .as_mut()
-                        .ok_or(Error::Unavailable)?
-                        .reduce((r.reduction as f64 * self.aimed_rate) as Ms)?;
-                    if channel.next_tick().is_none() {
-                        self.fire_until = 0;
-                        self.rapid_mark.end();
-                        self.channel = None;
-                        if p.unload_factor.is_some() {
-                            self.second_unload = Some(after(10)?);
-                        }
-                    }
+                    self.channel_tick(now, r)?;
                 }
             }
         }
@@ -922,6 +990,7 @@ impl Actor for Marks<'_> {
             self.next_auto,
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
+            self.dot.as_ref().and_then(|d| d.next_tick()),
             self.channel.as_ref().and_then(PulseTrain::next_tick),
             self.second_unload,
         ]

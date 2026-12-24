@@ -21,6 +21,7 @@ pub(super) struct Modifiers {
     pub rapid_mark: f64,
     pub crit_bonus: f64,
     pub direct: f64,
+    pub periodic: f64,
 }
 
 impl Passives {
@@ -44,6 +45,7 @@ impl Passives {
             auto_damage: 1.,
             crit_bonus: 1.,
             direct: 1.,
+            periodic: 1.,
             aimed: 1.,
             rapid: 1.,
             ..Default::default()
@@ -98,6 +100,12 @@ impl Passives {
                         .critical_bonus_factor(AIMED)
                         .ok_or(Error::Unavailable)?;
                     result.direct = direct(2, ARCANE)?;
+                    result.periodic = effect(3)?
+                        .amount_factor(spell(explosive::ID).ok_or(Error::Unavailable)?, true)
+                        .ok_or(Error::Unavailable)?;
+                    if bonus.critical_bonus_factor(explosive::ID) != Some(result.crit_bonus) {
+                        return Err(Error::Unavailable);
+                    }
                     for id in [ARCANE, STEADY, 257045] {
                         if bonus.critical_bonus_factor(id) != Some(result.crit_bonus)
                             || direct(2, id)? != result.direct

@@ -14,7 +14,7 @@ pub(super) const BOOSTED: u32 = 1 << 31;
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [[f64; 6]; 2],
+    damage: [[f64; 7]; 2],
     total: f64,
     stats: Accumulator,
 }
@@ -37,6 +37,7 @@ impl Sink for Apply<'_> {
             (Kind::Damage, AIMED) => 3,
             (Kind::Damage, 257045) => 4,
             (Kind::Damage, 1277548) => 5,
+            (Kind::Damage, super::explosive::ID) => 6,
             _ => {
                 self.unsupported = true;
                 return;
@@ -73,6 +74,7 @@ pub fn score(
             aimed.shot.amount,
             rapid.tick.amount,
             plan.plain.amount,
+            plan.explosive.as_ref().map_or(0., |x| x.tick.amount),
         ];
         let mut boosted = damage;
         if let Some(t) = &plan.trueshot {
@@ -92,6 +94,9 @@ pub fn score(
         plan.steady.amount = 1.;
         aimed.shot.amount = 1.;
         rapid.tick.amount = 1.;
+        if let Some(x) = &mut plan.explosive {
+            x.tick.amount = 1.;
+        }
         let key = (
             plan.build.ok_or(Error::Unsupported)?,
             plan.haste.to_bits(),
