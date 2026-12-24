@@ -12,6 +12,7 @@ pub struct CombatStats {
     pub mastery_points: f64,
     pub crit: f64,
     pub critical: CriticalDamage,
+    pub rating_source: Option<([f64; 4], ProbeRace)>,
     pub haste: f64,
     pub versatility: f64,
     pub armor_reduction: f64,
@@ -95,6 +96,7 @@ impl CombatStats {
         } else {
             CriticalDamage::default()
         };
+        self.rating_source = Some((raw, race));
         self.crit = 0.05 + b.crit;
         self.haste = b.haste;
         self.mastery_points = 8. + b.mastery_points;
@@ -107,6 +109,7 @@ impl CombatStats {
             main_ap: 1427.,
             off_ap: 1427.,
             mastery_points: 8.,
+            rating_source: None,
             critical: CriticalDamage::default(),
             crit: 0.05 + 133. / 4600.,
             haste: 33. / 4400.,

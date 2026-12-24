@@ -345,6 +345,8 @@ impl SlayerTalents {
 }
 
 pub struct RagePlan {
+    enchants: crate::enchants::Pair,
+    mastery_profile: Option<Box<plate::MasteryProfile>>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
     charge: Option<opening::Charge>,
@@ -487,6 +489,8 @@ impl RagePlan {
             e.value / e.divisor
         });
         Ok(Self {
+            enchants: Default::default(),
+            mastery_profile: None,
             glove: None,
             lining: None,
             priority: priority()?,
@@ -677,6 +681,14 @@ impl RagePlan {
         Fighter {
             plan: self,
             rotation: self.common.start(),
+            mastery_proc: self
+                .enchants
+                .mastery
+                .map(|r| crate::enchants::Proc::new(seed, trial, r)),
+            haste_proc: self
+                .enchants
+                .haste
+                .map(|r| crate::enchants::Proc::new(seed, trial, r)),
             insight: self
                 .lining
                 .as_ref()
@@ -721,6 +733,8 @@ pub struct Fighter<'a> {
     pub rotation: Rotation<'a>,
     rng: Stream,
     insight: Option<plate::Insight>,
+    pub mastery_proc: Option<crate::enchants::Proc>,
+    pub haste_proc: Option<crate::enchants::Proc>,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
     swings: [Ms; 2],
@@ -850,6 +864,14 @@ impl Actor for Fighter<'_> {
     ) -> Result<Option<Ms>, Error> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
+        let boosted = p
+            .mastery_profile
+            .as_deref()
+            .filter(|_| self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
+        self.rotation.plan = boosted.map_or(&p.common, |b| &b.common);
+        let mastery = boosted.map_or(p.mastery, |b| b.mastery);
+        let wounds = boosted.map_or(&p.bleeds, |b| &b.bleeds);
+        let odyn = boosted.map_or(&p.odyn, |b| &b.odyn);
         let before = (
             self.speed.wild_end,
             self.speed.surge_end,
@@ -857,15 +879,19 @@ impl Actor for Fighter<'_> {
             self.execute.procs,
             self.rotation.reck_until,
         );
+        let stack_event = self.berserk.as_ref().is_some_and(|s| s.applying(now))
+            || self
+                .speed
+                .frenzy
+                .as_ref()
+                .is_some_and(|s| s.next_application() == Some(now));
         let mut eligible = p.lining.is_some()
             && (self.bleeds.next() == now
                 || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
-                || self.berserk.as_ref().is_some_and(|s| s.applying(now))
-                || self
-                    .speed
-                    .frenzy
-                    .as_ref()
-                    .is_some_and(|s| s.next_application() == Some(now)));
+                || stack_event);
+        let mut weapon_event = stack_event
+            || self.pending.next_event() == Some(now)
+            || (self.storm.active() && self.storm.next(Ms::MAX) == now);
         self.rotation.rb.advance(now)?;
         if self.speed.next() == now {
             self.update_speed(now)?;
@@ -921,7 +947,7 @@ impl Actor for Fighter<'_> {
                             * scale.swings[i]
                             * factor
                             * p.common.critical.expected(crit)
-                            * (1. + active * p.mastery),
+                            * (1. + active * mastery),
                     )?;
                     let bonus = if now < self.rotation.reck_until {
                         p.swing_bonus
@@ -968,7 +994,7 @@ impl Actor for Fighter<'_> {
                 self.gain(charge.rage);
             }
         }
-        self.rotation.bleed_factor = self.bleeds.factor(&p.bleeds, now);
+        self.rotation.bleed_factor = self.bleeds.factor(wounds, now);
         if self.bleeds.next() == now {
             let bonus = if now < self.rotation.reck_until {
                 p.common.abandon.as_ref().unwrap().bonus_crit + self.rotation.jade_crit(now)
@@ -980,7 +1006,7 @@ impl Actor for Fighter<'_> {
                 .as_ref()
                 .map_or(1., |plan| self.slayer.target(plan, now));
             self.bleeds.tick(
-                &p.bleeds,
+                wounds,
                 now,
                 active,
                 (p.common.crit + bonus).min(1.),
@@ -1009,8 +1035,7 @@ impl Actor for Fighter<'_> {
                     }
                     background(
                         445579,
-                        base * p.common.critical.expected(p.common.crit)
-                            * (1. + active * p.mastery),
+                        base * p.common.critical.expected(p.common.crit) * (1. + active * mastery),
                     )?;
                 }
             }
@@ -1035,7 +1060,7 @@ impl Actor for Fighter<'_> {
             } else {
                 0.
             };
-            p.common.critical.expected((p.common.crit + bonus).min(1.)) * (1. + active * p.mastery)
+            p.common.critical.expected((p.common.crit + bonus).min(1.)) * (1. + active * mastery)
         };
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
@@ -1228,7 +1253,7 @@ impl Actor for Fighter<'_> {
             );
         }
         let mut emit = |id, amount| emit(id, amount * target_factor);
-        if let (Some(plan), Some(state)) = (&p.odyn, &mut self.odyn) {
+        if let (Some(plan), Some(state)) = (odyn, &mut self.odyn) {
             if rampage && state.ready > now {
                 state.ready = state.ready.saturating_sub(plan.rampage_reduction).max(now);
             }
@@ -1247,7 +1272,7 @@ impl Actor for Fighter<'_> {
                 for part in &plan.hits {
                     emit(
                         part.id,
-                        part.base * p.common.critical.expected(crit) * (1. + p.mastery),
+                        part.base * p.common.critical.expected(crit) * (1. + mastery),
                     )?;
                 }
             }
@@ -1268,7 +1293,7 @@ impl Actor for Fighter<'_> {
                 for hand in &exec.hands {
                     emit(
                         hand.id,
-                        hand.base * expected * (1. + active * p.mastery) * execution_bonus,
+                        hand.base * expected * (1. + active * mastery) * execution_bonus,
                     )?;
                 }
             }
@@ -1380,7 +1405,7 @@ impl Actor for Fighter<'_> {
             if i == p.parts.len() {
                 eligible = true;
                 self.bleeds.rend(
-                    &p.bleeds,
+                    wounds,
                     now,
                     p.speed
                         .as_ref()
@@ -1398,7 +1423,7 @@ impl Actor for Fighter<'_> {
                 self.hack_until = now + b.hack_duration;
             }
             let factor = p.common.critical.expected(crit)
-                * (1. + p.mastery * self.rotation.enraged(now))
+                * (1. + mastery * self.rotation.enraged(now))
                 * target_factor;
             if i == 3 {
                 if let Some(f) = &mut self.speed.frenzy {
@@ -1447,7 +1472,7 @@ impl Actor for Fighter<'_> {
                         } else {
                             1.
                         })
-                * (1. + p.mastery * self.rotation.enraged(now))
+                * (1. + mastery * self.rotation.enraged(now))
                 * target_factor;
             out.emit(Event {
                 source: 0,
@@ -1456,6 +1481,28 @@ impl Actor for Fighter<'_> {
                 spell: part.id,
                 amount,
             })?;
+        }
+        // A single chance per driver per timestamp. Direct attacks and
+        // new auras are eligible, white swings and periodic ticks alone are not.
+        if self.mastery_proc.is_some() || self.haste_proc.is_some() {
+            weapon_event |= special
+                || background.is_some()
+                || self.execute.procs != before.3
+                || self.rotation.reck_until != before.4
+                || (self.speed.wild_end != before.0 && self.speed.wild_end != Ms::MAX)
+                || (self.speed.surge_end != before.1 && self.speed.surge_end != Ms::MAX)
+                || (self.speed.euphoria_end != before.2 && self.speed.euphoria_end != Ms::MAX);
+            if weapon_event {
+                if let Some(proc) = &mut self.mastery_proc {
+                    proc.attempt(p.enchants.mastery.unwrap(), now)?;
+                }
+                if let Some(proc) = &mut self.haste_proc {
+                    if proc.attempt(p.enchants.haste.unwrap(), now)? {
+                        self.speed.enchant_end = proc.end;
+                        self.update_speed(now)?;
+                    }
+                }
+            }
         }
         let next = self
             .rotation
@@ -1507,6 +1554,12 @@ impl Actor for Fighter<'_> {
                         self.rotation.reck_until,
                     );
             insight.finish(rule, now, until, eligible)?;
+        }
+        for proc in [&mut self.haste_proc, &mut self.mastery_proc]
+            .into_iter()
+            .flatten()
+        {
+            proc.account(now, until);
         }
         self.execute.finish(now, until);
         self.opportunity.finish(now, until);

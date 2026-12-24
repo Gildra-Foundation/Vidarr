@@ -151,6 +151,34 @@ impl SlayerTalents {
         let mut stats = stats;
         stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
+        let rules = crate::enchants::Pair::prepare(effects.weapon_enchants)?;
+        if let Some(rule) = rules.mastery {
+            let bonus = self.prepare_with_plate(
+                boost(stats, 2, rule.rating)?,
+                ap,
+                weapons,
+                armor,
+                PlateSlots(ids),
+            )?;
+            plan.mastery_profile = Some(Box::new(MasteryProfile {
+                common: bonus.common,
+                mastery: bonus.mastery,
+                bleeds: bonus.bleeds,
+                odyn: bonus.odyn,
+            }));
+        }
+        if let Some(rule) = rules.haste {
+            let mut faster = boost(stats, 1, rule.rating)?;
+            if self.0.entry(112224).is_some() {
+                faster.haste = (1. + faster.haste) * (1. + self.0.raw(112224, 1) / 100.) - 1.;
+            }
+            let speed = plan.speed.as_mut().ok_or(Error::Entry)?;
+            speed.enchant_offset = speed.clocks.len();
+            speed
+                .clocks
+                .extend(super::speed::Plan::prepare(faster, weapons, &self.0)?.clocks);
+        }
+        plan.enchants = rules;
         if let Some(level) = effects.arcanoweave_level {
             let (id, cached, rate, duration, primary) = crate::ARCANOWEAVE;
             if ids[3] != id || level != cached {
@@ -188,6 +216,7 @@ impl SlayerTalents {
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
     pub ring_enchants: [Option<u32>; 2],
+    pub weapon_enchants: [Option<u32>; 2],
     pub voidclaw_level: Option<u32>,
     pub arcanoweave_level: Option<u32>,
 }
@@ -240,4 +269,21 @@ impl Insight {
         self.uptime += until.min(self.end).saturating_sub(now);
         Ok(())
     }
+}
+
+pub(super) struct MasteryProfile {
+    pub common: super::Plan,
+    pub mastery: f64,
+    pub bleeds: super::bleeds::Plan,
+    pub odyn: Option<super::odyn::Plan>,
+}
+
+// Reconvert after adding the proc to raw ratings. A fixed percentage
+// would cross rating curve breakpoints incorrectly.
+fn boost(stats: CombatStats, index: usize, amount: f64) -> Result<CombatStats, Error> {
+    let (mut ratings, race) = stats.rating_source.ok_or(Error::Stats)?;
+    ratings[index] += amount;
+    let mut boosted = stats.ratings(ratings, race)?;
+    boosted.critical = stats.critical;
+    Ok(boosted)
 }

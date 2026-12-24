@@ -111,6 +111,7 @@ struct Setup {
     glove: bool,
     lining: bool,
     rings: Option<[u32; 2]>,
+    enchants: [Option<u32>; 2],
 }
 
 fn prepare(
@@ -127,6 +128,7 @@ fn prepare(
         glove,
         lining,
         rings,
+        enchants,
     } = setup;
     let mut strength = 124. + 136.;
     let mut ratings = [81., 137., 184., 0.];
@@ -176,6 +178,7 @@ fn prepare(
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
     let effects = EquipmentEffects {
+        weapon_enchants: enchants,
         voidclaw_level: glove.then_some(289),
         arcanoweave_level: lining.then_some(285),
         ring_enchants: rings.unwrap_or_default().map(|id| (id != 0).then_some(id)),
@@ -532,6 +535,7 @@ fn rings() {
                     glove: !jade,
                     lining: !jade,
                     rings: Some(keys),
+                    ..Default::default()
                 },
                 4,
                 false,
@@ -588,4 +592,98 @@ fn rings() {
         println!("max {max:.5} gain {:.5} parts {parts:.5}", gain / 3.);
         assert!(max <= 0.5 && gain / 3. <= 0.2 && parts < 2.);
     }
+}
+
+#[test]
+fn weapon_enchants() {
+    let tree = SlayerTalents::from_profile(MID1).unwrap();
+    let race = ProbeRace::from_profile(MID1).unwrap();
+    let rows: Vec<_> = include_str!("weapon_enchants.csv")
+        .lines()
+        .skip(1)
+        .map(|s| {
+            s.split(',')
+                .map(|x| x.parse::<f64>().unwrap())
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    assert_eq!(rows.len(), 10);
+    let mut totals = Vec::new();
+    let mut gains = 0.;
+    let mut max = 0_f64;
+    let mut component = 0_f64;
+    let mut timing = 0_f64;
+    for (i, v) in rows.iter().enumerate() {
+        let keys = [v[0] as u32, v[1] as u32];
+        let plan = prepare(
+            &tree,
+            race,
+            Setup {
+                glove: true,
+                lining: true,
+                rings: Some([7967, 7967]),
+                enchants: keys.map(|x| (x > 0).then_some(x)),
+                ..Default::default()
+            },
+            4,
+            false,
+            1,
+            &v[2..6],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[6] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let n = 10000;
+        let mut log = RingLog::default();
+        let mut sums = [0.; 8];
+        for t in 0..n {
+            let mut a = plan.start(7700781, t);
+            fight.run(&mut a, &mut log).unwrap();
+            for (j, proc) in [a.mastery_proc, a.haste_proc].into_iter().enumerate() {
+                if let Some(b) = proc {
+                    sums[3 * j] += b.uptime as f64 / (10. * v[6]);
+                    sums[3 * j + 1] += b.starts as f64;
+                    sums[3 * j + 2] += b.refreshes as f64;
+                }
+            }
+            sums[6] += a.white_swings as f64;
+            sums[7] += a.rampages as f64;
+        }
+        let sec = n as f64 * v[6];
+        let dps = log.total / sec;
+        let err = 100. * (dps / v[8] - 1.);
+        assert!(err.is_finite());
+        max = max.max(err.abs());
+        let delta = if i == 0 {
+            0.
+        } else {
+            100. * (dps / totals[0] - v[8] / rows[0][8])
+        };
+        totals.push(dps);
+        gains += delta.abs();
+        let mut parts = [0.; 5];
+        for (j, k) in [0, 1, 2, 3, 6].into_iter().enumerate() {
+            parts[j] = 100. * (log.parts[k] / sec / v[18 + j] - 1.);
+            assert!(parts[j].is_finite());
+            component = component.max(parts[j].abs());
+        }
+        let diffs = std::array::from_fn::<_, 8, _>(|k| sums[k] / n as f64 - v[10 + k]);
+        for (k, limit) in [1., 0.1, 0.1, 1., 0.1, 0.1, 0.6, 0.2]
+            .into_iter()
+            .enumerate()
+        {
+            timing = timing.max(diffs[k].abs() / limit);
+        }
+        println!("{keys:?} dps {dps:.3} err {err:.5} delta {delta:.5} timing {diffs:.3?} parts {parts:.3?}");
+    }
+    println!(
+        "max {max:.5} gain {:.5} timing {timing:.4} parts {component:.4}",
+        gains / 9.
+    );
+    assert_eq!(totals[3], totals[4]);
+    assert!(max <= 0.5 && gains / 9. <= 0.2 && timing <= 1. && component < 2.);
 }
