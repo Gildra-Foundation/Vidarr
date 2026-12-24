@@ -57,121 +57,106 @@ impl Sentinel {
     /// Allow only the checked subset, including grants and the hero selector.
     pub fn decode(code: &str) -> Result<Self, Error> {
         let build = crate::loadout::decode_simc(254, code).map_err(|_| Error::Unsupported)?;
+        let (candidate, gaps) = Self::partition(&build);
+        if !gaps.unsupported.is_empty() || !gaps.missing.is_empty() {
+            return Err(Error::Unsupported);
+        }
+        candidate.checked()
+    }
+
+    /// Report exact entry/rank gaps with the same parser used for combat.
+    /// This does not bypass the separate combination restrictions.
+    pub fn coverage(build: &crate::loadout::Loadout) -> crate::loadout::Coverage {
+        Self::partition(build).1
+    }
+    fn partition(build: &crate::loadout::Loadout) -> (Self, crate::loadout::Coverage) {
         let mut entries: Vec<_> = build
             .active
             .iter()
             .map(|x| (x.talent().entry, x.rank()))
             .collect();
-        let critical = entries.contains(&(128375, 1));
-        let rapid = entries.contains(&(128383, 1));
-        let take_aim = entries.contains(&(137058, 1));
-        let no_scope = entries.contains(&(137375, 1));
-        let unload = entries.contains(&(128609, 1));
-        let lock = entries.contains(&(132193, 1));
-        let trueshot = entries.contains(&(128367, 1));
-        let tensile = entries.contains(&(128388, 1));
-        let calling = entries.contains(&(128379, 1));
-        let focused = entries.contains(&(128716, 1));
-        let surging = entries.contains(&(128717, 1));
-        let fire = entries.contains(&(128401, 1));
-        let quiver = entries.contains(&(128372, 1));
-        if quiver && !(focused && surging) {
-            return Err(Error::Unsupported);
-        }
-        if fire && !surging {
-            return Err(Error::Unsupported);
-        }
-        let explosive = entries.contains(&(137378, 1));
-        let detonation = entries.contains(&(137377, 1));
-        let unstable = entries.contains(&(137635, 1));
-        let rapid_mark = entries.contains(&(137056, 1));
-        if ((detonation || unstable) && !explosive)
-            || (explosive && !(rapid_mark && tensile && fire))
-        {
-            return Err(Error::Unsupported);
-        }
-        if (focused || surging) && !calling && !(rapid_mark && tensile) {
-            return Err(Error::Unsupported);
-        }
         let passives = passives::Passives::take(&mut entries);
-        if (passives.aim_rank > 0 && !take_aim) || (rapid_mark && passives.aim_rank != 2) {
+        let mut take = |id| {
+            if let Some(i) = entries.iter().position(|&x| x == (id, 1)) {
+                entries.swap_remove(i);
+                true
+            } else {
+                false
+            }
+        };
+        let plan = Self {
+            critical: take(128375),
+            rapid: take(128383),
+            take_aim: take(137058),
+            no_scope: take(137375),
+            unload: take(128609),
+            lock: take(132193),
+            trueshot: take(128367),
+            tensile: take(128388),
+            calling: take(128379),
+            focused: take(128716),
+            surging: take(128717),
+            fire: take(128401),
+            quiver: take(128372),
+            explosive: take(137378),
+            detonation: take(137377),
+            unstable: take(137635),
+            rapid_mark: take(137056),
+            passives,
+        };
+        let missing = [117573, 123345, 126488, 128399, 128404]
+            .into_iter()
+            .filter(|&id| !take(id))
+            .collect();
+        let mut unsupported = entries.into_iter().map(|(id, _)| id).collect::<Vec<_>>();
+        unsupported.sort_unstable();
+        (
+            plan,
+            crate::loadout::Coverage {
+                missing,
+                unsupported,
+            },
+        )
+    }
+    fn checked(self) -> Result<Self, Error> {
+        if self.quiver && !(self.focused && self.surging) {
             return Err(Error::Unsupported);
         }
-        if calling && !tensile {
+        if self.fire && !self.surging {
             return Err(Error::Unsupported);
         }
-        if tensile && !trueshot {
-            return Err(Error::Unsupported);
-        }
-        if trueshot && !lock {
-            return Err(Error::Unsupported);
-        }
-        if lock && !(no_scope && unload) {
-            return Err(Error::Unsupported);
-        }
-        if (no_scope || unload) && !take_aim {
-            return Err(Error::Unsupported);
-        }
-        if (take_aim && !rapid) || (rapid && !critical && !rapid_mark) {
-            return Err(Error::Unsupported);
-        }
-        entries.retain(|e| {
-            !matches!(
-                e,
-                (
-                    128375
-                        | 128383
-                        | 137058
-                        | 137056
-                        | 137375
-                        | 128609
-                        | 132193
-                        | 128367
-                        | 128388
-                        | 128379
-                        | 128716
-                        | 128717
-                        | 128401
-                        | 128372
-                        | 137378
-                        | 137377
-                        | 137635,
-                    1
-                )
-            )
-        });
-        entries.sort_unstable();
-        if entries
-            != [
-                (117573, 1),
-                (123345, 1),
-                (126488, 1),
-                (128399, 1),
-                (128404, 1),
-            ]
+        if ((self.detonation || self.unstable) && !self.explosive)
+            || (self.explosive && !(self.rapid_mark && self.tensile && self.fire))
         {
             return Err(Error::Unsupported);
         }
-        Ok(Self {
-            critical,
-            rapid,
-            take_aim,
-            rapid_mark,
-            explosive,
-            detonation,
-            unstable,
-            no_scope,
-            unload,
-            lock,
-            trueshot,
-            tensile,
-            calling,
-            focused,
-            surging,
-            fire,
-            quiver,
-            passives,
-        })
+        if (self.focused || self.surging) && !self.calling && !(self.rapid_mark && self.tensile) {
+            return Err(Error::Unsupported);
+        }
+        if (self.passives.aim_rank > 0 && !self.take_aim)
+            || (self.rapid_mark && self.passives.aim_rank != 2)
+        {
+            return Err(Error::Unsupported);
+        }
+        if self.calling && !self.tensile {
+            return Err(Error::Unsupported);
+        }
+        if self.tensile && !self.trueshot {
+            return Err(Error::Unsupported);
+        }
+        if self.trueshot && !self.lock {
+            return Err(Error::Unsupported);
+        }
+        if self.lock && !(self.no_scope && self.unload) {
+            return Err(Error::Unsupported);
+        }
+        if (self.no_scope || self.unload) && !self.take_aim {
+            return Err(Error::Unsupported);
+        }
+        if (self.take_aim && !self.rapid) || (self.rapid && !self.critical && !self.rapid_mark) {
+            return Err(Error::Unsupported);
+        }
+        Ok(self)
     }
 }
 

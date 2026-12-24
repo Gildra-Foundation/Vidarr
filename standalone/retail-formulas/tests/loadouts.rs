@@ -209,3 +209,29 @@ fn archived_actor_retains_omnium_and_rejects_overrides() {
     }
     assert!(from_simc_profile(254, &format!("talents={text}\nomnium_talents=128404:1")).is_err());
 }
+
+#[test]
+fn sentinel_audit_tracks_the_combat_parser() {
+    use retail_formulas::{loadout::decode_simc, marks::Sentinel};
+    let code = include_str!("loadouts.csv")
+        .lines()
+        .find(|row| row.starts_with("MID2_Hunter_Marksmanship,"))
+        .unwrap()
+        .split(',')
+        .nth(1)
+        .unwrap();
+    let build = decode_simc(254, code).unwrap();
+    let gaps = Sentinel::coverage(&build);
+    assert!(gaps.missing.is_empty());
+    assert!(gaps.unsupported.contains(&135713)); // Kill Shot
+    for entry in [137058, 137057, 137056, 137378, 137377, 137635] {
+        assert!(!gaps.unsupported.contains(&entry));
+    }
+    assert!(Sentinel::decode(code).is_err());
+    for line in include_str!("explosive_trace.txt").lines() {
+        let code = line.split_whitespace().next().unwrap();
+        let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());
+        assert!(gaps.missing.is_empty() && gaps.unsupported.is_empty());
+        assert!(Sentinel::decode(code).is_ok());
+    }
+}

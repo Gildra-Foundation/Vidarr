@@ -201,3 +201,10 @@ fn parse_profile(
     }
     Ok(build)
 }
+
+/// Node-level gaps only. Talent interactions and scenario support require separate checks.
+#[derive(Debug, PartialEq)]
+pub struct Coverage {
+    pub unsupported: Vec<u32>,
+    pub missing: Vec<u32>,
+}

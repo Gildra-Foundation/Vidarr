@@ -211,11 +211,7 @@ pub struct SlayerTalents {
     area_probe: bool,
 }
 
-#[derive(Debug, PartialEq)]
-pub struct Coverage {
-    pub unsupported: Vec<u32>,
-    pub missing: Vec<u32>,
-}
+pub use crate::loadout::Coverage;
 impl SlayerTalents {
     // The control always uses stance, both core generators, Rampage,
     // Recklessness, Reckless Abandon and the Slayer hero tree.

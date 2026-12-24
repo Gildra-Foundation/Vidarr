@@ -7,6 +7,10 @@ fn main() -> Result<(), String> {
     if archive {
         args.next();
     }
+    let gaps = args.peek().is_some_and(|s| s == "--gaps");
+    if gaps {
+        args.next();
+    }
     let id = args
         .next()
         .and_then(|s| s.parse::<u16>().ok())
@@ -24,6 +28,31 @@ fn main() -> Result<(), String> {
     .map_err(|e| format!("Invalid or unsupported talent fields: {e:?}"))?;
     if build.padding_delta != 0 {
         eprintln!("Archive padding delta (bits): {}", build.padding_delta);
+    }
+    if gaps {
+        let coverage = match id {
+            72 => retail_formulas::fury::controlled::rage::SlayerTalents::coverage(&build),
+            254 => retail_formulas::marks::Sentinel::coverage(&build),
+            _ => return Err("No node audit for this specialization".into()),
+        };
+        println!("status\ttree\tentry\trank\tname");
+        for id in coverage.missing {
+            let t = retail_formulas::talent(id).ok_or("Unknown required entry")?;
+            println!("missing\t{}\t{id}\t0\t{}", t.tree, t.name);
+        }
+        for item in build.active {
+            let t = item.talent();
+            if coverage.unsupported.contains(&t.entry) {
+                println!(
+                    "unsupported\t{}\t{}\t{}\t{}",
+                    t.tree,
+                    t.entry,
+                    item.rank(),
+                    t.name
+                );
+            }
+        }
+        return Ok(());
     }
     println!("tree\thero\tentry\trank\tspell\tname");
     for selected in build.active {

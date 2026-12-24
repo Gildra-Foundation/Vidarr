@@ -29,3 +29,15 @@ python3 probe_grants.py "$SIMC" --loadouts > tests/exports.csv
 ```sh
 cargo run --release --offline --example loadout -- --simc-archive 254 "$SIMC_SOURCE/profiles/MID2/MID2_Hunter_Marksmanship.simc"
 ```
+
+## Проверка неподключённых узлов
+
+Для моделей Slayer и Sentinel добавлен режим --gaps. Он показывает отсутствующие обязательные узлы и неподдерживаемые активные записи. Учитываются ранги и руны Omnium. Пустая таблица ещё не гарантирует поддержку сочетания талантов, экипировки, расы и сценария. Для Sentinel проверка узлов и подготовка боевого плана используют один разбор дерева.
+
+```sh
+cargo build --offline --release --example loadout
+target/release/examples/loadout --simc-archive --gaps 254 "$SIMC_SOURCE/profiles/MID2/MID2_Hunter_Marksmanship.simc" | cmp - tests/mid2_marks_gaps.tsv
+target/release/examples/loadout --gaps 72 tests/berserk.simc
+```
+
+[Снимок MID2 «Стрельбы»](tests/mid2_marks_gaps.tsv) содержит 59 неподдерживаемых записей. Из них 28 относятся к дереву класса, 13 к специализации, 13 к героическому дереву и 5 к рунам. Это число включает утилитарные эффекты. В дереве специализации распознаются 19 из 32 выбранных записей. Для подсчёта ступеней Take Aim используются отдельные записи. Оценивать долю покрытого урона по этому числу нельзя.
