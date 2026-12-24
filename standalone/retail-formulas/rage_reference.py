@@ -113,6 +113,14 @@ def reference(
     )
 
     if export_talents:
+        result.update(
+            rend=damage("rend_dot") if "rend_dot" in by_name else 0,
+            wild=buffs.get("wild_strikes", 0),
+            swings=sum(
+                by_name["auto_attack_" + h]["num_executes"]["mean"]
+                for h in ("mh", "oh")
+            ),
+        )
         result.update(talents=p["talents"])
     if extra:
         result.update(

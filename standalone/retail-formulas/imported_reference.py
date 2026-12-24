@@ -3,19 +3,18 @@
 import csv
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from berserk_reference import options
+from berserk_reference import options as berserk_options
 from rage_reference import reference
 
 
-def measure(case):
-    (spite, cruelty, deft, mid), rating = case
+def options(spite, cruelty, deft, mid):
     suffix = "".join(
         f"/{k}:{v}"
         for k, v in [("spite", spite), ("cruelty", cruelty), ("deft_experience", deft)]
         if v
     )
     tree = []
-    for line in options(4):
+    for line in berserk_options(4):
         if line.startswith("spec_talents="):
             line = line.replace("/cruelty:2/spite:2/deft_experience:2", "") + suffix
             if mid:
@@ -28,6 +27,12 @@ def measure(case):
             if mid in (3, 4):
                 line += "/134032:1"
         tree.append(line)
+    return tree
+
+
+def measure(case):
+    (spite, cruelty, deft, mid), rating = case
+    tree = options(spite, cruelty, deft, mid)
     seed = 3800000 + (spite * 9 + cruelty * 3 + deft) * 10000
     if mid > 1:
         seed += mid * 100000
