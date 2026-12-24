@@ -335,3 +335,63 @@ fn rapid_fire_default_latency() {
     assert_eq!(cases, 12);
     assert!(good);
 }
+
+#[test]
+fn shared_trajectories_preserve_single_candidate_results() {
+    use retail_combat::trials::estimate;
+    use retail_formulas::marks::{batch, Sentinel};
+    let fight = Encounter::new(vec![phase(123456)]).unwrap();
+    let rapid =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA")
+            .unwrap();
+    let take =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA")
+            .unwrap();
+    let inputs = [
+        (rapid, 40., 930., 420),
+        (take, 40., 930., 420),
+        (rapid, 20., 930., 420),
+        (rapid, 40., 930., 260),
+        (take, 40., 930., 260),
+        (take, 40., 680., 300),
+    ];
+    let plans = || {
+        inputs
+            .iter()
+            .map(|&(build, distance, haste, crit)| {
+                Plan::sentinel_bow(
+                    120 + crit / 30,
+                    560 + crit / 10,
+                    Ratings::secondary([crit as f64, haste, 680., 200.]),
+                    distance,
+                    build,
+                )
+                .unwrap()
+            })
+            .collect::<Vec<_>>()
+    };
+    for seed in [42, 73] {
+        let expected = plans()
+            .iter()
+            .map(|plan| {
+                estimate(100, |trial| {
+                    fight.dps(&mut plan.start(7).with_channel_lag(seed, trial))
+                })
+                .unwrap()
+            })
+            .collect::<Vec<_>>();
+        for workers in [1, 4] {
+            let mut candidates = plans();
+            candidates.reverse();
+            let mut scores =
+                batch::score(&fight, candidates, workers.try_into().unwrap(), 100, seed).unwrap();
+            scores.reverse();
+            assert_eq!(scores, expected);
+        }
+    }
+    let control = Plan::human_bow(120, 500, Ratings::default(), 40.).unwrap();
+    assert_eq!(
+        batch::score(&fight, vec![control], 1.try_into().unwrap(), 100, 42),
+        Err(Error::Unsupported)
+    );
+}

@@ -1,7 +1,7 @@
 //! Level-90 Marksmanship controls in marks_batch.py.
-use retail_combat::{batch, trials::estimate, Encounter, Phase};
+use retail_combat::{Encounter, Phase};
 use retail_formulas::{
-    marks::{Plan, Sentinel},
+    marks::{batch, Plan, Sentinel},
     ratings::Ratings,
 };
 use std::io::{self, BufRead};
@@ -56,12 +56,8 @@ fn main() -> Result<(), String> {
         plans.push(plan);
     }
     if let Some((n, seed)) = sampling {
-        let scores = batch::evaluate(&plans, 4.try_into().unwrap(), |plan| {
-            estimate(n, |trial| {
-                fight.dps(&mut plan.start(7).with_channel_lag(seed, trial))
-            })
-        })
-        .map_err(|e| format!("{e:?}"))?;
+        let scores = batch::score(&fight, plans, 4.try_into().unwrap(), n, seed)
+            .map_err(|e| format!("{e:?}"))?;
         for s in scores {
             println!("{} {} {}", s.mean, s.se, s.count);
         }

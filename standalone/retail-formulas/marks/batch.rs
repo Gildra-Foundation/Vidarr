@@ -1,0 +1,121 @@
+//! Reuse each channel trajectory only inside one encounter, trial range and seed.
+//! These two builds never branch on damage, crit, AP, mastery or versatility.
+use super::{Plan, AIMED, ARCANE, STEADY};
+use retail_combat::{
+    batch,
+    trials::{Accumulator, Estimate},
+    Encounter, Error, Event, Kind, Ms, Sink,
+};
+use std::{collections::BTreeMap, num::NonZeroUsize};
+
+#[derive(Clone)]
+struct Candidate {
+    index: usize,
+    damage: [f64; 5],
+    total: f64,
+    stats: Accumulator,
+}
+
+struct Group {
+    timeline: Plan,
+    candidates: Vec<Candidate>,
+}
+
+struct Apply<'a> {
+    candidates: &'a mut [Candidate],
+    unsupported: bool,
+}
+impl Sink for Apply<'_> {
+    fn record(&mut self, _: Ms, event: Event) {
+        let index = match (event.kind, event.spell) {
+            (Kind::Damage, 75) => 0,
+            (Kind::Damage, ARCANE) => 1,
+            (Kind::Damage, STEADY) => 2,
+            (Kind::Damage, AIMED) => 3,
+            (Kind::Damage, 257045) => 4,
+            _ => {
+                self.unsupported = true;
+                return;
+            }
+        };
+        // Preserve the single-candidate multiplication and summation order,
+        // including the mark multiplier captured at launch.
+        for c in &mut *self.candidates {
+            c.total += c.damage[index] * event.amount;
+        }
+    }
+}
+
+/// All plans must be checked channel builds. Every group is local to this call.
+/// Revisit the key before allowing effects that feed damage back into timing.
+pub fn score(
+    fight: &Encounter,
+    plans: Vec<Plan>,
+    workers: NonZeroUsize,
+    count: u64,
+    seed: u64,
+) -> Result<Vec<Estimate>, Error> {
+    if count < 2 {
+        return Err(Error::TrialCount);
+    }
+    let mut groups = BTreeMap::new();
+    for (index, mut plan) in plans.into_iter().enumerate() {
+        let rapid = plan.rapid.as_mut().ok_or(Error::Unsupported)?;
+        let aimed = plan.aimed.as_mut().ok_or(Error::Unsupported)?;
+        let damage = [
+            plan.auto.amount,
+            plan.arcane.amount,
+            plan.steady.amount,
+            aimed.shot.amount,
+            rapid.tick.amount,
+        ];
+        // Replace base damage with a unit coefficient for the shared event sink.
+        plan.auto.amount = 1.;
+        plan.arcane.amount = 1.;
+        plan.steady.amount = 1.;
+        aimed.shot.amount = 1.;
+        rapid.tick.amount = 1.;
+        let key = (
+            plan.build.ok_or(Error::Unsupported)?,
+            plan.haste.to_bits(),
+            plan.yards.to_bits(),
+        );
+        let group = groups.entry(key).or_insert_with(|| Group {
+            timeline: plan,
+            candidates: vec![],
+        });
+        group.candidates.push(Candidate {
+            index,
+            damage,
+            total: 0.,
+            stats: Accumulator::default(),
+        });
+    }
+    let duration = fight.duration() as f64 / 1000.;
+    let groups: Vec<_> = groups.into_values().collect();
+    let scores = batch::evaluate(&groups, workers, |group| {
+        let mut candidates = group.candidates.clone();
+        let mut sink = Apply {
+            candidates: &mut candidates,
+            unsupported: false,
+        };
+        for trial in 0..count {
+            let mut actor = group.timeline.start(7).with_channel_lag(seed, trial);
+            fight.run(&mut actor, &mut sink)?;
+            if sink.unsupported {
+                return Err(Error::Unsupported);
+            }
+            for c in &mut *sink.candidates {
+                c.stats.push(c.total / duration)?;
+                c.total = 0.;
+            }
+        }
+        candidates
+            .into_iter()
+            .map(|c| Ok((c.index, c.stats.finish()?)))
+            .collect::<Result<Vec<_>, Error>>()
+    })?;
+    let mut ordered: Vec<_> = scores.into_iter().flatten().collect();
+    ordered.sort_unstable_by_key(|x| x.0);
+    Ok(ordered.into_iter().map(|(_, s)| s).collect())
+}

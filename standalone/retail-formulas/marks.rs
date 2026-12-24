@@ -1,5 +1,6 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! No pet, equipment procs or queue latency.
+pub mod batch;
 use crate::Lifetime;
 use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
 
@@ -14,7 +15,7 @@ struct Rapid {
 
 const AIMED: u32 = 19434;
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Sentinel {
     critical: bool,
     rapid: bool,
@@ -93,6 +94,9 @@ struct Shot {
 }
 
 pub struct Plan {
+    build: Option<Sentinel>,
+    haste: f64,
+    yards: f64,
     rapid: Option<Rapid>,
     aimed: Option<Aimed>,
     auto: Shot,
@@ -267,6 +271,9 @@ impl Plan {
             None
         };
         Ok(Self {
+            build,
+            haste,
+            yards,
             rapid,
             aimed,
             auto,
