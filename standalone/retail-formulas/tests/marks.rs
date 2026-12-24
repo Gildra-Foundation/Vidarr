@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("quiver_trace.txt").lines())
         .chain(include_str!("fire_trace.txt").lines())
         .chain(include_str!("resets_trace.txt").lines())
         .chain(include_str!("rapid_trace.txt").lines())
@@ -270,6 +271,19 @@ fn sentinel_trace() {
         } else {
             actor
         };
+        let quiver: Vec<_> = if fields.peek().is_some_and(|s| s.starts_with('q')) {
+            fields.next().unwrap()[1..]
+                .bytes()
+                .map(|b| b == b'1')
+                .collect()
+        } else {
+            vec![]
+        };
+        let actor = if !quiver.is_empty() {
+            actor.replay_quiver(&quiver)
+        } else {
+            actor
+        };
         let mut trace = Trace(actor, vec![], vec![]);
         let mut hits = Hits::default();
         Encounter::new(vec![phase(seconds * 1000)])
@@ -283,6 +297,9 @@ fn sentinel_trace() {
                 }
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB" => {
                     "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA"
+                }
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA" => {
+                    "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYYwwsMYAAAAAAAAgHYgB"
                 }
                 _ => panic!("Missing baseline"),
             };
@@ -301,7 +318,8 @@ fn sentinel_trace() {
                     &mut baseline
                         .start(7)
                         .replay_lock(&outcomes)
-                        .replay_surging(&resets),
+                        .replay_surging(&resets)
+                        .replay_quiver(&quiver),
                     &mut plain,
                 )
                 .unwrap();
@@ -353,7 +371,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 72);
+    assert_eq!(cases, 84);
 }
 
 #[test]
@@ -366,6 +384,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("quiver.csv").lines().skip(1))
         .chain(include_str!("fire.csv").lines().skip(1))
         .chain(include_str!("resets.csv").lines().skip(1))
         .chain(include_str!("passives.csv").lines().skip(1))
@@ -388,6 +407,10 @@ fn rapid_fire_default_latency() {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "quiver" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYYwwsMYAAAAAAAAgHYgB",
+            "quiver_fire" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA"
+            }
             "fire" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8ADMA",
             "fire_aim" => {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB"
@@ -421,7 +444,7 @@ fn rapid_fire_default_latency() {
         let mut hits = Hits::default();
         let mut counts = [0.; 5];
         let mut ticks = retail_combat::trials::Accumulator::default();
-        let n = if matches!(build, "fire" | "fire_aim") {
+        let n = if matches!(build, "fire" | "fire_aim" | "quiver" | "quiver_fire") {
             20000
         } else {
             5000
@@ -463,7 +486,10 @@ fn rapid_fire_default_latency() {
         // A reset adds up to seven correlated ticks. SimC exports only
         // their mean. Under equal distributions, two independent equal-size
         // samples have a difference SE of sqrt(2) times the model SE.
-        let tick_limit = if matches!(build, "surging" | "resets" | "fire" | "fire_aim") {
+        let tick_limit = if matches!(
+            build,
+            "surging" | "resets" | "fire" | "fire_aim" | "quiver" | "quiver_fire"
+        ) {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
             0.10
@@ -474,7 +500,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 120);
+    assert_eq!(cases, 132);
     assert!(good);
 }
 
@@ -516,7 +542,13 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB",
     )
     .unwrap();
+    let quiver = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA",
+    )
+    .unwrap();
     let inputs = [
+        (quiver, 40., 930., 420),
+        (quiver, 40., 930., 260),
         (fire, 40., 930., 420),
         (fire, 40., 930., 260),
         (resets, 40., 930., 420),

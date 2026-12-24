@@ -13,6 +13,7 @@ use retail_combat::{
 use trueshot::Trueshot;
 
 struct Rapid {
+    quiver: f64,
     focus_fire: Option<(Ms, f64)>,
     tick: Shot,
     interval: Ms,
@@ -38,6 +39,7 @@ pub struct Sentinel {
     focused: bool,
     surging: bool,
     fire: bool,
+    quiver: bool,
     passives: passives::Passives,
 }
 
@@ -66,6 +68,10 @@ impl Sentinel {
         let focused = entries.contains(&(128716, 1));
         let surging = entries.contains(&(128717, 1));
         let fire = entries.contains(&(128401, 1));
+        let quiver = entries.contains(&(128372, 1));
+        if quiver && !(focused && surging) {
+            return Err(Error::Unsupported);
+        }
         if fire && !surging {
             return Err(Error::Unsupported);
         }
@@ -106,7 +112,8 @@ impl Sentinel {
                         | 128379
                         | 128716
                         | 128717
-                        | 128401,
+                        | 128401
+                        | 128372,
                     1
                 )
             )
@@ -136,6 +143,7 @@ impl Sentinel {
             focused,
             surging,
             fire,
+            quiver,
             passives,
         })
     }
@@ -389,6 +397,11 @@ impl Plan {
                 (1., 0)
             };
             Some(Rapid {
+                quiver: if build.quiver {
+                    value(473523, 2, Op::Fraction)?
+                } else {
+                    0.
+                },
                 focus_fire: if build.fire {
                     Some((duration(1277549)?, value(1277549, 1, Op::Multiplier)?))
                 } else {
@@ -404,6 +417,11 @@ impl Plan {
                         * modifiers.rapid
                         * if build.surging {
                             value(391559, 1, Op::Multiplier)?
+                        } else {
+                            1.
+                        }
+                        * if build.quiver {
+                            value(473523, 1, Op::Multiplier)?
                         } else {
                             1.
                         },
@@ -485,6 +503,7 @@ impl Plan {
             channel: None,
             lag: None,
             lock_until: 0,
+            quiver_proc: ProcStream::new(0, 0),
             lock_proc: ProcStream::new(0, 0),
             surge_proc: ProcStream::new(0, 0),
         }
@@ -520,10 +539,16 @@ pub struct Marks<'a> {
     lag: Option<Stream>,
     lock_until: Ms,
     surge_proc: ProcStream<'a>,
+    quiver_proc: ProcStream<'a>,
     lock_proc: ProcStream<'a>,
 }
 
 impl<'a> Marks<'a> {
+    /// Diagnostic replay only. Supply one outcome per Rapid Fire channel.
+    pub fn replay_quiver(mut self, outcomes: &'a [bool]) -> Self {
+        self.quiver_proc.replay(outcomes);
+        self
+    }
     /// Diagnostic replay only. Supply one outcome per Aimed Shot release.
     pub fn replay_surging(mut self, outcomes: &'a [bool]) -> Self {
         self.surge_proc.replay(outcomes);
@@ -542,10 +567,22 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.quiver_proc.rng = Stream::new(seed ^ 473523, trial);
         self.surge_proc.rng = Stream::new(seed ^ 391559, trial);
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
+    }
+    fn grant_lock(&mut self, now: Ms, duration: Ms) -> Result<(), Error> {
+        // The native stack-change callback refunds only on a new stack.
+        if self.lock_until <= now {
+            self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
+        }
+        self.lock_until = now.checked_add(duration).ok_or(Error::Duration)?;
+        if self.queued_aimed {
+            self.ready = now;
+        }
+        Ok(())
     }
     fn consume_precise(&mut self, now: Ms) -> Result<(), Error> {
         if now < self.precise_until {
@@ -665,13 +702,7 @@ impl Actor for Marks<'_> {
                     75 => {
                         if let Some((chance, duration)) = a.lock {
                             if self.lock_proc.roll(chance)? {
-                                if self.lock_until <= now {
-                                    self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
-                                }
-                                self.lock_until = after(duration)?;
-                                if self.queued_aimed {
-                                    self.ready = now;
-                                }
+                                self.grant_lock(now, duration)?;
                             }
                         }
                     }
@@ -759,6 +790,9 @@ impl Actor for Marks<'_> {
                     }
                     if build.no_scope {
                         self.precise_until = after(aimed.precise_duration)?;
+                    }
+                    if r.quiver > 0. && self.quiver_proc.roll(r.quiver)? {
+                        self.grant_lock(now, aimed.lock.ok_or(Error::Unavailable)?.1)?;
                     }
                     self.channel = Some(PulseTrain::new(now, r.interval, r.count)?);
                     self.rapid_ready = after((r.cooldown as f64 * self.rapid_rate) as Ms)?;
