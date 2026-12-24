@@ -23,9 +23,22 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
   const [selection, setSelection] = useState<{ searchId: string; key: string } | null>(null);
   const selected = (selection?.searchId === assembly.searchId && candidates.find(result => result.key === selection.key)) || recommended;
   const summary = useRef<HTMLHeadingElement>(null);
-  if (!selected) return assembly.marketFinalized ? <p role="status" className={tools.status}>{t(
-    "Рынок проверен. Среди доступных вариантов нет подтверждённого прироста DPS. Оставьте текущий комплект.",
-    "Market scanned. No verified DPS gain among available options. Keep your current loadout.")}</p> : null;
+  if (!selected) {
+    if (!assembly.marketFinalized) return null;
+    const reasons = assembly.enhancementOptimization?.reasons;
+    const notice = reasons?.includes("purchase_unresolved")
+      ? t("Несколько комплектов повышают DPS. Повторный расчёт не выявил явного победителя.",
+          "Several loadouts improve DPS. A second simulation found no clear winner.")
+      : reasons?.includes("equipped_unresolved")
+        ? t("Разница с текущим комплектом в пределах погрешности. Покупка пока не рекомендуется.",
+            "The difference from your current gear is within the margin of error. No purchase is recommended yet.")
+        : reasons?.includes("purchase_quote_changed")
+          ? t("Цена или наличие изменились. Запустите подбор заново.",
+              "Prices or availability changed. Run a new search.")
+          : t("Среди проверенных вариантов нет подтверждённого прироста DPS. Оставьте текущий комплект.",
+              "No verified DPS gain among the options checked. Keep your current loadout.");
+    return <p role="status" className={tools.status}>{notice}</p>;
+  }
   const label = (result: Result) => result.kind === "items" || result.enhancement?.configuration.consumables.length === 0 ? t("Только вещи", "Equipment only") : result.fullyEnhanced
     ? t("С камнями и чарами", "With gems and enchants") : t("Неполный комплект улучшений", "Partial enhancements");
   const alternatives = candidates.filter(candidate => candidate.key !== selected.key && candidate.key !== comparison?.value.key && candidate.key !== comparison?.dps.key);

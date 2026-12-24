@@ -30,6 +30,7 @@ export function marketArmorSeeds(context: AuctionGearContext, options: AuctionGe
 export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],
   baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal): Promise<AuctionEnhancementStageResult> {
   if (!context.coverage.discoveryComplete) throw new Error("search_not_ready");
+  const market = context.market.id, profile = context.profileFingerprint;
   const byId = new Map(options.map(o => [o.id,o]));
   const unique = new Map<string,AuctionGearOption[]>();
   for (const ids of [...leaders,...marketArmorSeeds(context,options).map(set => set.map(o=>o.id)),[]]) {
@@ -58,15 +59,17 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
     rows.push(...stage.recommendations.filter(r => r.configuration.status === "priced").slice(0,2));
   }
   if (!stage) throw new Error("search_not_ready");
-  const candidates = {market:context.market.id,profile:context.profileFingerprint,validUntil:0,
+  const candidates = {market,profile,validUntil:0,
     stage:{...stage,recommendations:rows}};
   const precise = rows.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
-  const fresh = precise ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
+  for (const reason of precise?.stage.reasons ?? []) reasons.add(reason);
+  const fresh = precise?.stage.recommendations.length ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
   signal.throwIfAborted();
   if (candidates.market !== context.market.id || candidates.profile !== context.profileFingerprint)
     throw new Error("search_expired");
   assertFreshMarket(context.market);
   const recommendations = fresh?.stage.recommendations ?? [];
+  if (precise?.stage.recommendations.length && !recommendations.length) reasons.add("purchase_quote_changed");
   for (const row of recommendations) {
     row.purchases = row.purchases.map(p=>({...p,currentItem:context.currentBySlot.get(p.slotType)}));
   }

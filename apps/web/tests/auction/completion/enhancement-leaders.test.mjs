@@ -163,7 +163,9 @@ test("adaptive confirmation is bounded by five, unresolved and negative results 
     if(mode==="confirm") confirmations++;
     return sim(changes?1100:1000,mode==="confirm"?2000:750);
   });
-  assert.equal(await refineEnhancementLeaders(request,current,[],signal,true),undefined);
+  const tie=await refineEnhancementLeaders(request,current,[],signal,true);
+  assert.deepEqual(tie.stage.reasons,["purchase_unresolved"]);
+  assert.deepEqual(tie.stage.recommendations,[]);
   assert.equal(confirmations,6);
   const negative=interactive(async(_items,_signal,changes)=>sim(changes?900:1000,750));
   assert.equal(await refineEnhancementLeaders(saved(),negative,[],signal,true),undefined);
@@ -182,4 +184,11 @@ test("adaptive confirmation rejects cancellation, expired markets and profile dr
     });
     await assert.rejects(refineEnhancementLeaders(saved(),current,[],controller.signal,true),/abort|expired|stale/i);
   }
+});
+
+test("equipped gear in the unresolved set has its own reason",async()=>{
+  const current=interactive(async(_items,_signal,changes,mode)=>sim(changes?1002:1000,mode==="confirm"?2000:750));
+  const result=await refineEnhancementLeaders(saved(),current,[],signal,true);
+  assert.deepEqual(result.stage.reasons,["equipped_unresolved"]);
+  assert.deepEqual(result.stage.recommendations,[]);
 });

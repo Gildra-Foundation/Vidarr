@@ -126,7 +126,11 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
     if (confirmation.rows.length !== remaining.rows.length) throw new Error("invalid_simulation_result");
     remaining = contenders(ranked(confirmation.rows),confirmation.baseline);
   }
-  if (remaining.equipped || remaining.rows.length !== 1) return;
+  if (!remaining.rows.length) return;
+  if (remaining.equipped || remaining.rows.length !== 1) {
+    const reason = remaining.equipped ? "equipped_unresolved" : "purchase_unresolved";
+    return {...saved, stage:{...saved.stage, recommendations:[], reasons:[...(saved.stage.reasons ?? []), reason]}};
+  }
   const recommendations = winners(remaining.rows,objective);
   return recommendations.length ? {...saved,stage:{...saved.stage,recommendations}} : undefined;
 }
