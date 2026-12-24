@@ -137,7 +137,12 @@ def reference(
         ) != lining:
             raise ValueError("Unexpected item proc")
     if equipped:
-        for name in ("genius_insight", "frenzied_focus"):
+        for name in (
+            "genius_insight",
+            "frenzied_focus",
+            "masterful_hunt",
+            "focused_hunt",
+        ):
             b = next((b for b in p["buffs"] if b["name"] == name), {})
             result[name] = b.get("uptime", 0)
             result[name + "_starts"] = b.get("start_count", 0)
