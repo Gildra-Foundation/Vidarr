@@ -93,10 +93,13 @@ class ByHaste(Aligned):
         self.keys = list(shortlist)
         self.stride = max_blocks
 
+    def group_key(self, k):
+        return self.rows[k][2]
+
     def plan(self, keys, block, first, count):
         groups = {}
         for k in keys:
-            groups.setdefault(self.rows[k][2], []).append(k)
+            groups.setdefault(self.group_key(k), []).append(k)
         step = max(1, 2000 // block)
         for i in range(0, count, step):
             for group in groups.values():
@@ -104,7 +107,7 @@ class ByHaste(Aligned):
                 idx = next(
                     j
                     for j, k in enumerate(self.keys)
-                    if self.rows[k][2] == self.rows[group[0]][2]
+                    if self.group_key(k) == self.group_key(group[0])
                 )
                 yield dict(
                     first=first + i,
@@ -142,3 +145,10 @@ class ByHaste(Aligned):
                     result.update(self._partition({k: values}, block, s, j["first"]))
             self.jobs.append(j)
         return result
+
+
+class ByHasteCrit(ByHaste):
+    """Separate crit-driven proc streams before sampling any fights."""
+
+    def group_key(self, k):
+        return self.rows[k][2], self.rows[k][1]

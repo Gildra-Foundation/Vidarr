@@ -102,3 +102,17 @@ class WorkerParity(TestCase):
         stored["final"]["scores"]["2"] -= 1
         stored["processes"][0]["seed"] += 1
         self.assertNotEqual(signature(stored), signature(actual))
+
+
+class CritGroups(TestCase):
+    def test_same_crit_and_haste_across_dropout(self):
+        from paired_iterations import ByHasteCrit
+
+        keys = [26, 18, 19, 27, 24]
+        adapter = ByHasteCrit(None, "stargazer", x.grid("stargazer"), {}, keys, 160)
+        jobs = list(adapter.plan(keys, 250, 10, 8))
+        self.assertEqual([j["keys"] for j in jobs], [[26, 27], [18, 19], [24]])
+        self.assertEqual([j["seed"] for j in jobs], [10, 170, 650])
+        jobs = list(adapter.plan([19, 27], 250, 18, 8))
+        self.assertEqual([j["seed"] for j in jobs], [178, 18])
+        self.assertEqual([adapter.backup(j) for j in jobs], [[1138], [1298]])

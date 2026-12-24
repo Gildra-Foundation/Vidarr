@@ -161,8 +161,8 @@ def finish(build, method, sim=None):
     )
 
 
-def check_final(r, build, first, file, sim=None):
-    adapter = ByHaste(
+def check_final(r, build, first, file, sim=None, adapter_type=ByHaste):
+    adapter = adapter_type(
         sim, build, r["grid"], r["bows"], r["shortlist"], LOOKS[-1] // BLOCK
     )
     if sim:
