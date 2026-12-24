@@ -185,6 +185,13 @@ export async function fetchAuctionItemReference(region: string, itemId: number, 
   }
 }
 
+export function verifiedNonEquipmentClass(raw: Record<string, unknown>, itemId: number) {
+  const classId = object(raw.item_class).id;
+  if (raw.id === itemId && raw.is_equippable === false && object(raw.inventory_type).type === "NON_EQUIP" &&
+      typeof classId === "number" && Number.isSafeInteger(classId) && classId >= 0 && classId !== 2 && classId !== 4)
+    return classId;
+}
+
 export async function getAuctionItemReferences(ids: number[], region: string, token: string, signal: AbortSignal, locale = "en_GB",
   nonEquipment?: Map<number, number>) {
   if (!["eu", "us", "kr", "tw"].includes(region) || ids.length > 256 || !["en_GB", "en_US", "ru_RU"].includes(locale)) throw new Error("invalid_item_reference_request");
@@ -226,11 +233,7 @@ export async function getAuctionItemReferences(ids: number[], region: string, to
         chunks.push(chunk);
       }
       const raw = object(JSON.parse(Buffer.concat(chunks).toString("utf8")));
-      const classId = object(raw.item_class).id;
-      if (raw.id === itemId && raw.is_equippable === false && object(raw.inventory_type).type === "NON_EQUIP" &&
-          typeof classId === "number" && Number.isSafeInteger(classId) && classId >= 0 && classId !== 2 && classId !== 4) {
-        nonEquipmentClass = classId;
-      }
+      nonEquipmentClass = verifiedNonEquipmentClass(raw, itemId);
       value = parseAuctionItemReference(raw, itemId);
     }
     requestSignal.throwIfAborted();

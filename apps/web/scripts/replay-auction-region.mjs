@@ -1,3 +1,4 @@
+import { verifiedNonEquipmentClass } from "../lib/wow/auctionItemReference.ts";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -89,6 +90,9 @@ export function classify(region) {
     region.manifest.files.filter((f) => f.id).map((f) => f.sha256),
   );
   assert.deepEqual(facts.versions, ["12.1.0.69587", "12.1.5.70783"]);
+  const fallback = fixture("class-references");
+  assert.deepEqual(fallback.sources, facts.sources);
+  assert.equal(fallback.region, region.manifest.region);
   const summary = [];
   for (const market of region.realms.values()) {
     const start = performance.now();
@@ -96,13 +100,17 @@ export function classify(region) {
     const cold = performance.now() - start;
     const coverage = auctionGearDiscoveryCoverage(state);
     assert.ok(coverage.balanced && coverage.sourceBalanced);
-    const counts = { unknown: 0, nonGear: 0, gear: 0, gearUnsupported: 0, neck: 0 };
+    const counts = { fallback: 0, unknown: 0, nonGear: 0, gear: 0, gearUnsupported: 0, neck: 0 };
     const supported = new Set([...state.offers.values()].flat().map((o) => o.auctionId));
     const ids = new Set();
     for (const lot of market.offers) {
       const [a, b] = facts.items[lot.itemId];
       if (!a || !b || a.some((v, i) => v !== b[i])) {
-        counts.unknown++;
+        const current = verifiedNonEquipmentClass(fallback.facts[lot.itemId] ?? {}, lot.itemId);
+        if (current !== undefined && (!a || a[0] === current) && (!b || b[0] === current)) {
+          counts.nonGear++;
+          counts.fallback++;
+        } else counts.unknown++;
         continue;
       }
       if (![2, 4].includes(a[0])) {
