@@ -226,7 +226,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
     assert!(gaps.unsupported.contains(&128396)); // Master Marksman
     for entry in [
         137058, 137057, 137056, 137378, 137377, 137635, 135713, 128397, 128376, 128381, 132194,
-        128384, 128386,
+        128384, 128386, 128400, 132195, 128406, 128408,
     ] {
         assert!(!gaps.unsupported.contains(&entry));
     }
@@ -236,6 +236,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("kill_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
+        .chain(include_str!("volume_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());
