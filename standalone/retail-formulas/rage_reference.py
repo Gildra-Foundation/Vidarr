@@ -122,6 +122,15 @@ def reference(
     )
 
     if equipped:
+        for key in (
+            "guillotine",
+            "perfected_guillotine",
+            "venomfang",
+            "venomfang_burst",
+        ):
+            action = by_name.get(key, {})
+            result[key] = action.get("actual_amount", {}).get("mean", 0) / seconds
+            result[key + "_count"] = action.get("num_executes", {}).get("mean", 0)
         pre = p["collected_data"]["buffed_stats"]
         result.update(
             strength=pre["attribute"]["strength"],
@@ -166,6 +175,15 @@ def reference(
             glove_procs=by_name["voidclaw"]["num_executes"]["mean"],
         )
     if export_talents:
+        for key in (
+            "guillotine",
+            "perfected_guillotine",
+            "venomfang",
+            "venomfang_burst",
+        ):
+            action = by_name.get(key, {})
+            result[key] = action.get("actual_amount", {}).get("mean", 0) / seconds
+            result[key + "_count"] = action.get("num_executes", {}).get("mean", 0)
         pre = p["collected_data"]["buffed_stats"]
         result.update(
             race=p["race"],
