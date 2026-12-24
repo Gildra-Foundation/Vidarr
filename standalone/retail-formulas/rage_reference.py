@@ -15,7 +15,7 @@ def sources(stats):
         yield from sources(s.get("children", []))
 
 
-def reference(case, *, extra=(), seed_offset=0, demise=False):
+def reference(case, *, extra=(), seed_offset=0, demise=False, native=False):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
     args = (
@@ -26,12 +26,21 @@ def reference(case, *, extra=(), seed_offset=0, demise=False):
             for stat in ["crit", "haste", "mastery", "versatility"]
         ]
     )
+    profile = ["tests/rage.simc"]
+    if native:
+        if any(s.startswith("actions") for s in extra):
+            raise ValueError("Native APL must not override actions")
+        profile = [
+            s
+            for s in Path(profile[0]).read_text().splitlines()
+            if not s.startswith(("actions", "spec_talents="))
+        ]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "fight.json"
         subprocess.run(
             [
                 sys.argv[1],
-                "tests/rage.simc",
+                *profile,
                 "debug=0",
                 "iterations=10001",
                 f"max_time={seconds}",
@@ -140,6 +149,11 @@ def reference(case, *, extra=(), seed_offset=0, demise=False):
             imminent=buffs.get("imminent_demise", 0),
             reap=damage("reap_the_storm_execute") if reap else 0,
             reaps=reap["num_executes"]["mean"] if reap else 0,
+        )
+    if native:
+        result.update(
+            charge=damage("charge_impact"),
+            charges=by_name["charge_impact"]["num_executes"]["mean"],
         )
     return result
 
