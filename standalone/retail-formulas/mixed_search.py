@@ -123,11 +123,19 @@ def load_screen(build, method):
 
 def finish(build, method, sim=None):
     r = load_screen(build, method)
+    return check_final(
+        r,
+        build,
+        seed(build, method) + len(r["grid"]),
+        path(build, method, "final"),
+        sim,
+    )
+
+
+def check_final(r, build, first, file, sim=None):
     adapter = ByHaste(
         sim, build, r["grid"], r["bows"], r["shortlist"], LOOKS[-1] // BLOCK
     )
-    first = seed(build, method) + len(r["grid"])
-    file = path(build, method, "final")
     if sim:
         final = paired.verify(r["shortlist"], adapter, LOOKS, first, BLOCK)
         file.write_text(
