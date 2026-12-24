@@ -71,6 +71,16 @@ function estimate(spec, talents, companions, source) {
   return predictions;
 }
 
+export function projectOwnedSockets(domain, source) {
+  const { input } = prepareEversong("neck100-v3");
+  assert.equal(input.equipment.equipped_items.flatMap((i) => i.sockets ?? []).filter((s) => s.item).length, 0);
+  assert.equal(domain.sources[0], input.sha256);
+  const { mixed } = projectRatings(domain, source, {});
+  const special = estimate(72, input.talents, [], source);
+  for (const [id, dps] of special) mixed.set(id, { dps });
+  return mixed;
+}
+
 export function replayDiamonds() {
   const domain = socketDomain("equipped");
   const profiles = checkProfiles();
@@ -131,13 +141,9 @@ export function replayDiamonds() {
     });
   }
   const streams = streamInputs(domain);
-  const { input } = prepareEversong("neck100-v3");
-  assert.equal(input.equipment.equipped_items.flatMap((i) => i.sockets ?? []).filter((s) => s.item).length, 0);
   const markets = [];
   for (const source of ["original", "first"]) {
-    const { mixed } = projectRatings(domain, streams[source], {});
-    const special = estimate(72, input.talents, [], streams[source]);
-    for (const [id, dps] of special) mixed.set(id, { dps });
+    const mixed = projectOwnedSockets(domain, streams[source]);
     for (const target of ["confirm", "second"]) {
       const { hit, first, worstLoss, mae, maxError, significantLosses } = compareStreams(
         domain,

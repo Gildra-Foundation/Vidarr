@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { captureMarket } from "../../../scripts/capture-auction-market.mjs";
 import { readMarket } from "../../../scripts/replay-auction-region.mjs";
 const token = async () => "secret";
+const date = Math.floor(Date.now() / 60000) * 60000;
 const fake =
   (delta = 0) =>
   async (url, { headers, redirect }) => {
@@ -13,7 +14,7 @@ const fake =
     assert.equal(redirect, "error");
     const goods = url.includes("commodities");
     const auctions = [{ id: 1, item: { id: 123 }, quantity: 1, ...(goods ? { unit_price: 5 } : { buyout: 20 }) }];
-    const date = Math.floor(Date.now() / 60000) * 60000;
+
     return Response.json(
       { auctions, _links: { href: "private" } },
       { headers: { "last-modified": new Date(date - (goods ? 0 : delta)).toUTCString() } },
