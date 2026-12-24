@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import approach as movement
 from equipped_reference import snapshot
 from hunt_reference import args_for, PROFILE
 from plate_search import metadata, encode_gear, search
@@ -129,7 +130,7 @@ def sample(i, n, seed, full=False, *, gem=240900, approach=False):
         )
     args = [amethyst.replace(s, gem) for s in args]
     if approach:
-        args.append("raid_events+=/movement,first=10,cooldown=10,distance=24")
+        args.append(movement.simc())
     d = reference(
         (150, 0),
         extra=args,
@@ -152,7 +153,7 @@ def sample(i, n, seed, full=False, *, gem=240900, approach=False):
         or min(d["masterful_hunt"], d["focused_hunt"]) <= 0
     ):
         raise ValueError(i)
-    if approach and (d["movement_starts"] != 14 or d["charges"] <= 1):
+    if approach and (d["movement_starts"] != len(movement.STARTS) or d["charges"] <= 1):
         raise ValueError("Movement")
     return dict(n=n, seed=d["seed"], dps=d["dps"], se=d["se"])
 

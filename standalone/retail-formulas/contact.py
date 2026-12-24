@@ -7,6 +7,7 @@ from statistics import mean
 import subprocess
 import gem_grid as g
 import sys
+import approach as movement
 import json
 from melee_control import arguments, CASES
 from rage_reference import reference
@@ -23,7 +24,7 @@ def simulate(i, trials=5000):
         (150, 0),
         extra=[
             *args,
-            f"raid_events+=/movement,first=10,cooldown=10,distance={distance}",
+            movement.simc(distance),
         ],
         seed_offset=33000000 + i,
         native=True,
@@ -36,7 +37,7 @@ def simulate(i, trials=5000):
     )
     if (
         "talents=" + d["talents"] not in args
-        or d["movement_starts"] != 14
+        or d["movement_starts"] != len(movement.STARTS)
         or d["charges"] <= 1
     ):
         raise ValueError((i, d["charges"], d["movement_starts"], d["movement"]))
@@ -80,10 +81,7 @@ def predict(distance, profile, keys, n):
             "34000000",
             "--native",
             "150",
-            "--phases",
-            "tests/approach.txt",
-            "--approach",
-            str(distance),
+            *movement.rust(distance),
             "--contact-metrics",
             flag,
             str(g.PROFILES[profile].PROFILE),
@@ -103,7 +101,7 @@ def report(n):
         if (
             r["seed"] != 33793150 + i
             or r["n"] != 5000
-            or r["movement_starts"] != 14
+            or r["movement_starts"] != len(movement.STARTS)
             or r["charges"] <= 1
         ):
             raise ValueError("Contact sample")

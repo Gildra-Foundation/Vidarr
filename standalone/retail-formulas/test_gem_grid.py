@@ -60,3 +60,23 @@ class GemGrid(unittest.TestCase):
             ),
             "head=x,id=240900,gem_id=240898/240892,enchant_id=240900",
         )
+
+    def test_approaches_use_the_same_clock(self):
+        import approach
+
+        self.assertEqual(
+            approach.rust(), ["--phases", "tests/approach.txt", "--approach", "24"]
+        )
+        self.assertEqual(
+            approach.simc(), "raid_events+=/movement,first=10,cooldown=10,distance=24"
+        )
+        # Same overall duration but a shifted first movement.
+        shifted = (
+            approach.SCHEDULE.read_text()
+            .replace("10000 ", "10001 ", 1)
+            .replace("6000 ", "5999 ", 1)
+        )
+        with patch.object(approach, "SCHEDULE") as path:
+            path.read_text.return_value = shifted
+            with self.assertRaises(ValueError):
+                approach.rust()

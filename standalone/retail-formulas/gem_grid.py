@@ -5,6 +5,7 @@ from itertools import product
 from pathlib import Path
 import subprocess
 import sys
+import approach as movement
 import amethyst
 import mid2_batch
 import weapon_batch
@@ -50,11 +51,7 @@ def predict(profile, keys, *, approach=False):
             str(seed),
             "--native",
             "150",
-            *(
-                ["--phases", "tests/approach.txt", "--approach", "24"]
-                if approach
-                else []
-            ),
+            *(movement.rust() if approach else []),
             flag,
             str(PROFILES[profile].PROFILE),
         ],
