@@ -18,7 +18,7 @@ RATINGS = [
 N = 5000
 
 
-def sample(sim, level, ratings, seed):
+def sample(sim, level, ratings, seed, n=N):
     with tempfile.TemporaryDirectory() as tmp:
         report = Path(tmp) / "fight.json"
         subprocess.run(
@@ -38,7 +38,7 @@ def sample(sim, level, ratings, seed):
                     )
                 ],
                 "max_time=120",
-                f"iterations={N+1}",
+                f"iterations={n+1}",
                 f"seed={seed}",
                 f"json2={report}",
             ],
@@ -52,7 +52,7 @@ def sample(sim, level, ratings, seed):
     d = p["collected_data"]["dps"]
     if (
         doc["git_revision"] != "18428cd"
-        or d["count"] != N
+        or d["count"] != n
         or doc["sim"]["options"]["seed"] != seed
         or bow["speedSeconds"] != 3
         or not gear["gildra_no_item_effects"]
@@ -71,7 +71,7 @@ def sample(sim, level, ratings, seed):
         int(bow["minDamage"] + bow["maxDamage"]),
         *ratings,
         seed,
-        N,
+        n,
         shots["auto_shot"],
         shots["arcane_shot"],
         shots["steady_shot"],
