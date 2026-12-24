@@ -107,8 +107,7 @@ func validateVariantRequest(input GearVariantRequest) error {
 			return errors.New("invalid variant key")
 		}
 		seen[v.Key] = true
-		check := SimulationInput{Spec: input.Spec, Scenario: "single-target", FightLengthSeconds: 30, Targets: 1, Rules: []string{"variant-probe"}, TalentLoadout: strings.Repeat("A", 30), Armory: &ArmorySnapshot{Profile: json.RawMessage(`{}`), Equipment: json.RawMessage(`{}`), Specializations: json.RawMessage(`{}`)}, GearChange: &v.Change}
-		if err := ValidateInput(check); err != nil {
+		if err := validateGearChanges([]GearChange{v.Change}, true); err != nil {
 			return err
 		}
 	}

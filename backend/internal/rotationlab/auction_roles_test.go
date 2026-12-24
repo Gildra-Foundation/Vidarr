@@ -9,11 +9,14 @@ import (
 	"time"
 )
 
-func TestAuctionRoleSimC(t *testing.T) {
-	binary := os.Getenv("GILDRA_ROTATION_SIMC")
-	if binary == "" {
-		t.Skip("requires native SimC")
-	}
+type auctionArmoryControl struct {
+	Spec, Talents     string
+	ID, ClassID, Race int
+	Equipment         json.RawMessage
+}
+
+func auctionArmoryControls(t *testing.T) []auctionArmoryControl {
+	t.Helper()
 	fixture := os.Getenv("GILDRA_AUCTION_ARMORY_CONTROLS")
 	if fixture == "" {
 		t.Skip("generate the M16 controls with retail_search.armory_controls")
@@ -22,15 +25,27 @@ func TestAuctionRoleSimC(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var controls []struct {
-		Spec, Talents     string
-		ID, ClassID, Race int
-		Equipment         json.RawMessage
-	}
+	var controls []auctionArmoryControl
 	if err = json.Unmarshal(data, &controls); err != nil || len(controls) != 38 {
 		t.Fatalf("invalid controls %d: %v", len(controls), err)
 	}
+	seen := map[string]bool{}
 	for _, row := range controls {
+		ref, known := supportedSpecs[row.Spec]
+		if !known || seen[row.Spec] || row.Talents == "" || (ref.Role == "heal" && healerDamageModels[row.Spec].actor == "") {
+			t.Fatalf("invalid control: %s", row.Spec)
+		}
+		seen[row.Spec] = true
+	}
+	return controls
+}
+
+func TestAuctionRoleSimC(t *testing.T) {
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("requires native SimC")
+	}
+	for _, row := range auctionArmoryControls(t) {
 		row := row
 		t.Run(row.Spec, func(t *testing.T) {
 			t.Parallel()

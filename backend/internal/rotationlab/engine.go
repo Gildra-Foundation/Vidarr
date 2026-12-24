@@ -120,19 +120,19 @@ func ValidateInput(input SimulationInput) error {
 	if input.GearChange != nil {
 		changes = append(changes, *input.GearChange)
 	}
-	return validateGearChanges(changes, input.Armory != nil)
+	if len(changes) > 0 && input.Armory == nil {
+		return errors.New("gear replacement requires an armory snapshot")
+	}
+	return validateGearChanges(changes, input.gearMode())
 }
 
-func validateGearChanges(changes []GearChange, hasArmory bool) error {
+func validateGearChanges(changes []GearChange, nativeGear bool) error {
 	seenSlots := map[string]bool{}
 	for _, change := range changes {
 		if seenSlots[change.Slot] {
 			return errors.New("duplicate gear slot")
 		}
 		seenSlots[change.Slot] = true
-		if !hasArmory {
-			return errors.New("gear replacement requires an armory snapshot")
-		}
 		if !simCGearSlots[change.Slot] || change.ItemID <= 0 || change.ItemID > 10_000_000 {
 			return errors.New("invalid gear replacement")
 		}
@@ -142,9 +142,12 @@ func validateGearChanges(changes []GearChange, hasArmory bool) error {
 		if len(change.BonusIDs) > 20 || change.EnchantID < 0 || change.EnchantID > 10_000_000 || len(change.GemIDs) > 3 {
 			return errors.New("invalid gear modifiers")
 		}
+		// Retail item exports can repeat bonus IDs (including 12854 and
+		// 12214). Pass the bounded list intact to SimC for item probes
+		// and native gear scoring. Keep the editor's stricter contract.
 		seenModifiers := map[int]bool{}
 		for _, id := range change.BonusIDs {
-			if id <= 0 || id > 1_000_000 || seenModifiers[id] {
+			if id <= 0 || id > 1_000_000 || (!nativeGear && seenModifiers[id]) {
 				return errors.New("invalid or duplicate bonus id")
 			}
 			seenModifiers[id] = true

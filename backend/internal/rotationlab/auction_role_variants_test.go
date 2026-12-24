@@ -2,7 +2,9 @@ package rotationlab
 
 import (
 	"context"
+	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 	"time"
 )
@@ -37,5 +39,86 @@ func TestAuctionArmoryVariantMatrix(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestAuctionDonorVariants(t *testing.T) {
+	binary := os.Getenv("GILDRA_ROTATION_SIMC")
+	if binary == "" {
+		t.Skip("requires native SimC with item metadata")
+	}
+	e := SimCEngine{binary: binary, iterations: 100, timeout: 60 * time.Second, limit: make(chan struct{}, 3)}
+	for _, row := range auctionArmoryControls(t) {
+		row := row
+		t.Run(row.Spec, func(t *testing.T) {
+			t.Parallel()
+			var items []struct {
+				Slot  struct{ Type string }
+				Item  struct{ ID int }
+				Bonus []int `json:"bonus_list"`
+			}
+			if err := json.Unmarshal(row.Equipment, &items); err != nil || len(items) < 15 {
+				t.Fatalf("invalid items: %v", err)
+			}
+			req := GearVariantRequest{Spec: row.Spec, CharacterLevel: 90}
+			for _, item := range items {
+				slot := strings.ToLower(item.Slot.Type)
+				if strings.HasPrefix(slot, "finger_") || strings.HasPrefix(slot, "trinket_") {
+					slot = strings.ReplaceAll(slot, "_", "")
+				}
+				req.Variants = append(req.Variants, GearVariantInput{Key: slot, Change: GearChange{Slot: slot, ItemID: item.Item.ID, BonusIDs: item.Bonus}})
+			}
+			r, err := e.ResolveGearVariants(context.Background(), req)
+			if err != nil || len(r.Variants) != len(items) {
+				t.Fatalf("resolve: %v", err)
+			}
+			for i, v := range r.Variants {
+				if v.Error != "" || v.ItemID != items[i].Item.ID || v.Key != req.Variants[i].Key || v.ItemLevel <= 0 || v.InventoryType <= 0 || v.ItemClassID == 2 && !validGearVariantWeapon(v.Weapon) {
+					t.Errorf("invalid %s %d %s %d %d", v.Key, v.ItemID, v.Error, v.ItemLevel, v.InventoryType)
+				}
+			}
+			t.Logf("%s items=%d", row.Spec, len(items))
+		})
+	}
+}
+
+func TestNativeBonusMultiplicity(t *testing.T) {
+	changes := []GearChange{
+		{Slot: "finger1", ItemID: 159459, BonusIDs: []int{12854, 13440}},
+		{Slot: "finger1", ItemID: 159459, BonusIDs: []int{12854, 12854, 13440}},
+	}
+	in := nativeGearInput(t)
+	in.Precision = auctionCandidatePrecision
+	req := GearVariantRequest{Spec: in.Spec, CharacterLevel: 90, Variants: []GearVariantInput{{Key: "single", Change: changes[0]}, {Key: "repeat", Change: changes[1]}}}
+	if err := validateVariantRequest(req); err != nil {
+		t.Fatal(err)
+	}
+	keys := gearVariantKeys(req)
+	if keys[0] == keys[1] || !strings.Contains(serializeGearChange(changes[1]), "bonus_id=12854/12854/13440") {
+		t.Fatal("lost native bonus multiplicity")
+	}
+	batch := simulationBatch{Base: in, Candidates: []batchCandidate{{GearChanges: changes[:1]}, {GearChanges: changes[1:]}}}
+	if err := batch.validate(); err != nil {
+		t.Fatal(err)
+	}
+	in.GearChanges = changes[1:]
+	if err := ValidateInput(in); err != nil {
+		t.Fatal(err)
+	}
+	in.Armory = nil
+	if ValidateInput(in) == nil {
+		t.Fatal("replacement without armory")
+	}
+	for _, bad := range [][]int{{12854, 0}, {12854, 1000001}, make([]int, 21)} {
+		if len(bad) == 21 {
+			for i := range bad {
+				bad[i] = 12854
+			}
+		}
+		req.Variants[1].Change.BonusIDs = bad
+		changes[1].BonusIDs = bad
+		if validateVariantRequest(req) == nil || batch.validate() == nil {
+			t.Fatal("invalid bonuses")
+		}
 	}
 }
