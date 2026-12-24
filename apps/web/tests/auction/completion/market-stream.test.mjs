@@ -57,3 +57,49 @@ test('reject impossible cursor positions and duplicate lane claims',async()=>{
     await assert.rejects(marketSeeds(context,options,signal,()=>false,cursor).next(),/invalid_search_checkpoint/);
   }
 });
+
+import {screenMarket} from '../../../lib/wow/auctionGearMarketFinal.ts';
+
+test('paged two-worker screens retain a late winning pair and match the full independent ranking',async()=>{
+  const {context,options}=market(20,30000);
+  const engine='SimulationCraft fixture · 18428cd';
+  const measure=dps=>({engine,iterations:100,confidence:95,dps,dpsError:1});
+  const priceTime=new Date().toISOString();
+  const quote=async()=>({prices:{},sourceUpdatedAt:priceTime,fetchedAt:priceTime});
+  for(const o of options) o.candidate.variants[0].resolution={engine,metadataVersion:3,enhancements:{
+    status:'verified',socketCount:0,socketColors:[0,0,0],socketBonusId:0,requiredProfessionId:0,requiredProfessionRank:0}};
+  const measured=new Set();
+  // Synthetic interaction is deliberately strongest for a low-level pair.
+  const score=(a,b)=>10000+21*a+b+(a===2&&b===1?1000:0);
+  Object.assign(context,{coverage:{discoveryComplete:true},market:{id:'fixture'},profileFingerprint:'fury',
+    specSlug:'fury',currentBySlot:new Map(),armory:{equipment:{equipped_items:[]}},
+    character:{level:90,region:'eu'},encounter:{fightLengthSeconds:120,targets:1},
+    simulate:async selected=>{
+      const ids=context.input.selectedSlots.map(slot=>selected.find(o=>o.candidate.slotType===slot)?.auctionId??0);
+      assert.ok(!measured.has(ids.join(',')));
+      measured.add(ids.join(','));
+      return measure(score(...ids));
+    }});
+  context.simulate.concurrency=async()=>2;
+  const expected=[];
+  for(let a=0;a<=20;a++) for(let b=0;b<=20;b++){
+    if(a!==b&&a+b<=30) expected.push(score(a,b));
+  }
+  expected.sort((a,b)=>b-a);
+  let page,result,pages=0;
+  const start=performance.now();
+  do {
+    const limit=measured.size+39;
+    const run=await screenMarket(context,options,measure(10000),[],signal,quote,{
+      previous:page,save:p=>{page=structuredClone(p);},shouldYield:()=>measured.size>=limit,
+    });
+    result=run.candidates.stage;
+    assert.ok(++pages<20);
+    assert.ok(page.cursor.pending.length<=2);
+    assert.ok(page.best.length<=5);
+  }while(result.marketProgress.processed!==result.marketProgress.positions);
+  console.log({pages,elapsedMs:performance.now()-start,measured:measured.size,
+    pageBytes:Buffer.byteLength(JSON.stringify(page)),peakKiB:process.resourceUsage().maxRSS});
+  assert.equal(measured.size,expected.length);
+  assert.deepEqual(result.recommendations.map(r=>r.simulation.dps),expected.slice(0,5));
+});
