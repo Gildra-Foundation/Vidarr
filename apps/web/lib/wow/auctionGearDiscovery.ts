@@ -291,7 +291,7 @@ function prioritizePendingDiscovery(state: AuctionGearDiscovery, characterLevel:
   state.variantKeys = state.variantKeys.slice(0, state.variantCursor).concat(pending);
 }
 
-function variantEntity(entity: CatalogGearEntity, offer: AuctionOffer, requiredLevel = 0, itemLevel = 1): CatalogGearEntity {
+export function variantEntity(entity: CatalogGearEntity, offer: AuctionOffer, requiredLevel = 0, itemLevel = 1): CatalogGearEntity {
   return { ...entity, tooltip: { blocks: [...(entity.tooltip?.blocks ?? []).filter(block => block.type !== "item_variants" && block.type !== "item_requirements"),
     { ...entity.tooltip?.blocks?.find(block => block.type === "item_requirements"), type: "item_requirements", required_level: requiredLevel },
     { type: "item_variants", entries: [{ key: auctionVariantKey(offer), item_level: itemLevel, context_id: offer.contextId,

@@ -53,13 +53,13 @@ export function readMarket(dir = archive) {
   return { manifest, prices, realms };
 }
 
-export function prepareRegion(input) {
+export function prepareRegion(input, ids = new Set([240948, 258911])) {
   const { manifest, realms } = input;
   const { input: actor } = prepareEversong("neck100-v3");
   const chosen = new Map();
   for (const market of realms.values()) {
     for (const o of market.offers) {
-      if (![240948, 258911].includes(o.itemId)) continue;
+      if (!ids.has(o.itemId)) continue;
       const key = auctionVariantKey(o),
         change = auctionVariantChange(o, "neck");
       if (chosen.has(key)) assert.deepEqual(chosen.get(key).change, change);

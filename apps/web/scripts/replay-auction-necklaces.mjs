@@ -1,0 +1,181 @@
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
+import { pathToFileURL } from "node:url";
+import { archive, readMarket, prepareRegion, prepareReferences } from "./replay-auction-region.mjs";
+import { auctionApplicationToken } from "../lib/wow/auctionBrowserData.ts";
+import { getAuctionItemReferences, nativeMatchesItemReference } from "../lib/wow/auctionItemReference.ts";
+import { auctionVariantKey } from "../lib/wow/auctionItemVariant.ts";
+
+const read = (dir, name) => JSON.parse(readFileSync(join(dir, name + ".json")));
+const save = (dir, name, value) =>
+  writeFileSync(join(dir, name + ".json"), JSON.stringify(value), { mode: 0o600 });
+export function necklaces(region) {
+  const facts = JSON.parse(gunzipSync(readFileSync(join(archive, "classes.json.gz"))));
+  assert.deepEqual(
+    facts.sources,
+    region.manifest.files.filter((f) => f.id).map((f) => f.sha256),
+  );
+  const ids = Object.entries(facts.items)
+    .filter(([, [a, b]]) => a?.[0] === 4 && a[2] === 2 && b?.[0] === 4 && b[2] === 2)
+    .map(([id]) => Number(id));
+  return new Set(ids);
+}
+async function capture(dir, region, ids) {
+  if (process.env.VIDARR_GILDRA_DEV === "1") {
+    const { connectDev } = await import("../../../local/gildra-dev.mjs");
+    await connectDev();
+  }
+  const token = await auctionApplicationToken();
+  const known = new Map(read(archive, "references").map((r) => [r.offer.itemId, r]));
+  const missing = [...ids].filter((id) => !known.has(id));
+  for (let i = 0; i < missing.length; i += 64) {
+    const part = await getAuctionItemReferences(
+      missing.slice(i, i + 64),
+      region.manifest.region,
+      token,
+      new AbortController().signal,
+    );
+    for (const [id, ref] of part) known.set(id, ref);
+  }
+  const refs = [...ids].map((id) => known.get(id)).filter(Boolean);
+  save(dir, "neck.references", refs);
+  console.log({ ids: ids.size, refs: refs.length });
+}
+
+import { normalizeGearCandidate } from "../lib/wow/gearCandidates.ts";
+import { variantEntity } from "../lib/wow/auctionGearDiscovery.ts";
+
+const context = {
+  slotType: "NECK",
+  classId: 1,
+  specId: 72,
+  raceId: 1,
+  faction: "ALLIANCE",
+  characterLevel: 90,
+  acquisition: { type: "auction", evidence: "auction" },
+  season: { id: "control", patch: "12.1", expansionId: 11, activityNames: [] },
+};
+
+export function catalogRestrictions(region) {
+  const load = (name) => JSON.parse(gunzipSync(readFileSync(join(archive, name + ".json.gz"))));
+  const facts = load("classes"),
+    requirements = load("requirements");
+  assert.deepEqual(
+    requirements.sources,
+    region.manifest.files.filter((f) => f.id).map((f) => f.sha256),
+  );
+  assert.deepEqual(facts.sources, requirements.sources);
+  assert.deepEqual(facts.versions, requirements.versions);
+  const records = new Map();
+  for (const [id, [first, last]] of Object.entries(facts.items)) {
+    if (![first, last].some((x) => [2, 4].includes(x?.[0]))) continue;
+    const [a, b] = requirements.items[id];
+    if (!first || !a || JSON.stringify(first) !== JSON.stringify(last) || JSON.stringify(a) !== JSON.stringify(b))
+      continue;
+    assert.equal(a.length, requirements.fields.length);
+    const payload = Object.fromEntries(requirements.fields.map((k, i) => [k, a[i]]));
+    assert.equal(Number(payload.InventoryType), first[2]);
+    records.set(Number(id), {
+      externalId: Number(id),
+      payload: { ...payload, ItemClass: first[0], ItemSubClass: first[1] },
+    });
+  }
+  return records;
+}
+
+function bind(input, proof) {
+  assert.equal(proof.sha256, input.sha256);
+  assert.deepEqual(
+    proof.variants.map((v) => [v.key, v.itemId]),
+    input.variants.map((v) => [v.key, v.change.itemId]),
+  );
+  const map = new Map(proof.variants.map((v) => [v.key, v]));
+  assert.equal(map.size, input.variants.length);
+  return map;
+}
+export function auditNecks(region, dir = archive) {
+  const ids = necklaces(region),
+    input = prepareRegion(region, ids);
+  const refs = read(dir, "neck.references");
+  const proof = bind(prepareReferences(refs), read(dir, "neckrefs.scores"));
+  const references = new Map(refs.map((r) => [r.offer.itemId, r]));
+  assert.equal(references.size, refs.length);
+  for (const id of references.keys()) assert.ok(ids.has(id));
+  const variants = bind(input, read(dir, "neck.scores"));
+  const catalog = catalogRestrictions(region);
+  const reasons = new Map(),
+    candidates = new Map(),
+    lots = [];
+  function classify(lot, key) {
+    const native = variants.get(key),
+      entity = catalog.get(lot.itemId);
+    if (!entity) return "catalog_unverified";
+    if (!native || native.error || native.itemLevel <= 0 || native.itemLevel > 1000) return "variant_unverified";
+    const candidate = normalizeGearCandidate(
+      variantEntity(entity, lot, native.requiredLevel, native.itemLevel),
+      context,
+    );
+    if (!candidate.eligible) return candidate.rejectionReasons[0];
+    if (
+      candidate.itemClassId !== native.itemClassId ||
+      candidate.itemSubclassId !== native.itemSubclassId ||
+      candidate.inventoryType !== native.inventoryType
+    )
+      return "catalog_mismatch";
+    if (candidate.constraints.limitCategoryId && !candidate.constraints.limitQuantity) return "limit_unverified";
+    const ref = references.get(lot.itemId);
+    if (!ref) return "reference_missing";
+    if (!nativeMatchesItemReference(ref, proof.get(auctionVariantKey(ref.offer)))) return "reference_mismatch";
+    if (!native.requiredLevel && ref.requiredLevel) return "level_unverified";
+    if (
+      native.metadataVersion !== 3 ||
+      native.enhancements.status !== "verified" ||
+      native.enhancements.requiredProfessionId
+    )
+      return "enhancements_unverified";
+    if (!native.nativeNoItemEffects) return "effects_unverified";
+    candidate.constraints.uniqueEquipped ||= native.uniqueEquipped;
+    candidate.constraints.setId = native.setId || candidate.constraints.setId;
+    candidate.itemLevel = native.itemLevel;
+    candidate.quality = native.quality;
+    candidates.set(key, candidate);
+    return "admitted";
+  }
+  for (const [realm, market] of region.realms)
+    for (const lot of market.offers) {
+      if (!ids.has(lot.itemId)) continue;
+      const key = auctionVariantKey(lot);
+      if (!reasons.has(key)) reasons.set(key, classify(lot, key));
+      lots.push({ realm, auction: lot.auctionId, item: lot.itemId, key, reason: reasons.get(key) });
+    }
+  assert.equal(reasons.size, variants.size);
+  return { input, variants, candidates, lots };
+}
+export function counts(lots) {
+  return Object.fromEntries(Object.entries(Object.groupBy(lots, (x) => x.reason)).map(([k, v]) => [k, v.length]));
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [dir = archive, mode = "audit"] = process.argv.slice(2);
+  const region = readMarket(),
+    ids = necklaces(region);
+  if (mode === "prepare") {
+    const refs = read(dir, "neck.references"),
+      actor = prepareRegion(region, ids);
+    save(dir, "neck.input", actor);
+    save(dir, "neckrefs.input", prepareReferences(refs));
+  } else if (mode === "capture") {
+    try {
+      await capture(dir, region, ids);
+    } catch (e) {
+      console.error(e.message);
+      process.exitCode = 1;
+    }
+    if (process.env.VIDARR_GILDRA_DEV === "1") process.exit(process.exitCode ?? 0);
+  } else if (mode === "audit") {
+    const { lots, candidates, variants } = auditNecks(region, dir);
+    console.log(counts(lots), candidates.size, variants.size);
+    save(dir, "neck.lots", lots);
+  } else throw new Error("unknown mode");
+}

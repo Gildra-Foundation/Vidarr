@@ -12,20 +12,23 @@ import (
 
 // Rebuild the comparison from both realms, deduplicating only mechanically
 // identical configurations. Keep errors alongside the unresolved variant.
-func TestRegionNecklaces(t *testing.T) { measureRegion(t, false) }
-func TestRegionDiamonds(t *testing.T)  { measureRegion(t, true) }
+func TestRegionNecklaces(t *testing.T) { measureRegion(t, "region", false) }
+func TestRegionDiamonds(t *testing.T)  { measureRegion(t, "region", true) }
 
-func measureRegion(t *testing.T, diamonds bool) {
+func TestAllNecklaces(t *testing.T) { measureRegion(t, "neck", false) }
+
+func measureRegion(t *testing.T, name string, diamonds bool) {
 	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_REGION_REPLAY")
 	if binary == "" || dir == "" {
 		t.Skip("requires prepared regional snapshot and native SimC")
 	}
-	fixture, actor := readEversongInput(t, dir, "region")
+	fixture, actor := readEversongInput(t, dir, name)
 	engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 5)}
 	type result struct {
 		Key    string             `json:"key"`
 		Gem    int                `json:"gem"`
 		Scores []batchMeasurement `json:"scores"`
+		Error  string             `json:"error,omitempty"`
 	}
 	out := struct {
 		SHA256   string                `json:"sha256"`
@@ -43,7 +46,9 @@ func measureRegion(t *testing.T, diamonds bool) {
 		tasks = append(tasks, task{in, row})
 	}
 	output := "region.scores.json"
-	if diamonds {
+	if name == "neck" {
+		output = "neck.combat.json"
+	} else if diamonds {
 		output = "region.gems.json"
 	} else {
 		add("equipped", 0, actor)
@@ -74,9 +79,18 @@ func measureRegion(t *testing.T, diamonds bool) {
 				t.Fatal("invalid neck")
 			}
 			gems := []int{0}
-			if diamonds {
-				c := v.Enhancements.SocketColors
-				if v.MetadataVersion != 3 || v.Enhancements.Status != "verified" || len(c) != 3 || c[0] != 14 || v.ItemLevel < 80 {
+			c := v.Enhancements.SocketColors
+			supportsGem := v.MetadataVersion == 3 && v.Enhancements.Status == "verified" && len(c) == 3 && c[0] == 14 && v.ItemLevel >= 80
+			if name == "neck" {
+				// These variants are bound to the same actor and already measured by TestRegionNecklaces and TestRegionDiamonds.
+				if v.ItemID == 240948 || v.ItemID == 258911 {
+					continue
+				}
+				if supportsGem {
+					gems = append(gems, 240971, 240983)
+				}
+			} else if diamonds {
+				if !supportsGem {
 					continue
 				}
 				gems = []int{240971, 240983}
@@ -106,6 +120,11 @@ func measureRegion(t *testing.T, diamonds bool) {
 					in.Precision = precision
 					score, err := engine.Simulate(context.Background(), in)
 					if err != nil {
+						if name == "neck" {
+							job.row.Error = "simulation_failed"
+							t.Log(err)
+							return
+						}
 						t.Fatal(err)
 					}
 					job.row.Scores = append(job.row.Scores, eversongMeasurement(score))
@@ -125,29 +144,44 @@ func measureRegion(t *testing.T, diamonds bool) {
 	}
 }
 
-func TestRegionReferences(t *testing.T) {
+func TestRegionReferences(t *testing.T) { resolveRegion(t, "refs") }
+func TestNecklaceMetadata(t *testing.T) {
+	resolveRegion(t, "neck")
+	resolveRegion(t, "neckrefs")
+}
+func resolveRegion(t *testing.T, name string) {
 	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_REGION_REPLAY")
 	if binary == "" || dir == "" {
 		t.Skip("requires prepared regional references and native SimC")
 	}
-	fixture, _ := readEversongInput(t, dir, "refs")
+	fixture, _ := readEversongInput(t, dir, name)
 	engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 1)}
-	req := GearVariantRequest{Spec: fixture.Spec, CharacterLevel: 90}
-	for _, v := range fixture.Variants {
-		req.Variants = append(req.Variants, v.GearVariantInput)
-	}
-	meta, err := engine.ResolveGearVariants(context.Background(), req)
-	if err != nil || len(meta.Variants) != len(req.Variants) {
-		t.Fatalf("metadata: %v", err)
+	var variants []GearVariantMetadata
+	for start := 0; start < len(fixture.Variants); start += maxVariantBatchSize {
+		req := GearVariantRequest{Spec: fixture.Spec, CharacterLevel: 90}
+		for _, v := range fixture.Variants[start:min(start+maxVariantBatchSize, len(fixture.Variants))] {
+			req.Variants = append(req.Variants, v.GearVariantInput)
+		}
+		meta, err := engine.ResolveGearVariants(context.Background(), req)
+		if err != nil || len(meta.Variants) != len(req.Variants) {
+			t.Fatalf("metadata: %v", err)
+		}
+		for i, v := range meta.Variants {
+			q := req.Variants[i]
+			if v.Key != q.Key || v.ItemID != q.Change.ItemID {
+				t.Fatal("wrong variant")
+			}
+			variants = append(variants, v)
+		}
 	}
 	data, err := json.Marshal(struct {
 		SHA256   string                `json:"sha256"`
 		Variants []GearVariantMetadata `json:"variants"`
-	}{fixture.SHA256, meta.Variants})
+	}{fixture.SHA256, variants})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err = os.WriteFile(filepath.Join(dir, "refs.scores.json"), data, 0600); err != nil {
+	if err = os.WriteFile(filepath.Join(dir, name+".scores.json"), data, 0600); err != nil {
 		t.Fatal(err)
 	}
 }
