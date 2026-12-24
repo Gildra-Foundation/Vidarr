@@ -80,3 +80,20 @@ class GemGrid(unittest.TestCase):
             path.read_text.return_value = shifted
             with self.assertRaises(ValueError):
                 approach.rust()
+
+    def test_scenario_identity(self):
+        for profile in g.PROFILES:
+            cases = [
+                (m, a, n)
+                for m in g.MODES
+                for a, n in [(False, 1), (True, 1), (False, 2), (False, 5)]
+            ]
+            self.assertEqual(len({g.path(profile, *c) for c in cases}), len(cases))
+            self.assertEqual(len({g.seed_for(profile, *c) for c in cases}), len(cases))
+        for n in (2, 5):
+            self.assertIn("--area-probe", g.phase_args(n))
+            with self.assertRaises(ValueError):
+                g.seed_for("MID1", "hybrid", True, n)
+            with patch.object(g.Path, "read_text", return_value="150000 0 1 1"):
+                with self.assertRaises(ValueError):
+                    g.phase_args(n)

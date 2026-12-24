@@ -1,10 +1,10 @@
 """Frozen gem × weapon candidates for equipped Slayer. Serial searches for wall time."""
 
+import argparse
 import json
 from itertools import product
 from pathlib import Path
 import subprocess
-import sys
 import approach as movement
 import amethyst
 import mid2_batch
@@ -38,11 +38,25 @@ def lines(profile):
         yield " ".join(ratings + fields[4:]) + "\n"
 
 
-def predict(profile, keys, *, approach=False, pack=False):
+def phase_args(targets):
+    if targets == 1:
+        return []
+    schedule = Path({2: "tests/two_targets.txt", 5: "tests/five_targets.txt"}[targets])
+    if list(map(int, schedule.read_text().split())) != [
+        150000,
+        0,
+        1,
+        *range(1, targets + 1),
+    ]:
+        raise ValueError("Phase mismatch")
+    return ["--phases", str(schedule), "--area-probe"]
+
+
+def predict(profile, keys, *, approach=False, targets=1):
     if list(keys) != list(range(len(rows(profile)))):
         raise ValueError("Unexpected grid")
     flag = "--trinket-effects" if profile == "MID1" else "--mid2"
-    seed = seed_for(profile, "hybrid", approach, pack) - 1
+    seed = seed_for(profile, "hybrid", approach, targets) - 1
     out = subprocess.check_output(
         [
             "target/release/examples/rage_search",
@@ -52,7 +66,7 @@ def predict(profile, keys, *, approach=False, pack=False):
             "--native",
             "150",
             *(movement.rust() if approach else []),
-            *(["--phases", "tests/five_targets.txt", "--area-probe"] if pack else []),
+            *phase_args(targets),
             flag,
             str(PROFILES[profile].PROFILE),
         ],
@@ -68,17 +82,23 @@ def predict(profile, keys, *, approach=False, pack=False):
     return scores
 
 
-def seed_for(profile, mode, approach=False, pack=False):
-    if approach and pack:
+def seed_for(profile, mode, approach=False, targets=1):
+    if targets not in (1, 2, 5):
+        raise ValueError("Unsupported targets")
+    if approach and targets != 1:
         raise ValueError("Unsupported movement in pack probe")
     return (
-        (60000000 if pack else 35000000 if approach else 24000000)
+        (
+            65000000
+            if targets == 2
+            else 60000000 if targets == 5 else 35000000 if approach else 24000000
+        )
         + 2000000 * list(PROFILES).index(profile)
         + 1000000 * MODES.index(mode)
     )
 
 
-def run(profile, mode, *, approach=False, pack=False):
+def run(profile, mode, *, approach=False, targets=1):
     grid = rows(profile)
     batch = PROFILES[profile]
 
@@ -93,14 +113,12 @@ def run(profile, mode, *, approach=False, pack=False):
                 full=True,
                 gem=gem,
                 approach=approach,
-                targets=5 if pack else 1,
+                targets=targets,
             )
-        return batch.sample(
-            key, n, seed, gem=gem, approach=approach, targets=5 if pack else 1
-        )
+        return batch.sample(key, n, seed, gem=gem, approach=approach, targets=targets)
 
     score = (
-        (lambda keys: predict(profile, keys, approach=approach, pack=pack))
+        (lambda keys: predict(profile, keys, approach=approach, targets=targets))
         if mode == "hybrid"
         else None
     )
@@ -108,13 +126,13 @@ def run(profile, mode, *, approach=False, pack=False):
         range(len(grid)),
         score,
         sample,
-        seed=seed_for(profile, mode, approach, pack),
+        seed=seed_for(profile, mode, approach, targets),
         budgets=LIMITS,
         reference_n=REFERENCE,
         workers=4,
         split=True,
     )
-    path(profile, mode, approach, pack).write_text(
+    path(profile, mode, approach, targets).write_text(
         json.dumps(dict(profile=profile, rows=grid, **r), indent=2, allow_nan=False)
         + "\n"
     )
@@ -129,21 +147,21 @@ def run(profile, mode, *, approach=False, pack=False):
     )
 
 
-def path(profile, mode, approach=False, pack=False):
-    if pack:
-        return Path(f"pack5_{profile}_{mode}.json")
+def path(profile, mode, approach=False, targets=1):
+    if targets != 1:
+        return Path(f"pack{targets}_{profile}_{mode}.json")
     if approach:
         return Path(f"approach_{profile}_{mode}.json")
     return Path(f"gems_{profile}_{mode}.json")
 
 
-def replay(profile, mode, *, approach=False, pack=False):
-    r = json.loads(path(profile, mode, approach, pack).read_text())
+def replay(profile, mode, *, approach=False, targets=1):
+    r = json.loads(path(profile, mode, approach, targets).read_text())
     grid = rows(profile)
     if r["profile"] != profile or list(map(tuple, r["rows"])) != grid:
         raise ValueError("Grid")
     scores = {int(k): v for k, v in r["scores"].items()}
-    seed = seed_for(profile, mode, approach, pack)
+    seed = seed_for(profile, mode, approach, targets)
     if list(scores) != list(range(len(grid))) or any(
         (row["n"], row["seed"])
         != ((TRIALS, seed - 1) if mode == "hybrid" else (REFERENCE, seed + i))
@@ -151,7 +169,7 @@ def replay(profile, mode, *, approach=False, pack=False):
     ):
         raise ValueError("Trials")
     if mode == "hybrid" and predict(
-        profile, scores, approach=approach, pack=pack
+        profile, scores, approach=approach, targets=targets
     ) != list(scores.values()):
         raise ValueError("Replay")
     if sorted(scores, key=lambda i: -scores[i]["dps"])[:5] != r["final"]["shortlist"]:
@@ -162,10 +180,24 @@ def replay(profile, mode, *, approach=False, pack=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--approach"]:
-        print(measure(*(replay("MID2", m, approach=True) for m in MODES), 0))
-    elif sys.argv[1:] in ([], ["--pack"]):
-        for profile in PROFILES:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("sim", nargs="?")
+    parser.add_argument("profile", nargs="?", choices=PROFILES)
+    parser.add_argument("mode", nargs="?", choices=MODES)
+    scenario = parser.add_mutually_exclusive_group()
+    scenario.add_argument("--approach", action="store_true")
+    scenario.add_argument(
+        "--pack", dest="targets", action="store_const", const=5, default=1
+    )
+    scenario.add_argument("--pair", dest="targets", action="store_const", const=2)
+    args = parser.parse_args()
+    if args.sim:
+        if not args.mode:
+            parser.error("Expected SIMC PROFILE MODE")
+        run(args.profile, args.mode, approach=args.approach, targets=args.targets)
+    else:
+        profiles = ("MID2",) if args.approach else PROFILES
+        for profile in profiles:
             baseline = rows(profile).index(
                 (240900, 8041, 7983, 0)
                 if profile == "MID1"
@@ -174,14 +206,10 @@ if __name__ == "__main__":
             print(
                 profile,
                 measure(
-                    *(replay(profile, m, pack="--pack" in sys.argv) for m in MODES),
+                    *(
+                        replay(profile, m, approach=args.approach, targets=args.targets)
+                        for m in MODES
+                    ),
                     baseline,
                 ),
             )
-    else:
-        run(
-            sys.argv[2],
-            sys.argv[3],
-            approach="--approach" in sys.argv,
-            pack="--pack" in sys.argv,
-        )

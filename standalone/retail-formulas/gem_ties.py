@@ -25,7 +25,8 @@ SEED = 64000000 if PACK else 39000000 if APPROACH else 28000000
 
 def finalists():
     grids = [
-        json.loads(g.path(PROFILE, m, APPROACH, PACK).read_text()) for m in g.MODES
+        json.loads(g.path(PROFILE, m, APPROACH, 5 if PACK else 1).read_text())
+        for m in g.MODES
     ]
     if any(list(map(tuple, d["rows"])) != g.rows(PROFILE) for d in grids):
         raise ValueError("Grid")
