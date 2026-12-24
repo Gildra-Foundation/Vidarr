@@ -217,7 +217,7 @@ impl RagePlan {
             match id {
                 112259 | 112255 | 112276 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
-                | 117381 | 117407 | 117385 | 117406 | 117398 | 123770
+                | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074
                     if slayer =>
                 {
                     ()
@@ -412,6 +412,7 @@ impl RagePlan {
             storm: storm::State::default(),
             slayer: slayer::State::default(),
             blows: [0; 2],
+            unhinged: [0; 2],
             hack_until: 0,
             hack_ready: 0,
             hack_ms: 0,
@@ -437,6 +438,7 @@ pub struct Fighter<'a> {
     pub gained: f64,
     pub rampages: usize,
     pub blows: [usize; 2],
+    pub unhinged: [usize; 2],
     hack_until: Ms,
     hack_ready: Ms,
     pub hack_ms: Ms,
@@ -563,6 +565,41 @@ impl Actor for Fighter<'_> {
                 self.gain(charge.rage);
             }
         }
+        // Odd Bladestorm ticks perform a background attack before the
+        // main hand. Tick zero has no attack. Recompute Enrage for the
+        // sweep and any simultaneous action after the background attack.
+        let active = if let Some(multiplier) = p
+            .storm
+            .as_ref()
+            .and_then(|plan| self.storm.background(plan, now))
+        {
+            let empowered = now < self.rotation.reck_until;
+            let hero = p.slayer.as_ref().ok_or(Error::Unsupported)?;
+            let target_factor = self.slayer.target(hero, now);
+            let mut background = |id, amount| emit(id, amount * target_factor);
+            if !empowered {
+                if let Some((base, trigger)) = self.slayer.attempt(hero, now, &mut self.rng)? {
+                    if trigger {
+                        self.execute.trigger(p.execute.as_ref().unwrap(), now);
+                    }
+                    background(
+                        445579,
+                        base * (1. + p.common.crit) * (1. + active * p.mastery),
+                    )?;
+                }
+            }
+            self.rotation.impacts(
+                now,
+                Some(StrikeFamily::Bloodthirst),
+                Some(multiplier),
+                &mut background,
+            )?;
+            self.unhinged[usize::from(empowered)] += 1;
+            self.gain(p.gain[0] * if empowered { p.ability_bonus } else { 1. });
+            self.rotation.enraged(now)
+        } else {
+            active
+        };
         let damage_factor = |empowered: bool| {
             let bonus = if empowered {
                 p.common.abandon.as_ref().unwrap().bonus_crit

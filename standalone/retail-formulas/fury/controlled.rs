@@ -283,15 +283,6 @@ impl Rotation<'_> {
         strike: Option<StrikeFamily>,
         target_factor: f64,
     ) -> Result<(), Error> {
-        let p = self.plan;
-        let empowered = now < self.reck_until;
-        let extra = if empowered {
-            p.abandon.as_ref().unwrap().bonus_crit
-        } else {
-            0.
-        };
-        let crit = (p.crit + extra).min(1.);
-        let enraged = self.enraged(now);
         let mut emit = |spell, amount| {
             out.emit(Event {
                 source: 0,
@@ -301,6 +292,27 @@ impl Rotation<'_> {
                 amount: amount * target_factor,
             })
         };
+        self.impacts(now, strike, None, &mut emit)
+    }
+
+    /// A background Bloodthirst shares its bleed and Enrage transitions
+    /// with the normal attack, without touching its cooldown or cast count.
+    fn impacts(
+        &mut self,
+        now: Ms,
+        strike: Option<StrikeFamily>,
+        background: Option<f64>,
+        emit: &mut impl FnMut(u32, f64) -> Result<(), Error>,
+    ) -> Result<(), Error> {
+        let p = self.plan;
+        let empowered = now < self.reck_until;
+        let extra = if empowered {
+            p.abandon.as_ref().unwrap().bonus_crit
+        } else {
+            0.
+        };
+        let crit = (p.crit + extra).min(1.);
+        let enraged = self.enraged(now);
         if let Some(dot) = &mut self.dot {
             if dot.consume(now)? {
                 let bleed = &p.abandon.as_ref().unwrap().bleed;
@@ -328,7 +340,9 @@ impl Rotation<'_> {
                 };
                 emit(
                     id,
-                    base * p.direct_factor * (1. + chance * p.crit_bonus * bonus),
+                    base * p.direct_factor
+                        * (1. + chance * p.crit_bonus * bonus)
+                        * background.unwrap_or(1.),
                 )
             };
             if matches!(selected, StrikeFamily::Bloodthirst) {
@@ -338,8 +352,10 @@ impl Rotation<'_> {
                     self.dot.as_mut().unwrap().apply(now)?;
                 }
                 self.after_bloodthirst(now, chance);
-                self.bt = now + p.bt_cd;
-                self.casts[0] += 1;
+                if background.is_none() {
+                    self.bt = now + p.bt_cd;
+                    self.casts[0] += 1;
+                }
             } else {
                 let main = if empowered { 4 } else { 2 };
                 hit(main, crit)?;

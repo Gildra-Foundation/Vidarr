@@ -8,6 +8,7 @@ use std::num::NonZeroUsize;
 pub(super) struct Plan {
     hands: [Part; 2],
     cyclone: f64,
+    unhinged: Option<f64>,
     interval: Ms,
     count: u32,
     cooldown: Ms,
@@ -24,7 +25,7 @@ impl Plan {
         direct: f64,
     ) -> Result<Option<Self>, crate::Error> {
         if build.entry(112284).is_none() {
-            if [117417, 117383, 112198]
+            if [117417, 117383, 112198, 136074]
                 .iter()
                 .any(|&id| build.entry(id).is_some())
             {
@@ -53,6 +54,7 @@ impl Plan {
         let bolt = spell(107570).unwrap();
         Ok(Some(Self {
             cyclone,
+            unhinged: build.entry(136074).map(|_| build.raw(136074, 2) / 100.),
             hands: [
                 Part::prepare(main, false, stats, direct * multiplier),
                 Part::prepare(off, true, stats, direct * multiplier),
@@ -73,11 +75,17 @@ impl Plan {
 pub(super) struct State {
     pub ready: Ms,
     pulses: Option<PulseTrain>,
+    odd: bool,
     bolt_ready: Ms,
     projectile: Option<(Ms, f64)>,
 }
 
 impl State {
+    pub fn background(&self, plan: &Plan, now: Ms) -> Option<f64> {
+        plan.unhinged.filter(|_| {
+            self.odd && self.pulses.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+        })
+    }
     pub fn bolt_in_flight(&self) -> bool {
         self.projectile.is_some()
     }
@@ -105,6 +113,7 @@ impl State {
         let gaps = plan.count - 1;
         let count = gaps + u32::from(extra);
         let interval = plan.interval * u64::from(gaps) / u64::from(count);
+        self.odd = false;
         self.pulses = Some(PulseTrain::new(now, interval, count + 1)?);
         Ok(())
     }
@@ -149,7 +158,11 @@ impl State {
         let Some(seq) = &mut self.pulses else {
             return Ok(0.);
         };
-        if !seq.consume(now)? || targets.is_empty() {
+        if !seq.consume(now)? {
+            return Ok(0.);
+        }
+        self.odd = !self.odd;
+        if targets.is_empty() {
             return Ok(0.);
         }
         let scale = Area {
