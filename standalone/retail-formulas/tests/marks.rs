@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
         .chain(include_str!("kill_trace.txt").lines())
@@ -376,7 +377,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 174);
+    assert_eq!(cases, 204);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -390,6 +391,7 @@ macro_rules! channel_controls {
     };
 }
 channel_controls!(rapid_fire_default_latency_rapid, "rapid.csv", 12, 5000);
+channel_controls!(rapid_fire_default_latency_volume, "volume.csv", 30, 20000);
 channel_controls!(rapid_fire_default_latency_vision, "vision.csv", 18, 20000);
 channel_controls!(rapid_fire_default_latency_volley, "volley.csv", 12, 20000);
 channel_controls!(rapid_fire_default_latency_kill, "kill.csv", 12, 20000);
@@ -438,6 +440,21 @@ fn check_channels(csv: &str, cases: usize, n: u64) {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "small1" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA"
+            }
+            "small2" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBDAAAgBAAAgZ2mxA"
+            }
+            "volume" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBzAAAAMAAAAMz2MG"
+            }
+            "frenzy" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZGwsMYGAAAgBAAAgZ2mxA"
+            }
+            "tenacious" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZGLYWGMDAAAwAAAAwMbzYA"
+            }
             "vision" => {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMDjZMDwsMYAAAAMAAAAMz2MG"
             }
@@ -645,7 +662,13 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZMDwsMYAAAAMAAAAMz2MG",
     )
     .unwrap();
+    let frenzy = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZGwsMYGAAAgBAAAgZ2mxA",
+    )
+    .unwrap();
     let inputs = [
+        (frenzy, 40., 930., 420),
+        (frenzy, 40., 930., 260),
         (vision, 40., 930., 420),
         (vision, 40., 930., 260),
         (bullet, 40., 930., 420),
@@ -860,4 +883,56 @@ fn vision_crit_order_and_single_use_bulletstorm() {
             }
         }
     }
+}
+
+#[test]
+fn volley_ranks_second_bullet_and_forced_mark() {
+    // All five profiles share the same shot clock. Compare expected damage
+    // with an identical random stream, including Aimed Shot mark consumption.
+    let mut builds = include_str!("volume_trace.txt")
+        .lines()
+        .step_by(6)
+        .map(|row| {
+            let code = row.split_whitespace().next().unwrap();
+            let build = retail_formulas::marks::Sentinel::decode(code).unwrap();
+            let plan = Plan::sentinel_bow(
+                135,
+                608,
+                Ratings::secondary([137., 1050., 0., 0.]),
+                40.,
+                build,
+            )
+            .unwrap();
+            let mut hits = Hits::default();
+            Encounter::new(vec![phase(20000)])
+                .unwrap()
+                .run(&mut plan.start(7), &mut hits)
+                .unwrap();
+            hits.0
+        });
+    let [one, two, volume, frenzy, tenacious]: [_; 5] =
+        std::array::from_fn(|_| builds.next().unwrap());
+    assert_eq!(frenzy, tenacious);
+    let mut aimed = vec![];
+    let mut first_rapid = None;
+    for i in 0..one.len() {
+        let (t, spell, base) = one[i];
+        let ratio = match spell {
+            260247 => 1.24 / 1.12,
+            212431 => 1.16 / 1.08,
+            _ => 1.,
+        };
+        assert_eq!((t, spell), (two[i].0, two[i].1));
+        assert!((two[i].2 / base - ratio).abs() < 1e-10);
+        if spell == 19434 {
+            aimed.push(volume[i].2 / two[i].2);
+        }
+        if spell == 257045 && first_rapid.is_none() {
+            first_rapid = Some(frenzy[i].2 / volume[i].2);
+        }
+    }
+    assert_eq!(&aimed[..2], &[1., 1.]);
+    assert!((aimed[2] - 1.2).abs() < 1e-10);
+    // 40% bonus guaranteed instead of a 30% roll at the channel start.
+    assert!((first_rapid.unwrap() - 1.4 / 1.12).abs() < 1e-10);
 }

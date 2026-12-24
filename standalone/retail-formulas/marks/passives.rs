@@ -8,6 +8,7 @@ pub(super) struct Passives {
     avian: bool,
     unmatched: u8,
     pub aim_rank: u8,
+    pub small: u8,
 }
 
 #[derive(Default)]
@@ -22,6 +23,7 @@ pub(super) struct Modifiers {
     pub crit_bonus: f64,
     pub direct: f64,
     pub periodic: f64,
+    pub volley: f64,
 }
 
 impl Passives {
@@ -29,6 +31,7 @@ impl Passives {
         let mut selected = Self::default();
         entries.retain(|&(id, rank)| {
             match (id, rank) {
+                (128400, 1 | 2) => selected.small = rank,
                 (128380, 1) => selected.obsidian = true,
                 (137506, 1) => selected.eagle = true,
                 (128710, 1) => selected.avian = true,
@@ -46,6 +49,7 @@ impl Passives {
             crit_bonus: 1.,
             direct: 1.,
             periodic: 1.,
+            volley: 1.,
             aimed: 1.,
             rapid: 1.,
             ..Default::default()
@@ -56,6 +60,7 @@ impl Passives {
             (128710, self.avian as u8),
             (128370, self.unmatched),
             (137057, self.aim_rank),
+            (128400, self.small),
         ] {
             if rank == 0 {
                 continue;
@@ -122,6 +127,12 @@ impl Passives {
                     {
                         return Err(Error::Unsupported);
                     }
+                }
+                128400 => {
+                    result.periodic *= effect(1)?
+                        .amount_factor(spell(explosive::ID).ok_or(Error::Unavailable)?, true)
+                        .ok_or(Error::Unavailable)?;
+                    result.volley = direct(2, volley::DAMAGE)?;
                 }
                 128370 => result.precise = add(260242)?,
                 _ => return Err(Error::Unsupported),

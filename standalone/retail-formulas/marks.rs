@@ -44,6 +44,8 @@ pub struct Sentinel {
     vision: bool,
     bullet: bool,
     pierce: bool,
+    volume: bool,
+    frenzy: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -116,9 +118,14 @@ impl Sentinel {
             vision: take(132194),
             bullet: take(128384),
             pierce: take(128386),
+            volume: take(132195),
+            frenzy: take(128406),
             rapid_mark: take(137056),
             passives,
         };
+        // Tenacious changes maximum health only. These fixed-time damage
+        // controls have no incoming damage or player health based actions.
+        take(128408);
         let missing = [117573, 123345, 126488, 128399, 128404]
             .into_iter()
             .filter(|&id| !take(id))
@@ -134,7 +141,10 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
-        if (self.pierce && !self.bullet)
+        if (self.frenzy && !self.volume)
+            || (self.volume && self.passives.small != 2)
+            || (self.passives.small > 0 && !self.pierce)
+            || (self.pierce && !self.bullet)
             || (self.bullet && !self.vision)
             || (self.vision && !self.salvo)
             || (self.salvo && !self.volley)
@@ -195,17 +205,23 @@ struct Preparation {
     cost: f64,
     cast: Ms,
 }
+struct Bulletstorm {
+    duration: Ms,
+    factor: f64,
+    stacks: u16,
+}
 struct Aimed {
     shot: Shot,
     preparation: [Preparation; 2],
     charges: Pool,
     reduction: Ms,
     precise_duration: Ms,
-    bullet: Option<(Ms, f64)>,
+    bullet: Option<Bulletstorm>,
     focused: Ms,
     surging: f64,
     mark_duration: Ms,
     mark_chance: f64,
+    frenzy: f64,
     mark_bonus: f64,
     lock: Option<(f64, Ms)>,
 }
@@ -434,7 +450,24 @@ impl Plan {
                         .find(|e| e.effect.index == 1)
                         .and_then(|e| e.amount_factor(aimed, false))
                         .ok_or(Error::Unavailable)?;
-                    Some((duration(389020)?, factor))
+                    let stacks = if build.volume {
+                        let volume = get(471428)?;
+                        let extra = volume
+                            .effects()
+                            .find(|e| e.effect.index == 1 && e.effect.targets.contains(&389020))
+                            .ok_or(Error::Unavailable)?;
+                        if extra.effect.op != Op::Flat || extra.raw() != 1. {
+                            return Err(Error::Unavailable);
+                        }
+                        1 + extra.raw() as u16
+                    } else {
+                        1
+                    };
+                    Some(Bulletstorm {
+                        duration: duration(389020)?,
+                        factor,
+                        stacks,
+                    })
                 } else {
                     None
                 },
@@ -445,6 +478,11 @@ impl Plan {
                 },
                 mark_duration: duration(1253601)?,
                 mark_chance: value(1219616, 1, Op::Fraction)?,
+                frenzy: if build.frenzy {
+                    value(470943, 1, Op::Fraction)?
+                } else {
+                    0.
+                },
                 mark_bonus: value(1253601, 1, Op::Multiplier)? - 1. + modifiers.mark,
             })
         } else {
@@ -541,7 +579,8 @@ impl Plan {
                         value(volley::DAMAGE, 1, Op::Damage)?
                             * multiplier
                             * 0.70
-                            * modifiers.direct,
+                            * modifiers.direct
+                            * modifiers.volley,
                         b.salvo,
                     )
                 })
@@ -656,6 +695,7 @@ impl Plan {
             rapid_react: 0,
             fire_until: 0,
             bullet_until: 0,
+            bullet_stacks: 0,
             ts_end: None,
             ts_ready: 0,
             aimed_rate: 1.,
@@ -700,6 +740,7 @@ pub struct Marks<'a> {
     rapid_react: Ms,
     fire_until: Ms,
     bullet_until: Ms,
+    bullet_stacks: u16,
     ts_end: Option<Ms>,
     ts_ready: Ms,
     aimed_rate: f64,
@@ -776,15 +817,21 @@ impl<'a> Marks<'a> {
         Ok(())
     }
     fn roll_mark(&mut self, now: Ms, a: &Aimed) -> Result<(), Error> {
+        let chance = if self.ts_end.is_some() {
+            (a.mark_chance * (1. + a.frenzy)).min(1.)
+        } else {
+            a.mark_chance
+        };
+        self.apply_mark(now, a, chance)
+    }
+    fn apply_mark(&mut self, now: Ms, a: &Aimed, chance: f64) -> Result<(), Error> {
         self.mark.roll(
             now.checked_add(a.mark_duration).ok_or(Error::Duration)?,
-            a.mark_chance,
+            chance,
         );
         if let Some((duration, _)) = self.plan.rapid.as_ref().and_then(|r| r.mark) {
-            self.rapid_mark.roll(
-                now.checked_add(duration).ok_or(Error::Duration)?,
-                a.mark_chance,
-            );
+            self.rapid_mark
+                .roll(now.checked_add(duration).ok_or(Error::Duration)?, chance);
         }
         Ok(())
     }
@@ -845,9 +892,9 @@ impl<'a> Marks<'a> {
         self.precise_until = now.checked_add(a.precise_duration).ok_or(Error::Duration)?;
         let mut shot = self.snapshot(a.shot);
         let mut factor = 1. + self.mark.launch(now) * a.mark_bonus;
-        if now < self.bullet_until {
-            factor *= a.bullet.ok_or(Error::Unavailable)?.1;
-            self.bullet_until = 0;
+        if now < self.bullet_until && self.bullet_stacks > 0 {
+            factor *= a.bullet.as_ref().ok_or(Error::Unavailable)?.factor;
+            self.bullet_stacks -= 1;
         }
         shot.amount *= factor;
         Ok(shot)
@@ -1048,6 +1095,10 @@ impl Actor for Marks<'_> {
                     self.ready = self.ts_ready;
                 } else {
                     self.set_trueshot(now, t, true)?;
+                    let aimed = p.aimed.as_ref().ok_or(Error::Unavailable)?;
+                    if aimed.frenzy > 0. {
+                        self.apply_mark(now, aimed, 1.)?;
+                    }
                 }
             }
         }
@@ -1082,8 +1133,9 @@ impl Actor for Marks<'_> {
                     if r.quiver > 0. && self.quiver_proc.roll(r.quiver)? {
                         self.grant_lock(now, aimed.lock.ok_or(Error::Unavailable)?.1)?;
                     }
-                    if let Some((duration, _)) = aimed.bullet {
-                        self.bullet_until = after(duration)?;
+                    if let Some(buff) = &aimed.bullet {
+                        self.bullet_until = after(buff.duration)?;
+                        self.bullet_stacks = buff.stacks;
                     }
                     self.channel = Some(PulseTrain::new(now, r.interval, r.count)?);
                     self.rapid_ready = after((r.cooldown as f64 * self.rapid_rate) as Ms)?;
