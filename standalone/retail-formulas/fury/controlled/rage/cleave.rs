@@ -15,7 +15,7 @@ pub(super) struct Rules {
 }
 
 impl Rules {
-    fn prepare(build: &Fury) -> Result<Self, crate::Error> {
+    fn prepare(build: &Fury, execute: bool) -> Result<Self, crate::Error> {
         let aura = spell(85739).ok_or(crate::Error::Entry)?;
         let Some(Lifetime::Finite(duration)) = aura.timing.duration else {
             return Err(crate::Error::Entry);
@@ -49,6 +49,7 @@ impl Rules {
                 } else {
                     match name {
                         "whirlwind" => Some(Action::Whirlwind),
+                        "execute" if execute => Some(Action::Execute),
                         "avatar" | "bladestorm" | "execute" | "odyns_fury" | "storm_bolt" => {
                             Some(Action::Omitted)
                         }
@@ -79,31 +80,61 @@ impl RagePlan {
         weapons: [Weapon; 2],
         entries: &[(u32, u8)],
     ) -> Result<Self, crate::Error> {
+        Self::area_control(stats, ap, weapons, entries, false)
+    }
+
+    pub fn cleave_execute_control(
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        entries: &[(u32, u8)],
+    ) -> Result<Self, crate::Error> {
+        Self::area_control(stats, ap, weapons, entries, true)
+    }
+
+    fn area_control(
+        stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        entries: &[(u32, u8)],
+        execute: bool,
+    ) -> Result<Self, crate::Error> {
         if entries.iter().any(|&(id, _)| {
-            !matches!(
-                id,
-                137472 | 112298 | 136452 | 137487 | 112259 | 112255 | 112276
-            )
+            !(execute && matches!(id, 112300 | 112279 | 112301 | 136451))
+                && !matches!(
+                    id,
+                    137472 | 112298 | 136452 | 137487 | 112259 | 112255 | 112276
+                )
         }) {
             return Err(crate::Error::Entry);
         }
         let mut ranks = entries.to_vec();
         ranks.extend(super::super::CONTROL_RANKS);
         let build = Fury(crate::select_build(72, &ranks)?);
-        let mut plan = Self::from_build(stats, ap, weapons, &build)?.slayer_control(true)?;
-        plan.bleeds = bleeds::Plan::prepare(&build, stats)?;
-        let mut rules = Rules::prepare(&build)?;
+        let mut plan = if execute {
+            Self::with_execute(stats, ap, weapons, &build)?
+        } else {
+            let mut base = Self::from_build(stats, ap, weapons, &build)?.slayer_control(true)?;
+            base.bleeds = bleeds::Plan::prepare(&build, stats)?;
+            base
+        };
+        let mut rules = Rules::prepare(&build, execute)?;
         rules.cadence = (1. + stats.haste).recip();
         plan.cleave = Some(rules);
         Ok(plan)
     }
 }
 
+pub(super) enum Wound {
+    Rend(f64),
+    Deep,
+}
+
 #[derive(Default)]
 pub(super) struct State {
     end: Ms,
     remaining: u16,
-    rends: Vec<(Unit, bleeds::State)>,
+    wounds: Vec<(Unit, bleeds::State)>,
     dots: Vec<(Unit, ExtendedTicks)>,
 }
 
@@ -150,20 +181,24 @@ impl State {
         }
         Ok(())
     }
-    pub fn rend(
+    pub fn apply_wound(
         &mut self,
         plan: &bleeds::Plan,
         now: Ms,
-        cadence: f64,
+        effect: Wound,
         targets: &[Unit],
     ) -> Result<(), Error> {
         for &target in targets {
-            if let Some((_, state)) = self.rends.iter_mut().find(|(t, _)| *t == target) {
-                state.rend(plan, now, cadence)?;
+            let state = if let Some((_, state)) = self.wounds.iter_mut().find(|(t, _)| *t == target)
+            {
+                state
             } else {
-                let mut state = plan.start();
-                state.rend(plan, now, cadence)?;
-                self.rends.push((target, state));
+                self.wounds.push((target, plan.start()));
+                &mut self.wounds.last_mut().unwrap().1
+            };
+            match effect {
+                Wound::Rend(cadence) => state.rend(plan, now, cadence)?,
+                Wound::Deep => state.execute(now)?,
             }
         }
         Ok(())
@@ -179,8 +214,8 @@ impl State {
         cadence: f64,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
-        self.rends.retain(|(id, _)| targets.contains(id));
-        for (target, state) in &mut self.rends {
+        self.wounds.retain(|(id, _)| targets.contains(id));
+        for (target, state) in &mut self.wounds {
             if state.next() == now {
                 state.tick(plan, now, active, crit, cadence, &mut |spell, amount| {
                     out.emit(Event {
@@ -193,7 +228,7 @@ impl State {
                 })?;
             }
         }
-        self.rends.retain(|(_, state)| state.next() != Ms::MAX);
+        self.wounds.retain(|(_, state)| state.next() != Ms::MAX);
         self.dots.retain(|(id, _)| targets.contains(id));
         for (target, dot) in &mut self.dots {
             if dot.consume(now)? {
@@ -213,7 +248,7 @@ impl State {
         self.dots
             .iter()
             .filter_map(|(_, dot)| dot.next_tick())
-            .chain(self.rends.iter().map(|(_, state)| state.next()))
+            .chain(self.wounds.iter().map(|(_, state)| state.next()))
             .min()
             .unwrap_or(Ms::MAX)
     }
@@ -221,8 +256,8 @@ impl State {
 
 #[test]
 fn refresh_spend_and_expire_whirlwind() {
-    let plain = Rules::prepare(&Fury::new(&[]).unwrap()).unwrap();
-    let r = Rules::prepare(&Fury::new(&[(112298, 1)]).unwrap()).unwrap();
+    let plain = Rules::prepare(&Fury::new(&[]).unwrap(), false).unwrap();
+    let r = Rules::prepare(&Fury::new(&[(112298, 1)]).unwrap(), false).unwrap();
     let mut s = State::default();
     let enemies = [1, 2, 3, 4, 5, 6];
     s.refill(&plain, 0);

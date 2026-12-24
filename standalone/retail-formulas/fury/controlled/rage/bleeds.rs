@@ -55,6 +55,9 @@ impl Plan {
         }
         Ok(p)
     }
+    pub fn has_deep_wounds(&self) -> bool {
+        self.wounds[1].is_some()
+    }
     pub fn has_rend(&self) -> bool {
         self.wounds[2].is_some()
     }

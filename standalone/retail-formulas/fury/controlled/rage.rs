@@ -1166,7 +1166,10 @@ impl Actor for Fighter<'_> {
             };
             out.emit(event)?;
             if !copies.is_empty()
-                && matches!(spell, 23881 | 335096 | 96103 | 85384 | 335098 | 335100)
+                && matches!(
+                    spell,
+                    23881 | 335096 | 96103 | 85384 | 335098 | 335100 | 280849 | 163558
+                )
             {
                 for &unit in copies {
                     out.emit(Event {
@@ -1561,6 +1564,10 @@ impl Actor for Fighter<'_> {
             let clock = fast.map_or(exec.clock, |buff| buff.execute);
             if executing {
                 self.bleeds.execute(now)?;
+                if wounds.has_deep_wounds() && !copies.is_empty() {
+                    self.cleave
+                        .apply_wound(wounds, now, cleave::Wound::Deep, copies)?;
+                }
                 let spent = self.execute.cast(exec, clock, now, &mut self.rage);
                 p.spend_rage(&mut self.rotation, now, spent);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
@@ -1575,6 +1582,10 @@ impl Actor for Fighter<'_> {
                         hand.id,
                         hand.base * expected * (1. + active * mastery) * execution_bonus,
                     )?;
+                }
+                // Both hands hit the same secondary targets before spending one stack.
+                if p.cleave.is_some() {
+                    self.cleave.consume(now);
                 }
             }
             if special {
@@ -1693,7 +1704,12 @@ impl Actor for Fighter<'_> {
                 eligible = true;
                 self.bleeds.rend(wounds, now, cadence)?;
                 if multi && wounds.has_rend() {
-                    self.cleave.rend(wounds, now, cadence, &enemies[1..])?;
+                    self.cleave.apply_wound(
+                        wounds,
+                        now,
+                        cleave::Wound::Rend(cadence),
+                        &enemies[1..],
+                    )?;
                 }
             }
             if i == 0
