@@ -42,7 +42,7 @@ export type AuctionEnhancementStageResult = { complete: boolean; status: 'pendin
   /** Independently improved against equipped, unresolved against one another.
    * Never eligible for automatic selection or shopping actions. */
   comparablePurchases?: AuctionEnhancedRecommendation[];
-  marketProgress?: { positions: string; processed: string; evaluated: number; pending: number; pendingEnhancements?: number };
+  marketProgress?: { positions: string; processed: string; evaluated: number; pending: number; pendingEnhancements?: number; expanding?: boolean };
   traversal?: 'exhaustive' | 'preview'; includesOwnedEquipment?: true; equipmentChecked?: number;
   verifiedValueKey?: string;
   verifiedObjectives?: { dps: string; value: string };
@@ -105,7 +105,8 @@ export async function evaluateAuctionEnhancementStage(input: {
   weightBaseline?: GearPlanSimulation;
   leaderCalibration?: GearPlanSimulation;
   preview?: boolean;
-  walkSmallMarkets?: boolean;
+  marketPass?: "single" | "sample" | "expand";
+  onLargeMarket?: () => void;
   includePrecisionContenders?: boolean;
   simulationConcurrency?: 1 | 2;
   simulationBatchSize?: number;
@@ -339,7 +340,7 @@ export async function evaluateAuctionEnhancementStage(input: {
     activeKeys.add(identity);
     const previous=input.state.checkpoints[identity];
     // A resumed market page may have fetched prices for other gear as well.
-    const prices = input.exhaustive || input.walkSmallMarkets ? Object.fromEntries(ids.filter(id=>Object.hasOwn(input.state.quotes!.prices,id))
+    const prices = input.exhaustive || input.marketPass ? Object.fromEntries(ids.filter(id=>Object.hasOwn(input.state.quotes!.prices,id))
       .map(id=>[id,input.state.quotes!.prices[id]])) : input.state.quotes.prices;
     const batchSize = finalist.options.length || input.simulationOwnedBatch ? input.simulationBatchSize ?? 0 : 0;
     const describe = (candidate: {configuration: PricedEnhancementConfiguration; simulation: GearPlanSimulation}, label = finalist.label): AuctionEnhancedRecommendation => ({label,...candidate,
@@ -377,7 +378,8 @@ export async function evaluateAuctionEnhancementStage(input: {
       prices:{prices,sourceUpdatedAt:input.state.quotes.sourceUpdatedAt},itemsCopper:auctionPlanCost(selection.options),
       budgetCopper:input.budgetCopper,simulationIdentity:identity,objective:input.objective,baselineDps:input.baseline.dps,baseline:input.baseline,
       signal:input.signal,shouldYield:input.shouldYield,checkpoint:previous,simulationCache:previous?.cache ?? input.priorSimulations,onCacheHit:input.onCacheHit,
-      preview:input.preview, walkSmallMarkets:input.walkSmallMarkets, exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
+      marketPass:input.marketPass, onLargeMarket:input.onLargeMarket,
+      preview:input.preview, exhaustive:input.exhaustive, valuePrecision: input.exhaustive && input.includePrecisionContenders && input.baseline.iterations === 100,
       simulationConcurrency:input.simulationConcurrency,
       simulationBatchSize:batchSize, simulationOwnedBatch:input.simulationOwnedBatch,
       remainingScreenComparisons:input.remainingScreenComparisons, onPricedScreenWitness:input.onPricedScreenWitness,

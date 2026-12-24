@@ -12,6 +12,8 @@ type Checkpoints = AuctionEnhancementStageState["checkpoints"];
 export type MarketPage = {
   identity: string;
   cursor: MarketCursor;
+  needsExpansion?: boolean;
+  expanding?: boolean;
   partial: Record<string, Checkpoints>;
   primary: Record<string, AuctionEnhancementStageResult>;
   prices: Record<string,string>;
@@ -27,7 +29,7 @@ export type MarketContinuation = {
 
 function identity(context: AuctionGearContext, options: AuctionGearOption[], baseline: GearPlanSimulation) {
   const hash = createHash("sha256");
-  hash.update(JSON.stringify(["market-preview-v3",auctionEnhancementCatalogInfo.revision,context.market.id,
+  hash.update(JSON.stringify(["market-preview-v4",auctionEnhancementCatalogInfo.revision,context.market.id,
     context.profileFingerprint,context.input.selectedSlots,context.input.budgetCopper,context.input.scenario,
     context.input.combatPolicy,context.encounter,context.specId,context.loadout,baseline]));
   // Include input order: effect groups and tie-breaking depend on it. Hash

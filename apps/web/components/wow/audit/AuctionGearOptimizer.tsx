@@ -1139,8 +1139,16 @@ function AuctionGearOptimizerContent({ characterSlug, snapshotKey, specializatio
           </details> : null}
           </div> : null}
         </section>
+      {!waitingForMarket && assembly?.marketFinalized && !assemblyStale && !marketStale &&
+        (assembly.enhancementOptimization?.marketProgress?.pendingEnhancements ||
+          (assembly.enhancementOptimization?.marketProgress?.expanding && Boolean(marketWalk?.remaining))) ? <p className={styles.note}>
+        {t("Не все сочетания камней и чар проверены. Нажмите «Искать дальше», чтобы продолжить.", "More gem and enchant combinations remain. Select “Search further” to continue.")}
+      </p> : null}
       {!waitingForMarket && marketWalk && !assemblyStale && !marketStale ? <p className={styles.note} data-auction-market-progress>
-        {t(`Разобрано ${marketWalk.processed.toLocaleString("ru-RU")} из ${marketWalk.total.toLocaleString("ru-RU")} сочетаний вещей, включая неподходящие и слишком дорогие. Камни и чары считаются отдельно.`,
+        {assembly?.enhancementOptimization?.marketProgress?.expanding
+          ? t(`Дополнительная проверка улучшений охватила ${marketWalk.processed.toLocaleString("ru-RU")} из ${marketWalk.total.toLocaleString("ru-RU")} сочетаний вещей.`,
+              `Additional enhancement checks covered ${marketWalk.processed.toLocaleString("en-US")} of ${marketWalk.total.toLocaleString("en-US")} equipment combinations.`)
+          : t(`Разобрано ${marketWalk.processed.toLocaleString("ru-RU")} из ${marketWalk.total.toLocaleString("ru-RU")} сочетаний вещей, включая неподходящие и слишком дорогие. Камни и чары считаются отдельно.`,
           `Reviewed ${marketWalk.processed.toLocaleString("en-US")} of ${marketWalk.total.toLocaleString("en-US")} equipment combinations, including incompatible and over-budget ones. Gems and enchants are evaluated separately.`)}
       </p> : null}
       <div className={tools.actions}><button type="button" className={tools.quiet} disabled={formLocked || !validBudget} onClick={continueSearch}>{t("Искать дальше", "Search further")}</button>{!search.searchComplete && search.pendingItems > 0 && !running && !cancellation ? <span className={tools.status}>{t("Осталось сравнить", "Left to compare")}: {number(search.pendingItems)}</span> : null}</div>

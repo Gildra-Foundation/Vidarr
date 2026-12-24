@@ -85,7 +85,9 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   const shortlist = context.input.objective === "value" ? undefined : marketDpsShortlist();
   const session = continuation && shortlist
     ? await openMarketPage(context,options,baseline,signal,continuation,quote) : undefined;
+  const pass = session ? session.page.expanding ? "expand" : "sample" : "single";
   const reasons = new Set<string>(session?.page.reasons);
+  reasons.delete("market_enhancements_pending");
   reasons.delete("market_preview_timeout");
   for (const row of session?.page.best ?? []) shortlist?.offer(row.configuration,()=>row,row.simulation);
   const state: AuctionEnhancementStageState = session?.initial ?? {checkpoints:{}};
@@ -93,7 +95,8 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     localState = state, jobSignal = signal) {
     signal.throwIfAborted();
     const stage = await evaluateAuctionEnhancementStage({
-      preview:true,walkSmallMarkets:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
+      marketPass:pass,onLargeMarket:()=>{ if (session) session.page.needsExpansion = true; },
+      preview:true,onMeasured:shortlist?.offer,includeObjectiveAlternatives:true,finalists:[{label:"leader",options:selected}],
       weightContext:{spec:context.specSlug,equipped:context.currentBySlot},
       nativePlayerLevel:context.character.level,selectedSlots:context.input.selectedSlots,
       equipment:context.armory.equipment,loadout:context.loadout,specId:context.specId,level:context.character.level,
@@ -196,12 +199,26 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
       await Promise.allSettled(jobs);
       throw error;
     } finally {
+      if (session?.page.needsExpansion) reasons.add("market_enhancements_pending");
       session?.save(shortlist.best,reasons,true);
+    }
+    const more = session?.page.needsExpansion;
+    if (session && more && !pendingEnhancements && !cursor.pending.length && cursor.next === cursor.count) {
+      // Only transition after every equipment assignment had its first
+      // opportunity. The same snapshot, prices and five best receipts survive.
+      session.page.expanding = true;
+      delete session.page.needsExpansion;
+      session.page.primary = {};
+      session.page.partial = {};
+      session.page.cursor = newMarketCursor();
+      session.page.evaluated = 0;
+      session.save(shortlist.best,reasons,true);
     }
     if (cursor.count) {
       stage = {...stage,marketProgress:{positions:String(BigInt(cursor.count)-1n),
         processed:String(BigInt(cursor.next)-1n-BigInt(cursor.pending.length)),evaluated,
-        pending:cursor.pending.length,...(pendingEnhancements ? {pendingEnhancements} : {})}};
+        pending:cursor.pending.length,...(pass==="expand"?{expanding:true}:{}),
+        ...(pendingEnhancements || more ? {pendingEnhancements:pendingEnhancements || 1} : {})}};
     }
     const retained = new Map<string, MarketRow>();
     for (const row of [...shortlist.best, ...rows]) {
