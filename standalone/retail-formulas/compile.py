@@ -252,6 +252,11 @@ def emit(out):
             **weapons["hunt"]
         )
     )
+    line(
+        "pub const RITUAL:enchants::RitualRule=enchants::RitualRule{{trigger:{trigger},rate:{rate},duration:{duration},rating:{rating}.0}};".format(
+            **weapons["ritual"]
+        )
+    )
     rite = weapons["rite"]
     line(
         "pub const RITE:enchants::RiteRule=enchants::RiteRule{{trigger:{trigger},rate:{rate},duration:{duration},favor:{favor},ranks:[".format(

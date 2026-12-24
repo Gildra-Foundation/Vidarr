@@ -253,3 +253,43 @@ fn rite_favors_current_ratings_after_removing_crit() {
     );
     assert!(crate::RITE.amount([Some(8688), Some(8041)]).is_err());
 }
+
+pub struct RitualRule {
+    pub trigger: u32,
+    pub rate: f64,
+    pub duration: Ms,
+    pub rating: f64,
+}
+pub struct Ritual {
+    clock: Proc,
+    rng: Stream,
+    pub ends: [Ms; 4],
+}
+impl Ritual {
+    pub fn new(seed: u64, trial: u64) -> Self {
+        Self {
+            clock: Proc::for_trigger(seed, trial, crate::RITUAL.trigger),
+            rng: Stream::new(seed ^ 0x53544f4e45, trial),
+            ends: [0; 4],
+        }
+    }
+    pub fn attempt(&mut self, now: Ms) -> Result<bool, retail_combat::Error> {
+        let r = &crate::RITUAL;
+        if !self.clock.trigger(r.rate, r.duration, now)? {
+            return Ok(false);
+        }
+        let stat = usize::from(self.rng.roll(0.5)) * 2 + usize::from(self.rng.roll(0.5));
+        self.ends[stat] = self.clock.end;
+        Ok(stat == 1)
+    }
+    pub fn ratings(&self, now: Ms, base: [f64; 4]) -> [f64; 4] {
+        std::array::from_fn(|i| {
+            base[i]
+                + if self.ends[i] > now {
+                    crate::RITUAL.rating
+                } else {
+                    0.
+                }
+        })
+    }
+}

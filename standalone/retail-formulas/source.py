@@ -305,6 +305,7 @@ def weapon_ratings(sim, dbc):
         effects=effects,
         hunt=hunt_rating(sim, dbc),
         rite=rite_rules(sim, dbc, mult),
+        ritual=ritual_stone(sim, mult),
     )
 
 
@@ -517,3 +518,28 @@ def zuljan(sim):
         duration=int(re.search(r"Duration\s+: (\d+) seconds", venom)[1]) * 1000,
         cap=int(re.search(r"Stacks\s+: (\d+) maximum", venom)[1]),
     )
+
+
+def ritual_stone(sim, mult):
+    raw = item_spell(sim, 1297382, LEVEL)
+    if (
+        "Max Scaling Level: 90" not in raw
+        or "Trigger Spell: 1295897" not in raw
+        or "Secondary Rating (-7)" not in raw
+    ):
+        raise ValueError("Check Ritual Stone")
+    amount = float(re.search(r"Scaled Value: ([\d.]+) \(coefficient=", raw)[1]) * mult
+    driver = item_spell(sim, 1295897, LEVEL)
+    if "Periodic" not in driver or "White Melee" not in driver:
+        raise ValueError(1295897)
+    rate = float(re.search(r"Real PPM\s+: ([\d.]+)$", driver, re.M)[1])
+    durations = set()
+    for key, stat in zip(
+        range(1295898, 1295902), ("Vers", "Crit", "Haste", "Mastery"), strict=True
+    ):
+        buff = item_spell(sim, key, LEVEL)
+        if "Rating: " + stat + " " not in buff:
+            raise ValueError(key)
+        durations.add(int(re.search(r"Duration\s+: (\d+) seconds", buff)[1]) * 1000)
+    (duration,) = durations
+    return dict(trigger=1295897, rate=rate, duration=duration, rating=round(amount))
