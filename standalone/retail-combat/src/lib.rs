@@ -178,6 +178,7 @@ pub mod batch;
 pub mod charges;
 pub mod expression;
 pub mod haste;
+pub mod pending;
 pub mod periodic;
 pub mod prd;
 pub mod rppm;
