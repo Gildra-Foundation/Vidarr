@@ -6,6 +6,7 @@ pub mod loadout;
 pub mod ratings;
 pub mod response;
 pub mod roster;
+pub mod sockets;
 pub mod stock;
 pub mod tier;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

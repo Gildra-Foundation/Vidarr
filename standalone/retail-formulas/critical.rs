@@ -11,7 +11,7 @@ impl Default for CriticalDamage {
 }
 impl CriticalDamage {
     pub fn with_diamond(self, colors: u8) -> Result<Self, Error> {
-        if colors > 5 {
+        if colors > 4 {
             return Err(Error::Entry);
         }
         Ok(Self(

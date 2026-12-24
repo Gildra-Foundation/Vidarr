@@ -223,6 +223,15 @@ def emit(out):
     def line(s):
         print(s, file=out)
 
+    sockets = read("sockets")
+    ids = [row["id"] for row in sockets]
+    if len(ids) != 75 or ids != sorted(set(ids)):
+        raise ValueError("Incomplete or unsorted socket table")
+    line("pub static SOCKETS: &[sockets::Gem] = &[")
+    for row in sockets:
+        fields = ",".join(f"{key}:{value}" for key, value in row.items())
+        line("sockets::Gem{" + fields + "},")
+    line("];")
     emit_items(ROOT / "stock_items.tsv", manifest, line)
     emit_cloth(ROOT, manifest, line)
     emit_roster(ROOT, manifest, book, spells, talents, line)

@@ -32,21 +32,12 @@ pub struct Direct {
 
 fn critical(gear: &Gear, base: CriticalDamage) -> Result<CriticalDamage, Error> {
     let mut rings = [None; 2];
-    let mut colors = 0u8;
-    let mut diamond = false;
+    let mut gems = crate::sockets::Composition::default();
     for item in gear.items() {
         for field in item.encoded.split(',') {
             if let Some(s) = field.strip_prefix("gem_id=") {
                 for id in s.split('/') {
-                    match id {
-                        "240892" | "240894" => colors |= 1,
-                        "240900" | "240902" => colors |= 2,
-                        "240906" => colors |= 4,
-                        "240916" | "240918" => colors |= 8,
-                        "240967" => diamond = true,
-                        "240983" => (),
-                        _ => return Err(Error::Entry),
-                    }
+                    gems.add(id.parse().map_err(|_| Error::Entry)?)?;
                 }
             }
             if let (10..=11, Some(s)) = (item.slot, field.strip_prefix("enchant_id=")) {
@@ -54,11 +45,7 @@ fn critical(gear: &Gear, base: CriticalDamage) -> Result<CriticalDamage, Error> 
             }
         }
     }
-    base.with_rings(rings)?.with_diamond(if diamond {
-        colors.count_ones() as u8
-    } else {
-        0
-    })
+    gems.critical(base.with_rings(rings)?)
 }
 
 impl Snapshot {
