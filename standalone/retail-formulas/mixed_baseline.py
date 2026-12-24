@@ -24,6 +24,7 @@ BUILDS = (
     "both_procs",
     "mid2_class",
     "hero_seven",
+    "stargazer",
 )
 N = 40000
 
