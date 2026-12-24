@@ -151,14 +151,32 @@ impl SlayerTalents {
         let mut stats = stats;
         stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
-        let rules = crate::enchants::Pair::prepare(effects.weapon_enchants)?;
+        let rite = crate::RITE.amount(effects.weapon_enchants)?;
+        let rules = if let Some(amount) = rite {
+            // Hunt and Heart alter highest-stat selection, so do not silently
+            // model a mixed loadout with the static rating vector.
+            if effects.hunt.is_some() || effects.trinkets.iter().any(Option::is_some) {
+                return Err(Error::Entry);
+            }
+            plan.rite = Some(RiteProfile {
+                ratings: stats.rating_source.ok_or(Error::Stats)?.0,
+                amount,
+                crit: boost(stats, 0, amount)?.crit - stats.crit,
+                vers: (1. + boost(stats, 3, amount)?.versatility) / (1. + stats.versatility),
+            });
+            crate::enchants::Pair::default()
+        } else {
+            crate::enchants::Pair::prepare(effects.weapon_enchants)?
+        };
         plan.hunt = effects.hunt;
         // Low bit is the mastery enchant. Hunt grants either mastery (2) or crit (4).
         for mask in 1..=5 {
             let mut active = stats;
             if mask & 1 != 0 {
-                let Some(rule) = rules.mastery else { continue };
-                active = boost(active, 2, rule.rating)?;
+                let Some(amount) = rite.or_else(|| rules.mastery.map(|r| r.rating)) else {
+                    continue;
+                };
+                active = boost(active, 2, amount)?;
             }
             if mask >= 2 {
                 if effects.hunt.is_none() {
@@ -178,8 +196,8 @@ impl SlayerTalents {
                 odyn: bonus.odyn,
             }));
         }
-        if let Some(rule) = rules.haste {
-            let mut faster = boost(stats, 1, rule.rating)?;
+        if let Some(amount) = rite.or_else(|| rules.haste.map(|r| r.rating)) {
+            let mut faster = boost(stats, 1, amount)?;
             if self.0.entry(112224).is_some() {
                 faster.haste = (1. + faster.haste) * (1. + self.0.raw(112224, 1) / 100.) - 1.;
             }
@@ -332,4 +350,11 @@ fn boost(stats: CombatStats, index: usize, amount: f64) -> Result<CombatStats, E
     let mut boosted = stats.ratings(ratings, race)?;
     boosted.critical = stats.critical;
     Ok(boosted)
+}
+
+pub(super) struct RiteProfile {
+    pub ratings: [f64; 4],
+    pub amount: f64,
+    pub crit: f64,
+    pub vers: f64,
 }

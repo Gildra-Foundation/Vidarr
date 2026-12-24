@@ -896,3 +896,82 @@ fn trinkets() {
     println!("max {max:.5} gain {gains:.5} uptime {uptime:.4} parts {parts:.4}");
     assert!(max <= 0.5 && gains <= 0.2 && uptime <= 1.5 && parts < 2.);
 }
+
+#[test]
+fn rite() {
+    let profile = include_str!("../../fury-poc/inputs/MID2.simc");
+    let race = ProbeRace::from_profile(profile).unwrap();
+    let text = profile
+        .lines()
+        .filter(|s| !s.starts_with("omnium_talents="))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let tree = SlayerTalents::from_profile(&text).unwrap();
+    let mut totals = Vec::new();
+    let mut ratios = Vec::new();
+    let mut max = 0_f64;
+    let mut parts = 0_f64;
+    let mut uptime = 0_f64;
+    for row in include_str!("rite.csv").lines().skip(1) {
+        let v: Vec<f64> = row.split(',').map(|x| x.parse().unwrap()).collect();
+        let enchants = [v[0] as u32, v[1] as u32].map(|id| (id != 0).then_some(id));
+        let plan = prepare(
+            &tree,
+            race,
+            Setup {
+                jade: true,
+                rings: Some([7967; 2]),
+                enchants,
+                ..Default::default()
+            },
+            4,
+            false,
+            0,
+            &v[2..6],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[6] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut log = RingLog::default();
+        let n = 10000;
+        let mut sums = [0.; 4];
+        for t in 0..n {
+            let mut a = plan.start(7700786, t);
+            fight.run(&mut a, &mut log).unwrap();
+            if let Some(r) = a.rite {
+                for (u, elapsed) in sums.iter_mut().zip(r.uptime) {
+                    *u += elapsed as f64 / (10. * v[6]);
+                }
+            }
+        }
+        let sec = n as f64 * v[6];
+        let dps = log.total / sec;
+        let err = 100. * (dps / v[8] - 1.);
+        assert!(err.is_finite());
+        max = max.max(err.abs());
+        let diff = std::array::from_fn::<_, 4, _>(|k| sums[k] / n as f64 - v[16 + 3 * k]);
+        for x in diff {
+            uptime = uptime.max(x.abs());
+        }
+        let components =
+            std::array::from_fn::<_, 4, _>(|k| 100. * (log.parts[k] / sec / v[10 + k] - 1.));
+        for x in components {
+            assert!(x.is_finite());
+            parts = parts.max(x.abs());
+        }
+        println!("{enchants:?} dps {dps:.3} err {err:.5} uptime {diff:.3?} parts {components:.3?}");
+        totals.push(dps);
+        ratios.push(v[8]);
+    }
+    assert_eq!(totals.len(), 5);
+    let gains = (1..5)
+        .map(|i| 100. * (totals[i] / totals[0] - ratios[i] / ratios[0]).abs())
+        .sum::<f64>()
+        / 4.;
+    println!("max {max:.5} gain {gains:.5} uptime {uptime:.4} parts {parts:.4}");
+    assert!(max <= 0.5 && gains <= 0.2 && uptime <= 1. && parts < 2.);
+}

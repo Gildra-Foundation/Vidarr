@@ -134,7 +134,7 @@ impl Fighter<'_> {
         if let Some(t) = &mut self.bleeds.timers[0] {
             let common = self.rotation.plan;
             let chance = common.bt_crit
-                + self.rotation.trinket_crit
+                + self.rotation.temporary_crit
                 + if empowered {
                     common.abandon.as_ref().unwrap().bonus_crit + self.rotation.jade_crit(now)
                 } else {

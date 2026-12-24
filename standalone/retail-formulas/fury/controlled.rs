@@ -305,7 +305,7 @@ impl Plan {
             reck_until: 0,
             jade_extensions: 0,
             jade_stacks: 0,
-            trinket_crit: 0.,
+            temporary_crit: 0.,
             jade_ms: 0,
             target: None,
             fresh_meat: self.fresh_meat,
@@ -337,7 +337,7 @@ pub struct Rotation<'a> {
     reck_until: Ms,
     jade_extensions: u8,
     jade_stacks: u8,
-    trinket_crit: f64,
+    temporary_crit: f64,
     pub jade_ms: Ms,
     sampled_crit: Option<bool>,
     bleed_factor: f64,
@@ -464,7 +464,7 @@ impl Rotation<'_> {
     ) -> Result<(), Error> {
         let p = self.plan;
         let empowered = now < self.reck_until;
-        let extra = self.trinket_crit
+        let extra = self.temporary_crit
             + if empowered {
                 p.abandon.as_ref().unwrap().bonus_crit + self.jade_crit(now)
             } else {

@@ -348,6 +348,7 @@ pub struct RagePlan {
     enchants: crate::enchants::Pair,
     rating_profiles: [Option<Box<plate::RatingProfile>>; 5],
     hunt: Option<crate::enchants::Hunt>,
+    rite: Option<plate::RiteProfile>,
     heart: Option<[Vec<f64>; 2]>,
     gaze: Option<Vec<Vec<berserk::Scale>>>,
     glove: Option<plate::Glove>,
@@ -495,6 +496,7 @@ impl RagePlan {
             enchants: Default::default(),
             rating_profiles: Default::default(),
             hunt: None,
+            rite: None,
             heart: None,
             gaze: None,
             glove: None,
@@ -695,6 +697,10 @@ impl RagePlan {
                 .gaze
                 .as_ref()
                 .map(|_| crate::trinkets::Gaze::new(seed, trial)),
+            rite: self
+                .rite
+                .as_ref()
+                .map(|_| crate::enchants::Rite::new(seed, trial)),
             hunt_proc: self.hunt.map(|h| h.start(seed, trial)),
             mastery_proc: self
                 .enchants
@@ -750,6 +756,7 @@ pub struct Fighter<'a> {
     insight: Option<plate::Insight>,
     pub heart: Option<crate::trinkets::Heart>,
     pub gaze: Option<crate::trinkets::Gaze>,
+    pub rite: Option<crate::enchants::Rite>,
     pub hunt_proc: Option<(bool, crate::enchants::Proc)>,
     pub mastery_proc: Option<crate::enchants::Proc>,
     pub haste_proc: Option<crate::enchants::Proc>,
@@ -883,6 +890,14 @@ impl Actor for Fighter<'_> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
         let mut mask = usize::from(self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
+        let mut vers = 1.;
+        if let (Some(rule), Some(rite)) = (&p.rite, &self.rite) {
+            mask |= usize::from(now < rite.ends[2]);
+            self.rotation.temporary_crit = if now < rite.ends[0] { rule.crit } else { 0. };
+            if now < rite.ends[3] {
+                vers = rule.vers;
+            }
+        }
         if let Some((mastery, hunt)) = &self.hunt_proc {
             if now < hunt.end {
                 mask |= if *mastery { 2 } else { 4 };
@@ -894,10 +909,10 @@ impl Actor for Fighter<'_> {
         let common = boosted.map_or(&p.common, |b| &b.common);
         self.rotation.plan = common;
         if let Some(heart) = &self.heart {
-            self.rotation.trinket_crit =
+            self.rotation.temporary_crit =
                 p.heart.as_ref().unwrap()[usize::from(mask & 4 != 0)][heart.stacks(now)];
         }
-        let base_crit = common.crit + self.rotation.trinket_crit;
+        let base_crit = common.crit + self.rotation.temporary_crit;
         let mut landed = false;
         let mastery = boosted.map_or(p.mastery, |b| b.mastery);
         let wounds = boosted.map_or(&p.bleeds, |b| &b.bleeds);
@@ -951,11 +966,12 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell,
-                amount: if spell == 253797 {
-                    amount
-                } else {
-                    amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual }
-                },
+                amount: vers
+                    * if spell == 253797 {
+                        amount
+                    } else {
+                        amount * scale.strike(spell) * if spell == 100 { 1. } else { p.dual }
+                    },
             })
         };
         for (i, h) in p.hands.iter().enumerate() {
@@ -1474,7 +1490,7 @@ impl Actor for Fighter<'_> {
                             target,
                             kind: Kind::Damage,
                             spell: 445579,
-                            amount: base * factor * scale.main * p.dual,
+                            amount: vers * base * factor * scale.main * p.dual,
                         })?;
                     }
                 }
@@ -1514,7 +1530,7 @@ impl Actor for Fighter<'_> {
                 target,
                 kind: Kind::Damage,
                 spell: part.id,
-                amount,
+                amount: vers * amount,
             })?;
         }
         // A single chance per driver per timestamp. Direct attacks and
@@ -1524,6 +1540,7 @@ impl Actor for Fighter<'_> {
             || self.haste_proc.is_some()
             || self.hunt_proc.is_some()
             || self.gaze.is_some()
+            || self.rite.is_some()
         {
             weapon_event |= special
                 || background.is_some()
@@ -1533,6 +1550,12 @@ impl Actor for Fighter<'_> {
                 || (self.speed.surge_end != before.1 && self.speed.surge_end != Ms::MAX)
                 || (self.speed.euphoria_end != before.2 && self.speed.euphoria_end != Ms::MAX);
             if weapon_event {
+                if let (Some(rule), Some(rite)) = (&p.rite, &mut self.rite) {
+                    if rite.attempt(now, rule.ratings, rule.amount)? {
+                        self.speed.enchant_end = rite.ends[1];
+                        self.update_speed(now)?;
+                    }
+                }
                 if let Some(proc) = &mut self.mastery_proc {
                     proc.attempt(p.enchants.mastery.unwrap(), now)?;
                 }
@@ -1600,6 +1623,9 @@ impl Actor for Fighter<'_> {
                         self.rotation.reck_until,
                     );
             insight.finish(rule, now, until, eligible)?;
+        }
+        if let Some(rite) = &mut self.rite {
+            rite.account(now, until);
         }
         if let Some(heart) = &mut self.heart {
             heart.finish(now, until, landed || direct)?;
