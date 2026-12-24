@@ -9,12 +9,13 @@ use retail_combat::{
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
 // Private marker for the crit snapshot carried by a missile.
+const PLAIN_KILL: u32 = 1 << 30;
 pub(super) const BOOSTED: u32 = 1 << 31;
 
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [[f64; 7]; 2],
+    damage: [[f64; 9]; 2],
     total: f64,
     stats: Accumulator,
 }
@@ -38,6 +39,8 @@ impl Sink for Apply<'_> {
             (Kind::Damage, 257045) => 4,
             (Kind::Damage, 1277548) => 5,
             (Kind::Damage, super::explosive::ID) => 6,
+            (Kind::Damage, PLAIN_KILL) => 7,
+            (Kind::Damage, super::KILL) => 8,
             _ => {
                 self.unsupported = true;
                 return;
@@ -75,6 +78,8 @@ pub fn score(
             rapid.tick.amount,
             plan.plain.amount,
             plan.explosive.as_ref().map_or(0., |x| x.tick.amount),
+            plan.kill.as_ref().map_or(0., |k| k.shots[0].amount),
+            plan.kill.as_ref().map_or(0., |k| k.shots[1].amount),
         ];
         let mut boosted = damage;
         if let Some(t) = &plan.trueshot {
@@ -96,6 +101,12 @@ pub fn score(
         rapid.tick.amount = 1.;
         if let Some(x) = &mut plan.explosive {
             x.tick.amount = 1.;
+        }
+        if let Some(k) = &mut plan.kill {
+            k.shots[0].spell = PLAIN_KILL;
+            for shot in &mut k.shots {
+                shot.amount = 1.;
+            }
         }
         let key = (
             plan.build.ok_or(Error::Unsupported)?,

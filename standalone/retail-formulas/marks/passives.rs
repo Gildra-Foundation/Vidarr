@@ -106,7 +106,7 @@ impl Passives {
                     if bonus.critical_bonus_factor(explosive::ID) != Some(result.crit_bonus) {
                         return Err(Error::Unavailable);
                     }
-                    for id in [ARCANE, STEADY, 257045] {
+                    for id in [ARCANE, STEADY, 257045, super::KILL] {
                         if bonus.critical_bonus_factor(id) != Some(result.crit_bonus)
                             || direct(2, id)? != result.direct
                         {

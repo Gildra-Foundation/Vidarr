@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("kill_trace.txt").lines())
         .chain(include_str!("explosive_trace.txt").lines())
         .chain(include_str!("aim_trace.txt").lines())
         .chain(include_str!("quiver_trace.txt").lines())
@@ -373,7 +374,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 132);
+    assert_eq!(cases, 144);
 }
 
 #[test]
@@ -386,6 +387,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("kill.csv").lines().skip(1))
         .chain(include_str!("explosive.csv").lines().skip(1))
         .chain(include_str!("aim.csv").lines().skip(1))
         .chain(include_str!("quiver.csv").lines().skip(1))
@@ -411,6 +413,8 @@ fn rapid_fire_default_latency() {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "kill" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAADAAAAzsNjB",
+            "quick" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGzYGgZZwAAAAYAAAAYmtZMA",
             "explosive" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGGD",
             "detonation" => {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGzYA"
@@ -445,6 +449,11 @@ fn rapid_fire_default_latency() {
             _ => panic!(),
         };
         let mut v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        let kill_hits = if v.len() == 20 {
+            v.remove(16) + v.remove(16)
+        } else {
+            0.
+        };
         let explosive_ticks = if v.len() == 18 { v.remove(15) } else { 0. };
         if v.len() == 17 {
             v[10] += v.remove(14);
@@ -459,7 +468,7 @@ fn rapid_fire_default_latency() {
         )
         .unwrap();
         let mut hits = Hits::default();
-        let mut counts = [0.; 6];
+        let mut counts = [0.; 7];
         let mut ticks = retail_combat::trials::Accumulator::default();
         let n = if matches!(
             build,
@@ -475,6 +484,8 @@ fn rapid_fire_default_latency() {
                 | "explosive"
                 | "detonation"
                 | "unstable"
+                | "kill"
+                | "quick"
         ) {
             20000
         } else {
@@ -497,6 +508,7 @@ fn rapid_fire_default_latency() {
                     19434 => 3,
                     257045 => 4,
                     212431 => 5,
+                    53351 => 6,
                     _ => panic!(),
                 }] += 1.;
                 damage += amount;
@@ -508,14 +520,14 @@ fn rapid_fire_default_latency() {
         let error = 100. * (result.mean / v[14] - 1.);
         let delta: Vec<_> = counts
             .iter()
-            .zip(v[9..14].iter().chain([&explosive_ticks]))
+            .zip(v[9..14].iter().chain([&explosive_ticks, &kill_hits]))
             .map(|(x, y)| x / n as f64 - y)
             .collect();
         println!(
             "{} {:.4} {:.4} {:.4}% deltas {:.4?}",
             v[7], result.mean, v[14], error, delta
         );
-        // A reset adds up to seven correlated ticks. SimC exports only
+        // A reset adds up to ten correlated ticks. SimC exports only
         // their mean. Under equal distributions, two independent equal-size
         // samples have a difference SE of sqrt(2) times the model SE.
         let tick_limit = if matches!(
@@ -534,6 +546,8 @@ fn rapid_fire_default_latency() {
                 | "explosive"
                 | "detonation"
                 | "unstable"
+                | "kill"
+                | "quick"
         ) {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
@@ -541,12 +555,12 @@ fn rapid_fire_default_latency() {
         };
         good &= delta[..4].iter().all(|x| x.abs() < 0.10)
             && delta[4].abs() < tick_limit
-            && delta[5].abs() < 0.1
+            && delta[5..].iter().all(|x| x.abs() < 0.1)
             && error.abs() <= 0.5
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 180);
+    assert_eq!(cases, 192);
     assert!(good);
 }
 
@@ -599,7 +613,19 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYmtZMA",
     )
     .unwrap();
+    let kill = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAADAAAAzsNjB",
+    )
+    .unwrap();
+    let quick = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGzYGgZZwAAAAYAAAAYmtZMA",
+    )
+    .unwrap();
     let inputs = [
+        (kill, 40., 930., 420),
+        (kill, 40., 930., 260),
+        (quick, 40., 930., 420),
+        (quick, 40., 930., 260),
         (unstable, 40., 930., 420),
         (unstable, 40., 930., 260),
         (aim, 40., 930., 420),

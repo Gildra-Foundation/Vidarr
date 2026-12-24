@@ -36,6 +36,8 @@ pub struct Sentinel {
     explosive: bool,
     detonation: bool,
     unstable: bool,
+    kill: bool,
+    quick: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -101,6 +103,8 @@ impl Sentinel {
             explosive: take(137378),
             detonation: take(137377),
             unstable: take(137635),
+            kill: take(135713),
+            quick: take(128397),
             rapid_mark: take(137056),
             passives,
         };
@@ -119,6 +123,16 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
+        if (self.quick && !self.kill)
+            || (self.kill
+                && !(self.unstable
+                    && self.detonation
+                    && !self.critical
+                    && !self.calling
+                    && self.unload))
+        {
+            return Err(Error::Unsupported);
+        }
         if self.quiver && !(self.focused && self.surging) {
             return Err(Error::Unsupported);
         }
@@ -200,7 +214,15 @@ struct Shot {
     gcd: Ms,
 }
 
+const KILL: u32 = 53351;
+struct KillShot {
+    shots: [Shot; 2],
+    costs: [f64; 2],
+    threshold: f64,
+    cooldown: Ms,
+}
 pub struct Plan {
+    kill: Option<KillShot>,
     build: Option<Sentinel>,
     haste: f64,
     yards: f64,
@@ -402,7 +424,12 @@ impl Plan {
                 .ok_or(Error::Unavailable)?
                 .period;
             let tick = get(257045)?;
-            let count = value(257044, 1, Op::Flat)?;
+            let mut count = value(257044, 1, Op::Flat)?;
+            let mut period = period;
+            if build.quick {
+                count += value(459794, 4, Op::Flat)?;
+                period *= value(459794, 1, Op::Multiplier)?;
+            }
             if !(2.0..=u32::MAX as f64).contains(&count) || count.fract() != 0. {
                 return Err(Error::Unavailable);
             }
@@ -471,6 +498,41 @@ impl Plan {
             haste,
             yards,
             rapid,
+            kill: if build.is_some_and(|b| b.kill) {
+                let data = get(KILL)?;
+                let Cost::Fixed {
+                    amount,
+                    resource: "Focus",
+                    ..
+                } = data.cost
+                else {
+                    return Err(Error::Unavailable);
+                };
+                let plain = shot(KILL, 0.70)?;
+                let enhanced = Shot {
+                    amount: plain.amount * value(260242, 2, Op::Multiplier)?,
+                    rolls_mark: true,
+                    ..plain
+                };
+                Some(KillShot {
+                    shots: [plain, enhanced],
+                    costs: [amount, amount * value(260242, 3, Op::Multiplier)?],
+                    threshold: data
+                        .effects
+                        .iter()
+                        .find(|e| e.index == 2)
+                        .ok_or(Error::Unavailable)?
+                        .value,
+                    cooldown: data
+                        .timing
+                        .charges
+                        .filter(|c| c.count == 1)
+                        .ok_or(Error::Unavailable)?
+                        .recharge_ms,
+                })
+            } else {
+                None
+            },
             explosive: build
                 .filter(|b| b.explosive)
                 .map(|b| {
@@ -536,6 +598,8 @@ impl Plan {
             first_auto: true,
             rapid_ready: 0,
             explosive_ready: 0,
+            kill_ready: 0,
+            queued_kill: false,
             free_until: 0,
             dot: self.explosive.as_ref().map(|x| x.ticks.clone()),
             rapid_react: 0,
@@ -575,6 +639,8 @@ pub struct Marks<'a> {
     first_auto: bool,
     rapid_ready: Ms,
     explosive_ready: Ms,
+    kill_ready: Ms,
+    queued_kill: bool,
     free_until: Ms,
     dot: Option<retail_combat::periodic::RefreshedTicks>,
     rapid_react: Ms,
@@ -727,9 +793,27 @@ impl<'a> Marks<'a> {
         Ok(shot)
     }
 
-    fn unload(&mut self, now: Ms, second: bool) -> Result<(), Error> {
+    fn fire_kill(&mut self, now: Ms, k: &KillShot) -> Result<(), Error> {
+        let i = usize::from(now < self.precise_until);
+        if self.focus < k.costs[i] {
+            return Ok(());
+        }
+        let shot = self.snapshot(k.shots[i]);
+        self.consume_precise(now)?;
+        self.focus -= k.costs[i];
+        self.spends += 1;
+        self.last_balance = self.focus;
+        self.pending
+            .schedule(now.checked_add(shot.travel).ok_or(Error::Duration)?, shot)?;
+        self.ready = now.checked_add(shot.gcd).ok_or(Error::Duration)?;
+        self.kill_ready = now.checked_add(k.cooldown).ok_or(Error::Duration)?;
+        Ok(())
+    }
+    fn unload(&mut self, now: Ms, second: bool, kill: Option<&KillShot>) -> Result<(), Error> {
         let enhanced = now < self.precise_until;
-        let mut shot = if enhanced {
+        let mut shot = if let Some(k) = kill {
+            k.shots[usize::from(enhanced)]
+        } else if enhanced {
             self.plan.arcane
         } else {
             self.plan.plain
@@ -806,7 +890,7 @@ impl Actor for Marks<'_> {
             }
             if let Some(a) = &p.aimed {
                 match hit.spell & !batch::BOOSTED {
-                    ARCANE if hit.rolls_mark => self.roll_mark(now, a)?,
+                    ARCANE | KILL if hit.rolls_mark => self.roll_mark(now, a)?,
                     AIMED => self.mark.impact(),
                     75 => {
                         if let Some((chance, duration)) = a.lock {
@@ -869,6 +953,12 @@ impl Actor for Marks<'_> {
         if self.channel.is_some() {
             self.channel_tick(now, p.rapid.as_ref().ok_or(Error::Unavailable)?)?;
         }
+        // A queued Kill Shot keeps its place even when the last Unload
+        // spends Precise Shots during the queue window.
+        if self.ready == now && self.queued_kill {
+            self.queued_kill = false;
+            self.fire_kill(now, p.kill.as_ref().ok_or(Error::Unavailable)?)?;
+        }
         if self.ready == now {
             if let Some(shot) = &p.explosive {
                 self.try_explosive(now, shot)?;
@@ -884,10 +974,14 @@ impl Actor for Marks<'_> {
                 }
             }
         }
+        let kill = p
+            .kill
+            .as_ref()
+            .filter(|k| w.linear_boss_percent(now) <= k.threshold);
         if let Some(r) = &p.rapid {
             if self.second_unload == Some(now) {
                 self.second_unload = None;
-                self.unload(now, true)?;
+                self.unload(now, true, kill)?;
             }
             if self.ready == now
                 && now >= self.rapid_react
@@ -903,7 +997,7 @@ impl Actor for Marks<'_> {
                         self.roll_mark(now, aimed)?;
                     }
                     if build.unload {
-                        self.unload(now, false)?;
+                        self.unload(now, false, kill)?;
                     }
                     if build.no_scope {
                         self.precise_until = after(aimed.precise_duration)?;
@@ -920,6 +1014,20 @@ impl Actor for Marks<'_> {
                         .map_or(0, |rng| rng.delay(250, 62, 0, Ms::MAX));
                     self.ready = after(duration.max(r.tick.gcd) + lag)?;
                     self.channel_tick(now, r)?;
+                }
+            }
+        }
+        if let Some(k) = kill {
+            if self.ready == now
+                && now < self.precise_until
+                && self.focus >= k.costs[1]
+                && self.kill_ready.saturating_sub(now) <= 250
+            {
+                if self.kill_ready > now {
+                    self.queued_kill = true;
+                    self.ready = self.kill_ready;
+                } else {
+                    self.fire_kill(now, k)?;
                 }
             }
         }
