@@ -6,7 +6,11 @@ from .final import _run, Sample
 from . import paired
 
 
-def audit(run, limits, seed, *, split=False, paired_block=None):
+def audit(run, limits, seed, *, split=False, paired_block=None, baseline=None):
+    if run.get("baseline") != baseline or (
+        paired_block is not None and baseline is not None
+    ):
+        raise ValueError("Unexpected baseline")
     if run.get("split", False) is not split:
         raise ValueError("Unexpected split policy")
     batches = [b for r in run["rounds"] for b in r["batches"]]
@@ -29,7 +33,15 @@ def audit(run, limits, seed, *, split=False, paired_block=None):
         return sample
 
     if paired_block is None:
-        replay = _run(run["shortlist"], lookup, limits, seed, Sample, split=split)
+        replay = _run(
+            run["shortlist"],
+            lookup,
+            limits,
+            seed,
+            Sample,
+            split=split,
+            baseline=baseline,
+        )
     else:
         replay = paired._run(
             run["shortlist"], lookup, limits, seed, paired_block, Sample

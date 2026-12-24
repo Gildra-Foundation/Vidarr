@@ -130,3 +130,25 @@ class TestFinal(TestCase):
                 10,
                 split=True,
             )
+
+    def test_baseline_outside_shortlist(self):
+        from .audit import audit
+
+        for split in (True, False):
+            calls = []
+
+            def simulate(key, n, seed):
+                calls.append(seed)
+                return row(n, seed, 100 if key != 0 or seed < 16 else 125)
+
+            result = verify(
+                [1, 2, 3, 4, 5], simulate, (100, 1100), 10, baseline=0, split=split
+            )
+            self.assertEqual(len(set(calls)), 12)
+            self.assertEqual(result["winner"], 0)
+            self.assertEqual(result["shortlist"], [1, 2, 3, 4, 5])
+            audit(result, (100, 1100), 10, split=split, baseline=0)
+            with self.assertRaises(ValueError):
+                audit(result, (100, 1100), 10, split=split)
+        result = verify([0, 1], lambda k, n, s: row(n, s), (100,), 10, baseline=0)
+        self.assertEqual(result["fights"], 200)

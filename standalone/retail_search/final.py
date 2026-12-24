@@ -42,9 +42,17 @@ class Sample:
         return Sample(n, self.dps + gap * other.n / n, sqrt(m2 / (n * (n - 1))))
 
 
-def verify(shortlist, simulate, budgets, seed_base, *, split=False):
+def verify(shortlist, simulate, budgets, seed_base, *, split=False, baseline=None):
     """simulate(key, n, seed) must return the actual n, seed, dps and se."""
-    return _run(shortlist, simulate, budgets, seed_base, Sample.from_simc, split=split)
+    return _run(
+        shortlist,
+        simulate,
+        budgets,
+        seed_base,
+        Sample.from_simc,
+        split=split,
+        baseline=baseline,
+    )
 
 
 def _jobs(keys, active, n, seed, split):
@@ -53,8 +61,10 @@ def _jobs(keys, active, n, seed, split):
     Keep five distinct seeds reserved per round, including after eliminations.
     Avoid tiny processes, and preserve the original first seed for each key.
     """
-    parts = min(5 // len(active), max(1, n // 500)) if split else 1
-    spare = iter(i for i in range(5) if i >= len(keys) or keys[i] not in active)
+    parts = min(max(5, len(keys)) // len(active), max(1, n // 500)) if split else 1
+    spare = iter(
+        i for i in range(max(5, len(keys))) if i >= len(keys) or keys[i] not in active
+    )
     base, extra = divmod(n, parts)
     return [
         (k, seed + (keys.index(k) if j == 0 else next(spare)), base + int(j < extra))
@@ -63,13 +73,20 @@ def _jobs(keys, active, n, seed, split):
     ]
 
 
-def _run(shortlist, simulate, budgets, seed_base, decode, *, split=False):
+def _run(
+    shortlist, simulate, budgets, seed_base, decode, *, split=False, baseline=None
+):
     start = perf_counter()
     if type(split) is not bool:
         raise ValueError("Invalid split policy")
     keys = list(shortlist)
     if not 1 <= len(keys) <= 5 or len(set(keys)) != len(keys):
         raise ValueError("Expected one to five distinct finalists")
+    finalists = keys[:]
+    if baseline is not None and baseline not in keys:
+        keys.append(baseline)
+    # Reserve distinct seeds even if the equipped baseline is outside the five.
+    stride = max(5, len(keys))
     if not budgets or any(
         type(b) is not int or b - a < 2 for a, b in zip((0, *budgets), budgets)
     ):
@@ -84,7 +101,7 @@ def _run(shortlist, simulate, budgets, seed_base, decode, *, split=False):
     with ThreadPoolExecutor(max_workers=5 if split else len(keys)) as pool:
         for index, limit in enumerate(budgets):
             n = limit - previous
-            jobs = _jobs(keys, active, n, seed_base + 5 * index, split)
+            jobs = _jobs(keys, active, n, seed_base + stride * index, split)
 
             def collect(job):
                 k, seed, count = job
@@ -119,7 +136,8 @@ def _run(shortlist, simulate, budgets, seed_base, decode, *, split=False):
             previous = limit
     return dict(
         **({"split": True} if split else {}),
-        shortlist=keys,
+        shortlist=finalists,
+        **({"baseline": baseline} if baseline is not None else {}),
         winner=leader,
         resolved=len(active) == 1,
         remaining=active,
