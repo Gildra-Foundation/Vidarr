@@ -163,6 +163,7 @@ def reference(
             "alnscorned_essence",
             "heart_of_ancient_hunger",
             "voracious_heart_of_ulatek",
+            "movement",
             "devoured_strength",
             "venomcursed_ascendance",
             "venomcursed_critical_strike",
