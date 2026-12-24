@@ -19,8 +19,8 @@ fn complete_chains_preserve_proc_states_periodics_and_summons() {
         if spec >= 258 {
             assert!(plan.states.iter().any(|s| s.resource > 0))
         }
-        let stock = plan.estimate(4096, 42, false).unwrap();
-        let other = plan.estimate(4096, 42, true).unwrap();
+        let [stock, other] = plan.paired(4096, 42).unwrap();
+
         assert_eq!(stock.actions, other.actions);
         assert!(stock.actions[action] > 1.);
         assert!((stock.mean_seconds - 180.).abs() < 3.);
@@ -34,7 +34,7 @@ fn complete_chains_preserve_proc_states_periodics_and_summons() {
         assert_eq!(stock.dps, stock.per_source.iter().sum::<f64>());
         assert_eq!(
             stock.per_source,
-            plan.estimate(4096, 42, false).unwrap().per_source
+            plan.paired(4096, 42).unwrap()[0].per_source
         );
     }
 }
@@ -42,5 +42,5 @@ fn complete_chains_preserve_proc_states_periodics_and_summons() {
 #[test]
 fn no_fallback_for_other_specs_or_empty_trials() {
     assert!(Rotation::stock(267).is_err());
-    assert!(Rotation::stock(63).unwrap().estimate(0, 0, false).is_err());
+    assert!(Rotation::stock(63).unwrap().paired(0, 0).is_err());
 }

@@ -62,6 +62,7 @@ pub struct Rotation {
     lookup: Vec<[usize; BANDS]>,
 }
 
+#[derive(Clone)]
 pub struct Estimate {
     pub dps: f64,
     pub per_source: Vec<f64>,
@@ -227,15 +228,9 @@ impl Rotation {
         Ok(plan)
     }
 
-    /// The only alternate input is removal of 50 intellect (enchant 7987).
-    /// Approximate the SP change with cloth and Arcane Intellect. Keep
-    /// flat item procs independent of spell power.
-    pub fn estimate(
-        &self,
-        trials: u32,
-        seed: u64,
-        remove_chest_enchant: bool,
-    ) -> Result<Estimate, Error> {
+    /// Reuse one set of sampled paths for stock and chest enchant removal.
+    /// This pairing applies only to changes that leave action timing intact.
+    pub fn paired(&self, trials: u32, seed: u64) -> Result<[Estimate; 2], Error> {
         if trials == 0 {
             return Err(Error::Stats);
         }
@@ -267,27 +262,30 @@ impl Rotation {
             let count = visits / f64::from(trials);
             *actions.entry(self.states[step.state].action).or_default() += count;
             for &(src, mean) in &step.effects {
-                let fixed = matches!(
-                    self.sources[src].action,
-                    "rune_of_unleashed_fire"
-                        | "rune_of_unleashed_fire_lingering"
-                        | "caustic_venom"
-                        | "font_of_venomous_rage"
-                        | "the_kings_unyielding_wind"
-                );
-                let scale = if remove_chest_enchant && !fixed {
-                    1. - 50. * 1.05 * 1.03 / self.power
-                } else {
-                    1.
-                };
-                per_source[src] += mean * scale * count / mean_seconds;
+                per_source[src] += mean * count / mean_seconds;
             }
         }
-        Ok(Estimate {
+        let stock = Estimate {
             dps: per_source.iter().sum(),
             per_source,
             actions,
             mean_seconds,
-        })
+        };
+        let mut removed = stock.clone();
+        // Approximate 50 intellect (7987) with cloth and Arcane Intellect.
+        for (src, amount) in self.sources.iter().zip(&mut removed.per_source) {
+            if !matches!(
+                src.action,
+                "rune_of_unleashed_fire"
+                    | "rune_of_unleashed_fire_lingering"
+                    | "caustic_venom"
+                    | "font_of_venomous_rage"
+                    | "the_kings_unyielding_wind"
+            ) {
+                *amount *= 1. - 50. * 1.05 * 1.03 / self.power;
+            }
+        }
+        removed.dps = removed.per_source.iter().sum();
+        Ok([stock, removed])
     }
 }
