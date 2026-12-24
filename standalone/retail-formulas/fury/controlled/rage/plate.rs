@@ -152,15 +152,26 @@ impl SlayerTalents {
         stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
         let rules = crate::enchants::Pair::prepare(effects.weapon_enchants)?;
-        if let Some(rule) = rules.mastery {
-            let bonus = self.prepare_with_plate(
-                boost(stats, 2, rule.rating)?,
-                ap,
-                weapons,
-                armor,
-                PlateSlots(ids),
-            )?;
-            plan.mastery_profile = Some(Box::new(MasteryProfile {
+        plan.hunt = effects.hunt;
+        // Low bit is the mastery enchant. Hunt grants either mastery (2) or crit (4).
+        for mask in 1..=5 {
+            let mut active = stats;
+            if mask & 1 != 0 {
+                let Some(rule) = rules.mastery else { continue };
+                active = boost(active, 2, rule.rating)?;
+            }
+            if mask >= 2 {
+                if effects.hunt.is_none() {
+                    continue;
+                }
+                active = boost(
+                    active,
+                    if mask & 2 != 0 { 2 } else { 0 },
+                    crate::HUNT.rating,
+                )?;
+            }
+            let bonus = self.prepare_with_plate(active, ap, weapons, armor, PlateSlots(ids))?;
+            plan.rating_profiles[mask - 1] = Some(Box::new(RatingProfile {
                 common: bonus.common,
                 mastery: bonus.mastery,
                 bleeds: bonus.bleeds,
@@ -216,6 +227,7 @@ impl SlayerTalents {
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
     pub ring_enchants: [Option<u32>; 2],
+    pub hunt: Option<crate::enchants::Hunt>,
     pub weapon_enchants: [Option<u32>; 2],
     pub voidclaw_level: Option<u32>,
     pub arcanoweave_level: Option<u32>,
@@ -271,7 +283,7 @@ impl Insight {
     }
 }
 
-pub(super) struct MasteryProfile {
+pub(super) struct RatingProfile {
     pub common: super::Plan,
     pub mastery: f64,
     pub bleeds: super::bleeds::Plan,

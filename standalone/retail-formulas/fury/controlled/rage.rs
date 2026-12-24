@@ -346,7 +346,8 @@ impl SlayerTalents {
 
 pub struct RagePlan {
     enchants: crate::enchants::Pair,
-    mastery_profile: Option<Box<plate::MasteryProfile>>,
+    rating_profiles: [Option<Box<plate::RatingProfile>>; 5],
+    hunt: Option<crate::enchants::Hunt>,
     glove: Option<plate::Glove>,
     lining: Option<plate::Lining>,
     charge: Option<opening::Charge>,
@@ -490,7 +491,8 @@ impl RagePlan {
         });
         Ok(Self {
             enchants: Default::default(),
-            mastery_profile: None,
+            rating_profiles: Default::default(),
+            hunt: None,
             glove: None,
             lining: None,
             priority: priority()?,
@@ -681,6 +683,7 @@ impl RagePlan {
         Fighter {
             plan: self,
             rotation: self.common.start(),
+            hunt_proc: self.hunt.map(|h| h.start(seed, trial)),
             mastery_proc: self
                 .enchants
                 .mastery
@@ -733,6 +736,7 @@ pub struct Fighter<'a> {
     pub rotation: Rotation<'a>,
     rng: Stream,
     insight: Option<plate::Insight>,
+    pub hunt_proc: Option<(bool, crate::enchants::Proc)>,
     pub mastery_proc: Option<crate::enchants::Proc>,
     pub haste_proc: Option<crate::enchants::Proc>,
     glove_timer: retail_combat::rppm::RealPpm,
@@ -864,11 +868,17 @@ impl Actor for Fighter<'_> {
     ) -> Result<Option<Ms>, Error> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
-        let boosted = p
-            .mastery_profile
-            .as_deref()
-            .filter(|_| self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
-        self.rotation.plan = boosted.map_or(&p.common, |b| &b.common);
+        let mut mask = usize::from(self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
+        if let Some((mastery, hunt)) = &self.hunt_proc {
+            if now < hunt.end {
+                mask |= if *mastery { 2 } else { 4 };
+            }
+        }
+        let boosted = mask
+            .checked_sub(1)
+            .and_then(|i| p.rating_profiles[i].as_deref());
+        let common = boosted.map_or(&p.common, |b| &b.common);
+        self.rotation.plan = common;
         let mastery = boosted.map_or(p.mastery, |b| b.mastery);
         let wounds = boosted.map_or(&p.bleeds, |b| &b.bleeds);
         let odyn = boosted.map_or(&p.odyn, |b| &b.odyn);
@@ -885,7 +895,7 @@ impl Actor for Fighter<'_> {
                 .frenzy
                 .as_ref()
                 .is_some_and(|s| s.next_application() == Some(now));
-        let mut eligible = p.lining.is_some()
+        let mut eligible = (p.lining.is_some() || p.hunt.is_some())
             && (self.bleeds.next() == now
                 || self.rotation.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
                 || stack_event);
@@ -933,7 +943,7 @@ impl Actor for Fighter<'_> {
                 // A single white attack table has mutually exclusive crit and miss.
                 let guaranteed = p.focus && active > 0.;
                 if guaranteed || !self.rng.roll(0.19) {
-                    let crit = ((p.common.crit + self.rotation.jade_crit(now))
+                    let crit = ((common.crit + self.rotation.jade_crit(now))
                         / if guaranteed { 1. } else { 0.81 })
                     .min(1.);
                     let factor = if self.speed.surge_active {
@@ -946,7 +956,7 @@ impl Actor for Fighter<'_> {
                         h.damage
                             * scale.swings[i]
                             * factor
-                            * p.common.critical.expected(crit)
+                            * common.critical.expected(crit)
                             * (1. + active * mastery),
                     )?;
                     let bonus = if now < self.rotation.reck_until {
@@ -969,8 +979,8 @@ impl Actor for Fighter<'_> {
                             emit(
                                 253797,
                                 glove.damage
-                                    * p.common.critical.expected(
-                                        (p.common.crit + self.rotation.jade_crit(now)).min(1.),
+                                    * common.critical.expected(
+                                        (common.crit + self.rotation.jade_crit(now)).min(1.),
                                     ),
                             )?;
                         }
@@ -1009,7 +1019,7 @@ impl Actor for Fighter<'_> {
                 wounds,
                 now,
                 active,
-                (p.common.crit + bonus).min(1.),
+                (common.crit + bonus).min(1.),
                 p.speed
                     .as_ref()
                     .map_or(1., |s| s.clocks[self.speed.index].multiplier),
@@ -1035,7 +1045,7 @@ impl Actor for Fighter<'_> {
                     }
                     background(
                         445579,
-                        base * p.common.critical.expected(p.common.crit) * (1. + active * mastery),
+                        base * common.critical.expected(common.crit) * (1. + active * mastery),
                     )?;
                 }
             }
@@ -1060,7 +1070,7 @@ impl Actor for Fighter<'_> {
             } else {
                 0.
             };
-            p.common.critical.expected((p.common.crit + bonus).min(1.)) * (1. + active * mastery)
+            common.critical.expected((common.crit + bonus).min(1.)) * (1. + active * mastery)
         };
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
@@ -1229,7 +1239,7 @@ impl Actor for Fighter<'_> {
         }
         let special =
             strike.is_some() || rampage || spin || executing || odyn_cast || blade || bolt;
-        let crit = (p.common.crit
+        let crit = (common.crit
             + if empowered {
                 p.common.abandon.as_ref().unwrap().bonus_crit + jade_crit
             } else {
@@ -1272,7 +1282,7 @@ impl Actor for Fighter<'_> {
                 for part in &plan.hits {
                     emit(
                         part.id,
-                        part.base * p.common.critical.expected(crit) * (1. + mastery),
+                        part.base * common.critical.expected(crit) * (1. + mastery),
                     )?;
                 }
             }
@@ -1287,7 +1297,7 @@ impl Actor for Fighter<'_> {
                 let (expected, execution_bonus) = p
                     .slayer
                     .as_ref()
-                    .map_or((p.common.critical.expected(crit), 1.), |plan| {
+                    .map_or((common.critical.expected(crit), 1.), |plan| {
                         self.slayer.execute_factors(plan, crit)
                     });
                 for hand in &exec.hands {
@@ -1422,7 +1432,7 @@ impl Actor for Fighter<'_> {
                 self.hack_ready = now + b.hack_icd;
                 self.hack_until = now + b.hack_duration;
             }
-            let factor = p.common.critical.expected(crit)
+            let factor = common.critical.expected(crit)
                 * (1. + mastery * self.rotation.enraged(now))
                 * target_factor;
             if i == 3 {
@@ -1466,7 +1476,7 @@ impl Actor for Fighter<'_> {
                 * p.dual
                 * (1.
                     + crit
-                        * p.common.critical.bonus()
+                        * common.critical.bonus()
                         * if i >= p.parts.len() {
                             p.ww_critical
                         } else {
@@ -1484,7 +1494,7 @@ impl Actor for Fighter<'_> {
         }
         // A single chance per driver per timestamp. Direct attacks and
         // new auras are eligible, white swings and periodic ticks alone are not.
-        if self.mastery_proc.is_some() || self.haste_proc.is_some() {
+        if self.mastery_proc.is_some() || self.haste_proc.is_some() || self.hunt_proc.is_some() {
             weapon_event |= special
                 || background.is_some()
                 || self.execute.procs != before.3
@@ -1560,6 +1570,12 @@ impl Actor for Fighter<'_> {
                         self.rotation.reck_until,
                     );
             insight.finish(rule, now, until, eligible)?;
+        }
+        if let Some((_, hunt)) = &mut self.hunt_proc {
+            if weapon_event || eligible {
+                hunt.hunt(now)?;
+            }
+            hunt.account(now, until);
         }
         for proc in [&mut self.haste_proc, &mut self.mastery_proc]
             .into_iter()

@@ -1,4 +1,5 @@
 use retail_combat::{Encounter, Event, Ms, Phase, Sink};
+use retail_formulas::enchants::Hunt;
 use retail_formulas::fury::controlled::{
     rage::{EquipmentEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
     ProbeRace,
@@ -107,6 +108,7 @@ fn plate() {
 
 #[derive(Clone, Copy, Default)]
 struct Setup {
+    hunt: Option<Hunt>,
     jade: bool,
     glove: bool,
     lining: bool,
@@ -124,6 +126,7 @@ fn prepare(
     expected: &[f64],
 ) -> RagePlan {
     let Setup {
+        hunt,
         jade,
         glove,
         lining,
@@ -132,6 +135,10 @@ fn prepare(
     } = setup;
     let mut strength = 124. + 136.;
     let mut ratings = [81., 137., 184., 0.];
+    if hunt.is_some() {
+        ratings = [81., 113., 197., 0.];
+        strength = 124. + 119.;
+    }
     let mut armor = 0.;
     let mut ids = [0; 8];
     let mut enabled = 0;
@@ -172,12 +179,17 @@ fn prepare(
         speed_ms: 3600,
         average,
     });
+    if hunt.is_some() {
+        dps[1] = 89.91050720214844;
+        weapons[1].average = 323.5;
+    }
     if reverse {
         dps.reverse();
         weapons.reverse();
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
     let effects = EquipmentEffects {
+        hunt,
         weapon_enchants: enchants,
         voidclaw_level: glove.then_some(289),
         arcanoweave_level: lining.then_some(285),
@@ -686,4 +698,95 @@ fn weapon_enchants() {
     );
     assert_eq!(totals[3], totals[4]);
     assert!(max <= 0.5 && gains / 9. <= 0.2 && timing <= 1. && component < 2.);
+}
+
+#[test]
+fn hunt() {
+    let tree = SlayerTalents::from_profile(MID1).unwrap();
+    let race = ProbeRace::from_profile(MID1).unwrap();
+    let mut totals = Vec::new();
+    let mut ratios = Vec::new();
+    let mut max = 0_f64;
+    let mut parts = 0_f64;
+    let mut timing = 0_f64;
+    for (i, row) in include_str!("hunt.csv").lines().skip(1).enumerate() {
+        let v: Vec<f64> = row.split(',').map(|x| x.parse().unwrap()).collect();
+        assert_eq!(i, v[0] as usize);
+        let mut enchants = [Some(v[1] as u32), Some(v[2] as u32)];
+        let reverse = v[3] == 1.;
+        if reverse {
+            enchants.reverse();
+        }
+        let plan = prepare(
+            &tree,
+            race,
+            Setup {
+                hunt: Some(match i {
+                    0 => Hunt::Humanoid,
+                    1 => Hunt::Beast,
+                    _ => Hunt::Raid,
+                }),
+                glove: true,
+                lining: true,
+                rings: Some([7967; 2]),
+                enchants,
+                ..Default::default()
+            },
+            4,
+            reverse,
+            1,
+            &v[4..8],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[8] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut log = RingLog::default();
+        let n = 10000;
+        let mut sums = [0.; 6];
+        for t in 0..n {
+            let mut a = plan.start(7700782, t);
+            fight.run(&mut a, &mut log).unwrap();
+            let (mastery, hunt) = a.hunt_proc.unwrap();
+            sums[usize::from(!mastery)] += hunt.uptime as f64 / (10. * v[8]);
+            for (j, p) in [a.mastery_proc, a.haste_proc].into_iter().enumerate() {
+                if let Some(b) = p {
+                    sums[j + 2] += b.uptime as f64 / (10. * v[8]);
+                }
+            }
+            sums[4] += a.white_swings as f64;
+            sums[5] += a.rampages as f64;
+        }
+        let sec = n as f64 * v[8];
+        let dps = log.total / sec;
+        let err = 100. * (dps / v[10] - 1.);
+        assert!(err.is_finite());
+        max = max.max(err.abs());
+        let diff = std::array::from_fn::<_, 6, _>(|k| sums[k] / n as f64 - v[12 + k]);
+        for (x, limit) in diff.into_iter().zip([1.5, 1.5, 1., 1., 0.6, 0.2]) {
+            timing = timing.max(x.abs() / limit);
+        }
+        let components = [0, 1, 2, 3, 6]
+            .into_iter()
+            .enumerate()
+            .map(|(j, k)| 100. * (log.parts[k] / sec / v[18 + j] - 1.))
+            .collect::<Vec<_>>();
+        for x in &components {
+            assert!(x.is_finite());
+            parts = parts.max(x.abs());
+        }
+        println!("{i} dps {dps:.3} err {err:.5} timing {diff:.3?} parts {components:.3?}");
+        totals.push(dps);
+        ratios.push(v[10]);
+    }
+    assert_eq!(totals.len(), 6);
+    let gains = (3..6)
+        .map(|i| 100. * (totals[i] / totals[2] - ratios[i] / ratios[2]).abs())
+        .sum::<f64>()
+        / 3.;
+    println!("max {max:.5} gain {gains:.5} timing {timing:.4} parts {parts:.4}");
+    assert!(max <= 0.5 && gains <= 0.2 && timing <= 1. && parts < 2.);
 }
