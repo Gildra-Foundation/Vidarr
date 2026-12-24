@@ -266,6 +266,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("finish_trace.txt").lines())
         .chain(include_str!("marks_class_trace.txt").lines())
+        .chain(include_str!("marks_hero_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());

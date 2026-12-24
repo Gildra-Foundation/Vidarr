@@ -85,3 +85,8 @@ fn sentinel_sources() {
 fn class_sources() {
     compare(include_str!("marks_class.csv"), 16)
 }
+
+#[test]
+fn hero_sources() {
+    compare(include_str!("marks_hero.csv"), 13)
+}

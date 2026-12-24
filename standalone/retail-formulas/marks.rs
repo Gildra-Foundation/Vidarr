@@ -4,6 +4,7 @@ pub mod batch;
 mod class;
 mod explosive;
 mod finish;
+mod hero;
 mod mark;
 mod passives;
 mod trueshot;
@@ -33,6 +34,7 @@ const AIMED: u32 = 19434;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Sentinel {
     class: class::Class,
+    hero: hero::Hero,
     critical: bool,
     rapid: bool,
     take_aim: bool,
@@ -90,6 +92,7 @@ impl Sentinel {
             .iter()
             .map(|x| (x.talent().entry, x.rank()))
             .collect();
+        let hero = hero::Hero::take(&mut entries);
         let class = class::Class::take(&mut entries);
         let passives = passives::Passives::take(&mut entries);
         let mut take = |id| {
@@ -131,6 +134,7 @@ impl Sentinel {
             rapid_mark: take(137056),
             passives,
             class,
+            hero,
         };
         // Tenacious changes maximum health only. These fixed-time damage
         // controls have no incoming damage or player health based actions.
@@ -232,6 +236,7 @@ struct Aimed {
     mark_duration: Ms,
     mark_chance: f64,
     frenzy: f64,
+    lunar: f64,
     mark_bonus: f64,
     lock: Option<(f64, Ms)>,
 }
@@ -287,6 +292,7 @@ pub struct Plan {
     gain: f64,
     cast: Ms,
     regen: f64,
+    max_focus: f64,
 }
 
 impl Plan {
@@ -321,6 +327,7 @@ impl Plan {
         if !(1.0..=40.).contains(&yards) || min_plus_max == 0 {
             return Err(Error::Unsupported);
         }
+        let hero = build.map(|b| b.hero).unwrap_or_default().effects()?;
         let class = build.map(|b| b.class).unwrap_or_default().factors()?;
         let mut multipliers = [1. + crate::HUMAN_PERCENT / 100.; 4];
         multipliers[0] *= class.rating;
@@ -427,7 +434,7 @@ impl Plan {
                 return Err(Error::Unavailable);
             };
             let charges = aimed.timing.charges.ok_or(Error::Unavailable)?;
-            arcane.amount *= (value(260242, 1, Op::Multiplier)? + modifiers.precise)
+            arcane.amount *= (value(260242, 1, Op::Multiplier)? + modifiers.precise + hero.arcane)
                 * expected(crit + extra)
                 / expected(crit);
             cost *= value(260242, 3, Op::Multiplier)?;
@@ -500,12 +507,13 @@ impl Plan {
                 },
                 mark_duration: duration(1253601)?,
                 mark_chance: value(1219616, 1, Op::Fraction)?,
+                lunar: hero.lunar,
                 frenzy: if build.frenzy {
                     value(470943, 1, Op::Fraction)?
                 } else {
                     0.
                 },
-                mark_bonus: value(1253601, 1, Op::Multiplier)? - 1. + modifiers.mark,
+                mark_bonus: value(1253601, 1, Op::Multiplier)? - 1. + modifiers.mark + hero.talons,
             })
         } else {
             None
@@ -540,7 +548,9 @@ impl Plan {
                 mark: if build.rapid_mark {
                     Some((
                         duration(1301098)?,
-                        value(1301098, 1, Op::Multiplier)? - 1. + modifiers.rapid_mark,
+                        value(1301098, 1, Op::Multiplier)? - 1.
+                            + modifiers.rapid_mark
+                            + hero.talons,
                     ))
                 } else {
                     None
@@ -589,7 +599,7 @@ impl Plan {
             None
         };
         let trueshot = if let Some(b) = build.filter(|b| b.trueshot) {
-            Some(Trueshot::new(
+            let mut t = Trueshot::new(
                 haste,
                 critical,
                 b.vision,
@@ -601,7 +611,13 @@ impl Plan {
                 } else {
                     0.
                 },
-            )?)
+            )?;
+            t.duration = t
+                .duration
+                .checked_add(hero.duration)
+                .filter(|d| *d < t.cooldown)
+                .ok_or(Error::Duration)?;
+            Some(t)
         } else {
             None
         };
@@ -651,7 +667,7 @@ impl Plan {
                 };
                 let plain = shot(KILL, 0.70)?;
                 let enhanced = Shot {
-                    amount: plain.amount * value(260242, 2, Op::Multiplier)?,
+                    amount: plain.amount * (value(260242, 2, Op::Multiplier)? + hero.kill),
                     rolls_mark: true,
                     ..plain
                 };
@@ -694,9 +710,10 @@ impl Plan {
             arcane,
             plain,
             unload_factor,
-            steady: shot(STEADY, 0.70)?,
+            steady: shot(STEADY, 0.70 * hero.steady)?,
             cost,
-            gain: value(77443, 1, Op::Resource)?,
+            gain: value(77443, 1, Op::Resource)? + hero.gain,
+            max_focus: 100. + hero.focus,
             cast,
             regen: 5. * haste,
         })
@@ -718,7 +735,7 @@ impl Plan {
             bleed: self.bleed(0, 0),
             deposits: None,
             source,
-            focus: 100.,
+            focus: self.max_focus,
             updated: 0,
             ready: 0,
             casting: self.aimed.as_ref().map(|_| (0, Cast::Aimed)),
@@ -732,7 +749,7 @@ impl Plan {
             second_unload: None,
             pending: Pending::default(),
             spends: 0,
-            last_balance: 100.,
+            last_balance: self.max_focus,
             first_auto: true,
             rapid_ready: 0,
             explosive_ready: 0,
@@ -852,7 +869,7 @@ impl<'a> Marks<'a> {
                     factor *= 1. + self.rapid_mark.tick(now) * bonus;
                 }
                 tick.amount *= factor;
-                self.focus = (self.focus + r.gain).min(100.);
+                self.focus = (self.focus + r.gain).min(self.plan.max_focus);
                 self.pending.schedule(after(r.tick.travel)?, tick)?;
                 self.pool
                     .as_mut()
@@ -872,7 +889,7 @@ impl<'a> Marks<'a> {
     }
     fn roll_mark(&mut self, now: Ms, a: &Aimed) -> Result<(), Error> {
         let chance = if self.ts_end.is_some() {
-            (a.mark_chance * (1. + a.frenzy)).min(1.)
+            (a.mark_chance * (1. + a.frenzy) + a.lunar).min(1.)
         } else {
             a.mark_chance
         };
@@ -1015,7 +1032,8 @@ impl Actor for Marks<'_> {
             return Err(Error::Unsupported);
         }
         let p = self.plan;
-        self.focus = (self.focus + (now - self.updated) as f64 * p.regen / 1000.).min(100.);
+        self.focus =
+            (self.focus + (now - self.updated) as f64 * p.regen / 1000.).min(self.plan.max_focus);
         self.updated = now;
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
         if let Some(pool) = &mut self.pool {
@@ -1116,7 +1134,7 @@ impl Actor for Marks<'_> {
             self.casting = None;
             let shot = match kind {
                 Cast::Steady => {
-                    self.focus = (self.focus + p.gain).min(100.);
+                    self.focus = (self.focus + p.gain).min(self.plan.max_focus);
                     if let (Some(pool), Some(a)) = (&mut self.pool, &p.aimed) {
                         pool.reduce((a.reduction as f64 * self.aimed_rate) as Ms)?;
                     }

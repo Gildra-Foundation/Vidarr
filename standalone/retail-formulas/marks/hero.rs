@@ -1,0 +1,88 @@
+//! Sentinel talents with deterministic adjustments to the base rotation.
+use super::*;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) struct Hero {
+    lunar: bool,
+    talons: bool,
+    pulse: bool,
+    accuracy: bool,
+}
+
+#[derive(Default)]
+pub(super) struct Effects {
+    pub lunar: f64,
+    pub talons: f64,
+    pub focus: f64,
+    pub gain: f64,
+    pub steady: f64,
+    pub arcane: f64,
+    pub kill: f64,
+    pub duration: Ms,
+}
+
+impl Hero {
+    pub fn take(entries: &mut Vec<(u32, u8)>) -> Self {
+        let mut h = Self::default();
+        entries.retain(|&(id, rank)| {
+            match (id, rank) {
+                (117562, 1) => h.lunar = true,
+                (117567, 1) => h.talons = true,
+                (117568, 1) => h.pulse = true,
+                (117587, 1) => h.accuracy = true,
+                // Defensives and Stalk and Strike without Moonlight Chakram.
+                (117577 | 117586 | 136521, 1) => {}
+                _ => return true,
+            }
+            false
+        });
+        h
+    }
+    pub fn effects(self) -> Result<Effects, Error> {
+        let mut f = Effects {
+            steady: 1.,
+            ..Default::default()
+        };
+        let get = |id, idx| {
+            spell(id)
+                .ok_or(Error::Unavailable)?
+                .effects()
+                .find(|e| e.effect.index == idx)
+                .ok_or(Error::Unavailable)
+        };
+        let flat = |id, idx, target| {
+            let e = get(id, idx)?;
+            if e.effect.op != Op::Flat || !e.effect.targets.contains(&target) {
+                return Err(Error::Unavailable);
+            }
+            Ok(e.raw())
+        };
+        if self.lunar {
+            f.lunar = get(1253852, 1)?.raw() / 100.;
+        }
+        if self.talons {
+            f.talons = flat(1253846, 1, 1253601)? / 100.;
+            if flat(1253846, 1, 1301098)? / 100. != f.talons {
+                return Err(Error::Unavailable);
+            }
+        }
+        if self.pulse {
+            f.focus = get(450379, 2)?.raw();
+            // The label modifier targets Steady Shot's energize (77443).
+            f.gain = get(450379, 3)?.raw();
+            f.steady = get(450379, 4)?
+                .amount_factor(spell(STEADY).ok_or(Error::Unavailable)?, false)
+                .ok_or(Error::Unavailable)?;
+        }
+        if self.accuracy {
+            f.arcane = flat(1253830, 1, 260242)? / 100.;
+            f.kill = flat(1253830, 5, 260242)? / 100.;
+            let ms = flat(1253830, 3, 288613)?;
+            if ms < 0. || ms.fract() != 0. {
+                return Err(Error::Duration);
+            }
+            f.duration = ms as Ms;
+        }
+        Ok(f)
+    }
+}

@@ -230,6 +230,7 @@ fn sentinel_trace() {
         .lines()
         .chain(include_str!("finish_trace.txt").lines())
         .chain(include_str!("marks_class_trace.txt").lines())
+        .chain(include_str!("marks_hero_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -421,7 +422,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 228);
+    assert_eq!(cases, 276);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
