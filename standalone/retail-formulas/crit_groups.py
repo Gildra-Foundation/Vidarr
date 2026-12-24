@@ -8,11 +8,13 @@ BUILDS = ("both_procs", "mid2_class", "hero_seven", "stargazer")
 
 
 def compare(build, method, sim):
-    previous = x.finish(build, method)
+    screen = x.load_screen(build, method)
+    first = x.seed(build, method) + len(screen["grid"])
+    previous = x.check_final(screen, build, first, x.path(build, method, "final"))
     current = x.check_final(
-        previous,
+        screen,
         build,
-        x.seed(build, method) + len(previous["grid"]),
+        first,
         x.path(build, method, "crit_groups"),
         sim,
         ByHasteCrit,

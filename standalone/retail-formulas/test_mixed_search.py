@@ -116,3 +116,27 @@ class CritGroups(TestCase):
         jobs = list(adapter.plan([19, 27], 250, 18, 8))
         self.assertEqual([j["seed"] for j in jobs], [178, 18])
         self.assertEqual([adapter.backup(j) for j in jobs], [[1138], [1298]])
+
+    def test_compare_replays_both_policies_from_same_screen(self):
+        import crit_groups as c
+
+        screen = dict(grid=x.grid("stargazer"))
+
+        def replay(data, build, first, path, *args):
+            self.assertIs(data, screen)
+            self.assertEqual(first, x.seed("stargazer", "model") + 96)
+            return dict(
+                **data,
+                final=dict(remaining=[26], fights=2000, seconds=1),
+                discarded=0,
+                total_seconds=2
+            )
+
+        with patch.object(x, "load_screen", return_value=screen), patch.object(
+            x, "check_final", side_effect=replay
+        ) as verify, patch("builtins.print"):
+            c.compare("stargazer", "model", None)
+        self.assertEqual(verify.call_count, 2)
+        original, alternative = verify.call_args_list
+        self.assertNotEqual(original.args[3], alternative.args[3])
+        self.assertIs(alternative.args[-1], c.ByHasteCrit)
