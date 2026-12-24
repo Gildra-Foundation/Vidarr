@@ -5,7 +5,7 @@ use crate::{enchants::Proc, MID2};
 use retail_combat::haste::Change;
 
 pub(super) struct Effect {
-    active: Plan,
+    pub active: Plan,
     // Indexed by the proc state at release when it changes in flight.
     pub crossing: [Cross; 2],
 }
@@ -57,15 +57,34 @@ impl Plan {
         build: Sentinel,
         race: Race,
     ) -> Result<Self, Error> {
+        Self::venomcursed_344(agility, weapon_sum, ratings, yards, build, race, 1)
+    }
+    /// Count distinct level-344 sources with driver 1307906. They share
+    /// one proc clock and one buff, including when both are equipped.
+    pub fn venomcursed_344(
+        agility: u32,
+        weapon_sum: u32,
+        ratings: Ratings,
+        yards: f64,
+        build: Sentinel,
+        race: Race,
+        sources: u8,
+    ) -> Result<Self, Error> {
+        let (up, down) = match sources {
+            1 => (MID2.leg_up, MID2.leg_down),
+            2 => (MID2.double_up, MID2.double_down),
+            _ => return Err(Error::Unsupported),
+        };
         if !build.runes || build.critical {
             return Err(Error::Unsupported);
         }
         let mut plan = Self::sentinel_bow_for(agility, weapon_sum, ratings, yards, build, race)?;
         let mut raised = ratings;
-        raised.crit += f64::from(MID2.leg_up);
-        raised.haste += f64::from(MID2.leg_down);
-        raised.mastery += f64::from(MID2.leg_down);
-        raised.versatility += f64::from(MID2.leg_down);
+        raised.crit += f64::from(up);
+        raised.haste += f64::from(down);
+        raised.mastery += f64::from(down);
+        // SimC clamps negative damage versatility after the penalty.
+        raised.versatility = (raised.versatility + f64::from(down)).max(0.);
         let active = Self::sentinel_bow_for(agility, weapon_sum, raised, yards, build, race)?;
         let crossing = [Cross::new(&plan, &active)?, Cross::new(&active, &plan)?];
         plan.venom = Some(Box::new(Effect { active, crossing }));
@@ -127,11 +146,14 @@ impl Marks<'_> {
         }
         let new = v.at(active);
         let change = Change::new(1. / self.plan.haste, 1. / new.haste)?;
-        if let Some(t) = self.next_auto.filter(|_| !self.first_auto) {
+        if let Some(t) = self.next_auto.filter(|&t| !self.first_auto && t > now) {
             self.next_auto = Some(change.swing(now, t)?.max(now + 1));
         }
         let t = new.trueshot.as_ref().ok_or(Error::Unavailable)?;
         let pool = self.pool.as_mut().ok_or(Error::Unavailable)?;
+        // A finished recharge can still have a 1 ms action guard. The
+        // following charge being retimed must not consume this guard.
+        let waiting_for_charge = pool.available() == 0;
         pool.retime(
             change,
             if self.ts_end.is_some() {
@@ -141,7 +163,7 @@ impl Marks<'_> {
             },
         )?;
         self.charge_guard = 0;
-        if self.queued == Some(Queued::Aimed) {
+        if waiting_for_charge && self.queued == Some(Queued::Aimed) {
             self.ready = if pool.available() > 0 {
                 now
             } else {
