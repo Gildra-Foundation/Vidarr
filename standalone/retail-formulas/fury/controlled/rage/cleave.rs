@@ -172,3 +172,25 @@ impl State {
             .unwrap_or(Ms::MAX)
     }
 }
+
+#[test]
+fn refresh_spend_and_expire_whirlwind() {
+    let plain = Rules::prepare(&Fury::new(&[]).unwrap()).unwrap();
+    let r = Rules::prepare(&Fury::new(&[(112298, 1)]).unwrap()).unwrap();
+    let mut s = State::default();
+    let enemies = [1, 2, 3, 4, 5, 6];
+    s.refill(&plain, 0);
+    assert_eq!(s.stacks(0), 0);
+    s.refill(&r, 100);
+    assert_eq!(s.copies(&r, 100, &enemies), (&enemies[1..5], 0.65));
+    for left in (0..4).rev() {
+        s.consume(200);
+        assert_eq!(s.stacks(200), left);
+    }
+    assert!(s.copies(&r, 200, &enemies).0.is_empty());
+    s.refill(&r, 500);
+    s.consume(600);
+    s.refill(&r, 1000);
+    assert_eq!(s.stacks(20999), 4);
+    assert_eq!(s.stacks(21000), 0);
+}
