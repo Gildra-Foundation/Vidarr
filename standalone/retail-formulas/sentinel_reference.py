@@ -5,16 +5,19 @@ import csv
 import sys
 import marks_batch as m
 
+RAPID = "--rapid" in sys.argv
+BUILDS = m.RAPID if RAPID else m.SENTINEL
+
 
 def case(i):
-    build = list(m.SENTINEL)[i // len(m.RATINGS)]
+    build = list(BUILDS)[i // len(m.RATINGS)]
     return (
         build,
         *m.sample(
             sys.argv[1],
             287,
             m.RATINGS[i % len(m.RATINGS)],
-            74000000 + i,
+            (80000000 if RAPID else 74000000) + i,
             5000,
             build=build,
         ),
@@ -24,7 +27,9 @@ def case(i):
 if __name__ == "__main__":
     w = csv.writer(sys.stdout, lineterminator="\n")
     w.writerow(
-        "build ilevel agility weapon_sum crit haste mastery versatility seed n auto arcane steady aimed dps se".split()
+        "build ilevel agility weapon_sum crit haste mastery versatility seed n auto arcane steady aimed".split()
+        + (["rapid"] if RAPID else [])
+        + ["dps", "se"]
     )
     with ThreadPoolExecutor(4) as pool:
-        w.writerows(pool.map(case, range(len(m.SENTINEL) * len(m.RATINGS))))
+        w.writerows(pool.map(case, range(len(BUILDS) * len(m.RATINGS))))

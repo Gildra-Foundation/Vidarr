@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from marks_batch import profile, SENTINEL
+from marks_batch import profile, SENTINEL, RAPID
 from marks_reference import HIT, SPEND
 
 
@@ -20,6 +20,7 @@ def trace(sim, build, haste, yards, seconds):
                 f"gear_haste_rating={haste}",
                 f"max_time={seconds}",
                 f"distance={yards}",
+                *(["channel_lag=0"] if build in RAPID else []),
                 "debug=1",
                 f"json2={report}",
             ],
@@ -30,7 +31,7 @@ def trace(sim, build, haste, yards, seconds):
     hits = HIT.findall(log)
     if (
         doc["git_revision"] != "18428cd"
-        or p["talents"] != SENTINEL[build]
+        or p["talents"] != (SENTINEL | RAPID)[build]
         or abs(
             sum(float(x[2]) for x in hits) / seconds
             - p["collected_data"]["dps"]["mean"]
@@ -39,7 +40,9 @@ def trace(sim, build, haste, yards, seconds):
     ):
         raise ValueError("Invalid trace")
     events = []
-    for t, spell, _, _ in hits:
+    for t, spell, amount, _ in hits:
+        if spell == "257044" and float(amount) == 0:
+            continue
         events.append((int(Decimal(t) * 1000), spell))
     # Aimed Shot completion and instant Arcane Shot may share a timestamp.
     balances = {}
@@ -49,7 +52,7 @@ def trace(sim, build, haste, yards, seconds):
         balances[int(Decimal(t) * 1000)] = focus
     events.extend((t, "f" + f) for t, f in balances.items())
     print(
-        SENTINEL[build],
+        (SENTINEL | RAPID)[build],
         haste,
         yards,
         seconds,
@@ -58,6 +61,6 @@ def trace(sim, build, haste, yards, seconds):
 
 
 if __name__ == "__main__":
-    for build in SENTINEL:
+    for build in RAPID if "--rapid" in sys.argv else SENTINEL:
         for case in [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]:
             trace(sys.argv[1], build, *case)

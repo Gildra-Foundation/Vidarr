@@ -18,6 +18,10 @@ RATINGS = [
 N = 5000
 
 
+RAPID = {
+    "rapid": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA",
+    "take_aim": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA",
+}
 SENTINEL = {
     "precise": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIAAghBAAAAAAAAAAAA",
     "critical": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBAMMAAAAAAAAAAAAA",
@@ -32,11 +36,15 @@ def profile(build):
             "actions+=/arcane_shot",
             "actions+=/steady_shot",
         ]
-    if build not in SENTINEL:
+    if build not in SENTINEL and build not in RAPID:
         raise ValueError(build)
     spec = "aimed_shot:1/precise_shots:1" + (
-        "/critical_precision:1" if build == "critical" else ""
+        "/critical_precision:1" if build != "precise" else ""
     )
+    if build in RAPID:
+        spec += "/rapid_fire:1"
+        if build == "take_aim":
+            spec += "/137058:1"
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()
@@ -88,9 +96,19 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
     }
     expected = {"auto_shot", "arcane_shot", "steady_shot"}
     if build:
-        if p["talents"] != SENTINEL[build]:
+        if p["talents"] != (SENTINEL | RAPID)[build]:
             raise ValueError("Unexpected talents")
         expected.add("aimed_shot")
+    if build in RAPID:
+        expected.add("rapid_fire")
+        ticks = {
+            s["name"]: s["num_tick_results"]["mean"]
+            for s in p["stats"]
+            if "num_tick_results" in s
+        }
+        if set(ticks) != {"rapid_fire"}:
+            raise ValueError(ticks)
+        shots.update(ticks)
     if set(shots) != expected:
         raise ValueError(shots)
     return (
@@ -104,6 +122,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         shots["arcane_shot"],
         shots["steady_shot"],
         *([shots["aimed_shot"]] if build else []),
+        *([shots["rapid_fire"]] if build in RAPID else []),
         d["mean"],
         d["mean_std_dev"],
     )
