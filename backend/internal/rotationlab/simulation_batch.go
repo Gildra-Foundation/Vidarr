@@ -96,7 +96,7 @@ func (e *SimCEngine) SimulateBatch(ctx context.Context, b simulationBatch) ([]ba
 	if err := b.validate(); err != nil {
 		return nil, fmt.Errorf("%w: %v", errInvalidSimulationBatch, err)
 	}
-	if supportedSpecs[b.Base.Spec].Role == "heal" {
+	if supportedSpecs[b.Base.Spec].Role == "heal" && !restorationDamage(b.Base) {
 		return nil, fmt.Errorf("%w: healer rotations require a dedicated HPS and triage model", ErrUnsupportedCombatModel)
 	}
 	owned := len(b.Candidates[0].OwnedChanges) > 0

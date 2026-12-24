@@ -12,6 +12,14 @@ func isAuctionMeasurement(input SimulationInput) bool {
 		(input.Precision == auctionQuickProbePrecision || input.Precision == auctionCandidatePrecision || input.Precision == auctionFinalistPrecision || input.Precision == auctionConfirmPrecision)
 }
 
+// Only the personal damage component of these native APLs has been
+// checked. Never opt a healing or rotation request into this path.
+func restorationDamage(input SimulationInput) bool {
+	return (input.Spec == "restoration-druid" || input.Spec == "restoration-shaman") &&
+		isAuctionMeasurement(input) && input.ActionListMode == ActionListModeNative &&
+		input.Armory != nil && input.CombatPolicy == nil && input.tankProfile == ""
+}
+
 // Auction scoring needs native uncertainty, not the editor's playback data.
 // Keep the established result envelope so database-backed workers can persist
 // these runs with the same ID, context and engine metadata as full simulations.
@@ -51,6 +59,9 @@ func measurementResult(input SimulationInput, m batchMeasurement, weights *aucti
 	source, notice := "simulationcraft-default-apl", "SimulationCraft measured the character gear with its maintained default action priority list."
 	if input.CombatPolicy != nil {
 		source, notice = "user-priority-model", "SimulationCraft measured the character gear with the selected combat policy."
+	}
+	if restorationDamage(input) || input.Spec == "augmentation-evoker" || (supportedSpecs[input.Spec].Role == "tank" && tank == nil) {
+		notice += " Personal DPS only. Healing, mitigation and damage contributed to allies are not ranked."
 	}
 	return SimulationResult{
 		ModelWarning: m.ModelWarning, Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,

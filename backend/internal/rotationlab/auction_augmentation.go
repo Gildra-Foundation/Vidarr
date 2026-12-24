@@ -21,6 +21,17 @@ var augmentationRaid = [...]struct{ name, role string }{
 }
 
 func validAuctionActors(spec string, count int, actor func(int) simcActorIdentity) bool {
+	if spec == "restoration-druid" || spec == "restoration-shaman" {
+		if count != 1 {
+			return false
+		}
+		main := actor(0)
+		expected := "Restoration Druid"
+		if spec == "restoration-shaman" {
+			expected = "Restoration Shaman"
+		}
+		return main.Role == "spell" && main.Specialization == expected && main.Level == 90 && main.Talents != nil && *main.Talents != ""
+	}
 	if spec != "augmentation-evoker" {
 		return count == 1
 	}
