@@ -298,5 +298,30 @@
       "dps": 29096.90888308436,
       "se": 7.633118223756763
     }
+  },
+  {
+    "meta": {
+      "build": "moons_blessing",
+      "ratings": [
+        295,
+        625,
+        845,
+        655,
+        275
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGxCQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAYbDGgNmZbGD",
+      "seed": 212000012,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000012,
+      "dps": 30397.02080331165,
+      "se": 8.02348601929547
+    }
   }
 ]
