@@ -124,6 +124,8 @@ def reference(
     if equipped:
         for key in (
             "devour_morsel",
+            "rune_of_unleashed_fire",
+            "rune_of_unleashed_fire_lingering",
             "guillotine",
             "perfected_guillotine",
             "venomfang",
@@ -162,6 +164,9 @@ def reference(
             "heart_of_ancient_hunger",
             "voracious_heart_of_ulatek",
             "devoured_strength",
+            "venomcursed_ascendance",
+            "venomcursed_critical_strike",
+            "rune_of_masterful_cunning",
             "halazzis_rite",
             "janalais_rite",
             "akilzons_rite",
