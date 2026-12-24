@@ -1,0 +1,91 @@
+{
+  "source_sha256": "25c0efbba698bf96b30b544527710e229dc6b9892b39aba18ebe7695822e6c42",
+  "n": 2000,
+  "seed": 461000000,
+  "final": {
+    "shortlist": [
+      6
+    ],
+    "baseline": 0,
+    "winner": 6,
+    "resolved": true,
+    "remaining": [
+      6
+    ],
+    "z": 2.5758293035489,
+    "rounds": [
+      {
+        "limit": 2000,
+        "leader": 6,
+        "remaining": [
+          6
+        ],
+        "batches": [
+          {
+            "key": 6,
+            "seed": 461000000,
+            "n": 2000,
+            "dps": 295691.93879925204,
+            "se": 263.66658022018987
+          },
+          {
+            "key": 0,
+            "seed": 461000001,
+            "n": 2000,
+            "dps": 289109.45633484365,
+            "se": 280.9220817185892
+          }
+        ]
+      }
+    ],
+    "scores": {
+      "6": {
+        "n": 2000,
+        "dps": 295691.93879925204,
+        "se": 263.66658022018987
+      },
+      "0": {
+        "n": 2000,
+        "dps": 289109.45633484365,
+        "se": 280.9220817185892
+      }
+    },
+    "fights": 4000,
+    "seconds": 9.024514473043382
+  },
+  "chosen": 6,
+  "delta_pct": 2.2768132692223775,
+  "margin_pp": 0.34743943218342443,
+  "receipt": {
+    "result": {
+      "purchases": [
+        {
+          "auctionId": 101,
+          "itemId": 268252,
+          "name": "apex_brutes_claw_ring",
+          "itemClassId": 4,
+          "slotType": "FINGER_1",
+          "variantKey": "auction:1fc9a1e60bbe7a4957c7c4d044b848c3",
+          "itemLevel": 334,
+          "requiredLevel": 90,
+          "bonusIds": [
+            12854,
+            13750
+          ],
+          "contextId": 0,
+          "modifiers": [],
+          "lotCostCopper": 70000,
+          "quantity": 1,
+          "costBreakdown": {
+            "itemsCopper": 70000,
+            "totalCopper": null,
+            "coverage": "enhancement_compatibility_unverified"
+          }
+        }
+      ],
+      "itemsCopper": 70000,
+      "totalCopper": 70000
+    },
+    "budgetCopper": 120000
+  }
+}
