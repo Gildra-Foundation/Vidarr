@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
         .chain(include_str!("kill_trace.txt").lines())
         .chain(include_str!("explosive_trace.txt").lines())
@@ -375,7 +376,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 156);
+    assert_eq!(cases, 174);
 }
 
 #[test]
@@ -388,6 +389,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("vision.csv").lines().skip(1))
         .chain(include_str!("volley.csv").lines().skip(1))
         .chain(include_str!("kill.csv").lines().skip(1))
         .chain(include_str!("explosive.csv").lines().skip(1))
@@ -415,6 +417,15 @@ fn rapid_fire_default_latency() {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "vision" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMDjZMDwsMYAAAAMAAAAMz2MG"
+            }
+            "bullet" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzYMjZAmlBDAAAgBAAAgZ2mxA"
+            }
+            "pierce" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZMDwsMYAAAAMAAAAMz2MG"
+            }
             "volley" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYxwYGzAMLDGAAAADAAAAzsNjB",
             "salvo" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYZGGzYGgZZwAAAAYAAAAYmtZMA",
             "kill" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAADAAAAzsNjB",
@@ -493,6 +504,9 @@ fn rapid_fire_default_latency() {
                 | "quick"
                 | "volley"
                 | "salvo"
+                | "vision"
+                | "bullet"
+                | "pierce"
         ) {
             20000
         } else {
@@ -562,6 +576,9 @@ fn rapid_fire_default_latency() {
                 | "quick"
                 | "volley"
                 | "salvo"
+                | "vision"
+                | "bullet"
+                | "pierce"
         ) {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
@@ -574,7 +591,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 204);
+    assert_eq!(cases, 222);
     assert!(good);
 }
 
@@ -643,7 +660,25 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYYZGGzYGgZZwAAAAYAAAAYmtZMA",
     )
     .unwrap();
+    let vision = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMDjZMDwsMYAAAAMAAAAMz2MG",
+    )
+    .unwrap();
+    let bullet = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzYMjZAmlBDAAAgBAAAgZ2mxA",
+    )
+    .unwrap();
+    let pierce = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZMDwsMYAAAAMAAAAMz2MG",
+    )
+    .unwrap();
     let inputs = [
+        (vision, 40., 930., 420),
+        (vision, 40., 930., 260),
+        (bullet, 40., 930., 420),
+        (bullet, 40., 930., 260),
+        (pierce, 40., 930., 420),
+        (pierce, 40., 930., 260),
         (volley, 40., 930., 420),
         (volley, 40., 930., 260),
         (salvo, 40., 930., 420),
@@ -802,6 +837,54 @@ fn salvo_refresh_and_volley_pulses_use_live_crit_buffs() {
                 (amount - expected).abs() < 0.00001,
                 "{spell} {time}: {amount} vs {expected}"
             );
+        }
+    }
+}
+
+#[test]
+fn vision_crit_order_and_single_use_bulletstorm() {
+    let ratings = Ratings::secondary([137., 1050., 0., 0.]);
+    let crit = 0.1 + ratings.human().unwrap().crit;
+    let mut baseline = vec![];
+    for (i, code) in [
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMDjZMDwsMYAAAAMAAAAMz2MG",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzYMjZAmlBDAAAgBAAAgZ2mxA",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZMDwsMYAAAAMAAAAMz2MG",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let build = retail_formulas::marks::Sentinel::decode(code).unwrap();
+        let plan = Plan::sentinel_bow(135, 608, ratings, 40., build).unwrap();
+        let mut hits = Hits::default();
+        let mut trace = Trace(plan.start(7), vec![], vec![]);
+        Encounter::new(vec![phase(20000)])
+            .unwrap()
+            .run(&mut trace, &mut hits)
+            .unwrap();
+        assert_eq!(trace.2, vec![3618]);
+        // SimC 18428cd, volley_damage, at 3.412 s and 3.912 s.
+        for (t, extra, chance) in [
+            (3412, if i == 2 { 1.171739 } else { 1.10 }, crit),
+            (3912, if i == 2 { 1.794435 } else { 1.54 }, crit + 0.2),
+        ] {
+            let amount = hits.0.iter().find(|x| x.0 == t && x.1 == 260247).unwrap().2;
+            assert!((amount - 1889.356143 * (1. + chance * extra)).abs() < 0.001);
+        }
+        let aimed: Vec<_> = hits
+            .0
+            .iter()
+            .filter(|x| x.1 == 19434)
+            .take(3)
+            .map(|x| x.2)
+            .collect();
+        assert_eq!(aimed.len(), 3);
+        if i == 0 {
+            baseline = aimed;
+        } else if i == 1 {
+            for ((before, after), ratio) in baseline.iter().zip(aimed).zip([1., 1.2, 1.]) {
+                assert!((after / before - ratio).abs() < 1e-10);
+            }
         }
     }
 }

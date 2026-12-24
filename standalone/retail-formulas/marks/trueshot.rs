@@ -3,6 +3,34 @@ use retail_combat::haste::Change;
 
 const ID: u32 = 288613;
 
+// Penetrating Shots multiplies the full critical hit before other
+// bonuses apply to the excess over a regular hit (action_t::total_crit_bonus).
+pub(super) struct Critical {
+    chance: f64,
+    penetrating: f64,
+}
+impl Critical {
+    pub fn new(chance: f64, pierce: bool) -> Result<Self, Error> {
+        let penetrating = if pierce {
+            spell(459783)
+                .ok_or(Error::Unavailable)?
+                .effects()
+                .find(|e| e.effect.index == 2)
+                .ok_or(Error::Unavailable)?
+                .raw()
+                / 100.
+        } else {
+            0.
+        };
+        Ok(Self {
+            chance,
+            penetrating,
+        })
+    }
+    pub fn bonus(&self, buff: f64) -> f64 {
+        1. + 2. * self.penetrating * (self.chance + buff)
+    }
+}
 pub(super) struct Trueshot {
     pub duration: Ms,
     pub cooldown: Ms,
@@ -16,7 +44,8 @@ pub(super) struct Trueshot {
 impl Trueshot {
     pub fn new(
         haste: f64,
-        crit: f64,
+        critical: Critical,
+        vision: bool,
         extra: f64,
         auto_crit: f64,
         crit_bonus: f64,
@@ -43,10 +72,28 @@ impl Trueshot {
             Ok(Value::Number(actual, x)) if actual == op => Ok(x),
             _ => Err(Error::Unavailable),
         };
-        let chance = bonus(3, Op::CritChance)?;
-        let damage = bonus(4, Op::Multiplier)?;
-        let factor =
-            |c: f64, b: f64| (1. + (c + chance).min(1.) * damage * b) / (1. + c.min(1.) * b);
+        let crit = critical.chance;
+        let vision_bonus = |index| -> Result<f64, Error> {
+            if !vision {
+                return Ok(0.);
+            }
+            let effect = spell(474738)
+                .ok_or(Error::Unavailable)?
+                .effects()
+                .find(|e| {
+                    e.effect.index == index
+                        && e.effect.op == Op::Flat
+                        && e.effect.targets.contains(&ID)
+                })
+                .ok_or(Error::Unavailable)?;
+            Ok(effect.raw() / 100.)
+        };
+        let chance = bonus(3, Op::CritChance)? + vision_bonus(1)?;
+        let damage = bonus(4, Op::Multiplier)? + vision_bonus(2)?;
+        let factor = |c: f64, b: f64| {
+            (1. + (c + chance).min(1.) * damage * b * critical.bonus(chance))
+                / (1. + c.min(1.) * b * critical.bonus(0.))
+        };
         let aimed = rate(752442)?;
         let base = spell(AIMED)
             .and_then(|s| s.timing.charges)
@@ -136,7 +183,16 @@ impl Marks<'_> {
 #[test]
 fn live_recharge_and_crit_caps() {
     // At 1050 haste the first Aimed Shot starts its cooldown before Trueshot.
-    let t = Trueshot::new(1. / 0.8042405410345458, 0.2, 0.75, 0., 1., 0.).unwrap();
+    let t = Trueshot::new(
+        1. / 0.8042405410345458,
+        Critical::new(0.2, false).unwrap(),
+        false,
+        0.75,
+        0.,
+        1.,
+        0.,
+    )
+    .unwrap();
     assert_eq!((t.duration, t.cooldown), (15000, 120000));
     assert_eq!((t.normal_interval, t.fast_interval), (12063, 8616));
     assert_eq!((500. * t.aimed) as Ms, 357);

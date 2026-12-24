@@ -41,6 +41,9 @@ pub struct Sentinel {
     quick: bool,
     volley: bool,
     salvo: bool,
+    vision: bool,
+    bullet: bool,
+    pierce: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -110,6 +113,9 @@ impl Sentinel {
             quick: take(128397),
             volley: take(128376),
             salvo: take(128381),
+            vision: take(132194),
+            bullet: take(128384),
+            pierce: take(128386),
             rapid_mark: take(137056),
             passives,
         };
@@ -128,7 +134,10 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
-        if (self.salvo && !self.volley)
+        if (self.pierce && !self.bullet)
+            || (self.bullet && !self.vision)
+            || (self.vision && !self.salvo)
+            || (self.salvo && !self.volley)
             || (self.volley && !self.quick)
             || (self.quick && !self.kill)
             || (self.kill
@@ -192,6 +201,7 @@ struct Aimed {
     charges: Pool,
     reduction: Ms,
     precise_duration: Ms,
+    bullet: Option<(Ms, f64)>,
     focused: Ms,
     surging: f64,
     mark_duration: Ms,
@@ -302,14 +312,16 @@ impl Plan {
         };
         let haste = 1. + bonus.haste;
         let modifiers = build.map(|b| b.passives).unwrap_or_default().modifiers()?;
-        let common = (1. + bonus.damage_versatility) * (1. + (0.10 + bonus.crit).min(1.));
         let crit = 0.10 + bonus.crit;
+        let critical = trueshot::Critical::new(crit, build.is_some_and(|b| b.pierce))?;
+        let common = (1. + bonus.damage_versatility) * (1. + crit.min(1.) * critical.bonus(0.));
         let extra = if build.is_some_and(|b| b.critical) {
             value(1277572, 1, Op::Flat)? / 100.
         } else {
             0.
         };
-        let expected = |chance: f64| 1. + chance.min(1.) * modifiers.crit_bonus;
+        let expected =
+            |chance: f64| 1. + chance.min(1.) * modifiers.crit_bonus * critical.bonus(0.);
         let multiplier = (1. + bonus.damage_versatility)
             * expected(crit)
             * (1. + value(193468, 2, Op::Mastery)?);
@@ -324,8 +336,9 @@ impl Plan {
         };
         if modifiers.auto_crit != 0. || modifiers.auto_damage != 1. {
             let crit = 0.10 + bonus.crit;
-            auto.amount *= modifiers.auto_damage * (1. + (crit + modifiers.auto_crit).min(1.))
-                / (1. + crit.min(1.));
+            auto.amount *= modifiers.auto_damage
+                * (1. + (crit + modifiers.auto_crit).min(1.) * critical.bonus(0.))
+                / (1. + crit.min(1.) * critical.bonus(0.));
         }
         let shot = |id, mitigation: f64| -> Result<Shot, Error> {
             let s = get(id)?;
@@ -411,6 +424,20 @@ impl Plan {
                     0.
                 },
                 precise_duration: duration(260242)?,
+                bullet: if build.bullet {
+                    let buff = get(389020)?;
+                    if buff.max_stacks != Some(1) {
+                        return Err(Error::Unavailable);
+                    }
+                    let factor = buff
+                        .effects()
+                        .find(|e| e.effect.index == 1)
+                        .and_then(|e| e.amount_factor(aimed, false))
+                        .ok_or(Error::Unavailable)?;
+                    Some((duration(389020)?, factor))
+                } else {
+                    None
+                },
                 lock: if build.lock {
                     Some((value(194595, 1, Op::Fraction)?, duration(194594)?))
                 } else {
@@ -569,7 +596,8 @@ impl Plan {
             trueshot: if build.is_some_and(|b| b.trueshot) {
                 Some(Trueshot::new(
                     haste,
-                    0.10 + bonus.crit,
+                    critical,
+                    build.is_some_and(|b| b.vision),
                     extra,
                     modifiers.auto_crit,
                     modifiers.crit_bonus,
@@ -627,6 +655,7 @@ impl Plan {
             dot: self.explosive.as_ref().map(|x| x.ticks.clone()),
             rapid_react: 0,
             fire_until: 0,
+            bullet_until: 0,
             ts_end: None,
             ts_ready: 0,
             aimed_rate: 1.,
@@ -670,6 +699,7 @@ pub struct Marks<'a> {
     dot: Option<retail_combat::periodic::RefreshedTicks>,
     rapid_react: Ms,
     fire_until: Ms,
+    bullet_until: Ms,
     ts_end: Option<Ms>,
     ts_ready: Ms,
     aimed_rate: f64,
@@ -814,7 +844,12 @@ impl<'a> Marks<'a> {
         self.last_balance = self.focus;
         self.precise_until = now.checked_add(a.precise_duration).ok_or(Error::Duration)?;
         let mut shot = self.snapshot(a.shot);
-        shot.amount *= 1. + self.mark.launch(now) * a.mark_bonus;
+        let mut factor = 1. + self.mark.launch(now) * a.mark_bonus;
+        if now < self.bullet_until {
+            factor *= a.bullet.ok_or(Error::Unavailable)?.1;
+            self.bullet_until = 0;
+        }
+        shot.amount *= factor;
         Ok(shot)
     }
 
@@ -1046,6 +1081,9 @@ impl Actor for Marks<'_> {
                     }
                     if r.quiver > 0. && self.quiver_proc.roll(r.quiver)? {
                         self.grant_lock(now, aimed.lock.ok_or(Error::Unavailable)?.1)?;
+                    }
+                    if let Some((duration, _)) = aimed.bullet {
+                        self.bullet_until = after(duration)?;
                     }
                     self.channel = Some(PulseTrain::new(now, r.interval, r.count)?);
                     self.rapid_ready = after((r.cooldown as f64 * self.rapid_rate) as Ms)?;
