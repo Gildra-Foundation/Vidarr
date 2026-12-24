@@ -1,32 +1,34 @@
-//! Human level 90, weapon-only tests/rage.simc, total secondary ratings before racial modifiers.
+//! Level 90 controls. --talents keeps the Human weapon probe.
+//! --profile-stats imports race and talents, taking two extra columns for
+//! nonweapon strength and base armor. Neither flag imports item effects.
 use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::fury::controlled::{
     rage::{RagePlan, SlayerTalents, Weapon},
-    CombatStats,
+    ProbeRace,
 };
 use std::io::{self, BufRead};
 
 fn prepare(
-    row: &[f64; 12],
+    row: &[f64; 14],
+    race: ProbeRace,
     entries: &[(u32, u8)],
     talents: Option<&SlayerTalents>,
     execute: bool,
     native: bool,
 ) -> Result<RagePlan, retail_formulas::Error> {
-    let [crit, haste, mastery, vers, mstr, mdps, ms, mavg, ostr, odps, os, oavg] = *row;
+    let [crit, haste, mastery, vers, mstr, mdps, ms, mavg, ostr, odps, os, oavg, added, armor] =
+        *row;
     if row.iter().any(|x| !x.is_finite() || *x < 0.)
         || row[..4].iter().any(|x| x.fract() != 0.)
         || [ms, os].iter().any(|x| x.fract() != 0.)
     {
         return Err(retail_formulas::Error::Stats);
     }
-    let ap = f64::from(retail_formulas::ratings::Attributes::base(72, 1)?.strength) + mstr + ostr;
-    let stats = CombatStats {
-        main_ap: ap + (6. * mdps).floor(),
-        off_ap: ap + (6. * odps).floor(),
-        ..CombatStats::probe()
-    }
-    .human_ratings([crit, haste, mastery, vers])?;
+    let (stats, ap) = race.stats(
+        mstr + ostr + added,
+        [crit, haste, mastery, vers],
+        [mdps, odps],
+    )?;
     let weapons = [
         Weapon {
             speed_ms: ms as u64,
@@ -38,7 +40,7 @@ fn prepare(
         },
     ];
     if let Some(tree) = talents {
-        return tree.prepare(stats, ap, weapons);
+        return tree.prepare_with_armor(stats, ap, weapons, armor);
     }
     let build = if native {
         RagePlan::default_control
@@ -82,7 +84,9 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
-    let talents = if args.next_if(|arg| arg == "--talents").is_some() {
+    let expanded = args.next_if(|arg| arg == "--profile-stats").is_some();
+    let mut race = ProbeRace::Human;
+    let talents = if expanded || args.next_if(|arg| arg == "--talents").is_some() {
         assert!(native, "Talent imports require --native and a duration");
         let text =
             std::fs::read_to_string(args.next().expect("Expected a talent profile")).unwrap();
@@ -90,6 +94,9 @@ fn main() {
             args.peek().is_none(),
             "Cannot mix an imported build with overrides"
         );
+        if expanded {
+            race = ProbeRace::from_profile(&text).expect("Unsupported race, spec or level");
+        }
         Some(SlayerTalents::from_profile(&text).expect("Unsupported Slayer build"))
     } else {
         None
@@ -107,20 +114,23 @@ fn main() {
         in_melee: true,
     }])
     .unwrap();
-    let rows: Vec<[f64; 12]> = io::stdin()
+    let rows: Vec<[f64; 14]> = io::stdin()
         .lock()
         .lines()
         .map(|line| {
-            line.unwrap()
+            let mut values = line
+                .unwrap()
                 .split_whitespace()
                 .map(|s| s.parse().unwrap())
-                .collect::<Vec<_>>()
-                .try_into()
-                .unwrap()
+                .collect::<Vec<_>>();
+            if !expanded {
+                values.extend([0., 0.]);
+            }
+            values.try_into().unwrap()
         })
         .collect();
     let scores = batch::evaluate(&rows, workers, |row| {
-        let plan = prepare(row, &entries, talents.as_ref(), execute, native)
+        let plan = prepare(row, race, &entries, talents.as_ref(), execute, native)
             .map_err(|_| retail_combat::Error::Unsupported)?;
         estimate(trials, |trial| fight.dps(&mut plan.start(seed, trial)))
     })

@@ -14,11 +14,77 @@ pub struct CombatStats {
     pub versatility: f64,
     pub armor_reduction: f64,
 }
+/// Only races without additional offensive effects in the unbuffed
+/// stationary probe. Food and racial actives are outside this control.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ProbeRace {
+    Human,
+    Pandaren,
+}
+impl ProbeRace {
+    pub fn from_profile(text: &str) -> Result<Self, crate::Error> {
+        let field = |name: &str| {
+            let mut rows = text.lines().filter_map(|s| s.trim().strip_prefix(name));
+            let value = rows.next().ok_or(crate::Error::Entry)?;
+            if rows.next().is_some() {
+                return Err(crate::Error::Entry);
+            }
+            Ok(value)
+        };
+        if field("level=")? != "90" || field("spec=")? != "fury" {
+            return Err(crate::Error::Spec);
+        }
+        match field("race=")? {
+            "human" => Ok(Self::Human),
+            "pandaren" => Ok(Self::Pandaren),
+            _ => Err(crate::Error::Entry),
+        }
+    }
+
+    /// Total strength from all items, total ratings before race, and weapon DPS.
+    /// Armor conversion and talent modifiers run later in SlayerTalents.
+    pub fn stats(
+        self,
+        strength: f64,
+        ratings: [f64; 4],
+        dps: [f64; 2],
+    ) -> Result<(CombatStats, f64), crate::Error> {
+        if [strength, dps[0], dps[1]]
+            .iter()
+            .any(|v| !v.is_finite() || *v < 0.)
+        {
+            return Err(crate::Error::Stats);
+        }
+        let id = match self {
+            Self::Human => 1,
+            Self::Pandaren => 24,
+        };
+        let ap = f64::from(crate::ratings::Attributes::base(72, id)?.strength) + strength;
+        let [main_ap, off_ap] = dps.map(|v| ap + (6. * v).floor());
+        if !main_ap.is_finite() || !off_ap.is_finite() {
+            return Err(crate::Error::Overflow);
+        }
+        let stats = CombatStats {
+            main_ap,
+            off_ap,
+            ..CombatStats::probe()
+        }
+        .ratings(ratings, self)?;
+        Ok((stats, ap))
+    }
+}
 impl CombatStats {
     /// Replace the probe's secondary stats from total ratings, including
     /// The Human Spirit. The unmodified Fury baseline is 5% crit and 8 mastery.
-    pub fn human_ratings(mut self, raw: [f64; 4]) -> Result<Self, crate::Error> {
-        let b = crate::ratings::Ratings::secondary(raw).human()?;
+    pub fn human_ratings(self, raw: [f64; 4]) -> Result<Self, crate::Error> {
+        self.ratings(raw, ProbeRace::Human)
+    }
+    fn ratings(mut self, raw: [f64; 4], race: ProbeRace) -> Result<Self, crate::Error> {
+        let r = crate::ratings::Ratings::secondary(raw);
+        let b = match race {
+            ProbeRace::Human => r.human()?,
+            ProbeRace::Pandaren => r.convert([1.; 4])?,
+        };
         self.crit = 0.05 + b.crit;
         self.haste = b.haste;
         self.mastery_points = 8. + b.mastery_points;
