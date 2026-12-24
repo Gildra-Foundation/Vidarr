@@ -113,6 +113,7 @@ pub struct Talent {
     pub overrides: &'static [(u16, &'static [f64])],
 }
 pub struct Spec {
+    pub class: u8,
     pub nodes: &'static [&'static [u32]],
     pub id: u16,
     pub name: &'static str,

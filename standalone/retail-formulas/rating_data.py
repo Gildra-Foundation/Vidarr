@@ -20,6 +20,33 @@ LABELS = {
 CURVES = {"SECONDARY": 21024, "TERTIARY": 21025, "MITIGATION": 21035}
 
 
+def attributes(dbc):
+    # SimC keeps the base attributes outside the generated DBC directory.
+    src = (dbc.parent / "sc_extra_data.inc").read_text()
+    classes = src.split("__gt_class_stats_by_level[][120] =", 1)[1].split("};", 1)[0]
+    groups = re.split(r"^  \{ // ", classes, flags=re.M)[1:]
+
+    def rows(group):
+        return [
+            list(map(int, row.split(",")))
+            for row in re.findall(r"^ +\{([0-9, -]+)\s*\}", group, re.M)
+        ]
+
+    base = []
+    if len(groups) != 14:
+        raise ValueError("Class count changed")
+    for group in groups:
+        values = rows(group)
+        if len(values) != 120 or len(values[LEVEL - 1]) != 5:
+            raise ValueError(group.splitlines()[0])
+        base.append(values[LEVEL - 1][:4])
+    races = src.split("__gt_race_stats[] =", 1)[1].split("};", 1)[0]
+    offsets = rows(races)
+    if len(offsets) != 33 or any(len(row) != 5 for row in offsets):
+        raise ValueError("Race table changed")
+    return dict(classes=base, races=[row[:4] for row in offsets])
+
+
 def snapshot(dbc):
     def read(name):
         text = (dbc / name).read_text()
@@ -75,6 +102,7 @@ def snapshot(dbc):
         per_point={k: rows[v] for k, v in LABELS.items()},
         curves=curves,
         human_percent=float(fields[15]),
+        attributes=attributes(dbc),
     )
 
 
@@ -87,6 +115,9 @@ def write_ratings(dbc, output):
 def emit_ratings(data, manifest, line):
     if any(data[k] != manifest[k] for k in ("revision", "level", "build")):
         raise ValueError("Mixed rating and spell snapshots")
+    for key, count in (("classes", 14), ("races", 33)):
+        rows = data["attributes"][key]
+        line(f"const BASE_{key.upper()}:[[i32;4];{count}]={rows};")
     for name in LABELS:
         line(f"const {name}:f64={data['per_point'][name]};")
     line(f"const HUMAN_PERCENT:f64={data['human_percent']};")

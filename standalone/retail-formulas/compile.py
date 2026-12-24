@@ -273,7 +273,7 @@ def emit(out):
             b["spell"] for b in book if b["source"] == "mastery" and b["spec"] == spec
         ]
         line(
-            f"Spec{{nodes:NODES_{cls},mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes},grants:&{grants}}},"
+            f"Spec{{class:{cls},nodes:NODES_{cls},mastery:{mastery},id:{spec},name:{quoted(name)},book:&{ids},heroes:&{heroes},grants:&{grants}}},"
         )
     line("];")
 

@@ -20,7 +20,7 @@ fn prepare(
     {
         return Err(retail_formulas::Error::Stats);
     }
-    let ap = 620. + mstr + ostr;
+    let ap = f64::from(retail_formulas::ratings::Attributes::base(72, 1)?.strength) + mstr + ostr;
     let stats = CombatStats {
         main_ap: ap + (6. * mdps).floor(),
         off_ap: ap + (6. * odps).floor(),

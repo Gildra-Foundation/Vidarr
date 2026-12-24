@@ -39,3 +39,46 @@ fn live_secondary_and_leech_breakpoints() {
     }
     assert_eq!(cases, 38);
 }
+
+#[test]
+fn base_attributes_cover_all_live_specs() {
+    use retail_formulas::{ratings::Attributes, SPECS};
+    assert_eq!(SPECS.len(), 40);
+    for spec in SPECS {
+        let stats = Attributes::base(spec.id, 0).unwrap();
+        assert!(
+            stats.strength > 0 && stats.agility > 0 && stats.stamina > 0 && stats.intellect > 0
+        );
+        assert_eq!(stats, Attributes::base(spec.id, 1).unwrap());
+    }
+    assert_eq!(
+        Attributes::base(72, 1).unwrap(),
+        Attributes {
+            strength: 620,
+            agility: 428,
+            stamina: 4600,
+            intellect: 422
+        }
+    );
+    assert_eq!(
+        Attributes::base(72, 24).unwrap(),
+        Attributes {
+            strength: 620,
+            agility: 426,
+            stamina: 4602,
+            intellect: 422
+        }
+    );
+    assert_eq!(
+        Attributes::base(72, 3).unwrap(),
+        Attributes {
+            strength: 622,
+            agility: 426,
+            stamina: 4601,
+            intellect: 421
+        }
+    );
+    for (spec, race) in [(0, 1), (72, 23), (72, 33)] {
+        assert!(Attributes::base(spec, race).is_err());
+    }
+}

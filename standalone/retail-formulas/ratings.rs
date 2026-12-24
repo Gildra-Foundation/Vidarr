@@ -132,3 +132,35 @@ fn dr_edges_and_invalid_totals() {
         Err(Error::Overflow)
     );
 }
+
+/// Live level-90 attributes before equipment, buffs or racial passives.
+/// Race indices follow SimC util::race_id, not a game client enum.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Attributes {
+    pub strength: i32,
+    pub agility: i32,
+    pub stamina: i32,
+    pub intellect: i32,
+}
+
+impl Attributes {
+    pub fn base(spec: u16, race_id: u8) -> Result<Self, Error> {
+        if race_id == 23 {
+            return Err(Error::Entry);
+        }
+        let class = crate::spec(spec).ok_or(Error::Entry)?.class;
+        let base = crate::BASE_CLASSES
+            .get(class as usize)
+            .ok_or(Error::Entry)?;
+        let race = crate::BASE_RACES
+            .get(race_id as usize)
+            .ok_or(Error::Entry)?;
+        let [strength, agility, stamina, intellect] = std::array::from_fn(|i| base[i] + race[i]);
+        Ok(Self {
+            strength,
+            agility,
+            stamina,
+            intellect,
+        })
+    }
+}
