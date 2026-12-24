@@ -34,6 +34,15 @@ def tier_items(cache, pieces):
     return {slot: cache["rest"][slot]["item"] for slot in TIER[:pieces]}
 
 
+def venom_sources(cache, bow, pieces):
+    chest = tier_items(cache, pieces).get("chest")
+    if chest and not (
+        ",id=271495," in chest and "bonus_id=13662/13708,ilevel=344," in chest
+    ):
+        raise ValueError("Unexpected breastplate effect")
+    return int(bool(chest)) + int(bow["driver"] == 1307906)
+
+
 def native(sim, gear, n, seed):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "report.json"
@@ -158,7 +167,9 @@ def sample(sim, cache, index, n, seed, pieces=0):
     ]
     p = native(sim, gear, n, seed)
     if any(
-        p["gear"][slot]["set_id"] != 2059 or p["gear"][slot]["encoded_item"] != item
+        p["gear"][slot]["set_id"] != 2059
+        or p["gear"][slot]["encoded_item"] != item
+        or p["gear"][slot]["gildra_no_item_effects"] != (slot != "chest")
         for slot, item in tier.items()
     ):
         raise ValueError("Unexpected tier item")
@@ -175,8 +186,8 @@ def sample(sim, cache, index, n, seed, pieces=0):
     if abs(sum(parts.values()) - d["mean"]) > 1e-6 or not all(parts.values()):
         raise ValueError(parts)
     buffs = [x for x in p["buffs"] if x.get("spell") == 1307910]
-    if len(buffs) != int(bool(bow["driver"])):
-        raise ValueError(buffs)
+    if len(buffs) != int(venom_sources(cache, bow, pieces) > 0):
+        raise ValueError(("Unexpected Venomcursed effects", bow["id"], len(buffs)))
     return dict(
         id=bow["id"],
         seed=seed,
