@@ -36,6 +36,21 @@ def score(cache, keys, n, seed, sources=False):
     return m.score_gear(cache, [GRID[k] for k in keys], n, seed, sources)
 
 
+def check_mastery(rows, controls, rank):
+    for a, b in zip(rows, controls, strict=True):
+        if (
+            b["enchant"] != rank
+            or not all(
+                0 < x["mastery_uptime"] <= 100
+                and 0 < x["mastery_grants"] < float("inf")
+                for x in (a, b)
+            )
+            or abs(a["mastery_uptime"] - b["mastery_uptime"]) > 0.5
+            or abs(a["mastery_grants"] - b["mastery_grants"]) > 0.1
+        ):
+            raise ValueError(("Wrong mastery proc", rank, b["id"]))
+
+
 def compare(actual, reference):
     width = len(w.BOWS)
     if len(actual) != 2 * width or len(reference) != len(actual):
@@ -45,54 +60,45 @@ def compare(actual, reference):
         start = i * width
         rows = actual[start : start + width]
         controls = reference[start : start + width]
-        for a, b in zip(rows, controls, strict=True):
-            if (
-                b["enchant"] != rank
-                or not all(
-                    0 < x["mastery_uptime"] <= 100
-                    and 0 < x["mastery_grants"] < float("inf")
-                    for x in (a, b)
-                )
-                or abs(a["mastery_uptime"] - b["mastery_uptime"]) > 0.5
-                or abs(a["mastery_grants"] - b["mastery_grants"]) > 0.1
-            ):
-                raise ValueError(("Wrong mastery proc", rank, b["id"]))
+        check_mastery(rows, controls, rank)
         result.append(m.compare(rows, controls, SEED + start))
     return result
 
 
-def search(sim, cache):
-    data = dict(cache=cache, grid=GRID)
-    for method, seed in SEEDS.items():
+def search(
+    sim, cache, grid=GRID, seeds=SEEDS, output=OUTPUT, measure=sample, evaluate=score
+):
+    data = dict(cache=cache, grid=grid)
+    for method, seed in seeds.items():
         model = (
-            (lambda keys: score(cache, keys, z.TRIALS, seed - 1))
+            (lambda keys: evaluate(cache, keys, z.TRIALS, seed - 1))
             if method == "model"
             else None
         )
         data[method] = z.search(
-            range(len(GRID)),
+            range(len(grid)),
             model,
-            lambda k, n, s: sample(sim, cache, k, n, s),
+            lambda k, n, s: measure(sim, cache, k, n, s),
             seed=seed,
             budgets=z.BUDGETS,
             reference_n=3000,
             workers=4,
         )
-    OUTPUT.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def replay(data, cache):
-    if data["cache"] != cache or data["grid"] != json.loads(json.dumps(GRID)):
+def replay(data, cache, grid=GRID, seeds=SEEDS, evaluate=score):
+    if data["cache"] != cache or data["grid"] != json.loads(json.dumps(grid)):
         raise ValueError("Different armor or enchant grid")
     for k, row in data["reference"]["scores"].items():
-        if row.get("enchant", 0) != GRID[int(k)][1]:
+        if row.get("enchant", 0) != grid[int(k)][1]:
             raise ValueError("Different enchant")
     return z.audit_search(
         data,
-        range(len(GRID)),
-        SEEDS,
-        lambda k: w.BOWS[GRID[k][0]],
-        lambda keys, n, s: score(cache, keys, n, s),
+        range(len(grid)),
+        seeds,
+        lambda k: w.BOWS[grid[k][0]],
+        lambda keys, n, s: evaluate(cache, keys, n, s),
     )
 
 
