@@ -18,7 +18,34 @@ RATINGS = [
 N = 5000
 
 
-CALLING = {
+PASSIVES = {
+    "obsidian": (
+        "128380:1",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMssYYYYAGwAAAAAAAAAPwAA",
+    ),
+    "eagle": (
+        "137506:1",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBG",
+    ),
+    "avian": (
+        "128710:1",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMLwAAAAAAAAAPwAA",
+    ),
+    "unmatched1": (
+        "128370:1",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMPghFGGGGgBMAAAAAAAAwDMA",
+    ),
+    "unmatched2": (
+        "128370:2",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
+    ),
+    "passives": (
+        "128380:1/137506:1/128710:1/128370:2",
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsADAAAAAAAA8ADMA",
+    ),
+}
+MODS = {k: v[1] for k, v in PASSIVES.items()}
+CALLING = MODS | {
     "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
 }
 TENSILE = CALLING | {
@@ -51,7 +78,8 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
-        "--calling": (CALLING, 110000000),
+        "--passives": (MODS, 120000000),
+        "--calling": ({"calling": CALLING["calling"]}, 110000000),
         "--tensile": ({"tensile": TENSILE["tensile"]}, 105000000),
         "--trueshot": ({"trueshot": TRUESHOT["trueshot"]}, 101000000),
         "--lock": ({"lock": LOCK["lock"]}, 97000000),
@@ -93,6 +121,8 @@ def profile(build):
             spec += "/tensile_bowstring:1"
         if build in CALLING:
             spec += "/calling_the_shots:1"
+        if build in PASSIVES:
+            spec += "/" + PASSIVES[build][0]
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()
