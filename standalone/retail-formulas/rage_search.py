@@ -174,7 +174,29 @@ BLEED_GRID = Grid(
     True,
     120,
 )
+BERSERK_GRID = Grid(
+    "berserk_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [
+            (35, 245, 410, 610),
+            (105, 175, 450, 570),
+            (80, 250, 425, 545),
+            (120, 230, 405, 545),
+        ]
+        for ratings in permutations(group)
+    ),
+    1350331,
+    1600000,
+    BLEED_GRID.entries,
+    True,
+    True,
+    120,
+    ((112296, 2), (136453, 1), (137004, 1), (137003, 2), (137002, 1)),
+)
 GRIDS = {
+    ("berserk",): BERSERK_GRID,
     ("bleeds",): BLEED_GRID,
     ("frenzy",): FRENZY_GRID,
     ("native",): NATIVE_GRID,
@@ -280,6 +302,13 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         for j, slot in ((main, "main_hand"), (1 - main, "off_hand"))
     ):
         raise ValueError("Mismatched SimC inputs")
+    if grid == BERSERK_GRID:
+        if p["talents"] != Path("tests/berserk.simc").read_text().strip().removeprefix(
+            "talents="
+        ):
+            raise ValueError("SimC changed the ranked loadout")
+        if not any(b["name"] == "berserk" and b["uptime"] > 0 for b in p["buffs"]):
+            raise ValueError("Missing Berserk")
     if frenzy or bleed:
         active = {b["name"] for b in p["buffs"] if b["uptime"] > 0}
         if bleed and "bloodborne" not in active:

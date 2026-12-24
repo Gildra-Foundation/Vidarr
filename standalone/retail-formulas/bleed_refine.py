@@ -5,23 +5,20 @@ from dataclasses import replace
 import json
 from pathlib import Path
 from time import perf_counter
-from rage_search import BLEED_GRID, predict, simulate, TRIALS
+from rage_search import BLEED_GRID, BERSERK_GRID, predict, simulate, TRIALS
 from retail_search.audit import audit
 from retail_search.final import verify
 from retail_search.refine import shortlist
 
-GRID = replace(BLEED_GRID, seed=4102401)
 LIMITS = (500, 2000, 10000)
-SEED = 9700000
-FILE = Path("bleed_refine.json")
 
 
-def screen():
+def screen(base, grid):
     start = perf_counter()
-    keys = range(len(GRID.rows))
-    scores = dict(zip(keys, predict(keys, grid=BLEED_GRID), strict=True))
+    keys = range(len(base.rows))
+    scores = dict(zip(keys, predict(keys, grid=base), strict=True))
     first = perf_counter()
-    top, refined = shortlist(scores, lambda ids: predict(ids, grid=GRID, trials=4000))
+    top, refined = shortlist(scores, lambda ids: predict(ids, grid=grid, trials=4000))
     return dict(
         first_seconds=first - start,
         second_seconds=perf_counter() - first,
@@ -31,14 +28,14 @@ def screen():
     )
 
 
-def check(run, replay):
+def check(run, replay, base, grid, seed_base):
     scores = {int(k): v for k, v in run["scores"].items()}
     refined = {int(k): v for k, v in run["refined"].items()}
-    if list(scores) != list(range(len(GRID.rows))):
+    if list(scores) != list(range(len(base.rows))):
         raise ValueError("Unexpected rows")
     for group, n, seed in [
-        (scores, TRIALS, BLEED_GRID.seed),
-        (refined, 4000, GRID.seed),
+        (scores, TRIALS, base.seed),
+        (refined, 4000, grid.seed),
     ]:
         if any((v["n"], v["seed"]) != (n, seed) for v in group.values()):
             raise ValueError("Wrong model samples")
@@ -46,11 +43,11 @@ def check(run, replay):
     if second != refined or top != run["top"] or top != run["final"]["shortlist"]:
         raise ValueError("Wrong shortlist")
     if replay:
-        actual = screen()
+        actual = screen(base, grid)
         if actual["scores"] != scores or actual["refined"] != refined:
             raise ValueError("Rust scores changed")
-    audit(run["final"], LIMITS, SEED, split=True)
-    full = json.loads(Path(BLEED_GRID.path).read_text())
+    audit(run["final"], LIMITS, seed_base, split=True)
+    full = json.loads(Path(base.path).read_text())
     if full["hybrid"]["scores"] != run["scores"]:
         raise ValueError("First pass differs from baseline")
     times = [run[k] for k in ("first_seconds", "second_seconds")] + [
@@ -82,16 +79,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--simc")
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--berserk", action="store_true")
     args = parser.parse_args()
+    base = BERSERK_GRID if args.berserk else BLEED_GRID
+    grid = replace(base, seed=5102401 if args.berserk else 4102401)
+    seed_base = 10700000 if args.berserk else 9700000
+    file = Path(base.path.replace("_search", "_refine"))
     if args.simc:
-        result = screen()
+        result = screen(base, grid)
         print("selected", result["top"], "repeated", len(result["refined"]), flush=True)
         result["final"] = verify(
             result["top"],
-            lambda i, n, s: simulate(args.simc, i, n, s, BLEED_GRID),
+            lambda i, n, s: simulate(args.simc, i, n, s, base),
             LIMITS,
-            SEED,
+            seed_base,
             split=True,
         )
-        FILE.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    check(json.loads(FILE.read_text()), args.replay)
+        file.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    check(json.loads(file.read_text()), args.replay, base, grid, seed_base)
