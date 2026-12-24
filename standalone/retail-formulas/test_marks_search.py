@@ -143,3 +143,26 @@ class MarksSearch(unittest.TestCase):
             data["rows"].reverse()
             with self.assertRaises(ValueError):
                 pairs.report(data)
+
+    def test_matched_groups(self):
+        import sentinel_groups as g
+
+        groups = list(g.experiments())
+        self.assertEqual(len(groups), 6)
+        seeds = set()
+        data = []
+        for exp in groups:
+            for i in range(g.BLOCKS):
+                self.assertNotIn(exp["seed"] + i, seeds)
+                seeds.add(exp["seed"] + i)
+            self.assertEqual(len({tuple(x) for x in exp["variants"]}), 5)
+            self.assertTrue(all(sum(x) == 2400 for x in exp["variants"]))
+            self.assertEqual(
+                len({x[1] for x in exp["variants"]}), 5 if exp["axis"] else 1
+            )
+            blocks = [[100 + i + k for k in range(5)] for i in range(g.BLOCKS)]
+            data.append(dict(**exp, seconds=1, n=g.SIZE, blocks=blocks))
+        self.assertTrue(all(row[5] == 10 for row in g.report(data)))
+        data[-1]["blocks"][0].pop()
+        with self.assertRaises(ValueError):
+            list(g.report(data))

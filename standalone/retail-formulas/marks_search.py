@@ -77,13 +77,15 @@ def seed_for(mode, build):
 
 
 def predict(keys, build=None):
+    rows = grid(build)
+    return predict_rows([rows[k] for k in keys], build, seed_for("hybrid", build) - 1)
+
+
+def predict_rows(rows, build, seed):
     data = json.loads(CACHE.read_text())
     lines = []
-    rows = grid(build)
-    for k in keys:
-        level, *ratings = rows[k]
+    for level, *ratings in rows:
         lines.append(" ".join(map(str, [*data[str(level)], *ratings])))
-    seed = seed_for("hybrid", build) - 1
     trials = 6000 if build in marks_batch.LOCK else TRIALS
     sampled = build in marks_batch.CHANNELS
     out = subprocess.check_output(
@@ -100,7 +102,7 @@ def predict(keys, build=None):
             dict(dps=float(d), se=float(se), n=int(n), seed=seed)
             for d, se, n in map(str.split, out.splitlines())
         ]
-        if any(s["n"] != trials for s in result):
+        if len(result) != len(rows) or any(s["n"] != trials for s in result):
             raise ValueError("Incomplete channel sampling")
         return result
     return [dict(dps=float(x), analytic=True, n=0, se=0) for x in out.splitlines()]
