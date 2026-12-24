@@ -55,6 +55,8 @@ export type AuctionGearDiscovery = {
   catalogRetryAt: Map<number, number>;
   scannedItems: Set<number>;
   detailedItems: Set<number>;
+  /** Missing only on checkpoints predating the snapshot ledger. */
+  snapshotLots?: number;
   affordableLots: number;
   unsupportedModifierLots: number;
   /** Optional for checkpoints predating noncombat classification of unsupported lots. */
@@ -146,6 +148,7 @@ export function refreshAuctionGearDiscovery(state: AuctionGearDiscovery, market:
   { retryCatalog = true }: { retryCatalog?: boolean } = {}) {
   const ids = indexMarketOffers(state, market);
   state.marketId = market.id;
+  state.snapshotLots = market.offers.length;
   updateUnsupportedCoverage(state);
   const now = Date.now();
   // A long active traversal must finish before missing IDs can cycle again.
@@ -298,7 +301,7 @@ function rememberUnverifiedEligibility(state: AuctionGearDiscovery, itemId: numb
     if (candidate.itemClassId < 0 || candidate.itemSubclassId < 0 || candidate.inventoryType < 0) return true;
     const reasons = candidate.rejectionReasons;
     // Resolving a profession or reputation cannot change a known slot or armor type.
-    return reasons.includes("equip_requirements_unverified") && !reasons.includes("slot_mismatch") &&
+    return (reasons.includes("equip_requirements_unverified") || reasons.includes("specialization_unverified")) && !reasons.includes("slot_mismatch") &&
       !reasons.includes("armor_specialization_mismatch");
   });
   if (unverified) {
@@ -642,31 +645,68 @@ export function auctionGearDiscoveryOptions(state: AuctionGearDiscovery): Auctio
 }
 
 export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
-  const keys = new Set(state.offers.keys());
-  const currentIds = new Set([...state.offers.values()].map(offers => offers[0].itemId));
-  const rejected = [...state.rejectedVariants].filter(key => keys.has(key)).length;
+  // Cursor queues and caches also contain sold items. Only the current
+  // snapshot contributes to coverage, including unsupported-only item IDs.
+  const currentIds = state.itemVariants;
+  const ids = new Set(currentIds.keys());
+  for (const id of state.unsupportedLotsByItem?.keys() ?? []) ids.add(id);
+  const pendingItems = new Set(state.records.map(record => record.externalId));
+  for (let i = state.itemCursor; i < state.itemIds.length; i++) pendingItems.add(state.itemIds[i]);
+  const pendingVariants = new Set<string>();
+  for (let i = state.variantCursor; i < state.variantKeys.length; i++) {
+    const key = state.variantKeys[i];
+    if (state.offers.has(key)) pendingVariants.add(key);
+  }
+  let itemsScanned = 0, itemsDetailed = 0;
+  for (const id of ids) {
+    if (state.scannedItems.has(id)) itemsScanned++;
+    if (state.detailedItems.has(id)) itemsDetailed++;
+  }
+  let rejected = 0, variantsResolved = 0, supportedModifierLots = 0;
+  // Mutually exclusive physical lot counts, independent of slot multiplicity.
+  const lots = { overBudget: state.snapshotLots == null ? null : state.snapshotLots - state.affordableLots,
+    matched: 0, pending: 0, nonGear: 0, ineligible: 0, missingCatalog: 0, unclassified: 0,
+    eligibilityUnknown: 0, referenceFailed: 0, variantFailed: 0, unsupported: state.unsupportedModifierLots };
+  for (const [id, count] of state.unsupportedLotsByItem ?? []) {
+    const cls = state.catalogItemClasses?.get(id);
+    if (cls !== undefined && cls !== 2 && cls !== 4) lots.nonGear += count;
+  }
+  for (const [key, offers] of state.offers) {
+    const id = offers[0].itemId, count = offers.length;
+    const cls = state.catalogItemClasses?.get(id);
+    supportedModifierLots += count;
+    if (state.rejectedVariants.has(key)) rejected++;
+    if (state.candidates.get(key)?.length) variantsResolved++;
+    if (cls !== undefined && cls !== 2 && cls !== 4) lots.nonGear += count;
+    else if (pendingItems.has(id) || pendingVariants.has(key) || state.pendingClassification?.has(id)) lots.pending += count;
+    else if (state.catalogMissing.has(id) || state.catalogUnmatched.has(id)) lots.missingCatalog += count;
+    else if (state.rejectedReferences.has(id) && !state.equippedVerifiedVariants?.has(key)) lots.referenceFailed += count;
+    else if (state.rejectedVariants.has(key)) lots.variantFailed += count;
+    else if (state.candidates.get(key)?.length) lots.matched += count;
+    else if (state.eligibilityUnverifiedItems.has(id)) lots.eligibilityUnknown += count;
+    // A summary excluded the slot, details ruled out the item, or the
+    // processed variant failed a known requirement (e.g. minimum level).
+    else if (state.entities.get(id) === null || (!state.entities.has(id) && state.supportedSummaryItems?.has(id)) ||
+      state.queuedVariants.has(key)) lots.ineligible += count;
+    else lots.unclassified += count;
+  }
+  const accounted = lots.matched + lots.pending + lots.nonGear + lots.ineligible + lots.missingCatalog +
+    lots.eligibilityUnknown + lots.referenceFailed + lots.variantFailed + lots.unsupported + lots.unclassified;
+  const balanced = accounted === state.affordableLots && lots.overBudget !== null && lots.overBudget >= 0;
   const referenceRejected = [...state.rejectedReferences].filter(id => currentIds.has(id) &&
     (state.itemVariants.get(id) ?? []).some(key => !state.equippedVerifiedVariants?.has(key))).length;
   const catalogMissing = [...state.catalogMissing].filter(id => currentIds.has(id)).length;
   const catalogUnmatched = [...state.catalogUnmatched].filter(id => currentIds.has(id)).length;
   const eligibilityUnverifiedItems = [...state.eligibilityUnverifiedItems].filter(id => currentIds.has(id)).length;
   const discoveryComplete = auctionGearDiscoveryComplete(state);
-  // A lot counts once even when its variant equips multiple slots. Counting
-  // directly avoids constructing and priority-sorting every slot option.
-  const matchedLots = new Set<number>();
-  for (const [key, candidates] of state.candidates) if (candidates.length) {
-    for (const offer of state.offers.get(key) ?? []) matchedLots.add(offer.auctionId);
-  }
   return {
-    affordableLots: state.affordableLots,
-    matchedLots: matchedLots.size,
-    itemsTotal: state.itemIds.length, itemsScanned: state.scannedItems.size, itemsDetailed: state.detailedItems.size,
-    supportedModifierLots: [...state.offers.values()].reduce((sum, offers) => sum + offers.length, 0),
+    lots, balanced, affordableLots: state.affordableLots, matchedLots: lots.matched,
+    itemsTotal: ids.size, itemsScanned, itemsDetailed, supportedModifierLots,
     unsupportedModifierLots: state.unsupportedModifierLots,
-    variantsPending: state.variantKeys.length - state.variantCursor,
-    variantsResolved: [...state.candidates.keys()].filter(key => keys.has(key)).length, variantsRejected: rejected,
+    variantsPending: pendingVariants.size,
+    variantsResolved, variantsRejected: rejected,
     referenceItemsVerified: [...state.verifiedReferences].filter(id => currentIds.has(id)).length, referenceItemsRejected: referenceRejected,
     catalogItemsMissing: catalogMissing, catalogUnmatchedItemIds: catalogUnmatched, eligibilityUnverifiedItems, discoveryComplete,
-    dataComplete: !state.unsupportedModifierLots && !rejected && !referenceRejected && !catalogMissing && !catalogUnmatched && !eligibilityUnverifiedItems,
+    dataComplete: discoveryComplete && balanced && !lots.pending && !lots.unclassified && !state.unsupportedModifierLots && !rejected && !referenceRejected && !catalogMissing && !catalogUnmatched && !eligibilityUnverifiedItems,
   };
 }
