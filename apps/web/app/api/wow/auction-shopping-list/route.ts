@@ -49,7 +49,8 @@ export async function POST(request: Request) {
   const assembly = entry.latestAssemblyResult;
   const result = auctionGearResults(assembly).find(result => result.key === body.recommendationKey);
   if (!result?.significant) return reply({ error: "recommendation_not_found" }, 404);
-  const budget = assembly.budgetCopper;
+  const budget = entry.context.input.budgetCopper;
+  if (assembly.budgetCopper !== budget) return reply({ error: "recommendation_not_found" }, 409);
   if (!validShoppingReceipt(result, budget)) return reply({ error: "recommendation_not_found" }, 409);
   const rows = buildAuctionShoppingRows(result.purchases, result.enhancement?.configuration.consumables, result.enhancement?.consumableNames);
   const purchasedKeys = body.purchasedKeys as string[];

@@ -10,7 +10,7 @@ const comparison={baselineDps:100,candidateDps:110,deltaDps:10,deltaPercent:10,u
 const plan={purchases:[purchase],spentCopper:100,remainingCopper:900,removedSlots:[],comparison};
 const assembly={...plan,bestConfirmed:plan,budgetCopper:1000};
 const character={id:1,region:'eu',realm:{slug:'synthetic'}};
-const entry={latestAssemblyResult:assembly,context:{character,input:{characterSlug:'synthetic',locale:'en'},market:{region:'eu',connectedRealmId:1}}};
+const entry={latestAssemblyResult:assembly,context:{character,input:{budgetCopper:1000,characterSlug:'synthetic',locale:'en'},market:{region:'eu',connectedRealmId:1}}};
 const s=globalThis.__shoppingTest={token:'synthetic-a',entry,character,market:{region:'eu',connectedRealmId:1,sourceUpdatedAt:new Date().toISOString(),offers:[offer]},calls:0};
 const owner=createHash('sha256').update('battle-net:synthetic-a').digest('hex');
 const stub=source=>'data:text/javascript,'+encodeURIComponent(source);
@@ -50,6 +50,9 @@ try{
  assert.equal((await send()).body.rows[0].status,'changed');
  delete s.market.byAuctionId;
  const before=s.calls;
+ entry.latestAssemblyResult={...assembly,budgetCopper:2000};
+ assert.equal((await send()).status,409,'cannot raise the search budget in the receipt');
+ entry.latestAssemblyResult=assembly;
  for(const invalid of [
    {...plan,spentCopper:99},
    {...plan,purchases:[purchase,{...purchase,slotType:'FINGER_2'}]},
