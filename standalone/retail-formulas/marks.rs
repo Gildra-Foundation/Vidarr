@@ -10,6 +10,7 @@ mod mark;
 mod omnium;
 mod passives;
 mod storm;
+mod tier;
 mod trueshot;
 mod venom;
 mod volley;
@@ -322,6 +323,7 @@ struct KillShot {
     cooldown: Ms,
 }
 pub struct Plan {
+    set_reduction: Option<Ms>,
     venom: Option<Box<venom::Effect>>,
     runes: Option<omnium::Factors>,
     unnatural: Option<class::Unnatural>,
@@ -735,6 +737,7 @@ impl Plan {
             })
             .transpose()?;
         Ok(Self {
+            set_reduction: None,
             venom: None,
             build,
             runes: if build.is_some_and(|b| b.runes) {
@@ -981,6 +984,19 @@ pub struct Marks<'a> {
 }
 
 impl<'a> Marks<'a> {
+    fn reset_rapid(&mut self, now: Ms) -> Result<(), Error> {
+        // reset(true) requires reaction only if Rapid Fire was on cooldown.
+        // Unlike the cooldown this gate cannot be queued or hasted.
+        if self.rapid_ready > now {
+            let reaction = 100
+                + self.surge_proc.rng.delay(250, 50, 0, Ms::MAX)
+                + self.surge_proc.rng.exponential(150);
+            self.rapid_react = now.checked_add(reaction.min(1400)).ok_or(Error::Duration)?;
+            self.rapid_ready = now;
+        }
+        Ok(())
+    }
+
     /// Diagnostic replay only. Supply one outcome per Rapid Fire channel.
     pub fn replay_quiver(mut self, outcomes: &'a [bool]) -> Self {
         self.quiver_proc.replay(outcomes);
@@ -1154,15 +1170,7 @@ impl<'a> Marks<'a> {
             if let Some((duration, _)) = self.plan.rapid.as_ref().and_then(|r| r.focus_fire) {
                 self.fire_until = now.checked_add(duration).ok_or(Error::Duration)?;
             }
-            // reset(true) requires reaction only if Rapid Fire was on cooldown.
-            // Unlike the cooldown this gate cannot be queued or hasted.
-            if self.rapid_ready > now {
-                let reaction = 100
-                    + self.surge_proc.rng.delay(250, 50, 0, Ms::MAX)
-                    + self.surge_proc.rng.exponential(150);
-                self.rapid_react = now.checked_add(reaction.min(1400)).ok_or(Error::Duration)?;
-                self.rapid_ready = now;
-            }
+            self.reset_rapid(now)?;
         }
         if instant {
             self.lock_until = 0;
@@ -1389,6 +1397,9 @@ impl Actor for Marks<'_> {
                     },
                     out,
                 )?;
+                if let Some(delta) = p.set_reduction.filter(|&d| d > 0) {
+                    self.reduce_on_explosion(now, delta)?;
+                }
             }
         }
         while let Some(hit) = self.pending.pop_due(now)? {
@@ -1547,7 +1558,7 @@ impl Actor for Marks<'_> {
                 self.unload(now, true, kill)?;
             }
             if self.ready == now
-                && now >= self.rapid_react
+                && (now >= self.rapid_react || self.queued == Some(Queued::Rapid))
                 && self.rapid_ready.saturating_sub(now) <= 250
             {
                 if now < self.rapid_ready {

@@ -6,12 +6,20 @@ pub(super) const ID: u32 = 212431;
 pub(super) struct Explosive {
     pub tick: Shot,
     pub ticks: RefreshedTicks,
+    interval: Ms,
+    length: Ms,
     cost: f64,
     cooldown: Ms,
     free_duration: Ms,
 }
 
 impl Explosive {
+    pub fn extend(&mut self, extra: Ms, damage: f64) -> Result<(), Error> {
+        self.length = self.length.checked_add(extra).ok_or(Error::Duration)?;
+        self.ticks = RefreshedTicks::new(Refresh::Rolling, self.interval, self.length)?;
+        self.tick.amount *= damage;
+        Ok(())
+    }
     pub fn new(
         build: Sentinel,
         stats: Stats,
@@ -65,6 +73,8 @@ impl Explosive {
                 gcd: ((data.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)
                     .max(750),
             },
+            interval,
+            length,
             ticks: RefreshedTicks::new(Refresh::Rolling, interval, length)?,
             cost,
             cooldown: data.timing.cooldown_ms.ok_or(Error::Unavailable)?,

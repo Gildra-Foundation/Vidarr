@@ -169,6 +169,7 @@ pub fn score(
         }
         let key = (
             plan.build.ok_or(Error::Unsupported)?,
+            plan.set_reduction,
             plan.haste.to_bits(),
             plan.yards.to_bits(),
             plan.runes.as_ref().map(|r| r.crit),
