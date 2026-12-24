@@ -2,6 +2,10 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from math import isfinite
+from statistics import mean
+import subprocess
+import gem_grid as g
 import sys
 import json
 from melee_control import arguments, CASES
@@ -65,8 +69,6 @@ if __name__ == "__main__" and len(sys.argv) > 1:
 
 
 def predict(distance, profile, keys, n):
-    import gem_grid as g
-    import subprocess
 
     flag = "--trinket-effects" if profile == "MID1" else "--mid2"
     lines = list(g.lines(profile))
@@ -94,12 +96,37 @@ def predict(distance, profile, keys, n):
 
 def report(n):
     data = json.loads(OUT.read_text())
+    if [tuple(r["case"]) for r in data] != GRID:
+        raise ValueError("Contact grid")
+    errors, gains = [], []
+    for i, r in enumerate(data):
+        if (
+            r["seed"] != 33793150 + i
+            or r["n"] != 5000
+            or r["movement_starts"] != 14
+            or r["charges"] <= 1
+        ):
+            raise ValueError("Contact sample")
+        _, profile, key = GRID[i]
+        if list(map(float, list(g.lines(profile))[key].split()[:4])) != r["ratings"]:
+            raise ValueError("Rating drift")
     for distance in DISTANCES:
         for profile in ("MID1", "MID2"):
             rows = [r for r in data if r["case"][:2] == [distance, profile]]
             keys = [r["case"][2] for r in rows]
             results = predict(distance, profile, keys, n)
             for d, (avg, se, count, *metrics) in zip(rows, results, strict=True):
+                if (
+                    count != n
+                    or len(metrics) != 3
+                    or not (
+                        isfinite(se)
+                        and se > 0
+                        and all(isfinite(x) and x > 0 for x in [avg, *metrics])
+                    )
+                ):
+                    raise ValueError("Invalid model result")
+                errors.append(abs(100 * (avg / d["dps"] - 1)))
                 print(
                     d["case"],
                     round(100 * (avg / d["dps"] - 1), 3),
@@ -111,14 +138,19 @@ def report(n):
                     ],
                     flush=True,
                 )
-            print(
-                "gain",
-                round(
-                    100
-                    * (results[1][0] / results[0][0] - rows[1]["dps"] / rows[0]["dps"]),
-                    3,
-                ),
+            gain = 100 * (
+                results[1][0] / results[0][0] - rows[1]["dps"] / rows[0]["dps"]
             )
+            print("gain", round(gain, 3))
+            gains.append(abs(gain))
+    print(
+        "Maximum DPS error (%)",
+        max(errors),
+        "Mean absolute gain error (pp)",
+        mean(gains),
+    )
+    if not (max(errors) <= 0.5 and mean(gains) <= 0.2):
+        raise ValueError("Contact regression")
 
 
 if __name__ == "__main__" and len(sys.argv) == 1:

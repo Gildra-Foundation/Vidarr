@@ -10,13 +10,14 @@ from retail_search.final import Sample
 from retail_search.quality import finalist_losses
 
 PROFILE = "MID2"
-OUTPUT = Path("gems_MID2_ties.json")
+APPROACH = __name__ == "__main__" and "--approach" in sys.argv
+OUTPUT = Path("approach_MID2_ties.json" if APPROACH else "gems_MID2_ties.json")
 N = 20000
-SEED = 28000000
+SEED = 39000000 if APPROACH else 28000000
 
 
 def finalists():
-    grids = [json.loads(g.path(PROFILE, m).read_text()) for m in g.MODES]
+    grids = [json.loads(g.path(PROFILE, m, APPROACH).read_text()) for m in g.MODES]
     if any(list(map(tuple, d["rows"])) != g.rows(PROFILE) for d in grids):
         raise ValueError("Grid")
     return sorted(set().union(*(d["final"]["remaining"] for d in grids)))
@@ -26,7 +27,9 @@ def sample(i):
     grid = g.rows(PROFILE)
     gem, *hands = grid[i]
     batch = g.PROFILES[PROFILE]
-    return batch.sample(batch.ROWS.index(tuple(hands)), N, SEED + i, gem=gem)
+    return batch.sample(
+        batch.ROWS.index(tuple(hands)), N, SEED + i, gem=gem, approach=APPROACH
+    )
 
 
 def report(data):
@@ -47,12 +50,12 @@ def report(data):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] != "--approach":
         keys = finalists()
         if len(keys) < 2:
             raise ValueError("No tie")
         start = perf_counter()
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(5 if APPROACH else 4) as pool:
             samples = dict(zip(keys, pool.map(sample, keys), strict=True))
         OUTPUT.write_text(
             json.dumps(
