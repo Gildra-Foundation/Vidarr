@@ -152,3 +152,38 @@ fn parse(id: u16, text: &str, legacy: bool) -> Result<Loadout, Error> {
         padding_delta,
     })
 }
+
+/// Import just the talent fields of a single actor. Refuse overrides which
+/// would otherwise silently change the selected build. Omnium belongs to
+/// the expansion effect system and is never part of the talent bit stream.
+pub fn from_profile(id: u16, profile: &str) -> Result<Loadout, Error> {
+    let mut encoded = None;
+    let mut omnium = None;
+    for line in profile.lines() {
+        let line = line.split('#').next().unwrap().trim();
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        match key.trim() {
+            "talents" if encoded.is_none() => encoded = Some(value.trim()),
+            "omnium_talents" if omnium.is_none() => omnium = Some(value.trim()),
+            key if key.trim_end_matches('+').ends_with("talents") => return Err(Error::Entry),
+            _ => {}
+        }
+    }
+    let mut build = decode(id, encoded.ok_or(Error::Entry)?)?;
+    if let Some(fields) = omnium.filter(|s| !s.is_empty()) {
+        let mut extra = Vec::new();
+        for field in fields.split('/') {
+            let (entry, rank) = field.split_once(':').unwrap_or((field, "1"));
+            let key = entry.parse::<u32>().map_err(|_| Error::Entry)?;
+            if talent(key).ok_or(Error::Entry)?.tree != 6 {
+                return Err(Error::Entry);
+            }
+            extra.push((key, rank.parse::<u8>().map_err(|_| Error::Rank)?));
+        }
+        build.active.extend(crate::select(id, &extra)?);
+        build.allocated.extend(extra);
+    }
+    Ok(build)
+}
