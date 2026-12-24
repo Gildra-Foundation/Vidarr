@@ -91,8 +91,9 @@ fn main() {
         210
     };
     assert!((1..=3600).contains(&seconds));
+    let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
-    let weapons = trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
+    let weapons = mid2 || trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
     let rings = weapons || args.next_if(|arg| arg == "--gear-effects").is_some();
     let equipped = rings || args.next_if(|arg| arg == "--plate-effects").is_some();
     let plate = equipped || args.next_if(|arg| arg == "--plate-stats").is_some();
@@ -109,7 +110,11 @@ fn main() {
         if expanded {
             race = ProbeRace::from_profile(&text).expect("Unsupported race, spec or level");
         }
-        Some(SlayerTalents::from_profile(&text).expect("Unsupported Slayer build"))
+        Some(if mid2 {
+            SlayerTalents::with_mid2_runes(&text).expect("Unsupported MID2 runes or talents")
+        } else {
+            SlayerTalents::from_profile(&text).expect("Unsupported Slayer build")
+        })
     } else {
         None
     };
@@ -145,6 +150,16 @@ fn main() {
                         assert!(n >= 0. && n <= u32::MAX as f64 && n.fract() == 0.);
                         (n > 0.).then_some(n as u32)
                     };
+                    if mid2 {
+                        assert_eq!(values.len(), 29);
+                        assert_eq!(values[22..26], [331., 0., 7967., 7967.]);
+                        assert_eq!(values[28], 0.);
+                        effects.mid2 = Some(true);
+                        effects.venomfang_level = Some(344);
+                        effects.guillotine_level = Some(344);
+                        effects.ulatek_level = Some(344);
+                        effects.ritual_level = Some(331);
+                    }
                     if trinkets {
                         assert_eq!(values.len(), 33);
                         for (slot, pair) in effects

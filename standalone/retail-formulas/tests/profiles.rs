@@ -56,3 +56,18 @@ fn reject_ambiguous_or_invalid_talent_fields() {
     }
     assert_eq!(from_profile(71, MID2).err(), Some(Error::Spec));
 }
+
+#[test]
+fn mid2_combat_accepts_only_the_measured_rune_selection() {
+    use retail_formulas::fury::controlled::rage::SlayerTalents;
+    assert!(SlayerTalents::with_mid2_runes(MID2).is_ok());
+    assert!(SlayerTalents::with_mid2_runes(MID1).is_err());
+    for text in [
+        MID2.replace("/136814:1", ""),
+        MID2.replace("136814:1", "136815:1"),
+        MID2.replace("136814:1", "136814:2"),
+        MID2.replace("136814:1", "136814:1/136814:1"),
+    ] {
+        assert!(SlayerTalents::with_mid2_runes(&text).is_err());
+    }
+}

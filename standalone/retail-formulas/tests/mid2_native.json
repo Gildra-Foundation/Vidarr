@@ -1,0 +1,225 @@
+{
+  "revision": "18428cd",
+  "items": {
+    "head": {
+      "id": 271456,
+      "strength": 212.0,
+      "ratings": [
+        140.0,
+        61.0,
+        0.0,
+        0.0
+      ],
+      "armor": 326.0,
+      "level": 334,
+      "encoded": "tempered_horns_of_the_jade_warlord,id=271456,bonus_id=12854/13335/13750,gem_id=240967,enchant_id=7961"
+    },
+    "neck": {
+      "id": 268265,
+      "strength": 0.0,
+      "ratings": [
+        107.0,
+        123.0,
+        121.0,
+        123.0
+      ],
+      "armor": 0.0,
+      "level": 344,
+      "encoded": "aqirbane_reliquary,id=268265,bonus_id=13335/13848/13987,gem_id=240918/240892"
+    },
+    "shoulders": {
+      "id": 271454,
+      "strength": 141.0,
+      "ratings": [
+        46.0,
+        0.0,
+        105.0,
+        0.0
+      ],
+      "armor": 299.0,
+      "level": 334,
+      "encoded": "raging_pauldrons_of_the_jade_warlord,id=271454,bonus_id=12854/13335,enchant_id=8001"
+    },
+    "chest": {
+      "id": 271459,
+      "strength": 257.0,
+      "ratings": [
+        0.0,
+        149.0,
+        60.0,
+        0.0
+      ],
+      "armor": 466.0,
+      "level": 344,
+      "encoded": "cuirass_of_the_jade_warlord,id=271459,bonus_id=13335/13848,enchant_id=7987,redirected_base_stats=268222"
+    },
+    "waist": {
+      "id": 268259,
+      "strength": 155.0,
+      "ratings": [
+        110.0,
+        7.0,
+        62.0,
+        0.0
+      ],
+      "armor": 262.0,
+      "level": 344,
+      "encoded": "girdle_of_toxic_regret,id=268259,bonus_id=13335/13750/13848,gem_id=240900"
+    },
+    "legs": {
+      "id": 271878,
+      "strength": 248.0,
+      "ratings": [
+        209.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armor": 435.0,
+      "level": 344,
+      "encoded": "chausses_of_unbound_rancor,id=271878,bonus_id=13335/13708/13848,enchant_id=8163"
+    },
+    "feet": {
+      "id": 268260,
+      "strength": 141.0,
+      "ratings": [
+        0.0,
+        47.0,
+        104.0,
+        0.0
+      ],
+      "armor": 272.0,
+      "level": 334,
+      "encoded": "scaled_fiends_warboots,id=268260,bonus_id=12854/13335,enchant_id=7963"
+    },
+    "wrists": {
+      "id": 237834,
+      "strength": 103.0,
+      "ratings": [
+        16.0,
+        56.0,
+        63.0,
+        0.0
+      ],
+      "armor": 213.0,
+      "level": 331,
+      "encoded": "spellbreakers_bracers,id=237834,bonus_id=8793/8960/12384/13750/13751/13836/12497,ilevel=331,gem_id=240908"
+    },
+    "hands": {
+      "id": 271457,
+      "strength": 141.0,
+      "ratings": [
+        50.0,
+        0.0,
+        101.0,
+        0.0
+      ],
+      "armor": 245.0,
+      "level": 334,
+      "encoded": "jeweled_gauntlets_of_the_jade_warlord,id=271457,bonus_id=12854/13335,redirected_base_stats=159413"
+    },
+    "finger1": {
+      "id": 159459,
+      "strength": 0.0,
+      "ratings": [
+        0.0,
+        273.0,
+        16.0,
+        139.0
+      ],
+      "armor": 0.0,
+      "level": 334,
+      "encoded": "ritual_binders_ring,id=159459,bonus_id=12854/12854/13440,gem_id=240900,enchant_id=7967"
+    },
+    "finger2": {
+      "id": 252258,
+      "strength": 0.0,
+      "ratings": [
+        0.0,
+        285.0,
+        143.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "level": 334,
+      "encoded": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/12854/13440,gem_id=240900,enchant_id=7967"
+    },
+    "trinket1": {
+      "id": 270175,
+      "strength": 0.0,
+      "ratings": [
+        149.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "level": 344,
+      "encoded": "voracious_heart_of_ulatek,id=270175,bonus_id=13335/13848"
+    },
+    "trinket2": {
+      "id": 270173,
+      "strength": 197.0,
+      "ratings": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "level": 344,
+      "encoded": "zuljins_guillotine_technique,id=270173,bonus_id=13335/13848"
+    },
+    "back": {
+      "id": 268253,
+      "strength": 116.0,
+      "ratings": [
+        0.0,
+        35.0,
+        83.0,
+        0.0
+      ],
+      "armor": 84.0,
+      "level": 344,
+      "encoded": "silken_voodoo_drape,id=268253,bonus_id=13335/13848"
+    },
+    "main_hand": {
+      "id": 268213,
+      "strength": 207.0,
+      "ratings": [
+        164.0,
+        16.0,
+        61.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "weapon": [
+        207.0,
+        155.79563903808594,
+        3600,
+        560.5
+      ],
+      "level": 344,
+      "encoded": "mazeroa_warlords_fury,id=268213,bonus_id=13335/13848,ilevel=344,enchant_id=8689"
+    },
+    "off_hand": {
+      "id": 237847,
+      "strength": 183.0,
+      "ratings": [
+        16.0,
+        115.0,
+        99.0,
+        0.0
+      ],
+      "armor": 0.0,
+      "weapon": [
+        183.0,
+        138.02268981933594,
+        3600,
+        496.5
+      ],
+      "level": 331,
+      "encoded": "blood_knights_impetus,id=237847,bonus_id=8793/8960/13751/13771/13836/12497,enchant_id=8689"
+    }
+  }
+}
