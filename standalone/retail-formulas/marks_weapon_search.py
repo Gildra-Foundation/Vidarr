@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from math import isclose
 from pathlib import Path
 from statistics import mean
@@ -40,12 +41,37 @@ def load_cache():
     return cache
 
 
-def rust(cache, keys, n, seed, *, sources=False):
+def tier_ids(cache, pieces):
+    ids = [
+        int(re.search(r",id=(\d+),", v)[1])
+        for v in w.tier_items(cache, pieces).values()
+    ]
+    if len(set(ids)) != pieces:
+        raise ValueError("Duplicate tier item")
+    return ids
+
+
+def streams(pieces):
+    offset = {0: 0, 2: 6000000, 5: 8000000}[pieces]
+    return {k: v + offset for k, v in SEEDS.items()}
+
+
+def rust(cache, keys, n, seed, *, sources=False, pieces=0):
     lines = []
     for k in keys:
         b = cache["bows"][k]
         lines.append(
-            " ".join(map(str, [b["driver"], b["weapon_sum"], *w.totals(cache, b)]))
+            " ".join(
+                map(
+                    str,
+                    [
+                        w.venom_sources(cache, b, pieces),
+                        b["weapon_sum"],
+                        *w.totals(cache, b),
+                        *tier_ids(cache, pieces),
+                    ],
+                )
+            )
         )
     output = subprocess.check_output(
         [
@@ -81,17 +107,17 @@ def rust(cache, keys, n, seed, *, sources=False):
     return records
 
 
-def run(sim, cache, method):
-    seed = SEEDS[method]
+def run(sim, cache, method, pieces):
+    seed = streams(pieces)[method]
     model = (
-        (lambda keys: rust(cache, keys, TRIALS, seed - 1))
+        (lambda keys: rust(cache, keys, TRIALS, seed - 1, pieces=pieces))
         if method == "model"
         else None
     )
     return search(
         range(len(w.BOWS)),
         model,
-        lambda k, n, s: w.sample(sim, cache, k, n, s),
+        lambda k, n, s: w.sample(sim, cache, k, n, s, pieces),
         seed=seed,
         budgets=BUDGETS,
         reference_n=3000,
@@ -99,10 +125,10 @@ def run(sim, cache, method):
     )
 
 
-def replay(data, cache):
-    if data["cache"] != cache:
+def replay(data, cache, pieces=0):
+    if data["cache"] != cache or data.get("pieces", 0) != pieces:
         raise ValueError("Different equipment")
-    for method, seed in SEEDS.items():
+    for method, seed in streams(pieces).items():
         r = data[method]
         scores = {int(k): v for k, v in r["scores"].items()}
         if (
@@ -118,7 +144,9 @@ def replay(data, cache):
             for k, row in scores.items():
                 if (row["id"], row["seed"], row["n"]) != (w.BOWS[k], seed + k, 3000):
                     raise ValueError("Wrong reference sample")
-        elif list(scores.values()) != rust(cache, list(scores), TRIALS, seed - 1):
+        elif list(scores.values()) != rust(
+            cache, list(scores), TRIALS, seed - 1, pieces=pieces
+        ):
             raise ValueError("Model changed")
         r["scores"] = scores
         audit(r["final"], BUDGETS, seed + len(scores))
@@ -132,11 +160,11 @@ def replay(data, cache):
     return measure(data["model"], data["reference"], 0)
 
 
-def compare(actual, reference):
+def compare(actual, reference, pieces=0):
     errors = []
     gains = []
     for i, (a, b, ident) in enumerate(zip(actual, reference, w.BOWS, strict=True)):
-        if (b["id"], b["n"], b["seed"]) != (ident, w.N, w.SEED + i):
+        if (b["id"], b["n"], b["seed"]) != (ident, w.N, w.SEED + w.STREAM[pieces] + i):
             raise ValueError("Wrong control")
         for row in (a, b):
             if (
@@ -172,17 +200,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--sim")
     parser.add_argument("--sources", action="store_true")
+    parser.add_argument("--pieces", type=int, choices=w.STREAM, default=0)
     args = parser.parse_args()
+    pieces = args.pieces
     cache = load_cache()
+    ref = Path(f"tests/marks_mid2_tier{pieces}.json") if pieces else w.REFERENCE
+    output = Path(f"tests/marks_mid2_search{pieces}.json") if pieces else OUTPUT
     if args.sources:
-        scores = rust(cache, range(len(w.BOWS)), w.N, 316000000, sources=True)
-        print(compare(scores, json.loads(w.REFERENCE.read_text())))
+        scores = rust(
+            cache,
+            range(len(w.BOWS)),
+            w.N,
+            316000000 + w.STREAM[pieces],
+            sources=True,
+            pieces=pieces,
+        )
+        print(compare(scores, json.loads(ref.read_text()), pieces))
         print("DPS", [round(x["dps"], 3) for x in scores])
         print("Venomcursed", scores[0]["grants"], scores[0]["uptime"])
     else:
         if args.sim:
-            data = dict(cache=cache)
+            data = dict(cache=cache, pieces=pieces)
             for method in SEEDS:
-                data[method] = run(args.sim, cache, method)
-            OUTPUT.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
-        print(replay(json.loads(OUTPUT.read_text()), cache))
+                data[method] = run(args.sim, cache, method, pieces)
+            output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+        print(replay(json.loads(output.read_text()), cache, pieces))

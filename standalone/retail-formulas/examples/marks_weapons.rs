@@ -47,24 +47,20 @@ fn main() -> Result<(), String> {
             .map(str::parse)
             .collect::<Result<_, _>>()
             .map_err(|_| "invalid number")?;
-        let [driver, weapon, agi, c, h, m, v] = row[..] else {
+        let [sources, weapon, agi, c, h, m, v, ref items @ ..] = row[..] else {
             return Err("invalid equipment".into());
         };
-        let constructor = match driver {
-            0 => Plan::sentinel_bow_for,
-            1307906 => Plan::caustic_repose_344,
-            _ => return Err("unsupported effect".into()),
+        let ratings = Ratings::secondary([c, h, m, v].map(f64::from));
+        let plan = match sources {
+            0 => Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf),
+            1 | 2 => {
+                Plan::venomcursed_344(agi, weapon, ratings, 40., build, Race::Dwarf, sources as u8)
+            }
+            _ => return Err("unsupported effect count".into()),
         };
         plans.push(
-            constructor(
-                agi,
-                weapon,
-                Ratings::secondary([c, h, m, v].map(f64::from)),
-                40.,
-                build,
-                Race::Dwarf,
-            )
-            .map_err(|e| format!("{e:?}"))?,
+            plan.and_then(|p| p.with_mid2_set(items))
+                .map_err(|e| format!("{e:?}"))?,
         );
     }
     let workers = 4.try_into().unwrap();
