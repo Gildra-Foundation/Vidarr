@@ -22,6 +22,10 @@ pub struct Sentinel {
 }
 
 impl Sentinel {
+    pub fn channels(self) -> bool {
+        self.rapid
+    }
+
     /// Allow only the checked subset, including grants and the hero selector.
     pub fn decode(code: &str) -> Result<Self, Error> {
         let build = crate::loadout::decode_simc(254, code).map_err(|_| Error::Unsupported)?;

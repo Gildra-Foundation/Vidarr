@@ -13,11 +13,13 @@ from retail_search.search import search
 from retail_search.audit import audit
 from retail_search.quality import measure
 
+BUILDS = marks_batch.SENTINEL | marks_batch.RAPID
 LEVELS = (275, 281, 292, 295)
 GRID = [(l, *r) for l in LEVELS for r in permutations((1050, 700, 400, 250))]
 CACHE = Path("tests/marks_bows.json")
 LIMITS = (500, 2000, 10000)
 N = 3000
+TRIALS = 800
 SEEDS = {"hybrid": 72000000, "reference": 73000000}
 
 
@@ -32,16 +34,22 @@ def bows(sim):
 def grid(build):
     if build is None:
         return GRID
-    return [
-        (l, *r)
-        for l in LEVELS
-        for weights in [(1120, 630, 460, 190), (960, 850, 370, 220)]
-        for r in permutations(weights)
-    ]
+    sets = (
+        [(1080, 680, 440, 200), (930, 790, 420, 260)]
+        if build in marks_batch.RAPID
+        else [(1120, 630, 460, 190), (960, 850, 370, 220)]
+    )
+    return [(l, *r) for l in LEVELS for weights in sets for r in permutations(weights)]
 
 
 def seed_for(mode, build):
-    offset = {None: 0, "precise": 3000000, "critical": 5000000}[build]
+    offset = {
+        None: 0,
+        "precise": 3000000,
+        "critical": 5000000,
+        "rapid": 9000000,
+        "take_aim": 11000000,
+    }[build]
     return SEEDS[mode] + offset
 
 
@@ -52,14 +60,25 @@ def predict(keys, build=None):
     for k in keys:
         level, *ratings = rows[k]
         lines.append(" ".join(map(str, [*data[str(level)], *ratings])))
+    seed = seed_for("hybrid", build) - 1
+    sampled = build in marks_batch.RAPID
     out = subprocess.check_output(
         [
             "target/release/examples/marks_search",
-            *([marks_batch.SENTINEL[build]] if build else []),
+            *([BUILDS[build]] if build else []),
+            *([str(TRIALS), str(seed)] if sampled else []),
         ],
         input="\n".join(lines) + "\n",
         text=True,
     )
+    if sampled:
+        result = [
+            dict(dps=float(d), se=float(se), n=int(n), seed=seed)
+            for d, se, n in map(str.split, out.splitlines())
+        ]
+        if any(s["n"] != TRIALS for s in result):
+            raise ValueError("Incomplete channel sampling")
+        return result
     return [dict(dps=float(x), analytic=True, n=0, se=0) for x in out.splitlines()]
 
 
@@ -92,7 +111,7 @@ def run(sim, mode, build=None):
     )
     path(mode, build).write_text(
         json.dumps(
-            dict(grid=rows, bows=data, talents=marks_batch.SENTINEL.get(build), **r),
+            dict(grid=rows, bows=data, talents=BUILDS.get(build), **r),
             indent=2,
             allow_nan=False,
         )
@@ -114,7 +133,7 @@ def replay(mode, build=None):
     scores = {int(k): v for k, v in r["scores"].items()}
     if (
         list(map(tuple, r["grid"])) != rows
-        or r.get("talents") != marks_batch.SENTINEL.get(build)
+        or r.get("talents") != BUILDS.get(build)
         or r["bows"] != json.loads(CACHE.read_text())
         or list(scores) != list(range(len(rows)))
     ):
@@ -137,7 +156,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("sim", nargs="?")
     parser.add_argument("mode", nargs="?", choices=[*SEEDS, "cache"])
-    parser.add_argument("--build", choices=marks_batch.SENTINEL)
+    parser.add_argument("--build", choices=BUILDS)
     args = parser.parse_args()
     if not args.sim:
         print(measure(*(replay(m, args.build) for m in SEEDS), 0))

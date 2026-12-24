@@ -1,5 +1,5 @@
 //! Level-90 Marksmanship controls in marks_batch.py.
-use retail_combat::{Encounter, Phase};
+use retail_combat::{batch, trials::estimate, Encounter, Phase};
 use retail_formulas::{
     marks::{Plan, Sentinel},
     ratings::Ratings,
@@ -13,6 +13,19 @@ fn main() -> Result<(), String> {
         .map(|s| Sentinel::decode(&s))
         .transpose()
         .map_err(|_| "unsupported Sentinel build")?;
+    let sampling = if build.is_some_and(Sentinel::channels) {
+        let n = args
+            .next()
+            .and_then(|x| x.parse::<u64>().ok())
+            .ok_or("missing trials")?;
+        let seed = args
+            .next()
+            .and_then(|x| x.parse::<u64>().ok())
+            .ok_or("missing seed")?;
+        Some((n, seed))
+    } else {
+        None
+    };
     if args.next().is_some() {
         return Err("unexpected option".into());
     }
@@ -23,7 +36,7 @@ fn main() -> Result<(), String> {
         enemies: vec![1],
     }])
     .unwrap();
-    let mut scores = Vec::new();
+    let mut plans = Vec::new();
     for line in io::stdin().lock().lines() {
         let row: Vec<u32> = line
             .map_err(|e| e.to_string())?
@@ -40,14 +53,27 @@ fn main() -> Result<(), String> {
             None => Plan::human_bow(agi, sum, ratings, 40.),
         }
         .map_err(|e| format!("{e:?}"))?;
-        scores.push(
-            fight
-                .dps(&mut plan.start(7).with_auto_shot())
-                .map_err(|e| format!("{e:?}"))?,
-        );
+        plans.push(plan);
     }
-    for dps in scores {
-        println!("{dps}");
+    if let Some((n, seed)) = sampling {
+        let scores = batch::evaluate(&plans, 4.try_into().unwrap(), |plan| {
+            estimate(n, |trial| {
+                fight.dps(&mut plan.start(7).with_channel_lag(seed, trial))
+            })
+        })
+        .map_err(|e| format!("{e:?}"))?;
+        for s in scores {
+            println!("{} {} {}", s.mean, s.se, s.count);
+        }
+    } else {
+        let scores = plans
+            .iter()
+            .map(|plan| fight.dps(&mut plan.start(7).with_auto_shot()))
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| format!("{e:?}"))?;
+        for dps in scores {
+            println!("{dps}");
+        }
     }
     Ok(())
 }
