@@ -13,7 +13,9 @@ export type AuctionOffer = {
     value: number;
   }>;
 };
+export type AuctionIntake = { total: number; battlePets: number; bidOnly: number };
 export type AuctionSnapshot = {
+  intake?: AuctionIntake;
   readonly byAuctionId?: ReadonlyMap<number, AuctionOffer>;
   id: string;
   region: string;
@@ -38,6 +40,11 @@ export function assertFreshMarket(snapshot: Pick<AuctionSnapshot, "sourceUpdated
   if (now - updated > MARKET_MAX_AGE_MS) throw new Error("market_stale");
 }
 export function parseAuctionOffers(payload: unknown): AuctionOffer[] {
+  return parseAuctionSnapshotRows(payload).offers;
+}
+
+export function parseAuctionSnapshotRows(payload: unknown) {
+  const intake: AuctionIntake = { total: 0, battlePets: 0, bidOnly: 0 };
   if (!payload || typeof payload !== "object" || !Array.isArray((payload as {
     auctions?: unknown;
   }).auctions)) throw new Error("invalid_market_response");
@@ -51,7 +58,10 @@ export function parseAuctionOffers(payload: unknown): AuctionOffer[] {
       item = row.item as Record<string, unknown> | undefined;
     if (!item || !positiveInteger(item.id) || !positiveInteger(row.id) || !positiveInteger(row.quantity)) throw new Error("invalid_market_response");
     // Bid-only auctions and battle pets are not immediately purchasable gear.
-    if (item.pet_species_id || row.buyout === undefined) continue;
+    intake.total++;
+    // Count each raw row once, including bid-only pets.
+    if (item.pet_species_id) { intake.battlePets++; continue; }
+    if (row.buyout === undefined) { intake.bidOnly++; continue; }
     if (!positiveInteger(row.buyout) || ids.has(row.id)) throw new Error("invalid_market_response");
     const bonusIds = item.bonus_lists ?? [];
     const modifiers = item.modifiers ?? [];
@@ -81,7 +91,7 @@ export function parseAuctionOffers(payload: unknown): AuctionOffer[] {
       modifiers: normalized
     });
   }
-  return output;
+  return { offers: output, intake };
 }
 const modifierKey = (entries: Array<{
   type: number;

@@ -93,3 +93,17 @@ test("a new variant can fail after another variant of its item passed verificati
   h.discovery.refreshAuctionGearDiscovery(d,market([offer()]));
   check(h,d,{matched:1},true);
 });
+
+test("the raw provider count must reconcile even on a reused offer index", async () => {
+  const h = await harness();
+  const api = h.discovery;
+  const snapshot = {...h.state.market, intake:{total:4, battlePets:2, bidOnly:1}};
+  const d = api.createAuctionGearDiscovery(snapshot,1000);
+  await api.advanceAuctionGearDiscovery(d,h.discoveryInput);
+  assert.equal(check(h,d,{matched:1},true).sourceBalanced,true);
+  api.refreshAuctionGearDiscovery(d,{...snapshot,intake:{...snapshot.intake,total:5}});
+  const report = api.auctionGearDiscoveryCoverage(d);
+  assert.equal(report.sourceBalanced,false);
+  assert.equal(report.balanced,false);
+  assert.equal(report.dataComplete,false);
+});

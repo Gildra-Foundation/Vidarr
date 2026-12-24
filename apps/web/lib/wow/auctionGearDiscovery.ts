@@ -57,6 +57,7 @@ export type AuctionGearDiscovery = {
   detailedItems: Set<number>;
   /** Missing only on checkpoints predating the snapshot ledger. */
   snapshotLots?: number;
+  intake?: AuctionSnapshot["intake"];
   affordableLots: number;
   unsupportedModifierLots: number;
   /** Optional for checkpoints predating noncombat classification of unsupported lots. */
@@ -149,6 +150,7 @@ export function refreshAuctionGearDiscovery(state: AuctionGearDiscovery, market:
   const ids = indexMarketOffers(state, market);
   state.marketId = market.id;
   state.snapshotLots = market.offers.length;
+  state.intake = market.intake;
   updateUnsupportedCoverage(state);
   const now = Date.now();
   // A long active traversal must finish before missing IDs can cycle again.
@@ -692,7 +694,10 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
   }
   const accounted = lots.matched + lots.pending + lots.nonGear + lots.ineligible + lots.missingCatalog +
     lots.eligibilityUnknown + lots.referenceFailed + lots.variantFailed + lots.unsupported + lots.unclassified;
-  const balanced = accounted === state.affordableLots && lots.overBudget !== null && lots.overBudget >= 0;
+  const intake = state.intake;
+  const sourceBalanced = intake && state.snapshotLots != null
+    ? intake.total === state.snapshotLots + intake.bidOnly + intake.battlePets : null;
+  const balanced = sourceBalanced !== false && accounted === state.affordableLots && lots.overBudget !== null && lots.overBudget >= 0;
   const referenceRejected = [...state.rejectedReferences].filter(id => currentIds.has(id) &&
     (state.itemVariants.get(id) ?? []).some(key => !state.equippedVerifiedVariants?.has(key))).length;
   const catalogMissing = [...state.catalogMissing].filter(id => currentIds.has(id)).length;
@@ -700,7 +705,7 @@ export function auctionGearDiscoveryCoverage(state: AuctionGearDiscovery) {
   const eligibilityUnverifiedItems = [...state.eligibilityUnverifiedItems].filter(id => currentIds.has(id)).length;
   const discoveryComplete = auctionGearDiscoveryComplete(state);
   return {
-    lots, balanced, affordableLots: state.affordableLots, matchedLots: lots.matched,
+    lots, balanced, intake, sourceBalanced, affordableLots: state.affordableLots, matchedLots: lots.matched,
     itemsTotal: ids.size, itemsScanned, itemsDetailed, supportedModifierLots,
     unsupportedModifierLots: state.unsupportedModifierLots,
     variantsPending: pendingVariants.size,

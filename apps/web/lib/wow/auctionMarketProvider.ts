@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { assertFreshMarket, parseAuctionOffers, type AuctionSnapshot } from "./auctionMarket";
+import { assertFreshMarket, parseAuctionSnapshotRows, type AuctionSnapshot } from "./auctionMarket";
 import type { BattleNetCharacter } from "./battleNetCharacters";
 import { checkInterval, readPublicMarket, savePublicMarket, watchMarket } from "./auctionMarketCache";
 import { auctionApplicationToken } from "./auctionBrowserData";
@@ -95,8 +95,8 @@ function prepare(value: AuctionSnapshot) {
   return value;
 }
 
-function snapshotId(key: string, value: Pick<AuctionSnapshot,"sourceUpdatedAt" | "offers">) {
-  return createHash("sha256").update(JSON.stringify([key,value.sourceUpdatedAt,value.offers])).digest("hex");
+function snapshotId(key: string, value: Pick<AuctionSnapshot,"sourceUpdatedAt" | "offers" | "intake">) {
+  return createHash("sha256").update(JSON.stringify([key,value.sourceUpdatedAt,value.offers,value.intake])).digest("hex");
 }
 
 async function publicMarket(region: string, connectedRealmId: number, accessToken: string, refresh = false) {
@@ -144,13 +144,13 @@ async function publicMarket(region: string, connectedRealmId: number, accessToke
       const payload = await readJSON(response);
       const sourceUpdatedAt = response.headers.get("last-modified") ?? "";
       assertFreshMarket({ sourceUpdatedAt });
-      const offers = parseAuctionOffers(payload);
-      const id = snapshotId(key,{sourceUpdatedAt,offers});
+      const {offers,intake} = parseAuctionSnapshotRows(payload);
+      const id = snapshotId(key,{sourceUpdatedAt,offers,intake});
       if (prior?.id === id) {
         value = { ...prior, fetchedAt: new Date().toISOString() };
         Object.defineProperty(value,"byAuctionId",{value:prior.byAuctionId});
       } else {
-        value = prepare({id,region,connectedRealmId,sourceUpdatedAt,fetchedAt:new Date().toISOString(),offers});
+        value = prepare({id,region,connectedRealmId,sourceUpdatedAt,fetchedAt:new Date().toISOString(),offers,intake});
         await savePublicMarket(diskKey,value);
       }
     }

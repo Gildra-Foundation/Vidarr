@@ -59,11 +59,16 @@ test("cold, warm and disk restores use one public quote, forced revalidation win
       assert.equal(options.headers["If-Modified-Since"],stamp);
       return new Response(null,{status:304});
     }
-    return Response.json({auctions:[{id:5,item:{id:110},buyout:calls===1?950:700,quantity:1}]},{headers:{"last-modified":stamp}});
+    return Response.json({auctions:[{id:5,item:{id:110},buyout:calls===1?950:700,quantity:1},
+      {id:6,item:{id:111},quantity:1,bid:120},
+      {id:7,item:{id:112,pet_species_id:43},quantity:1,bid:50},
+      {id:8,item:{id:113,pet_species_id:44},quantity:1,buyout:80}]},{headers:{"last-modified":stamp}});
   };
   const load=(refresh=false)=>getCharacterAuctionMarket(character,"private-secret",{refresh});
   const first=await load();
   assert.equal(first.byAuctionId.get(5).buyoutCopper,950);
+  assert.deepEqual(first.intake,{total:4,battlePets:2,bidOnly:1});
+  assert.equal(first.offers.length,1);
   assert.equal((await load()).offers,first.offers);
   const reset=()=>globalThis.__gildraAuctionMarkets.clear();
   reset();
@@ -73,6 +78,7 @@ test("cold, warm and disk restores use one public quote, forced revalidation win
   const [,b]=await Promise.all([load(),load(true)]);
   assert.equal(calls,2);
   assert.equal(b.id,first.id);
+  assert.deepEqual(b.intake,first.intake);
   assert.equal(b.sourceUpdatedAt,stamp);
   const files=await readdir(join(dir,"public-markets"));
   assert.equal(files.length,1);
