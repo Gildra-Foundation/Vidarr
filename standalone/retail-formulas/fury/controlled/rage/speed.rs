@@ -13,7 +13,7 @@ pub(super) struct Clock {
     pub gcd: Ms,
     bt: Ms,
     rb: Ms,
-    pub execute: execute::Plan,
+    pub execute: execute::Clock,
 }
 pub(super) struct Plan {
     pub duration: Option<Ms>,
@@ -66,17 +66,13 @@ impl Plan {
                         * if enr == 1 { factor(184362) } else { 1. }
                         * if eup == 1 { factor(1270731) } else { 1. };
                     let interval = |ms: Ms| (ms as f64 / rate) as Ms;
-                    let fast = CombatStats {
-                        haste: rate - 1.,
-                        ..stats
-                    };
                     clocks.push(Clock {
                         multiplier: rate.recip(),
                         swings: weapons.map(|w| interval(w.speed_ms)),
                         gcd: interval(bt.gcd_ms.unwrap()).max(750),
                         bt: interval(bt.cooldown_ms.unwrap()),
                         rb: interval(rb.charges.unwrap().recharge_ms),
-                        execute: execute::Plan::prepare(fast, 1., build)?,
+                        execute: execute::Clock::prepare(rate, build),
                     });
                 }
             }

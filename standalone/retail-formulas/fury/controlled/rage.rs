@@ -848,9 +848,9 @@ impl Actor for Fighter<'_> {
             }
         }
         if let Some(exec) = &p.execute {
-            let clock = fast.map_or(exec, |buff| &buff.execute);
+            let clock = fast.map_or(exec.clock, |buff| buff.execute);
             if executing {
-                self.execute.cast(clock, now, &mut self.rage);
+                self.execute.cast(exec, clock, now, &mut self.rage);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
                 let (expected, execution_bonus) =
                     p.slayer.as_ref().map_or((1. + crit, 1.), |plan| {
@@ -864,7 +864,7 @@ impl Actor for Fighter<'_> {
                 }
             }
             if special {
-                self.execute.special(clock, now, &mut self.rng)?;
+                self.execute.special(exec, clock, now, &mut self.rng)?;
             }
         }
         if let Some(plan) = &p.slayer {
