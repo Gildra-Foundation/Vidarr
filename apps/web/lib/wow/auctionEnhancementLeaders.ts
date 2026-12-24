@@ -1,6 +1,6 @@
 import { gearNumbers, numericField } from "./auctionGearCore";
 import type { AuctionGearContext } from "./auctionGearRunner";
-import type { AuctionGearOption } from "./auctionGearTypes";
+import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
 import { auctionEnhancementScenarioFinalists, type AuctionEnhancementStageResult as Stage,
   type AuctionEnhancedRecommendation as Row } from "./auctionGearEnhancementStage";
 import { auctionPlanCost } from "./auctionGearPlanner";
@@ -87,9 +87,57 @@ export async function refreshEnhancementLeaders(saved: AuctionEnhancementLeaders
 // Validate the finalists and their cheaper controls against the same precise baseline
 // used by the background traversal. Commit only a complete, comparable set.
 export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders, context: AuctionGearContext,
-  options: AuctionGearOption[], signal: AbortSignal) {
+  options: AuctionGearOption[], signal: AbortSignal, adaptive = false): Promise<AuctionEnhancementLeaders | undefined> {
+  const objective = context.input.objective ?? "dps";
+  const check = () => {
+    signal.throwIfAborted();
+    if (adaptive) {
+      if (saved.market !== context.market.id || saved.profile !== context.profileFingerprint)
+        throw new Error("search_expired");
+      assertFreshMarket(context.market);
+    }
+  };
+  check();
+  const first = await measureLeaders(saved, context, options, signal, "finalist", check);
+  check();
+  if (!adaptive || objective !== "dps") {
+    const recommendations = winners(first.rows, objective);
+    return recommendations.length ? {...saved,stage:{...saved.stage,recommendations}} : undefined;
+  }
+  // All preview alternatives have now had 750 iterations. Limit the second
+  // pass to the five highest DPS estimates and the original equipment.
+  const ranked = (rows: Row[]) => rows.slice().sort((a,b) => b.simulation.dps - a.simulation.dps ||
+    a.configuration.totalCopper! - b.configuration.totalCopper! || a.configuration.key.localeCompare(b.configuration.key));
+  const top = ranked(first.rows).slice(0,5);
+  if (!top.length) return;
+  const contenders = (rows: Row[], baseline: GearPlanSimulation) => {
+    const best = rows[0].simulation.dps > baseline.dps ? rows[0].simulation : baseline;
+    // Two looks at up to six builds. 3.6 exceeds the two-sided normal
+    // Bonferroni cutoff for 30 comparisons with a 1% family error target.
+    const close = (score: GearPlanSimulation) =>
+      best.dps - score.dps <= 3.6 * Math.hypot(best.dpsError, score.dpsError);
+    return { rows: rows.filter(row => close(row.simulation)), equipped: close(baseline) };
+  };
+  let remaining = contenders(top,first.baseline);
+  if (remaining.rows.length && (remaining.equipped || remaining.rows.length > 1)) {
+    const confirmation = await measureLeaders({...saved,stage:{...saved.stage,recommendations:remaining.rows}},
+      context, options, signal, "confirm", check);
+    check();
+    if (confirmation.rows.length !== remaining.rows.length) throw new Error("invalid_simulation_result");
+    remaining = contenders(ranked(confirmation.rows),confirmation.baseline);
+  }
+  if (remaining.equipped || remaining.rows.length !== 1) return;
+  const recommendations = winners(remaining.rows,objective);
+  return recommendations.length ? {...saved,stage:{...saved.stage,recommendations}} : undefined;
+}
+
+async function measureLeaders(saved: AuctionEnhancementLeaders, context: AuctionGearContext,
+  options: AuctionGearOption[], signal: AbortSignal, mode: "finalist" | "confirm", check: () => void) {
   const byId = new Map(options.map(o => [o.id, o]));
-  const baseline = await context.simulate([],signal,undefined,"finalist");
+  const iterations = mode === "confirm" ? 2000 : 750;
+  const baseline = await context.simulate([],signal,undefined,mode);
+  check();
+  if (baseline.iterations !== iterations) throw new Error("invalid_simulation_result");
   const jobs: ((signal: AbortSignal) => Promise<Row>)[] = [];
   const seen = new Set<string>();
   for (const row of saved.stage.recommendations) {
@@ -110,10 +158,12 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
       if (total === null || total < 0) continue;
       const configuration = control === full ? full : {...control, consumables, sourceUpdatedAt:full.sourceUpdatedAt,totalCopper:total};
       jobs.push(async jobSignal => {
+        check();
         const measured = await context.simulate(customizedAuctionGearOptions(selected,configuration),jobSignal,
-          ownedAuctionGearChanges(configuration),"finalist");
+          ownedAuctionGearChanges(configuration),mode);
+        check();
         if (baseline.engine !== measured.engine || row.simulation.engine !== measured.engine ||
-            baseline.iterations !== 750 || measured.iterations !== 750) throw new Error("invalid_simulation_result");
+            measured.iterations !== iterations) throw new Error("invalid_simulation_result");
         return {...row,configuration,simulation:measured,comparison:compareGearSimulationResults(baseline,measured)};
       });
     }
@@ -140,8 +190,7 @@ export async function refineEnhancementLeaders(saved: AuctionEnhancementLeaders,
     throw error;
   }
   signal.throwIfAborted();
-  const recommendations = winners(precise,context.input.objective ?? "dps");
-  return recommendations.length ? {...saved,stage:{...saved.stage,recommendations}} : undefined;
+  return {baseline, rows:precise};
 }
 
 function comparableTo(row: Row, control: Row) {

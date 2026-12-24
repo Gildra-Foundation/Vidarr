@@ -1,3 +1,4 @@
+import { assertFreshMarket } from "./auctionMarket";
 import type { AuctionGearContext } from "./auctionGearRunner";
 import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
 import { gearNumbers } from "./auctionGearCore";
@@ -59,8 +60,12 @@ export async function finalizeMarket(context: AuctionGearContext, options: Aucti
   if (!stage) throw new Error("search_not_ready");
   const candidates = {market:context.market.id,profile:context.profileFingerprint,validUntil:0,
     stage:{...stage,recommendations:rows}};
-  const precise = rows.length ? await refineEnhancementLeaders(candidates,context,options,signal) : undefined;
+  const precise = rows.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
   const fresh = precise ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
+  signal.throwIfAborted();
+  if (candidates.market !== context.market.id || candidates.profile !== context.profileFingerprint)
+    throw new Error("search_expired");
+  assertFreshMarket(context.market);
   const recommendations = fresh?.stage.recommendations ?? [];
   for (const row of recommendations) {
     row.purchases = row.purchases.map(p=>({...p,currentItem:context.currentBySlot.get(p.slotType)}));

@@ -101,7 +101,7 @@ export function auctionGearResults(assembly: AuctionGearAssemblyResult): Auction
       for (const row of tied) if (row.totalCopper! > preferred.totalCopper!) row.unresolvedCheaperKey = preferred.key;
     }
   }
-  const visible = assembly.marketFinalized ? results.filter(row => row.enhancement?.simulation.iterations === 750 &&
+  const visible = assembly.marketFinalized ? results.filter(row => (row.enhancement?.simulation.iterations === 750 || row.enhancement?.simulation.iterations === 2000) &&
     row.significant && row.totalCopper !== null && assembly.discoveryComplete === true) : results;
   if (assembly.displayRanks) views.set(visible,assembly.displayRanks);
   return visible;

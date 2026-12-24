@@ -33,3 +33,11 @@ test('unpriced, noisy and low-iteration recommendations never become shopping de
 test('early discovery cannot launch the verification pass',async()=>{
   await assert.rejects(finalizeMarket({coverage:{discoveryComplete:false}},[],{},[],new AbortController().signal),/search_not_ready/);
 });
+
+test('market decisions accept exact confirmation precision and reject intermediate counts',()=>{
+  const result=finalResult();
+  for(const n of [750,1999,2000,2001]){
+    result.enhancementOptimization.recommendations[0].simulation.iterations=n;
+    assert.equal(auctionGearResults(result).length,Number(n===750||n===2000));
+  }
+});

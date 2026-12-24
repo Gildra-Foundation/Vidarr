@@ -136,3 +136,50 @@ test('a failed finalist cancels and drains its sibling before returning',async()
   assert.equal(drained,true);
   assert.equal(signal.aborted,false);
 });
+
+function interactive(simulate) {
+  return {...context,market:{...context.market,sourceUpdatedAt:new Date().toISOString()},simulate};
+}
+
+test("adaptive DPS verifies a close pair with the equipped control and excludes a distant third",async()=>{
+  const values=[1000,1100,1102,1010,1005,1090,1120], modes=[];
+  const request = saved();
+  request.stage.recommendations.push(row("third",1010,5));
+  const current = interactive(async(_items,_signal,_changes,mode)=>{
+    modes.push(mode);
+    return sim(values.shift(),mode==="confirm"?2000:750);
+  });
+  const result=await refineEnhancementLeaders(request,current,[],signal,true);
+  assert.deepEqual(modes,["finalist","finalist","finalist","finalist","confirm","confirm","confirm"]);
+  assert.deepEqual(keys(result.stage),["fast"]);
+  assert.equal(result.stage.recommendations[0].comparison.baselineDps,1005);
+});
+
+test("adaptive confirmation is bounded by five, unresolved and negative results keep equipped gear",async()=>{
+  const request=saved();
+  for(let i=0;i<8;i++)request.stage.recommendations.push(row("alternative"+i,1050,50));
+  let confirmations=0;
+  const current=interactive(async(_items,_signal,changes,mode)=>{
+    if(mode==="confirm") confirmations++;
+    return sim(changes?1100:1000,mode==="confirm"?2000:750);
+  });
+  assert.equal(await refineEnhancementLeaders(request,current,[],signal,true),undefined);
+  assert.equal(confirmations,6);
+  const negative=interactive(async(_items,_signal,changes)=>sim(changes?900:1000,750));
+  assert.equal(await refineEnhancementLeaders(saved(),negative,[],signal,true),undefined);
+});
+
+test("adaptive confirmation rejects cancellation, expired markets and profile drift",async()=>{
+  for(const reason of ["cancel","profile","stale"]){
+    const controller=new AbortController();
+    const current=interactive(async(_items,_signal,changes,mode)=>{
+      if(mode==="confirm"){
+        if(reason==="cancel") controller.abort();
+        if(reason==="profile") current.profileFingerprint="other";
+        if(reason==="stale") current.market.sourceUpdatedAt="2020-01-01T00:00:00Z";
+      }
+      return sim(changes?1100:1000,mode==="confirm"?2000:750);
+    });
+    await assert.rejects(refineEnhancementLeaders(saved(),current,[],controller.signal,true),/abort|expired|stale/i);
+  }
+});
