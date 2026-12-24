@@ -207,7 +207,7 @@ impl RagePlan {
             match id {
                 112259 | 112255 | 112276 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
-                | 117381 | 117407 | 117385 | 117406
+                | 117381 | 117407 | 117385 | 117406 | 117398
                     if slayer =>
                 {
                     ()
@@ -300,6 +300,30 @@ impl RagePlan {
             plan.common.direct_factor,
             &build,
         )?);
+        // sc_warrior.cpp:7876 disables effect 1 for Fury. Both effects
+        // list Execute. Applying both would double-count the modifier.
+        if let Some(talent) = build.entry(117398) {
+            let effect = talent
+                .effects()
+                .find(|e| e.effect.index == 2)
+                .ok_or(crate::Error::Entry)?;
+            let factor = |id| {
+                effect
+                    .amount_factor(spell(id).unwrap(), false)
+                    .unwrap_or(1.)
+            };
+            for (id, row) in super::super::StrikePlan::IDS
+                .into_iter()
+                .zip(&mut plan.common.strikes.damage)
+            {
+                for value in row {
+                    *value *= factor(id);
+                }
+            }
+            for hand in &mut plan.execute.as_mut().unwrap().hands {
+                hand.base *= factor(hand.id);
+            }
+        }
         if build.entry(136735).is_some() {
             plan.odyn = Some(odyn::Plan::prepare(stats, plan.common.direct_factor)?);
         }
