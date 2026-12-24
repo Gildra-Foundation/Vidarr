@@ -207,6 +207,10 @@ export function gearDomain(radices: readonly number[]) {
     },
     ordinal(cursor: readonly number[]) { return decimal([2,0,...cursor]); },
     remaining(cursor: readonly number[],axis: number) { return BigInt(decimal([3,axis,...cursor])); },
+    marketPosition(at: bigint) {
+      if (at < 0n || at >= BigInt(count)) throw new Error("invalid_search_checkpoint");
+      return Array.from(gearNumbers(27,shape,[8,...Array.from(at.toString(),Number)],shape.length));
+    },
     position(text: string, lowFirst = false) {
       if (!/^(0|[1-9]\d*)$/.test(text) || text.length > count.length ||
           text.length === count.length && text >= count) throw new Error("invalid_search_checkpoint");
