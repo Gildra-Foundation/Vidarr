@@ -1,0 +1,147 @@
+"""Frozen gem × weapon candidates for equipped Slayer. Serial searches for wall time."""
+
+import json
+from itertools import product
+from pathlib import Path
+import subprocess
+import sys
+import amethyst
+import mid2_batch
+import weapon_batch
+from plate_search import search, audit, measure
+
+PROFILES = {"MID1": weapon_batch, "MID2": mid2_batch}
+RANKS = {"MID1": (8041, 7983), "MID2": (8689, 8688)}
+LIMITS = (500, 2000, 10000)
+TRIALS = 800
+REFERENCE = 3000
+MODES = ("hybrid", "reference")
+
+
+def rows(profile):
+    ranks = RANKS[profile]
+    return list(product(amethyst.GEMS, ranks, ranks, range(2)))
+
+
+def lines(profile):
+    batch = PROFILES[profile]
+    delta = amethyst.adjustments(profile)
+    grid = rows(profile)
+    keys = [batch.ROWS.index(row[1:]) for row in grid]
+    raw = batch.lines(keys, full=True) if profile == "MID1" else batch.lines(keys)
+    for (gem, *_), line in zip(grid, raw, strict=True):
+        fields = line.split()
+        ratings = [
+            str(float(x) + y) for x, y in zip(fields[:4], delta[gem], strict=True)
+        ]
+        yield " ".join(ratings + fields[4:]) + "\n"
+
+
+def predict(profile, keys):
+    if list(keys) != list(range(len(rows(profile)))):
+        raise ValueError("Unexpected grid")
+    flag = "--trinket-effects" if profile == "MID1" else "--mid2"
+    seed = seed_for(profile, "hybrid") - 1
+    out = subprocess.check_output(
+        [
+            "target/release/examples/rage_search",
+            "4",
+            str(TRIALS),
+            str(seed),
+            "--native",
+            "150",
+            flag,
+            str(PROFILES[profile].PROFILE),
+        ],
+        input="".join(lines(profile)),
+        text=True,
+    )
+    scores = [
+        dict(dps=float(d), se=float(se), n=int(n), seed=seed)
+        for d, se, n in map(str.split, out.splitlines())
+    ]
+    if any(s["n"] != TRIALS for s in scores):
+        raise ValueError("Trials")
+    return scores
+
+
+def seed_for(profile, mode):
+    return (
+        24000000 + 2000000 * list(PROFILES).index(profile) + 1000000 * MODES.index(mode)
+    )
+
+
+def run(profile, mode):
+    grid = rows(profile)
+    batch = PROFILES[profile]
+
+    def sample(i, n, seed):
+        gem, *hands = grid[i]
+        key = batch.ROWS.index(tuple(hands))
+        if profile == "MID1":
+            return batch.sample(key, n, seed, full=True, gem=gem)
+        return batch.sample(key, n, seed, gem=gem)
+
+    score = (lambda keys: predict(profile, keys)) if mode == "hybrid" else None
+    r = search(
+        range(len(grid)),
+        score,
+        sample,
+        seed=seed_for(profile, mode),
+        budgets=LIMITS,
+        reference_n=REFERENCE,
+        workers=4,
+        split=True,
+    )
+    path(profile, mode).write_text(
+        json.dumps(dict(profile=profile, rows=grid, **r), indent=2, allow_nan=False)
+        + "\n"
+    )
+    print(
+        profile,
+        mode,
+        r["screen_seconds"],
+        r["total_seconds"],
+        r["final"]["shortlist"],
+        r["final"]["remaining"],
+        flush=True,
+    )
+
+
+def path(profile, mode):
+    return Path(f"gems_{profile}_{mode}.json")
+
+
+def replay(profile, mode):
+    r = json.loads(path(profile, mode).read_text())
+    grid = rows(profile)
+    if r["profile"] != profile or list(map(tuple, r["rows"])) != grid:
+        raise ValueError("Grid")
+    scores = {int(k): v for k, v in r["scores"].items()}
+    seed = seed_for(profile, mode)
+    if list(scores) != list(range(len(grid))) or any(
+        (row["n"], row["seed"])
+        != ((TRIALS, seed - 1) if mode == "hybrid" else (REFERENCE, seed + i))
+        for i, row in scores.items()
+    ):
+        raise ValueError("Trials")
+    if mode == "hybrid" and predict(profile, scores) != list(scores.values()):
+        raise ValueError("Replay")
+    if sorted(scores, key=lambda i: -scores[i]["dps"])[:5] != r["final"]["shortlist"]:
+        raise ValueError("Shortlist")
+    audit(r["final"], LIMITS, seed + len(grid), split=True)
+    r["scores"] = scores
+    return r
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        for profile in PROFILES:
+            baseline = rows(profile).index(
+                (240900, 8041, 7983, 0)
+                if profile == "MID1"
+                else (240900, 8689, 8689, 0)
+            )
+            print(profile, measure(*(replay(profile, m) for m in MODES), baseline))
+    else:
+        run(sys.argv[2], sys.argv[3])

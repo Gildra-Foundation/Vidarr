@@ -1,6 +1,7 @@
 """Full MID2 gear. Only the two weapon enchants and weapon order vary."""
 
 import csv
+import amethyst
 import json
 from itertools import product
 from pathlib import Path
@@ -91,8 +92,9 @@ def options(i):
     return args + [k + "=" + v for k, v in zip(SLOTS[-2:], hands, strict=True)]
 
 
-def sample(i, n, seed):
+def sample(i, n, seed, *, gem=240900):
     args = options(i)
+    args = [amethyst.replace(s, gem) for s in args]
     d = reference(
         (150, 0),
         extra=args,

@@ -1,6 +1,7 @@
 """Screen weapon order and enchant ranks offline. Verify finalists with SimC."""
 
 import csv
+import amethyst
 from itertools import product
 import json
 from pathlib import Path
@@ -118,7 +119,7 @@ def predict(keys, trials=1600, seed=7700783, full=False):
     return scores
 
 
-def sample(i, n, seed, full=False):
+def sample(i, n, seed, full=False, *, gem=240900):
     args = args_for(("raid_random", *ROWS[i]))
     if full:
         args.extend(
@@ -126,6 +127,7 @@ def sample(i, n, seed, full=False):
             for s in PROFILE.read_text().splitlines()
             if s.startswith(("trinket1=", "trinket2="))
         )
+    args = [amethyst.replace(s, gem) for s in args]
     d = reference(
         (150, 0),
         extra=args,
