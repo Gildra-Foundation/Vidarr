@@ -1,5 +1,4 @@
-//! Whole-tick DOT_EXTEND effects. Other refresh rules and partial ticks
-//! need separate policies. An actor owns one instance per target and spell.
+//! Per-target periodic timers for extended, rolling and pandemic effects.
 use super::{Error, Ms};
 
 #[derive(Debug, Clone)]
@@ -180,4 +179,120 @@ fn live_bladestorm_haste_changes_preserve_deadline() {
     }
     assert_eq!(slow.next_tick(), None);
     assert_eq!(slow.set_interval(0), Err(Error::Duration));
+}
+
+/// Rolling effects distribute unspent tick weight across the next tick and
+/// a fresh duration. Pandemic refreshes carry time, including partial ticks.
+#[derive(Clone, Copy, Debug)]
+pub enum Refresh {
+    Rolling,
+    Pandemic,
+}
+
+#[derive(Clone, Debug)]
+pub struct RefreshedTicks {
+    policy: Refresh,
+    interval: Ms,
+    duration: Ms,
+    full: Option<Ms>,
+    end: Ms,
+    weight: f64,
+}
+impl RefreshedTicks {
+    pub fn new(policy: Refresh, interval: Ms, duration: Ms) -> Result<Self, Error> {
+        if interval == 0 || duration == 0 || duration % interval != 0 {
+            return Err(Error::Duration);
+        }
+        Ok(Self {
+            policy,
+            interval,
+            duration,
+            full: None,
+            end: 0,
+            weight: 1.,
+        })
+    }
+    pub fn next_tick(&self) -> Option<Ms> {
+        self.full.map(|t| t.min(self.end))
+    }
+    pub fn apply(&mut self, now: Ms) -> Result<(), Error> {
+        if self.next_tick().is_some_and(|t| t <= now) {
+            return Err(Error::NonAdvancing);
+        }
+        let mut end = now.checked_add(self.duration).ok_or(Error::Duration)?;
+        if let Some(full) = self.full {
+            match self.policy {
+                Refresh::Rolling => {
+                    end = full.checked_add(self.duration).ok_or(Error::Duration)?;
+                    let left = 1 + (self.end - full) / self.interval;
+                    let count = self.duration / self.interval;
+                    self.weight = (left as f64 * self.weight + count as f64) / (count as f64 + 1.);
+                }
+                Refresh::Pandemic => {
+                    let cap = self.duration / 10 * 3 + self.duration % 10 * 3 / 10;
+                    end = end
+                        .checked_add((self.end - now).min(cap))
+                        .ok_or(Error::Duration)?;
+                }
+            }
+        } else {
+            self.full = Some(now + self.interval);
+            self.weight = 1.;
+        }
+        self.end = end;
+        Ok(())
+    }
+    pub fn consume(&mut self, now: Ms) -> Result<Option<f64>, Error> {
+        let Some(t) = self.next_tick() else {
+            return Ok(None);
+        };
+        if t < now {
+            return Err(Error::NonAdvancing);
+        }
+        if t > now {
+            return Ok(None);
+        }
+        let full = self.full.unwrap();
+        self.full = if now == self.end {
+            None
+        } else {
+            Some(now.checked_add(self.interval).ok_or(Error::Duration)?)
+        };
+        Ok(Some(
+            self.weight * ((self.interval - (full - now)) as f64 / self.interval as f64),
+        ))
+    }
+}
+
+#[test]
+fn rolling_preserves_remaining_damage() {
+    let mut dot = RefreshedTicks::new(Refresh::Rolling, 1000, 6000).unwrap();
+    dot.apply(0).unwrap();
+    for t in [1000, 2000] {
+        assert_eq!(dot.consume(t), Ok(Some(1.)))
+    }
+    dot.apply(2134).unwrap();
+    for i in 3..=9 {
+        assert_eq!(dot.consume(i * 1000), Ok(Some(10. / 7.)))
+    }
+    assert_eq!(dot.next_tick(), None);
+    dot.apply(9500).unwrap();
+    assert_eq!(dot.consume(10500), Ok(Some(1.)));
+}
+#[test]
+fn pandemic_refresh_during_final_partial_interval() {
+    let mut dot = RefreshedTicks::new(Refresh::Pandemic, 2000, 6000).unwrap();
+    dot.apply(0).unwrap();
+    dot.apply(1000).unwrap();
+    assert_eq!(dot.apply(2000), Err(Error::NonAdvancing));
+    for t in [2000, 4000, 6000, 8000] {
+        assert_eq!(dot.consume(t), Ok(Some(1.)))
+    }
+    assert_eq!(dot.next_tick(), Some(8800));
+    dot.apply(8200).unwrap();
+    for t in [10000, 12000, 14000] {
+        assert_eq!(dot.consume(t), Ok(Some(1.)))
+    }
+    assert_eq!(dot.consume(14800), Ok(Some(0.4)));
+    assert_eq!(dot.next_tick(), None);
 }
