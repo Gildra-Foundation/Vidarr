@@ -12,16 +12,18 @@ from source import REVISION
 
 N = 16000
 SEED = 368000000
-CASES = [(spec, h) for spec in (63, 258) for h in (0, 800, 1561, 2000)]
+SPELLS = {
+    63: ("mage", "fire", "fireball", 133),
+    258: ("priest", "shadow", "mind_blast", 8092),
+    265: ("warlock", "affliction", "shadow_bolt", 686),
+    266: ("warlock", "demonology", "shadow_bolt", 686),
+}
+CASES = [(spec, h) for spec in SPELLS for h in (0, 800, 1561, 2000)]
 
 
 def measure(sim, i):
     spec, h = CASES[i]
-    cls, tree, action, spell = (
-        ("mage", "fire", "fireball", 133)
-        if spec == 63
-        else ("priest", "shadow", "mind_blast", 8092)
-    )
+    cls, tree, action, spell = SPELLS[spec]
     args = [
         sim,
         cls + "=Probe",
