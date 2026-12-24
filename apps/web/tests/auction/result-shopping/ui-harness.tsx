@@ -7,7 +7,7 @@ import type { AuctionGearAssemblyResult } from "@/lib/wow/auctionGearTypes";
 /** Private fixture page; never mounted by the public application. */
 export function ResultShoppingPanels({ locale, initialRevision = 0, mode }: { locale: "en" | "ru"; initialRevision?: number; mode?: string; tooltip?: boolean; weapon?: boolean; controls?: boolean }) {
   const [revision, setRevision] = useState(initialRevision), [quote, setQuote] = useState(0);
-  const comparison = (gain: number) => { if (mode === "partial-negative") gain = -20; if (mode === "close-no-upgrade") gain = 1; return ({ baselineDps: 1000, candidateDps: 1000 + gain, deltaDps: gain, deltaPercent: gain / 10, uncertainty: { significant: mode !== "insignificant" && mode !== "partial-negative" && mode !== "close-no-upgrade", marginDps: 5, marginPercent: 0.5 } }); };
+  const comparison = (gain: number) => { if (mode === "partial-negative") gain = -20; if (mode === "close-no-upgrade") gain = 1; return ({ ...(mode === "model-warning" ? {simcModelWarningV1:true as const} : {}), baselineDps: 1000, candidateDps: 1000 + gain, deltaDps: gain, deltaPercent: gain / 10, uncertainty: { significant: mode !== "insignificant" && mode !== "partial-negative" && mode !== "close-no-upgrade", marginDps: 5, marginPercent: 0.5 } }); };
   const purchase = { auctionId: 7001, itemId: 7001, name: "Synthetic Exact Helm", slotType: "HEAD", variantKey: "synthetic-exact-variant", itemLevel: 100, lotCostCopper: 1000000 + quote, quantity: 1 };
   const assembly = { kind: "assembly", searchId: "synthetic-result-search", budgetCopper: 10000000, spentCopper: purchase.lotCostCopper, remainingCopper: 9000000,
     purchases: [purchase], removedSlots: [], comparison: comparison(20), bestConfirmed: null, exhaustiveComplete: mode !== "partial-negative", dataComplete: mode !== "incomplete-data", objective: "value", selectedSlots: ["HEAD"],
@@ -61,6 +61,8 @@ export function ResultShoppingPanels({ locale, initialRevision = 0, mode }: { lo
     Object.assign(assembly, { enhancementMode: "equipment", enhancementOptimization: undefined, bestConfirmed: value,
       bestValueConfirmed: value, bestDpsConfirmed: mode === "same-winner" ? value : confirmed(stronger, 60) });
   }
+  // Both warning fixtures model the same server-ranked two-row response.
+  if (mode === "model-warning" || mode === "model-clean") assembly.displayRanks = [1, 1, 1, 1];
   return <><aside><button onClick={() => setRevision(value => value + 1)}>Private snapshot change</button><button onClick={() => setQuote(value => value + 10000)}>Private quote change</button></aside>
     <div data-character-sections><AuctionGearOptimizer characterSlug="eu--synthetic-result--synthetic" snapshotKey={`synthetic:${revision}`} specializationSlug="fury-warrior" localePrefix={locale === "ru" ? "/ru" : ""} />
       <section data-private-result><AuctionGearResult key={revision} characterSlug="eu--synthetic-result--synthetic" snapshotKey={`synthetic:${revision}`} assembly={assembly} locale={locale} stale={mode === "stale"} selectionLocked={false} onExcludeLot={() => {}} /></section></div>

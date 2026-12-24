@@ -251,3 +251,14 @@ test("a repriced basket over budget loses its purchase heading", async ({page},i
   await expect(list.locator("[data-shopping-budget=over]")).toBeVisible();
   await expect(list.locator("h4")).toHaveText(/Selected loadout contents|Состав выбранного комплекта/);
 });
+
+test("model limitations are separate from the statistical DPS margin", async ({ page }, info) => {
+  await open(page, info, "model-warning");
+  const result = page.locator("[data-auction-assembly-result]");
+  await expect(result.locator("[data-auction-model-warning]")).toContainText(
+    lang(info) === "ru" ? "разброс между боями" : "variation between fights");
+  await expect(result.locator("[data-auction-primary-title]")).not.toContainText(/Рекомендуемый|Recommended/);
+  await expect(result.locator("[data-auction-primary-dps]")).toContainText("±");
+  await open(page, info, "model-clean");
+  await expect(result.locator("[data-auction-model-warning]")).toHaveCount(0);
+});

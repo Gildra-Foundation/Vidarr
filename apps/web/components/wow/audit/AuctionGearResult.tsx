@@ -18,6 +18,10 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
   const t = (r: string, e: string) => ru ? r : e;
   const { numeric, signed } = auctionFormats[locale];
   const money = (value: number | null) => value === null ? t("Неизвестна", "Unknown") : formatGold(value, locale);
+  const modelNotice = <p role="status" className={tools.status} data-auction-model-warning>
+    {t("SimC отметил ограничения модели в этом расчёте. Указанная погрешность DPS учитывает только разброс между боями.",
+       "SimC flagged model limitations in this calculation. The DPS margin covers only variation between fights.")}
+  </p>;
   const candidates = useMemo(() => auctionGearResults(assembly), [assembly]);
   const recommended = recommendedAuctionGearResult(candidates, assembly.objective ?? "dps");
   const comparison = useMemo(() => auctionGearLoadoutComparison(candidates), [candidates]);
@@ -41,6 +45,7 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
               "No verified DPS gain among the options checked. Keep your current loadout.");
     return <>
       <p role="status" className={tools.status}>{notice}</p>
+      {assembly.comparison?.simcModelWarningV1 || tied.some(row => row.comparison.simcModelWarningV1) ? modelNotice : null}
       {tied.length ? <section className={styles.loadoutComparison} data-auction-tied-upgrades>
         <p className={styles.note}>{t("По возрастанию цены на момент проверки. Базовый DPS", "Sorted by price at verification. Equipped DPS")} {numeric.format(tied[0].comparison.baselineDps)}</p>
         {tied.map(({configuration,comparison,purchases,removedSlots,enhancementNames}) =>
@@ -86,8 +91,9 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
   const limitedEnhancements = !exhaustiveEnhancements && assembly.enhancementMode === "enhanced" && stage?.searchLimited;
   return <div className={styles.result} data-auction-assembly-result data-exhaustive={complete} data-price-state={stale ? "stale" : "calculated"} data-selected-result={selected.key}>
     <h4 ref={summary} tabIndex={-1} className={tools.subtitle} data-auction-primary-title>{selected.significant
-      ? selected.key === recommended?.key ? t("Рекомендуемый комплект", "Recommended loadout") : t("Выбранный комплект", "Selected loadout")
+      ? selected.key === recommended?.key && !selected.comparison.simcModelWarningV1 ? t("Рекомендуемый комплект", "Recommended loadout") : t("Выбранный комплект", "Selected loadout")
       : t("Подтверждённого улучшения нет", "No confirmed upgrade")}</h4>
+    {selected.comparison.simcModelWarningV1 ? modelNotice : null}
     {stale ? <p role="status" className={styles.staleResult}>{t("Цены устарели. Обновите комплект перед покупкой.", "Prices are out of date. Refresh the loadout before buying.")}</p> : null}
     <dl className={styles.decisionMetrics}>
       <div data-auction-primary-cost><dt>{selected.totalCopper !== null ? t("Стоимость комплекта", "Loadout cost") : t("Стоимость вещей", "Equipment cost")}</dt>
