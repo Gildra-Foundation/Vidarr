@@ -17,7 +17,7 @@ for(const name of names){
   const screened=await screenMixed(input,12);
   const {finalists,pages}=screened;
   const started=performance.now();
-  const result=await confirmMixed(input,screened,async(i,n,signal)=>{
+  const {stage,...result}=await confirmMixed(input,screened,async(i,n,signal)=>{
     const {stdout}=await execute('python3',['-m','retail_search.mixed_score',binary,profiles,name,String(i),String(n)],{cwd:root,signal});
     return JSON.parse(stdout);
   });

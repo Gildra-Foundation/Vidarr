@@ -3,7 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { auctionGearAssemblyGoalComplete } from "@/lib/wow/auctionGearEnhancementMode";
 import type { AuctionGearAssemblyResult } from "@/lib/wow/auctionGearTypes";
-import { auctionGearResults, recommendedAuctionGearResult, auctionGearLoadoutComparison, type AuctionGearResult as Result } from "@/lib/wow/auctionGearResult";
+import { marketComparisonRows, auctionGearResults, recommendedAuctionGearResult, auctionGearLoadoutComparison, type AuctionGearResult as Result } from "@/lib/wow/auctionGearResult";
+import { upgradeSlotName } from "./characterUpgradesCopy";
 import { AuctionShoppingList } from "./AuctionShoppingList";
 import { auctionFormats, formatGold, formatGoldRate } from "./auctionFormat";
 import styles from "./auctionGearOptimizer.module.css";
@@ -26,18 +27,40 @@ export function AuctionGearResult({ characterSlug, snapshotKey, assembly, locale
   if (!selected) {
     if (!assembly.marketFinalized) return null;
     const reasons = assembly.enhancementOptimization?.reasons;
+    const tied = marketComparisonRows(assembly, stale);
+    if (reasons?.includes("purchase_quote_changed")) return <p role="status" className={tools.status}>
+      {t("Цена или наличие изменились. Обновите подбор.", "Prices or availability changed. Refresh the search.")}
+    </p>;
     const notice = reasons?.includes("purchase_unresolved")
       ? t("Несколько комплектов повышают DPS. Повторный расчёт не выявил явного победителя.",
           "Several loadouts improve DPS. A second simulation found no clear winner.")
       : reasons?.includes("equipped_unresolved")
         ? t("Разница с текущим комплектом в пределах погрешности. Покупка пока не рекомендуется.",
             "The difference from your current gear is within the margin of error. No purchase is recommended yet.")
-        : reasons?.includes("purchase_quote_changed")
-          ? t("Цена или наличие изменились. Запустите подбор заново.",
-              "Prices or availability changed. Run a new search.")
-          : t("Среди проверенных вариантов нет подтверждённого прироста DPS. Оставьте текущий комплект.",
+        : t("Среди проверенных вариантов нет подтверждённого прироста DPS. Оставьте текущий комплект.",
               "No verified DPS gain among the options checked. Keep your current loadout.");
-    return <p role="status" className={tools.status}>{notice}</p>;
+    return <>
+      <p role="status" className={tools.status}>{notice}</p>
+      {tied.length ? <section className={styles.loadoutComparison} data-auction-tied-upgrades>
+        <p className={styles.note}>{t("По возрастанию цены на момент проверки. Базовый DPS", "Sorted by price at verification. Equipped DPS")} {numeric.format(tied[0].comparison.baselineDps)}</p>
+        {tied.map(({configuration,comparison,purchases,removedSlots,enhancementNames}) =>
+          <article className={styles.comparisonOption} key={configuration.key}>
+            <h4 className={styles.comparisonTitle}>{money(configuration.totalCopper)} · {numeric.format(comparison.candidateDps)} DPS</h4>
+            <p className={styles.note}>{signed.format(comparison.deltaPercent)}% ± {numeric.format(comparison.uncertainty.marginPercent)} {t("п.п.", "pp")}</p>
+            <dl className={styles.comparisonMetrics}>
+              {configuration.slots.map(slot => {
+                const purchase = purchases.find(p=>p.slotType===slot.slotType);
+                if (!purchase && !configuration.ownedChanges?.some(c=>c.slotType===slot.slotType)) return null;
+                const details = [purchase ? purchase.name+" · "+purchase.itemLevel+" · #"+purchase.auctionId : t("Своя вещь","Equipped item"),
+                  ...slot.gemIds.filter(Boolean).map(id=>enhancementNames?.gems[id] ?? t("Камень ","Gem ")+id),
+                  ...(slot.enchantId ? [enhancementNames?.enchants[slot.enchantId] ?? t("Чары ","Enchant ")+slot.enchantId] : [])];
+                return <div key={slot.slotType}><dt>{upgradeSlotName(slot.slotType,ru)}</dt><dd>{details.join(" · ")}</dd></div>;
+              })}
+            </dl>
+            {removedSlots?.includes("OFF_HAND") ? <p className={styles.note}>{t("Оружие из левой руки снимается.", "The off-hand weapon is removed.")}</p> : null}
+          </article>)}
+      </section> : null}
+    </>;
   }
   const label = (result: Result) => result.kind === "items" || result.enhancement?.configuration.consumables.length === 0 ? t("Только вещи", "Equipment only") : result.fullyEnhanced
     ? t("С камнями и чарами", "With gems and enchants") : t("Неполный комплект улучшений", "Partial enhancements");

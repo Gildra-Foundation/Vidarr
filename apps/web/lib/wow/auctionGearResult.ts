@@ -191,3 +191,20 @@ export function marketTraversalProgress(assembly?: AuctionGearAssemblyResult | n
   if (!total || processed > total) return;
   return {total,processed,remaining:total-processed};
 }
+
+/** Comparison only. Never feed an unresolved tie to recommendedAuctionGearResult. */
+export function marketComparisonRows(assembly: AuctionGearAssemblyResult, stale: boolean) {
+  const stage = assembly.enhancementOptimization;
+  const rows = stage?.comparablePurchases;
+  if (stale || !assembly.marketFinalized || !assembly.discoveryComplete || !stage ||
+      stage.recommendations.length || !stage.reasons.includes("purchase_unresolved") ||
+      stage.reasons.includes("purchase_quote_changed") || stage.reasons.includes("equipped_unresolved") ||
+      !rows || rows.length < 2 || rows.length > 5) return [];
+  const verified = rows.every(({configuration:c,simulation,comparison}) =>
+    c.status === "priced" && c.totalCopper !== null && Number.isSafeInteger(c.totalCopper) &&
+    c.totalCopper >= c.itemsCopper && c.totalCopper <= assembly.budgetCopper &&
+    simulation.iterations === 2000 && simulation.engine === rows[0].simulation.engine &&
+    comparison.baselineDps === rows[0].comparison.baselineDps && comparison.candidateDps === simulation.dps &&
+    comparison.deltaDps > 0 && comparison.uncertainty.significant);
+  return verified ? rows : [];
+}

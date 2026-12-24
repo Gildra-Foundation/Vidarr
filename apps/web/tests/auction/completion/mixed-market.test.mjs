@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {hash} from 'node:crypto';
+import {auctionGearResults,marketComparisonRows} from '../../../lib/wow/auctionGearResult.ts';
 import {mixedInput,screenMixed,confirmMixed} from '../../../scripts/mixed-market.mjs';
 
 const read=name=>readFileSync(new URL('../../../../../standalone/retail-formulas/tests/mixed_'+name+'.json',import.meta.url));
@@ -23,6 +24,22 @@ for(const spec of ['fury','arms','frost']) test('mixed market from auction lots 
   assert.deepEqual(result.purchases,report.purchases);
   assert.deepEqual(result.purchases,[]);
   assert.ok(result.alternatives.includes(best));
+  const assembly={marketFinalized:true,discoveryComplete:true,budgetCopper:market.budgetCopper,
+    enhancementOptimization:result.stage};
+  assert.deepEqual(auctionGearResults(assembly),[]);
+  assert.equal(marketComparisonRows(assembly,false).length,result.alternatives.length);
+  assert.deepEqual(marketComparisonRows(assembly,true),[]);
+  for(const change of [
+    a=>{a.discoveryComplete=false;},
+    a=>{a.budgetCopper=1;},
+    a=>a.enhancementOptimization.reasons.push('purchase_quote_changed'),
+    a=>{a.enhancementOptimization.comparablePurchases[0].simulation.iterations=750;},
+    a=>{a.enhancementOptimization.comparablePurchases[0].comparison.uncertainty.significant=false;},
+  ]){
+    const altered=structuredClone(assembly);
+    change(altered);
+    assert.deepEqual(marketComparisonRows(altered,false),[]);
+  }
   const costs=result.alternatives.map(i=>data.rows[i].cost);
   assert.deepEqual(costs,costs.slice().sort((a,b)=>a-b));
   console.log({spec,alternatives:result.alternatives,costs});

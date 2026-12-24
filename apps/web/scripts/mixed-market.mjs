@@ -121,5 +121,5 @@ export async function confirmMixed(input,screened,evaluate){
   const alternatives=(stage.comparablePurchases??[]).map(index);
   runs.sort((a,b)=>a.n-b.n||a.i-b.i);
   const reasons=stage.reasons.filter(r=>r.endsWith('_unresolved'))??[];
-  return {runs,purchases,reasons,alternatives};
+  return {runs,purchases,reasons,alternatives,stage};
 }
