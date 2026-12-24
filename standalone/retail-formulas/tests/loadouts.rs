@@ -256,6 +256,32 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let chosen = trees(&build);
     assert_eq!(chosen, trees(&decode_simc(254, class).unwrap()));
     assert!(chosen.keys().all(|entry| !gaps.unsupported.contains(entry)));
+    let hero = include_str!("marks_hero.csv")
+        .lines()
+        .find(|line| line.starts_with("hero_seven,"))
+        .unwrap()
+        .split(',')
+        .nth(2)
+        .unwrap();
+    let hero_build = decode_simc(254, hero).unwrap();
+    assert_eq!(chosen, trees(&hero_build));
+    let pending = build
+        .active
+        .iter()
+        .filter(|x| {
+            x.talent().tree == 3
+                && !hero_build
+                    .active
+                    .iter()
+                    .any(|a| a.talent().entry == x.talent().entry && a.rank() == x.rank())
+        })
+        .map(|x| x.talent().entry)
+        .collect::<BTreeSet<_>>();
+    assert_eq!(
+        pending,
+        BTreeSet::from([117555, 117570, 117575, 117578, 136063, 136065])
+    );
+    assert_eq!(pending, gaps.unsupported.iter().copied().collect());
     assert!(Sentinel::decode(both).is_ok());
     assert!(Sentinel::decode(code).is_err());
     for line in include_str!("explosive_trace.txt")

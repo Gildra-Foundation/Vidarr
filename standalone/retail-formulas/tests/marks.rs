@@ -766,7 +766,19 @@ fn shared_trajectories_preserve_single_candidate_results() {
             .unwrap(),
     )
     .unwrap();
+    let hero = Sentinel::decode(
+        include_str!("marks_hero.csv")
+            .lines()
+            .find(|row| row.starts_with("hero_seven,"))
+            .unwrap()
+            .split(',')
+            .nth(2)
+            .unwrap(),
+    )
+    .unwrap();
     let inputs = [
+        (hero, 40., 930., 420),
+        (hero, 40., 930., 260),
         (class, 40., 930., 420),
         (class, 40., 930., 260),
         (master, 40., 930., 420),

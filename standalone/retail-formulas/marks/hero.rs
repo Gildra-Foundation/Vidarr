@@ -86,3 +86,20 @@ impl Hero {
         Ok(f)
     }
 }
+
+#[test]
+fn live_sentinel_hero_adjustments() {
+    let mut entries = vec![
+        (117562, 1),
+        (117567, 1),
+        (117568, 1),
+        (117587, 1),
+        (136521, 1),
+        (136065, 1),
+    ];
+    let f = Hero::take(&mut entries).effects().unwrap();
+    assert_eq!(entries, [(136065, 1)]);
+    assert_eq!((f.focus, f.gain, f.steady), (25., 5., 1.20));
+    assert_eq!((f.lunar, f.talons), (0.10, 0.15));
+    assert_eq!((f.arcane, f.kill, f.duration), (0.10, 0.10, 2000));
+}
