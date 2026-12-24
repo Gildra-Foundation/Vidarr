@@ -1,6 +1,7 @@
 //! Controlled APLs in tests/controlled.simc and tests/probe.simc.
 //! Takes already converted stats. Only the probe talents and action list are supported.
 use super::{Fury, Strike, StrikePlan};
+use crate::critical::CriticalDamage;
 use retail_combat::{Actor, Error, Event, Kind, Ms, Output, Sink, Window};
 
 /// Fully converted combat stats. Haste, crit and versatility are fractions.
@@ -10,16 +11,18 @@ pub struct CombatStats {
     pub off_ap: f64,
     pub mastery_points: f64,
     pub crit: f64,
+    pub critical: CriticalDamage,
     pub haste: f64,
     pub versatility: f64,
     pub armor_reduction: f64,
 }
-/// Only races without additional offensive effects in the unbuffed
+/// Supported racial passives for the unbuffed
 /// stationary probe. Food and racial actives are outside this control.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ProbeRace {
     Human,
     Pandaren,
+    Dwarf,
 }
 impl ProbeRace {
     pub fn from_profile(text: &str) -> Result<Self, crate::Error> {
@@ -36,6 +39,7 @@ impl ProbeRace {
         }
         match field("race=")? {
             "human" => Ok(Self::Human),
+            "dwarf" => Ok(Self::Dwarf),
             "pandaren" => Ok(Self::Pandaren),
             _ => Err(crate::Error::Entry),
         }
@@ -57,6 +61,7 @@ impl ProbeRace {
         }
         let id = match self {
             Self::Human => 1,
+            Self::Dwarf => 3,
             Self::Pandaren => 24,
         };
         let ap = f64::from(crate::ratings::Attributes::base(72, id)?.strength) + strength;
@@ -83,7 +88,12 @@ impl CombatStats {
         let r = crate::ratings::Ratings::secondary(raw);
         let b = match race {
             ProbeRace::Human => r.human()?,
-            ProbeRace::Pandaren => r.convert([1.; 4])?,
+            ProbeRace::Pandaren | ProbeRace::Dwarf => r.convert([1.; 4])?,
+        };
+        self.critical = if race == ProbeRace::Dwarf {
+            CriticalDamage::mountain()
+        } else {
+            CriticalDamage::default()
         };
         self.crit = 0.05 + b.crit;
         self.haste = b.haste;
@@ -97,6 +107,7 @@ impl CombatStats {
             main_ap: 1427.,
             off_ap: 1427.,
             mastery_points: 8.,
+            critical: CriticalDamage::default(),
             crit: 0.05 + 133. / 4600.,
             haste: 33. / 4400.,
             versatility: 0.,
@@ -112,6 +123,7 @@ fn duration(id: u32) -> Ms {
 }
 
 struct Bleed {
+    critical: CriticalDamage,
     tick: [f64; 2],
     ticks: retail_combat::periodic::ExtendedTicks,
 }
@@ -144,6 +156,7 @@ impl Bleed {
         let tick = amount * aura * (1. + stats.versatility);
         let interval = (bleed.effect.period * 1000.) as Ms;
         Ok(Self {
+            critical: stats.critical,
             tick: [tick, tick * (1. + m)],
             ticks: retail_combat::periodic::ExtendedTicks::new(interval, duration(id))
                 .map_err(|_| crate::Error::Entry)?,
@@ -152,7 +165,7 @@ impl Bleed {
 
     fn amount(&self, enraged: f64, crit: f64) -> f64 {
         let [base, active] = self.tick;
-        (base + (active - base) * enraged) * (1. + crit)
+        (base + (active - base) * enraged) * self.critical.expected(crit)
     }
 }
 
@@ -181,6 +194,7 @@ pub struct Plan {
     rb_capacity: u16,
     gcd: Ms,
     enrage: Ms,
+    critical: CriticalDamage,
     direct_factor: f64,
     crit: f64,
     proc_chance: f64,
@@ -245,11 +259,12 @@ impl Plan {
             rb_cd: hasted(rb.charges.unwrap().recharge_ms),
             gcd: hasted(bt.gcd_ms.unwrap()).max(750),
             enrage: duration(184362),
+            critical: stats.critical,
             crit: stats.crit,
             direct_factor: (1. - stats.armor_reduction) * (1. + stats.versatility),
             fresh_meat: false,
             proc_chance: build.trigger_chance(Strike::Bloodthirst, false).unwrap(),
-            crit_bonus,
+            crit_bonus: crit_bonus * stats.critical.bonus(),
             rb_crit: stats.crit,
             bt_crit: (stats.crit + build.raw(112292, 1) / 100.).min(1.),
             extension: (build.extension_seconds(true, false) * 1000.) as Ms,

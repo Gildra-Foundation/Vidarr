@@ -28,7 +28,7 @@ impl BladeCast {
             hero,
             clock,
             enemies: BTreeMap::new(),
-            factor: 1. + stats.crit,
+            factor: stats.critical.expected(stats.crit),
             rage: 0.,
         })
     }

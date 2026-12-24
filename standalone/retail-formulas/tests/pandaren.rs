@@ -9,7 +9,7 @@ const MID1: &str = include_str!("../../fury-poc/inputs/MID1.simc");
 fn profile_stats_reject_unsupported_races_levels_and_duplicates() {
     for text in [
         MID1.replace("level=90", "level=81"),
-        MID1.replace("race=pandaren", "race=dwarf"),
+        MID1.replace("race=pandaren", "race=orc"),
         MID1.replace("spec=fury", "spec=arms"),
         format!("{MID1}\nrace=human"),
     ] {

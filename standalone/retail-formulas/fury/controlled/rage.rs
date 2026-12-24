@@ -920,7 +920,7 @@ impl Actor for Fighter<'_> {
                         h.damage
                             * scale.swings[i]
                             * factor
-                            * (1. + crit)
+                            * p.common.critical.expected(crit)
                             * (1. + active * p.mastery),
                     )?;
                     let bonus = if now < self.rotation.reck_until {
@@ -943,7 +943,9 @@ impl Actor for Fighter<'_> {
                             emit(
                                 253797,
                                 glove.damage
-                                    * (1. + (p.common.crit + self.rotation.jade_crit(now)).min(1.)),
+                                    * p.common.critical.expected(
+                                        (p.common.crit + self.rotation.jade_crit(now)).min(1.),
+                                    ),
                             )?;
                         }
                     }
@@ -1007,7 +1009,8 @@ impl Actor for Fighter<'_> {
                     }
                     background(
                         445579,
-                        base * (1. + p.common.crit) * (1. + active * p.mastery),
+                        base * p.common.critical.expected(p.common.crit)
+                            * (1. + active * p.mastery),
                     )?;
                 }
             }
@@ -1032,7 +1035,7 @@ impl Actor for Fighter<'_> {
             } else {
                 0.
             };
-            (1. + (p.common.crit + bonus).min(1.)) * (1. + active * p.mastery)
+            p.common.critical.expected((p.common.crit + bonus).min(1.)) * (1. + active * p.mastery)
         };
         // Finish a due pulse before deciding which actions are locked.
         let empowered = now < self.rotation.reck_until;
@@ -1242,7 +1245,10 @@ impl Actor for Fighter<'_> {
                 self.gain(plan.gain * if empowered { p.swing_bonus } else { 1. });
                 // SimC triggers Enrage then executes all children synchronously.
                 for part in &plan.hits {
-                    emit(part.id, part.base * (1. + crit) * (1. + p.mastery))?;
+                    emit(
+                        part.id,
+                        part.base * p.common.critical.expected(crit) * (1. + p.mastery),
+                    )?;
                 }
             }
         }
@@ -1253,8 +1259,10 @@ impl Actor for Fighter<'_> {
                 let spent = self.execute.cast(exec, clock, now, &mut self.rage);
                 p.spend_rage(&mut self.rotation, now, spent);
                 self.gain(exec.gain * if empowered { p.swing_bonus } else { 1. });
-                let (expected, execution_bonus) =
-                    p.slayer.as_ref().map_or((1. + crit, 1.), |plan| {
+                let (expected, execution_bonus) = p
+                    .slayer
+                    .as_ref()
+                    .map_or((p.common.critical.expected(crit), 1.), |plan| {
                         self.slayer.execute_factors(plan, crit)
                     });
                 for hand in &exec.hands {
@@ -1389,8 +1397,9 @@ impl Actor for Fighter<'_> {
                 self.hack_ready = now + b.hack_icd;
                 self.hack_until = now + b.hack_duration;
             }
-            let factor =
-                (1. + crit) * (1. + p.mastery * self.rotation.enraged(now)) * target_factor;
+            let factor = p.common.critical.expected(crit)
+                * (1. + p.mastery * self.rotation.enraged(now))
+                * target_factor;
             if i == 3 {
                 if let Some(f) = &mut self.speed.frenzy {
                     f.schedule(now + self.rng.delay(30, 5, 1, 100))?;
@@ -1432,6 +1441,7 @@ impl Actor for Fighter<'_> {
                 * p.dual
                 * (1.
                     + crit
+                        * p.common.critical.bonus()
                         * if i >= p.parts.len() {
                             p.ww_critical
                         } else {

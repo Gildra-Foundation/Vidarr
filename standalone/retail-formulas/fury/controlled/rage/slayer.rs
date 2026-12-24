@@ -13,6 +13,7 @@ pub(super) struct Plan {
     executioner: StackRule,
     execution_bonus: f64,
     crit_chance: f64,
+    critical: crate::critical::CriticalDamage,
     crit_bonus: f64,
     cruel: f64,
     blades: bool,
@@ -55,6 +56,7 @@ impl Plan {
                 0.
             },
             cruel: 1. + build.raw(112248, 2) / 100.,
+            critical: stats.critical,
             crit_bonus: if mercy {
                 execution.effects[2].value / 100.
             } else {
@@ -154,7 +156,7 @@ impl State {
         let n = f64::from(self.stacks());
         let chance = (crit + n * plan.crit_chance).min(1.);
         (
-            1. + chance * (1. + n * plan.crit_bonus) * plan.cruel,
+            1. + chance * plan.critical.bonus() * (1. + n * plan.crit_bonus) * plan.cruel,
             1. + n * plan.execution_bonus,
         )
     }

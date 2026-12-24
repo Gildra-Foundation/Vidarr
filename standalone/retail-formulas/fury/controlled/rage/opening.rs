@@ -98,7 +98,7 @@ impl Charge {
             return Err(Error::Entry);
         }
         Ok(Self {
-            damage: base * direct * (1. + stats.crit),
+            damage: base * direct * stats.critical.expected(stats.crit),
             rage: energy.value / energy.divisor,
         })
     }
