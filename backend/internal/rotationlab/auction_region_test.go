@@ -251,12 +251,15 @@ func emptyNeckInput(t *testing.T, fixture eversongInput, actor SimulationInput) 
 	return empty
 }
 
-func TestRegionConfirmation(t *testing.T) {
+func TestRegionConfirmation(t *testing.T) { confirmRegionalScores(t, "region") }
+func TestNeckConfirmation(t *testing.T)   { confirmRegionalScores(t, "neck") }
+
+func confirmRegionalScores(t *testing.T, name string) {
 	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_REGION_REPLAY")
 	if binary == "" || dir == "" {
 		t.Skip("requires prepared regional finalists and native SimC")
 	}
-	fixture, actor := readEversongInput(t, dir, "region")
+	fixture, actor := readEversongInput(t, dir, name)
 	engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 5)}
 	raw, err := os.ReadFile(filepath.Join(dir, "finalists.json"))
 	if err != nil {
@@ -314,7 +317,7 @@ func TestRegionConfirmation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err = os.WriteFile(filepath.Join(dir, "region.confirm.json"), data, 0600); err != nil {
+	if err = os.WriteFile(filepath.Join(dir, name+".confirm.json"), data, 0600); err != nil {
 		t.Fatal(err)
 	}
 }
