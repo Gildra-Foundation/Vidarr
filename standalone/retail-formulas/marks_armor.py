@@ -14,6 +14,7 @@ REFERENCE = Path("tests/marks_mid2_armor_reference.json")
 SEED = 335000000
 SEEDS = {"reference": 337000000, "model": 338000000}
 OUTPUT = Path("tests/marks_mid2_armor_search.json")
+DIRECT = Path("tests/marks_mid2_armor_direct.json")
 RINGS = list(combinations_with_replacement([7967, 7966, 0], 2))
 GRID = [(k, pair) for pair in RINGS for k in range(len(w.BOWS))]
 
@@ -189,9 +190,13 @@ def compare(actual, reference):
     return result
 
 
-def hybrid(sim, cache):
+def hybrid(sim, cache, reference=None):
     data = dict(cache=cache, grid=GRID)
+    if reference is not None:
+        data["reference"] = reference
     for method, seed in SEEDS.items():
+        if method in data:
+            continue
         score = (
             (lambda keys: rust(cache, keys, z.TRIALS, seed - 1))
             if method == "model"
@@ -207,6 +212,34 @@ def hybrid(sim, cache):
             workers=4,
         )
     OUTPUT.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+
+def reuse_check(data, direct):
+    if (
+        data["grid"] != direct["grid"]
+        or data["cache"] != direct["cache"]
+        or data["reference"] != direct["reference"]
+    ):
+        raise ValueError("Incompatible reference")
+    a, b = data["model"], direct["model"]
+    if (
+        a["final"]["shortlist"] != b["final"]["shortlist"]
+        or a["scores"].keys() != b["scores"].keys()
+    ):
+        raise ValueError("Different shortlist")
+    errors = []
+    for k, row in a["scores"].items():
+        old = b["scores"][k]
+        if (row["seed"], row["n"]) != (old["seed"], old["n"]):
+            raise ValueError("Unpaired scores")
+        for field in ("dps", "se"):
+            if not 0 < old[field] < float("inf") or not 0 < row[field] < float("inf"):
+                raise ValueError("Invalid statistic")
+            errors.append(abs(row[field] / old[field] - 1))
+    if max(errors) > 1e-10:
+        raise ValueError("Ring interpolation mismatch")
+    z.audit(b["final"], z.BUDGETS, SEEDS["model"] + len(GRID))
+    return max(errors), b["screen_seconds"] / a["screen_seconds"]
 
 
 def replay(data, cache):
@@ -225,7 +258,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--sim")
     parser.add_argument("--sources", action="store_true")
+    parser.add_argument("--reuse-check", action="store_true")
     args = parser.parse_args()
+    if args.reuse_check and args.sources:
+        parser.error("Choose either --sources or --reuse-check")
     if args.sources:
         if args.sim:
             capture(args.sim)
@@ -235,5 +271,17 @@ if __name__ == "__main__":
     else:
         cache = load()
         if args.sim:
-            hybrid(args.sim, cache)
+            reference = (
+                json.loads(DIRECT.read_text())["reference"]
+                if args.reuse_check
+                else None
+            )
+            hybrid(args.sim, cache, reference)
+        if args.reuse_check:
+            print(
+                "Max relative error, screen speedup",
+                reuse_check(
+                    json.loads(OUTPUT.read_text()), json.loads(DIRECT.read_text())
+                ),
+            )
         print(replay(json.loads(OUTPUT.read_text()), cache))
