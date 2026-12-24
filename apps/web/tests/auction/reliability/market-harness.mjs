@@ -85,7 +85,7 @@ export async function harness({ entity = record(), availableReference = true, re
         const changes = JSON.parse(options.body).gearChanges ?? [];
         const dps = 1000 + changes.reduce((sum, change) => sum + change.bonusIds[0] * 10, 0);
         return Response.json({ dps, dpsMean: dps,
-          dpsError: 1, confidence: 95, iterations: 1000, engine: state.workerEngine }, { headers: { "x-gildra-engine": "simulationcraft" } });
+          dpsError: 1, confidence: 95, iterations: 100, engine: state.workerEngine }, { headers: { "x-gildra-engine": "simulationcraft" } });
       } });
   const signal = () => new AbortController().signal;
   const progress = () => {};

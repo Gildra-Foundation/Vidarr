@@ -16,7 +16,7 @@ const repository=await import('../../../lib/wow/gearCandidateRepository.ts');
 const {harness,character,offer,market}=await import('../reliability/market-harness.mjs');
 const store=await import('../../../lib/wow/auctionGearSearchStore.ts');let sequence=0;
 const persistence=await import('../../../lib/wow/auctionGearPersistence.ts');
-const start=(h,budget=900,slots=['WRIST'])=>h.runner.startAuctionGearSearchFromSnapshot({characterSlug:'synthetic',budgetCopper:budget,scenario:'single-target',locale:'en',selectedSlots:slots},character,h.state.armory,'warm-search-'+(++sequence),'synthetic',h.signal(),h.progress);
+const start=(h,budget=900,slots=['WRIST'],token='unused-synthetic')=>h.runner.startAuctionGearSearchFromSnapshot({characterSlug:'synthetic',budgetCopper:budget,scenario:'single-target',locale:'en',selectedSlots:slots},character,h.state.armory,'warm-search-'+(++sequence),token,h.signal(),h.progress);
 
 test('changed budget reuses raw catalog and DPS, but still verifies current native variants',async()=>{const h=await harness({repository});await h.start();const before={...transport},sim=h.state.simulationCalls,variants=h.state.variantCalls,markets=h.state.marketCalls;const result=await start(h);assert.equal(transport.pages,before.pages);assert.equal(transport.details,before.details);assert.equal(h.state.simulationCalls,sim);assert(h.state.variantCalls>variants);assert(h.state.marketCalls>markets);assert.equal(result.items[0].evaluation,'upgrade');});
 test('cached catalog never reuses old prices, quantities or sold auction IDs',async()=>{const h=await harness({repository});await h.start();h.state.market=market([{...offer(1,77),buyoutCopper:200,quantity:2}]);const result=await start(h);assert(result.items.length>0);assert(result.items.every(item=>item.auctionId===77&&item.lotCostCopper===200&&item.quantity===2));assert.equal(result.items[0].lotCostCopper,200);});
@@ -45,3 +45,11 @@ test('warm large-market traversal keeps only admission and one durable result sn
  }
 });
 test.after(()=>{hook.deregister();delete globalThis.__warmSearchTransport;});
+
+test("a different Battle.net token cannot reuse private DPS", async () => {
+  const h = await harness({repository});
+  await h.start();
+  const before = h.state.simulationCalls;
+  await start(h, 900, ["WRIST"], "second-synthetic");
+  assert(h.state.simulationCalls >= before + 2);
+});
