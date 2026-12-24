@@ -188,12 +188,20 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
 export async function finalizeMarket(context: AuctionGearContext, options: AuctionGearOption[],
   baseline: GearPlanSimulation, leaders: string[][], signal: AbortSignal,
   continuation?: MarketContinuation): Promise<AuctionEnhancementStageResult> {
-  const {candidates,reasons} = await screenMarket(context,options,baseline,leaders,signal,undefined,continuation);
+  const screened = await screenMarket(context,options,baseline,leaders,signal,undefined,continuation);
+  return verifyMarketCandidates(context,options,screened,signal);
+}
+
+export async function verifyMarketCandidates(context: AuctionGearContext, options: AuctionGearOption[],
+  screened: Awaited<ReturnType<typeof screenMarket>>, signal: AbortSignal,
+  quote?: Parameters<typeof refreshEnhancementLeaders>[4]): Promise<AuctionEnhancementStageResult> {
+  const {candidates} = screened;
+  const reasons = new Set(screened.reasons);
   const {stage} = candidates;
   const precise = stage.recommendations.length ? await refineEnhancementLeaders(candidates,context,options,signal,true) : undefined;
   for (const reason of precise?.stage.reasons ?? []) reasons.add(reason);
   const refresh = precise && (precise.stage.recommendations.length || precise.stage.comparablePurchases?.length);
-  const fresh = precise && refresh ? await refreshEnhancementLeaders(precise,context,options,signal) : undefined;
+  const fresh = precise && refresh ? await refreshEnhancementLeaders(precise,context,options,signal,quote) : undefined;
   signal.throwIfAborted();
   if (candidates.market !== context.market.id || candidates.profile !== context.profileFingerprint)
     throw new Error("search_expired");
