@@ -1,0 +1,17 @@
+{
+  "revision": "18428cd",
+  "dwarf": {
+    "spell": 59224,
+    "percent": 2
+  },
+  "rings": {
+    "7966": {
+      "spell": 1236700,
+      "percent": 1
+    },
+    "7967": {
+      "spell": 1236701,
+      "percent": 2
+    }
+  }
+}

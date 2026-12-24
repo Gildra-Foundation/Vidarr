@@ -18,6 +18,7 @@ from source import (
     table,
     tier_sets,
     arcanoweave,
+    critical_damage,
     voidclaw,
 )
 
@@ -244,4 +245,7 @@ if __name__ == "__main__":
     Path("data/voidclaw.json").write_text(json.dumps(voidclaw(sim), indent=2) + "\n")
     Path("data/arcanoweave.json").write_text(
         json.dumps(arcanoweave(sim), indent=2) + "\n"
+    )
+    Path("data/critical_damage.json").write_text(
+        json.dumps(critical_damage(sim, dbc), indent=2) + "\n"
     )

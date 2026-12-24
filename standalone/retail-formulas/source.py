@@ -210,3 +210,34 @@ def voidclaw(sim):
         rate=float(ppm[1]),
         damage=round(float(amount[1])),
     )
+
+
+def critical_damage(sim, dbc):
+    """Only unconditional damage multipliers covering every school."""
+
+    def percent(key):
+        text = item_spell(sim, key, LEVEL)
+        matches = re.findall(
+            r"Modify Crit Damage Done% \(163\)\s+Base Value: (\d+) \| Scaled Value: \1 \| Misc Value: 0x7f\b",
+            text,
+        )
+        if len(matches) != 1:
+            raise ValueError(f"Unexpected critical damage aura {key}")
+        return int(matches[0])
+
+    rows = {}
+    for line in (dbc / "spell_item_enchantment.inc").read_text().splitlines():
+        if '"Enchant Ring - Eyes of the Eagle ' not in line:
+            continue
+        found = re.match(
+            r"\s*\{\s*(\d+),.*?\{\s*3,\s*0,\s*0\s*\},\s*\{[^}]+\},\s*\{\s*(\d+),", line
+        )
+        if not found or found[1] in rows:
+            raise ValueError("Unexpected ring enchant layout")
+        key = int(found[2])
+        rows[found[1]] = dict(spell=key, percent=percent(key))
+    if set(rows) != {"7966", "7967"}:
+        raise ValueError("Missing or new enchant rank")
+    return dict(
+        revision=REVISION, dwarf=dict(spell=59224, percent=percent(59224)), rings=rows
+    )

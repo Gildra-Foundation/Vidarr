@@ -211,6 +211,18 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    crit = json.loads((ROOT / "critical_damage.json").read_text())
+    if (
+        crit["revision"] != manifest["revision"]
+        or crit["dwarf"]["spell"] != 59224
+        or set(crit["rings"]) != {"7966", "7967"}
+    ):
+        raise ValueError(crit)
+    line(f'const MOUNTAIN_CRIT:f64={1.+crit["dwarf"]["percent"]/100};')
+    line("const RING_CRIT:&[(u32,f64)]=&[")
+    for key, entry in crit["rings"].items():
+        line(f'({int(key)},{1.+entry["percent"]/100}),')
+    line("];")
     lining = json.loads((ROOT / "arcanoweave.json").read_text())
     if (
         lining["revision"] != manifest["revision"]
