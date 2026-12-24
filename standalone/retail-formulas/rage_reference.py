@@ -16,7 +16,14 @@ def sources(stats):
 
 
 def reference(
-    case, *, extra=(), seed_offset=0, demise=False, native=False, trials=10000
+    case,
+    *,
+    extra=(),
+    seed_offset=0,
+    demise=False,
+    native=False,
+    trials=10000,
+    unhinged=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -157,6 +164,18 @@ def reference(
             charge=damage("charge_impact"),
             charges=by_name["charge_impact"]["num_executes"]["mean"],
             bolt_hits=by_name["storm_bolt"]["num_direct_results"]["mean"],
+        )
+    if unhinged:
+        for name in ["bloodthirst", "bloodbath"]:
+            key = name + "_bladestorm_unhinged"
+            result[key] = damage(key) if key in by_name else 0
+            result[key + "_casts"] = (
+                by_name[key]["num_executes"]["mean"] if key in by_name else 0
+            )
+        result.update(
+            opportunist=buffs.get("opportunist", 0),
+            regular_bt=by_name["bloodthirst"]["num_executes"]["mean"],
+            regular_bb=by_name["bloodbath"]["num_executes"]["mean"],
         )
     return result
 
