@@ -71,3 +71,8 @@ fn compare(data: &str) {
 fn sentinel_sources() {
     compare(include_str!("marks_sources.csv"))
 }
+
+#[test]
+fn class_sources() {
+    compare(include_str!("marks_class.csv"))
+}

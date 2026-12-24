@@ -1,6 +1,7 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! No pet, equipment procs or queue latency.
 pub mod batch;
+mod class;
 mod explosive;
 mod finish;
 mod mark;
@@ -31,6 +32,7 @@ const AIMED: u32 = 19434;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Sentinel {
+    class: class::Class,
     critical: bool,
     rapid: bool,
     take_aim: bool,
@@ -88,6 +90,7 @@ impl Sentinel {
             .iter()
             .map(|x| (x.talent().entry, x.rank()))
             .collect();
+        let class = class::Class::take(&mut entries);
         let passives = passives::Passives::take(&mut entries);
         let mut take = |id| {
             if let Some(i) = entries.iter().position(|&x| x == (id, 1)) {
@@ -127,6 +130,7 @@ impl Sentinel {
             master: take(128396),
             rapid_mark: take(137056),
             passives,
+            class,
         };
         // Tenacious changes maximum health only. These fixed-time damage
         // controls have no incoming damage or player health based actions.
@@ -261,6 +265,7 @@ struct KillShot {
     cooldown: Ms,
 }
 pub struct Plan {
+    unnatural: Option<class::Unnatural>,
     finish: Option<finish::Finish>,
     kill: Option<KillShot>,
     volley: Option<volley::Volley>,
@@ -316,9 +321,15 @@ impl Plan {
         if !(1.0..=40.).contains(&yards) || min_plus_max == 0 {
             return Err(Error::Unsupported);
         }
-        let bonus = ratings.human().map_err(|_| Error::InvalidAmount)?;
+        let class = build.map(|b| b.class).unwrap_or_default().factors()?;
+        let mut multipliers = [1. + crate::HUMAN_PERCENT / 100.; 4];
+        multipliers[0] *= class.rating;
+        let bonus = ratings
+            .convert(multipliers)
+            .map_err(|_| Error::InvalidAmount)?;
         let stats = Stats {
-            effective_ap: 620. + f64::from(agility) + f64::from(min_plus_max),
+            effective_ap: ((620. + f64::from(agility)) * class.agility).floor()
+                + f64::from(min_plus_max),
             mastery_points: 8. + bonus.mastery_points,
             ..Stats::default()
         };
@@ -333,9 +344,9 @@ impl Plan {
                 _ => Err(Error::Unavailable),
             }
         };
-        let haste = 1. + bonus.haste;
+        let haste = (1. + bonus.haste) * class.haste;
         let modifiers = build.map(|b| b.passives).unwrap_or_default().modifiers()?;
-        let crit = 0.10 + bonus.crit;
+        let crit = 0.10 + bonus.crit + class.crit;
         let critical = trueshot::Critical::new(crit, build.is_some_and(|b| b.pierce))?;
         let common = (1. + bonus.damage_versatility) * (1. + crit.min(1.) * critical.bonus(0.));
         let extra = if build.is_some_and(|b| b.critical) {
@@ -353,12 +364,16 @@ impl Plan {
         let mut auto = Shot {
             spell: 75,
             rolls_mark: false,
-            amount: stats.effective_ap * 0.5 * value(75, 1, Op::WeaponFraction)? * common * 0.70,
+            amount: stats.effective_ap
+                * 0.5
+                * value(75, 1, Op::WeaponFraction)?
+                * common
+                * 0.70
+                * class.auto,
             travel: (yards * 1000. / get(75)?.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
             gcd: 0,
         };
         if modifiers.auto_crit != 0. || modifiers.auto_damage != 1. {
-            let crit = 0.10 + bonus.crit;
             auto.amount *= modifiers.auto_damage
                 * (1. + (crit + modifiers.auto_crit).min(1.) * critical.bonus(0.))
                 / (1. + crit.min(1.) * critical.bonus(0.));
@@ -432,7 +447,7 @@ impl Plan {
                 normal
             };
             Some(Aimed {
-                shot: shot(AIMED, 0.70 * modifiers.aimed)?,
+                shot: shot(AIMED, 0.70 * modifiers.aimed * class.aimed)?,
                 preparation: [normal, boosted],
                 charges: Pool::new(charges.count, (charges.recharge_ms as f64 / haste) as Ms)?,
                 reduction: (value(STEADY, 2, Op::Seconds)? * 1000.).round() as Ms,
@@ -595,6 +610,7 @@ impl Plan {
             .map(|b| {
                 finish::Finish::new(
                     b,
+                    class.unnatural,
                     crit,
                     modifiers.auto_crit,
                     modifiers.crit_bonus,
@@ -605,6 +621,7 @@ impl Plan {
         Ok(Self {
             build,
             finish,
+            unnatural: class.unnatural,
             haste,
             yards,
             rapid,
@@ -1014,10 +1031,13 @@ impl Actor for Marks<'_> {
                     .unwrap_or(now);
             }
         }
-        self.settle(now, target, out)?;
+        self.settle(now, w.encounter_end, target, out)?;
         if let Some(ground) = &mut self.ground {
             if ground.consume(now)? {
-                let tick = self.snapshot(p.volley.as_ref().ok_or(Error::Unavailable)?.tick);
+                let mut tick = self.snapshot(p.volley.as_ref().ok_or(Error::Unavailable)?.tick);
+                if let Some(u) = p.unnatural {
+                    tick.amount *= u.factor(w.linear_boss_percent(now));
+                }
                 self.impact(
                     now,
                     w,

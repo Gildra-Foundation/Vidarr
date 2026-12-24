@@ -229,6 +229,7 @@ fn sentinel_trace() {
     for line in include_str!("sentinel_trace.txt")
         .lines()
         .chain(include_str!("finish_trace.txt").lines())
+        .chain(include_str!("marks_class_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -420,7 +421,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 222);
+    assert_eq!(cases, 228);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -757,7 +758,16 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzMLYWGMDAAAwAAAAwMbzYA",
     )
     .unwrap();
+    let class = Sentinel::decode(
+        include_str!("marks_class_trace.txt")
+            .split_whitespace()
+            .next()
+            .unwrap(),
+    )
+    .unwrap();
     let inputs = [
+        (class, 40., 930., 420),
+        (class, 40., 930., 260),
         (master, 40., 930., 420),
         (master, 40., 930., 260),
         (bullseye, 40., 930., 420),

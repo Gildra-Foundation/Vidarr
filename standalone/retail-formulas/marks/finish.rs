@@ -25,6 +25,7 @@ struct Buff {
 }
 #[derive(Clone, Copy)]
 pub(super) struct Residual {
+    unnatural: Option<class::Unnatural>,
     ticks: u32,
     interval: Ms,
 }
@@ -45,6 +46,7 @@ pub(super) struct Finish {
 impl Finish {
     pub fn new(
         build: Sentinel,
+        unnatural: Option<class::Unnatural>,
         crit: f64,
         auto: f64,
         bonus: f64,
@@ -118,6 +120,7 @@ impl Finish {
                 return Err(Error::Duration);
             }
             Some(Residual {
+                unnatural,
                 interval,
                 ticks: u32::try_from(duration / interval).map_err(|_| Error::Duration)?,
             })
@@ -241,11 +244,15 @@ impl Bleed {
     pub fn drain(
         &mut self,
         through: Ms,
+        end: Ms,
         mut emit: impl FnMut(f64) -> Result<(), Error>,
     ) -> Result<(), Error> {
         while let Some(at) = self.next_event().filter(|&t| t <= through) {
             if self.next == Some(at) {
-                emit(self.amount)?;
+                let factor = self.config.unnatural.map_or(1., |u| {
+                    u.factor(100. * end.saturating_sub(at) as f64 / end as f64)
+                });
+                emit(self.amount * factor)?;
                 self.remaining -= 1;
                 self.next = if self.remaining == 0 {
                     None
@@ -289,12 +296,13 @@ impl<'a> Marks<'a> {
     pub(super) fn settle<S: Sink>(
         &mut self,
         now: Ms,
+        end: Ms,
         target: Unit,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
         self.bullseye.expire(now);
         if let Some(b) = &mut self.bleed {
-            b.drain(now, |amount| {
+            b.drain(now, end, |amount| {
                 out.emit(Event {
                     source: self.source,
                     target,
@@ -388,6 +396,7 @@ mod tests {
     fn residual_ticks_before_simultaneous_refresh_and_keeps_cadence() {
         let mut b = Bleed::new(
             Residual {
+                unnatural: None,
                 ticks: 3,
                 interval: 2000,
             },
@@ -397,14 +406,14 @@ mod tests {
         b.queue.schedule(30, 30.).unwrap();
         b.queue.schedule(2030, 60.).unwrap();
         let mut ticks = Vec::new();
-        b.drain(8029, |amount| {
+        b.drain(8029, 12000, |amount| {
             ticks.push(amount);
             Ok(())
         })
         .unwrap();
         assert_eq!(ticks, [10., 20., 20.]);
         assert_eq!(b.next_event(), Some(8030));
-        b.drain(10030, |amount| {
+        b.drain(10030, 12000, |amount| {
             ticks.push(amount);
             Ok(())
         })

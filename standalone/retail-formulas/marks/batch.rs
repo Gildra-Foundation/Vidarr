@@ -27,6 +27,7 @@ struct Group {
 }
 
 struct Apply<'a> {
+    end: Ms,
     candidates: &'a mut [Candidate],
     unsupported: bool,
     bleeds: Vec<Option<finish::Bleed>>,
@@ -57,7 +58,7 @@ impl Sink for Apply<'_> {
             if let Some(p) = &c.finish {
                 if let Some(bleed) = b {
                     if bleed
-                        .drain(now, |x| {
+                        .drain(now, self.end, |x| {
                             c.total += x;
                             Ok(())
                         })
@@ -159,6 +160,7 @@ pub fn score(
     let scores = batch::evaluate(&groups, workers, |group| {
         let mut candidates = group.candidates.clone();
         let mut sink = Apply {
+            end: fight.duration(),
             candidates: &mut candidates,
             unsupported: false,
             bleeds: Vec::new(),
@@ -178,7 +180,7 @@ pub fn score(
             }
             for (c, b) in sink.candidates.iter_mut().zip(&mut sink.bleeds) {
                 if let Some(bleed) = b {
-                    bleed.drain(fight.duration() - 1, |x| {
+                    bleed.drain(fight.duration() - 1, fight.duration(), |x| {
                         c.total += x;
                         Ok(())
                     })?;
