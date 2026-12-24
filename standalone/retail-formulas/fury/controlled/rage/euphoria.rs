@@ -42,6 +42,23 @@ impl Plan {
         })
     }
 }
+fn swing_at(delta: Change, now: Ms, due: Ms) -> Result<Ms, Error> {
+    // At expiration a swing can already be due on this event. Keep it
+    // in the current pass. A shortened future swing needs a new event.
+    if due <= now {
+        return Ok(due);
+    }
+    Ok(delta.swing(now, due)?.max(now + 1))
+}
+
+#[test]
+fn expiration_does_not_postpone_a_due_swing() {
+    let slow = Change::new(1. / 1.15, 1.).unwrap();
+    let fast = Change::new(1., 1. / 1.15).unwrap();
+    assert_eq!(swing_at(slow, 11972, 11972), Ok(11972));
+    assert_eq!(swing_at(fast, 3972, 3973), Ok(3973));
+}
+
 impl Fighter<'_> {
     pub(super) fn set_euphoria(&mut self, now: Ms, active: bool) -> Result<(), Error> {
         let p = self.plan;
@@ -49,7 +66,7 @@ impl Fighter<'_> {
         let delta = if active { fast.gain } else { fast.loss };
         self.euphoria_end = if active { now + fast.duration } else { Ms::MAX };
         for swing in &mut self.swings {
-            *swing = delta.swing(now, *swing)?.max(now + 1);
+            *swing = swing_at(delta, now, *swing)?;
         }
         let r = &mut self.rotation;
         r.bt = delta.cooldown(now, r.bt)?;
