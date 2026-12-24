@@ -19,7 +19,14 @@ def case(i):
             287,
             m.RATINGS[i % len(m.RATINGS)],
             SEED + i,
-            20000 if build in m.FIRE or build in m.QUIVER or build in m.AIM else 5000,
+            (
+                20000
+                if build in m.FIRE
+                or build in m.QUIVER
+                or build in m.AIM
+                or build in m.EXPLOSIVE
+                else 5000
+            ),
             build=build,
         ),
     )
@@ -30,6 +37,7 @@ if __name__ == "__main__":
     w.writerow(
         "build ilevel agility weapon_sum crit haste mastery versatility seed n auto arcane steady aimed".split()
         + (["rapid", "unload"] if EXTRA else ["rapid"] if RAPID else [])
+        + (["explosive"] if all(b in m.EXPLOSIVE for b in BUILDS) else [])
         + ["dps", "se"]
     )
     with ThreadPoolExecutor(4) as pool:

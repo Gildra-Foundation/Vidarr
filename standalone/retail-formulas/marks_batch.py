@@ -45,6 +45,11 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+EXPLOSIVE = {
+    "explosive": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGGD",
+    "detonation": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYGzYA",
+    "unstable": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMALGGGzAMLDGAAAAAAAAYmtZMA",
+}
 AIM = {
     "aim2a": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAAcBDMA",
     "aim2b": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8BDMA",
@@ -76,7 +81,8 @@ CALLING = (
     }
 )
 TENSILE = (
-    AIM
+    EXPLOSIVE
+    | AIM
     | CALLING
     | {
         "tensile": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA"
@@ -109,6 +115,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--explosive": (EXPLOSIVE, 210000000),
         "--aim": (AIM, 180000000),
         "--quiver": (QUIVER, 170000000),
         "--fire": (FIRE, 150000000),
@@ -137,6 +144,14 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in EXPLOSIVE:
+        args = profile("aim_mid")
+        args[-2] += "/explosive_shot:1"
+        if build != "explosive":
+            args[-2] += "/precision_detonation:1"
+        if build == "unstable":
+            args[-2] += "/unstable_trigger:1"
+        return args
     spec = "aimed_shot:1/precise_shots:1" + (
         "/critical_precision:1"
         if build not in ("precise", "aim_mid", "aim_base")
@@ -248,7 +263,11 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
             for s in p["stats"]
             if "num_tick_results" in s
         }
-        if set(ticks) != {"rapid_fire"}:
+        expected_ticks = {"rapid_fire"}
+        if build in EXPLOSIVE:
+            expected.add("explosive_shot")
+            expected_ticks.add("explosive_shot")
+        if set(ticks) != expected_ticks:
             raise ValueError(ticks)
         shots.update(ticks)
     if build in ("unload", "both", *LOCK):
@@ -268,6 +287,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         *([shots["aimed_shot"]] if build else []),
         *([shots["rapid_fire"]] if build in CHANNELS else []),
         *([shots.get("arcane_shot_unload", 0)] if build in (EXTRA | LOCK) else []),
+        *([shots["explosive_shot"]] if build in EXPLOSIVE else []),
         d["mean"],
         d["mean_std_dev"],
     )
