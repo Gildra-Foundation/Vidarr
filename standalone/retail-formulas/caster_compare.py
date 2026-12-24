@@ -49,5 +49,11 @@ if __name__ == "__main__":
         delimiter="\t",
     )
     print("spec Rust SimC error% Rust_no_enchant SimC_no_enchant error% delta_error_pp")
+    passed = True
     for spec, *metrics in compare(predictions, ref, SEEDS[mode]):
         print(spec, *[f"{x:.4f}" for x in metrics])
+        passed &= (
+            max(abs(metrics[2]), abs(metrics[5])) <= 0.5 and abs(metrics[6]) <= 0.2
+        )
+    if not archived and not passed:
+        raise SystemExit("Full-actor DPS or enchant delta outside H24 thresholds")

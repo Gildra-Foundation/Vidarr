@@ -44,3 +44,20 @@ fn no_fallback_for_other_specs_or_empty_trials() {
     assert!(Rotation::stock(267).is_err());
     assert!(Rotation::stock(63).unwrap().paired(0, 0).is_err());
 }
+
+#[test]
+fn offline_plans_reproduce_archived_estimates() {
+    let mut rows = include_str!("caster_fights/h24.tsv").lines().skip(1);
+    for spec in [63, 64, 258, 265, 266] {
+        let plan = Rotation::stock(spec).unwrap();
+        let estimates = plan.paired(32768, 610000000 + 10000 * spec as u64).unwrap();
+        for (i, estimate) in estimates.iter().enumerate() {
+            let row = rows.next().unwrap().split('\t').collect::<Vec<_>>();
+            assert_eq!(row[0], spec.to_string());
+            assert_eq!(row[1], plan.profile_hash);
+            assert_eq!(row[2], i.to_string());
+            assert!((estimate.dps - row[3].parse::<f64>().unwrap()).abs() < 1e-5);
+        }
+    }
+    assert!(rows.next().is_none());
+}
