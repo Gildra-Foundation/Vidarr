@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from marks_batch import profile, CHANNELS, BUILDS, LOCK, TENSILE, controls
+from marks_batch import profile, CHANNELS, BUILDS, LOCK, TENSILE, FIRE, controls
 from marks_reference import HIT, SPEND
 
 
@@ -71,7 +71,7 @@ def trace(sim, build, haste, yards, seconds):
         if not procs.issubset(autos):
             raise ValueError("Proc without auto impact")
         outcomes = ["".join("1" if t in procs else "0" for t in autos)]
-    if build in ("surging", "resets"):
+    if build in ("surging", "resets", *FIRE):
         releases = re.findall(
             r"^([0-9.]+) Player 'Marks' performs Action 'aimed_shot' \(19434\)",
             log,
@@ -83,6 +83,24 @@ def trace(sim, build, haste, yards, seconds):
         if len(resets) != count or not resets.issubset(releases):
             raise ValueError("Invalid Rapid Fire reset sequence")
         outcomes.append("s" + "".join("1" if t in resets else "0" for t in releases))
+    if build in FIRE:
+        # Fixed bow and no other dynamic direct damage multipliers in these controls.
+        multipliers = re.findall(
+            r"^.*direct amount for Action 'rapid_fire_tick' \(257045\): .*? mult=([0-9.]+) ",
+            log,
+            re.M,
+        )
+        ticks = sum(spell == "257045" for _, spell in events)
+        if (
+            not ticks
+            or len(multipliers) < ticks
+            or not set(multipliers) <= {"2.06415", "2.47698"}
+        ):
+            raise ValueError("Unexpected Rapid Fire damage multiplier")
+        # Missiles that have not arrived by the encounter end do not score.
+        outcomes.append(
+            "m" + "".join("1" if v == "2.47698" else "0" for v in multipliers[:ticks])
+        )
     print(
         BUILDS[build],
         haste,
@@ -96,7 +114,7 @@ def trace(sim, build, haste, yards, seconds):
 if __name__ == "__main__":
     for build in controls(sys.argv)[0]:
         cases = [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]
-        if build in ("calling", "resets"):
+        if build in ("calling", "resets", *FIRE):
             cases.extend([(1050, 40, 300), (700, 25, 300)])
         for case in cases:
             trace(sys.argv[1], build, *case)
