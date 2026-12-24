@@ -35,19 +35,23 @@ def bows(sim):
 def budgets(build):
     # All looks are declared before sampling so the simultaneous threshold
     # covers later comparisons without discarding earlier finalist fights.
-    return EXTENDED if build in marks_batch.EXTRA else LIMITS
+    return EXTENDED if build in (marks_batch.EXTRA | marks_batch.LOCK) else LIMITS
 
 
 def grid(build):
     if build is None:
         return GRID
     sets = (
-        [(1030, 720, 430, 220), (980, 820, 350, 250)]
-        if build in marks_batch.EXTRA
+        [(990, 690, 460, 260), (1070, 770, 330, 230)]
+        if build in marks_batch.LOCK
         else (
-            [(1080, 680, 440, 200), (930, 790, 420, 260)]
-            if build in marks_batch.RAPID
-            else [(1120, 630, 460, 190), (960, 850, 370, 220)]
+            [(1030, 720, 430, 220), (980, 820, 350, 250)]
+            if build in marks_batch.EXTRA
+            else (
+                [(1080, 680, 440, 200), (930, 790, 420, 260)]
+                if build in marks_batch.RAPID
+                else [(1120, 630, 460, 190), (960, 850, 370, 220)]
+            )
         )
     )
     return [(l, *r) for l in LEVELS for weights in sets for r in permutations(weights)]
@@ -63,6 +67,7 @@ def seed_for(mode, build):
         "no_scope": 16000000,
         "unload": 18000000,
         "both": 20000000,
+        "lock": 26000000,
     }[build]
     return SEEDS[mode] + offset
 
@@ -75,12 +80,13 @@ def predict(keys, build=None):
         level, *ratings = rows[k]
         lines.append(" ".join(map(str, [*data[str(level)], *ratings])))
     seed = seed_for("hybrid", build) - 1
+    trials = 6000 if build in marks_batch.LOCK else TRIALS
     sampled = build in marks_batch.CHANNELS
     out = subprocess.check_output(
         [
             "target/release/examples/marks_search",
             *([BUILDS[build]] if build else []),
-            *([str(TRIALS), str(seed)] if sampled else []),
+            *([str(trials), str(seed)] if sampled else []),
         ],
         input="\n".join(lines) + "\n",
         text=True,
@@ -90,7 +96,7 @@ def predict(keys, build=None):
             dict(dps=float(d), se=float(se), n=int(n), seed=seed)
             for d, se, n in map(str.split, out.splitlines())
         ]
-        if any(s["n"] != TRIALS for s in result):
+        if any(s["n"] != trials for s in result):
             raise ValueError("Incomplete channel sampling")
         return result
     return [dict(dps=float(x), analytic=True, n=0, se=0) for x in out.splitlines()]

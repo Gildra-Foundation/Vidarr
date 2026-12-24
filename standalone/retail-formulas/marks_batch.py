@@ -18,6 +18,7 @@ RATINGS = [
 N = 5000
 
 
+LOCK = {"lock": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA"}
 EXTRA = {
     "no_scope": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
     "unload": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
@@ -33,7 +34,7 @@ SENTINEL = {
 }
 
 
-CHANNELS = RAPID | EXTRA
+CHANNELS = RAPID | EXTRA | LOCK
 BUILDS = SENTINEL | CHANNELS
 
 
@@ -52,12 +53,14 @@ def profile(build):
     )
     if build in CHANNELS:
         spec += "/rapid_fire:1"
-        if build == "take_aim" or build in EXTRA:
+        if build == "take_aim" or build in (EXTRA | LOCK):
             spec += "/137058:1"
-        if build in ("no_scope", "both"):
+        if build in ("no_scope", "both", "lock"):
             spec += "/no_scope:1"
-        if build in ("unload", "both"):
+        if build in ("unload", "both", "lock"):
             spec += "/unload:1"
+        if build in LOCK:
+            spec += "/lock_and_load:1"
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()
@@ -122,7 +125,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         if set(ticks) != {"rapid_fire"}:
             raise ValueError(ticks)
         shots.update(ticks)
-    if build in ("unload", "both"):
+    if build in ("unload", "both", "lock"):
         expected.add("arcane_shot_unload")
     if set(shots) != expected:
         raise ValueError(shots)
@@ -138,7 +141,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         shots["steady_shot"],
         *([shots["aimed_shot"]] if build else []),
         *([shots["rapid_fire"]] if build in CHANNELS else []),
-        *([shots.get("arcane_shot_unload", 0)] if build in EXTRA else []),
+        *([shots.get("arcane_shot_unload", 0)] if build in (EXTRA | LOCK) else []),
         d["mean"],
         d["mean_std_dev"],
     )
