@@ -213,3 +213,57 @@ fn sentinel_native() {
             .is_err()
     );
 }
+
+#[test]
+fn sentinel_trace() {
+    let mut cases = 0;
+    for line in include_str!("sentinel_trace.txt").lines() {
+        let mut fields = line.split_whitespace();
+        let build = retail_formulas::marks::Sentinel::decode(fields.next().unwrap()).unwrap();
+        let haste = fields.next().unwrap().parse().unwrap();
+        let yards = fields.next().unwrap().parse().unwrap();
+        let seconds: Ms = fields.next().unwrap().parse().unwrap();
+        let plan = Plan::sentinel_bow(
+            135,
+            608,
+            Ratings::secondary([137., haste, 0., 0.]),
+            yards,
+            build,
+        )
+        .unwrap();
+        let mut trace = Trace(plan.start(7), vec![]);
+        let mut hits = Hits::default();
+        Encounter::new(vec![phase(seconds * 1000)])
+            .unwrap()
+            .run(&mut trace, &mut hits)
+            .unwrap();
+        let mut balances = vec![];
+        let mut impacts = vec![];
+        for item in fields {
+            let (time, kind) = item.split_once('/').unwrap();
+            let time = time.parse::<Ms>().unwrap();
+            if let Some(balance) = kind.strip_prefix('f') {
+                balances.push((time, balance.parse::<f64>().unwrap()));
+            } else {
+                impacts.push((time, kind.parse::<u32>().unwrap()));
+            }
+        }
+        let mut actual: Vec<_> = hits.0.iter().map(|x| (x.0, x.1)).collect();
+        impacts.sort_unstable();
+        actual.sort_unstable();
+        for (x, y) in actual.iter().zip(&impacts) {
+            assert_eq!(x, y, "haste {haste}");
+        }
+        assert_eq!(actual.len(), impacts.len());
+        assert_eq!(trace.1.len(), balances.len());
+        for ((t, _, balance), (expected, focus)) in trace.1.iter().zip(balances) {
+            assert_eq!(*t, expected);
+            assert!(
+                (balance - focus).abs() < 1e-8,
+                "haste {haste} at {t}: {balance} vs {focus}"
+            );
+        }
+        cases += 1;
+    }
+    assert_eq!(cases, 8);
+}

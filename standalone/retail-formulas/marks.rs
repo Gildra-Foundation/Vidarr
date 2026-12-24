@@ -204,7 +204,7 @@ impl Plan {
         Ok(Self {
             aimed,
             auto,
-            swing: (3000. / haste) as Ms,
+            swing: (3000. / haste).round() as Ms,
             arcane,
             steady: shot(STEADY, 0.70)?,
             cost,
