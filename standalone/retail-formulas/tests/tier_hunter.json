@@ -1,0 +1,882 @@
+{
+  "spec": 254,
+  "classId": 3,
+  "specSlug": "marksmanship",
+  "selectedSlots": [
+    "HEAD",
+    "SHOULDER",
+    "CHEST",
+    "HANDS",
+    "LEGS"
+  ],
+  "profile": "MID2_Hunter_Marksmanship.simc",
+  "sha256": "831ff68021c2e1fdae4e6a889f3bb3763effb22a8d83c99ce8553b1c4a70385c",
+  "market": {
+    "budgetCopper": 100000,
+    "auctions": [
+      {
+        "id": 501,
+        "item": {
+          "id": 268231,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 20000,
+        "quantity": 1
+      },
+      {
+        "id": 502,
+        "item": {
+          "id": 271876,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 25000,
+        "quantity": 1
+      },
+      {
+        "id": 503,
+        "item": {
+          "id": 271493,
+          "bonus_lists": [
+            12854,
+            13335
+          ]
+        },
+        "buyout": 35000,
+        "quantity": 1
+      },
+      {
+        "id": 504,
+        "item": {
+          "id": 271491,
+          "bonus_lists": [
+            12854,
+            13335
+          ]
+        },
+        "buyout": 40000,
+        "quantity": 1
+      },
+      {
+        "id": 505,
+        "item": {
+          "id": 193752,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 30000,
+        "quantity": 1
+      }
+    ],
+    "regional": {
+      "auctions": []
+    }
+  },
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "workers": 6,
+  "rows": [
+    {
+      "cost": 0,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {},
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100000,
+        "dps": 235278.37215102836,
+        "se": 1287.2460903537296
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500000,
+        "dps": 234448.51225862245,
+        "se": 344.2442362482498
+      }
+    },
+    {
+      "cost": 40000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100001,
+        "dps": 236854.80660195352,
+        "se": 1551.4374438443338
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500001,
+        "dps": 238809.56140025522,
+        "se": 374.90806490119934
+      }
+    },
+    {
+      "cost": 35000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100002,
+        "dps": 243218.8767882229,
+        "se": 1285.4514618085166
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500002,
+        "dps": 244411.9610987058,
+        "se": 356.26436542909187
+      }
+    },
+    {
+      "cost": 75000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100003,
+        "dps": 236323.21193821979,
+        "se": 1277.132292045668
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500003,
+        "dps": 237900.5579937774,
+        "se": 358.730296314433
+      }
+    },
+    {
+      "cost": 30000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100004,
+        "dps": 233047.88482036442,
+        "se": 1309.8071776673382
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500004,
+        "dps": 235896.38826214144,
+        "se": 350.3876402631418
+      }
+    },
+    {
+      "cost": 70000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100005,
+        "dps": 239952.04758739762,
+        "se": 1385.2637570430197
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500005,
+        "dps": 240511.9120833261,
+        "se": 358.61513054644166
+      }
+    },
+    {
+      "cost": 25000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100006,
+        "dps": 229031.20085596814,
+        "se": 1632.96551047863
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500006,
+        "dps": 230154.87252146885,
+        "se": 353.5484855221966
+      }
+    },
+    {
+      "cost": 65000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100007,
+        "dps": 229493.59509871172,
+        "se": 1528.6965189220718
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500007,
+        "dps": 229491.9241874839,
+        "se": 368.84119775615375
+      }
+    },
+    {
+      "cost": 60000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100008,
+        "dps": 229571.06054551396,
+        "se": 1190.1300761733482
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500008,
+        "dps": 228534.95540450054,
+        "se": 341.78776357664975
+      }
+    },
+    {
+      "cost": 100000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100009,
+        "dps": 239850.3387452993,
+        "se": 1494.7825921205467
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500009,
+        "dps": 238297.987764784,
+        "se": 367.5483844149313
+      }
+    },
+    {
+      "cost": 55000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100010,
+        "dps": 231960.32617436815,
+        "se": 1551.2313984850407
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500010,
+        "dps": 230651.295537432,
+        "se": 354.6136253748175
+      }
+    },
+    {
+      "cost": 95000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100011,
+        "dps": 231267.8085403848,
+        "se": 1381.2135554893412
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500011,
+        "dps": 229746.37293589104,
+        "se": 363.5262218429342
+      }
+    },
+    {
+      "cost": 20000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100012,
+        "dps": 229924.47788856152,
+        "se": 1507.811011263423
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500012,
+        "dps": 229694.20939057437,
+        "se": 359.76287994019907
+      }
+    },
+    {
+      "cost": 60000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100013,
+        "dps": 227671.45799103368,
+        "se": 1395.7185600339326
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500013,
+        "dps": 228931.56655563612,
+        "se": 355.3296169415529
+      }
+    },
+    {
+      "cost": 55000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100014,
+        "dps": 227177.09410109845,
+        "se": 1306.775212041535
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500014,
+        "dps": 228186.0022389001,
+        "se": 358.5672414365315
+      }
+    },
+    {
+      "cost": 95000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100015,
+        "dps": 237574.850971325,
+        "se": 1362.2081468941742
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500015,
+        "dps": 238026.03745545412,
+        "se": 385.2083417119122
+      }
+    },
+    {
+      "cost": 50000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100016,
+        "dps": 230651.08876898524,
+        "se": 1523.829185129082
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500016,
+        "dps": 229549.50138054704,
+        "se": 356.95368441373085
+      }
+    },
+    {
+      "cost": 90000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100017,
+        "dps": 226469.07114205175,
+        "se": 1434.4333930457283
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500017,
+        "dps": 229951.27132475146,
+        "se": 368.1155894900947
+      }
+    },
+    {
+      "cost": 45000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100018,
+        "dps": 221025.37769216156,
+        "se": 1550.6727555447137
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500018,
+        "dps": 222388.00173166703,
+        "se": 370.3027389812201
+      }
+    },
+    {
+      "cost": 85000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+        "legs": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100019,
+        "dps": 229050.04409392632,
+        "se": 1364.0182117179158
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500019,
+        "dps": 230345.22574273404,
+        "se": 371.7787649468626
+      }
+    },
+    {
+      "cost": 80000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100020,
+        "dps": 226039.9924104707,
+        "se": 1328.9097696613212
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500020,
+        "dps": 229127.9528120392,
+        "se": 362.9064562086393
+      }
+    },
+    {
+      "cost": 75000,
+      "gear": {
+        "head": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+        "shoulders": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+        "chest": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+        "hands": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+        "legs": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 630100021,
+        "dps": 223505.84356892726,
+        "se": 1331.7025628851995
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 631500021,
+        "dps": 223001.7750211779,
+        "se": 360.24347917205574
+      }
+    }
+  ],
+  "loadout": {
+    "HEAD": {
+      "id": 271492,
+      "name": "skulking_vipers_weeping_fangs",
+      "inventory_type": 1,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "skulking_vipers_weeping_fangs,id=271492,bonus_id=12854/13335",
+      "set_id": 2059
+    },
+    "SHOULDER": {
+      "id": 271490,
+      "name": "jaws_of_the_skulking_viper",
+      "inventory_type": 3,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "jaws_of_the_skulking_viper,id=271490,bonus_id=12854/13335",
+      "set_id": 2059
+    },
+    "CHEST": {
+      "id": 271495,
+      "name": "skulking_vipers_scuteplate",
+      "inventory_type": 5,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "skulking_vipers_scuteplate,id=271495,bonus_id=12854/13335",
+      "set_id": 2059
+    },
+    "HANDS": {
+      "id": 193752,
+      "name": "galerattle_gauntlets",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "galerattle_gauntlets,id=193752,bonus_id=12854/13335",
+      "set_id": 0
+    },
+    "LEGS": {
+      "id": 268237,
+      "name": "cuisses_of_the_uncoiled_union",
+      "inventory_type": 7,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "cuisses_of_the_uncoiled_union,id=268237,bonus_id=12854/13335",
+      "set_id": 0
+    }
+  },
+  "screen_seconds": 2.7013739002868533,
+  "catalog": {
+    "271491": {
+      "id": 271491,
+      "name": "skulking_vipers_coiled_legwraps",
+      "inventory_type": 7,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=12854/13335",
+      "set_id": 2059,
+      "gildra_no_item_effects": true
+    },
+    "271493": {
+      "id": 271493,
+      "name": "skulking_vipers_hidepiercers",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "skulking_vipers_hidepiercers,id=271493,bonus_id=12854/13335",
+      "set_id": 2059,
+      "gildra_no_item_effects": true
+    },
+    "193752": {
+      "id": 193752,
+      "name": "galerattle_gauntlets",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "galerattle_gauntlets,id=193752,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "271876": {
+      "id": 271876,
+      "name": "awoken_dreadfang_cuirass",
+      "inventory_type": 5,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "awoken_dreadfang_cuirass,id=271876,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "268231": {
+      "id": 268231,
+      "name": "soulslither_spaulders",
+      "inventory_type": 3,
+      "item_class": 4,
+      "item_subclass": 3,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "soulslither_spaulders,id=268231,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    }
+  },
+  "max_child_rss_kib": 134460,
+  "reference_seconds": 27.708452731370926
+}

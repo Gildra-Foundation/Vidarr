@@ -126,6 +126,12 @@ def run(binary, profiles, name):
         rows=rows,
     )
 
+    yield from measure(binary, profile, result, seed, name, SLOTS, FIELDS)
+
+
+def measure(binary, profile, result, seed, name, slots, fields):
+    rows, spec = result["rows"], result["spec"]
+
     def sample(i):
         return evaluate(binary, profile, spec, rows[i]["gear"], n, seed + n * 1000 + i)
 
@@ -137,12 +143,12 @@ def run(binary, profiles, name):
                 rows[i][field] = score
                 if i == 0:
                     result["loadout"] = {
-                        slot: {k: items[key][k] for k in FIELDS}
-                        for slot, key in SLOTS.items()
+                        slot: {k: items[key][k] for k in fields}
+                        for slot, key in slots.items()
                         if key in items
                     }
                 for slot in rows[i]["purchases"]:
-                    item = items[SLOTS[slot]]
+                    item = items[slots[slot]]
                     if (
                         item["unknown_bonus_count"]
                         or item["required_profession_id"]

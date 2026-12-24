@@ -11,11 +11,12 @@ import {summarizeAuctions} from '../lib/wow/auctionMarketSummary.ts';
 import {screenMarket,verifyMarketCandidates} from '../lib/wow/auctionGearMarketFinal.ts';
 import {replayReceipt} from './replay-auction-receipt.mjs';
 
-const selectedSlots=['FEET','WAIST','TRINKET_1','TRINKET_2','MAIN_HAND','OFF_HAND'];
+const mixedSlots=['FEET','WAIST','TRINKET_1','TRINKET_2','MAIN_HAND','OFF_HAND'];
 const key=(purchases,gem)=>JSON.stringify([Object.entries(purchases).sort(),gem]);
 const fields=item=>({inventoryType:item.inventory_type,itemSubclassId:item.item_subclass,itemId:item.id});
 
 export function mixedInput(market,data,cache) {
+  const selectedSlots=data.selectedSlots??mixedSlots;
   const {offers,intake}=parseAuctionSnapshotRows(market);
   const {catalog,spec:specId,rows}=data;
   const engine='SimulationCraft fixture · '+data.revision;
@@ -34,9 +35,9 @@ export function mixedInput(market,data,cache) {
       modifiers:offer.modifiers,resolution:{engine,metadataVersion:3,enhancements}};
     for(const slotType of selectedSlots){
       const identity={slotType,itemClassId:item.item_class,...fields(item)};
-      if(equipmentCompatibility({...identity,specId,classId:specId===251?6:1})) continue;
+      if(equipmentCompatibility({...identity,specId,classId:data.classId??(specId===251?6:1)})) continue;
       const candidate={...identity,name:item.name,eligible:true,compatibility:{specId},
-        constraints:{requiredLevel:item.required_level,uniqueEquipped:item.unique_equipped},variants:[variant]};
+        constraints:{setId:item.set_id||undefined,requiredLevel:item.required_level,uniqueEquipped:item.unique_equipped},variants:[variant]};
       options.push({candidate,variantKey,id:offer.auctionId+':'+slotType,auctionId:offer.auctionId,
         quantity:offer.quantity,costCopper:offer.buyoutCopper});
     }
@@ -62,7 +63,7 @@ export function mixedInput(market,data,cache) {
     return i;
   }
   const context={coverage:{discoveryComplete:true},market:{id:'fixture',sourceUpdatedAt:marketTime},
-    profileFingerprint:data.sha256,specId,specSlug:({72:'fury',71:'arms',251:'frost'})[specId],
+    profileFingerprint:data.sha256,specId,specSlug:data.specSlug??({72:'fury',71:'arms',251:'frost'})[specId],
     loadout,currentBySlot,armory:{equipment:{equipped_items:[]}},character:{level:90,region:'eu'},
     input:{scenario:'single-target',selectedSlots,budgetCopper:market.budgetCopper},
     encounter:{fightLengthSeconds:120,targets:1},simulate:async(picks,signal,owned)=>{

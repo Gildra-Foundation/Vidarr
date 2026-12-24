@@ -1,0 +1,882 @@
+{
+  "spec": 64,
+  "classId": 8,
+  "specSlug": "frost",
+  "selectedSlots": [
+    "HEAD",
+    "SHOULDER",
+    "CHEST",
+    "HANDS",
+    "LEGS"
+  ],
+  "profile": "MID2_Mage_Frost.simc",
+  "sha256": "a0f8de0988fe31ccc9bed07f8f74b388c4289e835a2a96f3b1944d88f31e798b",
+  "market": {
+    "budgetCopper": 100000,
+    "auctions": [
+      {
+        "id": 501,
+        "item": {
+          "id": 268241,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 20000,
+        "quantity": 1
+      },
+      {
+        "id": 502,
+        "item": {
+          "id": 251147,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 25000,
+        "quantity": 1
+      },
+      {
+        "id": 503,
+        "item": {
+          "id": 271565,
+          "bonus_lists": [
+            12854,
+            13335
+          ]
+        },
+        "buyout": 35000,
+        "quantity": 1
+      },
+      {
+        "id": 504,
+        "item": {
+          "id": 271563,
+          "bonus_lists": [
+            12854,
+            13335
+          ]
+        },
+        "buyout": 40000,
+        "quantity": 1
+      },
+      {
+        "id": 505,
+        "item": {
+          "id": 268243,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 30000,
+        "quantity": 1
+      }
+    ],
+    "regional": {
+      "auctions": []
+    }
+  },
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "workers": 6,
+  "rows": [
+    {
+      "cost": 0,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {},
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100000,
+        "dps": 228242.3652852369,
+        "se": 876.9233095196848
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500000,
+        "dps": 226413.8406392085,
+        "se": 208.58988014788295
+      }
+    },
+    {
+      "cost": 40000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100001,
+        "dps": 233389.43308931656,
+        "se": 848.2308821734119
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500001,
+        "dps": 233089.57178672953,
+        "se": 223.4520840152465
+      }
+    },
+    {
+      "cost": 35000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100002,
+        "dps": 235154.28203321793,
+        "se": 869.812898487774
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500002,
+        "dps": 235448.41817796786,
+        "se": 224.73377152875372
+      }
+    },
+    {
+      "cost": 75000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100003,
+        "dps": 235166.87781456203,
+        "se": 873.2867038553387
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500003,
+        "dps": 234241.80671602898,
+        "se": 229.47881922625393
+      }
+    },
+    {
+      "cost": 30000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100004,
+        "dps": 227428.207164117,
+        "se": 736.0886474951606
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500004,
+        "dps": 227814.23841783035,
+        "se": 207.3799070203211
+      }
+    },
+    {
+      "cost": 70000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100005,
+        "dps": 234451.4666259567,
+        "se": 842.4605879961625
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500005,
+        "dps": 234087.1497133172,
+        "se": 218.69313622808008
+      }
+    },
+    {
+      "cost": 25000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100006,
+        "dps": 223568.47448952604,
+        "se": 859.2869244658473
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500006,
+        "dps": 222925.24862792023,
+        "se": 217.98251353148186
+      }
+    },
+    {
+      "cost": 65000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100007,
+        "dps": 228357.64269372905,
+        "se": 960.3605381418271
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500007,
+        "dps": 228665.00267327452,
+        "se": 204.63223466004422
+      }
+    },
+    {
+      "cost": 60000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100008,
+        "dps": 222907.8960498263,
+        "se": 883.6653901786601
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500008,
+        "dps": 223032.45585448368,
+        "se": 217.68506116975158
+      }
+    },
+    {
+      "cost": 100000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100009,
+        "dps": 231828.1870711075,
+        "se": 953.263268478651
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500009,
+        "dps": 232111.96511790593,
+        "se": 236.8659845228151
+      }
+    },
+    {
+      "cost": 55000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100010,
+        "dps": 225804.44794157133,
+        "se": 803.2766697032265
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500010,
+        "dps": 224380.04611496674,
+        "se": 212.52956118053328
+      }
+    },
+    {
+      "cost": 95000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100011,
+        "dps": 230130.15349343282,
+        "se": 742.912549609326
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500011,
+        "dps": 229905.86656445023,
+        "se": 212.32788996647582
+      }
+    },
+    {
+      "cost": 20000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100012,
+        "dps": 227390.78888428755,
+        "se": 762.6104112980279
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500012,
+        "dps": 227396.88857201295,
+        "se": 205.1499525583339
+      }
+    },
+    {
+      "cost": 60000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100013,
+        "dps": 226886.42998941694,
+        "se": 786.5165391088649
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500013,
+        "dps": 226016.92848487032,
+        "se": 204.49819190429272
+      }
+    },
+    {
+      "cost": 55000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100014,
+        "dps": 222533.25223114953,
+        "se": 747.7828285628829
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500014,
+        "dps": 222125.82373565802,
+        "se": 212.02319898247364
+      }
+    },
+    {
+      "cost": 95000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100015,
+        "dps": 235207.4075743692,
+        "se": 841.852179823898
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500015,
+        "dps": 235195.36229425884,
+        "se": 218.06210767009512
+      }
+    },
+    {
+      "cost": 50000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100016,
+        "dps": 227008.0752587994,
+        "se": 860.3184771652149
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500016,
+        "dps": 228363.3689630892,
+        "se": 207.42695299234265
+      }
+    },
+    {
+      "cost": 90000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100017,
+        "dps": 227091.81842018853,
+        "se": 884.255892056144
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500017,
+        "dps": 227423.52358536024,
+        "se": 206.2750387866484
+      }
+    },
+    {
+      "cost": 45000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100018,
+        "dps": 211550.48472905994,
+        "se": 870.9626249031602
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500018,
+        "dps": 210653.61999549213,
+        "se": 197.82445240855571
+      }
+    },
+    {
+      "cost": 85000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+        "legs": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100019,
+        "dps": 225473.73533347753,
+        "se": 929.6962178545825
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500019,
+        "dps": 224079.36184446773,
+        "se": 217.1298646080835
+      }
+    },
+    {
+      "cost": 80000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100020,
+        "dps": 221209.47729017414,
+        "se": 805.688616412409
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500020,
+        "dps": 222431.32277491817,
+        "se": 223.8401172778222
+      }
+    },
+    {
+      "cost": 75000,
+      "gear": {
+        "head": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+        "shoulders": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+        "chest": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+        "hands": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+        "legs": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 610100021,
+        "dps": 212433.7736966143,
+        "se": 755.4024901384126
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 611500021,
+        "dps": 212078.23658272,
+        "se": 194.07764881320688
+      }
+    }
+  ],
+  "loadout": {
+    "HEAD": {
+      "id": 271564,
+      "name": "crown_of_the_primal_leywarden",
+      "inventory_type": 1,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "crown_of_the_primal_leywarden,id=271564,bonus_id=12854/13335",
+      "set_id": 2060
+    },
+    "SHOULDER": {
+      "id": 271562,
+      "name": "primal_leywardens_manaflux",
+      "inventory_type": 3,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "primal_leywardens_manaflux,id=271562,bonus_id=12854/13335",
+      "set_id": 2060
+    },
+    "CHEST": {
+      "id": 271567,
+      "name": "crest_of_the_primal_leywarden",
+      "inventory_type": 20,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "crest_of_the_primal_leywarden,id=271567,bonus_id=12854/13335",
+      "set_id": 2060
+    },
+    "HANDS": {
+      "id": 268243,
+      "name": "grasps_of_the_eternal_shadow",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "grasps_of_the_eternal_shadow,id=268243,bonus_id=12854/13335",
+      "set_id": 0
+    },
+    "LEGS": {
+      "id": 268236,
+      "name": "initiates_sacrificial_tights",
+      "inventory_type": 7,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "initiates_sacrificial_tights,id=268236,bonus_id=12854/13335",
+      "set_id": 0
+    }
+  },
+  "screen_seconds": 2.7006088504567742,
+  "catalog": {
+    "271563": {
+      "id": 271563,
+      "name": "primal_leywardens_tailored_legwraps",
+      "inventory_type": 7,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "primal_leywardens_tailored_legwraps,id=271563,bonus_id=12854/13335",
+      "set_id": 2060,
+      "gildra_no_item_effects": true
+    },
+    "271565": {
+      "id": 271565,
+      "name": "primal_leywardens_manashapers",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "primal_leywardens_manashapers,id=271565,bonus_id=12854/13335",
+      "set_id": 2060,
+      "gildra_no_item_effects": true
+    },
+    "268243": {
+      "id": 268243,
+      "name": "grasps_of_the_eternal_shadow",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "grasps_of_the_eternal_shadow,id=268243,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "251147": {
+      "id": 251147,
+      "name": "hoarded_harvest_wrap",
+      "inventory_type": 5,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "hoarded_harvest_wrap,id=251147,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "268241": {
+      "id": 268241,
+      "name": "ornaments_of_the_eternal_coil",
+      "inventory_type": 3,
+      "item_class": 4,
+      "item_subclass": 1,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "ornaments_of_the_eternal_coil,id=268241,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    }
+  },
+  "max_child_rss_kib": 133136,
+  "reference_seconds": 25.4757246542722
+}

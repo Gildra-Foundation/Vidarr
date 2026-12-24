@@ -1,0 +1,882 @@
+{
+  "spec": 259,
+  "classId": 4,
+  "specSlug": "assassination",
+  "selectedSlots": [
+    "HEAD",
+    "SHOULDER",
+    "CHEST",
+    "HANDS",
+    "LEGS"
+  ],
+  "profile": "MID2_Rogue_Assassination.simc",
+  "sha256": "3f75aa6ae68ee7220aca91bddab78ba74452019d1eaba0515127e312335f4352",
+  "market": {
+    "budgetCopper": 100000,
+    "auctions": [
+      {
+        "id": 501,
+        "item": {
+          "id": 251223,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 20000,
+        "quantity": 1
+      },
+      {
+        "id": 502,
+        "item": {
+          "id": 251159,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 25000,
+        "quantity": 1
+      },
+      {
+        "id": 503,
+        "item": {
+          "id": 271511,
+          "bonus_lists": [
+            12854,
+            13335
+          ]
+        },
+        "buyout": 35000,
+        "quantity": 1
+      },
+      {
+        "id": 504,
+        "item": {
+          "id": 271509,
+          "bonus_lists": [
+            12854,
+            13335
+          ]
+        },
+        "buyout": 40000,
+        "quantity": 1
+      },
+      {
+        "id": 505,
+        "item": {
+          "id": 251124,
+          "bonus_lists": [
+            13335,
+            13848
+          ]
+        },
+        "buyout": 30000,
+        "quantity": 1
+      }
+    ],
+    "regional": {
+      "auctions": []
+    }
+  },
+  "build": "12.1.0.69587",
+  "revision": "18428cd",
+  "workers": 6,
+  "rows": [
+    {
+      "cost": 0,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {},
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100000,
+        "dps": 240154.55236842445,
+        "se": 773.1811950929001
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500000,
+        "dps": 239575.27526034915,
+        "se": 192.2983087543436
+      }
+    },
+    {
+      "cost": 40000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100001,
+        "dps": 255960.25529356944,
+        "se": 735.9648767614323
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500001,
+        "dps": 255824.24852569442,
+        "se": 201.07171108011337
+      }
+    },
+    {
+      "cost": 35000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100002,
+        "dps": 253941.941215209,
+        "se": 750.828982933978
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500002,
+        "dps": 255405.41112274452,
+        "se": 208.2227306308569
+      }
+    },
+    {
+      "cost": 75000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100003,
+        "dps": 256275.1672046244,
+        "se": 800.7259265184493
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500003,
+        "dps": 255507.22672009977,
+        "se": 202.46533425807078
+      }
+    },
+    {
+      "cost": 30000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100004,
+        "dps": 239171.52188689724,
+        "se": 704.4046370351558
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500004,
+        "dps": 240510.79531744873,
+        "se": 195.75404838059382
+      }
+    },
+    {
+      "cost": 70000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100005,
+        "dps": 257894.5667978521,
+        "se": 760.731390294169
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500005,
+        "dps": 257348.17232900474,
+        "se": 202.01726679907605
+      }
+    },
+    {
+      "cost": 25000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100006,
+        "dps": 241477.70390997737,
+        "se": 759.6617467704774
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500006,
+        "dps": 240675.7023228743,
+        "se": 201.92585786195207
+      }
+    },
+    {
+      "cost": 65000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100007,
+        "dps": 239255.09129175366,
+        "se": 708.7502884397805
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500007,
+        "dps": 240875.417269231,
+        "se": 190.11321978977384
+      }
+    },
+    {
+      "cost": 60000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100008,
+        "dps": 239454.53263648227,
+        "se": 766.4822890200139
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500008,
+        "dps": 240685.81684920788,
+        "se": 206.60921771773732
+      }
+    },
+    {
+      "cost": 100000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100009,
+        "dps": 256980.3105931426,
+        "se": 728.7177865355839
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500009,
+        "dps": 256900.78549178195,
+        "se": 200.43523607140943
+      }
+    },
+    {
+      "cost": 55000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100010,
+        "dps": 241729.59929815924,
+        "se": 702.526711090374
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500010,
+        "dps": 241988.9141324449,
+        "se": 192.79590273313298
+      }
+    },
+    {
+      "cost": 95000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "CHEST": 502,
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100011,
+        "dps": 242174.26556652627,
+        "se": 739.5870615803946
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500011,
+        "dps": 242339.29964162083,
+        "se": 192.7612715008726
+      }
+    },
+    {
+      "cost": 20000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100012,
+        "dps": 240239.97709017043,
+        "se": 713.8296050326738
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500012,
+        "dps": 240542.33170814376,
+        "se": 186.70340131377407
+      }
+    },
+    {
+      "cost": 60000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100013,
+        "dps": 241572.59761068996,
+        "se": 734.1301096107649
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500013,
+        "dps": 240519.13006038434,
+        "se": 185.02390700114674
+      }
+    },
+    {
+      "cost": 55000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100014,
+        "dps": 239238.52228330343,
+        "se": 775.1713232677015
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500014,
+        "dps": 240446.76434460824,
+        "se": 194.86825410906428
+      }
+    },
+    {
+      "cost": 95000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 503,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100015,
+        "dps": 258387.09262178635,
+        "se": 728.5946768743985
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500015,
+        "dps": 256784.12667982955,
+        "se": 206.7344347499503
+      }
+    },
+    {
+      "cost": 50000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100016,
+        "dps": 242605.89134641335,
+        "se": 694.0056911195966
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500016,
+        "dps": 241842.9077093137,
+        "se": 193.18660967619772
+      }
+    },
+    {
+      "cost": 90000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "HANDS": 505,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100017,
+        "dps": 241497.90664710992,
+        "se": 705.9564637749237
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500017,
+        "dps": 241468.55871522264,
+        "se": 183.95424122338056
+      }
+    },
+    {
+      "cost": 45000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100018,
+        "dps": 231841.79222067553,
+        "se": 731.2135279663001
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500018,
+        "dps": 230999.82957510836,
+        "se": 184.69723666052872
+      }
+    },
+    {
+      "cost": 85000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+        "legs": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "LEGS": 504
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100019,
+        "dps": 239626.85785363085,
+        "se": 733.6936625312715
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500019,
+        "dps": 241938.33666451697,
+        "se": 190.5115415590434
+      }
+    },
+    {
+      "cost": 80000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "HANDS": 503
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100020,
+        "dps": 241959.16553826595,
+        "se": 809.0636178673574
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500020,
+        "dps": 241785.03851491603,
+        "se": 197.73809744640147
+      }
+    },
+    {
+      "cost": 75000,
+      "gear": {
+        "head": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+        "shoulders": "somber_spaulders,id=251223,bonus_id=13335/13848",
+        "chest": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+        "hands": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+        "legs": "coiled_hex_legguards,id=268225,bonus_id=12854/13335"
+      },
+      "purchases": {
+        "SHOULDER": 501,
+        "CHEST": 502,
+        "HANDS": 505
+      },
+      "gem": 0,
+      "screen": {
+        "n": 100,
+        "seed": 620100021,
+        "dps": 232542.80891888228,
+        "se": 627.8287192646872
+      },
+      "reference": {
+        "n": 1500,
+        "seed": 621500021,
+        "dps": 232585.97181351224,
+        "se": 186.50534357944915
+      }
+    }
+  ],
+  "loadout": {
+    "HEAD": {
+      "id": 271510,
+      "name": "chosen_bloodslayers_spirit_shroud",
+      "inventory_type": 1,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "chosen_bloodslayers_spirit_shroud,id=271510,bonus_id=12854/13335",
+      "set_id": 2064
+    },
+    "SHOULDER": {
+      "id": 271508,
+      "name": "chosen_bloodslayers_voodoo_guards",
+      "inventory_type": 3,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "chosen_bloodslayers_voodoo_guards,id=271508,bonus_id=12854/13335",
+      "set_id": 2064
+    },
+    "CHEST": {
+      "id": 271513,
+      "name": "chosen_bloodslayers_banded_poncho",
+      "inventory_type": 5,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "chosen_bloodslayers_banded_poncho,id=271513,bonus_id=12854/13335",
+      "set_id": 2064
+    },
+    "HANDS": {
+      "id": 251124,
+      "name": "gauntlets_of_fevered_defense",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "gauntlets_of_fevered_defense,id=251124,bonus_id=12854/13335",
+      "set_id": 0
+    },
+    "LEGS": {
+      "id": 268225,
+      "name": "coiled_hex_legguards",
+      "inventory_type": 7,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "coiled_hex_legguards,id=268225,bonus_id=12854/13335",
+      "set_id": 0
+    }
+  },
+  "screen_seconds": 5.629920992068946,
+  "catalog": {
+    "271509": {
+      "id": 271509,
+      "name": "chosen_bloodslayers_reinforced_pants",
+      "inventory_type": 7,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "chosen_bloodslayers_reinforced_pants,id=271509,bonus_id=12854/13335",
+      "set_id": 2064,
+      "gildra_no_item_effects": true
+    },
+    "271511": {
+      "id": 271511,
+      "name": "chosen_bloodslayers_fanged_grips",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 334,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "chosen_bloodslayers_fanged_grips,id=271511,bonus_id=12854/13335",
+      "set_id": 2064,
+      "gildra_no_item_effects": true
+    },
+    "251124": {
+      "id": 251124,
+      "name": "gauntlets_of_fevered_defense",
+      "inventory_type": 10,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "gauntlets_of_fevered_defense,id=251124,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "251159": {
+      "id": 251159,
+      "name": "war_trial_vestments",
+      "inventory_type": 5,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "war_trial_vestments,id=251159,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    },
+    "251223": {
+      "id": 251223,
+      "name": "somber_spaulders",
+      "inventory_type": 3,
+      "item_class": 4,
+      "item_subclass": 2,
+      "unique_equipped": false,
+      "required_level": 90,
+      "required_profession_id": 0,
+      "unknown_bonus_count": 0,
+      "ilevel": 344,
+      "socket_colors": [
+        0,
+        0,
+        0
+      ],
+      "encoded_item": "somber_spaulders,id=251223,bonus_id=13335/13848",
+      "set_id": 0,
+      "gildra_no_item_effects": true
+    }
+  },
+  "max_child_rss_kib": 134460,
+  "reference_seconds": 63.195874432101846
+}
