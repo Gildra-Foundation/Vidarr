@@ -4,12 +4,13 @@ import { parseAuctionListings } from "../lib/wow/auctionBrowser.ts";
 import { summarizeAuctions } from "../lib/wow/auctionMarketSummary.ts";
 import { auctionEnhancementCatalogInfo as catalog, resolveExactEnhancements, normalizedEnhancement } from "../lib/wow/auctionEnhancementCatalog.ts";
 import { optimizeAuctionGearEnhancements } from "../lib/wow/auctionGearEnhancementOptimizer.ts";
-import { replayReceipt } from "./replay-auction-receipt.mjs";
+import { receiptChecker } from "./replay-auction-receipt.mjs";
 
-export function ringUpgrades(market, regional, metadata, engine) {
+export function ringUpgrades(offers, regional, metadata, engine) {
   if (engine.build !== catalog.build || !catalog.simcRevision.startsWith(engine.revision) ||
       engine.revision.length < 7) throw new Error("Unmatched enhancement data");
   const prices = Object.fromEntries(summarizeAuctions(parseAuctionListings(regional, "commodities")));
+  const check = receiptChecker(offers, prices);
   const available = rows => rows.filter(r => prices[r.consumableItemId]).map(normalizedEnhancement);
   function resolve(slot) {
     const item = metadata[slot.variantKey];
@@ -44,7 +45,7 @@ export function ringUpgrades(market, regional, metadata, engine) {
         if (!configuration.consumables.length) return bare;
         const result = { ...receipt.result, totalCopper: configuration.totalCopper, enhancement: { configuration } };
         const proposal = { result, budgetCopper: receipt.budgetCopper };
-        if (!replayReceipt(proposal, market, regional).exact) throw new Error("Invalid combined receipt");
+        if (!check(proposal).exact) throw new Error("Invalid combined receipt");
         return measure(proposal);
       },
     };

@@ -21,6 +21,19 @@ export function replayReceipt(receipt, realm, regional) {
   return verify(receipt, () => realm, () => regional);
 }
 
+// Batch callers already parsed this immutable snapshot. Reuse its lot index
+// and exact regional ladders. Never reuse this closure across refreshes.
+export function receiptChecker(offers, prices) {
+  const index = new Map(offers.map(offer => [offer.auctionId, offer]));
+  return ({ result, budgetCopper }) => {
+    if (!validShoppingReceipt(result, budgetCopper)) throw new Error("invalid_receipt");
+    const rows = buildAuctionShoppingRows(result.purchases, result.enhancement?.configuration.consumables);
+    const selected = rows.filter(r => r.kind === "item").map(r => index.get(r.auctionId))
+      .filter(Boolean).map(o => ({ ...o, variantKey: auctionVariantKey(o) }));
+    return checkRows(result, budgetCopper, rows, selected, prices);
+  };
+}
+
 function verify({ result, budgetCopper }, loadRealm, loadRegional) {
   if (!validShoppingReceipt(result, budgetCopper)) throw new Error("invalid_receipt");
   const rows = buildAuctionShoppingRows(result.purchases, result.enhancement?.configuration.consumables);
@@ -30,10 +43,14 @@ function verify({ result, budgetCopper }, loadRealm, loadRegional) {
   const { selected, intake } = readLots(loadRealm(), lots);
   const commodities = parseAuctionListings(loadRegional(), "commodities");
   const prices = Object.fromEntries(summarizeAuctions(commodities.filter(r => goods.has(r.itemId))));
+  return { intake, regionalRows: commodities.length, ...checkRows(result, budgetCopper, rows, selected, prices) };
+}
+
+function checkRows(result, budgetCopper, rows, selected, prices) {
   const checked = checkAuctionShoppingRows(rows, [], selected, prices);
   const budget = shoppingBudget(checked, budgetCopper, result.totalCopper !== null);
   return {
-    intake, regionalRows: commodities.length, ...budget,
+    ...budget,
     exact: budget.budgetStatus === "within" && result.totalCopper === budget.remainingCopper &&
       checked.every(r => r.status === "available"),
     rows: checked.map(({ key, status, quotedCopper, currentCopper }) => ({ key, status, quotedCopper, currentCopper })),

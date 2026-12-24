@@ -5,7 +5,7 @@ import { parseAuctionSnapshotRows } from "../lib/wow/auctionMarket.ts";
 import { auctionVariantKey } from "../lib/wow/auctionItemVariant.ts";
 import { equipmentCompatibility } from "../lib/wow/gearCompatibility.ts";
 import { assembleAuctionGear, auctionGearPurchase, auctionPlanCost } from "../lib/wow/auctionGearPlanner.ts";
-import { replayReceipt } from "./replay-auction-receipt.mjs";
+import { receiptChecker } from "./replay-auction-receipt.mjs";
 
 const slots = ["FINGER_1", "FINGER_2"];
 const input = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
@@ -18,11 +18,12 @@ async function receive() {
 const { market, specId, classId, regional, engine } = await receive();
 const { budgetCopper } = market;
 const { offers, intake } = parseAuctionSnapshotRows(market);
+const checkBare = receiptChecker(offers, {});
 const affordable = offers.filter(o => o.buyoutCopper <= budgetCopper);
 const variants = new Map(affordable.map(o => [auctionVariantKey(o), o]));
 console.log(JSON.stringify({ variants: Object.fromEntries(variants) }));
 const { metadata, loadout } = await receive();
-const expand = regional ? ringUpgrades(market, regional, metadata, engine) : null;
+const expand = regional ? ringUpgrades(offers, regional, metadata, engine) : null;
 const options = affordable.flatMap(offer => {
   const key = auctionVariantKey(offer);
   const item = metadata[key];
@@ -50,7 +51,7 @@ async function simulate(selection) {
   const itemsCopper = auctionPlanCost(selection);
   const result = { purchases: selection.map(auctionGearPurchase), itemsCopper, totalCopper: itemsCopper };
   const receipt = { result, budgetCopper };
-  if (!replayReceipt(receipt, market, { auctions: [] }).exact) throw new Error("Receipt mismatch");
+  if (!checkBare(receipt).exact) throw new Error("Receipt mismatch");
   const bare = await measure(receipt);
   if (expand) await expand(receipt, bare, measure);
   return bare;
