@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readEversongEvidence } from "../../../scripts/replay-auction-eversong.mjs";
-import { pairDomain, replayPair } from "../../../scripts/replay-auction-eversong-pair.mjs";
+import { pairDomain, replayPair, screenPair } from "../../../scripts/replay-auction-eversong-pair.mjs";
 import { receiptChecker } from "../../../scripts/replay-auction-receipt.mjs";
 
 const read = (name) => readFileSync(new URL("./fixtures/eversong/" + name, import.meta.url), "utf8");
@@ -60,5 +60,27 @@ test("either item going out of stock invalidates the combined purchase", async (
       o.auctionId === id ? { ...o, buyoutCopper: o.buyoutCopper + 1 } : o,
     );
     assert.equal(receiptChecker(raised, {})(receipt).exact, false);
+  }
+});
+
+test("Eversong pair screening measures purchases separately from keeping the baseline", () => {
+  const data = domain();
+  for (const [mode, stage, method, first, mae, maxError] of [
+    ["equipped", "candidate", "add", 69, 0.5761, 1.0964],
+    ["equipped", "candidate", "multiply", 69, 0.3997, 0.8347],
+    ["equipped", "finalist", "add", 77, 0.3733, 0.9018],
+    ["equipped", "finalist", "multiply", 77, 0.2113, 0.5627],
+    ["empty", "candidate", "add", 73, 0.2774, 1.2692],
+    ["empty", "candidate", "multiply", 74, 0.2821, 1.2948],
+    ["empty", "finalist", "add", 40, 0.1375, 0.6953],
+    ["empty", "finalist", "multiply", 40, 0.1288, 0.7047],
+  ]) {
+    const report = screenPair(data, mode, stage, method);
+    assert.equal(report.prices, 77);
+    assert.equal(report.first, first);
+    assert.equal(report.hit, report.prices);
+    assert.equal(report.worstLoss, 0);
+    assert.equal(Number(report.mae.toFixed(4)), mae);
+    assert.equal(Number(report.maxError.toFixed(4)), maxError);
   }
 });

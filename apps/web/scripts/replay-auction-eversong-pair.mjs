@@ -146,3 +146,56 @@ export async function replayPair(domain, budgetCopper, mode, pageSize = 2000) {
     receipt,
   };
 }
+
+// Offline experiment. Keep pair measurements outside the prediction step.
+// Count only purchases for recall so keeping existing gear cannot inflate it.
+export function screenPair(domain, mode, stage, method) {
+  const singles = domain.scores[stage][mode];
+  const reference = domain.scores.finalist[mode];
+  const baseline = singles.get("").dps;
+  const truth = reference.get("").dps;
+  const variants = new Map();
+  for (const choice of domain.choices) {
+    if (!choice.key) continue;
+    const prior = variants.get(choice.key);
+    if (prior && prior.cost <= choice.cost) continue;
+    const values = choice.items.map((o) => singles.get(o.variantKey).dps);
+    let predicted = values[0];
+    if (values.length === 2) {
+      predicted = method === "add" ? values[0] + values[1] - baseline : (values[0] * values[1]) / baseline;
+    }
+    variants.set(choice.key, { key: choice.key, cost: choice.cost, predicted, pair: values.length === 2 });
+  }
+  const rows = [...variants.values()].map((row) => ({ ...row, actual: reference.get(row.key).dps }));
+  const pairs = rows.filter((row) => row.pair);
+  const errors = pairs.map((row) => Math.abs(row.predicted / row.actual - 1) * 100);
+  const gain = pairs.map((row) => 100 * Math.abs(row.predicted / baseline - row.actual / truth));
+  const rank = (field) => (a, b) => b[field] - a[field] || a.cost - b.cost || a.key.localeCompare(b.key);
+  const budgets = [...new Set(rows.map((r) => r.cost))].sort((a, b) => a - b);
+  let first = 0,
+    hit = 0,
+    worstLoss = 0,
+    maxExtra = 0;
+  for (const budget of budgets) {
+    const available = rows.filter((r) => r.cost <= budget);
+    const [winner] = available.sort(rank("actual"));
+    const top = available.sort(rank("predicted")).slice(0, 5);
+    if (top[0] === winner) first++;
+    if (top.includes(winner)) hit++;
+    const verified = Math.max(truth, ...top.map((r) => r.actual));
+    worstLoss = Math.max(worstLoss, (100 * (Math.max(truth, winner.actual) - verified)) / truth);
+    maxExtra = Math.max(maxExtra, top.filter((r) => r.pair || stage === "candidate").length);
+  }
+  return {
+    mode,
+    stage,
+    method,
+    prices: budgets.length,
+    first,
+    hit,
+    worstLoss,
+    maxExtra,
+    mae: gain.reduce((a, b) => a + b) / gain.length,
+    maxError: Math.max(...errors),
+  };
+}
