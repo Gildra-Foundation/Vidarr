@@ -38,7 +38,13 @@ def trace(sim, build, haste, yards, seconds):
                 *(["channel_lag=0"] if build in CHANNELS else []),
                 *(
                     ["default_aura_delay_stddev=0"]
-                    if build in ("stargazer", "moons_blessing", "lunar_storm")
+                    if build
+                    in (
+                        "stargazer",
+                        "moons_blessing",
+                        "lunar_storm",
+                        "sanctified_armaments",
+                    )
                     else []
                 ),
                 "debug=1",
@@ -58,6 +64,15 @@ def trace(sim, build, haste, yards, seconds):
         )
         if not residual:
             raise ValueError("Missing residual ticks")
+    armaments = []
+    if build == "sanctified_armaments":
+        armaments = re.findall(
+            r"^([0-9.]+) Player 'Marks' Action 'sanctified_armaments' \(1253836\) ticks .*? on Enemy 'Fluffy_Pillow' for ([0-9.]+) arcane damage \(hit\)$",
+            log,
+            re.M,
+        )
+        if not armaments:
+            raise ValueError("Missing Sanctified Armaments ticks")
     if build in WITH_EXPLOSIVE:
         hits.extend(
             re.findall(
@@ -70,7 +85,10 @@ def trace(sim, build, haste, yards, seconds):
         doc["git_revision"] != "18428cd"
         or p["talents"] != BUILDS[build]
         or abs(
-            (sum(float(x[2]) for x in hits) + sum(float(v) for _, v in residual))
+            (
+                sum(float(x[2]) for x in hits)
+                + sum(float(v) for _, v in residual + armaments)
+            )
             / seconds
             - p["collected_data"]["dps"]["mean"]
         )
@@ -78,14 +96,31 @@ def trace(sim, build, haste, yards, seconds):
     ):
         raise ValueError("Invalid trace")
     events = []
-    if build in ("stargazer", "moons_blessing", "lunar_storm"):
+    if armaments:
+        applications = re.findall(
+            r"^([0-9.]+) Marks sanctified_armaments residual_action delay_event_execute target=Fluffy_Pillow amount=([0-9.]+)",
+            log,
+            re.M,
+        )
+        expected = [
+            (int(Decimal(t) * 1000) + 30, float(a) * 0.25)
+            for t, k, a, _ in hits
+            if k == "257045" and int(Decimal(t) * 1000) + 30 < seconds * 1000
+        ]
+        for (t, a), (when, amount) in zip(applications, expected, strict=True):
+            if int(Decimal(t) * 1000) != when or abs(float(a) - amount) > 1e-6:
+                raise ValueError("Unexpected Rapid Fire contribution")
+            events.append((when, "h" + a))
+        for t, a in armaments:
+            events.append((int(Decimal(t) * 1000), "u" + a))
+    if build in ("stargazer", "moons_blessing", "lunar_storm", "sanctified_armaments"):
         for t, count in re.findall(
             r"^([0-9.]+) Player 'Marks' gains Buff 'stargazer' \(1253750\) \(stacks=(\d+)\)",
             log,
             re.M,
         ):
             events.append((int(Decimal(t) * 1000), "g" + count))
-    if build in ("moons_blessing", "lunar_storm"):
+    if build in ("moons_blessing", "lunar_storm", "sanctified_armaments"):
         grants = re.findall(r"^([0-9.]+) \[PROC\] Sentinel's Mark:", log, re.M)
         if len(grants) != sum(
             x["count"] for x in p["procs"] if x["name"] == "Sentinel's Mark"

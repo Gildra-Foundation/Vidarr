@@ -102,8 +102,20 @@ MOON = {
 STORM = {
     "lunar_storm": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWAyMYDAAAAAAAAMjZMziZMzMmBjpZMYstMzMzMzMzMLMzygZAAAjZmxAAbbwAsxMbzYA"
 }
-FINISH = BASE_FINISH | HERO | STARS | MOON | STORM
-BLEEDS = ("master", "both_procs", "mid2_class", *HERO, *STARS, *MOON, *STORM)
+ARMAMENTS = {
+    "sanctified_armaments": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAYbDGgNmZbGD"
+}
+FINISH = BASE_FINISH | HERO | STARS | MOON | STORM | ARMAMENTS
+BLEEDS = (
+    "master",
+    "both_procs",
+    "mid2_class",
+    *HERO,
+    *STARS,
+    *MOON,
+    *STORM,
+    *ARMAMENTS,
+)
 
 VOLUME = {
     "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
@@ -199,6 +211,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--armaments": (ARMAMENTS, 299000000),
         "--storm": (STORM, 295000000),
         "--moon": (MOON, 291000000),
         "--stars": (STARS, 287000000),
@@ -241,6 +254,11 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in ARMAMENTS:
+        return [
+            s + "/sanctified_armaments:1" if s.startswith("hero_talents=") else s
+            for s in profile("lunar_storm")
+        ]
     if build in STORM:
         return [
             s + "/lunar_storm:1" if s.startswith("hero_talents=") else s
@@ -433,6 +451,9 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
                 for s in p["stats"]
                 if s["name"] == "master_marksman"
             )
+        if build in ARMAMENTS:
+            expected.add("sanctified_armaments")
+            expected_ticks.add("sanctified_armaments")
         if set(ticks) != expected_ticks:
             raise ValueError(ticks)
         shots.update(ticks)
@@ -444,6 +465,8 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         for name in ("kill_shot", "kill_shot_unload"):
             expected.add(name)
             shots.setdefault(name, 0)
+    if build in STORM or build in ARMAMENTS:
+        expected.add("lunar_storm")
     if set(shots) != expected:
         raise ValueError(shots)
     row = (
@@ -467,6 +490,8 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
             if build in FINISH
             else []
         ),
+        *([shots["lunar_storm"]] if build in STORM or build in ARMAMENTS else []),
+        *([shots["sanctified_armaments"]] if build in ARMAMENTS else []),
         d["mean"],
         d["mean_std_dev"],
     )

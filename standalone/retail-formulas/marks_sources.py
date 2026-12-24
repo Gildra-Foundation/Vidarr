@@ -61,7 +61,12 @@ def sample(args):
         raise ValueError(seed)
     if not cls and p["talents"] != m.BUILDS[build]:
         raise ValueError("Unexpected talent string")
-    sums = dict.fromkeys(SOURCES + (("lunar_storm",) if build in m.STORM else ()), 0.0)
+    sums = dict.fromkeys(
+        SOURCES
+        + (("lunar_storm",) if build in m.STORM or build in m.ARMAMENTS else ())
+        + (("sanctified_armaments",) if build in m.ARMAMENTS else ()),
+        0.0,
+    )
     for s in p["stats"]:
         if "portion_aps" in s:
             sums[s["name"].removesuffix("_unload")] += s["portion_aps"]["mean"]
@@ -126,7 +131,12 @@ def cases():
 
 
 if __name__ == "__main__":
-    if "--storm" in sys.argv:
+    if "--armaments" in sys.argv:
+        rows = [
+            ("sanctified_armaments", "", r, 300000000 + i)
+            for i, r in enumerate(m.RATINGS)
+        ]
+    elif "--storm" in sys.argv:
         rows = [("lunar_storm", "", r, 296000000 + i) for i, r in enumerate(m.RATINGS)]
     elif "--moon" in sys.argv:
         rows = [
@@ -152,7 +162,11 @@ if __name__ == "__main__":
             "seed",
             "n",
             *SOURCES,
-            *(["lunar_storm"] if "--storm" in sys.argv else []),
+            *(
+                ["lunar_storm", "sanctified_armaments"]
+                if "--armaments" in sys.argv
+                else ["lunar_storm"] if "--storm" in sys.argv else []
+            ),
             "dps",
             "se",
         )
