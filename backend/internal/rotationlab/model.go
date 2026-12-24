@@ -229,5 +229,6 @@ type SimulationResult struct {
 	Metrics             []Metric             `json:"metrics"`
 	CreatedAt           time.Time            `json:"-"`
 
+	ModelWarning            bool `json:"simcModelWarningV1,omitempty"`
 	FuryWithoutLeechHealing bool `json:"furyWithoutLeechHealingV1,omitempty"`
 }

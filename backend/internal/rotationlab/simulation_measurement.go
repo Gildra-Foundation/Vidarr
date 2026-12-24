@@ -51,7 +51,7 @@ func measurementResult(input SimulationInput, m batchMeasurement, weights *aucti
 		source, notice = "user-priority-model", "SimulationCraft measured the character gear with the selected combat policy."
 	}
 	return SimulationResult{
-		Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
+		ModelWarning: m.ModelWarning, Tank: tank, AuctionWeights: weights, ID: uuid.NewString(), Status: "completed", Engine: m.Engine,
 		Scenario: input.Scenario, FightLengthSeconds: input.FightLengthSeconds, Targets: input.Targets,
 		DPS: m.DPS, DPSMean: m.DPSMean, DPSError: m.DPSError, Iterations: m.Iterations, Confidence: m.Confidence,
 		FuryWithoutLeechHealing: input.Armory != nil && input.GearChange == nil && len(input.GearChanges) == 0 && m.furyWithoutLeechHealing,

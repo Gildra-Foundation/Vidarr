@@ -31,12 +31,13 @@ type simulationBatch struct {
 }
 
 type batchMeasurement struct {
-	DPS        int     `json:"dps"`
-	DPSMean    float64 `json:"dpsMean"`
-	DPSError   float64 `json:"dpsError"`
-	Iterations int     `json:"iterations"`
-	Confidence int     `json:"confidence"`
-	Engine     string  `json:"engine"`
+	DPS          int     `json:"dps"`
+	DPSMean      float64 `json:"dpsMean"`
+	DPSError     float64 `json:"dpsError"`
+	Iterations   int     `json:"iterations"`
+	Confidence   int     `json:"confidence"`
+	Engine       string  `json:"engine"`
+	ModelWarning bool    `json:"simcModelWarningV1,omitempty"`
 
 	// Measured on this physical build, at this precision and seed.
 	EquivalentBootRatings byte `json:"equivalentBootRatingsV1,omitempty"`
@@ -160,6 +161,9 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 	// The two native JSON schemas use different names for standard error.
 	// A missing standard error must never turn into a zero-width interval.
 	var report struct {
+		Logs []struct {
+			Level string `json:"level"`
+		} `json:"logs"`
 		Version     string `json:"version"`
 		GitRevision string `json:"git_revision"`
 		Sim         struct {
@@ -195,6 +199,18 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 	if err := json.Unmarshal(payload, &report); err != nil {
 		return nil, fmt.Errorf("decode SimulationCraft batch report: %w", err)
 	}
+	// Logs belong to the entire report. Never attribute a warning to a
+	// specific item or forward free-form diagnostics to the public API.
+	warning := false
+	for _, entry := range report.Logs {
+		switch entry.Level {
+		case "trivial":
+		case "severe", "not_yet_implemented":
+			return nil, errors.New("unsupported SimulationCraft auction mechanics")
+		default:
+			warning = true
+		}
+	}
 	sim := report.Sim
 	if !sim.Options.matches(input, sim.Events) {
 		return nil, errors.New("SimulationCraft auction encounter mismatch")
@@ -219,7 +235,7 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 			standardError == nil || *standardError < 0 || iterations != budget {
 			return errors.New("invalid SimulationCraft batch measurement")
 		}
-		measurements[i] = batchMeasurement{DPS: int(math.Round(mean)), DPSMean: mean, DPSError: *standardError, Iterations: iterations, Confidence: confidence, Engine: engine}
+		measurements[i] = batchMeasurement{DPS: int(math.Round(mean)), DPSMean: mean, DPSError: *standardError, Iterations: iterations, Confidence: confidence, Engine: engine, ModelWarning: warning}
 		return nil
 	}
 	base := sim.Players[0].CollectedData

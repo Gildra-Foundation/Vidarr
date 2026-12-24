@@ -78,9 +78,9 @@ cat > report.json <<'REPORT'
 			t.Fatal(err)
 		}
 		want := []batchMeasurement{
-			{4322, 4321.87654, .78, 100, 95, "SimulationCraft 1210-01 · 18428cd", 0, 0, false},
-			{1235, 1234.56789, 0, 100, 95, "SimulationCraft 1210-01 · 18428cd", 0, 0, false},
-			{8765, 8765.4321, 1.23, 100, 95, "SimulationCraft 1210-01 · 18428cd", 0, 0, false},
+			{DPS: 4322, DPSMean: 4321.87654, DPSError: .78, Iterations: 100, Confidence: 95, Engine: "SimulationCraft 1210-01 · 18428cd"},
+			{DPS: 1235, DPSMean: 1234.56789, DPSError: 0, Iterations: 100, Confidence: 95, Engine: "SimulationCraft 1210-01 · 18428cd"},
+			{DPS: 8765, DPSMean: 8765.4321, DPSError: 1.23, Iterations: 100, Confidence: 95, Engine: "SimulationCraft 1210-01 · 18428cd"},
 		}
 		if len(reply.Results) != len(want) {
 			t.Fatal(reply)
