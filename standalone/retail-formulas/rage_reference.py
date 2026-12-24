@@ -265,6 +265,13 @@ def reference(
             executioner=buffs.get("executioner", 0),
         )
     if demise:
+        if "bladestorm" not in by_name:
+            slayer = by_name["slayers_strike"]
+            result.update(
+                slayer=damage("slayers_strike"),
+                slayer_hits=slayer["num_executes"]["mean"],
+                executioner=buffs.get("executioner", 0),
+            )
         reap = by_name.get("reap_the_storm_execute")
         result.update(
             imminent=buffs.get("imminent_demise", 0),
