@@ -165,3 +165,51 @@ fn live_auto_shot_batch() {
     assert!(mae <= 0.2);
     assert_eq!(best(|x| x.0), best(|x| x.1));
 }
+
+#[test]
+fn sentinel_native() {
+    use retail_formulas::marks::Sentinel;
+    let fight = Encounter::new(vec![phase(120000)]).unwrap();
+    let mut cases = 0;
+    let mut good = true;
+    for row in include_str!("sentinel.csv").lines().skip(1) {
+        let (build, values) = row.split_once(',').unwrap();
+        let code = match build {
+            "precise" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIAAghBAAAAAAAAAAAA",
+            "critical" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBAMMAAAAAAAAAAAAA",
+            _ => panic!(),
+        };
+        let v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        let plan = Plan::sentinel_bow(
+            v[1] as u32,
+            v[2] as u32,
+            Ratings::secondary(v[3..7].try_into().unwrap()),
+            40.,
+            Sentinel::decode(code).unwrap(),
+        )
+        .unwrap();
+        let mut hits = Hits::default();
+        fight.run(&mut plan.start(7), &mut hits).unwrap();
+        let counts =
+            [75, 185358, 56641, 19434].map(|id| hits.0.iter().filter(|x| x.1 == id).count() as f64);
+        let dps = fight.dps(&mut plan.start(7)).unwrap();
+        let error = 100. * (dps / v[13] - 1.);
+        println!(
+            "{} {:.4} {:.4} {:.4}% {:?} vs {:?}",
+            v[7],
+            dps,
+            v[13],
+            error,
+            counts,
+            &v[9..13]
+        );
+        good &= counts == v[9..13] && error.abs() <= 0.5 && (dps - v[13]).abs() < 4. * v[14];
+        cases += 1;
+    }
+    assert_eq!(cases, 12);
+    assert!(good);
+    assert!(
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIAAAMAAAAAAAAAAAAA")
+            .is_err()
+    );
+}
