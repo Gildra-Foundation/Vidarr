@@ -243,6 +243,7 @@ fn sentinel_trace() {
         .chain(include_str!("marks_hero_trace.txt").lines())
         .chain(include_str!("marks_stars_trace.txt").lines())
         .chain(include_str!("marks_moon_trace.txt").lines())
+        .chain(include_str!("marks_storm_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -394,6 +395,26 @@ fn sentinel_trace() {
             }
             assert_eq!(multipliers.next(), None);
         }
+        if line.contains("/1253733") && haste == 1050. && seconds == 120 {
+            // The marked Aimed Shot lands at 6.685 s. The fourth pulse
+            // crits in Live with 1385 AP and a 37.15217% critical chance.
+            let pulses = hits
+                .0
+                .iter()
+                .filter(|x| x.1 == 1253733)
+                .take(4)
+                .collect::<Vec<_>>();
+            assert_eq!(
+                pulses.iter().map(|x| x.0).collect::<Vec<_>>(),
+                [6835, 6985, 7135, 7285]
+            );
+            let expected = 2770. + 0.3715217 * (8030.547466 - 2770.);
+            assert!(
+                (pulses[3].2 - expected).abs() < 0.001,
+                "Lunar Storm {} vs {expected}",
+                pulses[3].2
+            );
+        }
         // Live 18428cd: launched at 19.981 with Trueshot (crit 0.3715217).
         // Stargazer reaches three stacks at 20.011, Trueshot ends at 20.546.
         // At 20.552 the critical hit is 22243.163195 from 9816.059548 raw.
@@ -474,7 +495,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 288);
+    assert_eq!(cases, 294);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -842,7 +863,16 @@ fn shared_trajectories_preserve_single_candidate_results() {
             .unwrap(),
     )
     .unwrap();
+    let storm = Sentinel::decode(
+        include_str!("marks_storm_trace.txt")
+            .split_whitespace()
+            .next()
+            .unwrap(),
+    )
+    .unwrap();
     let inputs = [
+        (storm, 40., 930., 420),
+        (storm, 40., 930., 260),
         (moon, 40., 930., 420),
         (moon, 40., 930., 260),
         (stars, 40., 930., 420),

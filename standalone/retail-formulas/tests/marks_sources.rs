@@ -5,7 +5,7 @@ use retail_formulas::{
 };
 
 #[derive(Default)]
-struct Sources([f64; 9]);
+struct Sources([f64; 10]);
 impl Sink for Sources {
     fn record(&mut self, _: Ms, e: Event) {
         let index = match e.spell {
@@ -18,6 +18,7 @@ impl Sink for Sources {
             53351 => 6,
             260247 => 7,
             269576 => 8,
+            1253733 => 9,
             _ => panic!("unexpected source {}", e.spell),
         };
         self.0[index] += e.amount;
@@ -34,11 +35,22 @@ fn compare(data: &str, cases: usize) {
     }])
     .unwrap();
     let mut ok = true;
+    let count = if data
+        .lines()
+        .next()
+        .unwrap()
+        .ends_with(",lunar_storm,dps,se")
+    {
+        10
+    } else {
+        9
+    };
+    let dps = 11 + count;
     for line in data.lines().skip(1) {
         let row: Vec<_> = line.split(',').collect();
-        assert_eq!(row.len(), 22);
+        assert_eq!(row.len(), dps + 2);
         let value = |i: usize| row[i].parse::<f64>().unwrap();
-        assert!((value(20) - (11..20).map(value).sum::<f64>()).abs() < 1e-6);
+        assert!((value(dps) - (11..dps).map(value).sum::<f64>()).abs() < 1e-6);
         let plan = Plan::sentinel_bow(
             row[3].parse().unwrap(),
             row[4].parse().unwrap(),
@@ -59,13 +71,14 @@ fn compare(data: &str, cases: usize) {
                 )
                 .unwrap();
         }
-        let mut delta = [0.; 9];
-        for (i, total) in sources.0.iter().enumerate() {
+        let mut delta = vec![0.; count];
+        assert!(sources.0[count..].iter().all(|x| *x == 0.));
+        for (i, total) in sources.0[..count].iter().enumerate() {
             delta[i] = total / (120. * n as f64) - value(11 + i);
             // Bound source errors individually so offsets cannot hide a missing effect.
-            ok &= delta[i].abs() <= 0.0015 * value(20);
+            ok &= delta[i].abs() <= 0.0015 * value(dps);
         }
-        let pct = delta.iter().sum::<f64>() * 100. / value(20);
+        let pct = delta.iter().sum::<f64>() * 100. / value(dps);
         eprintln!(
             "{seed} {} {} {pct:.4}% {delta:.2?}",
             row[0],
@@ -99,4 +112,9 @@ fn stargazer_sources() {
 #[test]
 fn moon_sources() {
     compare(include_str!("marks_moon.csv"), 6)
+}
+
+#[test]
+fn storm_sources() {
+    compare(include_str!("marks_storm.csv"), 6)
 }

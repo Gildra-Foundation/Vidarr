@@ -7,6 +7,7 @@ mod finish;
 mod hero;
 mod mark;
 mod passives;
+mod storm;
 mod trueshot;
 mod volley;
 use crate::Lifetime;
@@ -287,6 +288,7 @@ pub struct Plan {
     finish: Option<finish::Finish>,
     kill: Option<KillShot>,
     volley: Option<volley::Volley>,
+    storm: Option<storm::Storm>,
     build: Option<Sentinel>,
     haste: f64,
     yards: f64,
@@ -376,9 +378,8 @@ impl Plan {
         };
         let expected =
             |chance: f64| 1. + chance.min(1.) * modifiers.crit_bonus * critical.bonus(0.);
-        let multiplier = (1. + bonus.damage_versatility)
-            * expected(crit)
-            * (1. + value(193468, 2, Op::Mastery)?);
+        let background = (1. + bonus.damage_versatility) * expected(crit);
+        let multiplier = background * (1. + value(193468, 2, Op::Mastery)?);
         // A three-second bow contributes AP * 3 / 6 plus mean weapon damage.
         // Sniper Training only multiplies foreground shots.
         let mut auto = Shot {
@@ -664,6 +665,14 @@ impl Plan {
             haste,
             yards,
             rapid,
+            storm: if build.is_some_and(|b| b.hero.storm) {
+                // Background arcane attack. No Sniper Training, physical armor or Take Aim direct modifier.
+                Some(storm::Storm::new(
+                    value(storm::DAMAGE, 1, Op::Damage)? * background,
+                )?)
+            } else {
+                None
+            },
             volley: build
                 .filter(|b| b.volley)
                 .map(|b| {
@@ -786,6 +795,8 @@ impl Plan {
             explosive_ready: 0,
             volley_ready: 0,
             ground: None,
+            storm: None,
+            mark_until: 0,
             kill_ready: 0,
             free_until: 0,
             dot: self.explosive.as_ref().map(|x| x.ticks.clone()),
@@ -837,6 +848,8 @@ pub struct Marks<'a> {
     explosive_ready: Ms,
     volley_ready: Ms,
     ground: Option<PulseTrain>,
+    storm: Option<PulseTrain>,
+    mark_until: Ms,
     kill_ready: Ms,
     free_until: Ms,
     dot: Option<retail_combat::periodic::RefreshedTicks>,
@@ -943,7 +956,7 @@ impl<'a> Marks<'a> {
     fn apply_mark(&mut self, now: Ms, a: &Aimed, chance: f64) -> Result<(), Error> {
         // A single success advances Aimed Shot and grants both marks.
         // Keep the exact marginal distributions for builds without feedback.
-        let chance = if a.moon_reduction > 0 {
+        let chance = if a.moon_reduction > 0 || self.plan.storm.is_some() {
             if let Some(grants) = self.moon_grants {
                 if grants.first() != Some(&now) {
                     if chance == 1. {
@@ -955,6 +968,7 @@ impl<'a> Marks<'a> {
             } else if chance < 1. && !self.moon_rng.roll(chance) {
                 return Ok(());
             }
+            self.mark_until = now.checked_add(a.mark_duration).ok_or(Error::Duration)?;
             let pool = self.pool.as_mut().ok_or(Error::Unavailable)?;
             pool.reduce((a.moon_reduction as f64 * self.aimed_rate) as Ms)?;
             if self.queued == Some(Queued::Aimed) && pool.available() > 0 {
@@ -1131,6 +1145,23 @@ impl Actor for Marks<'_> {
             stacks.advance(now)?;
         }
         self.settle(now, w.encounter_end, target, out)?;
+        if let Some(train) = &mut self.storm {
+            if train.consume(now)? {
+                let tick = self.snapshot(p.storm.as_ref().ok_or(Error::Unavailable)?.tick);
+                self.impact(
+                    now,
+                    w,
+                    Event {
+                        source: self.source,
+                        target,
+                        kind: Kind::Damage,
+                        spell: tick.spell,
+                        amount: tick.amount,
+                    },
+                    out,
+                )?;
+            }
+        }
         if let Some(ground) = &mut self.ground {
             if ground.consume(now)? {
                 let mut tick = self.snapshot(p.volley.as_ref().ok_or(Error::Unavailable)?.tick);
@@ -1177,7 +1208,22 @@ impl Actor for Marks<'_> {
             if let Some(a) = &p.aimed {
                 match finish::base(hit.spell) {
                     ARCANE | KILL if hit.rolls_mark => self.roll_mark(now, a)?,
-                    AIMED => self.mark.impact(),
+                    AIMED => {
+                        if let Some(storm) = &p.storm {
+                            if self.mark.consumed() && self.mark_until > now {
+                                if self
+                                    .storm
+                                    .as_ref()
+                                    .and_then(PulseTrain::next_tick)
+                                    .is_some()
+                                {
+                                    return Err(Error::Unsupported);
+                                }
+                                self.storm = Some(storm.start(now)?);
+                            }
+                        }
+                        self.mark.impact();
+                    }
                     75 => {
                         if let Some((chance, duration)) = a.lock {
                             if self.lock_proc.roll(chance)? {
@@ -1402,6 +1448,7 @@ impl Actor for Marks<'_> {
             self.deposits.and_then(|rows| rows.first().map(|x| x.0)),
             self.dot.as_ref().and_then(|d| d.next_tick()),
             self.ground.as_ref().and_then(PulseTrain::next_tick),
+            self.storm.as_ref().and_then(PulseTrain::next_tick),
             self.channel.as_ref().and_then(PulseTrain::next_tick),
             self.second_unload,
         ]

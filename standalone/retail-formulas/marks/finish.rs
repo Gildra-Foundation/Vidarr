@@ -3,7 +3,7 @@ use super::*;
 
 pub const BLEED: u32 = 269576;
 // Private event headers only, stripped before publishing individual hits.
-// All current source spell IDs fit in bits 0..17. Bits 18..24 hold
+// All internal source keys fit in bits 0..17. Bits 18..24 hold
 // Stargazer, 25..29 Bullseye, 30 Trueshot at release, 31 at impact.
 pub(super) const LAUNCH: u32 = 1 << 30;
 const IMPACT: u32 = 1 << 31;
@@ -219,7 +219,7 @@ impl Finish {
             f64::from((id & STAR_MASK) >> STAR_SHIFT)
         };
         let adjusted = amount * (s.factor + n * s.star_factor);
-        if let Some(b) = bleed.filter(|_| !auto) {
+        if let Some(b) = bleed.filter(|_| !auto && base(id) != storm::KEY) {
             if b.crit.roll(s.chance) {
                 let delay = b.delay.delay(30, 5, 1, Ms::MAX);
                 b.queue.schedule(
@@ -410,6 +410,7 @@ impl<'a> Marks<'a> {
         if !self.plan.batch {
             event.spell = match base(event.spell) {
                 batch::PLAIN_ARCANE => ARCANE,
+                storm::KEY => storm::DAMAGE,
                 id => id,
             };
         }

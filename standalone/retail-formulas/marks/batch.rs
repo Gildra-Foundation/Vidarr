@@ -15,7 +15,7 @@ pub(super) const PLAIN_ARCANE: u32 = 2;
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [f64; 10],
+    damage: [f64; 11],
     crit: [[f64; 3]; 4],
     finish: Option<finish::Finish>,
     total: f64,
@@ -46,6 +46,7 @@ impl Sink for Apply<'_> {
             (Kind::Damage, PLAIN_KILL) => 7,
             (Kind::Damage, super::KILL) => 8,
             (Kind::Damage, super::volley::DAMAGE) => 9,
+            (Kind::Damage, super::storm::KEY) => 10,
             _ => {
                 self.unsupported = true;
                 return;
@@ -107,6 +108,7 @@ pub fn score(
             plan.kill.as_ref().map_or(0., |k| k.shots[0].amount),
             plan.kill.as_ref().map_or(0., |k| k.shots[1].amount),
             plan.volley.as_ref().map_or(0., |v| v.tick.amount),
+            plan.storm.as_ref().map_or(0., |v| v.tick.amount),
         ];
         let crit = plan.trueshot.as_ref().map_or([[1.; 3]; 4], |t| t.crit);
         plan.batch = true;
@@ -128,6 +130,9 @@ pub fn score(
             for shot in &mut k.shots {
                 shot.amount = 1.;
             }
+        }
+        if let Some(v) = &mut plan.storm {
+            v.tick.amount = 1.;
         }
         if let Some(v) = &mut plan.volley {
             v.tick.amount = 1.;

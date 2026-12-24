@@ -28,6 +28,10 @@ impl Mark {
         self.consumed_on_impact = p;
         p
     }
+    /// Only meaningful for sampled (zero or one) outcomes.
+    pub fn consumed(&self) -> bool {
+        self.consumed_on_impact == 1.
+    }
     pub fn impact(&mut self) {
         self.consumed_on_impact = 0.;
     }
