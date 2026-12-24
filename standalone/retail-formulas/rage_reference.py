@@ -123,6 +123,7 @@ def reference(
 
     if equipped:
         for key in (
+            "devour_morsel",
             "guillotine",
             "perfected_guillotine",
             "venomfang",
@@ -159,6 +160,8 @@ def reference(
             "alnsight",
             "alnscorned_essence",
             "heart_of_ancient_hunger",
+            "voracious_heart_of_ulatek",
+            "devoured_strength",
             "halazzis_rite",
             "janalais_rite",
             "akilzons_rite",
