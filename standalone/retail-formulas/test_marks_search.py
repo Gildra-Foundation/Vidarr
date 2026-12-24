@@ -89,6 +89,7 @@ class MarksSearch(unittest.TestCase):
                 ["--lock"],
                 ["--trueshot"],
                 ["--tensile"],
+                ["--calling"],
             )
         ]
         names = [b for group, _ in groups for b in group]
@@ -96,7 +97,7 @@ class MarksSearch(unittest.TestCase):
         for name in names:
             self.assertEqual(
                 any("tensile_bowstring:1" in s for s in profile(name)),
-                name == "tensile",
+                name in batch.TENSILE,
             )
         with self.assertRaises(ValueError):
             batch.controls(["--trueshot", "--tensile"])

@@ -18,7 +18,10 @@ RATINGS = [
 N = 5000
 
 
-TENSILE = {
+CALLING = {
+    "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
+}
+TENSILE = CALLING | {
     "tensile": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMghhhBYADAAAAAAAA8ADA"
 }
 TRUESHOT = TENSILE | {
@@ -48,7 +51,8 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
-        "--tensile": (TENSILE, 105000000),
+        "--calling": (CALLING, 110000000),
+        "--tensile": ({"tensile": TENSILE["tensile"]}, 105000000),
         "--trueshot": ({"trueshot": TRUESHOT["trueshot"]}, 101000000),
         "--lock": ({"lock": LOCK["lock"]}, 97000000),
         "--extra": (EXTRA, 87000000),
@@ -87,6 +91,8 @@ def profile(build):
             spec += "/trueshot:1"
         if build in TENSILE:
             spec += "/tensile_bowstring:1"
+        if build in CALLING:
+            spec += "/calling_the_shots:1"
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()

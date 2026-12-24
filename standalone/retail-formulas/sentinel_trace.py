@@ -42,7 +42,10 @@ def trace(sim, build, haste, yards, seconds):
         raise ValueError("Invalid trace")
     events = []
     for t, spell, amount, _ in hits:
-        if spell in ("257044", "288613") and float(amount) == 0:
+        if spell == "288613" and float(amount) == 0:
+            events.append((int(Decimal(t) * 1000), "ts"))
+            continue
+        if spell == "257044" and float(amount) == 0:
             continue
         events.append((int(Decimal(t) * 1000), spell))
     # Aimed Shot completion and instant Arcane Shot may share a timestamp.
@@ -80,5 +83,8 @@ def trace(sim, build, haste, yards, seconds):
 
 if __name__ == "__main__":
     for build in controls(sys.argv)[0]:
-        for case in [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]:
+        cases = [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]
+        if build == "calling":
+            cases.extend([(1050, 40, 300), (700, 25, 300)])
+        for case in cases:
             trace(sys.argv[1], build, *case)
