@@ -11,7 +11,7 @@ from slayer_reference import priorities
 CASES = [(n, t) for t in (0, 1, 2, 3, 4) for n in (2, 3, 5, 6, 9, 24)]
 
 
-def actions(t, execute=False):
+def actions(t, execute=False, storm=False, odyn=False):
     spec = talents(0)
     if t:
         spec += "/improved_whirlwind:1"
@@ -33,6 +33,8 @@ def actions(t, execute=False):
                     "whirlwind",
                     "recklessness",
                     *({"execute"} if execute else set()),
+                    *({"bladestorm", "storm_bolt"} if storm else set()),
+                    *({"odyns_fury"} if odyn else set()),
                 }
             ):
                 opt = "" if r["options"] == "-" else "," + r["options"]
@@ -40,8 +42,8 @@ def actions(t, execute=False):
     return args
 
 
-def scenario(n, t, waves, execute=False):
-    args = actions(t, execute)
+def scenario(n, t, waves, execute=False, storm=False, odyn=False):
+    args = actions(t, execute, storm, odyn)
     if t == 4:
         args.append("class_talents=storm_of_blood:1")
     if not waves:
@@ -50,7 +52,7 @@ def scenario(n, t, waves, execute=False):
         *args[:2],
         "actions+=/run_action_list,name=slayer,if=active_enemies=1",
         "actions+=/run_action_list,name=slayer_aoe,if=active_enemies>1",
-        *priorities(True, execute)[2:],
+        *priorities(True, execute, odyn, storm)[2:],
         *args[3:],
         f"raid_events=/adds,count={n-1},first=10,cooldown=30,cooldown_stddev=0,duration=15,duration_stddev=0,health=1000000000",
     ]

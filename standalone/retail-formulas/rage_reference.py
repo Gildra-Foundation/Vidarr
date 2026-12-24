@@ -265,7 +265,7 @@ def reference(
             executioner=buffs.get("executioner", 0),
         )
     if demise:
-        if "bladestorm" not in by_name:
+        if "bladestorm" not in by_name or "reap_the_storm_rampage" in by_name:
             rampage_reap = by_name.get("reap_the_storm_rampage")
             result.update(
                 rampage_reap=damage("reap_the_storm_rampage") if rampage_reap else 0,
