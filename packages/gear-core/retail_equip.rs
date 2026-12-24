@@ -473,3 +473,123 @@ pub fn armor_seeds(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize>
     }
     Ok(size)
 }
+
+// Op 91 shares the packed equipment and price columns of op 81. Keep at
+// most one offer per missing slot, even on a large market. A seed is only
+// an extra SimC probe. Other offers remain in the exhaustive cursor.
+pub fn tier_seeds(data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
+    let &[spec, base, budget, lock_off] = args else {
+        return Err(());
+    };
+    let split = index(base)?.checked_mul(WIDTH).ok_or(())?;
+    if split > data.len() || (data.len() - split) % (WIDTH + 3) != 0 || out.len() < 8 {
+        return Err(());
+    }
+    let Some((_, ids)) = super::mid2_sets::SETS.iter().find(|r| r.0 as f64 == spec) else {
+        return Ok(0);
+    };
+    let n = (data.len() - split) / (WIDTH + 3);
+    let (gear, meta) = data.split_at(split + WIDTH * n);
+    let tier_slot = |row: &[f64]| {
+        let k = match row[0] {
+            0. => 0,
+            2. => 1,
+            3. => 2,
+            5. => 3,
+            8. => 4,
+            _ => return None,
+        };
+        (row[1] == ids[k] as f64).then_some(k)
+    };
+    let mut equipped = [false; 5];
+    for slot in gear[..split].chunks_exact(WIDTH).filter_map(tier_slot) {
+        equipped[slot] = true;
+    }
+    let count = equipped.iter().filter(|&&b| b).count();
+    if count >= 4 {
+        return Ok(0);
+    }
+    let mut cheapest = [None; 5];
+    let price = |i: usize| meta[3 * i];
+    let level = |i: usize| meta[3 * i + 1];
+    let better = |a, b| {
+        price(a)
+            .total_cmp(&price(b))
+            .then_with(|| level(b).total_cmp(&level(a)))
+            .then(a.cmp(&b))
+    };
+    for (i, row) in gear[split..].chunks_exact(WIDTH).enumerate() {
+        let Some(k) = tier_slot(row) else { continue };
+        if equipped[k] || row[7] != 0. || !(price(i) > 0. && price(i) <= budget && level(i) > 0.) {
+            continue;
+        }
+        if cheapest[k].map_or(true, |j| better(i, j).is_lt()) {
+            cheapest[k] = Some(i)
+        }
+    }
+    let mut choices: Vec<_> = cheapest.into_iter().flatten().collect();
+    if choices.is_empty() {
+        return Ok(0);
+    }
+    choices.sort_unstable_by(|&a, &b| better(a, b));
+    let mut trial = gear[..split].to_vec();
+    let mut checked = vec![0.; split / WIDTH + 12];
+    let mut picked = Vec::with_capacity(4);
+    let mut left = budget;
+    let mut size = 0;
+    for i in choices {
+        if price(i) > left {
+            break;
+        }
+        let at = split + WIDTH * i;
+        trial.extend_from_slice(&gear[at..at + WIDTH]);
+        loadout(&trial, &[1., spec, base, lock_off], &mut checked)?;
+        if checked[0] != 0. {
+            trial.truncate(trial.len() - WIDTH);
+            continue;
+        }
+        left -= price(i);
+        picked.push(i as f64);
+        if matches!(count + picked.len(), 2 | 4) {
+            out[size] = picked.len() as f64;
+            size += 1;
+            out[size..size + picked.len()].copy_from_slice(&picked);
+            size += picked.len();
+        }
+        if count + picked.len() == 4 {
+            break;
+        }
+    }
+    Ok(size)
+}
+
+#[test]
+fn tier_thresholds() {
+    for (spec, ids) in super::mid2_sets::SETS {
+        let mut data = Vec::new();
+        for (k, slot) in [0., 2., 3., 5., 8.].into_iter().enumerate() {
+            data.extend([
+                slot,
+                ids[k] as f64,
+                [1., 3., 5., 7., 10.][k],
+                0.,
+                0.,
+                0.,
+                1.,
+                0.,
+            ]);
+        }
+        data.extend([10., 330., 340.].repeat(5));
+        let check = |data: &[f64], budget| {
+            let mut out = [0.; 8];
+            let n = tier_seeds(data, &[spec as f64, 0., budget, 0.], &mut out).unwrap();
+            out[..n].to_vec()
+        };
+        assert_eq!(check(&data, 40.), [2., 0., 1., 4., 0., 1., 2., 3.]);
+        assert_eq!(check(&data, 39.), [2., 0., 1.]);
+        data[7] = 1.;
+        data[9] = data[1];
+        assert_eq!(check(&data, 50.), [2., 2., 3.]);
+        assert!(check(&data, 19.).is_empty());
+    }
+}

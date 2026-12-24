@@ -11,7 +11,7 @@ import { refineEnhancementLeaders, refreshEnhancementLeaders } from "./auctionEn
 
 // Only generate additional seeds. All eligible slots remain in the planner's
 // original pool. A level increase alone is never a recommendation.
-export function marketArmorSeeds(context: AuctionGearContext, options: AuctionGearOption[]) {
+function armorProposals(context: AuctionGearContext, options: AuctionGearOption[], op: 81 | 91) {
   const ordered = options.slice().sort((a,b)=>a.id.localeCompare(b.id));
   const {selectedSlots,budgetCopper} = context.input;
   const items = context.loadout.concat(ordered.map(o=>candidateLoadoutItem(o.candidate)));
@@ -23,10 +23,24 @@ export function marketArmorSeeds(context: AuctionGearContext, options: AuctionGe
     facts[p++] = candidate.variants.find(v=>v.key === variantKey)?.itemLevel ?? 0;
     facts[p++] = context.currentBySlot.get(candidate.slotType)?.itemLevel ?? NaN;
   }
-  const picked = gearNumbers(81,facts,[context.specId,context.loadout.length,budgetCopper,
+  const picked = gearNumbers(op,facts,[context.specId,context.loadout.length,budgetCopper,
     Number(!!selectedSlots && !selectedSlots.includes("OFF_HAND"))],20);
-  const mid = 1+picked[0];
-  return [picked.subarray(1,mid),picked.subarray(mid+1)].map(set=>Array.from(set,i=>ordered[i]));
+  const proposals: AuctionGearOption[][] = [];
+  for (let i=0; i<picked.length;) {
+    const length=picked[i++];
+    proposals.push(Array.from(picked.subarray(i,i+length),j=>ordered[j]));
+    i+=length;
+  }
+  return proposals;
+}
+
+export function marketArmorSeeds(context: AuctionGearContext, options: AuctionGearOption[]) {
+  return armorProposals(context,options,81);
+}
+
+export function marketTierSeeds(context: AuctionGearContext, options: AuctionGearOption[]) {
+  const tier=options.filter(o=>o.candidate.eligible && o.candidate.constraints?.setId && !o.customization);
+  return tier.length ? armorProposals(context,tier,91) : [];
 }
 
 type MarketRow = AuctionEnhancementStageResult["recommendations"][number];
@@ -61,7 +75,8 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
   const market = context.market.id, profile = context.profileFingerprint;
   const byId = new Map(options.map(o => [o.id,o]));
   const unique = new Map<string,AuctionGearOption[]>();
-  for (const ids of [...leaders,...marketArmorSeeds(context,options).map(set => set.map(o=>o.id)),[]]) {
+  const seeds = [...marketTierSeeds(context,options),...marketArmorSeeds(context,options)];
+  for (const ids of [...leaders,...seeds.map(set => set.map(o=>o.id)),[]]) {
     const selected = ids.map(id=>byId.get(id));
     if (!selected.every((o): o is AuctionGearOption => !!o)) continue;
     unique.set(JSON.stringify(ids.slice().sort()), selected);
