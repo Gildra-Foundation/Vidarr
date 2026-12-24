@@ -9,7 +9,12 @@ from retail_search.final import Sample
 from retail_search.quality import finalist_losses
 
 N = 40000
-SEEDS = {"critical": 79000000, "rapid": 85000000, "take_aim": 86000000}
+SEEDS = {
+    "critical": 79000000,
+    "rapid": 85000000,
+    "take_aim": 86000000,
+    "lock": 100000000,
+}
 
 
 def confirm(sim, keys, build):
