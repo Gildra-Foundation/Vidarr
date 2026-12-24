@@ -8,7 +8,7 @@ import { gzipSync, gunzipSync } from "node:zlib";
 export const archiveLifetime = 7 * 86400000;
 let nextSweep = 0;
 async function trim(dir: string) {
-  const files = [];
+  const files: {path:string; time:number; size:number}[] = [];
   for (const name of await readdir(dir)) {
     if (!/^[a-f0-9]{64}(\.tmp-[a-f0-9]+)?$/.test(name)) continue;
     const path = join(dir,name);

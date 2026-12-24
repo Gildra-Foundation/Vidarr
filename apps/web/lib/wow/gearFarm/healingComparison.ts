@@ -31,7 +31,7 @@ export function healingComparison(trials?:Trials) {
   if(talents!==undefined&&(!Array.isArray(talents)||
     holySpellIds.filter(id=>talents.includes(id)).join()!==talents.join()||
     talents.some(id=>!holySpellIds.includes(id))))return "unknown";
-  const changes=[];
+  const changes:number[]=[];
   for(const [targets,seconds,incoming] of [[1,30,480000],[5,180,3960000]]){
     const t=trials.find(x=>x.base.targets===targets);
     if(!t||![t.base,t.swap].every(x=>x.targets===targets&&x.seconds===seconds&&
@@ -63,7 +63,7 @@ export function healingDecision(model:ReturnType<typeof modelChange>,mastery:num
   const talents=model.trials?.[0].base.holyTalents;
   if(!talents){
     const data=model.sensitivity;
-    const cases=data&&masteryScenarios(data.inputs,mastery,model.spell);
+    const cases:MasteryCase[][]|undefined=data&&masteryScenarios(data.inputs,mastery,model.spell);
     const invalid={baseline,eligible:false,checks:[]} satisfies {baseline:Outcome;eligible:boolean;checks:never[]};
     if(!model.spell||model.echo||!cases||!Array.isArray(data?.runs)||cases.length!==data.runs.length)return invalid;
     const checks=cases.map<{key:MasteryKey;status:Outcome}>(([left,right],i)=>{

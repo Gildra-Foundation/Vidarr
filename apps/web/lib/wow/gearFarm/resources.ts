@@ -43,7 +43,7 @@ export function upgradeSteps(data:FarmSeason,bonusId:number,settings:Resources|n
   const crest=currencies[origin.group-615];
   if(!crest || (!npc&&!settings?.[crest]&&!watermark))return [];
   if(npc&&npc.length!==6-origin.level)return [];
-  const steps=[];
+  const steps: {bonusId:number; level:number; upgrade:NonNullable<FarmTarget["upgrade"]>}[]=[];
   let cost=0,baseCost=0;
   for(let n=origin.level+1;n<=6;n++){
     const rank=data.tracks[origin.group]?.find(r=>r.level===n && r.group===origin.group && r.seasonId===37);

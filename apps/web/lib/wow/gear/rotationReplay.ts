@@ -46,11 +46,11 @@ export async function replayRotations(pair:Receipt[],armory:BattleNetSimulationS
   if(auctionGearProfileFingerprint(armory)!==pair[0].fingerprint)throw new Error("snapshot_changed");
   const url=(process.env.ROTATION_WORKER_URL??"http://127.0.0.1:58082").replace(/\/$/,"")+"/v1/wow/rotation/simulations";
   if (pair.some(entry => conflictsWithRetailBuild(entry.encounter.combatPolicy, armory.activeTalentLoadout))) throw new Error("snapshot_changed");
-  const rows=[];
+  const rows: {dps:number[]; errors:number[]; delta:number}[]=[];
   // The two prepared equipment vectors may differ, e.g. offhand removal or an owned enchant.
   // Never apply both sets as changes against just one vector.
   for(const rotation of pair){
-    const dps=[],errors=[];
+    const dps:number[]=[],errors:number[]=[];
     for(const gear of pair){
       signal.throwIfAborted();
       const response=await fetch(url,{
