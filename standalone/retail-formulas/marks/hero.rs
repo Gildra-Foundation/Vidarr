@@ -7,6 +7,9 @@ pub(super) struct Hero {
     pub moon: bool,
     pub storm: bool,
     pub armaments: bool,
+    pub stalk: bool,
+    pub chakram: bool,
+    pub radiant: bool,
     lunar: bool,
     talons: bool,
     pulse: bool,
@@ -23,6 +26,7 @@ pub(super) struct Effects {
     pub arcane: f64,
     pub kill: f64,
     pub duration: Ms,
+    pub chakram_extension: Ms,
 }
 
 impl Hero {
@@ -38,8 +42,10 @@ impl Hero {
                 (117567, 1) => h.talons = true,
                 (117568, 1) => h.pulse = true,
                 (117587, 1) => h.accuracy = true,
-                // Defensives and Stalk and Strike without Moonlight Chakram.
-                (117577 | 117586 | 136521, 1) => {}
+                (136521, 1) => h.stalk = true,
+                (136065, 1) => h.chakram = true,
+                (136063, 1) => h.radiant = true,
+                (117577 | 117586, 1) => {}
                 _ => return true,
             }
             false
@@ -90,6 +96,16 @@ impl Hero {
                 return Err(Error::Duration);
             }
             f.duration = ms as Ms;
+            // Aura 219 uses label 6394 on 1264946 instead of a target list.
+            let effect = get(1253830, 6)?;
+            if effect.effect.id != 1276520 || effect.effect.op != Op::Flat {
+                return Err(Error::Unavailable);
+            }
+            let extra = effect.raw();
+            if extra < 0. || extra.fract() != 0. {
+                return Err(Error::Duration);
+            }
+            f.chakram_extension = extra as Ms;
         }
         Ok(f)
     }
@@ -103,11 +119,12 @@ fn live_sentinel_hero_adjustments() {
         (117568, 1),
         (117587, 1),
         (136521, 1),
-        (136065, 1),
+        (136065, 2),
     ];
     let f = Hero::take(&mut entries).effects().unwrap();
-    assert_eq!(entries, [(136065, 1)]);
+    assert_eq!(entries, [(136065, 2)]);
     assert_eq!((f.focus, f.gain, f.steady), (25., 5., 1.20));
     assert_eq!((f.lunar, f.talons), (0.10, 0.15));
+    assert_eq!(f.chakram_extension, 2000);
     assert_eq!((f.arcane, f.kill, f.duration), (0.10, 0.10, 2000));
 }

@@ -1,6 +1,7 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! No pet, equipment procs or queue latency.
 pub mod batch;
+mod chakram;
 mod class;
 mod explosive;
 mod finish;
@@ -200,6 +201,9 @@ impl Sentinel {
         if self.tensile && !self.trueshot {
             return Err(Error::Unsupported);
         }
+        if (self.hero.chakram && !self.trueshot) || (self.hero.radiant && !self.hero.chakram) {
+            return Err(Error::Unsupported);
+        }
         if self.trueshot && !self.lock {
             return Err(Error::Unsupported);
         }
@@ -289,6 +293,7 @@ pub struct Plan {
     kill: Option<KillShot>,
     volley: Option<volley::Volley>,
     storm: Option<storm::Storm>,
+    chakram: Option<chakram::Chakram>,
     build: Option<Sentinel>,
     haste: f64,
     yards: f64,
@@ -665,6 +670,21 @@ impl Plan {
             haste,
             yards,
             rapid,
+            chakram: build
+                .filter(|b| b.hero.chakram)
+                .map(|b| {
+                    chakram::Chakram::new(
+                        b.hero,
+                        hero.chakram_extension,
+                        value(chakram::DAMAGE, 1, Op::Damage)?
+                            * multiplier
+                            * 0.70
+                            * modifiers.direct,
+                        haste,
+                        yards,
+                    )
+                })
+                .transpose()?,
             storm: if build.is_some_and(|b| b.hero.storm) {
                 // Background arcane attack. No Sniper Training, physical armor or Take Aim direct modifier.
                 Some(storm::Storm::new(
@@ -794,6 +814,9 @@ impl Plan {
             volley_ready: 0,
             ground: None,
             storm: None,
+            bounces: None,
+            bounce_factor: 1.,
+            chakram_until: 0,
             mark_until: 0,
             kill_ready: 0,
             free_until: 0,
@@ -848,6 +871,9 @@ pub struct Marks<'a> {
     volley_ready: Ms,
     ground: Option<PulseTrain>,
     storm: Option<PulseTrain>,
+    bounces: Option<PulseTrain>,
+    bounce_factor: f64,
+    chakram_until: Ms,
     mark_until: Ms,
     kill_ready: Ms,
     free_until: Ms,
@@ -1144,6 +1170,20 @@ impl Actor for Marks<'_> {
             stacks.advance(now)?;
         }
         self.settle(now, w.encounter_end, target, out)?;
+        if let Some(tick) = self.chakram_hit(now)? {
+            self.impact(
+                now,
+                w,
+                Event {
+                    source: self.source,
+                    target,
+                    kind: Kind::Damage,
+                    spell: tick.spell,
+                    amount: tick.amount,
+                },
+                out,
+            )?;
+        }
         if let Some(train) = &mut self.storm {
             if train.consume(now)? {
                 let tick = self.snapshot(p.storm.as_ref().ok_or(Error::Unavailable)?.tick);
@@ -1320,12 +1360,22 @@ impl Actor for Marks<'_> {
                 } else {
                     self.queued = None;
                     self.set_trueshot(now, t, true)?;
+                    if let Some(c) = &p.chakram {
+                        self.chakram_until = after(c.window)?;
+                    }
                     let aimed = p.aimed.as_ref().ok_or(Error::Unavailable)?;
                     if aimed.frenzy > 0. {
                         self.apply_mark(now, aimed, 1.)?;
                     }
                 }
             }
+        }
+        if self.ready == now
+            && self.queued.is_none()
+            && self.chakram_until > now
+            && self.chakram_until - now < 5000
+        {
+            self.cast_chakram(now)?;
         }
         let kill = p
             .kill
@@ -1427,7 +1477,9 @@ impl Actor for Marks<'_> {
                 };
                 let (kind, cast, gcd, wait) =
                     queued.unwrap_or((Cast::Steady, p.cast, p.steady.gcd, 0));
-                if wait > 0 {
+                if queued.is_none() && self.chakram_until > now {
+                    self.cast_chakram(now)?;
+                } else if wait > 0 {
                     self.queued = Some(Queued::Aimed);
                     self.ready = after(wait)?;
                 } else {
@@ -1452,6 +1504,7 @@ impl Actor for Marks<'_> {
             self.dot.as_ref().and_then(|d| d.next_tick()),
             self.ground.as_ref().and_then(PulseTrain::next_tick),
             self.storm.as_ref().and_then(PulseTrain::next_tick),
+            self.bounces.as_ref().and_then(PulseTrain::next_tick),
             self.channel.as_ref().and_then(PulseTrain::next_tick),
             self.second_unload,
         ]

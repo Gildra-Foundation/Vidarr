@@ -507,6 +507,7 @@ impl<'a> Marks<'a> {
             event.spell = match base(event.spell) {
                 batch::PLAIN_ARCANE => ARCANE,
                 storm::KEY => storm::DAMAGE,
+                chakram::KEY => chakram::DAMAGE,
                 id => id,
             };
         }

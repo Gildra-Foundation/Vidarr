@@ -256,28 +256,41 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let chosen = trees(&build);
     assert_eq!(chosen, trees(&decode_simc(254, class).unwrap()));
     assert!(chosen.keys().all(|entry| !gaps.unsupported.contains(entry)));
-    let hero = include_str!("marks_armaments_trace.txt")
+    let hero = include_str!("marks_chakram_trace.txt")
+        .lines()
+        .last()
+        .unwrap()
         .split_whitespace()
         .next()
         .unwrap();
     let hero_build = decode_simc(254, hero).unwrap();
     assert_eq!(chosen, trees(&hero_build));
-    let pending = build
-        .active
-        .iter()
-        .filter(|x| {
-            x.talent().tree == 3
-                && !hero_build
-                    .active
-                    .iter()
-                    .any(|a| a.talent().entry == x.talent().entry && a.rank() == x.rank())
-        })
-        .map(|x| x.talent().entry)
-        .collect::<BTreeSet<_>>();
-    assert_eq!(pending, BTreeSet::from([136063, 136065]));
-    assert_eq!(pending, gaps.unsupported.iter().copied().collect());
+    let hero_ranks = |b: &retail_formulas::loadout::Loadout| {
+        b.active
+            .iter()
+            .filter(|x| x.talent().tree == 3)
+            .map(|x| (x.talent().entry, x.rank()))
+            .collect::<BTreeMap<_, _>>()
+    };
+    assert_eq!(hero_ranks(&build), hero_ranks(&hero_build));
+    assert!(gaps.unsupported.is_empty());
     assert!(Sentinel::decode(both).is_ok());
-    assert!(Sentinel::decode(code).is_err());
+    assert_eq!(
+        Sentinel::decode(code).unwrap(),
+        Sentinel::decode(hero).unwrap()
+    );
+    let archive = retail_formulas::loadout::from_simc_profile(
+        254,
+        &format!("talents={code}\nomnium_talents=136822:1/136819:1/136817:1/136818:1/136814:1"),
+    )
+    .unwrap();
+    assert_eq!(
+        Sentinel::coverage(&archive)
+            .unsupported
+            .into_iter()
+            .collect::<BTreeSet<_>>(),
+        BTreeSet::from([136822, 136819, 136817, 136818, 136814])
+    );
     for line in include_str!("explosive_trace.txt")
         .lines()
         .chain(include_str!("kill_trace.txt").lines())
@@ -291,6 +304,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("marks_moon_trace.txt").lines())
         .chain(include_str!("marks_storm_trace.txt").lines())
         .chain(include_str!("marks_armaments_trace.txt").lines())
+        .chain(include_str!("marks_chakram_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());

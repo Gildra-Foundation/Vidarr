@@ -245,6 +245,7 @@ fn sentinel_trace() {
         .chain(include_str!("marks_moon_trace.txt").lines())
         .chain(include_str!("marks_storm_trace.txt").lines())
         .chain(include_str!("marks_armaments_trace.txt").lines())
+        .chain(include_str!("marks_chakram_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -402,6 +403,17 @@ fn sentinel_trace() {
             }
             assert_eq!(multipliers.next(), None);
         }
+        if line.contains("/1266081") && haste == 845. && seconds == 90 {
+            // Can't Miss, Won't Miss extends the Chakram window to 17 s.
+            // At 15.532 Arcane Shot still wins. Chakram fires at 16.761.
+            let times = hits
+                .0
+                .iter()
+                .filter(|x| x.1 == 1266081)
+                .map(|x| x.0)
+                .collect::<Vec<_>>();
+            assert_eq!(times, [17227, 17867, 18507, 19147, 19787, 20427, 21067]);
+        }
         if line.contains("/1253733") && haste == 1050. && seconds == 120 {
             // The marked Aimed Shot lands at 6.685 s. The fourth pulse
             // crits in Live with 1385 AP and a 37.15217% critical chance.
@@ -512,7 +524,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 300);
+    assert_eq!(cases, 312);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -894,7 +906,23 @@ fn shared_trajectories_preserve_single_candidate_results() {
             .unwrap(),
     )
     .unwrap();
+    let chakra = |i| {
+        Sentinel::decode(
+            include_str!("marks_chakram_trace.txt")
+                .lines()
+                .nth(i)
+                .unwrap()
+                .split_whitespace()
+                .next()
+                .unwrap(),
+        )
+        .unwrap()
+    };
     let inputs = [
+        (chakra(0), 40., 930., 420),
+        (chakra(0), 40., 930., 260),
+        (chakra(6), 40., 930., 420),
+        (chakra(6), 40., 930., 260),
         (arms, 40., 930., 420),
         (arms, 40., 930., 260),
         (storm, 40., 930., 420),

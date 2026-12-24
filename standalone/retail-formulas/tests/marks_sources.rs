@@ -5,7 +5,7 @@ use retail_formulas::{
 };
 
 #[derive(Default)]
-struct Sources([f64; 11]);
+struct Sources([f64; 12]);
 impl Sink for Sources {
     fn record(&mut self, _: Ms, e: Event) {
         let index = match e.spell {
@@ -20,6 +20,7 @@ impl Sink for Sources {
             269576 => 8,
             1253733 => 9,
             1253836 => 10,
+            1266081 => 11,
             _ => panic!("unexpected source {}", e.spell),
         };
         self.0[index] += e.amount;
@@ -48,6 +49,7 @@ fn compare(data: &str, cases: usize) {
         "master_marksman",
         "lunar_storm",
         "sanctified_armaments",
+        "moonlight_chakram_damage",
     ];
     let columns = data.lines().next().unwrap().split(',').collect::<Vec<_>>();
     let count = columns.len() - 13;
@@ -130,4 +132,9 @@ fn storm_sources() {
 #[test]
 fn armaments_sources() {
     compare(include_str!("marks_armaments.csv"), 6)
+}
+
+#[test]
+fn chakram_sources() {
+    compare(include_str!("marks_chakram.csv"), 12)
 }
