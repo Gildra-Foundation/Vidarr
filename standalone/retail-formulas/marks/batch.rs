@@ -15,7 +15,7 @@ pub(super) const BOOSTED: u32 = 1 << 31;
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [[f64; 9]; 2],
+    damage: [[f64; 10]; 2],
     total: f64,
     stats: Accumulator,
 }
@@ -41,6 +41,7 @@ impl Sink for Apply<'_> {
             (Kind::Damage, super::explosive::ID) => 6,
             (Kind::Damage, PLAIN_KILL) => 7,
             (Kind::Damage, super::KILL) => 8,
+            (Kind::Damage, super::volley::DAMAGE) => 9,
             _ => {
                 self.unsupported = true;
                 return;
@@ -80,6 +81,7 @@ pub fn score(
             plan.explosive.as_ref().map_or(0., |x| x.tick.amount),
             plan.kill.as_ref().map_or(0., |k| k.shots[0].amount),
             plan.kill.as_ref().map_or(0., |k| k.shots[1].amount),
+            plan.volley.as_ref().map_or(0., |v| v.tick.amount),
         ];
         let mut boosted = damage;
         if let Some(t) = &plan.trueshot {
@@ -107,6 +109,9 @@ pub fn score(
             for shot in &mut k.shots {
                 shot.amount = 1.;
             }
+        }
+        if let Some(v) = &mut plan.volley {
+            v.tick.amount = 1.;
         }
         let key = (
             plan.build.ok_or(Error::Unsupported)?,

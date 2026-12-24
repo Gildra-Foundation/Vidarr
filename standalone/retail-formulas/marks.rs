@@ -5,6 +5,7 @@ mod explosive;
 mod mark;
 mod passives;
 mod trueshot;
+mod volley;
 use crate::Lifetime;
 use retail_combat::{
     charges::Pool,
@@ -38,6 +39,8 @@ pub struct Sentinel {
     unstable: bool,
     kill: bool,
     quick: bool,
+    volley: bool,
+    salvo: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -105,6 +108,8 @@ impl Sentinel {
             unstable: take(137635),
             kill: take(135713),
             quick: take(128397),
+            volley: take(128376),
+            salvo: take(128381),
             rapid_mark: take(137056),
             passives,
         };
@@ -123,7 +128,9 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
-        if (self.quick && !self.kill)
+        if (self.salvo && !self.volley)
+            || (self.volley && !self.quick)
+            || (self.quick && !self.kill)
             || (self.kill
                 && !(self.unstable
                     && self.detonation
@@ -223,6 +230,7 @@ struct KillShot {
 }
 pub struct Plan {
     kill: Option<KillShot>,
+    volley: Option<volley::Volley>,
     build: Option<Sentinel>,
     haste: f64,
     yards: f64,
@@ -498,6 +506,19 @@ impl Plan {
             haste,
             yards,
             rapid,
+            volley: build
+                .filter(|b| b.volley)
+                .map(|b| {
+                    volley::Volley::new(
+                        haste,
+                        value(volley::DAMAGE, 1, Op::Damage)?
+                            * multiplier
+                            * 0.70
+                            * modifiers.direct,
+                        b.salvo,
+                    )
+                })
+                .transpose()?,
             kill: if build.is_some_and(|b| b.kill) {
                 let data = get(KILL)?;
                 let Cost::Fixed {
@@ -598,6 +619,8 @@ impl Plan {
             first_auto: true,
             rapid_ready: 0,
             explosive_ready: 0,
+            volley_ready: 0,
+            ground: None,
             kill_ready: 0,
             queued_kill: false,
             free_until: 0,
@@ -639,6 +662,8 @@ pub struct Marks<'a> {
     first_auto: bool,
     rapid_ready: Ms,
     explosive_ready: Ms,
+    volley_ready: Ms,
+    ground: Option<PulseTrain>,
     kill_ready: Ms,
     queued_kill: bool,
     free_until: Ms,
@@ -870,6 +895,18 @@ impl Actor for Marks<'_> {
                     .unwrap_or(now);
             }
         }
+        if let Some(ground) = &mut self.ground {
+            if ground.consume(now)? {
+                let tick = self.snapshot(p.volley.as_ref().ok_or(Error::Unavailable)?.tick);
+                out.emit(Event {
+                    source: self.source,
+                    target,
+                    kind: Kind::Damage,
+                    spell: tick.spell,
+                    amount: tick.amount,
+                })?;
+            }
+        }
         // Resolve an already due tick before refreshing the same target.
         if let Some(dot) = &mut self.dot {
             if let Some(weight) = dot.consume(now)? {
@@ -962,6 +999,11 @@ impl Actor for Marks<'_> {
         if self.ready == now {
             if let Some(shot) = &p.explosive {
                 self.try_explosive(now, shot)?;
+            }
+        }
+        if self.ready == now {
+            if let Some(v) = &p.volley {
+                self.try_volley(now, v)?;
             }
         }
         // The precombat Aimed Shot is released before the first Trueshot.
@@ -1084,6 +1126,7 @@ impl Actor for Marks<'_> {
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
             self.dot.as_ref().and_then(|d| d.next_tick()),
+            self.ground.as_ref().and_then(PulseTrain::next_tick),
             self.channel.as_ref().and_then(PulseTrain::next_tick),
             self.second_unload,
         ]
