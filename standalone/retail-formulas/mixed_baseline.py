@@ -23,6 +23,7 @@ BUILDS = (
     "pierce",
     "both_procs",
     "mid2_class",
+    "hero_seven",
 )
 N = 40000
 
