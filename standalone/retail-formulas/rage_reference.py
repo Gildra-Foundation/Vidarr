@@ -142,11 +142,15 @@ def reference(
             "frenzied_focus",
             "masterful_hunt",
             "focused_hunt",
+            "alnsight",
+            "alnscorned_essence",
+            "heart_of_ancient_hunger",
         ):
             b = next((b for b in p["buffs"] if b["name"] == name), {})
             result[name] = b.get("uptime", 0)
             result[name + "_starts"] = b.get("start_count", 0)
             result[name + "_refreshes"] = b.get("refresh_count", 0)
+            result[name + "_stack"] = b.get("stack_uptime", {}).get("mean", 0)
     if lining:
         b = next(b for b in p["buffs"] if b["name"] == "arcanoweave_insight")
         result.update(
