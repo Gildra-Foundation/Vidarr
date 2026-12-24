@@ -1,4 +1,4 @@
-import { smallMarketSeeds } from "./auctionGearMarketSeeds";
+import { marketSeeds, newMarketCursor } from "./auctionGearMarketSeeds";
 import { assertFreshMarket } from "./auctionMarket";
 import type { AuctionGearContext } from "./auctionGearRunner";
 import type { AuctionGearOption, GearPlanSimulation } from "./auctionGearTypes";
@@ -104,7 +104,7 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
     const deadline = Date.now()+9000+spare;
     const cancel = new AbortController();
     const jobSignal = AbortSignal.any([signal,cancel.signal]);
-    const seeds = smallMarketSeeds(context,options,jobSignal,()=>Date.now()>=deadline);
+    const seeds = marketSeeds(context,options,jobSignal,()=>Date.now()>=deadline,newMarketCursor());
     // Async generators serialize next(). Only independent simulations run
     // concurrently. Checkpoints and quote updates are local to each lane.
     async function lane(local: AuctionEnhancementStageState) {
@@ -112,12 +112,13 @@ export async function screenMarket(context: AuctionGearContext, options: Auction
         const next = await seeds.next();
         if (next.done === true) {
           if (next.value === "yielded") reasons.add("market_preview_timeout");
-          if (next.value === "large") reasons.add("market_seed_subset");
           return;
         }
-        if (!unique.has(JSON.stringify(next.value.map(o=>o.id).sort()))) {
-          await preview(next.value,deadline,false,local,jobSignal);
+        if (!unique.has(JSON.stringify(next.value.options.map(o=>o.id).sort()))) {
+          const result = await preview(next.value.options,deadline,false,local,jobSignal);
+          if (!result.complete) return;
         }
+        next.value.commit();
       }
     }
     const capacity = options.length > 1 ? await context.simulate.concurrency?.(signal) : 1;

@@ -92,7 +92,7 @@ for(const spec of ['frost','fury']) test('replay preview on all archived bare se
 });
 
 import {screenMarket} from '../../../lib/wow/auctionGearMarketFinal.ts';
-import {smallMarketSeeds} from '../../../lib/wow/auctionGearMarketSeeds.ts';
+import {marketSeeds,newMarketCursor} from '../../../lib/wow/auctionGearMarketSeeds.ts';
 import {parseAuctionSnapshotRows} from '../../../lib/wow/auctionMarket.ts';
 import {auctionVariantKey} from '../../../lib/wow/auctionItemVariant.ts';
 
@@ -149,13 +149,11 @@ for(const spec of ['frost','fury']) test('screen raw ring offers with no supplie
   assert.deepEqual(finalists,screen.map((_,i)=>i).slice(1).sort((a,b)=>screen[b].sample.dps-screen[a].sample.dps).slice(0,5));
 });
 
-test('supplemental traversal observes cancellation, time and size bounds',async()=>{
+test('supplemental traversal observes cancellation and time bounds',async()=>{
   const {context,options}=marketInput('frost');
   const controller=new AbortController();
-  const seeds=(pool,yieldNow=false)=>smallMarketSeeds(context,pool,controller.signal,()=>yieldNow).next();
+  const seeds=(pool,yieldNow=false)=>marketSeeds(context,pool,controller.signal,()=>yieldNow,newMarketCursor()).next();
   assert.deepEqual(await seeds(options,true),{done:true,value:'yielded'});
-  const large=Array.from({length:64},(_,i)=>({...options[0],variantKey:String(i)}));
-  assert.deepEqual(await seeds(large),{done:true,value:'large'});
   controller.abort();
   await assert.rejects(seeds(options),{name:'AbortError'});
 });
