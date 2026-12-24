@@ -88,3 +88,32 @@ fn targets_keep_their_own_stacks_across_phases() {
     assert!((last[0] / first[0] - 1.02).abs() < 1e-10);
     assert!((last[1] / first[0] - 1.01).abs() < 1e-10);
 }
+
+#[test]
+fn live_add_waves_reuse_enemy_names_but_start_fresh_stacks() {
+    let (log, rage) = run(vec![
+        phase(500, vec![1]),
+        phase(2000, vec![1, 2, 3]),
+        phase(1000, vec![1]),
+        phase(1000, vec![1, 4, 5]),
+    ]);
+    let mut rows = include_str!("blade_waves.csv").lines().skip(1);
+    let mut gained = 0.;
+    assert_eq!(log.0.len(), 22);
+    for (at, hit) in log.0 {
+        let v: Vec<f64> = rows
+            .next()
+            .unwrap()
+            .split(',')
+            .map(|s| s.parse().unwrap())
+            .collect();
+        assert_eq!(
+            (at, hit.target, hit.spell),
+            (v[0] as Ms, v[1] as u32, v[2] as u32)
+        );
+        assert!((hit.amount - v[3]).abs() < 1e-6);
+        gained += v[4];
+    }
+    assert!(rows.next().is_none());
+    assert_eq!(rage, gained);
+}

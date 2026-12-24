@@ -9,7 +9,7 @@ from demise_reference import actions
 from source import REVISION, BUILD
 
 
-def trace(sim, count):
+def encounter(sim, count, *options):
     args = [
         s
         for s in Path("tests/rage.simc").read_text().splitlines()
@@ -21,6 +21,7 @@ def trace(sim, count):
             sim,
             *args,
             f"desired_targets={count}",
+            *options,
             "max_time=4.5",
             "actions=bladestorm",
             "actions+=/wait,sec=1",
@@ -37,13 +38,42 @@ def trace(sim, count):
         log,
         re.M,
     )
-    if len(hits) != count * 10:
-        raise ValueError((count, len(hits)))
     gain = re.findall(
         r"^([0-9.]+) Probe gains ([0-9.]+) .*rage from bladestorm_mh", log, re.M
     )
     if len(gain) != 5:
         raise ValueError(gain)
+    return hits, gain
+
+
+def waves(sim):
+    hits, gain = encounter(
+        sim,
+        1,
+        "raid_events=/adds,count=2,first=0.5,cooldown=3,duration=2,duration_stddev=0",
+    )
+    cursor = 0
+    for (time, rage), units in zip(
+        gain, [[1], [1, 2, 3], [1, 2, 3], [1], [1, 4, 5]], strict=True
+    ):
+        for hand, spell in [("mh", 50622), ("oh", 95738)]:
+            for index, unit in enumerate(units):
+                at, actual, target, damage, kind = hits[cursor]
+                cursor += 1
+                name = "Fluffy_Pillow" + (f"_{index}" if index else "")
+                if (at, actual, target) != (time, hand, name):
+                    raise ValueError((at, actual, target))
+                yield round(float(at) * 1000), unit, spell, float(damage) / (
+                    2 if kind == "crit" else 1
+                ), (rage if hand == "mh" and index == 0 else 0)
+    if cursor != len(hits):
+        raise ValueError(len(hits))
+
+
+def trace(sim, count):
+    hits, gain = encounter(sim, count)
+    if len(hits) != count * 10:
+        raise ValueError((count, len(hits)))
     for tick in range(5):
         values = []
         for i, hand in enumerate(["mh", "oh"]):
@@ -64,6 +94,10 @@ def trace(sim, count):
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if sys.argv[2:] == ["--waves"]:
+        writer.writerow(["ms", "target", "spell", "amount", "rage"])
+        writer.writerows(waves(sys.argv[1]))
+        sys.exit()
     writer.writerow(["targets", "ms", "rage", "mh", "oh"])
     for count in (1, 2, 5, 8, 9, 20, 24):
         writer.writerows(trace(sys.argv[1], count))
