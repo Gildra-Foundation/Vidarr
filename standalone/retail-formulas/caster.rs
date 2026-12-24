@@ -1,5 +1,5 @@
-//! Static first-cast model. No talents, consumables, target auras or subsequent
-//! proc state. These controls are deliberately outside the full DPS router.
+//! First casts on gear and repeated direct casts with static ratings.
+//! No chosen talents, proc timeline or full DPS routing.
 use crate::{
     critical::CriticalDamage, ratings::Attributes, roster, spell, stock::Gear, Error, Op, Stats,
     Value,
@@ -103,32 +103,16 @@ impl Direct {
     /// Resolve a naked talent tree on an archived gear set, optionally with
     /// the verified H16 necklace replacement. Only the opening hit is modeled.
     pub fn opening(profile: &str, replace_neck: bool, yards: u32) -> Result<Self, Error> {
-        let (spec, id, race, cloth, base_crit, aura, indices): (u16, u32, u8, f64, _, u32, &[u16]) =
-            match profile {
-                "MID2_Mage_Fire" | "MID2_Mage_Fire_Frostfire" => (
-                    63,
-                    133,
-                    3,
-                    crate::CLOTH_63,
-                    CriticalDamage::mountain(),
-                    137019,
-                    &[1],
-                ),
-                "MID2_Priest_Shadow" | "MID2_Priest_Shadow_Archon" => (
-                    258,
-                    8092,
-                    29,
-                    crate::CLOTH_258,
-                    CriticalDamage::default(),
-                    137033,
-                    &[1, 12, 13],
-                ),
-                _ => return Err(Error::Spec),
-            };
+        let (spec, race, cloth, base_crit) = match profile {
+            "MID2_Mage_Fire" | "MID2_Mage_Fire_Frostfire" => {
+                (63, 3, crate::CLOTH_63, CriticalDamage::mountain())
+            }
+            "MID2_Priest_Shadow" | "MID2_Priest_Shadow_Archon" => {
+                (258, 29, crate::CLOTH_258, CriticalDamage::default())
+            }
+            _ => return Err(Error::Spec),
+        };
         let blueprint = roster::get(spec)?;
-        if !blueprint.anchors.contains(&id) || !(1..=40).contains(&yards) {
-            return Err(Error::Entry);
-        }
         let mut gear = blueprint.gear(profile)?;
         if replace_neck {
             let neck = crate::STOCK_ALTERNATIVES
@@ -138,6 +122,18 @@ impl Direct {
             gear = gear.replaced(neck)?;
         }
         let stats = Snapshot::new(&gear, spec, race, cloth, base_crit)?;
+        Self::prepare(spec, stats, yards)
+    }
+
+    fn prepare(spec: u16, stats: Snapshot, yards: u32) -> Result<Self, Error> {
+        let (id, aura, indices): (u32, u32, &[u16]) = match spec {
+            63 => (133, 137019, &[1]),
+            258 => (8092, 137033, &[1, 12, 13]),
+            _ => return Err(Error::Spec),
+        };
+        if !roster::get(spec)?.anchors.contains(&id) || !(1..=40).contains(&yards) {
+            return Err(Error::Entry);
+        }
         let mut multiplier = 1.;
         for &idx in indices {
             multiplier *= passive(aura, idx, id, Op::Multiplier)?;
@@ -199,5 +195,120 @@ impl Direct {
     }
     pub fn expected(self) -> f64 {
         self.hit * self.stats.critical.expected(self.stats.crit)
+    }
+}
+
+use retail_combat::{Actor, Error as CombatError, Event, Kind, Output, Sink, Unit, Window};
+
+/// Direct-only, fixed-rating dwarf controls. No linked spells or resource spenders.
+pub struct Series {
+    cast: Direct,
+    source: Unit,
+    ready: Ms,
+    casting: Option<(Ms, Unit)>,
+    missile: Option<(Ms, Unit)>,
+    executes: u32,
+}
+
+impl Series {
+    pub fn control(spec: u16, haste: u32, source: Unit) -> Result<Self, Error> {
+        let intellect = Attributes::base(spec, 3)?.intellect as u32 + 2600;
+        let stats =
+            crate::ratings::Ratings::secondary([800., haste.into(), 0., 123.]).convert([1.; 4])?;
+        let cast = Direct::prepare(
+            spec,
+            Snapshot {
+                intellect,
+                power: intellect.into(),
+                cast_speed: 1. / (1. + stats.haste),
+                crit: 0.05 + stats.crit,
+                versatility: stats.damage_versatility,
+                critical: CriticalDamage::mountain(),
+            },
+            30,
+        )?;
+        // A single outstanding projectile is sufficient for these spells.
+        if cast.cast <= cast.flight {
+            return Err(Error::Stats);
+        }
+        Ok(Self {
+            cast,
+            source,
+            ready: 0,
+            casting: None,
+            missile: None,
+            executes: 0,
+        })
+    }
+
+    pub fn cast(&self) -> Direct {
+        self.cast
+    }
+    pub fn executes(&self) -> u32 {
+        self.executes
+    }
+    /// Exact time integral for uninterrupted casts and a persistent target.
+    /// The encounter is half-open. A shot arriving exactly at the end misses.
+    pub fn stationary_damage(&self, duration: Ms) -> f64 {
+        let first = self.cast.cast + self.cast.flight;
+        let period = self.cast.gcd.max(self.cast.cast + self.cast.cooldown);
+        if duration <= first {
+            0.
+        } else {
+            (1 + (duration - first - 1) / period) as f64 * self.cast.expected()
+        }
+    }
+}
+
+impl Actor for Series {
+    fn step<S: Sink>(
+        &mut self,
+        now: Ms,
+        w: &Window<'_>,
+        out: &mut Output<'_, S>,
+    ) -> Result<Option<Ms>, CombatError> {
+        let target = match w.phase.enemies.as_slice() {
+            [] => None,
+            [t] => Some(*t),
+            _ => return Err(CombatError::Unsupported),
+        };
+        let after = |ms| now.checked_add(ms).ok_or(CombatError::Duration);
+        if let Some((end, t)) = self.casting {
+            if w.phase.moving || target != Some(t) {
+                self.casting = None;
+            } else if end == now {
+                self.casting = None;
+                self.ready = self.ready.max(after(self.cast.cooldown)?);
+                self.executes = self.executes.checked_add(1).ok_or(CombatError::Duration)?;
+                if self.missile.is_some() {
+                    return Err(CombatError::Unavailable);
+                }
+                self.missile = Some((after(self.cast.flight)?, t));
+            }
+        }
+        if let Some((impact, t)) = self.missile {
+            if target != Some(t) {
+                self.missile = None;
+            } else if now == impact {
+                self.missile = None;
+                out.emit(Event {
+                    source: self.source,
+                    target: t,
+                    spell: self.cast.spell,
+                    kind: Kind::Damage,
+                    amount: self.cast.expected(),
+                })?;
+            }
+        }
+        let mut wake = self.missile.map(|x| x.0);
+        if let Some(t) = target.filter(|_| !w.phase.moving) {
+            if self.casting.is_none() && self.ready <= now {
+                self.casting = Some((after(self.cast.cast)?, t));
+                self.ready = after(self.cast.gcd)?;
+            }
+            let next = self.casting.map_or(self.ready, |x| x.0);
+            wake = Some(wake.map_or(next, |u| u.min(next)));
+        }
+        Ok(wake)
     }
 }

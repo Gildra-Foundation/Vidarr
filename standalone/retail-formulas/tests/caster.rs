@@ -50,3 +50,100 @@ fn rejects_other_builds_and_distances() {
         assert!(Direct::opening("MID2_Mage_Fire", true, distance).is_err());
     }
 }
+
+use retail_combat::{Encounter, Event, Phase, Sink};
+use retail_formulas::caster::Series;
+
+#[derive(Default)]
+struct Log(Vec<(u64, Event)>);
+impl Sink for Log {
+    fn record(&mut self, at: u64, event: Event) {
+        self.0.push((at, event))
+    }
+}
+fn phase(duration: u64, moving: bool, enemies: &[u32]) -> Phase {
+    Phase {
+        duration,
+        moving,
+        enemies: enemies.to_vec(),
+        in_melee: false,
+    }
+}
+#[test]
+fn series_matches_timing_and_mean_direct_damage() {
+    let fight = Encounter::new(vec![phase(40000, false, &[1])]).unwrap();
+    let mut cases = BTreeSet::new();
+    for (i, row) in include_str!("caster_series.tsv")
+        .lines()
+        .skip(1)
+        .enumerate()
+    {
+        let mut fields = row.split('\t');
+        let spec = fields.next().unwrap().parse().unwrap();
+        let haste = fields.next().unwrap().parse().unwrap();
+        assert!(cases.insert((spec, haste)));
+        assert_eq!(
+            fields.next().unwrap().parse::<usize>().unwrap(),
+            368000000 + i
+        );
+        let reference = fields.next().unwrap().parse::<f64>().unwrap();
+        let count = fields.next().unwrap().parse::<f64>().unwrap();
+        let mut actor = Series::control(spec, haste, 7).unwrap();
+        let mut log = Log::default();
+        fight.run(&mut actor, &mut log).unwrap();
+        assert_eq!(actor.executes() as f64, count);
+        assert_eq!(log.0.len(), fields.clone().count());
+        for ((time, hit), trace) in log.0.iter().zip(fields) {
+            let mut parts = trace.split(',');
+            assert_eq!(*time, parts.next().unwrap().parse::<u64>().unwrap());
+            let crit = parts.next().unwrap() == "crit";
+            assert!(
+                (actor.cast().damage(crit) - parts.next().unwrap().parse::<f64>().unwrap()).abs()
+                    < 1e-5
+            );
+            assert_eq!(hit.amount, actor.cast().expected());
+        }
+        let total = log.0.iter().map(|(_, x)| x.amount).sum::<f64>();
+        assert!((total - actor.stationary_damage(40000)).abs() < 1e-7);
+        let error = 100. * (total / 40. / reference - 1.);
+        println!("{spec} {haste} {} {error:.5}%", total / 40.);
+        assert!(error.abs() <= 0.5);
+    }
+    assert_eq!(cases.len(), 8);
+}
+
+#[test]
+fn movement_and_target_identity() {
+    let run = |phases| {
+        let mut log = Log::default();
+        Encounter::new(phases)
+            .unwrap()
+            .run(&mut Series::control(63, 0, 7).unwrap(), &mut log)
+            .unwrap();
+        log.0
+            .into_iter()
+            .map(|(t, e)| (t, e.target))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        run(vec![phase(1800, false, &[1]), phase(1000, true, &[1])]),
+        [(2416, 1)]
+    );
+    // The second cast started at 1750. A target loss cancels that cast
+    // and the old missile, but leaves the GCD running through 3250.
+    assert!(run(vec![phase(1800, false, &[1]), phase(3866, false, &[2])]).is_empty());
+    assert_eq!(
+        run(vec![phase(1800, false, &[1]), phase(3867, false, &[2])]),
+        [(5666, 2)]
+    );
+    assert_eq!(
+        run(vec![
+            phase(800, false, &[1]),
+            phase(1000, true, &[1]),
+            phase(3000, false, &[1])
+        ]),
+        [(4216, 1)]
+    );
+    assert!(run(vec![phase(1800, false, &[1]), phase(1000, false, &[])]).is_empty());
+    assert!(run(vec![phase(2416, false, &[1])]).is_empty());
+}
