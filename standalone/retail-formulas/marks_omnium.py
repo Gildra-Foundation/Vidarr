@@ -1,5 +1,6 @@
 """Audit the archived MID2 rune selection separately from race, gear and sets."""
 
+import argparse
 import csv
 import json
 import subprocess
@@ -22,15 +23,16 @@ NAMES = (
 
 
 def sample(args):
-    sim, i, ratings, healing = args
+    sim, i, ratings, healing, race = args
     runes = RUNES if healing else RUNES.replace("136819:1/", "")
-    seed = 307000000 + i
+    seed = (311000000 if race == "dwarf" else 307000000) + i
     with tempfile.TemporaryDirectory() as tmp:
         report = Path(tmp) / "fight.json"
         subprocess.run(
             [
                 sim,
                 *m.profile("radiant_edge"),
+                "race=" + race,
                 "omnium_talents=" + runes,
                 "main_hand=rangercaptains_lethal_recurve,id=249288,ilevel=287",
                 *[
@@ -53,6 +55,7 @@ def sample(args):
     bow = gear["gildra_weapon"]
     if (
         doc["git_revision"] != "18428cd"
+        or p["race"] != race
         or p["talents"] != m.BUILDS["radiant_edge"]
         or d["count"] != N
         or doc["sim"]["options"]["seed"] != seed
@@ -88,6 +91,10 @@ def sample(args):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("sim")
+    parser.add_argument("--race", choices=["human", "dwarf"], default="human")
+    options = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(
         (
@@ -109,7 +116,7 @@ if __name__ == "__main__":
         results = pool.map(
             sample,
             [
-                (sys.argv[1], i, r, h)
+                (options.sim, i, r, h, options.race)
                 for i, r in enumerate(m.RATINGS)
                 for h in (True, False)
             ],
