@@ -240,7 +240,9 @@ def encode_gear(items, main, armor, effects):
     )
 
 
-def predict(keys, grid=CONTROL):
+def predict(keys, grid=CONTROL, *, trials=N, seed=None):
+    if seed is None:
+        seed = grid.seed
     pack = json.loads(grid.cache_path.read_text())
     if pack["revision"] != REVISION:
         raise ValueError("Mixed versions")
@@ -248,8 +250,8 @@ def predict(keys, grid=CONTROL):
         [
             "target/release/examples/rage_search",
             "4",
-            str(N),
-            str(grid.seed),
+            str(trials),
+            str(seed),
             "--native",
             str(grid.seconds),
             "--plate-effects" if grid.effects else "--plate-stats",
@@ -259,7 +261,7 @@ def predict(keys, grid=CONTROL):
         text=True,
     )
     return [
-        dict(dps=float(dps), se=float(se), n=int(n), seed=grid.seed)
+        dict(dps=float(dps), se=float(se), n=int(n), seed=seed)
         for dps, se, n in map(str.split, lines.splitlines())
     ]
 
