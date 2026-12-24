@@ -22,7 +22,7 @@ def catalog():
     talents = read("talents")
     book = read("book")
     if (
-        len(spells) != 5711
+        len(spells) != 5742
         or len(talents) != 3435
         or manifest["revision"] != "18428cd"
         or manifest["level"] != 90

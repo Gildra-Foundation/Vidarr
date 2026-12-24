@@ -79,7 +79,10 @@ def module_links(dbc):
         ids = set(
             map(
                 int,
-                re.findall(r"\bfind_spell\(\s*(\d+)\s*\)", re.sub("//.*", "", code)),
+                re.findall(
+                    r"\bfind_spell\(\s*(\d+)\s*(?:,\s*[A-Z][A-Z_0-9]*\s*)?\)",
+                    re.sub("//.*", "", code),
+                ),
             )
         )
         if ids:
