@@ -1,5 +1,5 @@
 //! Reuse each channel trajectory only inside one encounter, trial range and seed.
-//! These two builds never branch on damage, crit, AP, mastery or versatility.
+//! These builds never branch on damage, crit, AP, mastery or versatility.
 use super::{Plan, AIMED, ARCANE, STEADY};
 use retail_combat::{
     batch,
@@ -11,7 +11,7 @@ use std::{collections::BTreeMap, num::NonZeroUsize};
 #[derive(Clone)]
 struct Candidate {
     index: usize,
-    damage: [f64; 5],
+    damage: [f64; 6],
     total: f64,
     stats: Accumulator,
 }
@@ -33,6 +33,7 @@ impl Sink for Apply<'_> {
             (Kind::Damage, STEADY) => 2,
             (Kind::Damage, AIMED) => 3,
             (Kind::Damage, 257045) => 4,
+            (Kind::Damage, 1277548) => 5,
             _ => {
                 self.unsupported = true;
                 return;
@@ -68,10 +69,15 @@ pub fn score(
             plan.steady.amount,
             aimed.shot.amount,
             rapid.tick.amount,
+            plan.plain.amount,
         ];
         // Replace base damage with a unit coefficient for the shared event sink.
         plan.auto.amount = 1.;
         plan.arcane.amount = 1.;
+        // Private sink only. Separate unbuffed Unload from enhanced Arcane
+        // Shot because Critical Precision changes their ratio across gear.
+        plan.plain.spell = 1277548;
+        plan.plain.amount = 1.;
         plan.steady.amount = 1.;
         aimed.shot.amount = 1.;
         rapid.tick.amount = 1.;

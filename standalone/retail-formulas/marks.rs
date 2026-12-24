@@ -1,6 +1,7 @@
 //! Controlled Marksmanship and the supported subset of native Sentinel ST.
 //! No pet, equipment procs or queue latency.
 pub mod batch;
+mod mark;
 use crate::Lifetime;
 use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
 
@@ -20,6 +21,8 @@ pub struct Sentinel {
     critical: bool,
     rapid: bool,
     take_aim: bool,
+    no_scope: bool,
+    unload: bool,
 }
 
 impl Sentinel {
@@ -38,10 +41,15 @@ impl Sentinel {
         let critical = entries.contains(&(128375, 1));
         let rapid = entries.contains(&(128383, 1));
         let take_aim = entries.contains(&(137058, 1));
+        let no_scope = entries.contains(&(137375, 1));
+        let unload = entries.contains(&(128609, 1));
+        if (no_scope || unload) && !take_aim {
+            return Err(Error::Unsupported);
+        }
         if (take_aim && !rapid) || (rapid && !critical) {
             return Err(Error::Unsupported);
         }
-        entries.retain(|e| !matches!(e, (128375 | 128383 | 137058, 1)));
+        entries.retain(|e| !matches!(e, (128375 | 128383 | 137058 | 137375 | 128609, 1)));
         entries.sort_unstable();
         if entries
             != [
@@ -58,6 +66,8 @@ impl Sentinel {
             critical,
             rapid,
             take_aim,
+            no_scope,
+            unload,
         })
     }
 }
@@ -70,6 +80,7 @@ struct Aimed {
     reduction: Ms,
     precise_duration: Ms,
     mark_duration: Ms,
+    mark_chance: f64,
     mark_bonus: f64,
 }
 
@@ -88,6 +99,7 @@ const STEADY: u32 = 56641;
 #[derive(Clone, Copy)]
 struct Shot {
     spell: u32,
+    rolls_mark: bool,
     amount: f64,
     travel: Ms,
     gcd: Ms,
@@ -102,6 +114,8 @@ pub struct Plan {
     auto: Shot,
     swing: Ms,
     arcane: Shot,
+    plain: Shot,
+    unload_factor: Option<f64>,
     steady: Shot,
     cost: f64,
     gain: f64,
@@ -165,6 +179,7 @@ impl Plan {
         // Sniper Training only multiplies foreground shots.
         let auto = Shot {
             spell: 75,
+            rolls_mark: false,
             amount: stats.effective_ap * 0.5 * value(75, 1, Op::WeaponFraction)? * common * 0.70,
             travel: (yards * 1000. / get(75)?.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
             gcd: 0,
@@ -173,6 +188,7 @@ impl Plan {
             let s = get(id)?;
             Ok(Shot {
                 spell: id,
+                rolls_mark: id == ARCANE,
                 amount: value(id, 1, Op::Damage)? * multiplier * mitigation,
                 travel: (yards * 1000. / s.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
                 gcd: ((s.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms).max(750),
@@ -189,6 +205,12 @@ impl Plan {
         let cast =
             (get(STEADY)?.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste).round() as Ms;
         let mut arcane = shot(ARCANE, 1.)?;
+        let plain = arcane;
+        let unload_factor = if build.is_some_and(|b| b.unload) {
+            Some(value(1277548, 1, Op::Fraction)?)
+        } else {
+            None
+        };
         let mut cost = cost;
         let aimed = if let Some(build) = build {
             let aimed = get(AIMED)?;
@@ -225,8 +247,8 @@ impl Plan {
                 reduction: (value(STEADY, 2, Op::Seconds)? * 1000.).round() as Ms,
                 precise_duration: duration(260242)?,
                 mark_duration: duration(1253601)?,
-                mark_bonus: value(1219616, 1, Op::Fraction)?
-                    * (value(1253601, 1, Op::Multiplier)? - 1.),
+                mark_chance: value(1219616, 1, Op::Fraction)?,
+                mark_bonus: value(1253601, 1, Op::Multiplier)? - 1.,
             })
         } else {
             None
@@ -255,6 +277,7 @@ impl Plan {
             Some(Rapid {
                 tick: Shot {
                     spell: tick.id,
+                    rolls_mark: false,
                     amount: value(tick.id, 1, Op::Damage)? * factor * multiplier * 0.70,
                     travel: (yards * 1000. / tick.yards_per_second.ok_or(Error::Unavailable)?)
                         as Ms,
@@ -279,6 +302,8 @@ impl Plan {
             auto,
             swing: (3000. / haste).round() as Ms,
             arcane,
+            plain,
+            unload_factor,
             steady: shot(STEADY, 0.70)?,
             cost,
             gain: value(77443, 1, Op::Resource)?,
@@ -298,7 +323,8 @@ impl Plan {
             next_auto: self.aimed.as_ref().map(|_| 100),
             pool: self.aimed.as_ref().map(|a| a.charges.clone()),
             precise_until: 0,
-            mark_until: 0,
+            mark: mark::Mark::default(),
+            second_unload: None,
             pending: Pending::default(),
             spends: 0,
             last_balance: 100.,
@@ -320,7 +346,8 @@ pub struct Marks<'a> {
     casting: Option<(Ms, Cast)>,
     pool: Option<Pool>,
     precise_until: Ms,
-    mark_until: Ms,
+    mark: mark::Mark,
+    second_unload: Option<Ms>,
     pending: Pending<Shot, 12>,
     spends: usize,
     last_balance: f64,
@@ -341,6 +368,20 @@ impl Marks<'_> {
         self.lag = Some(Stream::new(seed, trial));
         self
     }
+    fn unload(&mut self, now: Ms, second: bool) -> Result<(), Error> {
+        let enhanced = now < self.precise_until;
+        let mut shot = if enhanced {
+            self.plan.arcane
+        } else {
+            self.plan.plain
+        };
+        self.precise_until = 0;
+        shot.rolls_mark = second && enhanced;
+        shot.amount *= self.plan.unload_factor.ok_or(Error::Unavailable)?;
+        self.pending
+            .schedule(now.checked_add(shot.travel).ok_or(Error::Duration)?, shot)
+    }
+
     pub fn last_spend_balance(&self) -> f64 {
         self.last_balance
     }
@@ -372,8 +413,10 @@ impl Actor for Marks<'_> {
         while let Some(hit) = self.pending.pop_due(now)? {
             if let Some(a) = &p.aimed {
                 match hit.spell {
-                    ARCANE => self.mark_until = after(a.mark_duration)?,
-                    AIMED => self.mark_until = 0,
+                    ARCANE if hit.rolls_mark => {
+                        self.mark.roll(after(a.mark_duration)?, a.mark_chance)
+                    }
+                    AIMED => self.mark.impact(),
                     _ => {}
                 }
             }
@@ -415,19 +458,34 @@ impl Actor for Marks<'_> {
                     self.last_balance = self.focus;
                     self.precise_until = after(a.precise_duration)?;
                     let mut shot = a.shot;
-                    if now < self.mark_until {
-                        shot.amount *= 1. + a.mark_bonus;
-                    }
+                    shot.amount *= 1. + self.mark.launch(now) * a.mark_bonus;
                     shot
                 }
             };
             self.pending.schedule(after(shot.travel)?, shot)?;
         }
         if let Some(r) = &p.rapid {
+            if self.second_unload == Some(now) {
+                self.second_unload = None;
+                self.unload(now, true)?;
+            }
             if self.ready == now && self.rapid_ready.saturating_sub(now) <= 250 {
                 if now < self.rapid_ready {
                     self.ready = self.rapid_ready;
                 } else {
+                    let build = p.build.ok_or(Error::Unavailable)?;
+                    let aimed = p.aimed.as_ref().ok_or(Error::Unavailable)?;
+                    // Live bugs=1 rolls at channel start with both talents.
+                    if build.no_scope && build.unload {
+                        self.mark
+                            .roll(after(aimed.mark_duration)?, aimed.mark_chance);
+                    }
+                    if build.unload {
+                        self.unload(now, false)?;
+                    }
+                    if build.no_scope {
+                        self.precise_until = after(aimed.precise_duration)?;
+                    }
                     self.channel = Some(PulseTrain::new(now, r.interval, r.count)?);
                     self.rapid_ready = after(r.cooldown)?;
                     let duration = r.interval * (r.count - 1) as Ms;
@@ -448,6 +506,9 @@ impl Actor for Marks<'_> {
                         .reduce(r.reduction)?;
                     if channel.next_tick().is_none() {
                         self.channel = None;
+                        if p.unload_factor.is_some() {
+                            self.second_unload = Some(after(10)?);
+                        }
                     }
                 }
             }
@@ -486,6 +547,7 @@ impl Actor for Marks<'_> {
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
             self.channel.as_ref().and_then(PulseTrain::next_tick),
+            self.second_unload,
         ]
         .into_iter()
         .flatten()

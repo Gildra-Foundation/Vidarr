@@ -220,6 +220,7 @@ fn sentinel_trace() {
     for line in include_str!("sentinel_trace.txt")
         .lines()
         .chain(include_str!("rapid_trace.txt").lines())
+        .chain(include_str!("unload_trace.txt").lines())
     {
         let mut fields = line.split_whitespace();
         let build = retail_formulas::marks::Sentinel::decode(fields.next().unwrap()).unwrap();
@@ -268,7 +269,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 16);
+    assert_eq!(cases, 28);
 }
 
 #[test]
@@ -278,14 +279,25 @@ fn rapid_fire_default_latency() {
     let fight = Encounter::new(vec![phase(120000)]).unwrap();
     let mut cases = 0;
     let mut good = true;
-    for row in include_str!("rapid.csv").lines().skip(1) {
+    for row in include_str!("rapid.csv")
+        .lines()
+        .skip(1)
+        .chain(include_str!("unload.csv").lines().skip(1))
+    {
         let (build, values) = row.split_once(',').unwrap();
         let code = match build {
+            "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
+            "unload" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+            "both" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA",
             "rapid" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA",
             "take_aim" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA",
             _ => panic!(),
         };
-        let v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        let mut v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        if v.len() == 17 {
+            v[10] += v.remove(14);
+        }
+        assert_eq!(v.len(), 16);
         let plan = Plan::sentinel_bow(
             v[1] as u32,
             v[2] as u32,
@@ -332,7 +344,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 12);
+    assert_eq!(cases, 30);
     assert!(good);
 }
 
@@ -347,7 +359,12 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let take =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA")
             .unwrap();
+    let both =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA")
+            .unwrap();
     let inputs = [
+        (both, 40., 930., 420),
+        (both, 40., 930., 260),
         (rapid, 40., 930., 420),
         (take, 40., 930., 420),
         (rapid, 20., 930., 420),
