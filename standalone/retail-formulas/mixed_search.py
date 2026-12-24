@@ -7,6 +7,7 @@ import argparse
 from paired_iterations import ByHaste
 from retail_search import paired
 from retail_search.audit import audit
+from retail_search.quality import retention
 from time import perf_counter
 import marks_search as m
 from retail_search.search import screen
@@ -18,6 +19,8 @@ BASES = {
     "passives": (575, 620, 945, 260),
     "focused": (630, 560, 980, 230),
     "surging": (530, 710, 920, 240),
+    "quiver": (610, 590, 940, 260),
+    "quiver_fire": (540, 770, 850, 240),
     "fire": (520, 640, 970, 270),
     "fire_aim": (590, 720, 840, 250),
     "resets": (570, 680, 900, 250),
@@ -45,6 +48,8 @@ def seed(build, method):
         "focused": 137000000,
         "surging": 138000000,
         "resets": 139000000,
+        "quiver": 171000000,
+        "quiver_fire": 172000000,
         "fire": 151000000,
         "fire_aim": 152000000,
     }[build] + ("reference", "model").index(method) * 100000
@@ -177,6 +182,7 @@ def main():
     parser.add_argument("--stage", choices=["screen", "final", "both"], default="both")
     parser.add_argument("--build", choices=BASES)
     args = parser.parse_args()
+    searches = []
     for build in ([args.build] if args.build else BASES):
         results = []
         for method in ("reference", "model"):
@@ -198,7 +204,12 @@ def main():
                     flush=True,
                 )
         if results:
-            print(m.measure(results[1], results[0], 0), flush=True)
+            quality = m.measure(results[1], results[0], 0)
+            searches.append((build, quality))
+            print(quality, flush=True)
+    if searches:
+        # Synthetic grids share the same underlying character.
+        print(retention(searches))
 
 
 if __name__ == "__main__":
