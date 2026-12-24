@@ -25,6 +25,7 @@ BUILDS = (
     "mid2_class",
     "hero_seven",
     "stargazer",
+    "moons_blessing",
 )
 N = 40000
 

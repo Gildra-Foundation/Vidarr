@@ -4,7 +4,7 @@ import argparse
 import mixed_search as x
 from paired_iterations import ByHasteCrit
 
-BUILDS = ("both_procs", "mid2_class", "hero_seven", "stargazer")
+BUILDS = ("both_procs", "mid2_class", "hero_seven", "stargazer", "moons_blessing")
 
 
 def compare(build, method, sim):
