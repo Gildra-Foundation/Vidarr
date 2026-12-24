@@ -2,11 +2,12 @@
 
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from marks_batch import profile, SENTINEL, RAPID, CHANNELS, BUILDS, EXTRA
+from marks_batch import profile, SENTINEL, RAPID, CHANNELS, BUILDS, EXTRA, LOCK
 from marks_reference import HIT, SPEND
 
 
@@ -47,22 +48,41 @@ def trace(sim, build, haste, yards, seconds):
     # Aimed Shot completion and instant Arcane Shot may share a timestamp.
     balances = {}
     for t, cost, focus in SPEND.findall(log):
-        if float(cost) not in (16, 35):
+        if float(cost) not in (16, 35) and not (build in LOCK and float(cost) == 0):
             raise ValueError(cost)
         balances[int(Decimal(t) * 1000)] = focus
     events.extend((t, "f" + f) for t, f in balances.items())
+    outcomes = []
+    if build in LOCK:
+        procs = {
+            int(Decimal(t) * 1000)
+            for t in re.findall(
+                r"^([0-9.]+) Player 'Marks' gains Buff 'lock_and_load'", log, re.M
+            )
+        }
+        autos = [t for t, spell in events if spell == "75"]
+        if not procs.issubset(autos):
+            raise ValueError("Proc without auto impact")
+        outcomes = ["".join("1" if t in procs else "0" for t in autos)]
     print(
         BUILDS[build],
         haste,
         yards,
         seconds,
+        *outcomes,
         *(f"{t}/{code}" for t, code in sorted(events)),
     )
 
 
 if __name__ == "__main__":
     for build in (
-        EXTRA if "--extra" in sys.argv else RAPID if "--rapid" in sys.argv else SENTINEL
+        LOCK
+        if "--lock" in sys.argv
+        else (
+            EXTRA
+            if "--extra" in sys.argv
+            else RAPID if "--rapid" in sys.argv else SENTINEL
+        )
     ):
         for case in [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]:
             trace(sys.argv[1], build, *case)

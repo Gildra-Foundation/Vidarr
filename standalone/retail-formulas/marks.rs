@@ -23,6 +23,7 @@ pub struct Sentinel {
     take_aim: bool,
     no_scope: bool,
     unload: bool,
+    lock: bool,
 }
 
 impl Sentinel {
@@ -43,13 +44,17 @@ impl Sentinel {
         let take_aim = entries.contains(&(137058, 1));
         let no_scope = entries.contains(&(137375, 1));
         let unload = entries.contains(&(128609, 1));
+        let lock = entries.contains(&(132193, 1));
+        if lock && !(no_scope && unload) {
+            return Err(Error::Unsupported);
+        }
         if (no_scope || unload) && !take_aim {
             return Err(Error::Unsupported);
         }
         if (take_aim && !rapid) || (rapid && !critical) {
             return Err(Error::Unsupported);
         }
-        entries.retain(|e| !matches!(e, (128375 | 128383 | 137058 | 137375 | 128609, 1)));
+        entries.retain(|e| !matches!(e, (128375 | 128383 | 137058 | 137375 | 128609 | 132193, 1)));
         entries.sort_unstable();
         if entries
             != [
@@ -68,6 +73,7 @@ impl Sentinel {
             take_aim,
             no_scope,
             unload,
+            lock,
         })
     }
 }
@@ -82,6 +88,7 @@ struct Aimed {
     mark_duration: Ms,
     mark_chance: f64,
     mark_bonus: f64,
+    lock: Option<(f64, Ms)>,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -246,6 +253,11 @@ impl Plan {
                 charges: Pool::new(charges.count, (charges.recharge_ms as f64 / haste) as Ms)?,
                 reduction: (value(STEADY, 2, Op::Seconds)? * 1000.).round() as Ms,
                 precise_duration: duration(260242)?,
+                lock: if build.lock {
+                    Some((value(194595, 1, Op::Fraction)?, duration(194594)?))
+                } else {
+                    None
+                },
                 mark_duration: duration(1253601)?,
                 mark_chance: value(1219616, 1, Op::Fraction)?,
                 mark_bonus: value(1253601, 1, Op::Multiplier)? - 1.,
@@ -332,6 +344,9 @@ impl Plan {
             rapid_ready: 0,
             channel: None,
             lag: None,
+            lock_until: 0,
+            lock_rng: Stream::new(0, 0),
+            lock_replay: None,
         }
     }
 }
@@ -355,9 +370,18 @@ pub struct Marks<'a> {
     rapid_ready: Ms,
     channel: Option<PulseTrain>,
     lag: Option<Stream>,
+    lock_until: Ms,
+    lock_rng: Stream,
+    lock_replay: Option<&'a [bool]>,
 }
 
-impl Marks<'_> {
+impl<'a> Marks<'a> {
+    /// Diagnostic replay only. Supply one outcome per auto impact.
+    pub fn replay_lock(mut self, outcomes: &'a [bool]) -> Self {
+        self.lock_replay = Some(outcomes);
+        self
+    }
+
     /// Enable the repeating background action before the first step.
     pub fn with_auto_shot(mut self) -> Self {
         self.next_auto = Some(100);
@@ -365,9 +389,27 @@ impl Marks<'_> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.lock_rng = Stream::new(seed ^ 194595, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
     }
+    fn aimed_shot(&mut self, now: Ms, instant: bool) -> Result<Shot, Error> {
+        let a = self.plan.aimed.as_ref().ok_or(Error::Unavailable)?;
+        self.pool.as_mut().ok_or(Error::Unavailable)?.spend()?;
+        if instant {
+            self.lock_until = 0;
+        } else {
+            self.focus -= a.cost;
+        }
+        // SimC also records a zero-cost resource event for the instant shot.
+        self.spends += 1;
+        self.last_balance = self.focus;
+        self.precise_until = now.checked_add(a.precise_duration).ok_or(Error::Duration)?;
+        let mut shot = a.shot;
+        shot.amount *= 1. + self.mark.launch(now) * a.mark_bonus;
+        Ok(shot)
+    }
+
     fn unload(&mut self, now: Ms, second: bool) -> Result<(), Error> {
         let enhanced = now < self.precise_until;
         let mut shot = if enhanced {
@@ -410,6 +452,9 @@ impl Actor for Marks<'_> {
         self.focus = (self.focus + (now - self.updated) as f64 * p.regen / 1000.).min(100.);
         self.updated = now;
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
+        if let Some(pool) = &mut self.pool {
+            pool.advance(now)?;
+        }
         while let Some(hit) = self.pending.pop_due(now)? {
             if let Some(a) = &p.aimed {
                 match hit.spell {
@@ -417,6 +462,23 @@ impl Actor for Marks<'_> {
                         self.mark.roll(after(a.mark_duration)?, a.mark_chance)
                     }
                     AIMED => self.mark.impact(),
+                    75 => {
+                        if let Some((chance, duration)) = a.lock {
+                            let triggered = if let Some(rolls) = self.lock_replay {
+                                let (roll, rest) = rolls.split_first().ok_or(Error::Unavailable)?;
+                                self.lock_replay = Some(rest);
+                                *roll
+                            } else {
+                                self.lock_rng.roll(chance)
+                            };
+                            if triggered {
+                                if self.lock_until <= now {
+                                    self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
+                                }
+                                self.lock_until = after(duration)?;
+                            }
+                        }
+                    }
                     _ => {}
                 }
             }
@@ -437,9 +499,6 @@ impl Actor for Marks<'_> {
             }
             self.next_auto = Some(after(if self.first_auto { 100 } else { p.swing })?);
         }
-        if let Some(pool) = &mut self.pool {
-            pool.advance(now)?;
-        }
         if let Some((_, kind)) = self.casting.filter(|(t, _)| *t == now) {
             self.casting = None;
             let shot = match kind {
@@ -450,17 +509,7 @@ impl Actor for Marks<'_> {
                     }
                     p.steady
                 }
-                Cast::Aimed => {
-                    let a = p.aimed.as_ref().ok_or(Error::Unavailable)?;
-                    self.pool.as_mut().ok_or(Error::Unavailable)?.spend()?;
-                    self.focus -= a.cost;
-                    self.spends += 1;
-                    self.last_balance = self.focus;
-                    self.precise_until = after(a.precise_duration)?;
-                    let mut shot = a.shot;
-                    shot.amount *= 1. + self.mark.launch(now) * a.mark_bonus;
-                    shot
-                }
+                Cast::Aimed => self.aimed_shot(now, false)?,
             };
             self.pending.schedule(after(shot.travel)?, shot)?;
         }
@@ -521,6 +570,11 @@ impl Actor for Marks<'_> {
                 self.last_balance = self.focus;
                 self.pending.schedule(after(p.arcane.travel)?, p.arcane)?;
                 self.ready = after(p.arcane.gcd)?;
+            } else if now < self.lock_until {
+                // A proc gained during an earlier hard cast survives that cast.
+                let shot = self.aimed_shot(now, true)?;
+                self.pending.schedule(after(shot.travel)?, shot)?;
+                self.ready = after(shot.gcd)?;
             } else {
                 // cooldown_t::start sets ready one millisecond after an
                 // empty pool recharges. A queued cast occupies that delay.

@@ -220,6 +220,7 @@ fn sentinel_trace() {
     for line in include_str!("sentinel_trace.txt")
         .lines()
         .chain(include_str!("rapid_trace.txt").lines())
+        .chain(include_str!("lock_trace.txt").lines())
         .chain(include_str!("unload_trace.txt").lines())
     {
         let mut fields = line.split_whitespace();
@@ -235,7 +236,18 @@ fn sentinel_trace() {
             build,
         )
         .unwrap();
-        let mut trace = Trace(plan.start(7), vec![]);
+        let mut fields = fields.peekable();
+        let outcomes: Vec<_> = if !fields.peek().unwrap().contains('/') {
+            fields.next().unwrap().bytes().map(|b| b == b'1').collect()
+        } else {
+            vec![]
+        };
+        let actor = if outcomes.is_empty() {
+            plan.start(7)
+        } else {
+            plan.start(7).replay_lock(&outcomes)
+        };
+        let mut trace = Trace(actor, vec![]);
         let mut hits = Hits::default();
         Encounter::new(vec![phase(seconds * 1000)])
             .unwrap()
@@ -269,7 +281,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 28);
+    assert_eq!(cases, 32);
 }
 
 #[test]
@@ -282,12 +294,14 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("lock.csv").lines().skip(1))
         .chain(include_str!("unload.csv").lines().skip(1))
     {
         let (build, values) = row.split_once(',').unwrap();
         let code = match build {
             "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
             "unload" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
+            "lock" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA",
             "both" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA",
             "rapid" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAAAA",
             "take_aim" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA",
@@ -344,7 +358,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 30);
+    assert_eq!(cases, 36);
     assert!(good);
 }
 
@@ -362,7 +376,12 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let both =
         Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHYAA")
             .unwrap();
+    let lock =
+        Sentinel::decode("C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA")
+            .unwrap();
     let inputs = [
+        (lock, 40., 930., 420),
+        (lock, 40., 930., 260),
         (both, 40., 930., 420),
         (both, 40., 930., 260),
         (rapid, 40., 930., 420),
