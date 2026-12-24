@@ -1142,6 +1142,7 @@ impl Actor for Fighter<'_> {
                 enemies,
                 rec.bleed.amount(active, (base_crit + extra).min(1.)),
                 wounds,
+                p.slayer.as_ref(),
                 active,
                 (base_crit + extra).min(1.),
                 cadence,
@@ -1151,6 +1152,15 @@ impl Actor for Fighter<'_> {
         } else {
             (&[][..], 0.)
         };
+        // The parent strike includes its target's Overwhelmed. Replace that
+        // multiplier with each secondary target's own stacks for cleave.
+        let mut copy_scale = [fraction; 4];
+        if let Some(hero) = p.slayer.as_ref().filter(|_| !copies.is_empty()) {
+            let primary = self.slayer.target(hero, now);
+            for (factor, &unit) in copy_scale.iter_mut().zip(copies) {
+                *factor *= self.cleave.secondary(Some(hero), unit, now) / primary;
+            }
+        }
         let mut emit = |spell, amount| {
             let event = Event {
                 source: 0,
@@ -1171,10 +1181,10 @@ impl Actor for Fighter<'_> {
                     23881 | 335096 | 96103 | 85384 | 335098 | 335100 | 280849 | 163558
                 )
             {
-                for &unit in copies {
+                for (&unit, factor) in copies.iter().zip(copy_scale) {
                     out.emit(Event {
                         target: unit,
-                        amount: event.amount * fraction,
+                        amount: event.amount * factor,
                         ..event
                     })?;
                 }
@@ -1609,13 +1619,23 @@ impl Actor for Fighter<'_> {
                 }
             }
         }
+        let mut reap = None;
         if executing && self.execute.consume(now) {
             if let Some(plan) = &p.slayer {
                 if let Some(base) =
                     self.slayer
                         .on_sudden_execute(plan, now, &mut self.storm.ready, &mut self.rng)
                 {
-                    emit(446005, base * damage_factor(empowered))?;
+                    let area = if let Some(rule) = &p.cleave {
+                        rule.reap.scale(enemies.len())?.at(0)
+                    } else {
+                        1.
+                    };
+                    let hit = base * damage_factor(empowered) * area;
+                    emit(446005, hit)?;
+                    if multi {
+                        reap = Some((plan, hit * vers * scale.strike(446005) * p.dual));
+                    }
                 }
             }
         }
@@ -1636,6 +1656,9 @@ impl Actor for Fighter<'_> {
             self.blood_hit(now, empowered)?;
         }
         self.rotation.impacts(now, strike, None, &mut emit)?;
+        if let Some((hero, amount)) = reap {
+            self.cleave.reap(hero, now, &enemies[1..], amount, out)?;
+        }
         if p.cleave.is_some() && strike.is_some() {
             if empowered && matches!(strike, Some(StrikeFamily::Bloodthirst)) {
                 self.cleave
@@ -1789,7 +1812,7 @@ impl Actor for Fighter<'_> {
             };
             out.emit(event)?;
             if let Some(rule) = &p.cleave {
-                let (others, scale) = if i >= p.parts.len() {
+                let (others, copy) = if i >= p.parts.len() {
                     (&enemies[1..], 1.)
                 } else {
                     self.cleave.copies(rule, now, enemies)
@@ -1797,12 +1820,33 @@ impl Actor for Fighter<'_> {
                 for &id in others {
                     out.emit(Event {
                         target: id,
-                        amount: event.amount * scale,
+                        amount: event.amount
+                            * copy
+                            * self.cleave.secondary(p.slayer.as_ref(), id, now)
+                            / target_factor,
                         ..event
                     })?;
                 }
                 if i + 1 == p.parts.len() {
                     self.cleave.consume(now);
+                    if let Some(hero) = p.slayer.as_ref().filter(|_| rule.improved) {
+                        let primary = self.slayer.target(hero, now);
+                        if let Some(hit) =
+                            self.slayer
+                                .on_rampage(hero, now, 1 + others.len(), &mut self.rng)
+                        {
+                            let damage = hit * vers * factor / target_factor
+                                * p.dual
+                                * scale.main
+                                * rule.reap.scale(enemies.len())?.at(0);
+                            out.emit(Event {
+                                spell: 446005,
+                                amount: damage * primary,
+                                ..event
+                            })?;
+                            self.cleave.reap(hero, now, &enemies[1..], damage, out)?;
+                        }
+                    }
                 }
             }
         }

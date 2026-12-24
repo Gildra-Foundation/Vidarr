@@ -23,6 +23,8 @@ pub(super) struct Plan {
     reap: Option<Part>,
     reap_icd: Ms,
     reap_chance: f64,
+    rampage_min: usize,
+    rampage_chance: f64,
     reduction: Ms,
     per_stack: u16,
     debuff_duration: Ms,
@@ -66,8 +68,11 @@ impl Plan {
             threshold,
             duration: super::super::duration(demise.id),
             cap: demise.max_stacks.unwrap(),
-            reap: (threshold > 0 && build.entry(117406).is_some())
-                .then(|| Part::direct(446005, false, stats, direct)),
+            reap: ((threshold > 0 || build.entry(112298).is_some())
+                && build.entry(117406).is_some())
+            .then(|| Part::direct(446005, false, stats, direct)),
+            rampage_min: build.raw(117406, 2) as usize,
+            rampage_chance: build.raw(117406, 4) / 100.,
             reap_icd: spell(444775).unwrap().timing.internal_ms.unwrap(),
             reap_chance: build.raw(117385, 2) / 100.,
             strike: Part::direct(445579, false, stats, direct),
@@ -175,6 +180,30 @@ impl State {
             self.imminent_ms += end.min(self.expires).saturating_sub(now);
         }
     }
+    pub fn on_rampage(
+        &mut self,
+        plan: &Plan,
+        now: Ms,
+        hits: usize,
+        rng: &mut Stream,
+    ) -> Option<f64> {
+        if hits < plan.rampage_min {
+            return None;
+        }
+        self.try_reap(plan, now, plan.rampage_chance, rng)
+    }
+
+    // Both triggers share one internal cooldown. The caller snapshots the
+    // target multiplier before this impact adds a stack of Overwhelmed.
+    fn try_reap(&mut self, plan: &Plan, now: Ms, chance: f64, rng: &mut Stream) -> Option<f64> {
+        let reap = plan.reap.as_ref()?;
+        if now < self.reap_ready || (chance < 1. && !rng.roll(chance)) {
+            return None;
+        }
+        self.reap_ready = now + plan.reap_icd;
+        self.after_hit(plan, now);
+        Some(reap.base)
+    }
     pub fn on_sudden_execute(
         &mut self,
         plan: &Plan,
@@ -186,14 +215,7 @@ impl State {
         if plan.threshold > 0 {
             self.imminent = (self.extra(now) + 1).min(plan.cap);
             self.expires = now + plan.duration;
-            if let Some(reap) = &plan.reap {
-                if now >= self.reap_ready && (plan.reap_chance >= 1. || rng.roll(plan.reap_chance))
-                {
-                    self.reap_ready = now + plan.reap_icd;
-                    hit = Some(reap.base);
-                    self.after_hit(plan, now);
-                }
-            }
+            hit = self.try_reap(plan, now, plan.reap_chance, rng);
         }
         let stacks = self.stacks();
         if stacks > 0 && plan.per_stack > 0 {
@@ -286,4 +308,37 @@ fn demise_needs_sudden_death() {
         .unwrap();
     assert_eq!(p.threshold, 0);
     assert!(p.reap.is_none());
+}
+
+#[test]
+fn rampage_and_execute_share_reap_cooldown() {
+    let build = Fury::new(&[
+        (117411, 1),
+        (112298, 1),
+        (117406, 1),
+        (117385, 1),
+        (112301, 1),
+    ])
+    .unwrap();
+    let mut plan = Plan::prepare(&build, CombatStats::probe(), 0.7)
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        (plan.rampage_min, plan.rampage_chance, plan.reap_icd),
+        (3, 0.2, 500)
+    );
+    plan.rampage_chance = 1.;
+    let mut state = State::default();
+    let mut rng = Stream::new(1, 0);
+    let mut ready = 0;
+    assert!(state.on_rampage(&plan, 1000, 2, &mut rng).is_none());
+    assert!(state.on_rampage(&plan, 1000, 3, &mut rng).is_some());
+    assert!(state
+        .on_sudden_execute(&plan, 1499, &mut ready, &mut rng)
+        .is_none());
+    assert!(state
+        .on_sudden_execute(&plan, 1500, &mut ready, &mut rng)
+        .is_some());
+    assert!(state.on_rampage(&plan, 1999, 5, &mut rng).is_none());
+    assert!(state.on_rampage(&plan, 2000, 5, &mut rng).is_some());
 }

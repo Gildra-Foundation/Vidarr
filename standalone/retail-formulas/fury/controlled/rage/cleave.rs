@@ -1,13 +1,15 @@
 //! Live 85739. Consume one stack after an entire foreground attack,
 //! including both hands or the last delayed Rampage impact.
-use super::{attack, bleeds, Action, CombatStats, RagePlan, Weapon, SLAYER_INPUTS};
+use super::{attack, bleeds, slayer, Action, CombatStats, RagePlan, Weapon, SLAYER_INPUTS};
 use crate::{apl::Policy, fury::Fury, spell, Lifetime, Op, Stats, Value};
 use retail_combat::{periodic::ExtendedTicks, Error, Event, Kind, Ms, Output, Sink, Unit};
+use std::num::NonZeroUsize;
 
 pub(super) struct Rules {
     pub policy: Policy<Action>,
     pub improved: bool,
     pub cadence: f64,
+    pub reap: retail_combat::area::Area,
     duration: Ms,
     stacks: u16,
     extra: usize,
@@ -59,7 +61,16 @@ impl Rules {
             },
         )
         .map_err(|_| crate::Error::Entry)?;
+        if extra != 4. {
+            return Err(crate::Error::Entry);
+        }
         Ok(Self {
+            reap: retail_combat::area::Area {
+                soft_cap: NonZeroUsize::new(build.raw(117406, 1) as usize),
+                full_targets: 0,
+                split: false,
+                max_enemies: NonZeroUsize::new(20).unwrap(),
+            },
             policy,
             cadence: 1.,
             improved: build.entry(112298).is_some(),
@@ -100,7 +111,20 @@ impl RagePlan {
         execute: bool,
     ) -> Result<Self, crate::Error> {
         if entries.iter().any(|&(id, _)| {
-            !(execute && matches!(id, 112300 | 112279 | 112301 | 136451))
+            !(execute
+                && matches!(
+                    id,
+                    112300
+                        | 112279
+                        | 112301
+                        | 136451
+                        | 117411
+                        | 117381
+                        | 117385
+                        | 117406
+                        | 117407
+                        | 117417
+                ))
                 && !matches!(
                     id,
                     137472 | 112298 | 136452 | 137487 | 112259 | 112255 | 112276
@@ -111,6 +135,13 @@ impl RagePlan {
         let mut ranks = entries.to_vec();
         ranks.extend(super::super::CONTROL_RANKS);
         let build = Fury(crate::select_build(72, &ranks)?);
+        if entries
+            .iter()
+            .any(|&(id, _)| matches!(id, 117381 | 117385 | 117406 | 117407 | 117417))
+            && build.entry(117411).is_none()
+        {
+            return Err(crate::Error::Entry);
+        }
         let mut plan = if execute {
             Self::with_execute(stats, ap, weapons, &build)?
         } else {
@@ -134,11 +165,58 @@ pub(super) enum Wound {
 pub(super) struct State {
     end: Ms,
     remaining: u16,
+    debuffs: Vec<(Unit, slayer::Overwhelmed)>,
     wounds: Vec<(Unit, bleeds::State)>,
     dots: Vec<(Unit, ExtendedTicks)>,
 }
 
+fn multiplier(
+    entries: &[(Unit, slayer::Overwhelmed)],
+    hero: Option<&slayer::Plan>,
+    target: Unit,
+    now: Ms,
+) -> f64 {
+    hero.and_then(|plan| {
+        entries
+            .iter()
+            .find(|(id, _)| *id == target)
+            .map(|(_, d)| d.target(plan, now))
+    })
+    .unwrap_or(1.)
+}
+
 impl State {
+    pub fn secondary(&self, hero: Option<&slayer::Plan>, target: Unit, now: Ms) -> f64 {
+        multiplier(&self.debuffs, hero, target, now)
+    }
+    pub fn reap<S: Sink>(
+        &mut self,
+        hero: &slayer::Plan,
+        now: Ms,
+        targets: &[Unit],
+        amount: f64,
+        out: &mut Output<'_, S>,
+    ) -> Result<(), Error> {
+        for &target in targets {
+            let state = if let Some((_, d)) = self.debuffs.iter_mut().find(|(id, _)| *id == target)
+            {
+                d
+            } else {
+                self.debuffs.push((target, slayer::Overwhelmed::default()));
+                &mut self.debuffs.last_mut().unwrap().1
+            };
+            out.emit(Event {
+                source: 0,
+                target,
+                kind: Kind::Damage,
+                spell: 446005,
+                amount: amount * state.target(hero, now),
+            })?;
+            state.after_hit(hero, now);
+        }
+        Ok(())
+    }
+
     pub fn stacks(&self, now: Ms) -> u16 {
         if now < self.end {
             self.remaining
@@ -209,11 +287,13 @@ impl State {
         targets: &[Unit],
         amount: f64,
         plan: &bleeds::Plan,
+        hero: Option<&slayer::Plan>,
         active: f64,
         crit: f64,
         cadence: f64,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
+        self.debuffs.retain(|(id, _)| targets.contains(id));
         self.wounds.retain(|(id, _)| targets.contains(id));
         for (target, state) in &mut self.wounds {
             if state.next() == now {
@@ -223,7 +303,7 @@ impl State {
                         target: *target,
                         spell,
                         kind: Kind::Damage,
-                        amount,
+                        amount: amount * multiplier(&self.debuffs, hero, *target, now),
                     })
                 })?;
             }
@@ -237,7 +317,7 @@ impl State {
                     target: *target,
                     spell: 113344,
                     kind: Kind::Damage,
-                    amount,
+                    amount: amount * multiplier(&self.debuffs, hero, *target, now),
                 })?;
             }
         }

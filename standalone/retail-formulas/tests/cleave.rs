@@ -5,7 +5,7 @@ use retail_formulas::fury::controlled::{
 };
 
 #[derive(Default)]
-struct Log([f64; 10], bool, [usize; 2]);
+struct Log([f64; 12], bool, [usize; 4]);
 impl Sink for Log {
     fn record(&mut self, now: Ms, e: Event) {
         if self.1 && e.target != 1 {
@@ -24,6 +24,17 @@ impl Sink for Log {
             280849 => 7,
             163558 => 8,
             262115 => 9,
+            445579 => {
+                assert_eq!(e.target, 1);
+                self.2[2] += 1;
+                10
+            }
+            446005 => {
+                if e.target == 1 {
+                    self.2[3] += 1;
+                }
+                11
+            }
             _ => panic!(),
         };
         if idx == 0 {
@@ -32,7 +43,7 @@ impl Sink for Log {
         if matches!(idx, 7 | 8) {
             self.2[idx - 7] += 1;
         }
-        if idx < 5 || idx >= 7 {
+        if idx < 5 || (7..=9).contains(&idx) {
             assert!(e.target == 1 || (e.target - 2) % 32 < 4);
         }
         self.0[idx] += e.amount;
@@ -101,7 +112,7 @@ fn check(data: &str, waves: bool) {
         rows += 1;
         let p = plan(talent);
         let fight = encounter(targets, waves);
-        let mut log = Log([0.; 10], waves, [0; 2]);
+        let mut log = Log([0.; 12], waves, [0; 4]);
         let mut casts = [0.; 4];
         let trials = 5000;
         for i in 0..trials {
@@ -198,7 +209,7 @@ fn live_execute_groups_and_waves() {
         )
         .unwrap();
         let fight = encounter(n, waves);
-        let mut log = Log([0.; 10], waves, [0; 2]);
+        let mut log = Log([0.; 12], waves, [0; 4]);
         let mut stats = [0.; 6];
         let trials = 5000;
         for j in 0..trials {
@@ -243,5 +254,99 @@ fn live_execute_groups_and_waves() {
     }
     println!("execute maxima {max:?}");
     assert_eq!(count, 32);
+    assert!(max[0] <= 0.5 && max[1..].iter().all(|&x| x < 2.));
+}
+
+#[test]
+fn live_hero_groups_and_waves() {
+    let mut max = [0_f64; 8];
+    let mut count = 0;
+    for (i, line) in include_str!("cleave_hero.csv").lines().skip(1).enumerate() {
+        let v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
+        assert_eq!(v.len(), 20);
+        let mut v = v;
+        v[7] += v[18];
+        v[14] += v[19];
+        let waves = i >= 15;
+        let t = i / 5 % 3;
+        let n = [2, 5, 8, 12, 24][i % 5];
+        assert_eq!(
+            v[..4],
+            [f64::from(waves), t as f64, n as f64, (47793090 + i) as f64]
+        );
+        let mut ranks = vec![
+            (112298, 1),
+            (112300, 1),
+            (112279, 1),
+            (112301, 1),
+            (136451, 1),
+            (137472, 1),
+            (117411, 1),
+            (117381, 1),
+            (117385, 1),
+        ];
+        if t >= 1 {
+            ranks.push((117406, 1));
+        }
+        if t == 2 {
+            ranks.extend([(117407, 1), (117417, 1)]);
+        }
+        let p = RagePlan::cleave_execute_control(
+            CombatStats::probe(),
+            868.,
+            [Weapon {
+                speed_ms: 3600,
+                average: 335.5,
+            }; 2],
+            &ranks,
+        )
+        .unwrap();
+        let fight = encounter(n, waves);
+        let mut log = Log([0.; 12], waves, [0; 4]);
+        let trials = 5000;
+        let mut casts = 0;
+        let mut uptime = [0u64; 2];
+        for j in 0..trials {
+            let mut a = p.start(48000000 + i as u64, j);
+            fight.run(&mut a, &mut log).unwrap();
+            casts += a.execute.casts;
+            uptime[0] += a.executioner_ms();
+            uptime[1] += a.imminent_ms();
+        }
+        let mut errors = [0.; 8];
+        let sums = [
+            log.0.iter().sum(),
+            log.0[10],
+            log.0[11],
+            log.0[7],
+            log.0[8],
+            log.0[9],
+            log.0[6],
+            log.0[5],
+        ];
+        for (k, (sum, reference)) in sums
+            .into_iter()
+            .zip(std::iter::once(&v[4]).chain(&v[6..13]))
+            .enumerate()
+        {
+            if *reference == 0. {
+                assert_eq!(sum, 0.);
+                continue;
+            }
+            errors[k] = 100. * (sum / (90. * trials as f64 * reference) - 1.);
+            assert!(errors[k].is_finite());
+            max[k] = max[k].max(errors[k].abs());
+        }
+        let timing = std::array::from_fn::<_, 3, _>(|k| {
+            [log.2[2], log.2[3], casts][k] as f64 / trials as f64 - v[13 + k]
+        });
+        let delta = std::array::from_fn::<_, 2, _>(|k| {
+            uptime[k] as f64 / (900. * trials as f64) - v[16 + k]
+        });
+        println!("hero {i} {errors:.3?} {timing:.4?} {delta:.3?}");
+        count += 1;
+    }
+    println!("hero maxima {max:?}");
+    assert_eq!(count, 30);
     assert!(max[0] <= 0.5 && max[1..].iter().all(|&x| x < 2.));
 }
