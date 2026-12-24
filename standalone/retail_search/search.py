@@ -21,17 +21,33 @@ def search(
     reference_n,
     workers,
     split=False,
-    paired_block=None
+    paired_block=None,
+    baseline=None,
 ):
     start = perf_counter()
     keys = list(keys)
     method, scores, shortlist = screen(
-        keys, score, simulate, seed=seed, reference_n=reference_n, workers=workers
+        keys,
+        score,
+        simulate,
+        seed=seed,
+        reference_n=reference_n,
+        workers=workers,
+        baseline=baseline,
     )
     screen_end = perf_counter()
     if paired_block is None:
-        final = verify(shortlist, simulate, budgets, seed + len(keys), split=split)
+        final = verify(
+            shortlist,
+            simulate,
+            budgets,
+            seed + len(keys),
+            split=split,
+            baseline=baseline,
+        )
     else:
+        if baseline is not None:
+            raise ValueError("Separate baseline unavailable in paired mode")
         if split:
             raise ValueError("Cannot split paired blocks")
         final = paired.verify(
@@ -46,9 +62,11 @@ def search(
     )
 
 
-def screen(keys, score, simulate, *, seed, reference_n, workers):
+def screen(keys, score, simulate, *, seed, reference_n, workers, baseline=None):
     """Rank candidates only. A simulator final is still required."""
     keys = list(keys)
+    if baseline is not None and (baseline not in keys or len(keys) < 2):
+        raise ValueError("Expected a baseline and at least one purchase")
     if not keys or len(set(keys)) != len(keys):
         raise ValueError("Invalid candidate set")
     try:
@@ -88,5 +106,8 @@ def screen(keys, score, simulate, *, seed, reference_n, workers):
             )
         ):
             raise ValueError("Invalid candidate estimate")
-    shortlist = sorted(keys, key=lambda k: -scores[k]["dps"])[:5]
+    shortlist = sorted(
+        (k for k in keys if baseline is None or k != baseline),
+        key=lambda k: -scores[k]["dps"],
+    )[:5]
     return method, scores, shortlist

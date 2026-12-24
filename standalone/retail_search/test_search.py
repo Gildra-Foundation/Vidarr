@@ -66,3 +66,22 @@ class TestSearch(TestCase):
         ]:
             with self.assertRaises(ValueError):
                 run(lambda _: [invalid], [1])
+
+    def test_baseline_never_uses_a_purchase_slot(self):
+        def rank(keys):
+            return [dict(dps=100 - k, se=0, n=100) for k in keys]
+
+        for count in (1, 3, 7):
+            r = search(
+                range(count + 1),
+                rank,
+                simulate,
+                seed=10,
+                budgets=(50,),
+                reference_n=20,
+                workers=2,
+                baseline=0,
+            )
+            purchases = list(range(1, min(5, count) + 1))
+            self.assertEqual(r["final"]["shortlist"], purchases)
+            self.assertEqual(list(r["final"]["scores"]), purchases + [0])

@@ -7,6 +7,9 @@ from .final import Sample
 import json
 from pathlib import Path
 import re
+import resource
+from time import perf_counter
+from .encounters import PRESETS
 import subprocess
 from .simc_live import MANIFEST, measure
 from .roster import search_profile
@@ -57,6 +60,8 @@ def quote(request):
 
 
 def run(args):
+    start = perf_counter()
+    encounter = PRESETS[args.encounter]
     input_data = json.loads(args.market.read_bytes())
     if args.profiles.name not in ("MID1", "MID2") or not args.profiles.is_dir():
         raise ValueError("Expected a pinned MID1 or MID2 directory")
@@ -64,6 +69,12 @@ def run(args):
         p.stem.split("_", 1)[1].upper(): p
         for p in args.profiles.glob(args.profiles.name + "_*.simc")
     }
+    if args.include_mid1:
+        fallback = args.profiles.parent / "MID1"
+        if args.profiles.name != "MID2" or not fallback.is_dir():
+            raise ValueError("Expected MID2 and sibling MID1 directory")
+        for p in fallback.glob("MID1_*.simc"):
+            profiles.setdefault(p.stem.split("_", 1)[1].upper(), p)
     rows = {}
     jobs = []
     for spec, (_, name) in MANIFEST["specs"].items():
@@ -82,6 +93,10 @@ def run(args):
         build=MANIFEST["build"],
         revision=MANIFEST["revision"],
         tier=args.profiles.name,
+        include_mid1=args.include_mid1,
+        encounter=args.encounter,
+        arguments=encounter.arguments(),
+        separate_baseline=args.separate_baseline,
         market_sha256=hashlib.sha256(args.market.read_bytes()).hexdigest(),
         n=args.samples,
         seed=args.seed,
@@ -98,6 +113,7 @@ def run(args):
                 gear(rings, candidates[key]["pair"]),
                 n,
                 seed,
+                encounter=encounter,
             )
 
         seed = args.seed + int(spec) * 1000
@@ -118,9 +134,15 @@ def run(args):
                 budgets=(args.samples,),
                 reference_n=args.samples,
                 workers=4,
+                baseline=0 if args.separate_baseline else None,
             )
             final = result["final"]
-            audit(final, (args.samples,), seed + len(candidates))
+            audit(
+                final,
+                (args.samples,),
+                seed + len(candidates),
+                baseline=0 if args.separate_baseline else None,
+            )
             winner = final["winner"]
             leader = Sample(**final["scores"][winner])
             if 0 in final["scores"]:
@@ -152,6 +174,10 @@ def run(args):
             )
         rows[spec] = record
         print(spec, record["status"], record.get("error", "")[:110], flush=True)
+        output.update(
+            seconds=perf_counter() - start,
+            max_child_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+        )
         args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
     if any(row["status"] != "measured" for row in rows.values()):
         raise SystemExit(1)
@@ -163,4 +189,7 @@ if __name__ == "__main__":
         parser.add_argument(arg, type=Path)
     parser.add_argument("--samples", type=int, default=50)
     parser.add_argument("--seed", type=int, default=402000000)
+    parser.add_argument("--encounter", choices=PRESETS, default="single")
+    parser.add_argument("--include-mid1", action="store_true")
+    parser.add_argument("--separate-baseline", action="store_true")
     run(parser.parse_args())
