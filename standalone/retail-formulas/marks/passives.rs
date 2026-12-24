@@ -88,3 +88,24 @@ impl Passives {
         Ok(result)
     }
 }
+
+#[test]
+fn live_rank_overrides_and_targets() {
+    for rank in 0..=2 {
+        let mut entries = vec![(128380, 1), (137506, 1), (128710, 1), (128404, 1)];
+        if rank > 0 {
+            entries.push((128370, rank));
+        }
+        let result = Passives::take(&mut entries).modifiers().unwrap();
+        assert_eq!(entries, [(128404, 1)]);
+        assert_eq!(result.auto_crit, 0.15);
+        assert_eq!(result.auto_damage, 1.25);
+        assert_eq!(result.aimed, 1.05);
+        assert_eq!(result.rapid, 1.10);
+        assert_eq!(result.precise, f64::from(rank) / 10.);
+        assert_eq!(result.mark, 0.20);
+    }
+    let mut invalid = vec![(128370, 3), (128380, 2)];
+    assert_eq!(Passives::take(&mut invalid), Passives::default());
+    assert_eq!(invalid.len(), 2);
+}
