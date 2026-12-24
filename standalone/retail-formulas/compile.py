@@ -22,7 +22,7 @@ def catalog():
     talents = read("talents")
     book = read("book")
     if (
-        len(spells) != 5541
+        len(spells) != 5711
         or len(talents) != 3435
         or manifest["revision"] != "18428cd"
         or manifest["level"] != 90
@@ -211,6 +211,15 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    line("pub static TIER_SETS:&[tier::TierSet]=&[")
+    for row in manifest["tier_sets"]:
+        bonuses = [row["2"], row["4"]]
+        if not all(i in spells for i in bonuses):
+            raise ValueError(row)
+        line(
+            f'tier::TierSet{{spec:{row["spec"]},id:{row["id"]},season:{int(row["season"][3:])},name:{quoted(row["name"])},items:{row["items"]},bonuses:{bonuses}}},'
+        )
+    line("];")
     line("pub static SPELLS: &[Spell] = &[")
     for i, s in sorted(spells.items()):
         line(

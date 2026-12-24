@@ -37,7 +37,7 @@ fn all_ranks_and_specs() {
             }
         }
     }
-    assert_eq!(SPELLS.iter().map(|s| s.effects.len()).sum::<usize>(), 12227);
+    assert_eq!(SPELLS.iter().map(|s| s.effects.len()).sum::<usize>(), 12526);
     for s in SPELLS {
         for e in s.effects() {
             e.evaluate(STATS).unwrap();
@@ -285,10 +285,10 @@ fn execute_and_sudden_death_metadata() {
             maximum: 40.
         }
     );
-    assert_eq!(SPELLS.iter().filter(|s| s.real_ppm.is_some()).count(), 44);
+    assert_eq!(SPELLS.iter().filter(|s| s.real_ppm.is_some()).count(), 47);
     assert_eq!(
         SPELLS.iter().filter(|s| s.max_stacks.is_some()).count(),
-        422
+        429
     );
 }
 

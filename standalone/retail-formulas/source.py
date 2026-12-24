@@ -87,10 +87,43 @@ def module_links(dbc):
     return links
 
 
+def tier_sets(dbc):
+    groups = {}
+    for name, _, season, _, key, count, cls, spec, _, spell, items in table(
+        dbc, "item_set_bonus"
+    ):
+        if season not in ("MID1", "MID2"):
+            continue
+        row = groups.setdefault(
+            (spec, season),
+            dict(
+                spec=spec,
+                season=season,
+                id=key,
+                name=name,
+                items=[i for i in items if i],
+            ),
+        )
+        if (
+            (row["id"], row["items"]) != (key, [i for i in items if i])
+            or count not in (2, 4)
+            or str(count) in row
+        ):
+            raise ValueError((spec, season, count))
+        row[str(count)] = spell
+    if len(groups) != 80 or any(
+        not r.get("2") or not r.get("4") or len(set(r["items"])) != 5
+        for r in groups.values()
+    ):
+        raise ValueError("Unexpected tier sets")
+    return [groups[k] for k in sorted(groups)]
+
+
 def fetch(sim, dbc):
     _, talents, books = inventory(dbc)
     pending = {i for t in talents for i in t[7:10]} | {i for b in books for i in b[3:5]}
     pending.update(i for ids in module_links(dbc).values() for i in ids)
+    pending.update(row[k] for row in tier_sets(dbc) for k in ("2", "4"))
     seen = {0}
     raw = {}
     with ThreadPoolExecutor(4) as pool:

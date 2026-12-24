@@ -8,7 +8,16 @@ import sys
 
 from units import annotate
 from rating_data import write_ratings
-from source import BUILD, LEVEL, REVISION, fetch, inventory, module_links, table
+from source import (
+    BUILD,
+    LEVEL,
+    REVISION,
+    fetch,
+    inventory,
+    module_links,
+    table,
+    tier_sets,
+)
 
 NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
 
@@ -200,6 +209,7 @@ def generate(dbc, raw):
         heroes=heroes,
         divisors={r[1].lower(): r[4] for r in table(dbc, "power_type_data") if r[1]},
         modules=links,
+        tier_sets=tier_sets(dbc),
         missing=sorted(needed - spells.keys() - {0}),
     )
     return info, rows, book, list(spells.values())
