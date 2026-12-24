@@ -361,6 +361,7 @@ pub mod critical;
 pub mod enchants;
 pub mod fury;
 pub mod mid2;
+pub mod marks;
 pub mod trinkets;
 pub mod zuljan;
 
