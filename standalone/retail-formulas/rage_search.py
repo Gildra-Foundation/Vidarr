@@ -208,7 +208,9 @@ GRIDS = {
 }
 
 
-def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
+def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS, *, talent_file=None):
+    if talent_file is not None and not grid.native:
+        raise ValueError("A talent export requires a native Slayer control")
     cache = json.loads(Path("tests/weapons.json").read_text())
     if (
         cache["revision"] != "18428cd"
@@ -235,8 +237,11 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
             if grid.native
             else ["--execute"] if grid.execute else []
         ),
-        *map(str, grid.entries),
-        *grid.ranked_args(),
+        *(
+            ["--talents", str(talent_file)]
+            if talent_file is not None
+            else [*map(str, grid.entries), *grid.ranked_args()]
+        ),
     ]
     result = subprocess.check_output(
         command, input="".join(map(encode, ids)), text=True

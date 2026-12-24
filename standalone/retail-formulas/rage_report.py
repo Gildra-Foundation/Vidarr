@@ -4,7 +4,15 @@ import argparse
 import json
 from pathlib import Path
 from statistics import mean
-from rage_search import BASE_GRID, DEMISE_GRID, GRIDS, STORM_GRID, TRIALS, predict
+from rage_search import (
+    BASE_GRID,
+    BERSERK_GRID,
+    DEMISE_GRID,
+    GRIDS,
+    STORM_GRID,
+    TRIALS,
+    predict,
+)
 import sys
 from retail_search.audit import audit
 from retail_search.quality import measure
@@ -165,3 +173,10 @@ if __name__ == "__main__":
             if row != saved:
                 raise ValueError(f"Rust score differs at {grid.path} row {i}")
         print("replayed Rust scores", len(rows))
+        if grid is BERSERK_GRID:
+            imported = predict(
+                range(len(grid.rows)), grid=grid, talent_file="tests/berserk.simc"
+            )
+            if imported != rows:
+                raise ValueError("Exported and explicit ranks disagree")
+            print("replayed imported talents", len(imported))
