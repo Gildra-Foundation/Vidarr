@@ -37,11 +37,21 @@ def critical(df, comparisons):
     return hi
 
 
-def verify(shortlist, simulate, budgets, seed_base, block):
-    return _run(shortlist, simulate, budgets, seed_base, block, Sample.from_simc)
+def verify(shortlist, simulate, budgets, seed_base, block, *, workers=5):
+    return _run(
+        shortlist,
+        simulate,
+        budgets,
+        seed_base,
+        block,
+        Sample.from_simc,
+        workers=workers,
+    )
 
 
-def _run(shortlist, simulate, budgets, seed_base, block, decode):
+def _run(shortlist, simulate, budgets, seed_base, block, decode, *, workers=5):
+    if type(workers) is not int or workers < 1:
+        raise ValueError("Invalid paired worker count")
     start = perf_counter()
     keys = list(shortlist)
     if not 1 <= len(keys) <= 5 or len(keys) != len(set(keys)):
@@ -78,7 +88,7 @@ def _run(shortlist, simulate, budgets, seed_base, block, decode):
             raise ValueError("Mismatched paired sample")
         return decode(row["n"], row["dps"], row["se"])
 
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         for limit in budgets:
             count = limit // block
             jobs = [(k, seed_base + i) for i in range(previous, count) for k in active]

@@ -18,6 +18,18 @@ def sample(key, n, seed):
 
 
 class Paired(TestCase):
+    def test_concurrency_preserves_all_batches_and_decisions(self):
+        def run(workers):
+            result = verify(range(5), sample, (80, 160), 10, 10, workers=workers)
+            audit(result, (80, 160), 10, paired_block=10)
+            del result["seconds"]
+            return result
+
+        self.assertEqual(run(1), run(8))
+        for workers in (True, 0, -1, None, 1.5):
+            with self.assertRaises(ValueError):
+                run(workers)
+
     def test_thresholds(self):
         self.assertAlmostEqual(critical(7, 1), 3.4994833, places=6)
         self.assertAlmostEqual(critical(8, 1), 3.3553873, places=6)
