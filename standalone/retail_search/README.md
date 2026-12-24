@@ -1,5 +1,7 @@
 # Адаптивный финал SimC
 
+[Финал с группировкой по скорости](../retail-formulas/MIXED.md)
+
 [Парный финал и объединение серий SimC](../retail-formulas/PAIRED.md)
 
 [Заранее заданные правила](PROTOCOL.md) · [Реализация](final.py) · [Аудит](audit.py)
