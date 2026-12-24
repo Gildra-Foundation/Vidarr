@@ -106,7 +106,7 @@ fn series_matches_timing_and_mean_direct_damage() {
     {
         let mut fields = row.split('\t');
         let spec = fields.next().unwrap().parse().unwrap();
-        let haste = fields.next().unwrap().parse().unwrap();
+        let haste: u32 = fields.next().unwrap().parse().unwrap();
 
         assert_eq!(
             fields.next().unwrap().parse::<usize>().unwrap(),
@@ -114,7 +114,15 @@ fn series_matches_timing_and_mean_direct_damage() {
         );
         let reference = fields.next().unwrap().parse::<f64>().unwrap();
         let count = fields.next().unwrap().parse::<f64>().unwrap();
-        let mut actor = control(spec, haste, 7).unwrap();
+        let mastery = if spec == 64 { 800. } else { 0. };
+        let mut actor = Series::dwarf(
+            spec,
+            2600,
+            Ratings::secondary([800., f64::from(haste), mastery, 123.]),
+            30,
+            7,
+        )
+        .unwrap();
         let mut log = Log::default();
         fight.run(&mut actor, &mut log).unwrap();
         assert_eq!(actor.executes() as f64, count);
@@ -138,8 +146,8 @@ fn series_matches_timing_and_mean_direct_damage() {
             .insert((spec, haste), (total / 40., reference))
             .is_none());
     }
-    assert_eq!(cases.len(), 16);
-    for spec in [63, 258, 265, 266] {
+    assert_eq!(cases.len(), 20);
+    for spec in [63, 258, 265, 266, 64] {
         let (base, sim_base) = cases[&(spec, 0)];
         let mut absolute = 0.;
         for haste in [800, 1561, 2000] {
@@ -201,4 +209,13 @@ fn overlapping_bolts_expire_together_on_target_loss() {
     .unwrap();
     assert_eq!(log.0.len(), 1);
     assert_eq!((log.0[0].0, log.0[0].1.target), (7752, 2));
+}
+
+#[test]
+fn frostbolt_base_mastery() {
+    let cast = control(64, 1561, 7).unwrap().cast();
+    assert_eq!(cast.spell, 116);
+    assert_eq!(cast.stats.mastery_points, 8.);
+    assert_eq!(cast.cast + cast.flight, 2154);
+    assert!((cast.hit - 10818.566890).abs() < 1e-5);
 }

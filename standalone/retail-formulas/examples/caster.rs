@@ -2,18 +2,18 @@
 use retail_formulas::{caster::Series, ratings::Ratings};
 
 fn main() -> Result<(), String> {
-    let usage = "caster SPEC BONUS_INT CRIT HASTE VERS YARDS DURATION_MS";
+    let usage = "caster SPEC BONUS_INT CRIT HASTE MASTERY VERS YARDS DURATION_MS";
     let args = std::env::args()
         .skip(1)
         .map(|s| s.parse::<u32>().map_err(|_| usage))
         .collect::<Result<Vec<_>, _>>()?;
-    let [spec, int, crit, haste, vers, yards, duration] = args[..] else {
+    let [spec, int, crit, haste, mastery, vers, yards, duration] = args[..] else {
         return Err(usage.into());
     };
     if duration == 0 {
         return Err(usage.into());
     }
-    let ratings = Ratings::secondary([crit.into(), haste.into(), 0., vers.into()]);
+    let ratings = Ratings::secondary([crit.into(), haste.into(), mastery.into(), vers.into()]);
     let series = Series::dwarf(spec.try_into().map_err(|_| usage)?, int, ratings, yards, 1)
         .map_err(|e| format!("{e:?}"))?;
     let cast = series.cast();

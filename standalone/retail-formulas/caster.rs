@@ -13,6 +13,7 @@ pub struct Snapshot {
     pub power: f64,
     pub cast_speed: f64,
     pub crit: f64,
+    pub mastery_points: f64,
     pub versatility: f64,
     critical: CriticalDamage,
 }
@@ -82,6 +83,7 @@ impl Snapshot {
             power: f64::from(intellect) + f64::from(gear.totals()[21]),
             cast_speed: 1. / (1. + stats.haste),
             crit: (0.05 + stats.crit).min(1.),
+            mastery_points: 8. + stats.mastery_points,
             versatility: stats.damage_versatility,
             critical: critical(gear, base_crit)?,
         })
@@ -129,6 +131,7 @@ impl Direct {
     fn prepare(spec: u16, stats: Snapshot, yards: u32) -> Result<Self, Error> {
         let (id, aura, indices): (u32, u32, &[u16]) = match spec {
             63 => (133, 137019, &[1]),
+            64 => (116, 137020, &[1]),
             258 => (8092, 137033, &[1, 12, 13]),
             265 => (686, 137043, &[6]),
             266 => (686, 137044, &[1, 5]),
@@ -137,12 +140,42 @@ impl Direct {
         if !roster::get(spec)?.anchors.contains(&id) || !(1..=40).contains(&yards) {
             return Err(Error::Entry);
         }
+        let ability = spell(id).ok_or(Error::Entry)?;
+        // Frostbolt schedules a linked impact. Its damage modifiers belong
+        // to the child spell, while cast and travel still belong to the parent.
+        let impact = if id == 116 {
+            let first = ability
+                .effects()
+                .find(|e| e.effect.index == 1)
+                .ok_or(Error::Entry)?;
+            match first.evaluate(Stats::default())? {
+                Value::Link(Op::Trigger, 228597) => 228597,
+                _ => return Err(Error::Entry),
+            }
+        } else {
+            id
+        };
         let mut multiplier = 1.;
         for &idx in indices {
-            multiplier *= passive(aura, idx, id, Op::Multiplier)?;
+            multiplier *= passive(aura, idx, impact, Op::Multiplier)?;
         }
-        let ability = spell(id).ok_or(Error::Entry)?;
-        let damage = ability
+        if spec == 64 {
+            let mastery = spell(1246752)
+                .ok_or(Error::Entry)?
+                .effects()
+                .find(|e| e.effect.index == 1 && e.effect.targets.contains(&impact))
+                .ok_or(Error::Entry)?;
+            let Value::Number(Op::Mastery, bonus) = mastery.evaluate(Stats {
+                mastery_points: stats.mastery_points,
+                ..Stats::default()
+            })?
+            else {
+                return Err(Error::Entry);
+            };
+            multiplier *= 1. + bonus;
+        }
+        let damage = spell(impact)
+            .ok_or(Error::Entry)?
             .effects()
             .find(|e| e.effect.index == 1)
             .ok_or(Error::Entry)?;
@@ -169,13 +202,13 @@ impl Direct {
                     (gain.raw() + passive(aura, 6, id, Op::Flat)?) / gain.effect.divisor,
                 )
             }
-            (133 | 686, None) => (0, 0.),
+            (116 | 133 | 686, None) => (0, 0.),
             _ => return Err(Error::Entry),
         };
         let flight = match (id, ability.yards_per_second) {
             // sc_mage.cpp fireball_t caps ordinary Fireball travel (no Frostfire Bolt).
             (133, Some(v)) if v > 0. => ((f64::from(yards) * 1000. / v) as Ms).min(750),
-            (686, Some(v)) if v > 0. => (f64::from(yards) * 1000. / v) as Ms,
+            (116 | 686, Some(v)) if v > 0. => (f64::from(yards) * 1000. / v) as Ms,
             (8092, None) => 0,
             _ => return Err(Error::Entry),
         };
@@ -235,6 +268,7 @@ impl Series {
                 power: intellect.into(),
                 cast_speed: 1. / (1. + stats.haste),
                 crit: (0.05 + stats.crit).min(1.),
+                mastery_points: 8. + stats.mastery_points,
                 versatility: stats.damage_versatility,
                 critical: CriticalDamage::mountain(),
             },
