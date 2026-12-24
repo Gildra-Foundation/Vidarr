@@ -1133,7 +1133,7 @@ impl Actor for Fighter<'_> {
                 * common
                     .critical
                     .expected((base_crit + self.rotation.jade_crit(now)).min(1.));
-            item_hit = z.resolve(now, mul, |spell, amount| {
+            item_hit = z.resolve_pack(now, mul, enemies, |target, spell, amount| {
                 out.emit(Event {
                     source: 0,
                     target,
@@ -1916,7 +1916,7 @@ impl Actor for Fighter<'_> {
                     * common
                         .critical
                         .expected((base_crit + self.rotation.jade_crit(now)).min(1.));
-                z.attack(now, haste, w.linear_boss_percent(now), mul)?;
+                z.attack_pack(now, haste, w.linear_boss_percent(now), mul, enemies)?;
             }
         }
         if let (Some(rule), Some(u)) = (&p.ulatek, &mut self.ulatek) {

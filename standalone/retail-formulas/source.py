@@ -499,6 +499,9 @@ def zuljan(sim):
     if (
         "Asynchronous Aura" not in venom
         or "nature" not in burst.lower()
+        or "at Enemy in Area (16)" not in burst
+        or "Chain Targets:" in plain
+        or "Chain Targets: 2 |" not in perfected
         or any("School Damage (2): physical" not in r for r in (plain, perfected))
     ):
         raise ValueError("Unexpected damage rules")
@@ -511,6 +514,9 @@ def zuljan(sim):
         level=level,
         venom_rate=rate(weapon),
         guillotine_rate=rate(accessory),
+        chain=int(re.search(r"Chain Targets: (\d+)", perfected)[1]),
+        chain_factor=float(re.search(r"Chain Multiplier: ([\d.]+)", perfected)[1]),
+        burst_radius=int(re.search(r"Radius: 0 - (\d+) yards", burst)[1]),
         tick=tick,
         burst=explosion,
         hit=hit,
