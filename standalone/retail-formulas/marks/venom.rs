@@ -6,6 +6,9 @@ use retail_combat::haste::Change;
 
 pub(super) struct Effect {
     pub active: Plan,
+    // Insight changes AP only. Both variants reuse the same critical
+    // transitions and mastery factors for projectiles already in flight.
+    pub insight: Option<Box<[Plan; 2]>>,
     // Indexed by the proc state at release when it changes in flight.
     pub crossing: [Cross; 2],
 }
@@ -70,20 +73,59 @@ impl Plan {
         race: Race,
         sources: impl Into<crate::mid2::VenomSources>,
     ) -> Result<Self, Error> {
-        let (up, down) = sources.into().ratings()?;
+        Self::equipped_bow(
+            agility,
+            weapon_sum,
+            ratings,
+            yards,
+            build,
+            race,
+            sources.into(),
+            ArmorEffects::default(),
+        )
+    }
+
+    pub fn equipped_bow(
+        agility: u32,
+        weapon_sum: u32,
+        ratings: Ratings,
+        yards: f64,
+        build: Sentinel,
+        race: Race,
+        sources: crate::mid2::VenomSources,
+        armor: ArmorEffects,
+    ) -> Result<Self, Error> {
+        if armor.linings_331 > 2 || armor.diamond_colors > 4 {
+            return Err(Error::Unsupported);
+        }
+        let (up, down) = sources.ratings()?;
         if !build.runes || build.critical {
             return Err(Error::Unsupported);
         }
-        let mut plan = Self::sentinel_bow_for(agility, weapon_sum, ratings, yards, build, race)?;
+        let prepare =
+            |agi, stats| Self::prepare(agi, weapon_sum, stats, yards, Some(build), race, armor);
+        let mut plan = prepare(agility, ratings)?;
         let mut raised = ratings;
         raised.crit += f64::from(up);
         raised.haste += f64::from(down);
         raised.mastery += f64::from(down);
         // SimC clamps negative damage versatility after the penalty.
         raised.versatility = (raised.versatility + f64::from(down)).max(0.);
-        let active = Self::sentinel_bow_for(agility, weapon_sum, raised, yards, build, race)?;
+        let active = prepare(agility, raised)?;
+        let insight = if armor.linings_331 == 0 {
+            None
+        } else {
+            let agi = agility
+                .checked_add(MID2.lining * u32::from(armor.linings_331))
+                .ok_or(Error::InvalidAmount)?;
+            Some(Box::new([prepare(agi, ratings)?, prepare(agi, raised)?]))
+        };
         let crossing = [Cross::new(&plan, &active)?, Cross::new(&active, &plan)?];
-        plan.venom = Some(Box::new(Effect { active, crossing }));
+        plan.venom = Some(Box::new(Effect {
+            active,
+            crossing,
+            insight,
+        }));
         Ok(plan)
     }
 }
@@ -92,6 +134,8 @@ pub(super) struct State<'a> {
     base: &'a Plan,
     pub effect: &'a Effect,
     pub clock: Proc,
+    pub lining: Option<Proc>,
+    insight: bool,
     pub active: bool,
 }
 impl<'a> State<'a> {
@@ -100,8 +144,24 @@ impl<'a> State<'a> {
             base,
             effect: base.venom.as_deref()?,
             clock: Proc::for_trigger(seed, trial, 1307906),
+            lining: base
+                .venom
+                .as_ref()?
+                .insight
+                .as_ref()
+                .map(|_| Proc::for_trigger(seed, trial, 1229511)),
+            insight: false,
             active: false,
         })
+    }
+    pub fn next(&self) -> Option<Ms> {
+        let end = self.active.then_some(self.clock.end);
+        if self.insight {
+            let t = self.lining.as_ref()?.end;
+            Some(end.map_or(t, |u| u.min(t)))
+        } else {
+            end
+        }
     }
     pub fn at(&self, active: bool) -> &'a Plan {
         if active {
@@ -111,6 +171,10 @@ impl<'a> State<'a> {
         }
     }
     pub fn attempt(&mut self, now: Ms) -> Result<(), Error> {
+        if let Some(p) = &mut self.lining {
+            let (_, _, rate, duration, _) = crate::ARCANOWEAVE;
+            p.trigger(rate, duration, now)?;
+        }
         let carry = self
             .clock
             .end
@@ -132,15 +196,36 @@ impl Marks<'_> {
             )
         })
     }
+    pub fn lining_counts(&self, end: Ms) -> (u32, Ms) {
+        self.venom
+            .as_ref()
+            .and_then(|v| v.lining.as_ref())
+            .map_or((0, 0), |p| {
+                (
+                    p.starts + p.refreshes,
+                    p.uptime + end.min(p.end).saturating_sub(self.updated),
+                )
+            })
+    }
     pub(super) fn switch_venom(&mut self, now: Ms) -> Result<(), Error> {
         let Some(v) = &mut self.venom else {
             return Ok(());
         };
         let active = now < v.clock.end;
-        if active == v.active {
+        let insight = v.lining.as_ref().is_some_and(|p| now < p.end);
+        if active == v.active && insight == v.insight {
             return Ok(());
         }
-        let new = v.at(active);
+        let new = if insight {
+            &v.effect.insight.as_ref().ok_or(Error::Unavailable)?[usize::from(active)]
+        } else {
+            v.at(active)
+        };
+        v.insight = insight;
+        if active == v.active {
+            self.plan = new;
+            return Ok(());
+        }
         let change = Change::new(1. / self.plan.haste, 1. / new.haste)?;
         if let Some(t) = self.next_auto.filter(|&t| !self.first_auto && t > now) {
             self.next_auto = Some(change.swing(now, t)?.max(now + 1));
@@ -204,6 +289,50 @@ mod tests {
             Race::Dwarf,
         )
         .unwrap()
+    }
+    #[test]
+    fn insight_overlaps_venom_without_touching_swing_timing() {
+        let base = Plan::equipped_bow(
+            1718,
+            934,
+            Ratings::secondary([1083., 349., 1484., 123.]),
+            40.,
+            build(),
+            Race::Dwarf,
+            crate::mid2::VenomSources {
+                armor_and_weapon: 2,
+                necklace: true,
+            },
+            ArmorEffects {
+                full_mail: true,
+                rings: [Some(7967); 2],
+                diamond_colors: 4,
+                linings_331: 2,
+            },
+        )
+        .unwrap()
+        .with_mid2_set(&crate::tier::find(254, 2).unwrap().items)
+        .unwrap();
+        let mut a = base.start(7);
+        let damage = a.plan.auto.amount;
+        a.first_auto = false;
+        a.next_auto = Some(3000);
+        a.venom.as_mut().unwrap().clock.end = 12333;
+        a.switch_venom(333).unwrap();
+        let swing = a.next_auto;
+        let venom = a.plan.auto.amount;
+        a.venom.as_mut().unwrap().lining.as_mut().unwrap().end = 22333;
+        a.switch_venom(2333).unwrap();
+        assert_eq!(swing, a.next_auto);
+        assert!(a.plan.auto.amount > venom);
+        assert_eq!(a.plan.set_reduction, Some(500));
+        assert_eq!(a.venom.as_ref().unwrap().next(), Some(12333));
+        a.switch_venom(12333).unwrap();
+        assert_eq!(a.venom.as_ref().unwrap().next(), Some(22333));
+        assert!(a.plan.auto.amount > damage);
+        a.switch_venom(22333).unwrap();
+        assert_eq!(a.plan.auto.amount, damage);
+        assert_eq!(a.venom.as_ref().unwrap().next(), None);
     }
     #[test]
     fn haste_changes_swing_and_recharge_without_moving_an_active_cast() {

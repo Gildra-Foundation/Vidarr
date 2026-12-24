@@ -62,6 +62,11 @@ impl Plan {
         apply(&mut self)?;
         if let Some(v) = &mut self.venom {
             apply(&mut v.active)?;
+            if let Some(pair) = &mut v.insight {
+                for p in pair.iter_mut() {
+                    apply(p)?;
+                }
+            }
         }
         Ok(self)
     }

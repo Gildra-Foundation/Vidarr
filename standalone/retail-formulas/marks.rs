@@ -360,6 +360,15 @@ pub enum Race {
     Dwarf,
 }
 
+/// Resolved effects carried by the archived MID2 Sentinel armor.
+#[derive(Clone, Copy, Default)]
+pub struct ArmorEffects {
+    pub full_mail: bool,
+    pub rings: [Option<u32>; 2],
+    pub diamond_colors: u8,
+    pub linings_331: u8,
+}
+
 impl Plan {
     /// Level 90 human, three-second bow, no other primary stats or buffs.
     /// Ratings are totals before The Human Spirit. Boss mitigation is 30%.
@@ -369,7 +378,15 @@ impl Plan {
         ratings: Ratings,
         yards: f64,
     ) -> Result<Self, Error> {
-        Self::prepare(agility, min_plus_max, ratings, yards, None, Race::Human)
+        Self::prepare(
+            agility,
+            min_plus_max,
+            ratings,
+            yards,
+            None,
+            Race::Human,
+            ArmorEffects::default(),
+        )
     }
 
     pub fn sentinel_bow(
@@ -391,7 +408,15 @@ impl Plan {
         build: Sentinel,
         race: Race,
     ) -> Result<Self, Error> {
-        Self::prepare(agility, min_plus_max, ratings, yards, Some(build), race)
+        Self::prepare(
+            agility,
+            min_plus_max,
+            ratings,
+            yards,
+            Some(build),
+            race,
+            ArmorEffects::default(),
+        )
     }
 
     fn prepare(
@@ -401,6 +426,7 @@ impl Plan {
         yards: f64,
         build: Option<Sentinel>,
         race: Race,
+        armor: ArmorEffects,
     ) -> Result<Self, Error> {
         if !(1.0..=40.).contains(&yards) || min_plus_max == 0 {
             return Err(Error::Unsupported);
@@ -416,6 +442,10 @@ impl Plan {
             ),
             Race::Dwarf => (3, 1., CriticalDamage::mountain()),
         };
+        let damage = damage
+            .with_rings(armor.rings)
+            .and_then(|d| d.with_diamond(armor.diamond_colors))
+            .map_err(|_| Error::Unsupported)?;
         let base =
             crate::ratings::Attributes::base(254, race_id).map_err(|_| Error::Unavailable)?;
         let mut multipliers = [rating; 4];
@@ -423,8 +453,14 @@ impl Plan {
         let bonus = ratings
             .convert(multipliers)
             .map_err(|_| Error::InvalidAmount)?;
+        let mail = if armor.full_mail {
+            crate::MID2.hunter_mail
+        } else {
+            1.
+        };
         let stats = Stats {
-            effective_ap: ((f64::from(base.agility) + f64::from(agility)) * class.agility).floor()
+            effective_ap: ((f64::from(base.agility) + f64::from(agility)) * class.agility * mail)
+                .floor()
                 + f64::from(min_plus_max),
             mastery_points: 8. + bonus.mastery_points,
             ..Stats::default()
@@ -1259,17 +1295,16 @@ impl Actor for Marks<'_> {
             (self.focus + (now - self.updated) as f64 * p.regen / 1000.).min(self.plan.max_focus);
         if let Some(v) = &mut self.venom {
             v.clock.account(self.updated, now);
+            if let Some(lining) = &mut v.lining {
+                lining.account(self.updated, now);
+            }
         }
         self.updated = now;
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
         if let Some(pool) = &mut self.pool {
             pool.advance(now)?;
         }
-        if self
-            .venom
-            .as_ref()
-            .is_some_and(|v| v.active && v.clock.end == now)
-        {
+        if self.venom.as_ref().is_some_and(|v| v.next() == Some(now)) {
             self.switch_venom(now)?;
         }
         let p = self.plan;
@@ -1674,10 +1709,7 @@ impl Actor for Marks<'_> {
             self.switch_venom(now)?;
         }
         Ok([
-            self.venom
-                .as_ref()
-                .filter(|v| v.active)
-                .map(|v| v.clock.end),
+            self.venom.as_ref().and_then(venom::State::next),
             self.runes.as_ref().and_then(omnium::State::next_event),
             Some(self.ready),
             self.ts_end,
