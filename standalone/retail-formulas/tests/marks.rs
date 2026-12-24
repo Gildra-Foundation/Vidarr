@@ -379,31 +379,52 @@ fn sentinel_trace() {
     assert_eq!(cases, 174);
 }
 
-#[test]
-fn rapid_fire_default_latency() {
+// Keep independent sample files as separate tests. This lets cargo run
+// groups concurrently and makes each group independently reproducible.
+macro_rules! channel_controls {
+    ($name:ident,$csv:literal,$cases:literal,$trials:literal) => {
+        #[test]
+        fn $name() {
+            check_channels(include_str!($csv), $cases, $trials);
+        }
+    };
+}
+channel_controls!(rapid_fire_default_latency_rapid, "rapid.csv", 12, 5000);
+channel_controls!(rapid_fire_default_latency_vision, "vision.csv", 18, 20000);
+channel_controls!(rapid_fire_default_latency_volley, "volley.csv", 12, 20000);
+channel_controls!(rapid_fire_default_latency_kill, "kill.csv", 12, 20000);
+channel_controls!(
+    rapid_fire_default_latency_explosive,
+    "explosive.csv",
+    18,
+    20000
+);
+channel_controls!(rapid_fire_default_latency_aim, "aim.csv", 30, 20000);
+channel_controls!(rapid_fire_default_latency_quiver, "quiver.csv", 12, 20000);
+channel_controls!(rapid_fire_default_latency_fire, "fire.csv", 12, 20000);
+channel_controls!(rapid_fire_default_latency_resets, "resets.csv", 18, 5000);
+channel_controls!(
+    rapid_fire_default_latency_passives,
+    "passives.csv",
+    36,
+    5000
+);
+channel_controls!(rapid_fire_default_latency_calling, "calling.csv", 6, 5000);
+channel_controls!(rapid_fire_default_latency_tensile, "tensile.csv", 6, 5000);
+channel_controls!(rapid_fire_default_latency_trueshot, "trueshot.csv", 6, 5000);
+channel_controls!(rapid_fire_default_latency_lock, "lock.csv", 6, 5000);
+channel_controls!(rapid_fire_default_latency_unload, "unload.csv", 18, 5000);
+
+fn check_channels(csv: &str, cases: usize, n: u64) {
     use retail_combat::trials::estimate;
     use retail_formulas::marks::Sentinel;
     let fight = Encounter::new(vec![phase(120000)]).unwrap();
-    let mut cases = 0;
     let mut good = true;
-    for row in include_str!("rapid.csv")
-        .lines()
-        .skip(1)
-        .chain(include_str!("vision.csv").lines().skip(1))
-        .chain(include_str!("volley.csv").lines().skip(1))
-        .chain(include_str!("kill.csv").lines().skip(1))
-        .chain(include_str!("explosive.csv").lines().skip(1))
-        .chain(include_str!("aim.csv").lines().skip(1))
-        .chain(include_str!("quiver.csv").lines().skip(1))
-        .chain(include_str!("fire.csv").lines().skip(1))
-        .chain(include_str!("resets.csv").lines().skip(1))
-        .chain(include_str!("passives.csv").lines().skip(1))
-        .chain(include_str!("calling.csv").lines().skip(1))
-        .chain(include_str!("tensile.csv").lines().skip(1))
-        .chain(include_str!("trueshot.csv").lines().skip(1))
-        .chain(include_str!("lock.csv").lines().skip(1))
-        .chain(include_str!("unload.csv").lines().skip(1))
-    {
+    let mut lines = csv.lines();
+    let header = lines.next().unwrap();
+    let names: Vec<_> = header.split(',').skip(1).collect();
+    assert_eq!(lines.clone().count(), cases);
+    for row in lines {
         let (build, values) = row.split_once(',').unwrap();
         let code = match build {
             "no_scope" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
@@ -463,56 +484,32 @@ fn rapid_fire_default_latency() {
             "take_aim" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8AAA",
             _ => panic!(),
         };
-        let mut v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
-        let volley_hits = if v.len() == 21 { v.remove(18) } else { 0. };
-        let kill_hits = if v.len() == 20 {
-            v.remove(16) + v.remove(16)
-        } else {
-            0.
-        };
-        let explosive_ticks = if v.len() == 18 { v.remove(15) } else { 0. };
-        if v.len() == 17 {
-            v[10] += v.remove(14);
-        }
-        assert_eq!(v.len(), 16);
+        let v: Vec<f64> = values.split(',').map(|x| x.parse().unwrap()).collect();
+        assert_eq!(v.len(), names.len());
+        let field = |name: &str| names.iter().position(|&s| s == name).map(|i| v[i]);
+        let required = |name: &str| field(name).unwrap_or_else(|| panic!("missing {name}"));
         let plan = Plan::sentinel_bow(
-            v[1] as u32,
-            v[2] as u32,
-            Ratings::secondary(v[3..7].try_into().unwrap()),
+            required("agility") as u32,
+            required("weapon_sum") as u32,
+            Ratings::secondary(["crit", "haste", "mastery", "versatility"].map(required)),
             40.,
             Sentinel::decode(code).unwrap(),
         )
         .unwrap();
+        let expected = [
+            required("auto"),
+            required("arcane") + field("unload").unwrap_or(0.),
+            required("steady"),
+            required("aimed"),
+            required("rapid"),
+            field("explosive").unwrap_or(0.),
+            field("kill").unwrap_or(0.) + field("kill_unload").unwrap_or(0.),
+            field("volley").unwrap_or(0.),
+        ];
         let mut hits = Hits::default();
         let mut counts = [0.; 8];
         let mut ticks = retail_combat::trials::Accumulator::default();
-        let n = if matches!(
-            build,
-            "fire"
-                | "fire_aim"
-                | "quiver"
-                | "quiver_fire"
-                | "aim2a"
-                | "aim2b"
-                | "aim3"
-                | "aim_mid"
-                | "aim_base"
-                | "explosive"
-                | "detonation"
-                | "unstable"
-                | "kill"
-                | "quick"
-                | "volley"
-                | "salvo"
-                | "vision"
-                | "bullet"
-                | "pierce"
-        ) {
-            20000
-        } else {
-            5000
-        };
-        assert_eq!(v[8], n as f64);
+        assert_eq!(required("n"), n as f64);
         let result = estimate(n, |trial| {
             hits.0.clear();
             fight.run(
@@ -539,47 +536,25 @@ fn rapid_fire_default_latency() {
             Ok(damage / 120.)
         })
         .unwrap();
-        let error = 100. * (result.mean / v[14] - 1.);
+        let dps = required("dps");
+        let error = 100. * (result.mean / dps - 1.);
         let delta: Vec<_> = counts
             .iter()
-            .zip(
-                v[9..14]
-                    .iter()
-                    .chain([&explosive_ticks, &kill_hits, &volley_hits]),
-            )
+            .zip(expected)
             .map(|(x, y)| x / n as f64 - y)
             .collect();
         println!(
             "{} {:.4} {:.4} {:.4}% deltas {:.4?}",
-            v[7], result.mean, v[14], error, delta
+            required("seed"),
+            result.mean,
+            dps,
+            error,
+            delta
         );
         // A reset adds up to ten correlated ticks. SimC exports only
         // their mean. Under equal distributions, two independent equal-size
         // samples have a difference SE of sqrt(2) times the model SE.
-        let tick_limit = if matches!(
-            build,
-            "surging"
-                | "resets"
-                | "fire"
-                | "fire_aim"
-                | "quiver"
-                | "quiver_fire"
-                | "aim2a"
-                | "aim2b"
-                | "aim3"
-                | "aim_mid"
-                | "aim_base"
-                | "explosive"
-                | "detonation"
-                | "unstable"
-                | "kill"
-                | "quick"
-                | "volley"
-                | "salvo"
-                | "vision"
-                | "bullet"
-                | "pierce"
-        ) {
+        let tick_limit = if n == 20000 || matches!(build, "surging" | "resets") {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
             0.10
@@ -588,10 +563,8 @@ fn rapid_fire_default_latency() {
             && delta[4].abs() < tick_limit
             && delta[5..].iter().all(|x| x.abs() < 0.1)
             && error.abs() <= 0.5
-            && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
-        cases += 1;
+            && (result.mean - dps).abs() < 4. * result.se.hypot(required("se"));
     }
-    assert_eq!(cases, 222);
     assert!(good);
 }
 
