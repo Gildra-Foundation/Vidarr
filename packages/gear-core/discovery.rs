@@ -4,13 +4,9 @@
 use super::{index, integer, modifiers, Result};
 use std::collections::HashMap;
 
-#[derive(Eq, PartialEq, Hash)]
-struct Variant {
-    item: u64,
-    context: u64,
-    bonuses: Vec<u64>,
-    modifiers: Vec<(u64, u64)>,
-}
+// The header is followed by sorted bonuses and sorted (type, value) pairs.
+// The exact bonus count separates both regions. No hash-only identity.
+type Variant = Box<[u64]>;
 
 pub fn market(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> {
     if let &[budget, count, 1.] = args {
@@ -25,7 +21,8 @@ pub fn market(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> 
     }
     let mut ids = Vec::with_capacity(n);
     let mut groups = HashMap::<Variant, usize>::with_capacity(n);
-    for dest in &mut out[1..=n] {
+    let mut key = Vec::new();
+    for (pos, dest) in out[1..=n].iter_mut().enumerate() {
         let &[cost, item, context, bonuses, mods] = data.get(..5).ok_or(())? else {
             return Err(());
         };
@@ -48,23 +45,28 @@ pub fn market(mut data: &[f64], args: &[f64], out: &mut [f64]) -> Result<usize> 
             *dest = -1.;
             continue;
         }
-        let mut bonuses = raw
-            .iter()
-            .copied()
-            .map(integer)
-            .collect::<Result<Vec<_>>>()?;
-        bonuses.sort_unstable();
-        let mut modifiers: Vec<_> = attributes
-            .chunks_exact(2)
-            .map(|p| (p[0] as u64, p[1] as u64))
-            .collect();
-        modifiers.sort_unstable();
-        let variant = Variant {
-            item,
-            context: context.to_bits(),
-            bonuses,
-            modifiers,
-        };
+        key.clear();
+        key.reserve_exact(3 + extras + pairs);
+        key.extend([item, context.to_bits(), extras as u64]);
+        for &value in raw {
+            key.push(integer(value)?);
+        }
+        key[3..].sort_unstable();
+        // known() bounds both fields well below u32::MAX. Keep the two
+        // halves distinct, including zero-valued crafting modifiers.
+        for pair in attributes.chunks_exact(2) {
+            key.push((pair[0] as u64) << 32 | pair[1] as u64);
+        }
+        key[3 + extras..].sort_unstable();
+        // Borrow the same buffer for repeated lookups on duplicate-heavy
+        // markets. Avoid a second hash on mostly distinct snapshots.
+        if groups.len() < pos / 2 {
+            if let Some(&group) = groups.get(key.as_slice()) {
+                *dest = group as f64;
+                continue;
+            }
+        }
+        let variant = std::mem::take(&mut key).into_boxed_slice();
         let next = groups.len() + 1;
         *dest = *groups.entry(variant).or_insert(next) as f64;
     }

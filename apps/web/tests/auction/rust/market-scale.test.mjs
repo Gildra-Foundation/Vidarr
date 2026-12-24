@@ -51,3 +51,19 @@ for (const distinct of new Set([Math.min(lots, 2000), lots])) {
     if (process.env.GEAR_SCALE_LOTS) console.log(JSON.stringify({lots, distinct, cold, warm, maxRSSKiB: process.resourceUsage().maxRSS}));
   });
 }
+
+test("variant identity keeps bonus IDs distinct from packed modifier pairs", () => {
+  const packed = 38 * 2 ** 32;
+  const item = (bonusIds, modifiers) => ({ itemId: 7, contextId: 13, buyoutCopper: 5, bonusIds, modifiers });
+  const a = {type: 38, value: 0}, b = {type: 39, value: 0};
+  const offers = [
+    item([packed], []), item([], [a]), item([], [b]),
+    item([2, 1], [b, a]), item([1, 2], [a, b]), item([1, 2], [a]),
+    item([1, 2], [{...a, value: 1}]), item([1, 2], [a, a]),
+    item([1, 2, 2], [a]), item([], []),
+  ];
+  const expected = [10, 1, 2, 3, 4, 4, 5, 6, -1, 7, 8, 7];
+  assert.deepEqual([...gearMarketIndex(offers, 5)], expected);
+  prepareGearMarket(offers);
+  assert.deepEqual([...gearMarketIndex(offers, 5)], expected);
+});
