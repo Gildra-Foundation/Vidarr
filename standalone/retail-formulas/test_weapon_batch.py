@@ -50,3 +50,15 @@ class WeaponInputs(TestCase):
             ]
             with self.assertRaises(ValueError):
                 batch.equipped_trinkets(corrupted, profile)
+
+    def test_reference_and_model_use_same_weapons(self):
+        for i, case in enumerate(batch.ROWS):
+            gear = dict(
+                arg.split("=", 1) for arg in batch.args_for(("raid_random", *case))
+            )
+            row = next(batch.lines([i], True)).split()
+            for hand, slot in enumerate(batch.HANDS):
+                expected_id = 249277 if float(row[4 + 4 * hand]) == 124 else 237847
+                self.assertIn(f",id={expected_id},", gear[slot])
+                self.assertTrue(gear[slot].endswith(",enchant_id=" + row[26 + hand]))
+                self.assertEqual("/12693/" in gear[slot], expected_id == 237847)
