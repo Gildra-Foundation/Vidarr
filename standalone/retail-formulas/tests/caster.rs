@@ -52,7 +52,33 @@ fn rejects_other_builds_and_distances() {
 }
 
 use retail_combat::{Encounter, Event, Phase, Sink};
-use retail_formulas::caster::Series;
+use retail_formulas::{caster::Series, ratings::Ratings};
+
+fn control(
+    spec: u16,
+    haste: u32,
+    source: retail_combat::Unit,
+) -> Result<Series, retail_formulas::Error> {
+    Series::dwarf(
+        spec,
+        2600,
+        Ratings::secondary([800., haste.into(), 0., 123.]),
+        30,
+        source,
+    )
+}
+
+#[test]
+fn raw_inputs_are_independent_of_fixtures() {
+    let cast = |int, ratings, yards| Series::dwarf(265, int, ratings, yards, 7);
+    let base = cast(0, Ratings::default(), 10).unwrap().cast();
+    let extra = cast(100, Ratings::default(), 40).unwrap().cast();
+    assert_eq!(extra.stats.power, base.stats.power + 100.);
+    assert_eq!((base.flight, extra.flight), (500, 2000));
+    assert!((extra.hit / base.hit - extra.stats.power / base.stats.power).abs() < 1e-12);
+    assert!(cast(u32::MAX, Ratings::default(), 30).is_err());
+    assert!(cast(0, Ratings::secondary([-1., 0., 0., 0.]), 30).is_err());
+}
 
 #[derive(Default)]
 struct Log(Vec<(u64, Event)>);
@@ -88,7 +114,7 @@ fn series_matches_timing_and_mean_direct_damage() {
         );
         let reference = fields.next().unwrap().parse::<f64>().unwrap();
         let count = fields.next().unwrap().parse::<f64>().unwrap();
-        let mut actor = Series::control(spec, haste, 7).unwrap();
+        let mut actor = control(spec, haste, 7).unwrap();
         let mut log = Log::default();
         fight.run(&mut actor, &mut log).unwrap();
         assert_eq!(actor.executes() as f64, count);
@@ -131,7 +157,7 @@ fn movement_and_target_identity() {
         let mut log = Log::default();
         Encounter::new(phases)
             .unwrap()
-            .run(&mut Series::control(63, 0, 7).unwrap(), &mut log)
+            .run(&mut control(63, 0, 7).unwrap(), &mut log)
             .unwrap();
         log.0
             .into_iter()
@@ -171,7 +197,7 @@ fn overlapping_bolts_expire_together_on_target_loss() {
         phase(3000, false, &[2]),
     ])
     .unwrap()
-    .run(&mut Series::control(265, 1561, 7).unwrap(), &mut log)
+    .run(&mut control(265, 1561, 7).unwrap(), &mut log)
     .unwrap();
     assert_eq!(log.0.len(), 1);
     assert_eq!((log.0[0].0, log.0[0].1.target), (7752, 2));

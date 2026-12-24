@@ -215,21 +215,30 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn control(spec: u16, haste: u32, source: Unit) -> Result<Self, Error> {
-        let intellect = Attributes::base(spec, 3)?.intellect as u32 + 2600;
-        let stats =
-            crate::ratings::Ratings::secondary([800., haste.into(), 0., 123.]).convert([1.; 4])?;
+    /// Level 90, no equipment effects, armor bonus or chosen talents.
+    /// Ratings and bonus intellect are raw inputs before conversion.
+    pub fn dwarf(
+        spec: u16,
+        bonus_intellect: u32,
+        ratings: crate::ratings::Ratings,
+        yards: u32,
+        source: Unit,
+    ) -> Result<Self, Error> {
+        let intellect = (Attributes::base(spec, 3)?.intellect as u32)
+            .checked_add(bonus_intellect)
+            .ok_or(Error::Overflow)?;
+        let stats = ratings.convert([1.; 4])?;
         let cast = Direct::prepare(
             spec,
             Snapshot {
                 intellect,
                 power: intellect.into(),
                 cast_speed: 1. / (1. + stats.haste),
-                crit: 0.05 + stats.crit,
+                crit: (0.05 + stats.crit).min(1.),
                 versatility: stats.damage_versatility,
                 critical: CriticalDamage::mountain(),
             },
-            30,
+            yards,
         )?;
         Ok(Self {
             cast,
