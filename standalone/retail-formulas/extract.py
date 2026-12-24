@@ -83,7 +83,7 @@ def effect(block):
         {
             int(a)
             for line in more
-            if "Affected Spells:" in line
+            if line.strip().startswith(("Affected Spells:", "Affected Spells (Label):"))
             for a in re.findall(r"\((\d+)\)", line)
         }
     )
