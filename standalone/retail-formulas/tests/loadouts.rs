@@ -284,13 +284,15 @@ fn sentinel_audit_tracks_the_combat_parser() {
         &format!("talents={code}\nomnium_talents=136822:1/136819:1/136817:1/136818:1/136814:1"),
     )
     .unwrap();
-    assert_eq!(
-        Sentinel::coverage(&archive)
-            .unsupported
-            .into_iter()
-            .collect::<BTreeSet<_>>(),
-        BTreeSet::from([136822, 136819, 136817, 136818, 136814])
-    );
+    assert!(Sentinel::coverage(&archive).unsupported.is_empty());
+    assert!(Sentinel::from_simc_profile(&format!(
+        "talents={code}\nomnium_talents=136822:1/136819:1"
+    ))
+    .is_err());
+    assert!(Sentinel::from_simc_profile(&format!(
+        "talents={code}\nomnium_talents=136822:1/136823:1/136817:1/136818:1/136814:1"
+    ))
+    .is_err());
     for line in include_str!("explosive_trace.txt")
         .lines()
         .chain(include_str!("kill_trace.txt").lines())

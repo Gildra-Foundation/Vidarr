@@ -26,7 +26,7 @@ pub(super) fn star_header(n: u16) -> u32 {
 const STACK_SHIFT: u32 = 25;
 const STACK_MASK: u32 = 31 << STACK_SHIFT;
 pub(super) fn base(id: u32) -> u32 {
-    id & !(STAR_MASK | STACK_MASK | LAUNCH | IMPACT)
+    omnium::source(id & !(STAR_MASK | STACK_MASK | LAUNCH | IMPACT))
 }
 
 #[derive(Default)]
@@ -455,6 +455,9 @@ impl<'a> Marks<'a> {
         self.bullseye.expire(now);
         if let Some(b) = &mut self.residuals {
             b.drain(now, end, |spell, amount| {
+                if self.plan.batch {
+                    return Ok(());
+                }
                 out.emit(Event {
                     source: self.source,
                     target,
@@ -487,13 +490,27 @@ impl<'a> Marks<'a> {
             event.spell |= IMPACT;
         }
         if !self.plan.batch {
+            if let Some(r) = &self.plan.runes {
+                event.amount *= r.factor(event.spell);
+            }
             if let Some(t) = &self.plan.trueshot {
                 event.amount *= t.crit[state(event.spell)][kind(event.spell)];
             }
         }
         if let Some(p) = &self.plan.finish {
+            let expires = self.bullseye.expires;
             self.bullseye.hit(now, w, event.spell, p)?;
+            if expires != self.bullseye.expires {
+                if let Some(r) = &mut self.runes {
+                    r.offer(false);
+                }
+            }
             event.spell |= star_header(self.stargazer_stacks());
+            if self.plan.batch && self.runes.is_some() {
+                // Shared crit stream reproduces deposit times only. Each
+                // candidate still carries its own actual residual damage.
+                p.resolve(event.spell, 1., now, self.residuals.as_mut())?;
+            }
             if !self.plan.batch {
                 let residuals = if self.deposits.is_none() && self.armament_deposits.is_none() {
                     self.residuals.as_mut()

@@ -918,7 +918,21 @@ fn shared_trajectories_preserve_single_candidate_results() {
         )
         .unwrap()
     };
+    let runes = Sentinel::from_simc_profile(&format!(
+        "talents={}\nomnium_talents=136822:1/136819:1/136817:1/136818:1/136814:1",
+        include_str!("marks_omnium.csv")
+            .lines()
+            .nth(1)
+            .unwrap()
+            .split(',')
+            .next()
+            .unwrap()
+    ))
+    .unwrap();
     let inputs = [
+        (runes, 40., 930., 420),
+        (runes, 40., 930., 260),
+        (runes, 40., 930., 420),
         (chakra(0), 40., 930., 420),
         (chakra(0), 40., 930., 260),
         (chakra(6), 40., 930., 420),
@@ -989,11 +1003,17 @@ fn shared_trajectories_preserve_single_candidate_results() {
     let plans = || {
         inputs
             .iter()
-            .map(|&(build, distance, haste, crit)| {
+            .enumerate()
+            .map(|(i, &(build, distance, haste, crit))| {
                 Plan::sentinel_bow(
                     120 + crit / 30,
                     560 + crit / 10,
-                    Ratings::secondary([crit as f64, haste, 680., 200.]),
+                    Ratings::secondary([
+                        crit as f64,
+                        haste,
+                        if i == 2 { 1050. } else { 680. },
+                        if i == 2 { 450. } else { 200. },
+                    ]),
                     distance,
                     build,
                 )

@@ -1,5 +1,5 @@
 //! Reuse each channel trajectory only inside one encounter, trial range and seed.
-//! These builds never branch on damage, crit, AP, mastery or versatility.
+//! Omnium needs identical crit to share the residual application timeline.
 use super::{finish, Plan, AIMED, ARCANE, STEADY};
 use retail_combat::{
     batch,
@@ -9,7 +9,7 @@ use retail_combat::{
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
 // Private aliases below the first supported spell ID.
-const PLAIN_KILL: u32 = 1;
+pub(super) const PLAIN_KILL: u32 = 1;
 pub(super) const PLAIN_ARCANE: u32 = 2;
 
 #[derive(Clone)]
@@ -18,6 +18,7 @@ struct Candidate {
     damage: [f64; 12],
     crit: [[f64; 3]; 4],
     finish: Option<finish::Finish>,
+    runes: Option<super::omnium::Factors>,
     total: f64,
     stats: Accumulator,
 }
@@ -35,7 +36,9 @@ struct Apply<'a> {
 }
 impl Sink for Apply<'_> {
     fn record(&mut self, now: Ms, event: Event) {
+        let rune = matches!(event.spell, super::omnium::FIRE | super::omnium::DOT);
         let index = match (event.kind, finish::base(event.spell)) {
+            (Kind::Damage, _) if rune => 0,
             (Kind::Damage, 75) => 0,
             (Kind::Damage, ARCANE) => 1,
             (Kind::Damage, STEADY) => 2,
@@ -57,6 +60,9 @@ impl Sink for Apply<'_> {
         // including the mark multiplier captured at launch.
         for (c, b) in self.candidates.iter_mut().zip(&mut self.residuals) {
             let mut amount = c.damage[index] * event.amount;
+            if let Some(r) = &c.runes {
+                amount *= r.factor(event.spell);
+            }
             amount *= c.crit[finish::state(event.spell)][finish::kind(event.spell)];
             if let Some(p) = &c.finish {
                 if let Some(dots) = b {
@@ -70,6 +76,14 @@ impl Sink for Apply<'_> {
                         self.unsupported = true;
                         return;
                     }
+                }
+                if rune {
+                    let Some(r) = &c.runes else {
+                        self.unsupported = true;
+                        return;
+                    };
+                    c.total += event.amount * r.vers;
+                    continue;
                 }
                 let Ok(adjusted) = p.resolve(event.spell, amount, now, b.as_mut()) else {
                     self.unsupported = true;
@@ -146,8 +160,10 @@ pub fn score(
             plan.build.ok_or(Error::Unsupported)?,
             plan.haste.to_bits(),
             plan.yards.to_bits(),
+            plan.runes.as_ref().map(|r| r.crit),
         );
         let finish = plan.finish.clone();
+        let runes = plan.runes.clone();
         let group = groups.entry(key).or_insert_with(|| Group {
             timeline: plan,
             candidates: vec![],
@@ -157,6 +173,7 @@ pub fn score(
             damage,
             crit,
             finish,
+            runes,
             total: 0.,
             stats: Accumulator::default(),
         });

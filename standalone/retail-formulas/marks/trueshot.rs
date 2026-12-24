@@ -178,6 +178,10 @@ impl Marks<'_> {
         if self.ts_end.is_some() {
             shot.spell |= finish::LAUNCH;
         }
+        if let Some(r) = &self.runes {
+            shot.spell = (shot.spell & finish::LAUNCH)
+                | omnium::encode(shot.spell & !finish::LAUNCH, r.clock.stacks());
+        }
         shot.spell |= self.bullseye.header();
         shot
     }

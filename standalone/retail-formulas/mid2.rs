@@ -104,7 +104,13 @@ pub struct Rune {
     pub uptime: Ms,
 }
 impl Rune {
-    fn new(seed: u64, trial: u64) -> Self {
+    pub(crate) fn stacks(&self) -> usize {
+        self.stacks.len()
+    }
+    pub(crate) fn grants(&self) -> u32 {
+        self.clock.starts + self.clock.refreshes
+    }
+    pub(crate) fn new(seed: u64, trial: u64) -> Self {
         Self {
             clock: Proc::for_trigger(seed, trial, 1279599),
             rng: Stream::new(seed ^ 1287771, trial),
@@ -116,7 +122,7 @@ impl Rune {
             uptime: 0,
         }
     }
-    fn next(&self) -> Ms {
+    pub(crate) fn next(&self) -> Ms {
         self.next_tick
             .min(self.adds.front().copied().unwrap_or(Ms::MAX))
             .min(self.stacks.front().copied().unwrap_or(Ms::MAX))

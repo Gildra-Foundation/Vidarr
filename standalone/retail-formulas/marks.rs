@@ -7,6 +7,7 @@ mod explosive;
 mod finish;
 mod hero;
 mod mark;
+mod omnium;
 mod passives;
 mod storm;
 mod trueshot;
@@ -36,6 +37,7 @@ const AIMED: u32 = 19434;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Sentinel {
+    runes: bool,
     class: class::Class,
     hero: hero::Hero,
     critical: bool,
@@ -77,7 +79,15 @@ impl Sentinel {
     /// Allow only the checked subset, including grants and the hero selector.
     pub fn decode(code: &str) -> Result<Self, Error> {
         let build = crate::loadout::decode_simc(254, code).map_err(|_| Error::Unsupported)?;
-        let (candidate, gaps) = Self::partition(&build);
+        Self::from_loadout(&build)
+    }
+    pub fn from_simc_profile(profile: &str) -> Result<Self, Error> {
+        let build =
+            crate::loadout::from_simc_profile(254, profile).map_err(|_| Error::Unsupported)?;
+        Self::from_loadout(&build)
+    }
+    fn from_loadout(build: &crate::loadout::Loadout) -> Result<Self, Error> {
+        let (candidate, gaps) = Self::partition(build);
         if !gaps.unsupported.is_empty() || !gaps.missing.is_empty() {
             return Err(Error::Unsupported);
         }
@@ -106,7 +116,19 @@ impl Sentinel {
                 false
             }
         };
+        let runes = omnium::ENTRIES.iter().all(|id| {
+            build
+                .active
+                .iter()
+                .any(|a| a.talent().entry == *id && a.rank() == 1)
+        });
+        if runes {
+            for id in omnium::ENTRIES {
+                take(id);
+            }
+        }
         let plan = Self {
+            runes,
             critical: take(128375),
             rapid: take(128383),
             take_aim: take(137058),
@@ -157,6 +179,16 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
+        if self.runes
+            && !(self.hero.radiant
+                && self.hero.armaments
+                && self.hero.storm
+                && self.hero.moon
+                && self.master
+                && self.bullseye)
+        {
+            return Err(Error::Unsupported);
+        }
         if ((self.bullseye || self.master || self.hero.stars) && !self.frenzy)
             || (self.frenzy && !self.volume)
             || (self.volume && self.passives.small != 2)
@@ -288,6 +320,7 @@ struct KillShot {
     cooldown: Ms,
 }
 pub struct Plan {
+    runes: Option<omnium::Factors>,
     unnatural: Option<class::Unnatural>,
     finish: Option<finish::Finish>,
     kill: Option<KillShot>,
@@ -665,6 +698,16 @@ impl Plan {
             .transpose()?;
         Ok(Self {
             build,
+            runes: if build.is_some_and(|b| b.runes) {
+                Some(omnium::Factors::new(
+                    ratings,
+                    multipliers,
+                    crit,
+                    1. + bonus.damage_versatility,
+                )?)
+            } else {
+                None
+            },
             finish,
             unnatural: class.unnatural,
             haste,
@@ -772,7 +815,7 @@ impl Plan {
     }
 
     fn residuals(&self, seed: u64, trial: u64) -> Option<finish::Residuals> {
-        if self.batch {
+        if self.batch && self.runes.is_none() {
             return None;
         }
         self.finish.as_ref()?.residuals(seed, trial)
@@ -780,6 +823,7 @@ impl Plan {
     pub fn start(&self, source: Unit) -> Marks<'_> {
         Marks {
             plan: self,
+            runes: self.runes.as_ref().map(|_| omnium::State::new(0, 0)),
             bullseye: finish::Bullseye::default(),
             star_delay: None,
             stars: self
@@ -840,6 +884,7 @@ impl Plan {
 }
 
 pub struct Marks<'a> {
+    runes: Option<omnium::State>,
     bullseye: finish::Bullseye,
     stars: Option<TimedStacks>,
     star_delay: Option<Stream>,
@@ -918,6 +963,11 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.runes = self
+            .plan
+            .runes
+            .as_ref()
+            .map(|_| omnium::State::new(seed, trial));
         self.moon_rng = Stream::new(seed ^ 1253825, trial);
         self.quiver_proc.rng = Stream::new(seed ^ 473523, trial);
         self.surge_proc.rng = Stream::new(seed ^ 391559, trial);
@@ -1003,6 +1053,9 @@ impl<'a> Marks<'a> {
         } else {
             chance
         };
+        if let Some(r) = &mut self.runes {
+            r.offer(true);
+        }
         self.mark.roll(
             now.checked_add(a.mark_duration).ok_or(Error::Duration)?,
             chance,
@@ -1015,6 +1068,9 @@ impl<'a> Marks<'a> {
     }
     fn grant_lock(&mut self, now: Ms, duration: Ms) -> Result<(), Error> {
         // The native stack-change callback refunds only on a new stack.
+        if let Some(r) = &mut self.runes {
+            r.offer(false);
+        }
         if self.lock_until <= now {
             self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
         }
@@ -1169,6 +1225,29 @@ impl Actor for Marks<'_> {
         if let Some(stacks) = &mut self.stars {
             stacks.advance(now)?;
         }
+        let rune_tick = if let Some(r) = &mut self.runes {
+            if self
+                .residuals
+                .as_ref()
+                .and_then(finish::Residuals::next_event)
+                == Some(now)
+                || self.casting.is_some_and(|(t, _)| t == now)
+                || self.channel.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+                || self.storm.as_ref().and_then(PulseTrain::next_tick) == Some(now)
+                || self.dot.as_ref().and_then(|d| d.next_tick()) == Some(now)
+            {
+                r.offer(true);
+            }
+            r.clock.advance(now)
+        } else {
+            false
+        };
+        let before = (
+            self.spends,
+            self.rapid_ready,
+            self.volley_ready,
+            self.chakram_until,
+        );
         self.settle(now, w.encounter_end, target, out)?;
         if let Some(tick) = self.chakram_hit(now)? {
             self.impact(
@@ -1241,6 +1320,9 @@ impl Actor for Marks<'_> {
         }
         while let Some(hit) = self.pending.pop_due(now)? {
             if hit.spell == explosive::ID {
+                if let Some(r) = &mut self.runes {
+                    r.offer(true);
+                }
                 self.dot.as_mut().ok_or(Error::Unavailable)?.apply(now)?;
                 continue;
             }
@@ -1360,6 +1442,10 @@ impl Actor for Marks<'_> {
                 } else {
                     self.queued = None;
                     self.set_trueshot(now, t, true)?;
+                    if let Some(r) = &mut self.runes {
+                        // SimC targets the enemy for the Trueshot cast, before its self aura.
+                        r.offer(true);
+                    }
                     if let Some(c) = &p.chakram {
                         self.chakram_until = after(c.window)?;
                     }
@@ -1488,7 +1574,18 @@ impl Actor for Marks<'_> {
                 }
             }
         }
+        if let Some(r) = &mut self.runes {
+            if self.spends != before.0
+                || self.rapid_ready > before.1
+                || self.volley_ready != before.2
+                || before.3 > self.chakram_until
+            {
+                r.offer(true);
+            }
+            self.rune_event(rune_tick, now, target, out)?;
+        }
         Ok([
+            self.runes.as_ref().and_then(omnium::State::next_event),
             Some(self.ready),
             self.ts_end,
             self.next_auto,

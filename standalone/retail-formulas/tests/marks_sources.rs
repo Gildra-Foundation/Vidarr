@@ -5,7 +5,7 @@ use retail_formulas::{
 };
 
 #[derive(Default)]
-struct Sources([f64; 12]);
+struct Sources([f64; 14]);
 impl Sink for Sources {
     fn record(&mut self, _: Ms, e: Event) {
         let index = match e.spell {
@@ -21,6 +21,8 @@ impl Sink for Sources {
             1253733 => 9,
             1253836 => 10,
             1266081 => 11,
+            1286970 => 12,
+            1287663 => 13,
             _ => panic!("unexpected source {}", e.spell),
         };
         self.0[index] += e.amount;
@@ -137,4 +139,63 @@ fn armaments_sources() {
 #[test]
 fn chakram_sources() {
     compare(include_str!("marks_chakram.csv"), 12)
+}
+
+#[test]
+fn omnium_sources() {
+    let fight = Encounter::new(vec![Phase {
+        duration: 120000,
+        moving: false,
+        in_melee: false,
+        enemies: vec![1],
+    }])
+    .unwrap();
+    let data = include_str!("marks_omnium.csv");
+    assert_eq!(data.lines().count(), 7);
+    let mut ok = true;
+    for line in data.lines().skip(1) {
+        let row: Vec<_> = line.split(',').collect();
+        let value = |i: usize| row[i].parse::<f64>().unwrap();
+        let plan = Plan::sentinel_bow(
+            row[1].parse().unwrap(),
+            row[2].parse().unwrap(),
+            Ratings::secondary([3, 4, 5, 6].map(value)),
+            40.,
+            Sentinel::from_simc_profile(&format!(
+                "talents={}\nomnium_talents=136822:1/136819:1/136817:1/136818:1/136814:1",
+                row[0]
+            ))
+            .unwrap(),
+        )
+        .unwrap();
+        let seed = row[7].parse::<u64>().unwrap();
+        let n = row[8].parse::<u64>().unwrap();
+        assert_eq!(n, 16000);
+        let mut sources = Sources::default();
+        let (mut grants, mut hits) = (0, 0);
+        for trial in 0..n {
+            let mut actor = plan.start(7).with_channel_lag(seed + 1000000, trial);
+            fight.run(&mut actor, &mut sources).unwrap();
+            let (g, h) = actor.rune_counts();
+            grants += g;
+            hits += h;
+        }
+        let mut delta = [0.; 14];
+        for (i, total) in sources.0.iter().enumerate() {
+            delta[i] = total / (120. * n as f64) - value(9 + i);
+            ok &= delta[i].abs() <= 0.0015 * value(23);
+        }
+        let pct = delta.iter().sum::<f64>() * 100. / value(23);
+        eprintln!(
+            "{seed} {pct:.4}% grants {:.4}/{:.4} hits {:.4}/{:.4} {delta:.2?}",
+            grants as f64 / n as f64,
+            value(26),
+            hits as f64 / n as f64,
+            value(27)
+        );
+        ok &= pct.abs() <= 0.5;
+        ok &= (grants as f64 / n as f64 - value(26)).abs() < 0.1;
+        ok &= (hits as f64 / n as f64 - value(27)).abs() < 0.12;
+    }
+    assert!(ok);
 }
