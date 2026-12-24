@@ -19,6 +19,7 @@ from rage_search import (
     FRENZY_GRID,
     BLEED_GRID,
     BERSERK_GRID,
+    MID1_GRID,
 )
 from retail_search.final import Sample
 from retail_search.quality import finalist_losses
@@ -79,6 +80,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demise", action="store_true")
     mode.add_argument("--berserk", action="store_true")
+    mode.add_argument("--mid1", action="store_true")
     mode.add_argument("--bleeds", action="store_true")
     mode.add_argument("--frenzy", action="store_true")
     mode.add_argument("--native", action="store_true")
@@ -88,7 +90,11 @@ if __name__ == "__main__":
     parser.add_argument("simc", nargs="?")
     args = parser.parse_args()
     grid = EXECUTE_GRID if args.execute else CHARGE_GRID
-    if args.berserk:
+    if args.mid1:
+        grid = MID1_GRID
+        ids = finalists(grid)
+        path = Path("mid1_ties.json")
+    elif args.berserk:
         grid = BERSERK_GRID
         refined = json.loads(Path("berserk_refine.json").read_text())
         ids = sorted(set(finalists(grid)).union(refined["final"]["remaining"]))
