@@ -62,6 +62,7 @@ async function runner(mode, { verified = true, stageComplete = true, aborted = f
   const checkpoint = { best: { optionIds: ['fixture-option'] }, bestConfirmed: null, baseline: { engine: 'fixture', iterations: 750, confidence: 95 }, simulationCache: {} };
   const flush = async () => { calls.saved++; if (failSave && entry.latestAssemblyResult?.enhancementOptimization) throw Error('auction_storage_unavailable'); };
   const run = vm.runInNewContext(stripTypeScriptTypes(phase + source.slice(start, end)).replace('export ', '') + ';assembleAuctionGearSearch', {
+    process: { env: {} }, // No private replay storage in this isolated assembly harness.
     Date, Map, Set, quickAuctionStatChoices, logAuctionGearDiagnostics, metricsFor: () => createAuctionGearDiagnostics(),
     selectedAuctionGearAssemblyOptions: () => entry.context.options, auctionFactsKey: () => 'same',
     auctionSelectionEffectKey: ([item]) => item.id, retainAuctionIncumbents: () => {},
