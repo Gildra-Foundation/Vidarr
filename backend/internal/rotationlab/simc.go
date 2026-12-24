@@ -222,10 +222,10 @@ func (e *SimCEngine) run(ctx context.Context, input SimulationInput) (simcReport
 }
 
 func (e *SimCEngine) runReport(ctx context.Context, input SimulationInput, candidates []batchCandidate) ([]byte, error) {
-	return e.runReportWithArmorReads(ctx, input, candidates, nil)
+	return e.runReportWithDiagnostics(ctx, input, candidates, nil, nil)
 }
 
-func (e *SimCEngine) runReportWithArmorReads(ctx context.Context, input SimulationInput, candidates []batchCandidate, reads *byte) ([]byte, error) {
+func (e *SimCEngine) runReportWithDiagnostics(ctx context.Context, input SimulationInput, candidates []batchCandidate, reads *byte, warning *bool) ([]byte, error) {
 	timeout := e.timeout
 	if input.Precision == "finalist" {
 		timeout *= finalistIterationMultiplier
@@ -289,6 +289,12 @@ func (e *SimCEngine) runReportWithArmorReads(ctx context.Context, input Simulati
 			return nil, errors.New("SimulationCraft timed out")
 		}
 		return nil, fmt.Errorf("SimulationCraft failed: %w: %s", err, strings.TrimSpace(stderr.String()))
+	}
+	if warning != nil {
+		*warning, err = auctionStderrWarning(stderr.Bytes())
+		if err != nil {
+			return nil, err
+		}
 	}
 	if reads != nil {
 		data, err := os.ReadFile(filepath.Join(tempDir, "armor-reads-v1"))

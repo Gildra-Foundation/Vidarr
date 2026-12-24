@@ -22,11 +22,13 @@ func (e *SimCEngine) simulateMeasurement(ctx context.Context, input SimulationIn
 		if err := ctx.Err(); err != nil {
 			return SimulationResult{}, err
 		}
-		payload, err := e.runReport(ctx, input, nil)
+		var warning bool
+		payload, err := e.runReportWithDiagnostics(ctx, input, nil, nil, &warning)
 		if err != nil {
 			return SimulationResult{}, err
 		}
-		measurements, err := parseSimulationBatch(input, payload, 1, e.iterationBudget(input))
+		budget := e.iterationBudget(input)
+		measurements, err := parseSimulationBatchBudgets(input, payload, 1, budget, budget, warning)
 		if err != nil {
 			return SimulationResult{}, err
 		}

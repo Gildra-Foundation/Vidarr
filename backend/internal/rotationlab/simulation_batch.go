@@ -133,11 +133,12 @@ func (e *SimCEngine) runPreparedBatch(ctx context.Context, b simulationBatch, re
 	} else {
 		input.GearChanges = b.Candidates[0].GearChanges
 	}
-	payload, err := e.runReportWithArmorReads(ctx, input, b.Candidates, reads)
+	var warning bool
+	payload, err := e.runReportWithDiagnostics(ctx, input, b.Candidates, reads, &warning)
 	if err != nil {
 		return nil, err
 	}
-	rows, err := parseSimulationBatchBudgets(input, payload, len(b.Candidates), candidateIterations, primaryIterations)
+	rows, err := parseSimulationBatchBudgets(input, payload, len(b.Candidates), candidateIterations, primaryIterations, warning)
 	if err == nil && b.MixedSlots {
 		if !strings.HasSuffix(rows[0].Engine, " · 18428cd") {
 			return nil, errUnsupportedMixedSlots
@@ -151,10 +152,10 @@ func (e *SimCEngine) runPreparedBatch(ctx context.Context, b simulationBatch, re
 }
 
 func parseSimulationBatch(input SimulationInput, payload []byte, count, expectedIterations int) ([]batchMeasurement, error) {
-	return parseSimulationBatchBudgets(input, payload, count, expectedIterations, expectedIterations)
+	return parseSimulationBatchBudgets(input, payload, count, expectedIterations, expectedIterations, false)
 }
 
-func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, expectedIterations, primaryIterations int) ([]batchMeasurement, error) {
+func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, expectedIterations, primaryIterations int, warning bool) ([]batchMeasurement, error) {
 	if count < 1 || count > maxSimulationBatch+1 || expectedIterations < 2 || primaryIterations < 2 {
 		return nil, errors.New("invalid SimulationCraft measurement count")
 	}
@@ -201,7 +202,6 @@ func parseSimulationBatchBudgets(input SimulationInput, payload []byte, count, e
 	}
 	// Logs belong to the entire report. Never attribute a warning to a
 	// specific item or forward free-form diagnostics to the public API.
-	warning := false
 	for _, entry := range report.Logs {
 		switch entry.Level {
 		case "trivial":

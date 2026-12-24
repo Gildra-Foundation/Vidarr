@@ -90,11 +90,12 @@ func (e *SimCEngine) weightedBaseline(ctx context.Context, input SimulationInput
 			rows[i].ownedLines = append(rows[i].ownedLines, "iterations=32")
 		}
 	}
-	payload, err := e.runReport(probeCtx, input, rows)
+	var warning bool
+	payload, err := e.runReportWithDiagnostics(probeCtx, input, rows, nil, &warning)
 	if err != nil {
 		return batchMeasurement{}, nil
 	}
-	values, err := parseSimulationBatchBudgets(input, payload, len(rows), probeBudget, primaryBudget)
+	values, err := parseSimulationBatchBudgets(input, payload, len(rows), probeBudget, primaryBudget, warning)
 	if err != nil {
 		return batchMeasurement{}, nil
 	}
