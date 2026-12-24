@@ -16,6 +16,7 @@ SEEDS = {
     "lock": 100000000,
     "trueshot": 104000000,
     "tensile": 108000000,
+    "calling": 113000000,
 }
 
 
