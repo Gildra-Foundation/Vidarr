@@ -35,7 +35,7 @@ def compile_plan(folder, spec, out):
     rates = defaultdict(Counter)
     damage = defaultdict(lambda: [0, 0.0])
     identity = set()
-    for i in range(TRACES):
+    for i in range(TRACES[spec]):
         with gzip.open(folder / f"{spec}-{i}.json.gz") as f:
             d = json.load(f)
         if (d["spec"], d["revision"], d["seed"]) != (
@@ -74,13 +74,13 @@ def compile_plan(folder, spec, out):
         if cursor != len(events):
             raise ValueError((spec, i, events[cursor][0]))
     ((profile, power),) = identity
-    if sum(dwell.values()) != TRACES * 180000:
+    if sum(dwell.values()) != TRACES[spec] * 180000:
         raise ValueError("lost time")
 
     def row(*fields):
         print(*fields, sep="\t", file=out)
 
-    row("build", REVISION, spec, profile, power, TRACES)
+    row("build", REVISION, spec, profile, power, TRACES[spec])
     for k, i in states.items():
         row("state", i, *k, starts[i])
     for k, i in sources.items():
@@ -99,5 +99,7 @@ if __name__ == "__main__":
     folder, dest = map(Path, sys.argv[1:])
     dest.mkdir(exist_ok=True, parents=True)
     for spec in PROFILES:
-        with (dest / f"{spec}.tsv").open("w") as out:
+        temp = dest / f"{spec}.tmp"
+        with temp.open("w") as out:
             compile_plan(folder, spec, out)
+        temp.replace(dest / f"{spec}.tsv")

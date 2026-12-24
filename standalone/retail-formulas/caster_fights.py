@@ -12,7 +12,13 @@ PROFILES = {
     265: "Warlock_Affliction",
     266: "Warlock_Demonology",
 }
-TRACES = 384
+TRACES = {spec: 2048 if spec == 63 else 384 for spec in PROFILES}
+SEEDS = {
+    "train": 410000000,
+    "reference": 510000000,
+    "confirm": 710000000,
+    "holdout": 810000000,
+}
 RUNS = 4000
 HIT = re.compile(
     r"^([\d.]+) Player '([^']+)' Action '([^']+)' \((\d+)\) (hits|ticks).*?Enemy 'Fluffy_Pillow' for ([\d.]+) \w+ damage \((\w+)\)",
@@ -20,13 +26,10 @@ HIT = re.compile(
 )
 
 
-def run(sim, root, spec, index, train, confirm):
+def run(sim, root, spec, index, mode):
+    train = mode == "train"
     profile = root / "profiles/MID2" / ("MID2_" + PROFILES[spec] + ".simc")
-    seed = (
-        (410000000 if train else 710000000 if confirm else 510000000)
-        + 10000 * spec
-        + index
-    )
+    seed = SEEDS[mode] + 10000 * spec + index
     n = 1 if train else RUNS
     args = [
         sim,
@@ -116,7 +119,7 @@ def capture(sim, root, folder, mode):
         path = folder / f"{spec}-{i}.json.gz"
         if train and path.exists():
             return
-        data = run(sim, root, spec, i, train, mode == "confirm")
+        data = run(sim, root, spec, i, mode)
         if not train:
             return data
         temp = path.with_suffix(".tmp")
@@ -126,7 +129,8 @@ def capture(sim, root, folder, mode):
     with ThreadPoolExecutor(5) as pool:
         rows = list(
             pool.map(
-                job, [(s, i) for i in range(TRACES if train else 2) for s in PROFILES]
+                job,
+                [(s, i) for s in PROFILES for i in range(TRACES[s] if train else 2)],
             )
         )
     if not train:
@@ -135,6 +139,6 @@ def capture(sim, root, folder, mode):
 
 if __name__ == "__main__":
     _, mode, sim, root, folder = sys.argv
-    if mode not in ("train", "reference", "confirm"):
+    if mode not in SEEDS:
         raise ValueError(mode)
     capture(sim, Path(root), Path(folder), mode)

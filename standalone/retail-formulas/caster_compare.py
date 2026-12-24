@@ -2,7 +2,7 @@
 
 import csv, json, sys, math
 from pathlib import Path
-from caster_fights import PROFILES, REVISION, RUNS
+from caster_fights import PROFILES, REVISION, RUNS, SEEDS
 
 
 def compare(predictions, reference, seed):
@@ -41,16 +41,13 @@ def compare(predictions, reference, seed):
 
 if __name__ == "__main__":
     path = Path(__file__).parent / "tests/caster_fights"
-    original = len(sys.argv) == 2 and sys.argv[1] == "h22"
-    ref = json.loads(
-        (path / ("reference.json" if original else "confirm.json")).read_text()
-    )
+    archived = sys.argv[1] if len(sys.argv) > 1 else None
+    mode = {None: "holdout", "h22": "reference", "h23": "confirm"}[archived]
+    ref = json.loads((path / f"{mode}.json").read_text())
     predictions = csv.DictReader(
-        (path / "h22.tsv").read_text().splitlines() if original else sys.stdin,
+        (path / f"{archived}.tsv").read_text().splitlines() if archived else sys.stdin,
         delimiter="\t",
     )
     print("spec Rust SimC error% Rust_no_enchant SimC_no_enchant error% delta_error_pp")
-    for spec, *metrics in compare(
-        predictions, ref, 510000000 if original else 710000000
-    ):
+    for spec, *metrics in compare(predictions, ref, SEEDS[mode]):
         print(spec, *[f"{x:.4f}" for x in metrics])

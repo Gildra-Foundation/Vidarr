@@ -95,11 +95,15 @@ impl Rotation {
             .ok_or(Error::Entry)?
             .split('\t')
             .collect::<Vec<_>>();
-        let ["build", "18428cd", id, profile_hash, power, "384"] = fields[..] else {
+        let ["build", "18428cd", id, profile_hash, power, samples] = fields[..] else {
             return Err(Error::Entry);
         };
         if number::<u16>(id)? != spec {
             return Err(Error::Spec);
+        }
+        let samples = number::<u32>(samples)?;
+        if samples == 0 {
+            return Err(Error::Entry);
         }
         let mut plan = Self {
             spec,
@@ -206,7 +210,7 @@ impl Rotation {
                 _ => return Err(Error::Entry),
             }
         }
-        if elapsed != 384 * 180000 || plan.start.total != 384 {
+        if elapsed != u64::from(samples) * 180000 || plan.start.total != samples {
             return Err(Error::Entry);
         }
         // Resolve sparse state/phase pairs once, outside the sampling loop.
