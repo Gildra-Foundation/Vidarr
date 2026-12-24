@@ -224,6 +224,7 @@ impl SlayerTalents {
                 // damage on this stationary, incoming-damage-free encounter.
                 let inactive = matches!(k, 114644 | 112263 | 112264 | 117392 | 117410);
                 !inactive
+                    && !matches!(k, 112224 | 134031)
                     && !Self::REQUIRED.contains(&k)
                     && !super::CONTROL_RANKS.iter().any(|&(id, _)| id == k)
                     && !RagePlan::supports_node(k, true)
@@ -480,7 +481,7 @@ impl RagePlan {
         plan.bleeds = bleeds::Plan::prepare(build, stats)?;
         plan.slayer = slayer::Plan::prepare(build, stats, plan.common.direct_factor)?;
         plan.storm = storm::Plan::prepare(build, stats, plan.common.direct_factor)?;
-        if [136076, 112275, 112267, 136449]
+        if [136076, 112275, 112267, 136449, 112224, 134031]
             .iter()
             .any(|&id| build.entry(id).is_some())
         {
@@ -509,6 +510,10 @@ impl RagePlan {
         weapons: [Weapon; 2],
         build: &super::Fury,
     ) -> Result<Self, crate::Error> {
+        let mut stats = stats;
+        if build.entry(112224).is_some() {
+            stats.haste = (1. + stats.haste) * (1. + build.raw(112224, 1) / 100.) - 1.;
+        }
         let mut plan = Self::with_execute(stats, ap, weapons, build)?;
         if plan.slayer.is_none() {
             return Err(crate::Error::Hero);
@@ -585,6 +590,8 @@ impl RagePlan {
             euphoria_ms: 0,
             frenzy_ms: 0,
             surge_ms: 0,
+            wild_ms: 0,
+            white_swings: 0,
             slayer: slayer::State::default(),
             blows: [0; 2],
             unhinged: [0; 2],
@@ -619,6 +626,8 @@ pub struct Fighter<'a> {
     slayer: slayer::State,
     pub rage: f64,
     pub gained: f64,
+    pub wild_ms: Ms,
+    pub white_swings: u32,
     pub overflow: f64,
     pub refunded: f64,
     pub rampages: usize,
@@ -743,13 +752,10 @@ impl Actor for Fighter<'_> {
         };
         for (i, h) in p.hands.iter().enumerate() {
             if self.swings[i] == now {
-                self.swings[i] += if self.speed.surge_active {
-                    p.speed.as_ref().unwrap().clocks[self.speed.index].accelerated[i]
-                } else if self.speed.index != 0 {
-                    p.speed.as_ref().unwrap().clocks[self.speed.index].swings[i]
-                } else {
-                    h.interval
-                };
+                self.white_swings += 1;
+                self.swings[i] += p.speed.as_ref().map_or(h.interval, |speed| {
+                    speed.clocks[self.speed.index].swings[self.speed.attack_index()][i]
+                });
                 // A single white attack table has mutually exclusive crit and miss.
                 let guaranteed = p.focus && active > 0.;
                 if guaranteed || !self.rng.roll(0.19) {
@@ -773,6 +779,14 @@ impl Actor for Fighter<'_> {
                         1.
                     };
                     self.gain(h.gain * bonus);
+                    // Only the critical branch affects future attack times.
+                    if let Some(wild) = p.speed.as_ref().and_then(|s| s.wild.as_ref()) {
+                        if now >= self.speed.wild_ready && self.rng.roll(crit) {
+                            self.speed.wild_end = now + wild.duration;
+                            self.speed.wild_ready = now + wild.cooldown;
+                            self.update_speed(now)?;
+                        }
+                    }
                 }
             }
         }
@@ -1270,6 +1284,9 @@ impl Actor for Fighter<'_> {
         }
         if self.speed.surge_active {
             self.surge_ms += until - now;
+        }
+        if self.speed.wild_active {
+            self.wild_ms += until - now;
         }
         self.execute.finish(now, until);
         self.opportunity.finish(now, until);

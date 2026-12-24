@@ -46,7 +46,7 @@ fn list_unhandled_nodes_only() {
     let control = inspect(include_str!("../tests/berserk.simc")).unwrap();
     assert_eq!(control.lines().count(), 1);
     let current = inspect(include_str!("../../fury-poc/inputs/MID2.simc")).unwrap();
-    assert!(current.contains("unsupported\t1\t112224\t2\tWild Strikes"));
+    assert!(!current.contains("unsupported\t1\t112224\t2\tWild Strikes"));
     assert!(current.contains("unsupported\t6\t136814\t1\tRune of Overload"));
     let thane = inspect(include_str!("../../fury-poc/hero.simc")).unwrap();
     assert!(thane.contains("missing\t3\t117411\t0\tSlayer's Dominance"));

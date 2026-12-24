@@ -9,8 +9,7 @@ use retail_combat::{
 
 pub(super) struct Clock {
     multiplier: f64,
-    pub swings: [Ms; 2],
-    pub accelerated: [Ms; 2],
+    pub swings: [[Ms; 2]; 4],
     pub gcd: Ms,
     bt: Ms,
     rb: Ms,
@@ -21,7 +20,13 @@ pub(super) struct Surge {
     pub damage: f64,
     speed: f64,
 }
+pub(super) struct Wild {
+    pub duration: Ms,
+    pub cooldown: Ms,
+}
 pub(super) struct Plan {
+    pub wild: Option<Wild>,
+    rates: [f64; 4],
     pub duration: Option<Ms>,
     pub surge: Option<Surge>,
     pub frenzy: Option<StackRule>,
@@ -43,6 +48,18 @@ impl Plan {
             damage: 1. + super::super::super::raw(1265560, 2) / 100.,
             speed: 1. + super::super::super::raw(1265560, 1) / 100.,
         });
+        let stance = if has(134031) {
+            1. + super::super::super::raw(386196, 6) / 100.
+        } else {
+            1.
+        };
+        let wild = has(112224).then(|| Wild {
+            duration: super::super::duration(392778),
+            cooldown: spell(382946).unwrap().timing.internal_ms.unwrap(),
+        });
+        let fast = 1. + build.raw(112224, 2) / 100.;
+        let rush = surge.as_ref().map_or(1., |s| s.speed);
+        let rates = [1., rush, fast, rush * fast];
         let cap = if has(112275) {
             spell(335082)
                 .and_then(|s| s.max_stacks)
@@ -80,11 +97,9 @@ impl Plan {
                     let interval = |ms: Ms| (ms as f64 / rate) as Ms;
                     clocks.push(Clock {
                         multiplier: rate.recip(),
-                        accelerated: weapons.map(|w| {
-                            (w.speed_ms as f64 / (rate * surge.as_ref().map_or(1., |s| s.speed)))
-                                as Ms
+                        swings: rates.map(|r| {
+                            weapons.map(|w| (w.speed_ms as f64 / (rate * stance * r)) as Ms)
                         }),
-                        swings: weapons.map(|w| interval(w.speed_ms)),
                         gcd: interval(bt.gcd_ms.unwrap()).max(750),
                         bt: interval(bt.cooldown_ms.unwrap()),
                         rb: interval(rb.charges.unwrap().recharge_ms),
@@ -95,6 +110,8 @@ impl Plan {
         }
         Ok(Self {
             duration,
+            wild,
+            rates,
             surge,
             frenzy,
             enrage_offset,
@@ -110,6 +127,9 @@ pub(super) struct State {
     pub euphoria_end: Ms,
     pub surge_end: Ms,
     pub surge_active: bool,
+    pub wild_ready: Ms,
+    pub wild_end: Ms,
+    pub wild_active: bool,
 }
 impl State {
     pub fn new(plan: Option<&Plan>) -> Self {
@@ -120,12 +140,19 @@ impl State {
             euphoria_end: Ms::MAX,
             surge_end: Ms::MAX,
             surge_active: false,
+            wild_active: false,
+            wild_end: Ms::MAX,
+            wild_ready: 0,
         }
+    }
+    pub fn attack_index(&self) -> usize {
+        usize::from(self.surge_active) + 2 * usize::from(self.wild_active)
     }
     pub fn next(&self) -> Ms {
         self.enrage_end
             .min(self.euphoria_end)
             .min(self.surge_end)
+            .min(self.wild_end)
             .min(
                 self.frenzy
                     .as_ref()
@@ -188,27 +215,26 @@ impl Fighter<'_> {
             state.surge_end = Ms::MAX;
         }
         let surge = state.surge_end != Ms::MAX;
-        if index == state.index && surge == state.surge_active {
+        if state.wild_end <= now {
+            state.wild_end = Ms::MAX;
+        }
+        let wild = state.wild_end != Ms::MAX;
+        if index == state.index && surge == state.surge_active && wild == state.wild_active {
             return Ok(());
         }
         let clock = &plan.clocks[index];
         let old = plan.clocks[state.index].multiplier;
-        let attack_rate = |active| {
-            if active {
-                plan.surge.as_ref().unwrap().speed
-            } else {
-                1.
-            }
-        };
+        let old_rate = plan.rates[state.attack_index()];
+        state.surge_active = surge;
+        state.wild_active = wild;
         let swings = Change::new(
-            old / attack_rate(state.surge_active),
-            clock.multiplier / attack_rate(surge),
+            old / old_rate,
+            clock.multiplier / plan.rates[state.attack_index()],
         )?;
         for swing in &mut self.swings {
             *swing = swing_at(swings, now, *swing)?;
         }
         state.index = index;
-        state.surge_active = surge;
         if old == clock.multiplier {
             return Ok(());
         }
