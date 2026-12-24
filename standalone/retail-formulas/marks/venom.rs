@@ -18,6 +18,7 @@ pub(super) struct RingGroup {
     mail: bool,
     linings: u8,
     colors: u8,
+    weapon_enchant: Option<u32>,
 }
 
 pub(super) struct Effect {
@@ -159,6 +160,7 @@ impl Plan {
             mail: armor.full_mail,
             linings: armor.linings_331,
             colors: armor.diamond_colors,
+            weapon_enchant: armor.weapon_enchant,
         };
         let ring_bonus = crate::critical::CriticalDamage::default()
             .with_rings(armor.rings)
@@ -180,6 +182,7 @@ pub(super) struct State<'a> {
     pub effect: &'a Effect,
     pub clock: Proc,
     pub lining: Option<Proc>,
+    pub mastery: Option<(crate::enchants::RatingProc, Proc)>,
     insight: bool,
     pub active: bool,
 }
@@ -189,6 +192,11 @@ impl<'a> State<'a> {
             base,
             effect: base.venom.as_deref()?,
             clock: Proc::for_trigger(seed, trial, 1307906),
+            mastery: base
+                .runes
+                .as_ref()?
+                .enchant
+                .map(|rule| (rule, Proc::for_trigger(seed, trial, rule.trigger))),
             lining: base
                 .venom
                 .as_ref()?
@@ -216,6 +224,9 @@ impl<'a> State<'a> {
         }
     }
     pub fn attempt(&mut self, now: Ms) -> Result<(), Error> {
+        if let Some((rule, p)) = &mut self.mastery {
+            p.trigger(rule.rate, rule.duration, now)?;
+        }
         if let Some(p) = &mut self.lining {
             let (_, _, rate, duration, _) = crate::ARCANOWEAVE;
             p.trigger(rate, duration, now)?;
@@ -240,6 +251,17 @@ impl Marks<'_> {
                 v.clock.uptime + end.min(v.clock.end).saturating_sub(self.updated),
             )
         })
+    }
+    pub fn mastery_counts(&self, end: Ms) -> (u32, Ms) {
+        self.venom
+            .as_ref()
+            .and_then(|v| v.mastery.as_ref())
+            .map_or((0, 0), |(_, p)| {
+                (
+                    p.starts + p.refreshes,
+                    p.uptime + end.min(p.end).saturating_sub(self.updated),
+                )
+            })
     }
     pub fn lining_counts(&self, end: Ms) -> (u32, Ms) {
         self.venom
@@ -352,6 +374,7 @@ mod tests {
                 full_mail: true,
                 rings: [Some(7967); 2],
                 diamond_colors: 4,
+                weapon_enchant: None,
                 linings_331: 2,
             },
         )
@@ -431,6 +454,7 @@ mod tests {
                     full_mail: true,
                     rings,
                     diamond_colors: 4,
+                    weapon_enchant: None,
                     linings_331: linings,
                 },
             )

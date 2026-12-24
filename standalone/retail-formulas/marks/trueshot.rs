@@ -187,8 +187,15 @@ impl Marks<'_> {
             shot.spell |= finish::LAUNCH;
         }
         if let Some(r) = &self.runes {
+            // The enchant never changes the event timeline, so no additional
+            // expiration event is needed. The shot owns its release state.
+            let insight = self
+                .venom
+                .as_ref()
+                .and_then(|v| v.mastery.as_ref())
+                .is_some_and(|(_, p)| self.updated < p.end);
             shot.spell = (shot.spell & finish::LAUNCH)
-                | omnium::encode(shot.spell & !finish::LAUNCH, r.clock.stacks());
+                | omnium::encode(shot.spell & !finish::LAUNCH, r.clock.stacks(), insight);
         }
         shot.spell |= self.bullseye.header();
         shot

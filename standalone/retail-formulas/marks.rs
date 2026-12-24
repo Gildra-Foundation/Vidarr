@@ -367,6 +367,7 @@ pub struct ArmorEffects {
     pub rings: [Option<u32>; 2],
     pub diamond_colors: u8,
     pub linings_331: u8,
+    pub weapon_enchant: Option<u32>,
 }
 
 impl Plan {
@@ -782,6 +783,7 @@ impl Plan {
                     multipliers,
                     crit,
                     1. + bonus.damage_versatility,
+                    armor.weapon_enchant,
                 )?)
             } else {
                 None
@@ -1295,6 +1297,9 @@ impl Actor for Marks<'_> {
             (self.focus + (now - self.updated) as f64 * p.regen / 1000.).min(self.plan.max_focus);
         if let Some(v) = &mut self.venom {
             v.clock.account(self.updated, now);
+            if let Some((_, p)) = &mut v.mastery {
+                p.account(self.updated, now);
+            }
             if let Some(lining) = &mut v.lining {
                 lining.account(self.updated, now);
             }

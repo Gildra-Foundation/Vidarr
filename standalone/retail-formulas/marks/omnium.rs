@@ -22,20 +22,22 @@ const SOURCES: [u32; 10] = [
     chakram::KEY,
 ];
 const FIRST: u32 = 4096;
-const LIMIT: u32 = FIRST + 32 * SOURCES.len() as u32;
+// Five low bits hold rune stacks. Bit 5 saves Genius Insight at release.
+const STRIDE: u32 = 64;
+const LIMIT: u32 = FIRST + STRIDE * SOURCES.len() as u32;
 
-pub(super) fn encode(id: u32, stacks: usize) -> u32 {
-    if stacks == 0 {
+pub(super) fn encode(id: u32, stacks: usize, insight: bool) -> u32 {
+    if stacks == 0 && !insight {
         return id;
     }
     match SOURCES.iter().position(|&x| x == id) {
-        Some(i) => FIRST + 32 * i as u32 + stacks as u32,
+        Some(i) => FIRST + STRIDE * i as u32 + 32 * u32::from(insight) + stacks as u32,
         None => id,
     }
 }
 pub(super) fn source(key: u32) -> u32 {
     if (FIRST..LIMIT).contains(&key) {
-        SOURCES[((key - FIRST) >> 5) as usize]
+        SOURCES[((key - FIRST) / STRIDE) as usize]
     } else {
         key
     }
@@ -44,6 +46,7 @@ pub(super) fn source(key: u32) -> u32 {
 pub(super) struct Factors {
     pub crit: u64,
     pub vers: f64,
+    pub enchant: Option<crate::enchants::RatingProc>,
     boosts: Box<[f64]>,
 }
 impl Factors {
@@ -52,6 +55,7 @@ impl Factors {
         multipliers: [f64; 4],
         crit: f64,
         vers: f64,
+        weapon: Option<u32>,
     ) -> Result<Self, Error> {
         if MID2.cap >= 32 {
             return Err(Error::Unavailable);
@@ -61,21 +65,33 @@ impl Factors {
             .effects()
             .find(|e| e.effect.index == 2)
             .ok_or(Error::Unavailable)?;
-        let mut boosts = Vec::with_capacity(MID2.cap + 1);
-        for n in 0..=MID2.cap {
-            let mut r = ratings;
-            r.mastery += (n as f64 * MID2.mastery).floor();
-            let points = r
-                .convert(multipliers)
-                .map_err(|_| Error::InvalidAmount)?
-                .mastery_points;
-            let Ok(Value::Number(Op::Mastery, value)) = effect.evaluate(Stats {
-                mastery_points: 8. + points,
-                ..Stats::default()
-            }) else {
-                return Err(Error::Unavailable);
-            };
-            boosts.push(1. + value);
+        let enchant = match weapon {
+            None => None,
+            Some(id) => Some(
+                crate::enchants::Pair::prepare([Some(id), None])
+                    .map_err(|_| Error::Unsupported)?
+                    .mastery
+                    .ok_or(Error::Unsupported)?,
+            ),
+        };
+        let mut boosts = Vec::with_capacity(if enchant.is_some() { 64 } else { 32 });
+        for extra in std::iter::once(0.).chain(enchant.map(|p| p.rating)) {
+            for n in 0..=MID2.cap {
+                let mut r = ratings;
+                r.mastery += extra + (n as f64 * MID2.mastery).floor();
+                let points = r
+                    .convert(multipliers)
+                    .map_err(|_| Error::InvalidAmount)?
+                    .mastery_points;
+                let Ok(Value::Number(Op::Mastery, value)) = effect.evaluate(Stats {
+                    mastery_points: 8. + points,
+                    ..Stats::default()
+                }) else {
+                    return Err(Error::Unavailable);
+                };
+                boosts.push(1. + value);
+            }
+            boosts.resize(boosts.len() + 31 - MID2.cap, 1.);
         }
         let base = boosts[0];
         for v in &mut boosts {
@@ -84,13 +100,14 @@ impl Factors {
         Ok(Self {
             crit: crit.to_bits(),
             vers,
+            enchant,
             boosts: boosts.into_boxed_slice(),
         })
     }
     pub fn factor(&self, id: u32) -> f64 {
         let key = id & ((1 << 18) - 1);
         if (FIRST..LIMIT).contains(&key) {
-            self.boosts[(key & 31) as usize]
+            self.boosts[(key % STRIDE) as usize]
         } else {
             1.
         }
@@ -165,4 +182,26 @@ impl Marks<'_> {
         }
         Ok(eligible)
     }
+}
+
+#[test]
+fn insight_and_rune_stacks_survive_launch_and_impact_flags() {
+    let ratings = Ratings::secondary([1083., 349., 1484., 123.]);
+    let read = |id| Factors::new(ratings, [1.; 4], 0.38, 1.02, id);
+    let plain = read(None).unwrap();
+    let low = read(Some(8040)).unwrap();
+    let high = read(Some(8041)).unwrap();
+    assert!(read(Some(7983)).is_err());
+    for stacks in 0..=MID2.cap {
+        for id in SOURCES {
+            let base = encode(id, stacks, false);
+            let tagged = encode(id, stacks, true) | finish::LAUNCH | (1 << 31);
+            assert_eq!(finish::base(tagged), id);
+            assert_eq!(plain.factor(base), high.factor(base));
+            assert!(high.factor(tagged) > low.factor(tagged));
+            assert!(low.factor(tagged) > plain.factor(base));
+        }
+    }
+    assert_eq!(high.factor(encode(75, 10, true)), 1.);
+    assert_eq!(high.factor(encode(storm::KEY, 10, true)), 1.);
 }
