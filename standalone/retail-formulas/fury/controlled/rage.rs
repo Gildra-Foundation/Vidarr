@@ -186,6 +186,9 @@ pub struct RagePlan {
     whirlwind_gain: f64,
     mastery: f64,
     cost: f64,
+    pub capacity: f64,
+    refund_chance: f64,
+    refund_amount: f64,
     initial: f64,
     gain: [f64; 2],
     swing_bonus: f64,
@@ -215,7 +218,7 @@ impl RagePlan {
     fn control_build(entries: &[(u32, u8)], slayer: bool) -> Result<super::Fury, crate::Error> {
         for &(id, _) in entries {
             match id {
-                112259 | 112255 | 112276 => (),
+                112259 | 112255 | 112276 | 112245 | 112216 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074
                     if slayer =>
@@ -291,6 +294,19 @@ impl RagePlan {
             whirlwind_gain: raw(190411, 1),
             mastery,
             cost,
+            // DBC stores rage in tenths. Rampage uses Frothing Berserker
+            // effect 2 and a direct roll at cast, before the first hit.
+            capacity: 100. + build.raw(112245, 1) / 10.,
+            refund_chance: if build.entry(112216).is_some() {
+                f64::from(
+                    spell(392792)
+                        .and_then(|s| s.proc_percent)
+                        .ok_or(crate::Error::Entry)?,
+                ) / 100.
+            } else {
+                0.
+            },
+            refund_amount: cost * build.raw(112216, 2) / 100.,
             gain,
             initial: raw(396749, 1) / spell(1719).unwrap().effects[2].divisor,
             swing_bonus: 1. + raw(1719, 1) / 100.,
@@ -402,6 +418,8 @@ impl RagePlan {
             rng,
             rage: 0.,
             gained: 0.,
+            overflow: 0.,
+            refunded: 0.,
             rampages: 0,
             parts: [Ms::MAX; 4],
             whirl: [Ms::MAX; 6],
@@ -436,6 +454,8 @@ pub struct Fighter<'a> {
     slayer: slayer::State,
     pub rage: f64,
     pub gained: f64,
+    pub overflow: f64,
+    pub refunded: f64,
     pub rampages: usize,
     pub blows: [usize; 2],
     pub unhinged: [usize; 2],
@@ -515,7 +535,8 @@ impl Fighter<'_> {
         self.slayer.uptime()
     }
     fn gain(&mut self, amount: f64) {
-        let actual = amount.min(100. - self.rage);
+        let actual = amount.min(self.plan.capacity - self.rage);
+        self.overflow += amount - actual;
         self.gained += actual;
         self.rage += actual;
     }
@@ -881,6 +902,10 @@ impl Actor for Fighter<'_> {
         if let Some(skill) = strike {
             let family = usize::from(matches!(skill, StrikeFamily::RagingBlow));
             self.gain(p.gain[family] * if empowered { p.ability_bonus } else { 1. });
+        }
+        if rampage && p.refund_chance > 0. && self.rng.roll(p.refund_chance) {
+            self.gain(p.refund_amount);
+            self.refunded += p.refund_amount;
         }
         if rampage || odyn_cast {
             self.rotation.states.clear();

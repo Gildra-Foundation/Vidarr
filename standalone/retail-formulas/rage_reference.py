@@ -37,6 +37,7 @@ def reference(
     native=False,
     trials=10000,
     unhinged=False,
+    resources=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -181,6 +182,13 @@ def reference(
             opportunist=buffs.get("opportunist", 0),
             regular_bt=by_name["bloodthirst"]["num_executes"]["mean"],
             regular_bb=by_name["bloodbath"]["num_executes"]["mean"],
+        )
+    if resources:
+        gains = {g["name"]: g["rage"] for g in p["gains"] if "rage" in g}
+        result.update(
+            cap=p["collected_data"]["buffed_stats"]["resources"]["rage"],
+            overflow=sum(g["overflow"] for g in gains.values()),
+            refunds=gains.get("frothing_berserker", {}).get("actual", 0.0),
         )
     return result
 
