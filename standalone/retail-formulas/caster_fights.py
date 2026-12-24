@@ -20,9 +20,13 @@ HIT = re.compile(
 )
 
 
-def run(sim, root, spec, index, train):
+def run(sim, root, spec, index, train, confirm):
     profile = root / "profiles/MID2" / ("MID2_" + PROFILES[spec] + ".simc")
-    seed = (410000000 if train else 510000000) + 10000 * spec + index
+    seed = (
+        (410000000 if train else 710000000 if confirm else 510000000)
+        + 10000 * spec
+        + index
+    )
     n = 1 if train else RUNS
     args = [
         sim,
@@ -103,7 +107,8 @@ def run(sim, root, spec, index, train):
     return result
 
 
-def capture(sim, root, folder, train):
+def capture(sim, root, folder, mode):
+    train = mode == "train"
     folder.mkdir(exist_ok=True, parents=True)
 
     def job(pair):
@@ -111,7 +116,7 @@ def capture(sim, root, folder, train):
         path = folder / f"{spec}-{i}.json.gz"
         if train and path.exists():
             return
-        data = run(sim, root, spec, i, train)
+        data = run(sim, root, spec, i, train, mode == "confirm")
         if not train:
             return data
         temp = path.with_suffix(".tmp")
@@ -125,11 +130,11 @@ def capture(sim, root, folder, train):
             )
         )
     if not train:
-        (folder / "reference.json").write_text(json.dumps(rows, indent=2) + "\n")
+        (folder / f"{mode}.json").write_text(json.dumps(rows, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     _, mode, sim, root, folder = sys.argv
-    if mode not in ("train", "reference"):
+    if mode not in ("train", "reference", "confirm"):
         raise ValueError(mode)
-    capture(sim, Path(root), Path(folder), mode == "train")
+    capture(sim, Path(root), Path(folder), mode)
