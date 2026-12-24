@@ -105,7 +105,12 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
     return score_lines(lines, n, seed, sources)
 
 
-def score_lines(lines, n, seed, sources):
+def score_lines(lines, n, seed, sources, extras=()):
+    flags = {
+        (): [],
+        ("guillotine",): ["--guillotine"],
+        ("guillotine", "devour_morsel"): ["--both"],
+    }[extras]
     output = subprocess.check_output(
         [
             "target/release/examples/marks_weapons",
@@ -113,6 +118,7 @@ def score_lines(lines, n, seed, sources):
             w.m.RUNES,
             str(n),
             str(seed),
+            *flags,
             *(["--sources"] if sources else []),
         ],
         input="\n".join(lines) + "\n",
@@ -130,8 +136,19 @@ def score_lines(lines, n, seed, sources):
                 mastery_uptime,
                 *parts,
             ) = map(float, line.split())
+            info = {}
+            if extras:
+                blade, heart, time, stack, *parts = parts
+                info["guillotine_count"] = blade
+                if len(extras) > 1:
+                    info.update(
+                        devour_morsel_count=heart,
+                        voracious_heart_of_ulatek_uptime=time,
+                        devoured_strength_uptime=stack,
+                    )
             records.append(
                 dict(
+                    **info,
                     grants=grants,
                     mastery_grants=mastery_grants,
                     mastery_uptime=mastery_uptime,
@@ -139,7 +156,7 @@ def score_lines(lines, n, seed, sources):
                     lining_uptime=lining_uptime,
                     uptime=uptime,
                     dps=sum(parts),
-                    sources=dict(zip(w.NAMES, parts, strict=True)),
+                    sources=dict(zip(w.NAMES + extras, parts, strict=True)),
                 )
             )
         else:
@@ -234,19 +251,19 @@ def compare(actual, reference, pieces=0, neck=False):
     return compare_controls(actual, reference, w.SEED + w.control_offset(pieces, neck))
 
 
-def compare_controls(actual, reference, seed):
+def compare_controls(actual, reference, seed, names=w.NAMES, trials=w.N):
     errors = []
     gains = []
     for i, (a, b, ident) in enumerate(zip(actual, reference, w.BOWS, strict=True)):
         if (b["id"], b["n"], b["seed"]) != (
             ident,
-            w.N,
+            trials,
             seed + i,
         ):
             raise ValueError("Wrong control")
         for row in (a, b):
             if (
-                set(row["sources"]) != set(w.NAMES)
+                set(row["sources"]) != set(names)
                 or not all(0 < x < float("inf") for x in row["sources"].values())
                 or not isclose(sum(row["sources"].values()), row["dps"], abs_tol=1e-6)
                 or not 0 <= row["uptime"] <= 100
@@ -258,7 +275,7 @@ def compare_controls(actual, reference, seed):
             or abs(a["grants"] - b["grants"]) > 0.1
             or any(
                 abs(a["sources"][name] - b["sources"][name]) > 0.0015 * b["dps"]
-                for name in w.NAMES
+                for name in names
             )
         ):
             raise ValueError(("Effect or damage source changed", ident))

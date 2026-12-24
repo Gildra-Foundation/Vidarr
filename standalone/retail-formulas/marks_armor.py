@@ -163,9 +163,11 @@ def rust(cache, keys, n, seed, sources=False):
     return score_gear(cache, [(i, 0) for i in keys], n, seed, sources)
 
 
-def score_gear(cache, variants, n, seed, sources=False):
+def score_gear(cache, variants, n, seed, sources=False, extras=None, names=()):
     lines = []
     tier, colors, linings = effects(cache)
+    if extras:
+        cache = dict(cache, rest={**cache["rest"], **extras})
     for k, enchant in variants:
         index, pair = GRID[k]
         b = cache["bows"][index]
@@ -182,7 +184,7 @@ def score_gear(cache, variants, n, seed, sources=False):
             *tier,
         ]
         lines.append(" ".join(map(str, values)))
-    return z.score_lines(lines, n, seed, sources)
+    return z.score_lines(lines, n, seed, sources, names)
 
 
 def effects(cache):
@@ -230,8 +232,8 @@ def effects(cache):
     return tier, len(gems - {240967}), 2
 
 
-def compare(actual, reference, seed=SEED):
-    result = z.compare_controls(actual, reference, seed)
+def compare(actual, reference, seed=SEED, names=w.NAMES, trials=w.N):
+    result = z.compare_controls(actual, reference, seed, names, trials)
     for a, b in zip(actual, reference, strict=True):
         if (
             not all(
@@ -241,7 +243,14 @@ def compare(actual, reference, seed=SEED):
             or abs(a["lining_uptime"] - b["lining_uptime"]) > 0.5
             or abs(a["lining_grants"] - b["lining_grants"]) > 0.1
         ):
-            raise ValueError("Changed Arcanoweave proc")
+            raise ValueError(
+                (
+                    "Changed Arcanoweave proc",
+                    b["id"],
+                    a["lining_uptime"] - b["lining_uptime"],
+                    a["lining_grants"] - b["lining_grants"],
+                )
+            )
     return result
 
 

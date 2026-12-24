@@ -4,11 +4,22 @@ mod damage;
 use damage::Sources;
 use retail_combat::{Encounter, Phase};
 use retail_formulas::{
-    marks::{batch, ArmorEffects, Plan, Race, Sentinel},
+    marks::{batch, Accessories, ArmorEffects, Plan, Race, Sentinel},
     mid2::VenomSources,
     ratings::Ratings,
 };
 use std::io::{self, BufRead};
+#[derive(Default)]
+struct Breakdown(Sources, [f64; 2]);
+impl retail_combat::Sink for Breakdown {
+    fn record(&mut self, now: u64, event: retail_combat::Event) {
+        match event.spell {
+            1306604 => self.1[0] += event.amount,
+            1305374 => self.1[1] += event.amount,
+            _ => self.0.record(now, event),
+        }
+    }
+}
 
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
@@ -25,6 +36,15 @@ fn main() -> Result<(), String> {
         .next()
         .and_then(|x| x.parse::<u64>().ok())
         .ok_or("missing seed")?;
+    let mut args = args.peekable();
+    let (accessories, extra) = match args.peek().map(String::as_str) {
+        Some("--guillotine") => (Accessories::Guillotine, 1),
+        Some("--both") => (Accessories::Both, 2),
+        _ => (Accessories::None, 0),
+    };
+    if extra > 0 {
+        args.next();
+    }
     let diagnostics = match args.next().as_deref() {
         None => false,
         Some("--sources") => true,
@@ -55,6 +75,7 @@ fn main() -> Result<(), String> {
         };
         let ratings = Ratings::secondary([c, h, m, v].map(f64::from));
         let armor = ArmorEffects {
+            accessories,
             full_mail: match mail {
                 0 => false,
                 1 => true,
@@ -66,7 +87,12 @@ fn main() -> Result<(), String> {
             linings_331: linings.try_into().map_err(|_| "invalid lining count")?,
         };
         let plan = match (sources, necklace) {
-            (0, 0) if mail == 0 && enchant == 0 && [ring1, ring2, colors, linings] == [0; 4] => {
+            (0, 0)
+                if extra == 0
+                    && mail == 0
+                    && enchant == 0
+                    && [ring1, ring2, colors, linings] == [0; 4] =>
+            {
                 Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf)
             }
             (0..=2, 0..=1) => Plan::equipped_bow(
@@ -92,7 +118,8 @@ fn main() -> Result<(), String> {
     let workers = 4.try_into().unwrap();
     if diagnostics {
         let rows = retail_combat::batch::evaluate(&plans, workers, |plan| {
-            let mut out = Sources::default();
+            let mut out = Breakdown::default();
+            let mut trinkets = [0u64; 4];
             let (mut applications, mut uptime) = (0u64, 0u64);
             let (mut grants, mut duration) = (0u64, 0u64);
             let (mut triggers, mut active) = (0u64, 0u64);
@@ -110,6 +137,14 @@ fn main() -> Result<(), String> {
                 let (h, u) = actor.mastery_counts(120000);
                 triggers += u64::from(h);
                 active += u;
+                let (blade, heart, time, stack) = actor.accessory_counts(120000);
+                for (sum, value) in
+                    trinkets
+                        .iter_mut()
+                        .zip([u64::from(blade), u64::from(heart), time, stack])
+                {
+                    *sum += value;
+                }
             }
             Ok::<_, String>((
                 applications,
@@ -118,14 +153,20 @@ fn main() -> Result<(), String> {
                 duration,
                 triggers,
                 active,
+                trinkets,
                 out,
             ))
         })?;
-        for (a, t, g, d, h, u, out) in rows {
+        for (a, t, g, d, h, u, trinkets, out) in rows {
             print!("{} {}", a as f64 / n as f64, t as f64 / (1200. * n as f64));
             print!(" {} {}", g as f64 / n as f64, d as f64 / (1200. * n as f64));
             print!(" {} {}", h as f64 / n as f64, u as f64 / (1200. * n as f64));
-            for x in out.0 {
+            if extra > 0 {
+                for (i, v) in trinkets.iter().enumerate() {
+                    print!(" {}", *v as f64 / n as f64 / if i < 2 { 1. } else { 1200. });
+                }
+            }
+            for x in out.0 .0.iter().chain(&out.1[..extra]) {
                 print!(" {}", x / (120. * n as f64))
             }
             println!();
