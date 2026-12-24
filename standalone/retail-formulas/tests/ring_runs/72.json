@@ -864,8 +864,8 @@
       "deltaPercent": 0,
       "confidence": 95,
       "uncertainty": {
-        "marginDps": 5535,
-        "marginPercent": 1.9940776599759322,
+        "marginDps": 2810,
+        "marginPercent": 1.0122868470872546,
         "significant": false
       }
     }

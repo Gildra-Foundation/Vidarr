@@ -46,6 +46,22 @@ class Rings(unittest.TestCase):
         check_screen(market, row["catalog"], bare, row["assembly"])
         if "regional" in row:
             check_upgrades(row["regional"], row["catalog"], screen)
+        # The worker transmits mean_std_dev directly. Rust applies 1.96 once.
+        comparison = row["assembly"]["comparison"]
+        base = bare[0]["sample"]
+        leader = next(
+            r["sample"]
+            for r in bare
+            if r["sample"]["dps"] == comparison["candidateDps"]
+        )
+        margin = 1.96 * hypot(base["se"], leader["se"])
+        self.assertAlmostEqual(
+            comparison["uncertainty"]["marginPercent"], 100 * margin / base["dps"]
+        )
+        self.assertEqual(
+            comparison["uncertainty"]["significant"],
+            abs(comparison["deltaDps"]) > margin,
+        )
         for i, entry in enumerate(screen):
             score = entry["sample"]
             self.assertEqual((score["n"], score["seed"]), (n, seed + i))

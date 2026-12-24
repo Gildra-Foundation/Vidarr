@@ -917,9 +917,9 @@
       "deltaPercent": 2.1408550024573563,
       "confidence": 95,
       "uncertainty": {
-        "marginDps": 4158,
-        "marginPercent": 2.6226174757161957,
-        "significant": false
+        "marginDps": 2111,
+        "marginPercent": 1.3313629799356588,
+        "significant": true
       }
     }
   },

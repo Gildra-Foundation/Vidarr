@@ -127,11 +127,10 @@ def run(binary, path, spec, market, n, seed, *, limits=None, regional=None):
                         gear[key] += ",enchant_id=" + str(slot["enchantId"])
             row = measure(binary, path, spec, gear, n, seed + len(screens))
             screens.append(dict(receipt=receipt, gear=gear, sample=row))
-            sample = Sample.from_simc(n, row["dps"], row["se"])
             send(
                 dict(
-                    dps=sample.dps,
-                    dpsError=1.96 * sample.se,
+                    dps=row["dps"],
+                    dpsError=row["se"],
                     confidence=95,
                     iterations=n,
                     engine="SimulationCraft " + MANIFEST["revision"],
