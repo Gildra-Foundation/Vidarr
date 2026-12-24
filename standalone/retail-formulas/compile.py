@@ -148,7 +148,7 @@ def timing(meta):
             r"(\d+) \(([0-9.]+) seconds cooldown\)", text
         ).groups()
         charges = f"Some(Charges{{count:{count},recharge_ms:{ms(cooldown)}}})"
-    return f'Timing{{duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},internal_ms:{field("Internal Cooldown")},category_ms:{field("Category Cooldown")},charges:{charges}}}'
+    return f'Timing{{cast_ms:{field("Cast Time")},duration:{field("Duration")},gcd_ms:{field("GCD")},cooldown_ms:{field("Cooldown")},internal_ms:{field("Internal Cooldown")},category_ms:{field("Category Cooldown")},charges:{charges}}}'
 
 
 def proc_rate(meta):

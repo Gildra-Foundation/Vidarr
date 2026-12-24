@@ -54,6 +54,7 @@ pub struct Charges {
 /// Unmodified Live timings. Missing, zero and infinite are distinct.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Timing {
+    pub cast_ms: Option<u64>,
     pub duration: Option<Lifetime>,
     pub cooldown_ms: Option<u64>,
     pub category_ms: Option<u64>,

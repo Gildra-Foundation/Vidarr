@@ -297,3 +297,17 @@ fn missile_velocity_preserves_units() {
     assert_eq!(spell(107570).unwrap().yards_per_second, Some(30.));
     assert_eq!(spell(227847).unwrap().yards_per_second, None);
 }
+
+#[test]
+fn cast_times_are_independent_of_global_cooldowns() {
+    assert_eq!(
+        SPELLS.iter().filter(|s| s.timing.cast_ms.is_some()).count(),
+        171
+    );
+    let steady = spell(56641).unwrap().timing;
+    assert_eq!(steady.cast_ms, Some(1700));
+    assert_eq!(steady.gcd_ms, Some(1500));
+    let instant = spell(185358).unwrap().timing;
+    assert_eq!(instant.cast_ms, None);
+    assert_eq!(instant.gcd_ms, Some(1500));
+}
