@@ -9,6 +9,7 @@ use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
 use trueshot::Trueshot;
 
 struct Rapid {
+    focus_fire: Option<(Ms, f64)>,
     tick: Shot,
     interval: Ms,
     count: u32,
@@ -32,6 +33,7 @@ pub struct Sentinel {
     calling: bool,
     focused: bool,
     surging: bool,
+    fire: bool,
     passives: passives::Passives,
 }
 
@@ -59,6 +61,10 @@ impl Sentinel {
         let calling = entries.contains(&(128379, 1));
         let focused = entries.contains(&(128716, 1));
         let surging = entries.contains(&(128717, 1));
+        let fire = entries.contains(&(128401, 1));
+        if fire && !surging {
+            return Err(Error::Unsupported);
+        }
         if (focused || surging) && !calling {
             return Err(Error::Unsupported);
         }
@@ -95,7 +101,8 @@ impl Sentinel {
                         | 128388
                         | 128379
                         | 128716
-                        | 128717,
+                        | 128717
+                        | 128401,
                     1
                 )
             )
@@ -124,6 +131,7 @@ impl Sentinel {
             calling,
             focused,
             surging,
+            fire,
             passives,
         })
     }
@@ -287,6 +295,10 @@ impl Plan {
             None
         };
         let mut cost = cost;
+        let duration = |id| match get(id)?.timing.duration {
+            Some(Lifetime::Finite(t)) => Ok(t),
+            _ => Err(Error::Unavailable),
+        };
         let aimed = if let Some(build) = build {
             let aimed = get(AIMED)?;
             let Cost::Fixed {
@@ -298,10 +310,6 @@ impl Plan {
                 return Err(Error::Unavailable);
             };
             let charges = aimed.timing.charges.ok_or(Error::Unavailable)?;
-            let duration = |id| match get(id)?.timing.duration {
-                Some(Lifetime::Finite(t)) => Ok(t),
-                _ => Err(Error::Unavailable),
-            };
             let crit = 0.10 + bonus.crit;
             let extra = if build.critical {
                 value(1277572, 1, Op::Flat)? / 100.
@@ -377,6 +385,11 @@ impl Plan {
                 (1., 0)
             };
             Some(Rapid {
+                focus_fire: if build.fire {
+                    Some((duration(1277549)?, value(1277549, 1, Op::Multiplier)?))
+                } else {
+                    None
+                },
                 tick: Shot {
                     spell: tick.id,
                     rolls_mark: false,
@@ -460,6 +473,7 @@ impl Plan {
             first_auto: true,
             rapid_ready: 0,
             rapid_react: 0,
+            fire_until: 0,
             ts_end: None,
             ts_ready: 0,
             aimed_rate: 1.,
@@ -495,6 +509,7 @@ pub struct Marks<'a> {
     first_auto: bool,
     rapid_ready: Ms,
     rapid_react: Ms,
+    fire_until: Ms,
     ts_end: Option<Ms>,
     ts_ready: Ms,
     aimed_rate: f64,
@@ -565,6 +580,10 @@ impl<'a> Marks<'a> {
         if a.surging > 0.
             && Self::proc_roll(&mut self.surge_replay, &mut self.surge_rng, a.surging)?
         {
+            // Surging Shots grants Focus Fire even when Rapid Fire is ready.
+            if let Some((duration, _)) = self.plan.rapid.as_ref().and_then(|r| r.focus_fire) {
+                self.fire_until = now.checked_add(duration).ok_or(Error::Duration)?;
+            }
             // reset(true) requires reaction only if Rapid Fire was on cooldown.
             // Unlike the cooldown this gate cannot be queued or hasted.
             if self.rapid_ready > now {
@@ -766,9 +785,13 @@ impl Actor for Marks<'_> {
                     self.ready = after(duration.max(r.tick.gcd) + lag)?;
                 }
             }
-            let tick = self.snapshot(r.tick);
+            let mut tick = self.snapshot(r.tick);
             if let Some(channel) = &mut self.channel {
                 if channel.consume(now)? {
+                    // Snapshot before the last tick expires the buff. Missiles keep it.
+                    if now < self.fire_until {
+                        tick.amount *= r.focus_fire.ok_or(Error::Unavailable)?.1;
+                    }
                     self.focus = (self.focus + r.gain).min(100.);
                     self.pending.schedule(after(r.tick.travel)?, tick)?;
                     self.pool
@@ -776,6 +799,7 @@ impl Actor for Marks<'_> {
                         .ok_or(Error::Unavailable)?
                         .reduce((r.reduction as f64 * self.aimed_rate) as Ms)?;
                     if channel.next_tick().is_none() {
+                        self.fire_until = 0;
                         self.channel = None;
                         if p.unload_factor.is_some() {
                             self.second_unload = Some(after(10)?);

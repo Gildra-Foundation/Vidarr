@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("fire_trace.txt").lines())
         .chain(include_str!("resets_trace.txt").lines())
         .chain(include_str!("rapid_trace.txt").lines())
         .chain(include_str!("calling_trace.txt").lines())
@@ -232,7 +233,8 @@ fn sentinel_trace() {
         .chain(include_str!("unload_trace.txt").lines())
     {
         let mut fields = line.split_whitespace();
-        let build = retail_formulas::marks::Sentinel::decode(fields.next().unwrap()).unwrap();
+        let code = fields.next().unwrap();
+        let build = retail_formulas::marks::Sentinel::decode(code).unwrap();
         let haste = fields.next().unwrap().parse().unwrap();
         let yards = fields.next().unwrap().parse().unwrap();
         let seconds: Ms = fields.next().unwrap().parse().unwrap();
@@ -274,6 +276,51 @@ fn sentinel_trace() {
             .unwrap()
             .run(&mut trace, &mut hits)
             .unwrap();
+        if fields.peek().is_some_and(|s| s.starts_with('m')) {
+            let base = match code {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8ADMA" => {
+                    "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB"
+                }
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB" => {
+                    "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA"
+                }
+                _ => panic!("Missing baseline"),
+            };
+            let baseline = Plan::sentinel_bow(
+                135,
+                608,
+                Ratings::secondary([137., haste, 0., 0.]),
+                yards,
+                retail_formulas::marks::Sentinel::decode(base).unwrap(),
+            )
+            .unwrap();
+            let mut plain = Hits::default();
+            Encounter::new(vec![phase(seconds * 1000)])
+                .unwrap()
+                .run(
+                    &mut baseline
+                        .start(7)
+                        .replay_lock(&outcomes)
+                        .replay_surging(&resets),
+                    &mut plain,
+                )
+                .unwrap();
+            let mut multipliers = fields.next().unwrap()[1..].bytes();
+            assert_eq!(hits.0.len(), plain.0.len());
+            for (&(time, spell, amount), (t, id, normal)) in hits.0.iter().zip(plain.0) {
+                assert_eq!((time, spell), (t, id));
+                let factor = if spell == 257045 && multipliers.next().unwrap() == b'1' {
+                    1.2
+                } else {
+                    1.
+                };
+                assert!(
+                    (amount - normal * factor).abs() < 1e-8,
+                    "{time} {spell} {amount} {normal} {factor}"
+                );
+            }
+            assert_eq!(multipliers.next(), None);
+        }
         let mut activations = vec![];
         let mut balances = vec![];
         let mut impacts = vec![];
@@ -306,7 +353,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 60);
+    assert_eq!(cases, 72);
 }
 
 #[test]
@@ -319,6 +366,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("fire.csv").lines().skip(1))
         .chain(include_str!("resets.csv").lines().skip(1))
         .chain(include_str!("passives.csv").lines().skip(1))
         .chain(include_str!("calling.csv").lines().skip(1))
@@ -340,6 +388,10 @@ fn rapid_fire_default_latency() {
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
             "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
             "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "fire" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8ADMA",
+            "fire_aim" => {
+                "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB"
+            }
             "resets" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA",
             "passives" => {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsADAAAAAAAA8ADMA"
@@ -369,7 +421,13 @@ fn rapid_fire_default_latency() {
         let mut hits = Hits::default();
         let mut counts = [0.; 5];
         let mut ticks = retail_combat::trials::Accumulator::default();
-        let result = estimate(5000, |trial| {
+        let n = if matches!(build, "fire" | "fire_aim") {
+            20000
+        } else {
+            5000
+        };
+        assert_eq!(v[8], n as f64);
+        let result = estimate(n, |trial| {
             hits.0.clear();
             fight.run(
                 &mut plan.start(7).with_channel_lag(80500000, trial),
@@ -396,17 +454,16 @@ fn rapid_fire_default_latency() {
         let delta: Vec<_> = counts
             .iter()
             .zip(&v[9..14])
-            .map(|(x, y)| x / 5000. - y)
+            .map(|(x, y)| x / n as f64 - y)
             .collect();
         println!(
             "{} {:.4} {:.4} {:.4}% deltas {:.4?}",
             v[7], result.mean, v[14], error, delta
         );
         // A reset adds up to seven correlated ticks. SimC exports only
-        // their mean. Under equal distributions, two independent 5000-fight
+        // their mean. Under equal distributions, two independent equal-size
         // samples have a difference SE of sqrt(2) times the model SE.
-        let tick_limit = if matches!(build, "surging" | "resets") {
-            assert_eq!(v[8], 5000.);
+        let tick_limit = if matches!(build, "surging" | "resets" | "fire" | "fire_aim") {
             4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
         } else {
             0.10
@@ -417,7 +474,7 @@ fn rapid_fire_default_latency() {
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 108);
+    assert_eq!(cases, 120);
     assert!(good);
 }
 
@@ -455,7 +512,13 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA",
     )
     .unwrap();
+    let fire = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB",
+    )
+    .unwrap();
     let inputs = [
+        (fire, 40., 930., 420),
+        (fire, 40., 930., 260),
         (resets, 40., 930., 420),
         (resets, 40., 930., 260),
         (passives, 40., 930., 420),
