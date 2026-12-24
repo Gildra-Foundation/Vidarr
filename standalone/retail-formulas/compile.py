@@ -211,6 +211,17 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    lining = json.loads((ROOT / "arcanoweave.json").read_text())
+    if (
+        lining["revision"] != manifest["revision"]
+        or (lining["driver"], lining["proc"], lining["buff"])
+        != (1283697, 1229511, 1229746)
+        or any(lining[k] <= 0 for k in ("rate", "duration_ms", "primary"))
+    ):
+        raise ValueError(lining)
+    line(
+        f'pub const ARCANOWEAVE:(u32,u32,f64,u64,f64)=({lining["item"]},{lining["ilevel"]},{lining["rate"]},{lining["duration_ms"]},{float(lining["primary"])});'
+    )
     glove = json.loads((ROOT / "voidclaw.json").read_text())
     if (
         glove["revision"] != manifest["revision"]

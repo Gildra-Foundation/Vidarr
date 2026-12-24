@@ -142,19 +142,49 @@ def fetch(sim, dbc):
     return raw
 
 
+def item_spell(sim, key, level):
+    text = subprocess.check_output(
+        [sim, f"spell_query=spell.id={key}@{level}"], text=True
+    )
+    if REVISION not in text or BUILD not in text or f"(id={key})" not in text:
+        raise ValueError("Unexpected SimC build or spell")
+    return text
+
+
+def arcanoweave(sim):
+    # unique_gear_midnight.cpp uses effect 1 times effect 2 for the wearer.
+    driver, proc, buff = (
+        item_spell(sim, key, 285) for key in (1283697, 1229511, 1229746)
+    )
+    value = re.search(r"Scaled Value: ([\d.]+) .*Trigger Spell: 1229511", driver)
+    fraction = re.search(r"#2 .*?Base Value: (\d+)", driver, re.S)
+    rate = re.search(r"Real PPM\s+: ([\d.]+)$", proc, re.M)
+    duration = re.search(r"Duration\s+: (\d+) seconds", buff)
+    if not (
+        value
+        and fraction
+        and rate
+        and duration
+        and "Stat: StrAgiInt" in buff
+        and "Periodic" in proc
+    ):
+        raise ValueError("Arcanoweave effect changed")
+    return dict(
+        revision=REVISION,
+        item=237834,
+        ilevel=285,
+        driver=1283697,
+        proc=1229511,
+        buff=1229746,
+        rate=float(rate[1]),
+        duration_ms=1000 * int(duration[1]),
+        primary=int(float(value[1]) * int(fraction[1]) / 100),
+    )
+
+
 def voidclaw(sim):
-    """Query the casting item's level, not the character's level."""
-
-    def query_spell(key):
-        text = subprocess.check_output(
-            [sim, f"spell_query=spell.id={key}@289"], text=True
-        )
-        if REVISION not in text or BUILD not in text or f"(id={key})" not in text:
-            raise ValueError("Unexpected SimC build or spell")
-        return text
-
-    driver = query_spell(253793)
-    hit = query_spell(253797)
+    driver = item_spell(sim, 253793, 289)
+    hit = item_spell(sim, 253797, 289)
     if (
         not all(
             s in driver

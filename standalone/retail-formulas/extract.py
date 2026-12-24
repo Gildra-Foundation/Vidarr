@@ -17,6 +17,7 @@ from source import (
     module_links,
     table,
     tier_sets,
+    arcanoweave,
     voidclaw,
 )
 
@@ -241,3 +242,6 @@ if __name__ == "__main__":
     write(generate(dbc, fetch(sim, dbc)), Path("data"))
     write_ratings(dbc, Path("data"))
     Path("data/voidclaw.json").write_text(json.dumps(voidclaw(sim), indent=2) + "\n")
+    Path("data/arcanoweave.json").write_text(
+        json.dumps(arcanoweave(sim), indent=2) + "\n"
+    )
