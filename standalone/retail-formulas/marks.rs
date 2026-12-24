@@ -5,7 +5,11 @@ mod mark;
 mod passives;
 mod trueshot;
 use crate::Lifetime;
-use retail_combat::{charges::Pool, periodic::PulseTrain, trials::Stream};
+use retail_combat::{
+    charges::Pool,
+    periodic::PulseTrain,
+    trials::{ProcStream, Stream},
+};
 use trueshot::Trueshot;
 
 struct Rapid {
@@ -481,10 +485,8 @@ impl Plan {
             channel: None,
             lag: None,
             lock_until: 0,
-            lock_rng: Stream::new(0, 0),
-            lock_replay: None,
-            surge_rng: Stream::new(0, 0),
-            surge_replay: None,
+            lock_proc: ProcStream::new(0, 0),
+            surge_proc: ProcStream::new(0, 0),
         }
     }
 }
@@ -517,21 +519,19 @@ pub struct Marks<'a> {
     channel: Option<PulseTrain>,
     lag: Option<Stream>,
     lock_until: Ms,
-    surge_rng: Stream,
-    surge_replay: Option<&'a [bool]>,
-    lock_rng: Stream,
-    lock_replay: Option<&'a [bool]>,
+    surge_proc: ProcStream<'a>,
+    lock_proc: ProcStream<'a>,
 }
 
 impl<'a> Marks<'a> {
     /// Diagnostic replay only. Supply one outcome per Aimed Shot release.
     pub fn replay_surging(mut self, outcomes: &'a [bool]) -> Self {
-        self.surge_replay = Some(outcomes);
+        self.surge_proc.replay(outcomes);
         self
     }
     /// Diagnostic replay only. Supply one outcome per auto impact.
     pub fn replay_lock(mut self, outcomes: &'a [bool]) -> Self {
-        self.lock_replay = Some(outcomes);
+        self.lock_proc.replay(outcomes);
         self
     }
 
@@ -542,8 +542,8 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
-        self.surge_rng = Stream::new(seed ^ 391559, trial);
-        self.lock_rng = Stream::new(seed ^ 194595, trial);
+        self.surge_proc.rng = Stream::new(seed ^ 391559, trial);
+        self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
     }
@@ -560,26 +560,11 @@ impl<'a> Marks<'a> {
         self.precise_until = 0;
         Ok(())
     }
-    fn proc_roll(
-        replay: &mut Option<&[bool]>,
-        rng: &mut Stream,
-        chance: f64,
-    ) -> Result<bool, Error> {
-        if let Some(rolls) = *replay {
-            let (roll, rest) = rolls.split_first().ok_or(Error::Unavailable)?;
-            *replay = Some(rest);
-            Ok(*roll)
-        } else {
-            Ok(rng.roll(chance))
-        }
-    }
     fn aimed_shot(&mut self, now: Ms, instant: bool) -> Result<Shot, Error> {
         let a = self.plan.aimed.as_ref().ok_or(Error::Unavailable)?;
         self.pool.as_mut().ok_or(Error::Unavailable)?.spend()?;
         self.charge_guard = 1;
-        if a.surging > 0.
-            && Self::proc_roll(&mut self.surge_replay, &mut self.surge_rng, a.surging)?
-        {
+        if a.surging > 0. && self.surge_proc.roll(a.surging)? {
             // Surging Shots grants Focus Fire even when Rapid Fire is ready.
             if let Some((duration, _)) = self.plan.rapid.as_ref().and_then(|r| r.focus_fire) {
                 self.fire_until = now.checked_add(duration).ok_or(Error::Duration)?;
@@ -588,8 +573,8 @@ impl<'a> Marks<'a> {
             // Unlike the cooldown this gate cannot be queued or hasted.
             if self.rapid_ready > now {
                 let reaction = 100
-                    + self.surge_rng.delay(250, 50, 0, Ms::MAX)
-                    + self.surge_rng.exponential(150);
+                    + self.surge_proc.rng.delay(250, 50, 0, Ms::MAX)
+                    + self.surge_proc.rng.exponential(150);
                 self.rapid_react = now.checked_add(reaction.min(1400)).ok_or(Error::Duration)?;
                 self.rapid_ready = now;
             }
@@ -679,7 +664,7 @@ impl Actor for Marks<'_> {
                     AIMED => self.mark.impact(),
                     75 => {
                         if let Some((chance, duration)) = a.lock {
-                            if Self::proc_roll(&mut self.lock_replay, &mut self.lock_rng, chance)? {
+                            if self.lock_proc.roll(chance)? {
                                 if self.lock_until <= now {
                                     self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
                                 }

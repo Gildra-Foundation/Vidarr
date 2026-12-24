@@ -135,3 +135,43 @@ fn exponential_waits_have_expected_tail() {
         .count();
     assert!((tail as f64 / 100_000. - (-2_f64).exp()).abs() < 0.005);
 }
+
+/// Random stream for one proc source. A trace can replace just the binary
+/// outcomes while still sampling secondary effects (e.g. reaction time).
+pub struct ProcStream<'a> {
+    pub rng: Stream,
+    replay: Option<&'a [bool]>,
+}
+
+impl<'a> ProcStream<'a> {
+    pub fn new(seed: u64, trial: u64) -> Self {
+        Self {
+            rng: Stream::new(seed, trial),
+            replay: None,
+        }
+    }
+
+    pub fn replay(&mut self, rolls: &'a [bool]) {
+        self.replay = Some(rolls);
+    }
+
+    pub fn roll(&mut self, chance: f64) -> Result<bool, crate::Error> {
+        if let Some(rolls) = self.replay {
+            let (roll, rest) = rolls.split_first().ok_or(crate::Error::Unavailable)?;
+            self.replay = Some(rest);
+            Ok(*roll)
+        } else {
+            Ok(self.rng.roll(chance))
+        }
+    }
+}
+
+#[test]
+fn replay_does_not_consume_random_numbers_or_fall_back_on_exhaustion() {
+    let mut source = ProcStream::new(1, 2);
+    source.replay(&[true, false]);
+    assert!(source.roll(0.).unwrap());
+    assert!(!source.roll(1.).unwrap());
+    assert!(matches!(source.roll(0.5), Err(crate::Error::Unavailable)));
+    assert_eq!(source.rng.uniform(), Stream::new(1, 2).uniform());
+}
