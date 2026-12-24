@@ -30,6 +30,8 @@ pub struct Sentinel {
     trueshot: bool,
     tensile: bool,
     calling: bool,
+    focused: bool,
+    surging: bool,
     passives: passives::Passives,
 }
 
@@ -55,6 +57,11 @@ impl Sentinel {
         let trueshot = entries.contains(&(128367, 1));
         let tensile = entries.contains(&(128388, 1));
         let calling = entries.contains(&(128379, 1));
+        let focused = entries.contains(&(128716, 1));
+        let surging = entries.contains(&(128717, 1));
+        if (focused || surging) && !calling {
+            return Err(Error::Unsupported);
+        }
         let passives = passives::Passives::take(&mut entries);
         if calling && !tensile {
             return Err(Error::Unsupported);
@@ -78,7 +85,17 @@ impl Sentinel {
             !matches!(
                 e,
                 (
-                    128375 | 128383 | 137058 | 137375 | 128609 | 132193 | 128367 | 128388 | 128379,
+                    128375
+                        | 128383
+                        | 137058
+                        | 137375
+                        | 128609
+                        | 132193
+                        | 128367
+                        | 128388
+                        | 128379
+                        | 128716
+                        | 128717,
                     1
                 )
             )
@@ -105,6 +122,8 @@ impl Sentinel {
             trueshot,
             tensile,
             calling,
+            focused,
+            surging,
             passives,
         })
     }
@@ -121,6 +140,8 @@ struct Aimed {
     charges: Pool,
     reduction: Ms,
     precise_duration: Ms,
+    focused: Ms,
+    surging: f64,
     mark_duration: Ms,
     mark_chance: f64,
     mark_bonus: f64,
@@ -311,6 +332,16 @@ impl Plan {
                 preparation: [normal, boosted],
                 charges: Pool::new(charges.count, (charges.recharge_ms as f64 / haste) as Ms)?,
                 reduction: (value(STEADY, 2, Op::Seconds)? * 1000.).round() as Ms,
+                focused: if build.focused {
+                    (value(378767, 1, Op::Seconds)? * 1000.).round() as Ms
+                } else {
+                    0
+                },
+                surging: if build.surging {
+                    value(391559, 3, Op::Fraction)?
+                } else {
+                    0.
+                },
                 precise_duration: duration(260242)?,
                 lock: if build.lock {
                     Some((value(194595, 1, Op::Fraction)?, duration(194594)?))
@@ -353,7 +384,12 @@ impl Plan {
                         * factor
                         * multiplier
                         * 0.70
-                        * modifiers.rapid,
+                        * modifiers.rapid
+                        * if build.surging {
+                            value(391559, 1, Op::Multiplier)?
+                        } else {
+                            1.
+                        },
                     travel: (yards * 1000. / tick.yards_per_second.ok_or(Error::Unavailable)?)
                         as Ms,
                     gcd: ((channel.timing.gcd_ms.ok_or(Error::Unavailable)? as f64 / haste) as Ms)
@@ -423,6 +459,7 @@ impl Plan {
             last_balance: 100.,
             first_auto: true,
             rapid_ready: 0,
+            rapid_react: 0,
             ts_end: None,
             ts_ready: 0,
             aimed_rate: 1.,
@@ -432,6 +469,8 @@ impl Plan {
             lock_until: 0,
             lock_rng: Stream::new(0, 0),
             lock_replay: None,
+            surge_rng: Stream::new(0, 0),
+            surge_replay: None,
         }
     }
 }
@@ -455,6 +494,7 @@ pub struct Marks<'a> {
     last_balance: f64,
     first_auto: bool,
     rapid_ready: Ms,
+    rapid_react: Ms,
     ts_end: Option<Ms>,
     ts_ready: Ms,
     aimed_rate: f64,
@@ -462,11 +502,18 @@ pub struct Marks<'a> {
     channel: Option<PulseTrain>,
     lag: Option<Stream>,
     lock_until: Ms,
+    surge_rng: Stream,
+    surge_replay: Option<&'a [bool]>,
     lock_rng: Stream,
     lock_replay: Option<&'a [bool]>,
 }
 
 impl<'a> Marks<'a> {
+    /// Diagnostic replay only. Supply one outcome per Aimed Shot release.
+    pub fn replay_surging(mut self, outcomes: &'a [bool]) -> Self {
+        self.surge_replay = Some(outcomes);
+        self
+    }
     /// Diagnostic replay only. Supply one outcome per auto impact.
     pub fn replay_lock(mut self, outcomes: &'a [bool]) -> Self {
         self.lock_replay = Some(outcomes);
@@ -480,14 +527,54 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.surge_rng = Stream::new(seed ^ 391559, trial);
         self.lock_rng = Stream::new(seed ^ 194595, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
+    }
+    fn consume_precise(&mut self, now: Ms) -> Result<(), Error> {
+        if now < self.precise_until {
+            let reduction = self.plan.aimed.as_ref().ok_or(Error::Unavailable)?.focused;
+            if reduction > 0 {
+                self.pool
+                    .as_mut()
+                    .ok_or(Error::Unavailable)?
+                    .reduce((reduction as f64 * self.aimed_rate) as Ms)?;
+            }
+        }
+        self.precise_until = 0;
+        Ok(())
+    }
+    fn proc_roll(
+        replay: &mut Option<&[bool]>,
+        rng: &mut Stream,
+        chance: f64,
+    ) -> Result<bool, Error> {
+        if let Some(rolls) = *replay {
+            let (roll, rest) = rolls.split_first().ok_or(Error::Unavailable)?;
+            *replay = Some(rest);
+            Ok(*roll)
+        } else {
+            Ok(rng.roll(chance))
+        }
     }
     fn aimed_shot(&mut self, now: Ms, instant: bool) -> Result<Shot, Error> {
         let a = self.plan.aimed.as_ref().ok_or(Error::Unavailable)?;
         self.pool.as_mut().ok_or(Error::Unavailable)?.spend()?;
         self.charge_guard = 1;
+        if a.surging > 0.
+            && Self::proc_roll(&mut self.surge_replay, &mut self.surge_rng, a.surging)?
+        {
+            // reset(true) requires reaction only if Rapid Fire was on cooldown.
+            // Unlike the cooldown this gate cannot be queued or hasted.
+            if self.rapid_ready > now {
+                let reaction = 100
+                    + self.surge_rng.delay(250, 50, 0, Ms::MAX)
+                    + self.surge_rng.exponential(150);
+                self.rapid_react = now.checked_add(reaction.min(1400)).ok_or(Error::Duration)?;
+                self.rapid_ready = now;
+            }
+        }
         if instant {
             self.lock_until = 0;
         } else {
@@ -513,7 +600,7 @@ impl<'a> Marks<'a> {
             self.plan.plain
         };
         shot = self.snapshot(shot);
-        self.precise_until = 0;
+        self.consume_precise(now)?;
         shot.rolls_mark = second && enhanced;
         shot.amount *= self.plan.unload_factor.ok_or(Error::Unavailable)?;
         self.pending
@@ -573,14 +660,7 @@ impl Actor for Marks<'_> {
                     AIMED => self.mark.impact(),
                     75 => {
                         if let Some((chance, duration)) = a.lock {
-                            let triggered = if let Some(rolls) = self.lock_replay {
-                                let (roll, rest) = rolls.split_first().ok_or(Error::Unavailable)?;
-                                self.lock_replay = Some(rest);
-                                *roll
-                            } else {
-                                self.lock_rng.roll(chance)
-                            };
-                            if triggered {
+                            if Self::proc_roll(&mut self.lock_replay, &mut self.lock_rng, chance)? {
                                 if self.lock_until <= now {
                                     self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
                                 }
@@ -656,7 +736,10 @@ impl Actor for Marks<'_> {
                 self.second_unload = None;
                 self.unload(now, true)?;
             }
-            if self.ready == now && self.rapid_ready.saturating_sub(now) <= 250 {
+            if self.ready == now
+                && now >= self.rapid_react
+                && self.rapid_ready.saturating_sub(now) <= 250
+            {
                 if now < self.rapid_ready {
                     self.ready = self.rapid_ready;
                 } else {
@@ -703,7 +786,7 @@ impl Actor for Marks<'_> {
         }
         if self.ready == now {
             if (p.aimed.is_none() || now < self.precise_until) && self.focus >= p.cost {
-                self.precise_until = 0;
+                self.consume_precise(now)?;
                 self.focus -= p.cost;
                 self.spends += 1;
                 self.last_balance = self.focus;

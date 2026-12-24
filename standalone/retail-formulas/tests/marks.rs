@@ -223,6 +223,7 @@ fn sentinel_trace() {
     let mut cases = 0;
     for line in include_str!("sentinel_trace.txt")
         .lines()
+        .chain(include_str!("resets_trace.txt").lines())
         .chain(include_str!("rapid_trace.txt").lines())
         .chain(include_str!("calling_trace.txt").lines())
         .chain(include_str!("tensile_trace.txt").lines())
@@ -253,6 +254,19 @@ fn sentinel_trace() {
             plan.start(7)
         } else {
             plan.start(7).replay_lock(&outcomes)
+        };
+        let resets: Vec<_> = if fields.peek().is_some_and(|s| s.starts_with('s')) {
+            fields.next().unwrap()[1..]
+                .bytes()
+                .map(|b| b == b'1')
+                .collect()
+        } else {
+            vec![]
+        };
+        let actor = if !resets.is_empty() {
+            actor.replay_surging(&resets)
+        } else {
+            actor
         };
         let mut trace = Trace(actor, vec![], vec![]);
         let mut hits = Hits::default();
@@ -292,7 +306,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 46);
+    assert_eq!(cases, 60);
 }
 
 #[test]
@@ -305,6 +319,7 @@ fn rapid_fire_default_latency() {
     for row in include_str!("rapid.csv")
         .lines()
         .skip(1)
+        .chain(include_str!("resets.csv").lines().skip(1))
         .chain(include_str!("passives.csv").lines().skip(1))
         .chain(include_str!("calling.csv").lines().skip(1))
         .chain(include_str!("tensile.csv").lines().skip(1))
@@ -323,6 +338,9 @@ fn rapid_fire_default_latency() {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMPghFGGGGgBMAAAAAAAAwDMA"
             }
             "unmatched2" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhFGGGGgBMAAAAAAAAwDMA",
+            "focused" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmFYAAAAAAAAgHYgB",
+            "surging" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsMYAAAAAAAAgHYgB",
+            "resets" => "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA",
             "passives" => {
                 "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsADAAAAAAAA8ADMA"
             }
@@ -350,6 +368,7 @@ fn rapid_fire_default_latency() {
         .unwrap();
         let mut hits = Hits::default();
         let mut counts = [0.; 5];
+        let mut ticks = retail_combat::trials::Accumulator::default();
         let result = estimate(5000, |trial| {
             hits.0.clear();
             fight.run(
@@ -357,6 +376,7 @@ fn rapid_fire_default_latency() {
                 &mut hits,
             )?;
             let mut damage = 0.;
+            let previous = counts[4];
             for &(_, id, amount) in &hits.0 {
                 counts[match id {
                     75 => 0,
@@ -368,6 +388,7 @@ fn rapid_fire_default_latency() {
                 }] += 1.;
                 damage += amount;
             }
+            ticks.push(counts[4] - previous)?;
             Ok(damage / 120.)
         })
         .unwrap();
@@ -381,12 +402,22 @@ fn rapid_fire_default_latency() {
             "{} {:.4} {:.4} {:.4}% deltas {:.4?}",
             v[7], result.mean, v[14], error, delta
         );
-        good &= delta.iter().all(|x| x.abs() < 0.10)
+        // A reset adds up to seven correlated ticks. SimC exports only
+        // their mean. Under equal distributions, two independent 5000-fight
+        // samples have a difference SE of sqrt(2) times the model SE.
+        let tick_limit = if matches!(build, "surging" | "resets") {
+            assert_eq!(v[8], 5000.);
+            4. * std::f64::consts::SQRT_2 * ticks.finish().unwrap().se
+        } else {
+            0.10
+        };
+        good &= delta[..4].iter().all(|x| x.abs() < 0.10)
+            && delta[4].abs() < tick_limit
             && error.abs() <= 0.5
             && (result.mean - v[14]).abs() < 4. * result.se.hypot(v[15]);
         cases += 1;
     }
-    assert_eq!(cases, 90);
+    assert_eq!(cases, 108);
     assert!(good);
 }
 
@@ -420,7 +451,13 @@ fn shared_trajectories_preserve_single_candidate_results() {
         "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDwsADAAAAAAAA8ADMA",
     )
     .unwrap();
+    let resets = Sentinel::decode(
+        "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA",
+    )
+    .unwrap();
     let inputs = [
+        (resets, 40., 930., 420),
+        (resets, 40., 930., 260),
         (passives, 40., 930., 420),
         (passives, 40., 930., 260),
         (calling, 40., 930., 420),
