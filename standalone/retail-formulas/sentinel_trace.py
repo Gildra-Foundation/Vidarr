@@ -18,6 +18,8 @@ from marks_batch import (
     AIM,
     WITH_EXPLOSIVE,
     EXECUTE,
+    FINISH,
+    BLEEDS,
     controls,
 )
 from marks_reference import HIT, SPEND
@@ -42,6 +44,15 @@ def trace(sim, build, haste, yards, seconds):
         doc = json.loads(report.read_text())
     p = doc["sim"]["players"][0]
     hits = HIT.findall(log)
+    residual = []
+    if build in BLEEDS:
+        residual = re.findall(
+            r"^([0-9.]+) Player 'Marks' Action 'master_marksman' \(269576\) ticks .*? on Enemy 'Fluffy_Pillow' for ([0-9.]+) physical damage \(hit\)$",
+            log,
+            re.M,
+        )
+        if not residual:
+            raise ValueError("Missing residual ticks")
     if build in WITH_EXPLOSIVE:
         hits.extend(
             re.findall(
@@ -54,13 +65,30 @@ def trace(sim, build, haste, yards, seconds):
         doc["git_revision"] != "18428cd"
         or p["talents"] != BUILDS[build]
         or abs(
-            sum(float(x[2]) for x in hits) / seconds
+            (sum(float(x[2]) for x in hits) + sum(float(v) for _, v in residual))
+            / seconds
             - p["collected_data"]["dps"]["mean"]
         )
         > 1e-4
     ):
         raise ValueError("Invalid trace")
     events = []
+    if build in FINISH:
+        for t, stacks in re.findall(
+            r"^([0-9.]+) Player 'Marks' gains Buff 'bullseye' \(204090\) \(stacks=(\d+)\)",
+            log,
+            re.M,
+        ):
+            events.append((int(Decimal(t) * 1000), "b" + stacks))
+        # Replay delayed deposits separately from the native stochastic proc check.
+        for t, value in re.findall(
+            r"^([0-9.]+) Marks master_marksman residual_action delay_event_execute target=Fluffy_Pillow amount=([0-9.]+)",
+            log,
+            re.M,
+        ):
+            events.append((int(Decimal(t) * 1000), "d" + value))
+        for t, value in residual:
+            events.append((int(Decimal(t) * 1000), "r" + value))
     for t, spell, amount, _ in hits:
         if spell == "288613" and float(amount) == 0:
             events.append((int(Decimal(t) * 1000), "ts"))

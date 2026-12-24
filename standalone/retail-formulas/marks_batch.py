@@ -45,6 +45,12 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+FINISH = {
+    "bullseye": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZmZBzygZAAAAGAAAAmZbGD",
+    "master": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzYBzygZAAAAGAAAAmZbGD",
+    "both_procs": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzMLYWGMDAAAwAAAAwMbzYA",
+}
+BLEEDS = ("master", "both_procs")
 VOLUME = {
     "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
     "small2": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZmZAmlBDAAAgBAAAgZ2mxA",
@@ -100,7 +106,7 @@ CALLING = (
         "calling": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMswwwwAMgBAAAAAAAAegBA"
     }
 )
-WITH_VOLLEY = VOLLEY | VISION | VOLUME
+WITH_VOLLEY = VOLLEY | VISION | VOLUME | FINISH
 EXECUTE = KILL | WITH_VOLLEY
 WITH_EXPLOSIVE = EXPLOSIVE | EXECUTE
 TENSILE = (
@@ -139,6 +145,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--finish": (FINISH, 270000000),
         "--volume": (VOLUME, 260000000),
         "--vision": (VISION, 250000000),
         "--volley": (VOLLEY, 240000000),
@@ -172,6 +179,13 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in FINISH:
+        args = profile("tenacious")
+        if build in BLEEDS:
+            args[-2] += "/master_marksman:1"
+        if build != "master":
+            args[-2] += "/bullseye:1"
+        return args
     if build in VOLUME:
         args = profile("pierce")
         args[-2] += f"/small_game_hunter:{1 if build=='small1' else 2}"
@@ -325,6 +339,14 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         if build in WITH_EXPLOSIVE:
             expected.add("explosive_shot")
             expected_ticks.add("explosive_shot")
+        if build in BLEEDS:
+            expected.add("master_marksman")
+            expected_ticks.add("master_marksman")
+            bleed = next(
+                s["portion_aps"]["mean"]
+                for s in p["stats"]
+                if s["name"] == "master_marksman"
+            )
         if set(ticks) != expected_ticks:
             raise ValueError(ticks)
         shots.update(ticks)
@@ -354,6 +376,11 @@ def sample(sim, level, ratings, seed, n=N, *, build=None, iterations=False):
         *([shots["explosive_shot"]] if build in WITH_EXPLOSIVE else []),
         *([shots["kill_shot"], shots["kill_shot_unload"]] if build in EXECUTE else []),
         *([shots["volley"]] if build in WITH_VOLLEY else []),
+        *(
+            [shots.get("master_marksman", 0), bleed if build in BLEEDS else 0]
+            if build in FINISH
+            else []
+        ),
         d["mean"],
         d["mean_std_dev"],
     )

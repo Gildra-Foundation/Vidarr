@@ -76,6 +76,7 @@ def seed_for(mode, build):
             name: 150000000 + i * 2000000
             for i, name in enumerate(marks_batch.EXPLOSIVE)
         },
+        **{name: 240000000 + i * 2000000 for i, name in enumerate(marks_batch.FINISH)},
         **{name: 220000000 + i * 2000000 for i, name in enumerate(marks_batch.VOLUME)},
         **{name: 201000000 + i * 2000000 for i, name in enumerate(marks_batch.VISION)},
         **{name: 190000000 + i * 2000000 for i, name in enumerate(marks_batch.VOLLEY)},
