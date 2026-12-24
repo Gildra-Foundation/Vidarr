@@ -1,0 +1,41 @@
+id	role	primary	resources	anchors	mechanic
+71	Damage	Strength	Rage	12294 7384	Расход ярости и усиление Mortal Strike
+72	Damage	Strength	Rage	23881 184367	Две руки, Enrage и замены атак в Recklessness
+73	Tank	Strength	Rage	23922 6572	Сброс Shield Slam и расход ярости на Revenge
+65	Healer	Intellect	Mana HolyPower	20473 275773	Враждебная цель Holy Shock и генерация энергии Света
+66	Tank	Strength	HolyPower Mana	275779 53600	Заряды Judgment и расход энергии Света
+70	Damage	Strength	HolyPower Mana	184575 85256	Генерация, переполнение и расход энергии Света
+253	Damage	Agility	Focus	34026 217200	Атаки питомца и поддержание Frenzy
+254	Damage	Agility	Focus	19434 257044	Заряды Aimed Shot и тики Rapid Fire
+255	Damage	Agility	Focus	259495 186270	Заряды бомбы и доступность цели в ближнем бою
+259	Damage	Agility	Energy ComboPoints	1329 32645	Яды, кровотечения и очки серии
+260	Damage	Agility	Energy ComboPoints	193315 2098	Дополнительные удары и усиления Roll the Bones
+261	Damage	Agility	Energy ComboPoints	185438 196819	Доступность скрытых атак и Shadow Dance
+256	Healer	Intellect	Mana	585 47540	Урон враждебной цели и тики Penance
+257	Healer	Intellect	Mana	585 14914	Прямой и периодический урон Holy Fire
+258	Damage	Intellect	Mana Insanity	8092 34914	Генерация безумия и обновление периодического урона
+250	Tank	Strength	Runes RunicPower	206930 49998	Восстановление рун и расход силы рун
+251	Damage	Strength	Runes RunicPower	49020 49143	Killing Machine, Rime и тип оружия
+252	Damage	Strength	Runes RunicPower	85948 55090	Призывы, болезни и расход рун
+262	Damage	Intellect	Mana Maelstrom	188196 8042	Перегрузка и накопление энергии Водоворота
+263	Damage	Agility	Mana	17364 60103	Удары обеими руками и стаки Maelstrom Weapon
+264	Healer	Intellect	Mana	188196 51505	Критические попадания Lava Burst при Flame Shock
+62	Damage	Intellect	Mana ArcaneCharges	30451 44425	Влияние зарядов на ману, время каста и урон
+63	Damage	Intellect	Mana	133 11366	Последовательность критов, Heating Up и Hot Streak
+64	Damage	Intellect	Mana	116 44614	Полёт снарядов и проверка заморозки при попадании
+265	Damage	Intellect	Mana SoulShards	980 686	Стаки Agony и генерация осколков
+266	Damage	Intellect	Mana SoulShards	686 1250273	Расход осколков, число и время жизни бесов
+267	Damage	Intellect	Mana SoulShards	29722 116858	Доли осколков и критический урон Chaos Bolt
+268	Tank	Agility	Energy	121253 100784	Пивные отвары и сокращение времени восстановления
+270	Healer	Intellect	Mana	100780 100784	Стаки Teachings of the Monastery и повторные удары
+269	Damage	Agility	Energy Chi	100780 107428	Накопление ци и чередование способностей
+102	Damage	Intellect	Mana AstralPower	190984 78674	Смена затмений и расход астральной мощи
+103	Damage	Agility	Energy ComboPoints	5221 1079	Зависимость кровотечения от очков серии
+104	Tank	Agility	Rage	33917 6807	Медвежья форма и конкурирующие расходы ярости
+105	Healer	Intellect	Mana Energy ComboPoints	8921 5176	Смена формы, лунный огонь и окна атак кошки
+577	Damage	Agility	Fury	188499 162794	Возврат ресурса и замены атак при превращении
+581	Tank	Agility	Fury	263642 228477	Создание и поглощение фрагментов души
+1480	Damage	Intellect	Fury	473662 473728	Поглощение душ, канал Void Ray и превращение
+1467	Damage	Intellect	Mana Essence	361469 356995	Тики Disintegrate и бесплатный расход сущности
+1468	Healer	Intellect	Mana Essence	361469 357208	Враждебная цель Living Flame и ступени Fire Breath
+1473	Damage	Intellect	Mana Essence	395152 395160	Продление Ebon Might и разделение личного урона и усилений группы
