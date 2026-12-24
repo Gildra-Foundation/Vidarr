@@ -39,7 +39,17 @@ def search(keys, score, simulate, *, seed, budgets, reference_n, workers, split=
             and row["dps"] > 0
             and isfinite(row["se"])
             and row["se"] >= 0
-            and row["n"] >= 2
+            and type(row["n"]) is int
+            and (
+                (
+                    method == "model"
+                    and row.get("analytic") is True
+                    and row["n"] == 0
+                    and row["se"] == 0
+                    and "seed" not in row
+                )
+                or ("analytic" not in row and row["n"] >= 2)
+            )
         ):
             raise ValueError("Invalid candidate estimate")
     shortlist = sorted(keys, key=lambda k: -scores[k]["dps"])[:5]

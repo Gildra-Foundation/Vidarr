@@ -51,3 +51,18 @@ class TestSearch(TestCase):
         )
         self.assertEqual(len(r["final"]["rounds"][0]["batches"]), 4)
         audit(r["final"], (1000,), 102, split=True)
+
+    def test_analytic_screen_still_verifies_five(self):
+        row = dict(dps=100, se=0, n=0, analytic=True)
+        result = run(lambda keys: [dict(row, dps=100 + k) for k in keys])
+        self.assertEqual(result["final"]["shortlist"], [7, 6, 5, 4, 3])
+        self.assertEqual(len(result["final"]["rounds"][0]["batches"]), 5)
+        for invalid in [
+            dict(row, seed=10),
+            dict(row, se=1),
+            dict(row, n=20),
+            dict(row, analytic=False),
+            dict(dps=1, se=0, n=0),
+        ]:
+            with self.assertRaises(ValueError):
+                run(lambda _: [invalid], [1])
