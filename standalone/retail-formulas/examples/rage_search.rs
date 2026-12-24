@@ -110,6 +110,10 @@ fn main() {
         }])
         .unwrap()
     };
+    let approach = args
+        .next_if(|a| a == "--approach")
+        .map(|_| args.next().unwrap().parse::<f64>().unwrap());
+    let diagnostics = args.next_if(|a| a == "--contact-metrics").is_some();
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
     let weapons = mid2 || trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
@@ -232,10 +236,39 @@ fn main() {
             native,
         )
         .map_err(|_| retail_combat::Error::Unsupported)?;
-        estimate(trials, |trial| fight.dps(&mut plan.start(seed, trial)))
+        let plan = if let Some(yards) = approach {
+            plan.with_approach(yards)
+                .map_err(|_| retail_combat::Error::Unsupported)?
+        } else {
+            plan
+        };
+        let mut counters = [0u64; 3];
+        let score = estimate(trials, |trial| {
+            let mut actor = plan.start(seed, trial);
+            let dps = fight.dps(&mut actor)?;
+            if diagnostics {
+                counters[0] += u64::from(
+                    actor
+                        .charge_casts()
+                        .ok_or(retail_combat::Error::Unsupported)?,
+                );
+                counters[1] += u64::from(actor.white_swings);
+                counters[2] += actor.rampages as u64;
+            }
+            Ok(dps)
+        })?;
+        Ok::<_, retail_combat::Error>((score, counters))
     })
     .unwrap();
-    for s in scores {
+    for (s, counters) in scores {
+        if diagnostics {
+            let [charges, swings, rampages] = counters.map(|n| n as f64 / trials as f64);
+            println!(
+                "{:.9} {:.9} {} {charges} {swings} {rampages}",
+                s.mean, s.se, s.count
+            );
+            continue;
+        }
         println!("{:.9} {:.9} {}", s.mean, s.se, s.count);
     }
 }

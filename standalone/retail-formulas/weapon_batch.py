@@ -119,7 +119,7 @@ def predict(keys, trials=1600, seed=7700783, full=False):
     return scores
 
 
-def sample(i, n, seed, full=False, *, gem=240900):
+def sample(i, n, seed, full=False, *, gem=240900, approach=False):
     args = args_for(("raid_random", *ROWS[i]))
     if full:
         args.extend(
@@ -128,6 +128,8 @@ def sample(i, n, seed, full=False, *, gem=240900):
             if s.startswith(("trinket1=", "trinket2="))
         )
     args = [amethyst.replace(s, gem) for s in args]
+    if approach:
+        args.append("raid_events+=/movement,first=10,cooldown=10,distance=24")
     d = reference(
         (150, 0),
         extra=args,
@@ -150,6 +152,8 @@ def sample(i, n, seed, full=False, *, gem=240900):
         or min(d["masterful_hunt"], d["focused_hunt"]) <= 0
     ):
         raise ValueError(i)
+    if approach and (d["movement_starts"] != 14 or d["charges"] <= 1):
+        raise ValueError("Movement")
     return dict(n=n, seed=d["seed"], dps=d["dps"], se=d["se"])
 
 

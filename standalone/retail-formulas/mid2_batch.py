@@ -92,9 +92,11 @@ def options(i):
     return args + [k + "=" + v for k, v in zip(SLOTS[-2:], hands, strict=True)]
 
 
-def sample(i, n, seed, *, gem=240900):
+def sample(i, n, seed, *, gem=240900, approach=False):
     args = options(i)
     args = [amethyst.replace(s, gem) for s in args]
+    if approach:
+        args.append("raid_events+=/movement,first=10,cooldown=10,distance=24")
     d = reference(
         (150, 0),
         extra=args,
@@ -116,6 +118,8 @@ def sample(i, n, seed, *, gem=240900):
         <= 0
     ):
         raise ValueError(i)
+    if approach and (d["movement_starts"] != 14 or d["charges"] <= 1):
+        raise ValueError("Movement")
     return dict(n=n, seed=d["seed"], dps=d["dps"], se=d["se"])
 
 

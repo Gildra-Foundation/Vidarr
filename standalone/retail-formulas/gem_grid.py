@@ -37,11 +37,11 @@ def lines(profile):
         yield " ".join(ratings + fields[4:]) + "\n"
 
 
-def predict(profile, keys):
+def predict(profile, keys, *, approach=False):
     if list(keys) != list(range(len(rows(profile)))):
         raise ValueError("Unexpected grid")
     flag = "--trinket-effects" if profile == "MID1" else "--mid2"
-    seed = seed_for(profile, "hybrid") - 1
+    seed = seed_for(profile, "hybrid", approach) - 1
     out = subprocess.check_output(
         [
             "target/release/examples/rage_search",
@@ -50,6 +50,11 @@ def predict(profile, keys):
             str(seed),
             "--native",
             "150",
+            *(
+                ["--phases", "tests/approach.txt", "--approach", "24"]
+                if approach
+                else []
+            ),
             flag,
             str(PROFILES[profile].PROFILE),
         ],
@@ -65,13 +70,15 @@ def predict(profile, keys):
     return scores
 
 
-def seed_for(profile, mode):
+def seed_for(profile, mode, approach=False):
     return (
-        24000000 + 2000000 * list(PROFILES).index(profile) + 1000000 * MODES.index(mode)
+        (35000000 if approach else 24000000)
+        + 2000000 * list(PROFILES).index(profile)
+        + 1000000 * MODES.index(mode)
     )
 
 
-def run(profile, mode):
+def run(profile, mode, *, approach=False):
     grid = rows(profile)
     batch = PROFILES[profile]
 
@@ -79,21 +86,25 @@ def run(profile, mode):
         gem, *hands = grid[i]
         key = batch.ROWS.index(tuple(hands))
         if profile == "MID1":
-            return batch.sample(key, n, seed, full=True, gem=gem)
-        return batch.sample(key, n, seed, gem=gem)
+            return batch.sample(key, n, seed, full=True, gem=gem, approach=approach)
+        return batch.sample(key, n, seed, gem=gem, approach=approach)
 
-    score = (lambda keys: predict(profile, keys)) if mode == "hybrid" else None
+    score = (
+        (lambda keys: predict(profile, keys, approach=approach))
+        if mode == "hybrid"
+        else None
+    )
     r = search(
         range(len(grid)),
         score,
         sample,
-        seed=seed_for(profile, mode),
+        seed=seed_for(profile, mode, approach),
         budgets=LIMITS,
         reference_n=REFERENCE,
         workers=4,
         split=True,
     )
-    path(profile, mode).write_text(
+    path(profile, mode, approach).write_text(
         json.dumps(dict(profile=profile, rows=grid, **r), indent=2, allow_nan=False)
         + "\n"
     )
@@ -108,24 +119,28 @@ def run(profile, mode):
     )
 
 
-def path(profile, mode):
+def path(profile, mode, approach=False):
+    if approach:
+        return Path(f"approach_{profile}_{mode}.json")
     return Path(f"gems_{profile}_{mode}.json")
 
 
-def replay(profile, mode):
-    r = json.loads(path(profile, mode).read_text())
+def replay(profile, mode, *, approach=False):
+    r = json.loads(path(profile, mode, approach).read_text())
     grid = rows(profile)
     if r["profile"] != profile or list(map(tuple, r["rows"])) != grid:
         raise ValueError("Grid")
     scores = {int(k): v for k, v in r["scores"].items()}
-    seed = seed_for(profile, mode)
+    seed = seed_for(profile, mode, approach)
     if list(scores) != list(range(len(grid))) or any(
         (row["n"], row["seed"])
         != ((TRIALS, seed - 1) if mode == "hybrid" else (REFERENCE, seed + i))
         for i, row in scores.items()
     ):
         raise ValueError("Trials")
-    if mode == "hybrid" and predict(profile, scores) != list(scores.values()):
+    if mode == "hybrid" and predict(profile, scores, approach=approach) != list(
+        scores.values()
+    ):
         raise ValueError("Replay")
     if sorted(scores, key=lambda i: -scores[i]["dps"])[:5] != r["final"]["shortlist"]:
         raise ValueError("Shortlist")
@@ -135,7 +150,9 @@ def replay(profile, mode):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1:
+    if sys.argv[1:] == ["--approach"]:
+        print(measure(*(replay("MID2", m, approach=True) for m in MODES), 0))
+    elif len(sys.argv) == 1:
         for profile in PROFILES:
             baseline = rows(profile).index(
                 (240900, 8041, 7983, 0)
@@ -144,4 +161,4 @@ if __name__ == "__main__":
             )
             print(profile, measure(*(replay(profile, m) for m in MODES), baseline))
     else:
-        run(sys.argv[2], sys.argv[3])
+        run(sys.argv[2], sys.argv[3], approach="--approach" in sys.argv)
