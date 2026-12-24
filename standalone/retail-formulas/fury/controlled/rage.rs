@@ -1126,6 +1126,10 @@ impl Actor for Fighter<'_> {
             })?;
             item_hit = true;
         }
+        let cadence = p.speed.as_ref().map_or_else(
+            || p.cleave.as_ref().map_or(1., |r| r.cadence),
+            |s| s.clocks[self.speed.index].multiplier,
+        );
         let (copies, fraction) = if let Some(rule) = &p.cleave {
             let rec = common.abandon.as_ref().unwrap();
             let extra = if now < self.rotation.reck_until {
@@ -1137,6 +1141,10 @@ impl Actor for Fighter<'_> {
                 now,
                 enemies,
                 rec.bleed.amount(active, (base_crit + extra).min(1.)),
+                wounds,
+                active,
+                (base_crit + extra).min(1.),
+                cadence,
                 out,
             )?;
             self.cleave.copies(rule, now, enemies)
@@ -1275,9 +1283,7 @@ impl Actor for Fighter<'_> {
                 now,
                 active,
                 (base_crit + bonus).min(1.),
-                p.speed
-                    .as_ref()
-                    .map_or(1., |s| s.clocks[self.speed.index].multiplier),
+                cadence,
                 &mut |id, amount| emit(id, amount * factor),
             )?;
         }
@@ -1685,13 +1691,10 @@ impl Actor for Fighter<'_> {
             };
             if i == p.parts.len() {
                 eligible = true;
-                self.bleeds.rend(
-                    wounds,
-                    now,
-                    p.speed
-                        .as_ref()
-                        .map_or(1., |s| s.clocks[self.speed.index].multiplier),
-                )?;
+                self.bleeds.rend(wounds, now, cadence)?;
+                if multi && wounds.has_rend() {
+                    self.cleave.rend(wounds, now, cadence, &enemies[1..])?;
+                }
             }
             if i == 0
                 && b.hack_chance > 0.

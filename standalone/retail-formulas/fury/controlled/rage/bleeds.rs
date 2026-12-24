@@ -55,6 +55,9 @@ impl Plan {
         }
         Ok(p)
     }
+    pub fn has_rend(&self) -> bool {
+        self.wounds[2].is_some()
+    }
     pub fn start(&self) -> State {
         State {
             timers: self

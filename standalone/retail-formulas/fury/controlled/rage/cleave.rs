@@ -1,12 +1,13 @@
 //! Live 85739. Consume one stack after an entire foreground attack,
 //! including both hands or the last delayed Rampage impact.
-use super::{attack, Action, CombatStats, RagePlan, Weapon, SLAYER_INPUTS};
+use super::{attack, bleeds, Action, CombatStats, RagePlan, Weapon, SLAYER_INPUTS};
 use crate::{apl::Policy, fury::Fury, spell, Lifetime, Op, Stats, Value};
 use retail_combat::{periodic::ExtendedTicks, Error, Event, Kind, Ms, Output, Sink, Unit};
 
 pub(super) struct Rules {
     pub policy: Policy<Action>,
     pub improved: bool,
+    pub cadence: f64,
     duration: Ms,
     stacks: u16,
     extra: usize,
@@ -59,6 +60,7 @@ impl Rules {
         .map_err(|_| crate::Error::Entry)?;
         Ok(Self {
             policy,
+            cadence: 1.,
             improved: build.entry(112298).is_some(),
             duration,
             stacks: aura.max_stacks.ok_or(crate::Error::Entry)?,
@@ -77,17 +79,22 @@ impl RagePlan {
         weapons: [Weapon; 2],
         entries: &[(u32, u8)],
     ) -> Result<Self, crate::Error> {
-        if entries
-            .iter()
-            .any(|&(id, _)| !matches!(id, 112298 | 136452 | 137487 | 112259 | 112255 | 112276))
-        {
+        if entries.iter().any(|&(id, _)| {
+            !matches!(
+                id,
+                137472 | 112298 | 136452 | 137487 | 112259 | 112255 | 112276
+            )
+        }) {
             return Err(crate::Error::Entry);
         }
         let mut ranks = entries.to_vec();
         ranks.extend(super::super::CONTROL_RANKS);
         let build = Fury(crate::select_build(72, &ranks)?);
         let mut plan = Self::from_build(stats, ap, weapons, &build)?.slayer_control(true)?;
-        plan.cleave = Some(Rules::prepare(&build)?);
+        plan.bleeds = bleeds::Plan::prepare(&build, stats)?;
+        let mut rules = Rules::prepare(&build)?;
+        rules.cadence = (1. + stats.haste).recip();
+        plan.cleave = Some(rules);
         Ok(plan)
     }
 }
@@ -96,6 +103,7 @@ impl RagePlan {
 pub(super) struct State {
     end: Ms,
     remaining: u16,
+    rends: Vec<(Unit, bleeds::State)>,
     dots: Vec<(Unit, ExtendedTicks)>,
 }
 
@@ -142,13 +150,50 @@ impl State {
         }
         Ok(())
     }
+    pub fn rend(
+        &mut self,
+        plan: &bleeds::Plan,
+        now: Ms,
+        cadence: f64,
+        targets: &[Unit],
+    ) -> Result<(), Error> {
+        for &target in targets {
+            if let Some((_, state)) = self.rends.iter_mut().find(|(t, _)| *t == target) {
+                state.rend(plan, now, cadence)?;
+            } else {
+                let mut state = plan.start();
+                state.rend(plan, now, cadence)?;
+                self.rends.push((target, state));
+            }
+        }
+        Ok(())
+    }
     pub fn tick<S: Sink>(
         &mut self,
         now: Ms,
         targets: &[Unit],
         amount: f64,
+        plan: &bleeds::Plan,
+        active: f64,
+        crit: f64,
+        cadence: f64,
         out: &mut Output<'_, S>,
     ) -> Result<(), Error> {
+        self.rends.retain(|(id, _)| targets.contains(id));
+        for (target, state) in &mut self.rends {
+            if state.next() == now {
+                state.tick(plan, now, active, crit, cadence, &mut |spell, amount| {
+                    out.emit(Event {
+                        source: 0,
+                        target: *target,
+                        spell,
+                        kind: Kind::Damage,
+                        amount,
+                    })
+                })?;
+            }
+        }
+        self.rends.retain(|(_, state)| state.next() != Ms::MAX);
         self.dots.retain(|(id, _)| targets.contains(id));
         for (target, dot) in &mut self.dots {
             if dot.consume(now)? {
@@ -168,6 +213,7 @@ impl State {
         self.dots
             .iter()
             .filter_map(|(_, dot)| dot.next_tick())
+            .chain(self.rends.iter().map(|(_, state)| state.next()))
             .min()
             .unwrap_or(Ms::MAX)
     }

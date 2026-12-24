@@ -5,9 +5,14 @@ use retail_formulas::fury::controlled::{
 };
 
 #[derive(Default)]
-struct Log([f64; 6]);
+struct Log([f64; 7], bool);
 impl Sink for Log {
-    fn record(&mut self, _: Ms, e: Event) {
+    fn record(&mut self, now: Ms, e: Event) {
+        if self.1 && e.target != 1 {
+            let wave = (e.target - 2) / 32;
+            let start = 10000 + 30000 * u64::from(wave);
+            assert!((start..start + 15000).contains(&now));
+        }
         let idx = match e.spell {
             0 => 0,
             23881 | 335096 => 1,
@@ -15,6 +20,7 @@ impl Sink for Log {
             184707 | 184709 | 201364 | 201363 => 3,
             113344 => 4,
             199667 | 44949 | 199852 | 199851 => 5,
+            388539 => 6,
             _ => panic!(),
         };
         if idx == 0 {
@@ -32,6 +38,7 @@ fn plan(t: u32) -> RagePlan {
         0 => &[],
         1 => &[(112298, 1)],
         2 => &[(112298, 1), (136452, 1)],
+        4 => &[(112298, 1), (137472, 1)],
         3 => &[(112298, 1), (137487, 1)],
         _ => panic!(),
     };
@@ -71,9 +78,12 @@ fn check(data: &str, waves: bool) {
     let mut part = 0_f64;
     let mut rows = 0;
     for line in data.lines().skip(1) {
-        let v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
+        let mut v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
+        assert_eq!(v.len(), 16);
+        let rend = v.remove(2);
         let targets = v[0] as u32;
         let talent = v[1] as u32;
+        assert_eq!(rend > 0., talent == 4);
         assert_eq!(
             (targets, talent),
             ([2, 3, 5, 6, 9, 24][rows % 6], (rows / 6) as u32)
@@ -100,7 +110,7 @@ fn check(data: &str, waves: bool) {
         };
         let fight = Encounter::new(phases).unwrap();
         assert_eq!(fight.duration(), 90000);
-        let mut log = Log::default();
+        let mut log = Log([0.; 7], waves);
         let mut casts = [0.; 4];
         let trials = 5000;
         for i in 0..trials {
@@ -113,8 +123,13 @@ fn check(data: &str, waves: bool) {
         }
         let dps = log.0.iter().sum::<f64>() / (trials as f64 * 90.);
         let e = 100. * (dps / v[3] - 1.);
-        let parts = std::array::from_fn::<_, 6, _>(|i| {
-            100. * (log.0[i] / (trials as f64 * 90. * v[5 + i]) - 1.)
+        let parts = std::array::from_fn::<_, 7, _>(|i| {
+            let reference = if i == 6 { rend } else { v[5 + i] };
+            if reference == 0. {
+                assert_eq!(log.0[i], 0.);
+                return 0.;
+            }
+            100. * (log.0[i] / (trials as f64 * 90. * reference) - 1.)
         });
         let timing = std::array::from_fn::<_, 4, _>(|i| casts[i] / trials as f64 - v[11 + i]);
         println!("{targets} {talent} {dps:.3} {e:.4} {parts:.2?} {timing:.3?}");
@@ -126,6 +141,6 @@ fn check(data: &str, waves: bool) {
         }
     }
     println!("max {max} parts {part}");
-    assert_eq!(rows, 24);
+    assert_eq!(rows, 30);
     assert!(max <= 0.5 && part < 2.);
 }
