@@ -37,6 +37,11 @@ def passive_scale(s, e):
 
 
 def classify(s, e):
+    # sc_hunter.cpp steady_shot_t::execute and hunter_t::trigger_eagles_mark
+    if (s["id"], e["index"]) == (56641, 2):
+        return "Seconds"
+    if (s["id"], e["index"]) == (1219616, 1):
+        return "Fraction"
     kind, aura = e["type"], e["aura"]
     if s["meta"].get("mastery") and e.get("sp"):
         return "Mastery"

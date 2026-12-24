@@ -318,3 +318,13 @@ fn weapon_percentages_are_already_scaled_in_the_extract() {
         check(first(id), Op::WeaponFraction, multiplier);
     }
 }
+
+#[test]
+fn marksman_cooldown_and_mark_units() {
+    check(
+        spell(56641).unwrap().effects().nth(1).unwrap(),
+        Op::Seconds,
+        2.,
+    );
+    check(first(1219616), Op::Fraction, 0.30);
+}
