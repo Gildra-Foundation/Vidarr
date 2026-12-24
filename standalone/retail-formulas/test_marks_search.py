@@ -111,3 +111,34 @@ class MarksSearch(unittest.TestCase):
         self.assertAlmostEqual(pairs.compare([1, 2, 3], [3, 2, 1])["variance_ratio"], 2)
         with self.assertRaises(ValueError):
             pairs.compare([1, 2, 3], [1, 2])
+
+    def test_paired_jobs_before_and_after_json(self):
+        import json
+        import sentinel_pairs as pairs
+
+        with patch.object(pairs, "BLOCKS", 3):
+            grid = m.grid(pairs.BUILD)
+            data = dict(
+                seconds=1,
+                talents=m.BUILDS[pairs.BUILD],
+                rows=[
+                    (
+                        295,
+                        131,
+                        591,
+                        *grid[k][1:],
+                        pairs.SEED + i,
+                        pairs.SIZE,
+                        1000 + i + k,
+                        1.0,
+                    )
+                    for i in range(3)
+                    for k in pairs.KEYS
+                ],
+            )
+            self.assertEqual(
+                pairs.report(data), pairs.report(json.loads(json.dumps(data)))
+            )
+            data["rows"].reverse()
+            with self.assertRaises(ValueError):
+                pairs.report(data)

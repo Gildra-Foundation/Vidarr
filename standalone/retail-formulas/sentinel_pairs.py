@@ -65,7 +65,7 @@ def report(data):
         block, idx = divmod(i, len(KEYS))
         key = KEYS[idx]
         level, *ratings = grid[key]
-        if row[:9] != [
+        if list(row[:9]) != [
             level,
             *bows[str(level)],
             *ratings,
