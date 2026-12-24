@@ -193,10 +193,10 @@ impl Bound {
             Resource => self.base / e.divisor,
             Multiplier => 1. + self.base * e.passive_scale / 100.,
             Seconds => self.base / 1000.,
-            Fraction | HealthFraction | ResourceFraction | WeaponFraction | CritChance | Leech => {
+            Fraction | HealthFraction | ResourceFraction | CritChance | Leech => {
                 self.base / 100.
             }
-            Flat => self.base,
+            Flat | WeaponFraction => self.base,
         };
         if v.is_finite() {
             Ok(Value::Number(e.op, v))

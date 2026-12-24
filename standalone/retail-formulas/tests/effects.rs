@@ -311,3 +311,10 @@ fn cast_times_are_independent_of_global_cooldowns() {
     assert_eq!(instant.cast_ms, None);
     assert_eq!(instant.gcd_ms, Some(1500));
 }
+
+#[test]
+fn weapon_percentages_are_already_scaled_in_the_extract() {
+    for (id, multiplier) in [(75, 7.2), (114089, 4.16), (114093, 4.16), (467718, 3.)] {
+        check(first(id), Op::WeaponFraction, multiplier);
+    }
+}

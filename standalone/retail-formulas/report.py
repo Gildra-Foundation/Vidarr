@@ -19,7 +19,7 @@ def formula(s, e, v, m):
         )
     elif op == "Resource":
         expr = f"{v}/{divisor(m,e):g} {e['resource']}"
-    elif op == "Flat":
+    elif op in ("Flat", "WeaponFraction"):
         expr = str(v)
     elif op == "Multiplier":
         v *= passive_scale(s, e)
@@ -28,7 +28,6 @@ def formula(s, e, v, m):
         expr = f"{v}/1000"
     elif op in (
         "HealthFraction",
-        "WeaponFraction",
         "ResourceFraction",
         "CritChance",
         "Leech",
