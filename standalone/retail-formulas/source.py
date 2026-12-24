@@ -610,6 +610,13 @@ def mid2_effects(sim, dbc):
         )
         return float(re.sub(r"//[^\n]*", "", block).replace(",", " ").split()[343])
 
+    mail = spell(86538, 90)
+    if (
+        "Requires armor   : Mail Head" not in mail
+        or "Stat: Agi |" not in mail
+        or "Modify Total Stat% (137)" not in mail
+    ):
+        raise ValueError("Check Hunter Mail Specialization")
     legs, neck = spell(1307906), spell(1317582)
     jewelry = mult("Jewelry") / mult("Trinket")
     l, n = spell(1307910), spell(1317581)
@@ -634,6 +641,7 @@ def mid2_effects(sim, dbc):
         raise ValueError("Omnium changed")
     return dict(
         revision=REVISION,
+        hunter_mail=1.0 + base(mail)[0] / 100,
         crit_value=crit_value,
         penalty=penalty,
         jewelry=jewelry,

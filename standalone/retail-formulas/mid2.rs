@@ -53,6 +53,7 @@ fn shared_critical_strike_uses_jewelry_scaling_before_truncation() {
 }
 
 pub struct Rule {
+    pub hunter_mail: f64,
     pub crit_value: f64,
     pub penalty: f64,
     pub jewelry: f64,
