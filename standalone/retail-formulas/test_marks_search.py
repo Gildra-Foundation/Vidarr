@@ -26,7 +26,7 @@ class MarksSearch(unittest.TestCase):
                 self.assertTrue(set(rows).isdisjoint(m.grid(None)))
             for mode in m.SEEDS:
                 start = m.seed_for(mode, build)
-                seeds = range(start, start + len(rows) + 5 * len(m.LIMITS))
+                seeds = range(start, start + len(rows) + 5 * len(m.budgets(build)))
                 self.assertTrue(seen.isdisjoint(seeds))
                 seen.update(seeds)
 

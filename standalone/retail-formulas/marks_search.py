@@ -13,7 +13,7 @@ from retail_search.search import search
 from retail_search.audit import audit
 from retail_search.quality import measure
 
-BUILDS = marks_batch.SENTINEL | marks_batch.RAPID
+BUILDS = marks_batch.BUILDS
 LEVELS = (275, 281, 292, 295)
 GRID = [(l, *r) for l in LEVELS for r in permutations((1050, 700, 400, 250))]
 CACHE = Path("tests/marks_bows.json")
@@ -31,13 +31,23 @@ def bows(sim):
     }
 
 
+def budgets(build):
+    # All looks are declared before sampling so the simultaneous threshold
+    # covers later comparisons without discarding earlier finalist fights.
+    return LIMITS + (20000, 40000) if build in marks_batch.EXTRA else LIMITS
+
+
 def grid(build):
     if build is None:
         return GRID
     sets = (
-        [(1080, 680, 440, 200), (930, 790, 420, 260)]
-        if build in marks_batch.RAPID
-        else [(1120, 630, 460, 190), (960, 850, 370, 220)]
+        [(1030, 720, 430, 220), (980, 820, 350, 250)]
+        if build in marks_batch.EXTRA
+        else (
+            [(1080, 680, 440, 200), (930, 790, 420, 260)]
+            if build in marks_batch.RAPID
+            else [(1120, 630, 460, 190), (960, 850, 370, 220)]
+        )
     )
     return [(l, *r) for l in LEVELS for weights in sets for r in permutations(weights)]
 
@@ -49,6 +59,9 @@ def seed_for(mode, build):
         "critical": 5000000,
         "rapid": 9000000,
         "take_aim": 11000000,
+        "no_scope": 16000000,
+        "unload": 18000000,
+        "both": 20000000,
     }[build]
     return SEEDS[mode] + offset
 
@@ -61,7 +74,7 @@ def predict(keys, build=None):
         level, *ratings = rows[k]
         lines.append(" ".join(map(str, [*data[str(level)], *ratings])))
     seed = seed_for("hybrid", build) - 1
-    sampled = build in marks_batch.RAPID
+    sampled = build in marks_batch.CHANNELS
     out = subprocess.check_output(
         [
             "target/release/examples/marks_search",
@@ -104,7 +117,7 @@ def run(sim, mode, build=None):
         (lambda keys: predict(keys, build)) if mode == "hybrid" else None,
         sample,
         seed=seed_for(mode, build),
-        budgets=LIMITS,
+        budgets=budgets(build),
         reference_n=N,
         workers=4,
         split=True,
@@ -147,7 +160,7 @@ def replay(mode, build=None):
         raise ValueError("Reference sample")
     if sorted(scores, key=lambda k: -scores[k]["dps"])[:5] != r["final"]["shortlist"]:
         raise ValueError("Shortlist")
-    audit(r["final"], LIMITS, seed_for(mode, build) + len(rows), split=True)
+    audit(r["final"], budgets(build), seed_for(mode, build) + len(rows), split=True)
     r["scores"] = scores
     return r
 
