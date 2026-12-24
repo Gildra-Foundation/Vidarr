@@ -65,8 +65,11 @@ pub struct Proc {
 }
 impl Proc {
     pub fn new(seed: u64, trial: u64, rule: RatingProc) -> Self {
+        Self::for_trigger(seed, trial, rule.trigger)
+    }
+    fn for_trigger(seed: u64, trial: u64, trigger: u32) -> Self {
         Self {
-            rng: Stream::new(seed ^ 0x454e434800000000 ^ u64::from(rule.trigger), trial),
+            rng: Stream::new(seed ^ 0x454e434800000000 ^ u64::from(trigger), trial),
             timer: Default::default(),
             end: 0,
             starts: 0,
@@ -75,9 +78,15 @@ impl Proc {
         }
     }
     pub fn attempt(&mut self, rule: RatingProc, now: Ms) -> Result<bool, retail_combat::Error> {
+        self.trigger(rule.rate, rule.duration, now)
+    }
+    pub fn hunt(&mut self, now: Ms) -> Result<bool, retail_combat::Error> {
+        self.trigger(crate::HUNT.rate, crate::HUNT.duration, now)
+    }
+    fn trigger(&mut self, rate: f64, duration: Ms, now: Ms) -> Result<bool, retail_combat::Error> {
         if !self
             .timer
-            .attempt(now, rule.rate, 0, true, |p| self.rng.roll(p))?
+            .attempt(now, rate, 0, true, |p| self.rng.roll(p))?
         {
             return Ok(false);
         }
@@ -86,7 +95,7 @@ impl Proc {
         } else {
             self.starts += 1;
         }
-        self.end = now + rule.duration;
+        self.end = now + duration;
         Ok(true)
     }
     pub fn account(&mut self, now: Ms, until: Ms) {
@@ -110,4 +119,32 @@ fn same_driver_merges_before_rounding() {
         Pair::prepare([Some(8041), Some(7983)]).unwrap()
     );
     assert!(Pair::prepare([None, Some(7967)]).is_err());
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct HuntRule {
+    pub trigger: u32,
+    pub rate: f64,
+    pub duration: Ms,
+    pub rating: f64,
+    pub mastery_share: f64,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum Hunt {
+    Humanoid,
+    Beast,
+    Raid,
+}
+impl Hunt {
+    pub fn start(self, seed: u64, trial: u64) -> (bool, Proc) {
+        let mastery = match self {
+            Self::Humanoid => true,
+            Self::Beast => false,
+            Self::Raid => {
+                Stream::new(seed ^ 0x5241494452414345, trial).roll(crate::HUNT.mastery_share)
+            }
+        };
+        (mastery, Proc::for_trigger(seed, trial, crate::HUNT.trigger))
+    }
 }

@@ -217,6 +217,11 @@ def emit(out):
         manifest["level"],
     ):
         raise ValueError("Mismatched enchant data")
+    line(
+        "pub const HUNT:enchants::HuntRule=enchants::HuntRule{{trigger:{trigger},rate:{rate},duration:{duration},rating:{rating}.0,mastery_share:{mastery_share}}};".format(
+            **weapons["hunt"]
+        )
+    )
     line("pub const WEAPON_RATINGS:&[enchants::RatingProc]=&[")
     for e in weapons["effects"]:
         if (

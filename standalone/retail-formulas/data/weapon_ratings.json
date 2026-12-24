@@ -43,5 +43,12 @@
       "duration": 15000,
       "rating": 125.89889489971858
     }
-  ]
+  ],
+  "hunt": {
+    "trigger": 1252457,
+    "rate": 4.0,
+    "duration": 15000,
+    "rating": 85,
+    "mastery_share": 0.625
+  }
 }

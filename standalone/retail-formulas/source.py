@@ -298,4 +298,64 @@ def weapon_ratings(sim, dbc):
         )
     if {r["id"] for r in effects} != {7982, 7983, 8040, 8041} or len(effects) != 4:
         raise ValueError(effects)
-    return dict(revision=REVISION, level=LEVEL, multiplier=mult, effects=effects)
+    return dict(
+        revision=REVISION,
+        level=LEVEL,
+        multiplier=mult,
+        effects=effects,
+        hunt=hunt_rating(sim, dbc),
+    )
+
+
+def hunt_rating(sim, dbc):
+    raw = item_spell(sim, 1245054, LEVEL)
+    cap = int(re.search(r"Max Scaling Level: (\d+)", raw)[1])
+    if (
+        cap != LEVEL
+        or "Secondary Rating (-7)" not in raw
+        or "Scales with Casting Item's Level" not in raw
+    ):
+        raise ValueError("Check Hunt item scaling")
+    coefficient, trigger = re.search(
+        r"coefficient=([\d.]+)\) \| Trigger Spell: (\d+)", raw
+    ).groups()
+    budget = float(
+        re.search(
+            r"^  \{\s*" + str(cap) + r", [^{]+\{\s*([\d.]+)f",
+            (dbc / "rand_prop_points.inc").read_text(),
+            re.M,
+        )[1]
+    )
+    block = (
+        (dbc / "sc_scale_data.inc")
+        .read_text()
+        .split("__combat_ratings_mult_by_ilvl", 1)[1]
+        .split("// Weapon Multiplier", 1)[1]
+        .split("}", 1)[0]
+        .split("{", 1)[1]
+    )
+    multiplier = float(
+        re.sub(r"//[^\n]*", "", block).replace(",", " ").split()[cap - 1]
+    )
+    driver = item_spell(sim, int(trigger), LEVEL)
+    if "Periodic" not in driver or "Yellow Melee" not in driver:
+        raise ValueError(trigger)
+    rate = float(re.search(r"Real PPM\s+: ([\d.]+)$", driver, re.M)[1])
+    durations = set()
+    for buff, stat in [(1252487, "Crit"), (1252488, "Mastery")]:
+        spell = item_spell(sim, buff, LEVEL)
+        if "Rating: " + stat + " " not in spell:
+            raise ValueError(buff)
+        durations.add(int(re.search(r"Duration\s+: (\d+) seconds", spell)[1]) * 1000)
+    (duration,) = durations
+    cpp = (dbc.parents[1] / "player/unique_gear_midnight.cpp").read_text()
+    races = re.findall(r"RACE_(\w+)", re.search(r"raid_races_12_1 = \{([^}]+)", cpp)[1])
+    if set(races) != {"HUMANOID", "MECHANICAL", "BEAST"}:
+        raise ValueError(races)
+    return dict(
+        trigger=int(trigger),
+        rate=rate,
+        duration=duration,
+        rating=round(float(coefficient) * budget * multiplier),
+        mastery_share=races.count("HUMANOID") / len(races),
+    )
