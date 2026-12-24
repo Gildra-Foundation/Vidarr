@@ -24,6 +24,8 @@ func TestAuctionEncounterRejectsCrossScenarioScores(t *testing.T) {
 		{`"vary_combat_length":0,`, ""},
 		{`"vary_combat_length":0`, `"vary_combat_length":0.2`},
 		{"Patchwerk", "DungeonSlice"},
+		{`"valid_fight_style":true`, `"valid_fight_style":false`},
+		{`"valid_fight_style":true,`, ""},
 	} {
 		if parse(strings.Replace(batchReportFixture, pair[0], pair[1], 1)) {
 			t.Errorf("accepted drift in %s", pair[0])

@@ -14,7 +14,7 @@ import (
 
 const batchReportFixture = `{"version":"1210-01","git_revision":"18428cd3902","sim":{
     "options":{"desired_targets":1,"max_time":120,"fixed_time":true,"vary_combat_length":0,"fight_style":"Patchwerk","iterations":100,"confidence":0.95},
-    "players":[{"collected_data":{"dps":{"mean":4321.87654,"mean_std_dev":0.78,"count":99}}}],
+    "players":[{"valid_fight_style":true,"collected_data":{"dps":{"mean":4321.87654,"mean_std_dev":0.78,"count":99}}}],
     "profilesets":{"metric":"Damage per Second","results":[
         {"name":"c2","mean":8765.4321,"mean_stddev":1.23,"iterations":100},
         {"name":"c1","mean":1234.56789,"mean_stddev":0,"iterations":100}

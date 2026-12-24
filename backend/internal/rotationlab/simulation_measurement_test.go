@@ -64,7 +64,7 @@ func TestAuctionSingleMeasurementPreservesNativeUncertaintyAndRunEnvelope(t *tes
 			input := nativeGearInput(t)
 			input.Precision = precision
 			iterations := e.iterationBudget(input)
-			report := `{"version":"1210-01","git_revision":"18428cd","sim":{"options":{"desired_targets":1,"max_time":120,"fixed_time":true,"vary_combat_length":0,"fight_style":"Patchwerk","iterations":` + strconv.Itoa(iterations) + `,"confidence":0.95},"players":[{"collected_data":{"dps":{"mean":4321.87654,"mean_std_dev":0.780123456789,"count":` + strconv.Itoa(iterations-1) + `}}}]}}`
+			report := `{"version":"1210-01","git_revision":"18428cd","sim":{"options":{"desired_targets":1,"max_time":120,"fixed_time":true,"vary_combat_length":0,"fight_style":"Patchwerk","iterations":` + strconv.Itoa(iterations) + `,"confidence":0.95},"players":[{"valid_fight_style":true,"collected_data":{"dps":{"mean":4321.87654,"mean_std_dev":0.780123456789,"count":` + strconv.Itoa(iterations-1) + `}}}]}}`
 			withNativeEvidence := precision == auctionCandidatePrecision
 			if withNativeEvidence {
 				report = strings.Replace(report, `"collected_data":`, `"gildra_fury_without_leech_healing_v1":true,"collected_data":`, 1)
@@ -146,7 +146,7 @@ func TestAuctionCompactReportsPinnedOutput(t *testing.T) {
 }
 
 func TestFuryLeechEvidenceBelongsOnlyToTheNativePrimaryActor(t *testing.T) {
-	const payload = `{"version":"1210-01","git_revision":"18428cd","sim":{"options":{"desired_targets":1,"max_time":120,"fixed_time":true,"vary_combat_length":0,"fight_style":"Patchwerk","confidence":0.95,"iterations":100},"players":[{"gildra_fury_without_leech_healing_v1":true,"collected_data":{"total_iterations":100,"dps":{"mean":1000,"mean_std_dev":1,"count":99}}}],"profilesets":{"metric":"Damage per Second","results":[{"name":"c1","mean":900,"mean_stddev":1,"iterations":100}]}}}`
+	const payload = `{"version":"1210-01","git_revision":"18428cd","sim":{"options":{"desired_targets":1,"max_time":120,"fixed_time":true,"vary_combat_length":0,"fight_style":"Patchwerk","confidence":0.95,"iterations":100},"players":[{"valid_fight_style":true,"gildra_fury_without_leech_healing_v1":true,"collected_data":{"total_iterations":100,"dps":{"mean":1000,"mean_std_dev":1,"count":99}}}],"profilesets":{"metric":"Damage per Second","results":[{"name":"c1","mean":900,"mean_stddev":1,"iterations":100}]}}}`
 	for _, present := range []bool{true, false} {
 		report := payload
 		if !present {
