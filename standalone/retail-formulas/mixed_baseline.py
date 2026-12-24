@@ -26,6 +26,7 @@ BUILDS = (
     "hero_seven",
     "stargazer",
     "moons_blessing",
+    "lunar_storm",
 )
 N = 40000
 
