@@ -16,6 +16,7 @@ from storm_reference import actions as storm_actions, HERO
 from demise_reference import EXTRA, actions as demise_actions
 from rage_reference import sources, profile_args
 from unhinged_reference import talents as native_talents, NODES
+from frenzy_reference import options as frenzy_options
 from rating_search import NAMES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -116,7 +117,23 @@ NATIVE_GRID = Grid(
     True,
     150,
 )
+FRENZY_GRID = Grid(
+    "frenzy_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [(30, 260, 420, 590), (65, 195, 470, 570), (140, 230, 390, 540)]
+        for ratings in permutations(group)
+    ),
+    1090127,
+    800000,
+    NATIVE_GRID.entries + (112245, 112216, 136076, 112275, 112267),
+    True,
+    True,
+    120,
+)
 GRIDS = {
+    ("frenzy",): FRENZY_GRID,
     ("native",): NATIVE_GRID,
     ("demise",): DEMISE_GRID,
     (): BASE_GRID,
@@ -171,7 +188,7 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
     main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
     if grid.native:
-        args.extend(native_talents(7))
+        args.extend(frenzy_options(3) if grid is FRENZY_GRID else native_talents(7))
     elif grid is DEMISE_GRID:
         args.extend(demise_actions(15))
     elif grid is STORM_GRID:
@@ -208,6 +225,13 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         for j, slot in ((main, "main_hand"), (1 - main, "off_hand"))
     ):
         raise ValueError("Mismatched SimC inputs")
+    if grid is FRENZY_GRID:
+        active = {b["name"] for b in p["buffs"] if b["uptime"] > 0}
+        if (
+            not {"frenzy", "enrage", "violent_euphoria"} <= active
+            or p["collected_data"]["buffed_stats"]["resources"]["rage"] != 130
+        ):
+            raise ValueError("Missing haste buffs or rage capacity")
     if grid.execute and not any(
         s["name"] == "execute" and s["num_executes"]["mean"] > 0 for s in p["stats"]
     ):

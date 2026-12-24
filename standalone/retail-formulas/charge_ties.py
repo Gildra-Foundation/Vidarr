@@ -16,6 +16,7 @@ from rage_search import (
     STORM_GRID,
     DEMISE_GRID,
     NATIVE_GRID,
+    FRENZY_GRID,
 )
 from retail_search.final import Sample
 
@@ -70,6 +71,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demise", action="store_true")
+    mode.add_argument("--frenzy", action="store_true")
     mode.add_argument("--native", action="store_true")
     mode.add_argument("--storm", action="store_true")
     mode.add_argument("--execute", action="store_true")
@@ -77,10 +79,10 @@ if __name__ == "__main__":
     parser.add_argument("simc", nargs="?")
     args = parser.parse_args()
     grid = EXECUTE_GRID if args.execute else CHARGE_GRID
-    if args.native:
-        grid = NATIVE_GRID
+    if args.native or args.frenzy:
+        grid = FRENZY_GRID if args.frenzy else NATIVE_GRID
         ids = finalists(grid)
-        path = Path("native_ties.json")
+        path = Path("frenzy_ties.json" if args.frenzy else "native_ties.json")
     elif args.storm or args.demise:
         grid = DEMISE_GRID if args.demise else STORM_GRID
         ids = finalists(grid)

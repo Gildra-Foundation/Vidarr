@@ -130,7 +130,9 @@ def report(data, grid=BASE_GRID):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "grid", nargs="?", choices=("charges", "execute", "storm", "demise", "native")
+        "grid",
+        nargs="?",
+        choices=("charges", "execute", "storm", "demise", "native", "frenzy"),
     )
     parser.add_argument("--replay-model", action="store_true")
     args = parser.parse_args()
