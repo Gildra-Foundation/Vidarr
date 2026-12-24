@@ -223,13 +223,26 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let build = decode_simc(254, code).unwrap();
     let gaps = Sentinel::coverage(&build);
     assert!(gaps.missing.is_empty());
-    assert!(gaps.unsupported.contains(&128396)); // Master Marksman
-    for entry in [
-        137058, 137057, 137056, 137378, 137377, 137635, 135713, 128397, 128376, 128381, 132194,
-        128384, 128386, 128400, 132195, 128406, 128408,
-    ] {
-        assert!(!gaps.unsupported.contains(&entry));
-    }
+    assert!(gaps.unsupported.contains(&117570)); // Moon's Blessing (hero)
+    let selected = |b: &retail_formulas::loadout::Loadout| {
+        b.active
+            .iter()
+            .filter(|x| x.talent().tree == 2)
+            .map(|x| (x.talent().entry, x.rank()))
+            .collect::<BTreeMap<_, _>>()
+    };
+    let ranks = selected(&build);
+    assert_eq!(ranks.len(), 32);
+    assert!(ranks.keys().all(|entry| !gaps.unsupported.contains(entry)));
+    let both = include_str!("finish_trace.txt")
+        .lines()
+        .nth(12)
+        .unwrap()
+        .split_whitespace()
+        .next()
+        .unwrap();
+    assert_eq!(ranks, selected(&decode_simc(254, both).unwrap()));
+    assert!(Sentinel::decode(both).is_ok());
     assert!(Sentinel::decode(code).is_err());
     for line in include_str!("explosive_trace.txt")
         .lines()
@@ -237,6 +250,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("volley_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
+        .chain(include_str!("finish_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());
