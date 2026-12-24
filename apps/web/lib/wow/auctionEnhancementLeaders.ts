@@ -170,6 +170,10 @@ async function measureLeaders(saved: AuctionEnhancementLeaders, context: Auction
     // control retains a whole category, so its exact quantities must match.
     for (const control of [full, ...previewAlternatives]) {
       signal.throwIfAborted();
+      // Removing every paid edit to an owned item yields exactly the
+      // baseline already measured above. It cannot be a purchase finalist.
+      if (control !== full && !selected.length && !control.ownedChanges?.length &&
+          !control.consumables.length && control.itemsCopper === 0) continue;
       if (seen.has(control.key)) continue;
       seen.add(control.key);
       const consumables = full.consumables.filter(item => control.consumables.some(c =>

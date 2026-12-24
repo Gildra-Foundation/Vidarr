@@ -98,7 +98,7 @@ test('precise refinement retains the faster affordable category and refreshes it
     const edit=changes?.[0];
     return sim(1000+(edit?.gems.length?150:0)-(edit?.enchantId?30:0),750);
   }},[],signal);
-  assert.equal(calls,5);
+  assert.equal(calls,4,'baseline, both, gems, enchants');
   assert.deepEqual(keys(result.stage),['gems']);
   assert.equal(result.stage.recommendations[0].configuration.totalCopper,150);
   assert.equal(result.stage.recommendations[0].configuration.previewAlternatives,undefined);
