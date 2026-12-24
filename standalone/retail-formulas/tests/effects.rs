@@ -159,7 +159,7 @@ fn fury_conditions() {
     for hit in [Bloodthirst, Bloodbath] {
         assert_eq!(base.trigger_chance(hit, true), Some(0.30));
         assert_eq!(f.trigger_chance(hit, true), Some(1.));
-        assert_eq!(f.trigger_chance(hit, false), Some(0.30));
+        assert_eq!(f.trigger_chance(hit, false), Some(0.45));
         assert_eq!(f.reset_chance(hit, true), None);
     }
     for hit in [RagingBlow, CrushingBlow] {

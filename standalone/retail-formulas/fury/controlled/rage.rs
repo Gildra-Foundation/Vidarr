@@ -220,7 +220,7 @@ impl RagePlan {
     fn control_build(entries: &[(u32, u8)], slayer: bool) -> Result<super::Fury, crate::Error> {
         for &(id, _) in entries {
             match id {
-                112259 | 112255 | 112276 | 112245 | 112216 => (),
+                112259 | 112255 | 112276 | 112245 | 112216 | 112268 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
                 | 112275 | 112267
@@ -250,6 +250,10 @@ impl RagePlan {
         }
         let mut common = Plan::reckless_abandon(stats)?;
         let blows = BlowPlan::prepare(build, &mut common)?;
+        common.fresh_meat = build.entry(112268).is_some();
+        common.proc_chance = build
+            .trigger_chance(super::Strike::Bloodthirst, false)
+            .unwrap();
         let raw = super::super::raw;
         let mastery = spell(76856).unwrap().effects[2].sp * stats.mastery_points / 100.;
         let auto = 1. + raw(137050, 5) / 100.;

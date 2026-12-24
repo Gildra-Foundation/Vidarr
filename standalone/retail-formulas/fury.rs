@@ -56,7 +56,7 @@ impl Fury {
         Some(if first_on_target && self.entry(112268).is_some() {
             1.
         } else {
-            raw(id, 3) / 100.
+            (raw(id, 3) + self.raw(112268, 1)) / 100.
         })
     }
     /// Deft Experience extends an active buff after Bloodthirst or Bloodbath.

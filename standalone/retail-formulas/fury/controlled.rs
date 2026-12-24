@@ -109,6 +109,7 @@ pub struct Plan {
     direct_factor: f64,
     crit: f64,
     proc_chance: f64,
+    fresh_meat: bool,
     crit_bonus: f64,
     bt_crit: f64,
     extension: Ms,
@@ -159,6 +160,7 @@ impl Plan {
             enrage: duration(184362),
             crit: stats.crit,
             direct_factor: (1. - stats.armor_reduction) * (1. + stats.versatility),
+            fresh_meat: false,
             proc_chance: build.trigger_chance(Strike::Bloodthirst, false).unwrap(),
             crit_bonus,
             bt_crit: (stats.crit + build.raw(112292, 1) / 100.).min(1.),
@@ -192,6 +194,7 @@ impl Plan {
             reck_ready: if self.abandon.is_some() { 0 } else { Ms::MAX },
             reck_until: 0,
             target: None,
+            fresh_meat: self.fresh_meat,
             dot: self.abandon.as_ref().map(|a| a.bleed.ticks.clone()),
             enrage_ms: 0.,
             reck_ms: 0,
@@ -213,6 +216,7 @@ impl Plan {
 pub struct Rotation<'a> {
     plan: &'a Plan,
     target: Option<u32>,
+    fresh_meat: bool,
     reck_ready: Ms,
     reck_until: Ms,
     dot: Option<retail_combat::periodic::ExtendedTicks>,
@@ -245,8 +249,14 @@ impl Rotation<'_> {
     fn after_bloodthirst(&mut self, now: Ms, chance: f64) {
         self.scratch.clear();
         let p = self.plan;
+        // The first normal or background hit consumes the same target flag.
+        let proc = if std::mem::take(&mut self.fresh_meat) {
+            1.
+        } else {
+            p.proc_chance
+        };
         for &(until, mass) in &self.states {
-            for (trigger, prob) in [(true, p.proc_chance), (false, 1. - p.proc_chance)] {
+            for (trigger, prob) in [(true, proc), (false, 1. - proc)] {
                 let end = if trigger { now + p.enrage } else { until };
                 for (n, crit) in [(1, 1. - chance), (2, chance)] {
                     let expiry = if end > now { end + n * p.extension } else { 0 };
