@@ -41,3 +41,17 @@ class Confirmation(unittest.TestCase):
             z=3,
         )
         self.assertEqual(decision(final)["chosen"], 0)
+
+    def test_fury_unresolved(self):
+        source = (ROOT / "ring_fury_joint.json").read_bytes()
+        row = json.loads((ROOT / "ring_fury_confirm.json").read_bytes())
+        self.assertEqual(row["source_sha256"], sha256(source).hexdigest())
+        final = row["final"]
+        audit(final, (5000,), 480000000, baseline=0)
+        self.assertEqual(
+            final["shortlist"],
+            [i for i in json.loads(source)["final"]["remaining"] if i],
+        )
+        self.assertFalse(final["resolved"])
+        self.assertEqual(row["chosen"], 0)
+        self.assertEqual(row["receipt"]["result"]["totalCopper"], 0)

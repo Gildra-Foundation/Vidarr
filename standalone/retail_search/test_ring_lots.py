@@ -161,3 +161,9 @@ class Rings(unittest.TestCase):
         row["screen"].pop(18)
         with self.assertRaisesRegex(ValueError, "Different upgrade selections"):
             check_upgrades(row["regional"], row["catalog"], row["screen"])
+
+    def test_joint_fury(self):
+        row = json.loads((ROOT / "ring_fury_joint.json").read_bytes())
+        self.verify_run(self.market, row, 100, 470000000)
+        self.assertEqual(len(row["screen"]), 43)
+        self.assertEqual(row["chosen"], 0)
