@@ -112,3 +112,22 @@ class Rings(unittest.TestCase):
                 self.assertEqual(
                     best["sample"]["dps"], row["assembly"]["comparison"]["candidateDps"]
                 )
+
+    def test_refined_frost_purchase(self):
+        first = json.loads((ROOT / "ring_runs/251.json").read_bytes())
+        row = json.loads((ROOT / "ring_frost_refine.json").read_bytes())
+        self.verify_run(self.market, row, 1500, 430000000)
+        self.assertEqual(row["sha256"], first["sha256"])
+        self.assertEqual(
+            [x["gear"] for x in first["screen"]], [x["gear"] for x in row["screen"]]
+        )
+        self.assertFalse(first["final"]["resolved"])
+        self.assertEqual(first["chosen"], 0)
+        self.assertTrue(row["final"]["resolved"])
+        result = row["screen"][row["chosen"]]["receipt"]["result"]
+        self.assertEqual(result["purchases"], row["assembly"]["purchases"])
+        (lot,) = result["purchases"]
+        self.assertEqual(
+            (lot["auctionId"], lot["slotType"], result["totalCopper"]),
+            (101, "FINGER_1", 70000),
+        )
