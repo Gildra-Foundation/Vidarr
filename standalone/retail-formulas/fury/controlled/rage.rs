@@ -245,6 +245,7 @@ impl RagePlan {
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
                 | 117381 | 117407 | 117385 | 117406 | 117398 | 123770 | 136074 | 136076
                 | 112275 | 112267 | 112272 | 136449 | 112270 | 112271 | 136451 | 112296
+                | 136453
                     if slayer =>
                 {
                     ()
@@ -1069,7 +1070,16 @@ impl Actor for Fighter<'_> {
                     }
                 }
             }
+            // The four Rampage children evaluate the aura on impact.
+            let wrath = if i < p.parts.len() {
+                p.execute
+                    .as_ref()
+                    .map_or(1., |plan| self.execute.rampage_factor(plan, now))
+            } else {
+                1.
+            };
             let amount = part.base
+                * wrath
                 * (1. + crit)
                 * (1. + p.mastery * self.rotation.enraged(now))
                 * target_factor;

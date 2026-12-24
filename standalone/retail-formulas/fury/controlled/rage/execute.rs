@@ -10,6 +10,8 @@ pub(super) struct Plan {
     minimum: f64,
     maximum: f64,
     pub gain: f64,
+    wrath_duration: Ms,
+    wrath_factor: f64,
     icd: Ms,
     lifetime: Ms,
     cap: u16,
@@ -55,6 +57,21 @@ impl Plan {
         let extra = maximum - minimum + build.raw(112300, 2) / divisor;
         let sd = spell(29725).unwrap();
         let buff = spell(52437).unwrap();
+        let (wrath_duration, wrath_factor) = if let Some(talent) = build.entry(136453) {
+            let id = talent
+                .effects()
+                .find(|e| e.effect.index == 2)
+                .ok_or(crate::Error::Entry)?
+                .effect
+                .trigger;
+            let aura = spell(id).ok_or(crate::Error::Entry)?;
+            let factor = crate::shared_modifier(&[184707, 184709, 201364, 201363], |child| {
+                aura.effects().find_map(|e| e.amount_factor(child, false))
+            })?;
+            (super::super::duration(id), factor)
+        } else {
+            (0, 1.)
+        };
         Ok(Self {
             hands: std::array::from_fn(|i| {
                 Part::prepare(&execute.effects[i], i == 1, stats, direct)
@@ -67,7 +84,10 @@ impl Plan {
             clock: Clock::prepare(1. + stats.haste, build),
             minimum: base,
             maximum: base + extra,
-            gain: (execute.effects[2].value + build.raw(112300, 3)) / divisor,
+            wrath_duration,
+            wrath_factor,
+            gain: (execute.effects[2].value + build.raw(112300, 3) + build.raw(136453, 1))
+                / divisor,
             icd: sd.timing.internal_ms.unwrap(),
             lifetime: super::super::duration(buff.id),
             cap: buff.max_stacks.unwrap(),
@@ -78,6 +98,7 @@ impl Plan {
 #[derive(Default)]
 pub struct State {
     timer: RealPpm,
+    wrath_until: Ms,
     pub(super) ready: Ms,
     stacks: u16,
     expires: Ms,
@@ -88,6 +109,13 @@ pub struct State {
 }
 
 impl State {
+    pub(super) fn rampage_factor(&self, p: &Plan, now: Ms) -> f64 {
+        if now < self.wrath_until {
+            p.wrath_factor
+        } else {
+            1.
+        }
+    }
     pub(super) fn up(&self, now: Ms) -> bool {
         self.stacks != 0 && now < self.expires
     }
@@ -99,6 +127,7 @@ impl State {
         *rage -= cost;
         self.spent += cost;
         self.casts += 1;
+        self.wrath_until = now + p.wrath_duration;
         self.ready = now + clock.cooldown;
     }
     pub(super) fn trigger(&mut self, p: &Plan, now: Ms) {
