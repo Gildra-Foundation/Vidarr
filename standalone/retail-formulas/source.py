@@ -615,6 +615,8 @@ def mid2_effects(sim, dbc):
     coeff = scaled(spell(1288183, 289))
     fire, dot, mastery = map(spell, (1286970, 1287663, 1287771))
     period = 1000 * int(re.search(r"cosmic every (\d+) seconds", dot)[1])
+    if "Can't Crit (93)" not in fire or "Periodic Can Crit" in dot:
+        raise ValueError("Check rune critical damage")
     if "Asynchronous Aura" not in mastery or "Trigger Spell: 1288183" not in spell(
         1279599
     ):

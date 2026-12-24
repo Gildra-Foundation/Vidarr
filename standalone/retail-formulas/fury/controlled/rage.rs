@@ -278,6 +278,35 @@ impl SlayerTalents {
         }
     }
 
+    /// Only the checked Fire / Lynxlike / Lingering / Masterful / Overload
+    /// selection has a combat implementation. Never discard unknown runes.
+    pub fn with_mid2_runes(text: &str) -> Result<Self, crate::Error> {
+        let build = crate::loadout::from_profile(72, text)?;
+        let mut runes: Vec<_> = build
+            .allocated
+            .into_iter()
+            .filter(|(id, _)| crate::talent(*id).is_some_and(|t| t.tree == 6))
+            .collect();
+        runes.sort_unstable();
+        if runes
+            != [
+                (136814, 1),
+                (136817, 1),
+                (136818, 1),
+                (136822, 1),
+                (136823, 1),
+            ]
+        {
+            return Err(crate::Error::Entry);
+        }
+        let tree = text
+            .lines()
+            .filter(|s| !s.trim().starts_with("omnium_talents="))
+            .collect::<Vec<_>>()
+            .join("\n");
+        Self::from_profile(&tree)
+    }
+
     pub fn from_profile(text: &str) -> Result<Self, crate::Error> {
         let build = crate::loadout::from_profile(72, text)?;
         let coverage = Self::coverage(&build);
@@ -346,7 +375,9 @@ impl SlayerTalents {
 
 pub struct RagePlan {
     enchants: crate::enchants::Pair,
-    rating_profiles: [Option<Box<plate::RatingProfile>>; 5],
+    mid2: Option<bool>,
+    rune_factor: f64,
+    rating_profiles: Vec<Option<Box<plate::RatingProfile>>>,
     hunt: Option<crate::enchants::Hunt>,
     rite: Option<plate::RiteProfile>,
     heart: Option<[Vec<f64>; 2]>,
@@ -497,6 +528,8 @@ impl RagePlan {
         Ok(Self {
             enchants: Default::default(),
             rating_profiles: Default::default(),
+            mid2: None,
+            rune_factor: 1.,
             hunt: None,
             rite: None,
             heart: None,
@@ -701,6 +734,7 @@ impl RagePlan {
                 .gaze
                 .as_ref()
                 .map(|_| crate::trinkets::Gaze::new(seed, trial)),
+            mid2: self.mid2.map(|r| crate::mid2::Armor::new(seed, trial, r)),
             ritual: self
                 .rite
                 .as_ref()
@@ -771,6 +805,7 @@ pub struct Fighter<'a> {
     insight: Option<plate::Insight>,
     pub heart: Option<crate::trinkets::Heart>,
     pub gaze: Option<crate::trinkets::Gaze>,
+    pub mid2: Option<crate::mid2::Armor>,
     pub ritual: Option<crate::enchants::Ritual>,
     pub rite: Option<crate::enchants::Rite>,
     pub hunt_proc: Option<(bool, crate::enchants::Proc)>,
@@ -908,10 +943,16 @@ impl Actor for Fighter<'_> {
         let target = self.rotation.target(w)?;
         let p = self.plan;
         let mut mask = usize::from(self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
+        let tick = self
+            .mid2
+            .as_mut()
+            .and_then(|a| a.rune.as_mut())
+            .is_some_and(|r| r.advance(now));
         let mut vers = 1.;
         if let Some(rule) = &p.rite {
             let flags = |i: usize| {
-                usize::from(self.rite.as_ref().is_some_and(|r| now < r.ends[i]))
+                4 * self.mid2.as_ref().map_or(0, |a| a.coord(now, i))
+                    + usize::from(self.rite.as_ref().is_some_and(|r| now < r.ends[i]))
                     + 2 * usize::from(self.ritual.as_ref().is_some_and(|r| now < r.ends[i]))
             };
             mask |= flags(2);
@@ -959,7 +1000,9 @@ impl Actor for Fighter<'_> {
             || self.pending.next_event() == Some(now)
             || (self.storm.active() && self.storm.next(Ms::MAX) == now);
         self.rotation.rb.advance(now)?;
-        if self.speed.next() == now {
+        let gear = self.mid2.as_ref().map_or(0, |a| a.coord(now, 1));
+        if self.speed.next() == now || self.speed.armor != gear {
+            self.speed.armor = gear;
             self.update_speed(now)?;
         }
         if p.focus && self.swings.contains(&now) && self.rotation.states.len() > 1 {
@@ -983,7 +1026,8 @@ impl Actor for Fighter<'_> {
                 let lining = self.insight.as_ref().is_some_and(|s| now < s.end);
                 let stacks = self.gaze.as_mut().map_or(0, |g| g.stacks(now));
                 if let Some(n) = self.ulatek.as_ref().and_then(|u| u.active(now)) {
-                    p.ulatek.as_ref().unwrap().scales[n][state.count()]
+                    p.ulatek.as_ref().unwrap().scales
+                        [n + usize::from(lining) * (crate::ULATEK.cap + 1)][state.count()]
                 } else if stacks > 0 {
                     p.gaze.as_ref().unwrap()[2 * (stacks - 1) + usize::from(lining)][state.count()]
                 } else if lining {
@@ -994,6 +1038,16 @@ impl Actor for Fighter<'_> {
             }
             _ => berserk::Scale::BASE,
         };
+        if tick {
+            // Fire and Lingering cannot crit.
+            out.emit(Event {
+                source: 0,
+                target,
+                kind: Kind::Damage,
+                spell: 1287663,
+                amount: crate::MID2.tick * p.rune_factor * vers,
+            })?;
+        }
         let mut item_hit = false;
         if let Some(z) = &mut self.zuljan {
             let mul = vers
@@ -1636,6 +1690,11 @@ impl Actor for Fighter<'_> {
                         .ritual
                         .as_ref()
                         .map_or(rule.ratings, |r| r.ratings(now, rule.ratings));
+                    let ratings = if let Some(a) = &self.mid2 {
+                        std::array::from_fn(|i| ratings[i] + crate::mid2::delta(i, a.coord(now, i)))
+                    } else {
+                        ratings
+                    };
                     if rite.attempt(now, ratings, rule.amount)? {
                         self.speed.enchant_end = rite.ends[1];
                         self.update_speed(now)?;
@@ -1658,6 +1717,37 @@ impl Actor for Fighter<'_> {
                 self.update_speed(now)?;
             }
         }
+        if let Some(a) = &mut self.mid2 {
+            if weapon_event {
+                a.attempt(now)?;
+            }
+            if let Some(r) = &mut a.rune {
+                if (weapon_event || eligible || tick)
+                    && r.attempt(
+                        now,
+                        direct
+                            || item_hit
+                            || tick
+                            || self.bleeds.next() == now
+                            || eligible && !stack_event,
+                    )?
+                {
+                    // Fire and Lingering cannot crit.
+                    out.emit(Event {
+                        source: 0,
+                        target,
+                        kind: Kind::Damage,
+                        spell: 1286970,
+                        amount: crate::MID2.fire * p.rune_factor * vers,
+                    })?;
+                }
+            }
+            let gear = a.coord(now, 1);
+            if gear != self.speed.armor {
+                self.speed.armor = gear;
+                self.update_speed(now)?;
+            }
+        }
         // The action pass already ran. A late haste proc can truncate the
         // final millisecond of a queued cooldown (MID1, seed 7700782,
         // trial 8418). Wake on the next tick without moving the cooldown.
@@ -1675,6 +1765,7 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
+        let next = self.mid2.as_ref().map_or(next, |a| next.min(a.next(now)));
         let next = self.ulatek.as_ref().map_or(next, |u| next.min(u.next()));
         let next = self.zuljan.as_ref().map_or(next, |z| next.min(z.next()));
         let next = self.berserk.as_ref().map_or(next, |b| next.min(b.next()));
@@ -1685,6 +1776,13 @@ impl Actor for Fighter<'_> {
                 .next(next.min(self.speed.next()).min(self.bleeds.next())),
         )?;
         let until = event.unwrap_or(w.end).min(w.end);
+        if let Some(a) = &mut self.mid2 {
+            a.legs.account(now, until);
+            a.neck.account(now, until);
+            if let Some(r) = &mut a.rune {
+                r.account(now, until);
+            }
+        }
         if let Some(u) = &mut self.ulatek {
             u.account(now, until);
         }

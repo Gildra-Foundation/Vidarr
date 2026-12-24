@@ -108,6 +108,7 @@ fn plate() {
 
 #[derive(Clone, Copy, Default)]
 struct Setup {
+    mid2: Option<bool>,
     ulatek: bool,
     venom: bool,
     guillotine: bool,
@@ -130,6 +131,7 @@ fn prepare(
     expected: &[f64],
 ) -> RagePlan {
     let Setup {
+        mid2,
         ulatek,
         venom,
         guillotine,
@@ -195,7 +197,7 @@ fn prepare(
     }
     assert_eq!(ratings, expected);
     // The MID2 control omits the strength gem on the helmet.
-    if jade {
+    if jade && mid2.is_none() {
         strength -= 23.;
     }
     let mut dps = [93.32467651367188, 102.43816375732422];
@@ -218,6 +220,7 @@ fn prepare(
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
     let effects = EquipmentEffects {
+        mid2,
         ulatek_level: ulatek.then_some(344),
         ritual_level: venom.then_some(331),
         venomfang_level: venom.then_some(344),
@@ -229,7 +232,11 @@ fn prepare(
         hunt,
         weapon_enchants: enchants,
         voidclaw_level: glove.then_some(289),
-        arcanoweave_level: lining.then_some(285),
+        arcanoweave_level: if mid2.is_some() {
+            Some(331)
+        } else {
+            lining.then_some(285)
+        },
         ring_enchants: rings.unwrap_or_default().map(|id| (id != 0).then_some(id)),
     };
     let plan =
@@ -519,7 +526,7 @@ fn lining() {
 #[derive(Default)]
 struct RingLog {
     total: f64,
-    parts: [f64; 12],
+    parts: [f64; 14],
 }
 impl Sink for RingLog {
     fn record(&mut self, _: Ms, e: Event) {
@@ -537,6 +544,8 @@ impl Sink for RingLog {
             1306635 => 9,
             1306639 => 10,
             1305374 => 11,
+            1286970 => 12,
+            1287663 => 13,
             _ => return,
         };
         self.parts[part] += e.amount;
@@ -1173,4 +1182,99 @@ fn ulatek() {
         / 3.;
     println!("max {max:.5} gain {gains:.5} timing {timing:.4} parts {parts:.4}");
     assert!(max <= 0.5 && gains <= 0.2 && timing <= 1. && parts < 2.);
+}
+
+#[test]
+fn native_mid2() {
+    let profile = include_str!("../../fury-poc/inputs/MID2.simc");
+    let race = ProbeRace::from_profile(profile).unwrap();
+    let text = profile
+        .lines()
+        .filter(|s| !s.starts_with("omnium_talents="))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let tree = SlayerTalents::from_profile(&text).unwrap();
+    let mut totals = Vec::new();
+    let mut ratios = Vec::new();
+    let mut max = 0_f64;
+    let mut parts = 0_f64;
+    let mut timing = 0_f64;
+    for (i, row) in include_str!("mid2_native.csv").lines().skip(1).enumerate() {
+        let v: Vec<f64> = row.split(',').map(|x| x.parse().unwrap()).collect();
+        let plan = prepare(
+            &tree,
+            race,
+            Setup {
+                mid2: Some(v[0] > 0.),
+                jade: true,
+                venom: true,
+                guillotine: true,
+                ulatek: true,
+                rings: Some([7967; 2]),
+                enchants: [(v[2] > 0.).then_some(v[2] as u32); 2],
+                ..Default::default()
+            },
+            4,
+            v[1] > 0.,
+            1,
+            &v[3..7],
+        );
+        let fight = Encounter::new(vec![Phase {
+            duration: (v[7] * 1000.) as u64,
+            enemies: vec![1],
+            moving: false,
+            in_melee: true,
+        }])
+        .unwrap();
+        let mut log = RingLog::default();
+        let n = 10000;
+        let mut sums = [0.; 5];
+        for t in 0..n {
+            let mut a = plan.start(7700789, t);
+            fight.run(&mut a, &mut log).unwrap();
+            sums[2] += a.insight().unwrap().2 as f64 / (10. * v[7]);
+            let gear = a.mid2.unwrap();
+            sums[0] += gear.legs.uptime as f64 / (10. * v[7]);
+            sums[1] += gear.neck.uptime as f64 / (10. * v[7]);
+            if let Some(r) = gear.rune {
+                sums[3] += r.uptime as f64 / (10. * v[7]);
+                sums[4] += r.hits as f64;
+            }
+        }
+        let sec = n as f64 * v[7];
+        let dps = log.total / sec;
+        let err = 100. * (dps / v[9] - 1.);
+        assert!(err.is_finite());
+        max = max.max(err.abs());
+        let diff = std::array::from_fn::<_, 5, _>(|k| sums[k] / n as f64 - v[21 + k]);
+        for x in diff {
+            timing = timing.max(x.abs());
+        }
+        let components = std::array::from_fn::<_, 10, _>(|k| {
+            let amount = log.parts[[0, 1, 2, 3, 8, 9, 10, 11, 12, 13][k]] / sec;
+            if v[11 + k] == 0. {
+                assert_eq!(amount, 0.);
+                0.
+            } else {
+                100. * (amount / v[11 + k] - 1.)
+            }
+        });
+        for x in components {
+            assert!(x.is_finite());
+            parts = parts.max(x.abs());
+        }
+        println!("{i} dps {dps:.3} err {err:.5} timing {diff:.3?} parts {components:.3?}");
+        totals.push(dps);
+        ratios.push(v[9]);
+    }
+    assert_eq!(totals.len(), 10);
+    for base in [0, 4] {
+        let gains = (base + 1..base + 4)
+            .map(|i| 100. * (totals[i] / totals[base] - ratios[i] / ratios[base]).abs())
+            .sum::<f64>()
+            / 3.;
+        println!("{base} max {max:.5} gain {gains:.5} timing {timing:.4} parts {parts:.4}");
+        assert!(gains <= 0.2);
+    }
+    assert!(max <= 0.5 && timing <= 1. && parts < 3.);
 }

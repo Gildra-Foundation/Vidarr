@@ -33,6 +33,7 @@ pub(super) struct Plan {
     enrage_offset: usize,
     euphoria_offset: usize,
     pub clocks: Vec<Clock>,
+    pub armor_offset: usize,
     pub ritual_offset: usize,
     pub enchant_offset: usize,
 }
@@ -119,6 +120,7 @@ impl Plan {
             enrage_offset,
             euphoria_offset,
             clocks,
+            armor_offset: 0,
             ritual_offset: 0,
             enchant_offset: 0,
         })
@@ -127,6 +129,7 @@ impl Plan {
 pub(super) struct State {
     pub frenzy: Option<TimedStacks>,
     pub index: usize,
+    pub armor: usize,
     pub ritual_end: Ms,
     pub enchant_end: Ms,
     pub enrage_end: Ms,
@@ -142,6 +145,7 @@ impl State {
         Self {
             frenzy: plan.and_then(|p| p.frenzy).map(StackRule::start),
             index: 0,
+            armor: 0,
             ritual_end: Ms::MAX,
             enchant_end: Ms::MAX,
             enrage_end: Ms::MAX,
@@ -225,6 +229,7 @@ impl Fighter<'_> {
             state.enchant_end = Ms::MAX;
         }
         let index = count
+            + state.armor * plan.armor_offset
             + plan.ritual_offset * usize::from(state.ritual_end != Ms::MAX)
             + plan.enchant_offset * usize::from(state.enchant_end != Ms::MAX)
             + plan.enrage_offset * usize::from(state.enrage_end != Ms::MAX)

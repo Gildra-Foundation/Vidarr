@@ -150,12 +150,30 @@ impl SlayerTalents {
         let ids = slots.0;
         let mut stats = stats;
         stats.critical = stats.critical.with_rings(effects.ring_enchants)?;
+        let native = effects.mid2.is_some();
+        if native {
+            if ids[6] != 271878
+                || ids[0] != 271456
+                || effects.ritual_level != Some(331)
+                || effects.arcanoweave_level != Some(331)
+            {
+                return Err(Error::Entry);
+            }
+            stats.critical = stats.critical.with_diamond(4)?;
+        }
         let mut plan = self.prepare_with_plate(stats, ap, weapons, armor, slots)?;
+        plan.mid2 = effects.mid2;
+        plan.rune_factor = 1. + stats.versatility;
+        let lining = if native {
+            f64::from(crate::MID2.lining)
+        } else {
+            crate::ARCANOWEAVE.4
+        };
         if let Some(level) = effects.ulatek_level {
             let u = &crate::ULATEK;
             if level != u.level
                 || effects.trinkets.iter().any(Option::is_some)
-                || effects.arcanoweave_level.is_some()
+                || (!native && effects.arcanoweave_level.is_some())
                 || plan.speed.is_none()
             {
                 return Err(Error::Entry);
@@ -163,10 +181,11 @@ impl SlayerTalents {
             let curve = plan.berserk.as_ref().ok_or(Error::Entry)?;
             plan.ulatek = Some(UlatekProfile {
                 damage: u.damage * (1. - stats.armor_reduction) * (1. + stats.versatility),
-                scales: (0..=u.cap)
+                scales: (0..=(if native { 2 * u.cap + 1 } else { u.cap }))
                     .map(|i| {
                         curve.with_strength(
-                            u.strength(i) * crate::fury::equipped::plate_factor(true),
+                            (u.strength(i % (u.cap + 1)) + if i > u.cap { lining } else { 0. })
+                                * crate::fury::equipped::plate_factor(true),
                         )
                     })
                     .collect(),
@@ -201,17 +220,20 @@ impl SlayerTalents {
                 return Err(Error::Entry);
             }
             let amount = rite.unwrap_or(0.);
-            let mut crit = [0.; 4];
-            let mut vers = [1.; 4];
-            for mask in 1..=3 {
+            let mut crit = [0.; 24];
+            let mut vers = [1.; 24];
+            for mask in 1..if native { 24 } else { 4 } {
                 let add = if mask & 1 != 0 { amount } else { 0. }
                     + if mask & 2 != 0 {
                         crate::RITUAL.rating
                     } else {
                         0.
                     };
-                crit[mask] = boost(stats, 0, add)?.crit - stats.crit;
-                vers[mask] = (1. + boost(stats, 3, add)?.versatility) / (1. + stats.versatility);
+                crit[mask] =
+                    boost(stats, 0, add + crate::mid2::delta(0, mask / 4))?.crit - stats.crit;
+                vers[mask] = (1.
+                    + boost(stats, 3, add + crate::mid2::delta(3, mask / 4))?.versatility)
+                    / (1. + stats.versatility);
             }
             plan.rite = Some(RiteProfile {
                 ratings: stats.rating_source.ok_or(Error::Stats)?.0,
@@ -226,7 +248,14 @@ impl SlayerTalents {
         };
         plan.hunt = effects.hunt;
         // Low bit is the mastery enchant. Hunt grants either mastery (2) or crit (4).
-        for mask in 1..=5 {
+        let profiles = match effects.mid2 {
+            None => 6,
+            Some(false) => 24,
+            Some(true) => 24 * (crate::MID2.cap + 1),
+        };
+        plan.rating_profiles.resize_with(profiles - 1, || None);
+        for slot in 1..profiles {
+            let mask = if native { slot % 4 } else { slot };
             let mut active = stats;
             if mask & 1 != 0 {
                 let Some(amount) = rite.or_else(|| rules.mastery.map(|r| r.rating)) else {
@@ -249,8 +278,11 @@ impl SlayerTalents {
                     crate::HUNT.rating,
                 )?;
             }
+            if native {
+                active = boost(active, 2, crate::mid2::delta(2, slot / 4))?;
+            }
             let bonus = self.prepare_with_plate(active, ap, weapons, armor, PlateSlots(ids))?;
-            plan.rating_profiles[mask - 1] = Some(Box::new(RatingProfile {
+            plan.rating_profiles[slot - 1] = Some(Box::new(RatingProfile {
                 common: bonus.common,
                 mastery: bonus.mastery,
                 bleeds: bonus.bleeds,
@@ -258,7 +290,7 @@ impl SlayerTalents {
             }));
         }
         let haste = rite.or_else(|| rules.haste.map(|r| r.rating));
-        for mask in 1..=3 {
+        for mask in 1..if native { 24 } else { 4 } {
             if (mask & 1 != 0 && haste.is_none()) || (mask & 2 != 0 && !ritual) {
                 continue;
             }
@@ -268,11 +300,14 @@ impl SlayerTalents {
                 } else {
                     0.
                 };
-            let mut faster = boost(stats, 1, amount)?;
+            let mut faster = boost(stats, 1, amount + crate::mid2::delta(1, mask / 4))?;
             if self.0.entry(112224).is_some() {
                 faster.haste = (1. + faster.haste) * (1. + self.0.raw(112224, 1) / 100.) - 1.;
             }
             let speed = plan.speed.as_mut().ok_or(Error::Entry)?;
+            if mask == 4 {
+                speed.armor_offset = speed.clocks.len();
+            }
             if mask == 1 {
                 speed.enchant_offset = speed.clocks.len();
             }
@@ -285,7 +320,9 @@ impl SlayerTalents {
         }
         plan.enchants = rules;
         if let Some(level) = effects.arcanoweave_level {
-            let (id, cached, rate, duration, primary) = crate::ARCANOWEAVE;
+            let (id, cached, rate, duration, _) = crate::ARCANOWEAVE;
+            let primary = lining;
+            let cached = if native { 331 } else { cached };
             if ids[3] != id || level != cached {
                 return Err(Error::Entry);
             }
@@ -353,6 +390,7 @@ impl SlayerTalents {
 /// Optional on-use/equip effects must be explicitly decoded from the item.
 #[derive(Clone, Copy, Default)]
 pub struct EquipmentEffects {
+    pub mid2: Option<bool>,
     pub ulatek_level: Option<u32>,
     pub ritual_level: Option<u32>,
     pub venomfang_level: Option<u32>,
@@ -435,8 +473,8 @@ fn boost(stats: CombatStats, index: usize, amount: f64) -> Result<CombatStats, E
 pub(super) struct RiteProfile {
     pub ratings: [f64; 4],
     pub amount: f64,
-    pub crit: [f64; 4],
-    pub vers: [f64; 4],
+    pub crit: [f64; 24],
+    pub vers: [f64; 24],
     pub ritual: bool,
 }
 
