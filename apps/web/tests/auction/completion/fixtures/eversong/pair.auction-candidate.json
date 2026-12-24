@@ -1,0 +1,776 @@
+{
+  "sources": [
+    "3a5387b772e6bed9e276674824f01d02f19a651cf4397c601d75e9f3317adfa1",
+    "6e2b764da0a4540fb4e3431254b338530b66b5a9d6bae8d4ba5110d1bd43c0a6"
+  ],
+  "scores": {
+    "": {
+      "dps": 155446,
+      "dpsMean": 155445.50674649465,
+      "dpsError": 590.8171155626895,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165467,
+      "dpsMean": 165466.5383494006,
+      "dpsError": 632.1152606628625,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:1b3d15070ef25696129c8e13e686582c": {
+      "dps": 155757,
+      "dpsMean": 155756.58847798212,
+      "dpsError": 591.9280266055088,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:1b3d15070ef25696129c8e13e686582c+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165743,
+      "dpsMean": 165742.9150358053,
+      "dpsError": 633.086992278717,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:1b3d15070ef25696129c8e13e686582c+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162920,
+      "dpsMean": 162919.96462964357,
+      "dpsError": 601.5607386761873,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:1b3d15070ef25696129c8e13e686582c+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161896,
+      "dpsMean": 161896.23814880286,
+      "dpsError": 613.7742367608888,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:1b3d15070ef25696129c8e13e686582c+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162689,
+      "dpsMean": 162689.42126556768,
+      "dpsError": 600.7275628908505,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:1b3d15070ef25696129c8e13e686582c+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162601,
+      "dpsMean": 162600.82368423982,
+      "dpsError": 552.8518380847216,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:28de04596a7e913d086ccca771f29b22": {
+      "dps": 155546,
+      "dpsMean": 155545.86667839318,
+      "dpsError": 591.1233847615733,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:28de04596a7e913d086ccca771f29b22+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165553,
+      "dpsMean": 165552.87894618287,
+      "dpsError": 632.4170907044363,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:28de04596a7e913d086ccca771f29b22+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162720,
+      "dpsMean": 162719.61898621143,
+      "dpsError": 600.7924770273337,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:28de04596a7e913d086ccca771f29b22+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161671,
+      "dpsMean": 161671.47528273033,
+      "dpsError": 613.0171774168833,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:28de04596a7e913d086ccca771f29b22+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162471,
+      "dpsMean": 162470.7739672151,
+      "dpsError": 599.9059001180092,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:28de04596a7e913d086ccca771f29b22+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162375,
+      "dpsMean": 162374.77799289368,
+      "dpsError": 552.1930567078286,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162638,
+      "dpsMean": 162638.1861274663,
+      "dpsError": 600.532346972516,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:4441582a792232354cd961155648de53": {
+      "dps": 156340,
+      "dpsMean": 156340.17878630268,
+      "dpsError": 591.6272279145534,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:4441582a792232354cd961155648de53+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165374,
+      "dpsMean": 165373.93051223893,
+      "dpsError": 601.0400212334933,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:4441582a792232354cd961155648de53+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 161264,
+      "dpsMean": 161264.27613214593,
+      "dpsError": 685.1694824811898,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:4441582a792232354cd961155648de53+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 162486,
+      "dpsMean": 162485.92008804734,
+      "dpsError": 613.7235799959168,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:4441582a792232354cd961155648de53+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 161029,
+      "dpsMean": 161029.23910972103,
+      "dpsError": 684.2715983369717,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:4441582a792232354cd961155648de53+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 163016,
+      "dpsMean": 163015.56254673327,
+      "dpsError": 624.7721111600845,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5759d88853b99df443c5b0ca26d094c2": {
+      "dps": 155223,
+      "dpsMean": 155223.49268905836,
+      "dpsError": 579.8213190274557,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5759d88853b99df443c5b0ca26d094c2+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 166558,
+      "dpsMean": 166557.91749195897,
+      "dpsError": 569.3776158266649,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5759d88853b99df443c5b0ca26d094c2+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 161993,
+      "dpsMean": 161993.25195852868,
+      "dpsError": 558.6451860816478,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5759d88853b99df443c5b0ca26d094c2+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161352,
+      "dpsMean": 161352.00236125223,
+      "dpsError": 599.5998738729903,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5759d88853b99df443c5b0ca26d094c2+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 161757,
+      "dpsMean": 161757.19777515504,
+      "dpsError": 557.944127317804,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5759d88853b99df443c5b0ca26d094c2+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 161999,
+      "dpsMean": 161999.29019465935,
+      "dpsError": 651.6856044909229,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161572,
+      "dpsMean": 161571.9327159333,
+      "dpsError": 612.6325108426008,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5c090552c32ff3d51651b2bac8aa273d": {
+      "dps": 155544,
+      "dpsMean": 155544.29426447957,
+      "dpsError": 591.1334943596809,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5c090552c32ff3d51651b2bac8aa273d+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165561,
+      "dpsMean": 165561.00957121464,
+      "dpsError": 632.4728528378682,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5c090552c32ff3d51651b2bac8aa273d+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162729,
+      "dpsMean": 162728.88185949574,
+      "dpsError": 600.8553888148928,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5c090552c32ff3d51651b2bac8aa273d+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161673,
+      "dpsMean": 161672.98095669877,
+      "dpsError": 612.9779030065289,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5c090552c32ff3d51651b2bac8aa273d+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162473,
+      "dpsMean": 162473.1306216593,
+      "dpsError": 599.8795521847885,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:5c090552c32ff3d51651b2bac8aa273d+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162376,
+      "dpsMean": 162376.11733591286,
+      "dpsError": 552.1048884268431,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162370,
+      "dpsMean": 162369.71608273155,
+      "dpsError": 599.5576295640345,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:915ab196f99b62a1f13af77a675b98a9": {
+      "dps": 159442,
+      "dpsMean": 159441.94116243516,
+      "dpsError": 605.3871395411547,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:915ab196f99b62a1f13af77a675b98a9+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 169715,
+      "dpsMean": 169714.84083212086,
+      "dpsError": 647.4782028728068,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:915ab196f99b62a1f13af77a675b98a9+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 166788,
+      "dpsMean": 166787.86344360127,
+      "dpsError": 615.2884922033419,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:915ab196f99b62a1f13af77a675b98a9+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 165730,
+      "dpsMean": 165730.31518362946,
+      "dpsError": 627.8199680895758,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:915ab196f99b62a1f13af77a675b98a9+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 166546,
+      "dpsMean": 166546.0922894317,
+      "dpsError": 614.402593972714,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:915ab196f99b62a1f13af77a675b98a9+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 166453,
+      "dpsMean": 166453.0957093125,
+      "dpsError": 565.6295192538342,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:95c7c259a5d31411bf1eb39f4723c12c": {
+      "dps": 156439,
+      "dpsMean": 156439.2345850915,
+      "dpsError": 548.2863254509637,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:95c7c259a5d31411bf1eb39f4723c12c+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 166932,
+      "dpsMean": 166931.6266485997,
+      "dpsError": 610.6869219076588,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:95c7c259a5d31411bf1eb39f4723c12c+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 161133,
+      "dpsMean": 161132.99392409125,
+      "dpsError": 590.1941800177622,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:95c7c259a5d31411bf1eb39f4723c12c+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 162613,
+      "dpsMean": 162612.58838332177,
+      "dpsError": 568.7263644469627,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:95c7c259a5d31411bf1eb39f4723c12c+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 160898,
+      "dpsMean": 160898.33606385256,
+      "dpsError": 589.3747546322387,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:95c7c259a5d31411bf1eb39f4723c12c+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 161863,
+      "dpsMean": 161863.47961218387,
+      "dpsError": 527.8850723668018,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162275,
+      "dpsMean": 162274.85370648932,
+      "dpsError": 551.7765378035612,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9955d9f07006f7b63db8fb5bcfe9b932": {
+      "dps": 155446,
+      "dpsMean": 155445.50674649465,
+      "dpsError": 590.8171155626895,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9955d9f07006f7b63db8fb5bcfe9b932+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165467,
+      "dpsMean": 165466.5383494006,
+      "dpsError": 632.1152606628625,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9955d9f07006f7b63db8fb5bcfe9b932+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162638,
+      "dpsMean": 162638.1861274663,
+      "dpsError": 600.532346972516,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9955d9f07006f7b63db8fb5bcfe9b932+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161572,
+      "dpsMean": 161571.9327159333,
+      "dpsError": 612.6325108426008,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9955d9f07006f7b63db8fb5bcfe9b932+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162370,
+      "dpsMean": 162369.71608273155,
+      "dpsError": 599.5576295640345,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9955d9f07006f7b63db8fb5bcfe9b932+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162275,
+      "dpsMean": 162274.85370648932,
+      "dpsError": 551.7765378035612,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9eafba89d52d96b7c2f44ce02cd1082b": {
+      "dps": 160186,
+      "dpsMean": 160186.29125794146,
+      "dpsError": 521.2519487154436,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9eafba89d52d96b7c2f44ce02cd1082b+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 171227,
+      "dpsMean": 171226.87107472535,
+      "dpsError": 591.8153168304477,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9eafba89d52d96b7c2f44ce02cd1082b+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 165461,
+      "dpsMean": 165461.37959451906,
+      "dpsError": 578.0698053359472,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9eafba89d52d96b7c2f44ce02cd1082b+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 166506,
+      "dpsMean": 166505.728539406,
+      "dpsError": 540.8513795700528,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9eafba89d52d96b7c2f44ce02cd1082b+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 165188,
+      "dpsMean": 165187.78005164082,
+      "dpsError": 577.1240527552287,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9eafba89d52d96b7c2f44ce02cd1082b+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 167311,
+      "dpsMean": 167310.67015982736,
+      "dpsError": 608.0038398622131,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9fbf28a6a9082528efc53e5ed33792cd": {
+      "dps": 155446,
+      "dpsMean": 155445.50674649465,
+      "dpsError": 590.8171155626895,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9fbf28a6a9082528efc53e5ed33792cd+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165467,
+      "dpsMean": 165466.5383494006,
+      "dpsError": 632.1152606628625,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9fbf28a6a9082528efc53e5ed33792cd+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162638,
+      "dpsMean": 162638.1861274663,
+      "dpsError": 600.532346972516,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9fbf28a6a9082528efc53e5ed33792cd+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161572,
+      "dpsMean": 161571.9327159333,
+      "dpsError": 612.6325108426008,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9fbf28a6a9082528efc53e5ed33792cd+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162370,
+      "dpsMean": 162369.71608273155,
+      "dpsError": 599.5576295640345,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:9fbf28a6a9082528efc53e5ed33792cd+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162275,
+      "dpsMean": 162274.85370648932,
+      "dpsError": 551.7765378035612,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:d4e9145ac60a87322a0d91df3cb7d91a": {
+      "dps": 159671,
+      "dpsMean": 159671.40397336666,
+      "dpsError": 606.2248617350139,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:d4e9145ac60a87322a0d91df3cb7d91a+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 169959,
+      "dpsMean": 169958.77176242924,
+      "dpsError": 648.3616652626795,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:d4e9145ac60a87322a0d91df3cb7d91a+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 167028,
+      "dpsMean": 167027.9371870974,
+      "dpsError": 616.1430628012617,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:d4e9145ac60a87322a0d91df3cb7d91a+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 165969,
+      "dpsMean": 165969.06817578262,
+      "dpsError": 628.6930534466544,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:d4e9145ac60a87322a0d91df3cb7d91a+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 166786,
+      "dpsMean": 166785.88458314378,
+      "dpsError": 615.2560264173461,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:d4e9145ac60a87322a0d91df3cb7d91a+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 166693,
+      "dpsMean": 166692.99017606178,
+      "dpsError": 566.4256573760783,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:db561568877a659bedfe87995ac5d25f": {
+      "dps": 155223,
+      "dpsMean": 155223.49268905836,
+      "dpsError": 579.8213190274557,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:db561568877a659bedfe87995ac5d25f+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 166558,
+      "dpsMean": 166557.91749195897,
+      "dpsError": 569.3776158266649,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:db561568877a659bedfe87995ac5d25f+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 161993,
+      "dpsMean": 161993.25195852868,
+      "dpsError": 558.6451860816478,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:db561568877a659bedfe87995ac5d25f+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161352,
+      "dpsMean": 161352.00236125223,
+      "dpsError": 599.5998738729903,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:db561568877a659bedfe87995ac5d25f+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 161757,
+      "dpsMean": 161757.19777515504,
+      "dpsError": 557.944127317804,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:db561568877a659bedfe87995ac5d25f+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 161999,
+      "dpsMean": 161999.29019465935,
+      "dpsError": 651.6856044909229,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:dbabe6003d3168b5f2aa7df337a33701": {
+      "dps": 155525,
+      "dpsMean": 155524.8561629043,
+      "dpsError": 591.118706739598,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:dbabe6003d3168b5f2aa7df337a33701+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165551,
+      "dpsMean": 165551.00314692443,
+      "dpsError": 632.4379330776981,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:dbabe6003d3168b5f2aa7df337a33701+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162721,
+      "dpsMean": 162721.2071515232,
+      "dpsError": 600.8388974303896,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:dbabe6003d3168b5f2aa7df337a33701+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161654,
+      "dpsMean": 161654.36737548225,
+      "dpsError": 612.9450784501742,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:dbabe6003d3168b5f2aa7df337a33701+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162453,
+      "dpsMean": 162452.60006235525,
+      "dpsError": 599.8636824632506,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:dbabe6003d3168b5f2aa7df337a33701+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162358,
+      "dpsMean": 162357.68926223533,
+      "dpsError": 552.0582001505775,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f0472232065045b1d17176043954fef0": {
+      "dps": 159900,
+      "dpsMean": 159899.69484643397,
+      "dpsError": 617.287623531245,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f0472232065045b1d17176043954fef0+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 169775,
+      "dpsMean": 169775.01544343727,
+      "dpsError": 595.314317233856,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f0472232065045b1d17176043954fef0+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 166226,
+      "dpsMean": 166226.0452236016,
+      "dpsError": 614.3059180431511,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f0472232065045b1d17176043954fef0+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 166196,
+      "dpsMean": 166196.4610734982,
+      "dpsError": 641.5303467610524,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f0472232065045b1d17176043954fef0+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 165950,
+      "dpsMean": 165950.39281756926,
+      "dpsError": 613.3465158561688,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f0472232065045b1d17176043954fef0+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 166923,
+      "dpsMean": 166922.62965879767,
+      "dpsError": 541.6973311470381,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f16a9793f22cadb9b120b1603a92e8c4": {
+      "dps": 155525,
+      "dpsMean": 155524.8561629043,
+      "dpsError": 591.118706739598,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f16a9793f22cadb9b120b1603a92e8c4+auction:0b804c41cd36da16ef6cb796bf3a0be7": {
+      "dps": 165551,
+      "dpsMean": 165551.00314692443,
+      "dpsError": 632.4379330776981,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f16a9793f22cadb9b120b1603a92e8c4+auction:41304802516ec2d7c4995d54b97b3b8a": {
+      "dps": 162721,
+      "dpsMean": 162721.2071515232,
+      "dpsError": 600.8388974303896,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f16a9793f22cadb9b120b1603a92e8c4+auction:5b64e4124ad0603d030d619e25f8f5e6": {
+      "dps": 161654,
+      "dpsMean": 161654.36737548225,
+      "dpsError": 612.9450784501742,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f16a9793f22cadb9b120b1603a92e8c4+auction:90cdf611918094925efdd4848269f013": {
+      "dps": 162453,
+      "dpsMean": 162452.60006235525,
+      "dpsError": 599.8636824632506,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    },
+    "auction:f16a9793f22cadb9b120b1603a92e8c4+auction:969076c93a90d83ab985708fe9298860": {
+      "dps": 162358,
+      "dpsMean": 162357.68926223533,
+      "dpsError": 552.0582001505775,
+      "iterations": 100,
+      "confidence": 95,
+      "engine": "SimulationCraft 1210-01 · 18428cd"
+    }
+  }
+}
