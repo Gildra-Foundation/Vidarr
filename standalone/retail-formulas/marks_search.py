@@ -41,19 +41,16 @@ def budgets(build):
 def grid(build):
     if build is None:
         return GRID
-    sets = (
-        [(990, 690, 460, 260), (1070, 770, 330, 230)]
-        if build in marks_batch.LOCK
-        else (
-            [(1030, 720, 430, 220), (980, 820, 350, 250)]
-            if build in marks_batch.EXTRA
-            else (
-                [(1080, 680, 440, 200), (930, 790, 420, 260)]
-                if build in marks_batch.RAPID
-                else [(1120, 630, 460, 190), (960, 850, 370, 220)]
-            )
-        )
-    )
+    if build in marks_batch.TRUESHOT:
+        sets = [(1040, 740, 410, 210), (970, 810, 380, 240)]
+    elif build in marks_batch.LOCK:
+        sets = [(990, 690, 460, 260), (1070, 770, 330, 230)]
+    elif build in marks_batch.EXTRA:
+        sets = [(1030, 720, 430, 220), (980, 820, 350, 250)]
+    elif build in marks_batch.RAPID:
+        sets = [(1080, 680, 440, 200), (930, 790, 420, 260)]
+    else:
+        sets = [(1120, 630, 460, 190), (960, 850, 370, 220)]
     return [(l, *r) for l in LEVELS for weights in sets for r in permutations(weights)]
 
 
@@ -68,6 +65,7 @@ def seed_for(mode, build):
         "unload": 18000000,
         "both": 20000000,
         "lock": 26000000,
+        "trueshot": 30000000,
     }[build]
     return SEEDS[mode] + offset
 

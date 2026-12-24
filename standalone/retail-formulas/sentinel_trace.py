@@ -7,7 +7,16 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from marks_batch import profile, SENTINEL, RAPID, CHANNELS, BUILDS, EXTRA, LOCK
+from marks_batch import (
+    profile,
+    SENTINEL,
+    RAPID,
+    CHANNELS,
+    BUILDS,
+    EXTRA,
+    LOCK,
+    TRUESHOT,
+)
 from marks_reference import HIT, SPEND
 
 
@@ -42,7 +51,7 @@ def trace(sim, build, haste, yards, seconds):
         raise ValueError("Invalid trace")
     events = []
     for t, spell, amount, _ in hits:
-        if spell == "257044" and float(amount) == 0:
+        if spell in ("257044", "288613") and float(amount) == 0:
             continue
         events.append((int(Decimal(t) * 1000), spell))
     # Aimed Shot completion and instant Arcane Shot may share a timestamp.
@@ -76,12 +85,16 @@ def trace(sim, build, haste, yards, seconds):
 
 if __name__ == "__main__":
     for build in (
-        LOCK
-        if "--lock" in sys.argv
+        TRUESHOT
+        if "--trueshot" in sys.argv
         else (
-            EXTRA
-            if "--extra" in sys.argv
-            else RAPID if "--rapid" in sys.argv else SENTINEL
+            (LOCK.keys() - TRUESHOT.keys())
+            if "--lock" in sys.argv
+            else (
+                EXTRA
+                if "--extra" in sys.argv
+                else RAPID if "--rapid" in sys.argv else SENTINEL
+            )
         )
     ):
         for case in [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]:

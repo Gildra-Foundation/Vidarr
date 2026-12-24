@@ -6,9 +6,18 @@ import sys
 import marks_batch as m
 
 RAPID = "--rapid" in sys.argv
-LOCK = "--lock" in sys.argv
+TS = "--trueshot" in sys.argv
+LOCK = "--lock" in sys.argv or TS
 EXTRA = "--extra" in sys.argv or LOCK
-BUILDS = m.LOCK if LOCK else m.EXTRA if EXTRA else m.RAPID if RAPID else m.SENTINEL
+BUILDS = (
+    m.TRUESHOT
+    if TS
+    else (
+        (m.LOCK.keys() - m.TRUESHOT.keys())
+        if LOCK
+        else m.EXTRA if EXTRA else m.RAPID if RAPID else m.SENTINEL
+    )
+)
 
 
 def case(i):
@@ -20,9 +29,13 @@ def case(i):
             287,
             m.RATINGS[i % len(m.RATINGS)],
             (
-                97000000
-                if LOCK
-                else 87000000 if EXTRA else 80000000 if RAPID else 74000000
+                101000000
+                if TS
+                else (
+                    97000000
+                    if LOCK
+                    else 87000000 if EXTRA else 80000000 if RAPID else 74000000
+                )
             )
             + i,
             5000,

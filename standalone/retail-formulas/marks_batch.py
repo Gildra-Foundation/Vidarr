@@ -18,7 +18,12 @@ RATINGS = [
 N = 5000
 
 
-LOCK = {"lock": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA"}
+TRUESHOT = {
+    "trueshot": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMMgBMMADYAAAAAAAAgHYAA"
+}
+LOCK = TRUESHOT | {
+    "lock": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYADAAAAAAAA8ADA"
+}
 EXTRA = {
     "no_scope": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBAAAAAAAAAA8ADA",
     "unload": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBMghBYAAAAAAAAAgHAA",
@@ -55,12 +60,14 @@ def profile(build):
         spec += "/rapid_fire:1"
         if build == "take_aim" or build in (EXTRA | LOCK):
             spec += "/137058:1"
-        if build in ("no_scope", "both", "lock"):
+        if build in ("no_scope", "both", *LOCK):
             spec += "/no_scope:1"
-        if build in ("unload", "both", "lock"):
+        if build in ("unload", "both", *LOCK):
             spec += "/unload:1"
         if build in LOCK:
             spec += "/lock_and_load:1"
+        if build in TRUESHOT:
+            spec += "/trueshot:1"
     return [
         s
         for s in Path("tests/marks.simc").read_text().splitlines()
@@ -125,7 +132,7 @@ def sample(sim, level, ratings, seed, n=N, *, build=None):
         if set(ticks) != {"rapid_fire"}:
             raise ValueError(ticks)
         shots.update(ticks)
-    if build in ("unload", "both", "lock"):
+    if build in ("unload", "both", *LOCK):
         expected.add("arcane_shot_unload")
     if set(shots) != expected:
         raise ValueError(shots)
