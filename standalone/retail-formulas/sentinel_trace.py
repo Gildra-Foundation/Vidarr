@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from marks_batch import profile, CHANNELS, BUILDS, LOCK, TENSILE, FIRE, controls
+from marks_batch import profile, CHANNELS, BUILDS, LOCK, TENSILE, FIRE, QUIVER, controls
 from marks_reference import HIT, SPEND
 
 
@@ -68,10 +68,28 @@ def trace(sim, build, haste, yards, seconds):
             )
         }
         autos = [t for t, spell in events if spell == "75"]
+        if build in QUIVER:
+            channels = re.findall(
+                r"^([0-9.]+) Player 'Marks' performs Action 'rapid_fire' \(257044\)",
+                log,
+                re.M,
+            )
+            wind = set(re.findall(r"^([0-9.]+) \[PROC\] Windrunner Quiver:", log, re.M))
+            count = sum(
+                x["count"]
+                for x in p.get("procs", [])
+                if x["name"] == "Windrunner Quiver"
+            )
+            if len(wind) != count or not wind.issubset(channels):
+                raise ValueError("Invalid Quiver sequence")
+            times = {int(Decimal(t) * 1000) for t in wind}
+            if times.intersection(autos):
+                raise ValueError("Ambiguous auto and channel proc")
+            procs -= times
         if not procs.issubset(autos):
             raise ValueError("Proc without auto impact")
         outcomes = ["".join("1" if t in procs else "0" for t in autos)]
-    if build in ("surging", "resets", *FIRE):
+    if build in ("surging", "resets", *FIRE, *QUIVER):
         releases = re.findall(
             r"^([0-9.]+) Player 'Marks' performs Action 'aimed_shot' \(19434\)",
             log,
@@ -83,7 +101,14 @@ def trace(sim, build, haste, yards, seconds):
         if len(resets) != count or not resets.issubset(releases):
             raise ValueError("Invalid Rapid Fire reset sequence")
         outcomes.append("s" + "".join("1" if t in resets else "0" for t in releases))
-    if build in FIRE:
+    if build in QUIVER:
+        outcomes.append("q" + "".join("1" if t in wind else "0" for t in channels))
+    if build in FIRE or build == "quiver_fire":
+        normal, boosted = (
+            ("2.270565", "2.724678")
+            if build == "quiver_fire"
+            else ("2.06415", "2.47698")
+        )
         # Fixed bow and no other dynamic direct damage multipliers in these controls.
         multipliers = re.findall(
             r"^.*direct amount for Action 'rapid_fire_tick' \(257045\): .*? mult=([0-9.]+) ",
@@ -94,12 +119,12 @@ def trace(sim, build, haste, yards, seconds):
         if (
             not ticks
             or len(multipliers) < ticks
-            or not set(multipliers) <= {"2.06415", "2.47698"}
+            or not set(multipliers) <= {normal, boosted}
         ):
             raise ValueError("Unexpected Rapid Fire damage multiplier")
         # Missiles that have not arrived by the encounter end do not score.
         outcomes.append(
-            "m" + "".join("1" if v == "2.47698" else "0" for v in multipliers[:ticks])
+            "m" + "".join("1" if v == boosted else "0" for v in multipliers[:ticks])
         )
     print(
         BUILDS[build],
@@ -114,7 +139,7 @@ def trace(sim, build, haste, yards, seconds):
 if __name__ == "__main__":
     for build in controls(sys.argv)[0]:
         cases = [(1050, 40, 120), (145, 5, 45), (845, 28, 90), (1870, 35, 180)]
-        if build in ("calling", "resets", *FIRE):
+        if build in ("calling", "resets", *FIRE, *QUIVER):
             cases.extend([(1050, 40, 300), (700, 25, 300)])
         for case in cases:
             trace(sys.argv[1], build, *case)

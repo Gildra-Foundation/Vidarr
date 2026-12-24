@@ -93,6 +93,7 @@ class MarksSearch(unittest.TestCase):
                 ["--passives"],
                 ["--resets"],
                 ["--fire"],
+                ["--quiver"],
             )
         ]
         names = [b for group, _ in groups for b in group]

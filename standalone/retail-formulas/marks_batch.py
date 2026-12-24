@@ -45,6 +45,10 @@ PASSIVES = {
     ),
 }
 MODS = {k: v[1] for k, v in PASSIVES.items()}
+QUIVER = {
+    "quiver": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYYwwsMYAAAAAAAAgHYgB",
+    "quiver_fire": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMzMssYYYMDGmlBDAAAAAAAA8ADMA",
+}
 FIRE = {
     "fire": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZAmlBDAAAAAAAA8ADMA",
     "fire_aim": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDjZwwsMYAAAAAAAAgHYgB",
@@ -55,7 +59,8 @@ RESETS = {
     "resets": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMjhlFDDDDGmlBDAAAAAAAA8ADMA",
 }
 CALLING = (
-    FIRE
+    QUIVER
+    | FIRE
     | RESETS
     | MODS
     | {
@@ -92,6 +97,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--quiver": (QUIVER, 170000000),
         "--fire": (FIRE, 150000000),
         "--resets": (RESETS, 136000000),
         "--passives": (MODS, 120000000),
@@ -137,13 +143,15 @@ def profile(build):
             spec += "/tensile_bowstring:1"
         if build in CALLING:
             spec += "/calling_the_shots:1"
-        if build in RESETS or build in FIRE:
+        if build in RESETS or build in FIRE or build in QUIVER:
             spec += "/" + PASSIVES["passives"][0]
             if build not in ("surging", "fire"):
                 spec += "/128716:1"
             if build != "focused":
                 spec += "/128717:1"
-        if build in FIRE:
+        if build in QUIVER:
+            spec += "/windrunner_quiver:1"
+        if build in FIRE or build == "quiver_fire":
             spec += "/focus_fire:1"
         if build in PASSIVES:
             spec += "/" + PASSIVES[build][0]

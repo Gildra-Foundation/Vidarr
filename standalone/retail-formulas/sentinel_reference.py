@@ -19,7 +19,7 @@ def case(i):
             287,
             m.RATINGS[i % len(m.RATINGS)],
             SEED + i,
-            20000 if build in m.FIRE else 5000,
+            20000 if build in m.FIRE or build in m.QUIVER else 5000,
             build=build,
         ),
     )
