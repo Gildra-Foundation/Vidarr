@@ -68,3 +68,19 @@ class Rings(unittest.TestCase):
             leader.se, baseline.se
         )
         self.assertEqual(row["chosen"], final["winner"] if confirmed else 0)
+
+    def test_weak_ring_upgrade(self):
+        data = json.loads((ROOT / "ring_control.json").read_bytes())
+        row = data["report"]
+        self.verify_run(data["market"], row, 500, 420000000)
+        self.assertEqual(
+            row["screen"][0]["gear"]["finger1"], data["control"].split("=", 1)[1]
+        )
+        selected = row["screen"][row["chosen"]]["receipt"]["result"]
+        self.assertEqual(selected["purchases"], row["assembly"]["purchases"])
+        self.assertEqual(selected["totalCopper"], 50000)
+        self.assertEqual(selected["purchases"][0]["auctionId"], 103)
+        self.assertGreater(row["delta_pct"], 0)
+        selected["purchases"][0]["bonusIds"] = []
+        with self.assertRaisesRegex(ValueError, "Physical lot mismatch"):
+            self.verify_run(data["market"], row, 500, 420000000)

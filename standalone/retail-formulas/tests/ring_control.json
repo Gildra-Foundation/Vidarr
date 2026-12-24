@@ -1,0 +1,472 @@
+{
+  "control": "finger1=charged_sandstone_band,id=158366,bonus_id=13750",
+  "market": {
+    "budgetCopper": 50000,
+    "auctions": [
+      {
+        "id": 101,
+        "item": {
+          "id": 268252,
+          "bonus_lists": [
+            13750,
+            12854
+          ]
+        },
+        "quantity": 1,
+        "buyout": 70000
+      },
+      {
+        "id": 102,
+        "item": {
+          "id": 268252
+        },
+        "quantity": 1,
+        "buyout": 12000
+      },
+      {
+        "id": 103,
+        "item": {
+          "id": 273792,
+          "bonus_lists": [
+            12854,
+            13662,
+            13668
+          ]
+        },
+        "quantity": 1,
+        "buyout": 50000
+      },
+      {
+        "id": 104,
+        "item": {
+          "id": 268249,
+          "bonus_lists": [
+            12854,
+            13662,
+            13668
+          ]
+        },
+        "quantity": 1,
+        "buyout": 80000
+      },
+      {
+        "id": 105,
+        "item": {
+          "id": 268252,
+          "bonus_lists": [
+            12854,
+            13750
+          ]
+        },
+        "quantity": 1,
+        "buyout": 75000
+      },
+      {
+        "id": 106,
+        "item": {
+          "id": 268249
+        },
+        "quantity": 1,
+        "buyout": 130000
+      },
+      {
+        "id": 107,
+        "item": {
+          "id": 268249
+        },
+        "quantity": 1,
+        "bid": 1000
+      }
+    ]
+  },
+  "report": {
+    "profile": "MID2_Warrior_Fury.simc",
+    "baseline_sample": null,
+    "baseline_dps": 251301.10234044387,
+    "delta_pct": 8.080585624715804,
+    "chosen": 4,
+    "market_sha256": "16590d3f0f369122aa4d7983e3b5e0d3af9b8f73fae973001fa5628a67598f32",
+    "spec": 72,
+    "sha256": "4ef04d01cab14bbd12db5d1ce6fa9d5420cf8fe72f848d6c19dd908a167430ce",
+    "catalog": {
+      "loadout": [
+        {
+          "slotType": "FINGER_1",
+          "itemId": 158366,
+          "inventoryType": 11,
+          "itemSubclassId": 0,
+          "uniqueEquipped": true
+        },
+        {
+          "slotType": "FINGER_2",
+          "itemId": 252258,
+          "inventoryType": 11,
+          "itemSubclassId": 0,
+          "uniqueEquipped": true
+        }
+      ],
+      "metadata": {
+        "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4": {
+          "id": 268252,
+          "name": "apex_brutes_claw_ring",
+          "inventory_type": 11,
+          "item_class": 4,
+          "item_subclass": 0,
+          "unique_equipped": true,
+          "required_level": 90,
+          "required_profession_id": 0,
+          "unknown_bonus_count": 0,
+          "ilevel": 48,
+          "encoded_item": "apex_brutes_claw_ring,id=268252"
+        },
+        "auction:a2ea364d0fcaf6b0aeb4cd149553c993": {
+          "id": 273792,
+          "name": "band_of_the_amani_warlord",
+          "inventory_type": 11,
+          "item_class": 4,
+          "item_subclass": 0,
+          "unique_equipped": true,
+          "required_level": 90,
+          "required_profession_id": 0,
+          "unknown_bonus_count": 0,
+          "ilevel": 334,
+          "encoded_item": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668"
+        }
+      }
+    },
+    "screen": [
+      {
+        "receipt": {
+          "result": {
+            "purchases": [],
+            "itemsCopper": 0,
+            "totalCopper": 0
+          },
+          "budgetCopper": 50000
+        },
+        "gear": {
+          "finger1": "charged_sandstone_band,id=158366,bonus_id=13750",
+          "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/12854/13440,gem_id=240900,enchant_id=7967"
+        },
+        "sample": {
+          "n": 500,
+          "seed": 420000000,
+          "dps": 251563.71762914275,
+          "se": 411.0759905063181
+        }
+      },
+      {
+        "receipt": {
+          "result": {
+            "purchases": [
+              {
+                "auctionId": 102,
+                "itemId": 268252,
+                "name": "apex_brutes_claw_ring",
+                "itemClassId": 4,
+                "slotType": "FINGER_2",
+                "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                "itemLevel": 48,
+                "requiredLevel": 90,
+                "bonusIds": [],
+                "contextId": 0,
+                "modifiers": [],
+                "lotCostCopper": 12000,
+                "quantity": 1,
+                "costBreakdown": {
+                  "itemsCopper": 12000,
+                  "totalCopper": null,
+                  "coverage": "enhancement_compatibility_unverified"
+                }
+              }
+            ],
+            "itemsCopper": 12000,
+            "totalCopper": 12000
+          },
+          "budgetCopper": 50000
+        },
+        "gear": {
+          "finger1": "charged_sandstone_band,id=158366,bonus_id=13750",
+          "finger2": "apex_brutes_claw_ring,id=268252"
+        },
+        "sample": {
+          "n": 500,
+          "seed": 420000001,
+          "dps": 229393.59911761608,
+          "se": 368.6263444520466
+        }
+      },
+      {
+        "receipt": {
+          "result": {
+            "purchases": [
+              {
+                "auctionId": 103,
+                "itemId": 273792,
+                "name": "band_of_the_amani_warlord",
+                "itemClassId": 4,
+                "slotType": "FINGER_2",
+                "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                "itemLevel": 334,
+                "requiredLevel": 90,
+                "bonusIds": [
+                  12854,
+                  13662,
+                  13668
+                ],
+                "contextId": 0,
+                "modifiers": [],
+                "lotCostCopper": 50000,
+                "quantity": 1,
+                "costBreakdown": {
+                  "itemsCopper": 50000,
+                  "totalCopper": null,
+                  "coverage": "enhancement_compatibility_unverified"
+                }
+              }
+            ],
+            "itemsCopper": 50000,
+            "totalCopper": 50000
+          },
+          "budgetCopper": 50000
+        },
+        "gear": {
+          "finger1": "charged_sandstone_band,id=158366,bonus_id=13750",
+          "finger2": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668"
+        },
+        "sample": {
+          "n": 500,
+          "seed": 420000002,
+          "dps": 246725.2323384556,
+          "se": 393.05433229564954
+        }
+      },
+      {
+        "receipt": {
+          "result": {
+            "purchases": [
+              {
+                "auctionId": 102,
+                "itemId": 268252,
+                "name": "apex_brutes_claw_ring",
+                "itemClassId": 4,
+                "slotType": "FINGER_1",
+                "variantKey": "auction:77f57a1bb7a4d9f3bb9fc13feb7ed6e4",
+                "itemLevel": 48,
+                "requiredLevel": 90,
+                "bonusIds": [],
+                "contextId": 0,
+                "modifiers": [],
+                "lotCostCopper": 12000,
+                "quantity": 1,
+                "costBreakdown": {
+                  "itemsCopper": 12000,
+                  "totalCopper": null,
+                  "coverage": "enhancement_compatibility_unverified"
+                }
+              }
+            ],
+            "itemsCopper": 12000,
+            "totalCopper": 12000
+          },
+          "budgetCopper": 50000
+        },
+        "gear": {
+          "finger1": "apex_brutes_claw_ring,id=268252",
+          "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/12854/13440,gem_id=240900,enchant_id=7967"
+        },
+        "sample": {
+          "n": 500,
+          "seed": 420000003,
+          "dps": 251962.410283976,
+          "se": 390.74957226305077
+        }
+      },
+      {
+        "receipt": {
+          "result": {
+            "purchases": [
+              {
+                "auctionId": 103,
+                "itemId": 273792,
+                "name": "band_of_the_amani_warlord",
+                "itemClassId": 4,
+                "slotType": "FINGER_1",
+                "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+                "itemLevel": 334,
+                "requiredLevel": 90,
+                "bonusIds": [
+                  12854,
+                  13662,
+                  13668
+                ],
+                "contextId": 0,
+                "modifiers": [],
+                "lotCostCopper": 50000,
+                "quantity": 1,
+                "costBreakdown": {
+                  "itemsCopper": 50000,
+                  "totalCopper": null,
+                  "coverage": "enhancement_compatibility_unverified"
+                }
+              }
+            ],
+            "itemsCopper": 50000,
+            "totalCopper": 50000
+          },
+          "budgetCopper": 50000
+        },
+        "gear": {
+          "finger1": "band_of_the_amani_warlord,id=273792,bonus_id=12854/13662/13668",
+          "finger2": "sickening_signet_of_atroxus,id=252258,bonus_id=12854/12854/13440,gem_id=240900,enchant_id=7967"
+        },
+        "sample": {
+          "n": 500,
+          "seed": 420000004,
+          "dps": 270864.5041769883,
+          "se": 407.45185927922535
+        }
+      }
+    ],
+    "assembly": {
+      "complete": true,
+      "intake": {
+        "total": 7,
+        "battlePets": 0,
+        "bidOnly": 1
+      },
+      "overBudget": 4,
+      "purchases": [
+        {
+          "auctionId": 103,
+          "itemId": 273792,
+          "name": "band_of_the_amani_warlord",
+          "itemClassId": 4,
+          "slotType": "FINGER_1",
+          "variantKey": "auction:a2ea364d0fcaf6b0aeb4cd149553c993",
+          "itemLevel": 334,
+          "requiredLevel": 90,
+          "bonusIds": [
+            12854,
+            13662,
+            13668
+          ],
+          "contextId": 0,
+          "modifiers": [],
+          "lotCostCopper": 50000,
+          "quantity": 1,
+          "costBreakdown": {
+            "itemsCopper": 50000,
+            "totalCopper": null,
+            "coverage": "enhancement_compatibility_unverified"
+          }
+        }
+      ],
+      "spentCopper": 50000,
+      "comparison": {
+        "baselineDps": 251563.71762914275,
+        "candidateDps": 270864.5041769883,
+        "deltaDps": 19300.78654784558,
+        "deltaPercent": 7.672325218336515,
+        "confidence": 95,
+        "uncertainty": {
+          "marginDps": 2226,
+          "marginPercent": 0.8847520702131585,
+          "significant": true
+        }
+      }
+    },
+    "final": {
+      "shortlist": [
+        4,
+        3,
+        0,
+        2,
+        1
+      ],
+      "winner": 4,
+      "resolved": true,
+      "remaining": [
+        4
+      ],
+      "z": 3.2905267314919255,
+      "rounds": [
+        {
+          "limit": 500,
+          "leader": 4,
+          "remaining": [
+            4
+          ],
+          "batches": [
+            {
+              "key": 4,
+              "seed": 420000005,
+              "n": 500,
+              "dps": 271607.70309091813,
+              "se": 430.4496736438673
+            },
+            {
+              "key": 3,
+              "seed": 420000006,
+              "n": 500,
+              "dps": 252244.9127844684,
+              "se": 402.8679228660316
+            },
+            {
+              "key": 0,
+              "seed": 420000007,
+              "n": 500,
+              "dps": 251301.10234044387,
+              "se": 395.8271447139829
+            },
+            {
+              "key": 2,
+              "seed": 420000008,
+              "n": 500,
+              "dps": 245224.10685088186,
+              "se": 404.4694152320567
+            },
+            {
+              "key": 1,
+              "seed": 420000009,
+              "n": 500,
+              "dps": 229309.22741682647,
+              "se": 379.7179339132013
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "4": {
+          "n": 500,
+          "dps": 271607.70309091813,
+          "se": 430.4496736438673
+        },
+        "3": {
+          "n": 500,
+          "dps": 252244.9127844684,
+          "se": 402.8679228660316
+        },
+        "0": {
+          "n": 500,
+          "dps": 251301.10234044387,
+          "se": 395.8271447139829
+        },
+        "2": {
+          "n": 500,
+          "dps": 245224.10685088186,
+          "se": 404.4694152320567
+        },
+        "1": {
+          "n": 500,
+          "dps": 229309.22741682647,
+          "se": 379.7179339132013
+        }
+      },
+      "fights": 2500,
+      "seconds": 4.628370459191501
+    },
+    "screen_seconds": 15.30626704916358,
+    "total_seconds": 19.935813954100013
+  }
+}
