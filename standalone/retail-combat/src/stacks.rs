@@ -50,6 +50,11 @@ impl TimedStacks {
         Ok(())
     }
 
+    /// Distinguish an aura application (including capped refreshes) from expiry.
+    pub fn next_application(&self) -> Option<Ms> {
+        self.pending.front().copied()
+    }
+
     pub fn next_event(&self) -> Option<Ms> {
         self.pending
             .front()
@@ -143,4 +148,17 @@ mod tests {
         assert_eq!(s.uptime(), 150);
         assert_eq!(s.next_event(), Some(300));
     }
+}
+
+#[test]
+fn applications_are_distinct_from_expiration() {
+    let mut timer = StackRule::new(1, 200).unwrap().start();
+    timer.schedule(25).unwrap();
+    timer.schedule(150).unwrap();
+    assert_eq!(timer.next_application(), Some(25));
+    timer.advance(25).unwrap();
+    assert_eq!(timer.next_application(), Some(150));
+    timer.advance(150).unwrap();
+    assert_eq!(timer.next_application(), None);
+    assert!(timer.next_event().is_some());
 }
