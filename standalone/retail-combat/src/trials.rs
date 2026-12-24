@@ -64,6 +64,36 @@ pub struct Estimate {
     pub se: f64,
     pub count: u64,
 }
+/// Online sample moments for models scoring several candidates in one trajectory.
+#[derive(Default, Debug, Clone, Copy)]
+pub struct Accumulator {
+    mean: f64,
+    m2: f64,
+    count: u64,
+}
+impl Accumulator {
+    pub fn push(&mut self, value: f64) -> Result<(), crate::Error> {
+        if !value.is_finite() {
+            return Err(crate::Error::InvalidAmount);
+        }
+        self.count = self.count.checked_add(1).ok_or(crate::Error::TrialCount)?;
+        let delta = value - self.mean;
+        self.mean += delta / (self.count as f64);
+        self.m2 += delta * (value - self.mean);
+        Ok(())
+    }
+    pub fn finish(self) -> Result<Estimate, crate::Error> {
+        let Self { mean, m2, count } = self;
+        if count < 2 {
+            return Err(crate::Error::TrialCount);
+        }
+        let se = (m2 / ((count - 1) as f64) / count as f64).sqrt();
+        if !se.is_finite() {
+            return Err(crate::Error::InvalidAmount);
+        }
+        Ok(Estimate { mean, se, count })
+    }
+}
 pub fn estimate(
     count: u64,
     mut trial: impl FnMut(u64) -> Result<f64, crate::Error>,
@@ -71,21 +101,11 @@ pub fn estimate(
     if count < 2 {
         return Err(crate::Error::TrialCount);
     }
-    let (mut mean, mut m2) = (0., 0.);
+    let mut moments = Accumulator::default();
     for i in 0..count {
-        let value = trial(i)?;
-        if !value.is_finite() {
-            return Err(crate::Error::InvalidAmount);
-        }
-        let delta = value - mean;
-        mean += delta / ((i + 1) as f64);
-        m2 += delta * (value - mean);
+        moments.push(trial(i)?)?;
     }
-    let se = (m2 / ((count - 1) as f64) / count as f64).sqrt();
-    if !se.is_finite() {
-        return Err(crate::Error::InvalidAmount);
-    }
-    Ok(Estimate { mean, se, count })
+    moments.finish()
 }
 #[test]
 fn estimate_rejects_bad_trials_and_uses_sample_variance() {
