@@ -24,6 +24,42 @@ def spec_id(cls, spec):
     return ident
 
 
+# Synthetic stat-only controls. Use the same class for armor and tier.
+PROBES = [
+    ("Paladin_Protection", "holy", "Shaman_Elemental"),
+    ("Priest_Shadow", "discipline", None),
+    ("Priest_Shadow", "holy", None),
+    ("Shaman_Elemental", "restoration", None),
+    ("Monk_Windwalker", "mistweaver", "Priest_Shadow_Archon"),
+    ("Druid_Balance", "restoration", None),
+    ("Evoker_Devastation", "preservation", None),
+    ("Evoker_Devastation", "augmentation", None),
+]
+
+
+def additional(root, directory):
+    paths = []
+    for base, spec, weapons in PROBES:
+
+        def lines(name):
+            return (
+                (Path(root) / "profiles" / "MID1" / f"MID1_{name}.simc")
+                .read_text()
+                .splitlines()
+            )
+
+        original = lines(base)
+        cls = original[0].split("=")[0]
+        gear = [
+            s for s in original if s.split("=")[0] in SLOTS[:-2] + ["level", "race"]
+        ]
+        gear.extend(s for s in lines(weapons or base) if s.split("=")[0] in SLOTS[-2:])
+        path = Path(directory) / f"Probe_{cls}_{spec}.simc"
+        path.write_text("\n".join([cls + "=Stock", "spec=" + spec, *gear]) + "\n")
+        paths.append(path)
+    return paths
+
+
 def probe(sim, path):
     lines = path.read_text().splitlines()
     cls = lines[0].split("=")[0]
@@ -70,6 +106,8 @@ def probe(sim, path):
     if (
         doc["git_revision"] != REVISION
         or actor["level"] != LEVEL
+        or actor["specialization"].replace(" ", "").lower()
+        != (options["spec"] + cls).replace("_", "").lower()
         or actor["race"]
         != {"dracthyr": "dracthyr_horde"}.get(options["race"], options["race"].lower())
         or set(actor["gear"]) != set(SLOTS) & set(options)
@@ -128,7 +166,8 @@ def capture(sim, root):
         for r in csv.DictReader(Path("tests/loadouts.csv").read_text().splitlines())
     ]:
         raise ValueError("Unexpected profile inventory")
-    with ThreadPoolExecutor(4) as pool:
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as pool:
+        profiles.extend(additional(root, tmp))
         jobs = [pool.submit(probe, sim, p) for p in profiles]
     rows = []
     checks = []
