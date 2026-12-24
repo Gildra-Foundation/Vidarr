@@ -26,6 +26,10 @@ impl Scale {
     }
 }
 
+pub(super) fn power(build: &Fury) -> f64 {
+    1. + build.raw(134033, 6) / 100.
+}
+
 pub(super) struct Plan {
     rule: StackRule,
     scales: Vec<Scale>,
@@ -66,9 +70,25 @@ impl Plan {
         let rule =
             StackRule::new(cap, super::super::duration(buff.id)).map_err(|_| Error::Entry)?;
         let strength = buff.effects().next().ok_or(Error::Entry)?.raw() / 100.;
+        let power = power(build);
         let scales = (0..=cap)
             .map(|n| {
                 let delta = (ap * (1. + strength * n as f64)).round() - ap;
+                if power != 1. {
+                    // Undo rounding of the integer hand AP before recomputing
+                    // each stack. White swings scale weapon damage separately.
+                    let hand =
+                        |base: f64| (((base / power).round() + delta) * power).round() / base;
+                    let white = (ap * power).round();
+                    let gain = ((ap + delta) * power).round() - white;
+                    return Scale {
+                        main: hand(stats.main_ap),
+                        off: hand(stats.off_ap),
+                        swings: weapons.map(|w| {
+                            1. + gain / (white + w.average * power * 6000. / w.speed_ms as f64)
+                        }),
+                    };
+                }
                 Scale {
                     main: 1. + delta / stats.main_ap,
                     off: 1. + delta / stats.off_ap,

@@ -27,11 +27,9 @@ fn incomplete_real_builds_fail_closed() {
         specialization(MID2),
         specialization(include_str!("../../fury-poc/inputs/MID1.simc"))
     );
-    for text in [
-        MID2,
-        include_str!("../../fury-poc/inputs/MID1.simc"),
-        include_str!("../../fury-poc/hero.simc"),
-    ] {
+    let mid1 = include_str!("../../fury-poc/inputs/MID1.simc");
+    SlayerTalents::from_profile(mid1).unwrap();
+    for text in [MID2, include_str!("../../fury-poc/hero.simc")] {
         let parsed = from_profile(72, text).unwrap();
         let coverage = SlayerTalents::coverage(&parsed);
         assert!(SlayerTalents::from_profile(text).is_err());
@@ -39,8 +37,9 @@ fn incomplete_real_builds_fail_closed() {
         println!("{} {coverage:?}", text.lines().next().unwrap());
         if text == MID2 {
             assert!(coverage.missing.is_empty());
+            assert_eq!(coverage.unsupported.len(), 5);
             for id in coverage.unsupported {
-                assert!(matches!(retail_formulas::talent(id).unwrap().tree, 1 | 6));
+                assert!(matches!(retail_formulas::talent(id).unwrap().tree, 6));
             }
         }
     }

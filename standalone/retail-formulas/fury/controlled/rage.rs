@@ -254,7 +254,16 @@ impl SlayerTalents {
                 !inactive
                     && !matches!(
                         k,
-                        112224 | 134031 | 137472 | 112209 | 112240 | 112248 | 118850
+                        112224
+                            | 134031
+                            | 137472
+                            | 112233
+                            | 112235
+                            | 134033
+                            | 112209
+                            | 112240
+                            | 112248
+                            | 118850
                     )
                     && !Self::REQUIRED.contains(&k)
                     && !super::CONTROL_RANKS.iter().any(|&(id, _)| id == k)
@@ -282,7 +291,48 @@ impl SlayerTalents {
         ap: f64,
         weapons: [Weapon; 2],
     ) -> Result<RagePlan, crate::Error> {
-        RagePlan::with_opening(stats, ap, weapons, &self.0)
+        self.prepare_with_armor(stats, ap, weapons, 0.)
+    }
+
+    /// Base armor before class multipliers. Both hand AP totals include
+    /// the supplied strength but exclude armor conversion and class buffs.
+    pub fn prepare_with_armor(
+        &self,
+        mut stats: CombatStats,
+        ap: f64,
+        weapons: [Weapon; 2],
+        armor: f64,
+    ) -> Result<RagePlan, crate::Error> {
+        if !armor.is_finite()
+            || armor < 0.
+            || !ap.is_finite()
+            || ap < 0.
+            || stats.main_ap < ap
+            || stats.off_ap < ap
+        {
+            return Err(crate::Error::Stats);
+        }
+        // Live applies Reinforced Plates in the generic effect parser
+        // and again in warrior_t::composite_armor_multiplier.
+        let plates = 1. + self.0.raw(112235, 2) / 100.;
+        let extra = armor * plates * plates * self.0.raw(112233, 2) / 100.;
+        let strength = if extra == 0. {
+            ap
+        } else {
+            (ap + extra).round()
+        };
+        let power = berserk::power(&self.0);
+        let hand = |base: f64| {
+            let value = base + (strength - ap);
+            if power == 1. {
+                value
+            } else {
+                (value * power).round()
+            }
+        };
+        stats.main_ap = hand(stats.main_ap);
+        stats.off_ap = hand(stats.off_ap);
+        RagePlan::with_opening(stats, strength, weapons, &self.0)
     }
 }
 
@@ -387,13 +437,22 @@ impl RagePlan {
         // The Fury-specific War Machine effect precedes rounding and
         // Recklessness. No targets die before the end of this encounter.
         let war_machine = 1. + build.raw(112185, 3) / 100.;
+        let power = berserk::power(build);
+        let white_ap = if power == 1. {
+            ap
+        } else {
+            (ap * power).round()
+        };
         let hands = std::array::from_fn(|i| {
             let hand = if i == 0 { 1. } else { 0.5 };
             let w = weapons[i];
             let seconds = w.speed_ms as f64 / 1000.;
             Hand {
                 interval: (w.speed_ms as f64 / (1. + stats.haste)) as Ms,
-                damage: (w.average + ap * seconds / 6.) * auto * common.direct_factor * hand,
+                damage: (w.average * power + white_ap * seconds / 6.)
+                    * auto
+                    * common.direct_factor
+                    * hand,
                 gain: (seconds * 1.75 * (1. + raw(137050, 6) / 100.) * hand * war_machine * 10.)
                     .round()
                     / 10.,
