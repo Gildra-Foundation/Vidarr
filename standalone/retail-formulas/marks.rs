@@ -1,4 +1,4 @@
-//! Two-shot Marksmanship control. No pet, procs, auto attacks or queue latency.
+//! Marksmanship control. No pet, procs or queue latency.
 //! Use only for the explicit policy in tests/marks.simc.
 use crate::{ratings::Ratings, spell, Cost, Op, Stats, Value};
 use retail_combat::{pending::Pending, Actor, Error, Event, Kind, Ms, Output, Sink, Unit, Window};
@@ -15,6 +15,8 @@ struct Shot {
 }
 
 pub struct Plan {
+    auto: Shot,
+    swing: Ms,
     arcane: Shot,
     steady: Shot,
     cost: f64,
@@ -53,9 +55,16 @@ impl Plan {
             }
         };
         let haste = 1. + bonus.haste;
-        let multiplier = (1. + value(193468, 2, Op::Mastery)?)
-            * (1. + bonus.damage_versatility)
-            * (1. + (0.10 + bonus.crit).min(1.));
+        let common = (1. + bonus.damage_versatility) * (1. + (0.10 + bonus.crit).min(1.));
+        let multiplier = common * (1. + value(193468, 2, Op::Mastery)?);
+        // A three-second bow contributes AP * 3 / 6 plus mean weapon damage.
+        // Sniper Training only multiplies the two foreground shots.
+        let auto = Shot {
+            spell: 75,
+            amount: stats.effective_ap * 0.5 * value(75, 1, Op::WeaponFraction)? * common * 0.70,
+            travel: (yards * 1000. / get(75)?.yards_per_second.ok_or(Error::Unavailable)?) as Ms,
+            gcd: 0,
+        };
         let shot = |id, mitigation: f64| -> Result<Shot, Error> {
             let s = get(id)?;
             Ok(Shot {
@@ -76,6 +85,8 @@ impl Plan {
         let cast =
             (get(STEADY)?.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste).round() as Ms;
         Ok(Self {
+            auto,
+            swing: (3000. / haste) as Ms,
             arcane: shot(ARCANE, 1.)?,
             steady: shot(STEADY, 0.70)?,
             cost,
@@ -93,6 +104,7 @@ impl Plan {
             updated: 0,
             ready: 0,
             casting: None,
+            next_auto: None,
             pending: Pending::default(),
             spends: 0,
         }
@@ -100,6 +112,7 @@ impl Plan {
 }
 
 pub struct Marks<'a> {
+    next_auto: Option<Ms>,
     plan: &'a Plan,
     source: Unit,
     focus: f64,
@@ -111,6 +124,11 @@ pub struct Marks<'a> {
 }
 
 impl Marks<'_> {
+    /// Enable the repeating background action before the first step.
+    pub fn with_auto_shot(mut self) -> Self {
+        self.next_auto = Some(100);
+        self
+    }
     pub fn spends(&self) -> usize {
         self.spends
     }
@@ -145,6 +163,10 @@ impl Actor for Marks<'_> {
             })?;
         }
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
+        if self.next_auto == Some(now) {
+            self.pending.schedule(after(p.auto.travel)?, p.auto)?;
+            self.next_auto = Some(after(p.swing)?);
+        }
         if self.casting == Some(now) {
             self.casting = None;
             self.focus = (self.focus + p.gain).min(100.);
@@ -161,9 +183,14 @@ impl Actor for Marks<'_> {
                 self.ready = after(p.cast.max(p.steady.gcd))?;
             }
         }
-        Ok([Some(self.ready), self.casting, self.pending.next_event()]
-            .into_iter()
-            .flatten()
-            .min())
+        Ok([
+            Some(self.ready),
+            self.next_auto,
+            self.casting,
+            self.pending.next_event(),
+        ]
+        .into_iter()
+        .flatten()
+        .min())
     }
 }

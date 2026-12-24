@@ -111,3 +111,57 @@ fn reject_unsupported_modes_and_exclude_late_hits() {
     assert_eq!(run(571), 0.);
     assert!(run(572) > 0.);
 }
+
+#[test]
+fn live_auto_shot_batch() {
+    let fight = Encounter::new(vec![phase(120000)]).unwrap();
+    let mut scores = Vec::new();
+    for row in include_str!("marks_batch.csv").lines().skip(1) {
+        let v: Vec<f64> = row.split(',').map(|x| x.parse().unwrap()).collect();
+        let plan = Plan::human_bow(
+            v[1] as u32,
+            v[2] as u32,
+            Ratings::secondary(v[3..7].try_into().unwrap()),
+            40.,
+        )
+        .unwrap();
+        let mut hits = Hits::default();
+        fight
+            .run(&mut plan.start(7).with_auto_shot(), &mut hits)
+            .unwrap();
+        for (i, id) in [75, 185358, 56641].iter().enumerate() {
+            assert_eq!(
+                hits.0.iter().filter(|x| x.1 == *id).count() as f64,
+                v[9 + i],
+                "{row} spell {id}"
+            );
+        }
+        let dps = fight.dps(&mut plan.start(7).with_auto_shot()).unwrap();
+        let error = 100. * (dps / v[12] - 1.);
+        println!("{} {:.4} {:.4} {:.4}%", v[7], dps, v[12], error);
+        assert!(error.abs() <= 0.5 && (dps - v[12]).abs() < 4. * v[13]);
+        scores.push((dps, v[12]));
+    }
+    assert_eq!(scores.len(), 12);
+    let (a, b) = scores[0];
+    let mae = scores[1..]
+        .iter()
+        .map(|(x, y)| 100. * (x / a - y / b).abs())
+        .sum::<f64>()
+        / 11.;
+    let best = |f: fn(&(f64, f64)) -> f64| {
+        scores
+            .iter()
+            .enumerate()
+            .max_by(|(_, x), (_, y)| f(x).total_cmp(&f(y)))
+            .unwrap()
+            .0
+    };
+    println!(
+        "MAE {mae:.5} pp, best {} vs {}",
+        best(|x| x.0),
+        best(|x| x.1)
+    );
+    assert!(mae <= 0.2);
+    assert_eq!(best(|x| x.0), best(|x| x.1));
+}
