@@ -49,7 +49,7 @@ for(const spec of ['frost','fury']) test('replay preview on all archived bare se
   const {screen,catalog,regional,spec:specId}=read('joint');
   const prices=Object.fromEntries(summarizeAuctions(parseAuctionListings(regional,'commodities')));
   const engine='SimulationCraft fixture · 18428cd';
-  const measure=index=>({engine,iterations:100,confidence:95,dps:screen[index].sample.dps,dpsError:1.96*screen[index].sample.se});
+  const measure=index=>({engine,iterations:100,confidence:95,dps:screen[index].sample.dps,dpsError:screen[index].sample.se});
   const lookup=new Map(screen.map(({receipt:{result}},i)=>[key(result.purchases,result.enhancement?.configuration.slots),i]));
   assert.equal(lookup.size,screen.length);
   const shortlist=marketDpsShortlist(),receipts=new Map(),seen=new Set([0]),reasons=new Set();
@@ -89,4 +89,124 @@ for(const spec of ['frost','fury']) test('replay preview on all archived bare se
   assert.equal(seen.size,screen.length);
   assert.deepEqual(finalists,Array.from(seen).filter(Boolean).sort((a,b)=>screen[b].sample.dps-screen[a].sample.dps).slice(0,5));
   assert.ok(best===0||finalists.includes(best));
+});
+
+import {screenMarket} from '../../../lib/wow/auctionGearMarketFinal.ts';
+import {smallMarketSeeds} from '../../../lib/wow/auctionGearMarketSeeds.ts';
+import {parseAuctionSnapshotRows} from '../../../lib/wow/auctionMarket.ts';
+import {auctionVariantKey} from '../../../lib/wow/auctionItemVariant.ts';
+
+const fixture=name=>JSON.parse(readFileSync(new URL('../../../../../standalone/retail-formulas/tests/ring_'+name+'.json',import.meta.url)));
+function marketInput(spec) {
+  const market=fixture('lots'), {catalog,screen,regional,spec:specId}=fixture(spec+'_joint');
+  const selectedSlots=['FINGER_1','FINGER_2'], engine='SimulationCraft fixture · 18428cd';
+  const options=parseAuctionSnapshotRows(market).offers.filter(o=>o.buyoutCopper<=market.budgetCopper).flatMap(o=>{
+    const variantKey=auctionVariantKey(o),item=catalog.metadata[variantKey];
+    const socketColors=item.socket_colors.map(x=>x===7?14:0);
+    const enhancements={status:'verified',socketCount:socketColors.filter(Boolean).length,socketColors,
+      socketBonusId:0,requiredProfessionId:0,requiredProfessionRank:0};
+    const variant={key:variantKey,itemLevel:item.ilevel,bonusIds:o.bonusIds,contextId:o.contextId,
+      modifiers:o.modifiers,resolution:{engine,metadataVersion:3,enhancements}};
+    return selectedSlots.map(slotType=>({id:o.auctionId+':'+slotType,auctionId:o.auctionId,
+      quantity:o.quantity,costCopper:o.buyoutCopper,variantKey,candidate:{
+        slotType,itemId:item.id,name:item.name,eligible:true,itemClassId:item.item_class,
+        itemSubclassId:item.item_subclass,inventoryType:item.inventory_type,compatibility:{specId},
+        constraints:{requiredLevel:item.required_level,uniqueEquipped:item.unique_equipped},variants:[variant]}}));
+  });
+  const lookup=new Map(screen.map(({receipt:{result}},i)=>[key(result.purchases,result.enhancement?.configuration.slots),i]));
+  const measure=i=>({engine,iterations:100,confidence:95,dps:screen[i].sample.dps,dpsError:screen[i].sample.se});
+  const seen=new Set([0]);
+  const context={coverage:{discoveryComplete:true},market:{id:'fixture',sourceUpdatedAt:new Date().toISOString()},profileFingerprint:spec,
+    specId,specSlug:spec,loadout:catalog.loadout,currentBySlot:new Map(),armory:{equipment:{equipped_items:[]}},
+    character:{level:90,region:'eu'},input:{scenario:'single-target',selectedSlots,budgetCopper:market.budgetCopper},
+    encounter:{fightLengthSeconds:120,targets:1},simulate:async selected=>{
+      const index=lookup.get(key(selected.map(o=>({slotType:o.candidate.slotType,auctionId:o.auctionId})),
+        selected.map(o=>({slotType:o.candidate.slotType,...o.customization}))));
+      assert.notEqual(index,undefined);
+      seen.add(index);
+      return measure(index);
+    }};
+  const prices=Object.fromEntries(summarizeAuctions(parseAuctionListings(regional,'commodities')));
+  return {context,options,baseline:measure(0),seen,prices,screen,lookup};
+}
+
+for(const spec of ['frost','fury']) test('screen raw ring offers with no supplied leaders for '+spec,async()=>{
+  const {context,options,baseline,seen,prices,screen,lookup}=marketInput(spec);
+  let quotes=0;
+  const start=performance.now();
+  const {candidates,reasons}=await screenMarket(context,options,baseline,[],new AbortController().signal,async()=>{
+    quotes++;
+    return {prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()};
+  });
+  const finalists=candidates.stage.recommendations.slice(0,5).map(r=>{
+    const i=lookup.get(key(r.purchases,r.configuration.slots));
+    assert.equal(r.configuration.totalCopper,screen[i].receipt.result.totalCopper);
+    return i;
+  });
+  console.log({spec,quotes,count:seen.size,finalists,ms:performance.now()-start,reasons:[...reasons]});
+  assert.equal(seen.size,screen.length);
+  assert.ok(quotes>0&&quotes<=2);
+  assert.deepEqual(finalists,screen.map((_,i)=>i).slice(1).sort((a,b)=>screen[b].sample.dps-screen[a].sample.dps).slice(0,5));
+});
+
+test('supplemental traversal observes cancellation, time and size bounds',async()=>{
+  const {context,options}=marketInput('frost');
+  const controller=new AbortController();
+  const seeds=(pool,yieldNow=false)=>smallMarketSeeds(context,pool,controller.signal,()=>yieldNow).next();
+  assert.deepEqual(await seeds(options,true),{done:true,value:'yielded'});
+  const large=Array.from({length:64},(_,i)=>({...options[0],variantKey:String(i)}));
+  assert.deepEqual(await seeds(large),{done:true,value:'large'});
+  controller.abort();
+  await assert.rejects(seeds(options),{name:'AbortError'});
+});
+
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {refineEnhancementLeaders,refreshEnhancementLeaders} from '../../../lib/wow/auctionEnhancementLeaders.ts';
+
+const live=process.env.GILDRA_MARKET_SIMC;
+const execute=promisify(execFile);
+const worker=`
+from pathlib import Path
+import json,sys,resource
+from hashlib import sha256
+from retail_search.simc_live import measure
+binary,profiles,name,i,n,seed=sys.argv[1:]
+data=json.loads((Path("retail-formulas/tests")/f"ring_{name}_joint.json").read_bytes())
+profile=Path(profiles)/data["profile"]
+if sha256(profile.read_bytes()).hexdigest()!=data["sha256"]: raise ValueError("profile")
+score=measure(Path(binary),profile,data["spec"],data["screen"][int(i)]["gear"],int(n),int(seed))
+print(json.dumps(dict(**score,rss=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)))
+`;
+if(live) for(const spec of ['frost','fury']) test('live market '+spec,async()=>{
+  const {context,options,prices,lookup,screen}=marketInput(spec);
+  const signal=new AbortController().signal;
+  const quote=async()=>({prices,fetchedAt:new Date().toISOString(),sourceUpdatedAt:new Date().toISOString()});
+  const runs={100:[],750:[],2000:[]};
+  const started=performance.now();
+  context.simulate=async(selected,signal,owned,mode)=>{
+    assert.ok(!owned?.length);
+    const i=lookup.get(key(selected.map(o=>({slotType:o.candidate.slotType,auctionId:o.auctionId})),
+      selected.map(o=>({slotType:o.candidate.slotType,...o.customization}))));
+    assert.notEqual(i,undefined);
+    const n=mode==='confirm'?2000:mode==='finalist'?750:100;
+    const seed=(spec==='frost'?530000000:540000000)+n*100+i;
+    const {stdout}=await execute('python3',['-c',worker,live,process.env.GILDRA_MARKET_MID2,spec,String(i),String(n),String(seed)],
+      {cwd:new URL('../../../../../standalone/',import.meta.url),signal});
+    const score=JSON.parse(stdout);
+    runs[n].push({i,...score});
+    return {engine:'SimulationCraft fixture · 18428cd',iterations:n,confidence:95,dps:score.dps,dpsError:score.se};
+  };
+  context.simulate.concurrency=async()=>2;
+  const baseline=await context.simulate([],signal);
+  const {candidates,reasons}=await screenMarket(context,options,baseline,[],signal,quote);
+  const screenMs=performance.now()-started;
+  const precise=await refineEnhancementLeaders(candidates,context,options,signal,true);
+  const final=precise?.stage.recommendations.length?await refreshEnhancementLeaders(precise,context,options,signal,quote):undefined;
+  const purchases=final?.stage.recommendations.map(r=>lookup.get(key(r.purchases,r.configuration.slots)))??[];
+  const result={spec,screenMs,totalMs:performance.now()-started,domain:screen.length,
+    reasons:[...new Set([...reasons,...(precise?.stage.reasons??[])])],purchases,runs};
+  console.log('MEASURED '+JSON.stringify(result));
+  assert.ok(runs[750].length>=6);
+  assert.ok(purchases.every(i=>i>0&&runs[750].some(s=>s.i===i)));
 });
