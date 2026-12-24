@@ -12,6 +12,7 @@ BUILDS = (
     "moons_blessing",
     "lunar_storm",
     "radiant_edge",
+    "omnium",
 )
 
 
