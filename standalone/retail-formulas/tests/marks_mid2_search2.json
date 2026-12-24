@@ -1,0 +1,696 @@
+{
+  "cache": {
+    "revision": "18428cd",
+    "rest": {
+      "head": {
+        "item": "skulking_vipers_weeping_fangs,id=271492,bonus_id=1808/13662,ilevel=334,redirected_base_stats=268230",
+        "stats": [
+          189,
+          136,
+          0,
+          64,
+          0
+        ]
+      },
+      "neck": {
+        "item": "aqirbane_reliquary,id=268265,bonus_id=13668/13708,ilevel=344",
+        "stats": [
+          0,
+          107,
+          107,
+          107,
+          107
+        ]
+      },
+      "shoulders": {
+        "item": "jaws_of_the_skulking_viper,id=271490,bonus_id=13662,ilevel=344,redirected_base_stats=268231",
+        "stats": [
+          155,
+          48,
+          0,
+          109,
+          0
+        ]
+      },
+      "back": {
+        "item": "silken_voodoo_drape,id=268253,ilevel=344",
+        "stats": [
+          116,
+          0,
+          35,
+          83,
+          0
+        ]
+      },
+      "chest": {
+        "item": "skulking_vipers_scuteplate,id=271495,bonus_id=13662/13708,ilevel=344,redirected_base_stats=271876",
+        "stats": [
+          207,
+          0,
+          0,
+          209,
+          0
+        ]
+      },
+      "wrists": {
+        "item": "farstriders_plated_bracers,id=244584,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,crafted_stats=32/49",
+        "stats": [
+          103,
+          56,
+          0,
+          56,
+          0
+        ]
+      },
+      "hands": {
+        "item": "skulking_vipers_hidepiercers,id=271493,bonus_id=13662,ilevel=334,redirected_base_stats=193752",
+        "stats": [
+          141,
+          62,
+          0,
+          88,
+          0
+        ]
+      },
+      "waist": {
+        "item": "farstriders_trophy_belt,id=244581,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,crafted_stats=32/49",
+        "stats": [
+          138,
+          74,
+          0,
+          74,
+          0
+        ]
+      },
+      "legs": {
+        "item": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=13662,ilevel=344,redirected_base_stats=268237",
+        "stats": [
+          207,
+          0,
+          144,
+          65,
+          0
+        ]
+      },
+      "feet": {
+        "item": "ferocious_scaleboots,id=268233,ilevel=334",
+        "stats": [
+          141,
+          0,
+          47,
+          104,
+          0
+        ]
+      },
+      "finger1": {
+        "item": "signet_of_snarling_servitude,id=251136,bonus_id=13668,ilevel=334",
+        "stats": [
+          0,
+          249,
+          0,
+          156,
+          0
+        ]
+      },
+      "finger2": {
+        "item": "vile_alchemists_band,id=268249,bonus_id=13668,ilevel=334",
+        "stats": [
+          0,
+          73,
+          0,
+          332,
+          0
+        ]
+      },
+      "trinket1": {
+        "item": "voracious_heart_of_ulatek,id=270175,ilevel=344",
+        "stats": [
+          0,
+          149,
+          0,
+          0,
+          0
+        ]
+      },
+      "trinket2": {
+        "item": "zuljins_guillotine_technique,id=270173,ilevel=344",
+        "stats": [
+          197,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "bows": [
+      {
+        "item": "caustic_repose_greatbow,id=268207,bonus_id=13708,ilevel=344",
+        "id": 268207,
+        "stats": [
+          207,
+          209,
+          0,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 1307906
+      },
+      {
+        "item": "rangercaptains_lethal_recurve,id=249288,ilevel=344",
+        "id": 249288,
+        "stats": [
+          207,
+          148,
+          61,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "venomous_warmongers_bow,id=270396,ilevel=344",
+        "id": 270396,
+        "stats": [
+          207,
+          0,
+          100,
+          0,
+          109
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "venomous_gladiators_bow,id=270838,ilevel=344",
+        "id": 270838,
+        "stats": [
+          207,
+          0,
+          73,
+          0,
+          136
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "recurve_wispshooter,id=272278,ilevel=344",
+        "id": 272278,
+        "stats": [
+          207,
+          86,
+          123,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "voidtouched_greatbow,id=263924,ilevel=344",
+        "id": 263924,
+        "stats": [
+          207,
+          147,
+          62,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "thorneedle,id=259462,ilevel=344",
+        "id": 259462,
+        "stats": [
+          207,
+          127,
+          0,
+          82,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "forest_sentinels_savage_longbow,id=250450,ilevel=344",
+        "id": 250450,
+        "stats": [
+          207,
+          0,
+          105,
+          104,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      }
+    ]
+  },
+  "pieces": 2,
+  "reference": {
+    "method": "reference",
+    "scores": {
+      "0": {
+        "id": 268207,
+        "seed": 323000000,
+        "n": 3000,
+        "dps": 117572.15013777814,
+        "se": 110.78931722630632,
+        "sources": {
+          "auto_shot": 8142.149099168658,
+          "arcane_shot": 15098.55896381894,
+          "steady_shot": 5103.595894433193,
+          "aimed_shot": 21171.70472646947,
+          "rapid_fire": 17435.153274065076,
+          "explosive_shot": 17924.555984499933,
+          "kill_shot": 5069.95858630631,
+          "volley": 5189.51122404231,
+          "master_marksman": 7084.167132522214,
+          "lunar_storm": 5628.546120457015,
+          "sanctified_armaments": 4215.580754347217,
+          "moonlight_chakram_damage": 4361.710040562987,
+          "rune_of_unleashed_fire": 880.2111069444405,
+          "rune_of_unleashed_fire_lingering": 266.7472301405051
+        },
+        "uptime": 36.55057777777778,
+        "grants": 4.34
+      },
+      "1": {
+        "id": 249288,
+        "seed": 323000001,
+        "n": 3000,
+        "dps": 114550.78566459953,
+        "se": 106.26981207053834,
+        "sources": {
+          "auto_shot": 8084.412743396116,
+          "arcane_shot": 14735.500941513157,
+          "steady_shot": 5105.659048232333,
+          "aimed_shot": 20798.430673183728,
+          "rapid_fire": 17011.152317471388,
+          "explosive_shot": 17275.0728121104,
+          "kill_shot": 5015.520307946963,
+          "volley": 5019.412538576267,
+          "master_marksman": 6588.3978176944565,
+          "lunar_storm": 5449.179834414317,
+          "sanctified_armaments": 4106.563019786111,
+          "moonlight_chakram_damage": 4209.6720769188705,
+          "rune_of_unleashed_fire": 884.3433796759196,
+          "rune_of_unleashed_fire_lingering": 267.46815367988637
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      },
+      "2": {
+        "id": 270396,
+        "seed": 323000002,
+        "n": 3000,
+        "dps": 113166.85016405898,
+        "se": 107.51476497689937,
+        "sources": {
+          "auto_shot": 7984.3422595349375,
+          "arcane_shot": 14644.763756485734,
+          "steady_shot": 5045.623337449043,
+          "aimed_shot": 20738.2518519055,
+          "rapid_fire": 16842.993931639066,
+          "explosive_shot": 16990.9105191004,
+          "kill_shot": 4966.927018439447,
+          "volley": 4943.643872020884,
+          "master_marksman": 6239.908469719445,
+          "lunar_storm": 5424.528672918796,
+          "sanctified_armaments": 4066.7972119472206,
+          "moonlight_chakram_damage": 4108.093912768178,
+          "rune_of_unleashed_fire": 897.9614800000029,
+          "rune_of_unleashed_fire_lingering": 272.10387013044493
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      },
+      "3": {
+        "id": 270838,
+        "seed": 323000003,
+        "n": 3000,
+        "dps": 113437.7343822474,
+        "se": 107.63393714032155,
+        "sources": {
+          "auto_shot": 8054.61340052367,
+          "arcane_shot": 14588.249643581355,
+          "steady_shot": 5076.480513583712,
+          "aimed_shot": 20703.710571302694,
+          "rapid_fire": 16832.390418637173,
+          "explosive_shot": 17127.760682355743,
+          "kill_shot": 5000.179250826938,
+          "volley": 4960.053806520666,
+          "master_marksman": 6266.649790097226,
+          "lunar_storm": 5422.2786822116095,
+          "sanctified_armaments": 4064.438051574994,
+          "moonlight_chakram_damage": 4165.469991956979,
+          "rune_of_unleashed_fire": 902.1192399999934,
+          "rune_of_unleashed_fire_lingering": 273.34033907476453
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      },
+      "4": {
+        "id": 272278,
+        "seed": 323000004,
+        "n": 3000,
+        "dps": 114001.86038307226,
+        "se": 106.84684235892472,
+        "sources": {
+          "auto_shot": 7983.13880656377,
+          "arcane_shot": 14786.832842951662,
+          "steady_shot": 5063.74636694462,
+          "aimed_shot": 20920.26927698835,
+          "rapid_fire": 16990.07744354337,
+          "explosive_shot": 17060.38552839173,
+          "kill_shot": 4939.932072174509,
+          "volley": 4955.0036698353415,
+          "master_marksman": 6449.422738830559,
+          "lunar_storm": 5481.763886692766,
+          "sanctified_armaments": 4104.889402836112,
+          "moonlight_chakram_damage": 4113.724601769403,
+          "rune_of_unleashed_fire": 884.9188101851776,
+          "rune_of_unleashed_fire_lingering": 267.7549353648742
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      },
+      "5": {
+        "id": 263924,
+        "seed": 323000005,
+        "n": 3000,
+        "dps": 114586.37714607525,
+        "se": 105.994527672205,
+        "sources": {
+          "auto_shot": 8101.965553671305,
+          "arcane_shot": 14763.789148502347,
+          "steady_shot": 5113.2543049865135,
+          "aimed_shot": 20846.891440097443,
+          "rapid_fire": 16955.623103199017,
+          "explosive_shot": 17261.556374797125,
+          "kill_shot": 4967.062517058128,
+          "volley": 5025.329856726881,
+          "master_marksman": 6592.063651241669,
+          "lunar_storm": 5495.035138517805,
+          "sanctified_armaments": 4099.204381694447,
+          "moonlight_chakram_damage": 4211.59055738566,
+          "rune_of_unleashed_fire": 884.6233188425833,
+          "rune_of_unleashed_fire_lingering": 268.38779935445604
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      },
+      "6": {
+        "id": 259462,
+        "seed": 323000006,
+        "n": 3000,
+        "dps": 114421.04437904803,
+        "se": 104.37562716264553,
+        "sources": {
+          "auto_shot": 7851.521224192497,
+          "arcane_shot": 14764.406332766734,
+          "steady_shot": 5021.3250950043985,
+          "aimed_shot": 20853.57412202414,
+          "rapid_fire": 17009.639668333788,
+          "explosive_shot": 17458.222874084506,
+          "kill_shot": 4924.873905393372,
+          "volley": 5060.021020662874,
+          "master_marksman": 6585.129516022205,
+          "lunar_storm": 5374.718750425963,
+          "sanctified_armaments": 4110.703209883327,
+          "moonlight_chakram_damage": 4250.211724316681,
+          "rune_of_unleashed_fire": 888.6668845833264,
+          "rune_of_unleashed_fire_lingering": 268.03005135419966
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      },
+      "7": {
+        "id": 250450,
+        "seed": 323000007,
+        "n": 3000,
+        "dps": 112656.51827847004,
+        "se": 106.868557594458,
+        "sources": {
+          "auto_shot": 7820.020505400469,
+          "arcane_shot": 14598.20413398512,
+          "steady_shot": 5086.902991149157,
+          "aimed_shot": 20681.072110741436,
+          "rapid_fire": 16811.56948398602,
+          "explosive_shot": 16951.88515287865,
+          "kill_shot": 4907.936623164189,
+          "volley": 4933.705065815532,
+          "master_marksman": 6219.081111219442,
+          "lunar_storm": 5332.582350505552,
+          "sanctified_armaments": 4061.522928297227,
+          "moonlight_chakram_damage": 4100.479959049968,
+          "rune_of_unleashed_fire": 884.3278274999938,
+          "rune_of_unleashed_fire_lingering": 267.22803477754104
+        },
+        "uptime": 0.0,
+        "grants": 0.0
+      }
+    },
+    "screen_seconds": 8.585841512307525,
+    "final": {
+      "shortlist": [
+        0,
+        5,
+        1,
+        6,
+        4
+      ],
+      "winner": 0,
+      "resolved": true,
+      "remaining": [
+        0
+      ],
+      "z": 3.662259930887615,
+      "rounds": [
+        {
+          "limit": 500,
+          "leader": 0,
+          "remaining": [
+            0
+          ],
+          "batches": [
+            {
+              "key": 0,
+              "seed": 323000008,
+              "n": 500,
+              "dps": 117608.91969883964,
+              "se": 268.5759667701941
+            },
+            {
+              "key": 5,
+              "seed": 323000009,
+              "n": 500,
+              "dps": 114574.34588968272,
+              "se": 256.81954831696305
+            },
+            {
+              "key": 1,
+              "seed": 323000010,
+              "n": 500,
+              "dps": 114347.7897691992,
+              "se": 251.75366506035078
+            },
+            {
+              "key": 6,
+              "seed": 323000011,
+              "n": 500,
+              "dps": 114416.51900463016,
+              "se": 264.59774939859966
+            },
+            {
+              "key": 4,
+              "seed": 323000012,
+              "n": 500,
+              "dps": 114303.38593204835,
+              "se": 265.5125864637291
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "0": {
+          "n": 500,
+          "dps": 117608.91969883964,
+          "se": 268.5759667701941
+        },
+        "5": {
+          "n": 500,
+          "dps": 114574.34588968272,
+          "se": 256.81954831696305
+        },
+        "1": {
+          "n": 500,
+          "dps": 114347.7897691992,
+          "se": 251.75366506035078
+        },
+        "6": {
+          "n": 500,
+          "dps": 114416.51900463016,
+          "se": 264.59774939859966
+        },
+        "4": {
+          "n": 500,
+          "dps": 114303.38593204835,
+          "se": 265.5125864637291
+        }
+      },
+      "fights": 2500,
+      "seconds": 1.0515317162498832
+    },
+    "total_seconds": 9.637407920323312
+  },
+  "model": {
+    "method": "model",
+    "scores": {
+      "0": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 117691.49532370047,
+        "se": 59.87889004625327
+      },
+      "1": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 114733.04498700639,
+        "se": 57.05184474438728
+      },
+      "2": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 113233.4634095784,
+        "se": 56.73841388711569
+      },
+      "3": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 113397.87139677047,
+        "se": 56.501322052653194
+      },
+      "4": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 113880.60094066267,
+        "se": 56.27881538500289
+      },
+      "5": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 114720.79445661817,
+        "se": 57.02970621254827
+      },
+      "6": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 114351.7194313191,
+        "se": 56.957938582163074
+      },
+      "7": {
+        "seed": 323999999,
+        "n": 6000,
+        "dps": 112826.05721245156,
+        "se": 56.39353048761822
+      }
+    },
+    "screen_seconds": 6.324212395586073,
+    "final": {
+      "shortlist": [
+        0,
+        1,
+        5,
+        6,
+        4
+      ],
+      "winner": 0,
+      "resolved": true,
+      "remaining": [
+        0
+      ],
+      "z": 3.662259930887615,
+      "rounds": [
+        {
+          "limit": 500,
+          "leader": 0,
+          "remaining": [
+            0
+          ],
+          "batches": [
+            {
+              "key": 0,
+              "seed": 324000008,
+              "n": 500,
+              "dps": 117449.90721973749,
+              "se": 264.1206901836455
+            },
+            {
+              "key": 1,
+              "seed": 324000009,
+              "n": 500,
+              "dps": 114571.52823660099,
+              "se": 266.5164520041753
+            },
+            {
+              "key": 5,
+              "seed": 324000010,
+              "n": 500,
+              "dps": 114714.87851765522,
+              "se": 248.2337945812997
+            },
+            {
+              "key": 6,
+              "seed": 324000011,
+              "n": 500,
+              "dps": 114483.85414507387,
+              "se": 260.7154486380873
+            },
+            {
+              "key": 4,
+              "seed": 324000012,
+              "n": 500,
+              "dps": 114152.1484787369,
+              "se": 272.4557740467459
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "0": {
+          "n": 500,
+          "dps": 117449.90721973749,
+          "se": 264.1206901836455
+        },
+        "1": {
+          "n": 500,
+          "dps": 114571.52823660099,
+          "se": 266.5164520041753
+        },
+        "5": {
+          "n": 500,
+          "dps": 114714.87851765522,
+          "se": 248.2337945812997
+        },
+        "6": {
+          "n": 500,
+          "dps": 114483.85414507387,
+          "se": 260.7154486380873
+        },
+        "4": {
+          "n": 500,
+          "dps": 114152.1484787369,
+          "se": 272.4557740467459
+        }
+      },
+      "fights": 2500,
+      "seconds": 1.0649011638015509
+    },
+    "total_seconds": 7.389143111184239
+  }
+}
