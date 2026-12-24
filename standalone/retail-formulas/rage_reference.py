@@ -42,6 +42,7 @@ def reference(
     export_talents=False,
     equipped=False,
     voidclaw=False,
+    lining=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -131,8 +132,15 @@ def reference(
                 for k in ("crit", "haste", "mastery", "versatility")
             ),
         )
-        if ("voidclaw" in by_name) != voidclaw or "arcanoweave_insight" in buffs:
+        if ("voidclaw" in by_name) != voidclaw or (
+            "arcanoweave_insight" in buffs
+        ) != lining:
             raise ValueError("Unexpected item proc")
+    if lining:
+        b = next(b for b in p["buffs"] if b["name"] == "arcanoweave_insight")
+        result.update(
+            insight=b["uptime"], starts=b["start_count"], refreshes=b["refresh_count"]
+        )
     if voidclaw:
         result.update(
             voidclaw=damage("voidclaw"),
