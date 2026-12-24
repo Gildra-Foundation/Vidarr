@@ -1,0 +1,251 @@
+{
+  "revision": "18428cd",
+  "rest": {
+    "head": {
+      "item": "skulking_vipers_weeping_fangs,id=271492,bonus_id=1808/13662,ilevel=334,redirected_base_stats=268230",
+      "stats": [
+        189,
+        136,
+        0,
+        64,
+        0
+      ]
+    },
+    "neck": {
+      "item": "aqirbane_reliquary,id=268265,bonus_id=13668/13708,ilevel=344",
+      "stats": [
+        0,
+        107,
+        107,
+        107,
+        107
+      ]
+    },
+    "shoulders": {
+      "item": "jaws_of_the_skulking_viper,id=271490,bonus_id=13662,ilevel=344,redirected_base_stats=268231",
+      "stats": [
+        155,
+        48,
+        0,
+        109,
+        0
+      ]
+    },
+    "back": {
+      "item": "silken_voodoo_drape,id=268253,ilevel=344",
+      "stats": [
+        116,
+        0,
+        35,
+        83,
+        0
+      ]
+    },
+    "chest": {
+      "item": "skulking_vipers_scuteplate,id=271495,bonus_id=13662/13708,ilevel=344,redirected_base_stats=271876",
+      "stats": [
+        207,
+        0,
+        0,
+        209,
+        0
+      ]
+    },
+    "wrists": {
+      "item": "farstriders_plated_bracers,id=244584,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,crafted_stats=32/49",
+      "stats": [
+        103,
+        56,
+        0,
+        56,
+        0
+      ]
+    },
+    "hands": {
+      "item": "skulking_vipers_hidepiercers,id=271493,bonus_id=13662,ilevel=334,redirected_base_stats=193752",
+      "stats": [
+        141,
+        62,
+        0,
+        88,
+        0
+      ]
+    },
+    "waist": {
+      "item": "farstriders_trophy_belt,id=244581,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,crafted_stats=32/49",
+      "stats": [
+        138,
+        74,
+        0,
+        74,
+        0
+      ]
+    },
+    "legs": {
+      "item": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=13662,ilevel=344,redirected_base_stats=268237",
+      "stats": [
+        207,
+        0,
+        144,
+        65,
+        0
+      ]
+    },
+    "feet": {
+      "item": "ferocious_scaleboots,id=268233,ilevel=334",
+      "stats": [
+        141,
+        0,
+        47,
+        104,
+        0
+      ]
+    },
+    "finger1": {
+      "item": "signet_of_snarling_servitude,id=251136,bonus_id=13668,ilevel=334",
+      "stats": [
+        0,
+        249,
+        0,
+        156,
+        0
+      ]
+    },
+    "finger2": {
+      "item": "vile_alchemists_band,id=268249,bonus_id=13668,ilevel=334",
+      "stats": [
+        0,
+        73,
+        0,
+        332,
+        0
+      ]
+    },
+    "trinket1": {
+      "item": "voracious_heart_of_ulatek,id=270175,ilevel=344",
+      "stats": [
+        0,
+        149,
+        0,
+        0,
+        0
+      ]
+    },
+    "trinket2": {
+      "item": "zuljins_guillotine_technique,id=270173,ilevel=344",
+      "stats": [
+        197,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bows": [
+    {
+      "item": "caustic_repose_greatbow,id=268207,bonus_id=13708,ilevel=344",
+      "id": 268207,
+      "stats": [
+        207,
+        209,
+        0,
+        0,
+        0
+      ],
+      "weapon_sum": 934,
+      "driver": 1307906
+    },
+    {
+      "item": "rangercaptains_lethal_recurve,id=249288,ilevel=344",
+      "id": 249288,
+      "stats": [
+        207,
+        148,
+        61,
+        0,
+        0
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    },
+    {
+      "item": "venomous_warmongers_bow,id=270396,ilevel=344",
+      "id": 270396,
+      "stats": [
+        207,
+        0,
+        100,
+        0,
+        109
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    },
+    {
+      "item": "venomous_gladiators_bow,id=270838,ilevel=344",
+      "id": 270838,
+      "stats": [
+        207,
+        0,
+        73,
+        0,
+        136
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    },
+    {
+      "item": "recurve_wispshooter,id=272278,ilevel=344",
+      "id": 272278,
+      "stats": [
+        207,
+        86,
+        123,
+        0,
+        0
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    },
+    {
+      "item": "voidtouched_greatbow,id=263924,ilevel=344",
+      "id": 263924,
+      "stats": [
+        207,
+        147,
+        62,
+        0,
+        0
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    },
+    {
+      "item": "thorneedle,id=259462,ilevel=344",
+      "id": 259462,
+      "stats": [
+        207,
+        127,
+        0,
+        82,
+        0
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    },
+    {
+      "item": "forest_sentinels_savage_longbow,id=250450,ilevel=344",
+      "id": 250450,
+      "stats": [
+        207,
+        0,
+        105,
+        104,
+        0
+      ],
+      "weapon_sum": 934,
+      "driver": 0
+    }
+  ]
+}
