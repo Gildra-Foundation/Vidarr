@@ -80,6 +80,67 @@ def sample(args):
     )
 
 
+MID2_CLASS = (
+    "precision_strikes:1/"
+    "rejuvenating_wind:1/"
+    "serrated_tips:2/"
+    "unnatural_causes:1/"
+    "specialized_arsenal:1/"
+    "lone_survivor:1/"
+    "tar_trap:1/"
+    "disruptive_rounds:1/"
+    "trigger_finger:2/"
+    "natural_mending:2/"
+    "counter_shot:1/"
+    "pathfinding:1/"
+    "padded_armor:1/"
+    "keen_eyesight:2/"
+    "posthaste:1/"
+    "born_to_be_wild:2/"
+    "misdirection:1/"
+    "hunters_avoidance:1/"
+    "improved_aspect_of_the_turtle:1/"
+    "intimidation:1/"
+    "scouts_instincts:1/"
+    "improved_aspect_of_the_cheetah:1/"
+    "catlike_reflexes:1/"
+    "touch_of_grass:2/"
+    "binding_shot:1/"
+    "horsehair_tether:1/"
+    "combat_experience:1/"
+    "guardians_hide:1"
+)
+
+
+def class_cases():
+    for i, talent in enumerate(
+        (
+            "precision_strikes:1",
+            "keen_eyesight:1",
+            "keen_eyesight:2",
+            "serrated_tips:1",
+            "serrated_tips:2",
+            "specialized_arsenal:1",
+            "trigger_finger:1",
+            "trigger_finger:2",
+            "unnatural_causes:1",
+            "combat_experience:1",
+        )
+    ):
+        yield "both_procs", talent, (700, 800, 550, 350), 278000000 + i
+    for i, r in enumerate(
+        (
+            (700, 800, 550, 350),
+            (137, 1050, 0, 0),
+            (900, 420, 810, 270),
+            (1720, 540, 100, 40),
+            (250, 1650, 100, 400),
+            (0, 0, 0, 0),
+        )
+    ):
+        yield "both_procs", MID2_CLASS, r, 278000100 + i
+
+
 def cases():
     for i, build in enumerate(("tenacious", "bullseye", "master", "both_procs")):
         for j, r in enumerate(
@@ -106,6 +167,12 @@ if __name__ == "__main__":
         )
     )
     with ThreadPoolExecutor(4) as pool:
-        for row in pool.map(sample, [(sys.argv[1], *case) for case in cases()]):
+        for row in pool.map(
+            sample,
+            [
+                (sys.argv[1], *case)
+                for case in (class_cases() if "--class" in sys.argv else cases())
+            ],
+        ):
             writer.writerow(row)
             sys.stdout.flush()
