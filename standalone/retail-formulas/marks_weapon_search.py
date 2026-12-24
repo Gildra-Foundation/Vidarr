@@ -180,7 +180,7 @@ def replay(data, cache, pieces=0, neck=False, close=False):
     )
 
 
-def audit_search(data, keys, seeds, identifier, score):
+def audit_search(data, keys, seeds, identifier, score, trials=TRIALS):
     data = data.copy()
     for method, seed in seeds.items():
         r = data[method]
@@ -207,7 +207,7 @@ def audit_search(data, keys, seeds, identifier, score):
                     3000,
                 ):
                     raise ValueError("Wrong reference sample")
-        elif list(scores.values()) != score(list(scores), TRIALS, seed - 1):
+        elif list(scores.values()) != score(list(scores), trials, seed - 1):
             raise ValueError("Model changed")
         data[method] = dict(r, scores=scores)
         audit(r["final"], BUDGETS, seed + len(scores))
