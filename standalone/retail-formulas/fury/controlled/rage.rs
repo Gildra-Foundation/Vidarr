@@ -64,6 +64,7 @@ pub use blade::BladeCast;
 pub mod execute;
 mod odyn;
 mod opening;
+mod opportunity;
 mod slayer;
 mod storm;
 
@@ -123,6 +124,7 @@ const SLAYER_INPUTS: [&str; 9] = [
 ];
 
 struct BlowPlan {
+    opportunist: Option<opportunity::Plan>,
     reset: [[f64; 2]; 2],
 
     hack_chance: f64,
@@ -151,6 +153,10 @@ impl BlowPlan {
             }
         }
         Ok(Self {
+            opportunist: build
+                .entry(123770)
+                .map(|_| opportunity::Plan::prepare())
+                .transpose()?,
             reset,
             hack_chance: if build.entry(112276).is_some() {
                 f64::from(hack.proc_percent.unwrap()) / 100.
@@ -211,7 +217,7 @@ impl RagePlan {
             match id {
                 112259 | 112255 | 112276 => (),
                 112279 | 112300 | 112301 | 136735 | 112284 | 112198 | 117417 | 117383 | 117411
-                | 117381 | 117407 | 117385 | 117406 | 117398
+                | 117381 | 117407 | 117385 | 117406 | 117398 | 123770
                     if slayer =>
                 {
                     ()
@@ -409,6 +415,7 @@ impl RagePlan {
             hack_until: 0,
             hack_ready: 0,
             hack_ms: 0,
+            opportunity: Default::default(),
         }
     }
 }
@@ -433,6 +440,7 @@ pub struct Fighter<'a> {
     hack_until: Ms,
     hack_ready: Ms,
     pub hack_ms: Ms,
+    opportunity: opportunity::State,
 }
 
 // A decision based on remaining time needs a single consistent expiry.
@@ -460,6 +468,9 @@ impl Fighter<'_> {
         self.storm.bolt_in_flight()
     }
 
+    pub fn opportunist_ms(&self) -> Ms {
+        self.opportunity.uptime
+    }
     pub fn imminent_ms(&self) -> Ms {
         self.slayer.imminent_ms
     }
@@ -793,6 +804,13 @@ impl Actor for Fighter<'_> {
         } else {
             1.
         };
+        self.rotation.rb_critical = 1.;
+        if let Some(plan) = &b.opportunist {
+            if self.opportunity.up(now) {
+                self.rotation.rb_factor *= plan.direct;
+                self.rotation.rb_critical = plan.critical;
+            }
+        }
         self.rotation
             .resolve(now, target, out, strike, target_factor)?;
         if let Some(StrikeFamily::RagingBlow) = strike {
@@ -805,6 +823,9 @@ impl Actor for Fighter<'_> {
                 // on the sampled result before it affects future choices.
                 let chance = base + (up - base) * self.rotation.enraged(now);
                 let refund = self.rng.roll(chance);
+                if let Some(plan) = &b.opportunist {
+                    self.opportunity.consume(plan, now, refund);
+                }
                 if refund {
                     self.rotation.rb.refund(1);
                 }
@@ -897,6 +918,7 @@ impl Actor for Fighter<'_> {
         let event = self.rotation.finish(now, w, self.storm.next(next))?;
         let until = event.unwrap_or(w.end).min(w.end);
         self.execute.finish(now, until);
+        self.opportunity.finish(now, until);
         self.slayer.finish(now, until);
         self.slayer.advance(until)?;
         self.hack_ms += self

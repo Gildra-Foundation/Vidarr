@@ -188,6 +188,7 @@ impl Plan {
             bt: 0,
             rb: retail_combat::charges::Pool::new(self.rb_capacity, self.rb_cd).unwrap(),
             rb_factor: 1.,
+            rb_critical: 1.,
             gcd: 0,
             states: vec![(0, 1.)],
             scratch: Vec::with_capacity(8),
@@ -209,6 +210,7 @@ pub struct Rotation<'a> {
     bt: Ms,
     rb: retail_combat::charges::Pool,
     rb_factor: f64,
+    rb_critical: f64,
     gcd: Ms,
     // Distribution of absolute Enrage expiration times.
     states: Vec<(Ms, f64)>,
@@ -318,6 +320,11 @@ impl Rotation<'_> {
                     p.abandon.as_ref().unwrap().bonus_damage[i]
                 } else {
                     1.
+                };
+                let bonus = if i >= 2 {
+                    bonus * self.rb_critical
+                } else {
+                    bonus
                 };
                 emit(
                     id,
