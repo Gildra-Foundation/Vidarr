@@ -1,0 +1,112 @@
+[
+  {
+    "spec": 63,
+    "seed": 810630000,
+    "revision": "18428cd",
+    "profile": "9b855fc9b9970d0834b75c2aec0ae54209db80dee4176a71096aff52a0d23da3",
+    "power": 3600.0,
+    "removed": 0,
+    "n": 4000,
+    "dps": 243517.20506104894,
+    "se": 151.0021962717726
+  },
+  {
+    "spec": 63,
+    "seed": 810630001,
+    "revision": "18428cd",
+    "profile": "9b855fc9b9970d0834b75c2aec0ae54209db80dee4176a71096aff52a0d23da3",
+    "power": 3545.0,
+    "removed": 1,
+    "n": 4000,
+    "dps": 239796.22749705432,
+    "se": 151.0390652053223
+  },
+  {
+    "spec": 64,
+    "seed": 810640000,
+    "revision": "18428cd",
+    "profile": "a0f8de0988fe31ccc9bed07f8f74b388c4289e835a2a96f3b1944d88f31e798b",
+    "power": 3402.0,
+    "removed": 0,
+    "n": 4000,
+    "dps": 229275.8423580696,
+    "se": 117.42541211517741
+  },
+  {
+    "spec": 64,
+    "seed": 810640001,
+    "revision": "18428cd",
+    "profile": "a0f8de0988fe31ccc9bed07f8f74b388c4289e835a2a96f3b1944d88f31e798b",
+    "power": 3347.0,
+    "removed": 1,
+    "n": 4000,
+    "dps": 225886.76922081943,
+    "se": 115.67490837958319
+  },
+  {
+    "spec": 258,
+    "seed": 812580000,
+    "revision": "18428cd",
+    "profile": "26c56790522f03cd0fcee37c7b6175a749a9bd400ce89e14f7b9412e514df657",
+    "power": 3657.0,
+    "removed": 0,
+    "n": 4000,
+    "dps": 222225.60500211548,
+    "se": 73.4692687183446
+  },
+  {
+    "spec": 258,
+    "seed": 812580001,
+    "revision": "18428cd",
+    "profile": "26c56790522f03cd0fcee37c7b6175a749a9bd400ce89e14f7b9412e514df657",
+    "power": 3601.0,
+    "removed": 1,
+    "n": 4000,
+    "dps": 219284.17920884374,
+    "se": 72.08449041835982
+  },
+  {
+    "spec": 265,
+    "seed": 812650000,
+    "revision": "18428cd",
+    "profile": "1229554e4cdb1cef062fd5afc4daae611de1b67a23ed5645af1c89eddee22ada",
+    "power": 3835.0,
+    "removed": 0,
+    "n": 4000,
+    "dps": 248397.0155552289,
+    "se": 126.46526184040715
+  },
+  {
+    "spec": 265,
+    "seed": 812650001,
+    "revision": "18428cd",
+    "profile": "1229554e4cdb1cef062fd5afc4daae611de1b67a23ed5645af1c89eddee22ada",
+    "power": 3779.0,
+    "removed": 1,
+    "n": 4000,
+    "dps": 244784.3481071447,
+    "se": 122.08107749544246
+  },
+  {
+    "spec": 266,
+    "seed": 812660000,
+    "revision": "18428cd",
+    "profile": "5ca2aa53149ecf97914e56f2baa4818c8a86232372c0701f107994fceaaab2ff",
+    "power": 3721.0,
+    "removed": 0,
+    "n": 4000,
+    "dps": 236390.62603922593,
+    "se": 144.03721472587588
+  },
+  {
+    "spec": 266,
+    "seed": 812660001,
+    "revision": "18428cd",
+    "profile": "5ca2aa53149ecf97914e56f2baa4818c8a86232372c0701f107994fceaaab2ff",
+    "power": 3664.0,
+    "removed": 1,
+    "n": 4000,
+    "dps": 233079.82081693044,
+    "se": 140.41451542630128
+  }
+]
