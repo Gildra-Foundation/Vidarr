@@ -6,6 +6,8 @@ use std::collections::VecDeque;
 pub struct Rule {
     pub leg_up: i32,
     pub leg_down: i32,
+    pub double_up: i32,
+    pub double_down: i32,
     pub neck_up: i32,
     pub neck_down: i32,
     pub rate: f64,

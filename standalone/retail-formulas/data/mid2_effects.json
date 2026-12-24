@@ -2,6 +2,8 @@
   "revision": "18428cd",
   "leg_up": 377,
   "leg_down": -62,
+  "double_up": 755,
+  "double_down": -125,
   "neck_up": 433,
   "neck_down": -73,
   "rate": 2.0,

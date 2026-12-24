@@ -620,6 +620,7 @@ def mid2_effects(sim, dbc):
     ):
         raise ValueError("Check Venomcursed rules")
     leg_up, leg_down = map(int, scaled(legs))
+    double_up, double_down = [int(2 * x) for x in scaled(legs)]
     neck_up, neck_down = [int(x * jewelry) for x in scaled(neck)]
     coeff = scaled(spell(1288183, 289))
     fire, dot, mastery = map(spell, (1286970, 1287663, 1287771))
@@ -634,6 +635,8 @@ def mid2_effects(sim, dbc):
         revision=REVISION,
         leg_up=leg_up,
         leg_down=leg_down,
+        double_up=double_up,
+        double_down=double_down,
         neck_up=neck_up,
         neck_down=neck_down,
         rate=rate(legs),
