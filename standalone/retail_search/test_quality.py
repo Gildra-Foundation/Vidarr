@@ -71,3 +71,23 @@ class TestIndependentFinalists(TestCase):
         self.assertEqual(rows[1], rows[2])
         with self.assertRaises(ValueError):
             finalist_losses({1: Sample(10000, 100, 0.1)})
+
+
+class SlotGains(TestCase):
+    def test_sparse_grid(self):
+        from .quality import slot_gains
+
+        rows = {0: (1, 1), 1: (2, 1), 2: (1, 2), 3: (3, 1)}
+        a = sample("model", {0: 100, 1: 200, 2: 200, 3: 300})
+        b = sample("reference", {0: 50, 1: 100, 2: 50, 3: 150})
+        self.assertEqual(slot_gains(a, b, rows, 0), (3, Errors(0, 0, 0)))
+        self.assertEqual(slot_gains(a, b, rows, 1), (1, Errors(100, 100, 100)))
+        for broken in [
+            dict(rows, **{"extra": (0, 0)}),
+            {**rows, 2: (1, 1)},
+            {**rows, 2: (1,)},
+        ]:
+            with self.assertRaises(ValueError):
+                slot_gains(a, b, broken, 0)
+        with self.assertRaises(ValueError):
+            slot_gains(a, b, rows, 2)

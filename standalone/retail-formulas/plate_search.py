@@ -15,7 +15,7 @@ from source import REVISION
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from retail_search.search import search
 from retail_search.audit import audit
-from retail_search.quality import measure
+from retail_search.quality import measure, slot_gains
 
 PROFILE = Path("../fury-poc/inputs/MID1.simc")
 CACHE = Path("tests/plate_gear.json")
@@ -225,6 +225,10 @@ def report():
         audit(r["final"], budgets, seed + len(ROWS), split=hybrid)
         r["scores"] = scores
     print(measure(data["hybrid"], data["full"], 0))
+    for axis, slot in enumerate(("hands", *SLOTS)):
+        print(
+            slot, *slot_gains(data["hybrid"], data["full"], dict(enumerate(ROWS)), axis)
+        )
 
 
 if __name__ == "__main__":

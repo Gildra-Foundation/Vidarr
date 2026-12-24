@@ -114,3 +114,34 @@ def finalist_losses(samples):
             high = max(high, delta + margin)
         result[key] = LossBounds(low, high)
     return result
+
+
+def slot_gains(model, reference, rows, axis):
+    """Compare every one-slot swap once, oriented by grid order, in pp.
+
+    Rows must be unique. Group by unchanged coordinates so this also
+    works on sparse grids. These correlated swaps count as one search.
+    """
+    from itertools import combinations
+
+    a, b = model["scores"], reference["scores"]
+    if (model["method"], reference["method"]) != ("model", "reference"):
+        raise ValueError("Expected model and exhaustive reference")
+    if a.keys() != b.keys() or set(rows) != a.keys():
+        raise ValueError("Misaligned candidates")
+    width = len(next(iter(rows.values()), ()))
+    if not 0 <= axis < width or len(set(rows.values())) != len(rows):
+        raise ValueError("Invalid grid")
+    groups = {}
+    for key, row in rows.items():
+        if len(row) != width or any(
+            not 0 < source[key]["dps"] < float("inf") for source in (a, b)
+        ):
+            raise ValueError("Invalid candidate")
+        groups.setdefault(row[:axis] + row[axis + 1 :], []).append(key)
+    errors = [
+        100 * (a[j]["dps"] / a[i]["dps"] - b[j]["dps"] / b[i]["dps"])
+        for group in groups.values()
+        for i, j in combinations(group, 2)
+    ]
+    return len(errors), Errors.absolute(errors)
