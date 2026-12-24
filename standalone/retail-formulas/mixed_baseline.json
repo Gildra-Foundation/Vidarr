@@ -323,5 +323,30 @@
       "dps": 30397.02080331165,
       "se": 8.02348601929547
     }
+  },
+  {
+    "meta": {
+      "build": "lunar_storm",
+      "ratings": [
+        295,
+        495,
+        1030,
+        575,
+        300
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWAyMYDAAAAAAAAMjZMziZMzMmBjpZMYstMzMzMzMzMLMzygZAAAjZmxAAbbwAsxMbzYA",
+      "seed": 212000013,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000013,
+      "dps": 31888.687595759635,
+      "se": 8.685199371812724
+    }
   }
 ]
