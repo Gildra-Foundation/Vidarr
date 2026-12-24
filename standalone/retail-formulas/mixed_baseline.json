@@ -198,5 +198,30 @@
       "dps": 20959.614995628934,
       "se": 5.0870934738455045
     }
+  },
+  {
+    "meta": {
+      "build": "both_procs",
+      "ratings": [
+        295,
+        565,
+        710,
+        880,
+        245
+      ],
+      "bow": [
+        131,
+        591
+      ],
+      "talents": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMzMzMzMLYWGMDAAAwAAAAwMbzYA",
+      "seed": 212000008,
+      "n": 40000
+    },
+    "sample": {
+      "n": 40000,
+      "seed": 212000008,
+      "dps": 24081.797316929278,
+      "se": 6.154499186126585
+    }
   }
 ]
