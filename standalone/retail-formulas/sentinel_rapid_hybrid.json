@@ -2519,7 +2519,7 @@
       "seed": 80999999
     }
   },
-  "screen_seconds": 1.1367369526997209,
+  "screen_seconds": 0.07781248353421688,
   "final": {
     "split": true,
     "shortlist": [
@@ -2697,7 +2697,7 @@
       }
     },
     "fights": 26000,
-    "seconds": 4.989763953723013
+    "seconds": 4.764633655548096
   },
-  "total_seconds": 6.126549295149744
+  "total_seconds": 4.842483487911522
 }
