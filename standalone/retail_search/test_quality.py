@@ -43,3 +43,31 @@ class TestQuality(TestCase):
         for a in [b, sample("model", {1: 10, 3: 20}), sample("model", {1: 0, 2: 1})]:
             with self.assertRaises(ValueError):
                 measure(a, b, 1)
+
+
+class TestIndependentFinalists(TestCase):
+    def test_strict_winner_and_absolute_loss(self):
+        from .final import Sample
+        from .quality import finalist_losses
+
+        rows = finalist_losses({1: Sample(10000, 100, 1), 2: Sample(10000, 110, 1)})
+        self.assertEqual(rows[2].upper, 0)
+        self.assertAlmostEqual(rows[1].lower, 6.35723, places=4)
+        self.assertAlmostEqual(rows[1].upper, 13.64277, places=4)
+
+    def test_tied_means_and_noisy_alternative(self):
+        from .final import Sample
+        from .quality import finalist_losses
+
+        rows = finalist_losses(
+            {
+                1: Sample(10000, 100, 0.1),
+                2: Sample(10000, 100, 0.1),
+                3: Sample(10000, 90, 8),
+            }
+        )
+        self.assertTrue(all(b.lower == 0 for b in rows.values()))
+        self.assertGreater(rows[1].upper, 10)
+        self.assertEqual(rows[1], rows[2])
+        with self.assertRaises(ValueError):
+            finalist_losses({1: Sample(10000, 100, 0.1)})

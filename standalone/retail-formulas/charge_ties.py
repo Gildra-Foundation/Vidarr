@@ -19,6 +19,7 @@ from rage_search import (
     FRENZY_GRID,
 )
 from retail_search.final import Sample
+from retail_search.quality import finalist_losses
 
 N = 40000
 
@@ -47,6 +48,10 @@ def compare(ids, run, grid):
         ):
             raise ValueError("Mismatched tie samples")
         samples[i] = Sample.from_simc(N, score["dps"], score["se"])
+    losses = finalist_losses(samples)
+    print("plausible leaders", [key for key, v in losses.items() if v.lower == 0])
+    for key, bounds in losses.items():
+        print(key, "DPS loss within finalists", bounds.lower, bounds.upper)
     z = NormalDist().inv_cdf(1 - 0.01 / (2 * comb(len(ids), 2)))
     print("seconds", run["seconds"])
     for a, b in combinations(ids, 2):

@@ -78,3 +78,39 @@ def measure(model, reference, baseline):
         hybrid_loss,
         reference["total_seconds"] / model["total_seconds"],
     )
+
+
+@dataclass(frozen=True)
+class LossBounds:
+    """Absolute DPS lost to the best member of an independent finalist set."""
+
+    lower: float
+    upper: float
+
+
+def finalist_losses(samples):
+    """Simultaneous 99% normal intervals for all pairwise DPS differences.
+
+    Comparing a finalist to itself contributes exactly zero. Taking the
+    maximum over other-minus-own differences gives bounds on its loss to
+    the best finalist, even when the empirical leader was selected by noise.
+    These intervals do not cover candidates excluded before confirmation.
+    """
+    from math import comb, hypot
+    from statistics import NormalDist
+
+    if len(samples) < 2:
+        raise ValueError("Need at least two independent finalists")
+    z = NormalDist().inv_cdf(1 - 0.01 / (2 * comb(len(samples), 2)))
+    result = {}
+    for key, candidate in samples.items():
+        low = high = 0.0
+        for other, competitor in samples.items():
+            if key == other:
+                continue
+            delta = competitor.dps - candidate.dps
+            margin = z * hypot(competitor.se, candidate.se)
+            low = max(low, delta - margin)
+            high = max(high, delta + margin)
+        result[key] = LossBounds(low, high)
+    return result
