@@ -16,6 +16,7 @@ import (
 type pairSelection struct {
 	key     string
 	changes []GearChange
+	owned   []ownedEdit
 }
 
 func pairInputs(t *testing.T, dir string) (SimulationInput, []pairSelection, []string) {
@@ -61,7 +62,7 @@ func pairInputs(t *testing.T, dir string) (SimulationInput, []pairSelection, []s
 				continue
 			}
 			for _, s := range previous {
-				sets = append(sets, pairSelection{strings.TrimPrefix(s.key+"+"+v.Key, "+"), append(append([]GearChange{}, s.changes...), v.Change)})
+				sets = append(sets, pairSelection{key: strings.TrimPrefix(s.key+"+"+v.Key, "+"), changes: append(append([]GearChange{}, s.changes...), v.Change)})
 			}
 		}
 	}
@@ -77,6 +78,9 @@ func measurePairs(t *testing.T, binary string, input SimulationInput, sets []pai
 		var slots []string
 		for _, change := range s.changes {
 			slots = append(slots, change.Slot)
+		}
+		for _, edit := range s.owned {
+			slots = append(slots, "owned:"+edit.SlotType)
 		}
 		return strings.Join(slots, "+")
 	}
@@ -94,7 +98,7 @@ func measurePairs(t *testing.T, binary string, input SimulationInput, sets []pai
 				t.Parallel()
 				engine := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 1)}
 				batch := simulationBatch{Base: input}
-				if len(sets[lo].changes) == 0 {
+				if len(sets[lo].changes) == 0 && len(sets[lo].owned) == 0 {
 					score, err := engine.Simulate(context.Background(), input)
 					if err != nil {
 						t.Fatal(err)
@@ -103,7 +107,7 @@ func measurePairs(t *testing.T, binary string, input SimulationInput, sets []pai
 					return
 				}
 				for _, set := range sets[lo:hi] {
-					batch.Candidates = append(batch.Candidates, batchCandidate{GearChanges: set.changes})
+					batch.Candidates = append(batch.Candidates, batchCandidate{GearChanges: set.changes, OwnedChanges: set.owned})
 				}
 				result, err := engine.SimulateBatch(context.Background(), batch)
 				if err != nil || len(result) != len(batch.Candidates) {
