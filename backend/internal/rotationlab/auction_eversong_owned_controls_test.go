@@ -1,13 +1,16 @@
 package rotationlab
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 )
@@ -49,41 +52,10 @@ func TestEversongOwnedControls(t *testing.T) {
 			i, id := i, id
 			t.Run(fmt.Sprint(id), func(t *testing.T) {
 				t.Parallel()
-				input := actor
-				snapshot := *actor.Armory
-				input.Armory = &snapshot
-				if id != 0 {
-					if prior(id).Iterations != 750 {
-						t.Fatal("missing finalist")
-					}
-					var gear struct {
-						Items []map[string]any `json:"equipped_items"`
-					}
-					if err := json.Unmarshal(snapshot.Equipment, &gear); err != nil {
-						t.Fatal(err)
-					}
-					patched := 0
-					for _, item := range gear.Items {
-						if item["slot"].(map[string]any)["type"] != "NECK" {
-							continue
-						}
-						sockets := item["sockets"].([]any)
-						slot := sockets[0].(map[string]any)
-						if len(sockets) != 1 || slot["item"] != nil {
-							t.Fatal("expected empty socket")
-						}
-						sockets[0] = map[string]any{"socket_type": slot["socket_type"], "item": armoryID{ID: id}}
-						patched++
-					}
-					if patched != 1 {
-						t.Fatal("missing neck")
-					}
-					equipment, err := json.Marshal(gear)
-					if err != nil {
-						t.Fatal(err)
-					}
-					snapshot.Equipment = equipment
+				if id != 0 && prior(id).Iterations != 750 {
+					t.Fatal("missing finalist")
 				}
+				input := ownedGemInput(t, actor, id)
 				e := SimCEngine{binary: binary, auctionBinary: binary, iterations: 100, timeout: 180 * time.Second, limit: make(chan struct{}, 1)}
 				if i > 0 && i <= 5 {
 					input.Precision = auctionFinalistPrecision
@@ -123,5 +95,131 @@ func TestEversongOwnedControls(t *testing.T) {
 	}
 	if err = os.WriteFile(filepath.Join(dir, "sockets.confirm.json"), data, 0600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func ownedGemInput(t *testing.T, actor SimulationInput, id int) SimulationInput {
+	t.Helper()
+	input := actor
+	snapshot := *actor.Armory
+	input.Armory = &snapshot
+	if id != 0 {
+
+		var gear struct {
+			Items []map[string]any `json:"equipped_items"`
+		}
+		if err := json.Unmarshal(snapshot.Equipment, &gear); err != nil {
+			t.Fatal(err)
+		}
+		patched := 0
+		for _, item := range gear.Items {
+			if item["slot"].(map[string]any)["type"] != "NECK" {
+				continue
+			}
+			sockets := item["sockets"].([]any)
+			slot := sockets[0].(map[string]any)
+			if len(sockets) != 1 || slot["item"] != nil {
+				t.Fatal("expected empty socket")
+			}
+			sockets[0] = map[string]any{"socket_type": slot["socket_type"], "item": armoryID{ID: id}}
+			patched++
+		}
+		if patched != 1 {
+			t.Fatal("missing neck")
+		}
+		equipment, err := json.Marshal(gear)
+		if err != nil {
+			t.Fatal(err)
+		}
+		snapshot.Equipment = equipment
+	}
+	return input
+}
+
+// Use a separate deterministic stream per precision, shared across items.
+// Only this offline experiment overrides the normal confirmation seed.
+func TestEversongSocketStreams(t *testing.T) {
+	binary, dir := os.Getenv("GILDRA_ROTATION_SIMC"), os.Getenv("GILDRA_EVERSONG_REPLAY")
+	if binary == "" || dir == "" {
+		t.Skip("requires native SimC and prepared Eversong slices")
+	}
+	_, _, sources := pairInputs(t, dir)
+	_, actor := readEversongInput(t, dir, "neck100-v3")
+	ids, sources := socketPairGems(t, sources)
+	ids = append([]int{0}, ids...)
+	for _, run := range []struct {
+		precision string
+		seed      int
+	}{{auctionFinalistPrecision, 1729012401}, {auctionConfirmPrecision, 1729012402}} {
+		scores := make([]batchMeasurement, len(ids))
+		t.Run(run.precision, func(t *testing.T) {
+			for i, id := range ids {
+				i, id := i, id
+				t.Run(strconv.Itoa(id), func(t *testing.T) {
+					t.Parallel()
+					input := ownedGemInput(t, actor, id)
+					input.Precision = run.precision
+					e := SimCEngine{binary: binary, auctionBinary: binary}
+					temp := t.TempDir()
+					profile, err := e.profileForInput(input, temp)
+					if err != nil {
+						t.Fatal(err)
+					}
+					report := filepath.Join(temp, "result.json")
+					args := e.arguments(input, report, profile)
+					if args == nil {
+						t.Fatal("invalid combat input")
+					}
+					var params []string
+					for _, arg := range args {
+						if !strings.HasPrefix(arg, "seed=") {
+							params = append(params, arg)
+						}
+					}
+					params = append(params, fmt.Sprintf("seed=%d", run.seed))
+					ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
+					defer cancel()
+					cmd := exec.CommandContext(ctx, binary, params...)
+					cmd.Dir = filepath.Dir(profile)
+					stderr := new(bytes.Buffer)
+					cmd.Stderr = stderr
+					if err := cmd.Run(); err != nil {
+						t.Fatalf("%v %s", err, stderr)
+					}
+					warning, err := auctionStderrWarning(stderr.Bytes())
+					if err != nil || warning {
+						t.Fatalf("invalid model %v %s", err, stderr)
+					}
+					data, err := os.ReadFile(report)
+					if err != nil {
+						t.Fatal(err)
+					}
+					n := e.iterationBudget(input)
+					result, err := parseSimulationBatchBudgets(input, data, 1, n, n, false)
+					if err != nil {
+						t.Fatal(err)
+					}
+					scores[i] = result[0]
+				})
+			}
+		})
+		if t.Failed() {
+			return
+		}
+		out := struct {
+			Sources []string                 `json:"sources"`
+			Seed    int                      `json:"seed"`
+			Scores  map[int]batchMeasurement `json:"scores"`
+		}{sources, run.seed, map[int]batchMeasurement{}}
+		for i, id := range ids {
+			out.Scores[id] = scores[i]
+		}
+		raw, err := json.Marshal(out)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(filepath.Join(dir, fmt.Sprintf("sockets.stream%d.json", run.seed)), raw, 0600); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
