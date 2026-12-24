@@ -1,9 +1,21 @@
-//! Only the fixed level-90 Marksmanship control in marks_batch.py.
+//! Level-90 Marksmanship controls in marks_batch.py.
 use retail_combat::{Encounter, Phase};
-use retail_formulas::{marks::Plan, ratings::Ratings};
+use retail_formulas::{
+    marks::{Plan, Sentinel},
+    ratings::Ratings,
+};
 use std::io::{self, BufRead};
 
 fn main() -> Result<(), String> {
+    let mut args = std::env::args().skip(1);
+    let build = args
+        .next()
+        .map(|s| Sentinel::decode(&s))
+        .transpose()
+        .map_err(|_| "unsupported Sentinel build")?;
+    if args.next().is_some() {
+        return Err("unexpected option".into());
+    }
     let fight = Encounter::new(vec![Phase {
         duration: 120000,
         moving: false,
@@ -22,12 +34,11 @@ fn main() -> Result<(), String> {
         let [agi, sum, crit, haste, mastery, vers] = row[..] else {
             return Err("invalid row".into());
         };
-        let plan = Plan::human_bow(
-            agi,
-            sum,
-            Ratings::secondary([crit, haste, mastery, vers].map(f64::from)),
-            40.,
-        )
+        let ratings = Ratings::secondary([crit, haste, mastery, vers].map(f64::from));
+        let plan = match build {
+            Some(build) => Plan::sentinel_bow(agi, sum, ratings, 40., build),
+            None => Plan::human_bow(agi, sum, ratings, 40.),
+        }
         .map_err(|e| format!("{e:?}"))?;
         scores.push(
             fight

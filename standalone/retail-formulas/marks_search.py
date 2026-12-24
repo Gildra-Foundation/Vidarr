@@ -1,6 +1,7 @@
-"""One fixed Marksmanship control. Offline expectation and mandatory SimC final."""
+"""Marksmanship controls. Offline expectation and mandatory SimC final."""
 
 from itertools import permutations
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -28,46 +29,74 @@ def bows(sim):
     }
 
 
-def predict(keys):
+def grid(build):
+    if build is None:
+        return GRID
+    return [
+        (l, *r)
+        for l in LEVELS
+        for weights in [(1120, 630, 460, 190), (960, 850, 370, 220)]
+        for r in permutations(weights)
+    ]
+
+
+def seed_for(mode, build):
+    offset = {None: 0, "precise": 3000000, "critical": 5000000}[build]
+    return SEEDS[mode] + offset
+
+
+def predict(keys, build=None):
     data = json.loads(CACHE.read_text())
     lines = []
+    rows = grid(build)
     for k in keys:
-        level, *ratings = GRID[k]
+        level, *ratings = rows[k]
         lines.append(" ".join(map(str, [*data[str(level)], *ratings])))
     out = subprocess.check_output(
-        ["target/release/examples/marks_search"],
+        [
+            "target/release/examples/marks_search",
+            *([marks_batch.SENTINEL[build]] if build else []),
+        ],
         input="\n".join(lines) + "\n",
         text=True,
     )
     return [dict(dps=float(x), analytic=True, n=0, se=0) for x in out.splitlines()]
 
 
-def path(mode):
+def path(mode, build=None):
+    if build:
+        return Path(f"sentinel_{build}_{mode}.json")
     return Path(f"marks_{mode}.json")
 
 
-def run(sim, mode):
+def run(sim, mode, build=None):
+    rows = grid(build)
     data = json.loads(CACHE.read_text())
 
     def sample(k, n, seed):
-        level, *ratings = GRID[k]
-        row = marks_batch.sample(sim, level, ratings, seed, n)
+        level, *ratings = rows[k]
+        row = marks_batch.sample(sim, level, ratings, seed, n, build=build)
         if list(row[1:3]) != data[str(level)]:
             raise ValueError("Stale bow")
         return dict(n=n, seed=seed, dps=row[-2], se=row[-1])
 
     r = search(
-        range(len(GRID)),
-        predict if mode == "hybrid" else None,
+        range(len(rows)),
+        (lambda keys: predict(keys, build)) if mode == "hybrid" else None,
         sample,
-        seed=SEEDS[mode],
+        seed=seed_for(mode, build),
         budgets=LIMITS,
         reference_n=N,
         workers=4,
         split=True,
     )
-    path(mode).write_text(
-        json.dumps(dict(grid=GRID, bows=data, **r), indent=2, allow_nan=False) + "\n"
+    path(mode, build).write_text(
+        json.dumps(
+            dict(grid=rows, bows=data, talents=marks_batch.SENTINEL.get(build), **r),
+            indent=2,
+            allow_nan=False,
+        )
+        + "\n"
     )
     print(
         mode,
@@ -79,31 +108,42 @@ def run(sim, mode):
     )
 
 
-def replay(mode):
-    r = json.loads(path(mode).read_text())
+def replay(mode, build=None):
+    rows = grid(build)
+    r = json.loads(path(mode, build).read_text())
     scores = {int(k): v for k, v in r["scores"].items()}
     if (
-        list(map(tuple, r["grid"])) != GRID
+        list(map(tuple, r["grid"])) != rows
+        or r.get("talents") != marks_batch.SENTINEL.get(build)
         or r["bows"] != json.loads(CACHE.read_text())
-        or list(scores) != list(range(len(GRID)))
+        or list(scores) != list(range(len(rows)))
     ):
         raise ValueError("Grid")
     if mode == "hybrid":
-        if predict(scores) != list(scores.values()):
+        if predict(scores, build) != list(scores.values()):
             raise ValueError("Model replay")
-    elif any((v["n"], v["seed"]) != (N, SEEDS[mode] + k) for k, v in scores.items()):
+    elif any(
+        (v["n"], v["seed"]) != (N, seed_for(mode, build) + k) for k, v in scores.items()
+    ):
         raise ValueError("Reference sample")
     if sorted(scores, key=lambda k: -scores[k]["dps"])[:5] != r["final"]["shortlist"]:
         raise ValueError("Shortlist")
-    audit(r["final"], LIMITS, SEEDS[mode] + len(GRID), split=True)
+    audit(r["final"], LIMITS, seed_for(mode, build) + len(rows), split=True)
     r["scores"] = scores
     return r
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        print(measure(*(replay(m) for m in SEEDS), 0))
-    elif sys.argv[2] == "cache":
-        CACHE.write_text(json.dumps(bows(sys.argv[1]), indent=2) + "\n")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("sim", nargs="?")
+    parser.add_argument("mode", nargs="?", choices=[*SEEDS, "cache"])
+    parser.add_argument("--build", choices=marks_batch.SENTINEL)
+    args = parser.parse_args()
+    if not args.sim:
+        print(measure(*(replay(m, args.build) for m in SEEDS), 0))
+    elif not args.mode:
+        parser.error("Expected SIMC MODE")
+    elif args.mode == "cache":
+        CACHE.write_text(json.dumps(bows(args.sim), indent=2) + "\n")
     else:
-        run(sys.argv[1], sys.argv[2])
+        run(args.sim, args.mode, args.build)
