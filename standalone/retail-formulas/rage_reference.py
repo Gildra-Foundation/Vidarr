@@ -41,6 +41,7 @@ def reference(
     euphoria=False,
     export_talents=False,
     equipped=False,
+    voidclaw=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -130,8 +131,13 @@ def reference(
                 for k in ("crit", "haste", "mastery", "versatility")
             ),
         )
-        if "voidclaw" in by_name or "arcanoweave_insight" in buffs:
+        if ("voidclaw" in by_name) != voidclaw or "arcanoweave_insight" in buffs:
             raise ValueError("Unexpected item proc")
+    if voidclaw:
+        result.update(
+            voidclaw=damage("voidclaw"),
+            glove_procs=by_name["voidclaw"]["num_executes"]["mean"],
+        )
     if export_talents:
         pre = p["collected_data"]["buffed_stats"]
         result.update(
