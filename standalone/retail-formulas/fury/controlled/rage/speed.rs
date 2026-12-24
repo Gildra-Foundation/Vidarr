@@ -178,7 +178,7 @@ impl State {
 fn swing_at(delta: Change, now: Ms, due: Ms) -> Result<Ms, Error> {
     // At expiration a swing can already be due on this event. Keep it
     // in the current pass. A shortened future swing needs a new event.
-    if due <= now {
+    if due <= now || due == Ms::MAX {
         return Ok(due);
     }
     Ok(delta.swing(now, due)?.max(now + 1))
@@ -188,6 +188,7 @@ fn swing_at(delta: Change, now: Ms, due: Ms) -> Result<Ms, Error> {
 fn expiration_does_not_postpone_a_due_swing() {
     let slow = Change::new(1. / 1.15, 1.).unwrap();
     let fast = Change::new(1., 1. / 1.15).unwrap();
+    assert_eq!(swing_at(slow, 11972, Ms::MAX), Ok(Ms::MAX));
     assert_eq!(swing_at(slow, 11972, 11972), Ok(11972));
     assert_eq!(swing_at(fast, 3972, 3973), Ok(3973));
 }

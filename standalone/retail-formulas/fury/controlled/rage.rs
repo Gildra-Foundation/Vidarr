@@ -68,6 +68,7 @@ pub mod execute;
 mod odyn;
 mod plate;
 pub use plate::{EquipmentEffects, PlateSlots};
+mod contact;
 mod opening;
 mod opportunity;
 mod slayer;
@@ -678,7 +679,11 @@ impl RagePlan {
         for hand in &mut plan.hands {
             hand.damage *= stance;
         }
-        plan.charge = Some(opening::Charge::prepare(stats, plan.common.direct_factor)?);
+        plan.charge = Some(opening::Charge::prepare(
+            stats,
+            plan.common.direct_factor,
+            build,
+        )?);
         Ok(plan)
     }
 
@@ -765,6 +770,11 @@ impl RagePlan {
             zuljan: self.zuljan.map(|z| z.start(seed, trial)),
             glove_timer: Default::default(),
             glove_rng: Stream::new(seed ^ 0x564f4944434c4157, trial),
+            contact: self
+                .charge
+                .as_ref()
+                .filter(|c| c.approach.is_some())
+                .map(contact::Contact::new),
             swings,
             rng,
             rage: 0.,
@@ -815,6 +825,7 @@ pub struct Fighter<'a> {
     pub zuljan: Option<crate::zuljan::State>,
     glove_timer: retail_combat::rppm::RealPpm,
     glove_rng: Stream,
+    contact: Option<contact::Contact>,
     swings: [Ms; 2],
     // A 750ms GCD can overlap the last two Rampage hits at 900ms.
     // At most six new impacts and two from the preceding cast.
@@ -940,8 +951,36 @@ impl Actor for Fighter<'_> {
         w: &Window<'_>,
         out: &mut Output<'_, S>,
     ) -> Result<Option<Ms>, Error> {
-        let target = self.rotation.target(w)?;
         let p = self.plan;
+        let target = self.rotation.single_enemy(w)?;
+        let in_reach = if w.phase.in_melee {
+            true
+        } else {
+            if !w.phase.moving {
+                return Err(Error::Unsupported);
+            }
+            let contact = self.contact.as_mut().ok_or(Error::Unsupported)?;
+            if now == w.start {
+                contact.begin(now, w.end, p.charge.as_ref().unwrap().approach.unwrap())?;
+            }
+            contact.advance(now, self.rotation.enraged(now))
+        };
+        // Only a hand due during lost contact is cancelled. Restart on
+        // the next available auto_attack APL pass, not the phase boundary.
+        if !in_reach {
+            for swing in &mut self.swings {
+                if *swing == now {
+                    *swing = Ms::MAX;
+                }
+            }
+        } else if now >= self.rotation.gcd && self.queued.is_none() {
+            if self.swings[0] == Ms::MAX {
+                self.swings[0] = now;
+            }
+            if self.swings[1] == Ms::MAX {
+                self.swings[1] = now + self.rng.delay(50, 25, 10, p.hands[1].interval / 2);
+            }
+        }
         let mut mask = usize::from(self.mastery_proc.as_ref().is_some_and(|s| now < s.end));
         let tick = self
             .mid2
@@ -1153,10 +1192,28 @@ impl Actor for Fighter<'_> {
         }
         // The first main-hand swing precedes Charge. Recklessness and
         // the first GCD follow its impact without advancing fight time.
-        if now == 0 {
+        let charging = if let Some(contact) = &mut self.contact {
+            (now == 0
+                || (!in_reach
+                    && now >= self.rotation.gcd
+                    && !self.storm.active()
+                    && self.queued.is_none()))
+                && contact.charge(now)?
+        } else {
+            now == 0
+        };
+        if charging {
             if let Some(charge) = &p.charge {
                 emit(100, charge.damage)?;
-                self.gain(charge.rage);
+                self.gain(
+                    charge.rage
+                        * if now < self.rotation.reck_until {
+                            p.ability_bonus
+                        } else {
+                            1.
+                        },
+                );
+                weapon_event |= now > 0;
             }
         }
         self.rotation.bleed_factor = self.bleeds.factor(wounds, now);
@@ -1297,7 +1354,7 @@ impl Actor for Fighter<'_> {
                             .storm
                             .as_ref()
                             .is_some_and(|plan| self.storm.can_bolt(plan, now)),
-                        _ if locked => false,
+                        _ if locked || !in_reach => false,
                         Action::Blade => self.storm.ready <= now + 250,
                         Action::Omitted => false,
                         Action::Execute => p.execute.as_ref().is_some_and(|e| {
@@ -1765,6 +1822,7 @@ impl Actor for Fighter<'_> {
             .as_ref()
             .and_then(|o| o.ticks.next_tick())
             .map_or(next, |t| t.min(next));
+        let next = self.contact.as_ref().map_or(next, |c| next.min(c.next()));
         let next = self.mid2.as_ref().map_or(next, |a| next.min(a.next(now)));
         let next = self.ulatek.as_ref().map_or(next, |u| next.min(u.next()));
         let next = self.zuljan.as_ref().map_or(next, |z| next.min(z.next()));

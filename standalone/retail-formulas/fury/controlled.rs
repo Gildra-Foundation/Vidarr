@@ -397,9 +397,15 @@ impl Rotation<'_> {
 
 impl Rotation<'_> {
     fn target(&mut self, w: &Window<'_>) -> Result<u32, Error> {
+        if !w.phase.in_melee {
+            return Err(Error::Unsupported);
+        }
+        self.single_enemy(w)
+    }
+    fn single_enemy(&mut self, w: &Window<'_>) -> Result<u32, Error> {
         // warrior_action_t::usable_moving allows movement within reach.
         // Losing contact requires separate swing and cast handling.
-        if w.phase.enemies.len() != 1 || !w.phase.in_melee || w.encounter_end > 3_600_000 {
+        if w.phase.enemies.len() != 1 || w.encounter_end > 3_600_000 {
             return Err(Error::Unsupported);
         }
         let target = w.phase.enemies[0];

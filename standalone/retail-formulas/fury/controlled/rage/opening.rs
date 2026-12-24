@@ -4,6 +4,9 @@ use super::{spell, CombatStats, Op, Stats, Value};
 use crate::Error;
 
 pub(super) struct Charge {
+    pub approach: Option<f64>,
+    pub speed: super::contact::Movement,
+    pub uses: retail_combat::charges::Pool,
     pub damage: f64,
     pub rage: f64,
 }
@@ -19,7 +22,11 @@ pub(super) fn stance() -> Result<f64, Error> {
 }
 
 impl Charge {
-    pub fn prepare(stats: CombatStats, direct: f64) -> Result<Self, Error> {
+    pub fn prepare(
+        stats: CombatStats,
+        direct: f64,
+        build: &super::super::Fury,
+    ) -> Result<Self, Error> {
         // Only this profile has no other available action before Slayer.
         // Fail closed on new default actions or a changed dispatch guard.
         let mut lines = include_str!("../../../apl.tsv").lines().filter_map(|s| {
@@ -71,7 +78,8 @@ impl Charge {
             |name, opts| (name == "charge" && opts.is_empty()).then_some(()),
         )
         .map_err(|_| Error::Entry)?;
-        if !dispatched
+        if opts != "if=time<=0.5|movement.distance>5"
+            || !dispatched
             || pull
                 .choose(&mut [0., 0.], |_| true)
                 .map_err(|_| Error::Entry)?
@@ -97,7 +105,20 @@ impl Charge {
         if energy.resource != "rage" {
             return Err(Error::Entry);
         }
+        let pool = spell(100)
+            .ok_or(Error::Entry)?
+            .timing
+            .charges
+            .ok_or(Error::Entry)?;
+        let uses = retail_combat::charges::Pool::new(
+            pool.count + build.raw(112249, 1) as u16,
+            (pool.recharge_ms as f64 + build.raw(112249, 2)) as u64,
+        )
+        .map_err(|_| Error::Entry)?;
         Ok(Self {
+            uses,
+            approach: None,
+            speed: super::contact::Movement::prepare(build),
             damage: base * direct * stats.critical.expected(stats.crit),
             rage: energy.value / energy.divisor,
         })
