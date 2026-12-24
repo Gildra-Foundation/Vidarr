@@ -44,8 +44,23 @@ class Grid:
     seconds: int = 210
     # Extra specialization nodes on top of native controls, including rank.
     ranked_spec: tuple = ()
+    talent_file: str = ""
+
+    def export(self):
+        if not self.talent_file:
+            return None
+        (code,) = [
+            s
+            for s in Path(self.talent_file).read_text().splitlines()
+            if s.startswith("talents=")
+        ]
+        return code
 
     def __post_init__(self):
+        if self.talent_file and (self.entries or self.ranked_spec or not self.native):
+            raise ValueError(
+                "An imported tree requires native actions without overrides"
+            )
         if not self.ranked_spec:
             return
         if not self.native or self.entries not in (
@@ -195,7 +210,23 @@ BERSERK_GRID = Grid(
     120,
     ((112296, 2), (136453, 1), (137004, 1), (137003, 2), (137002, 1)),
 )
+MID1_GRID = Grid(
+    "mid1_search.json",
+    tuple(
+        (hand, *ratings)
+        for hand in (0, 1)
+        for group in [(55, 190, 390, 665), (125, 205, 360, 610)]
+        for ratings in permutations(group)
+    ),
+    1430971,
+    1800000,
+    execute=True,
+    native=True,
+    seconds=120,
+    talent_file="../fury-poc/inputs/MID1.simc",
+)
 GRIDS = {
+    ("mid1",): MID1_GRID,
     ("berserk",): BERSERK_GRID,
     ("bleeds",): BLEED_GRID,
     ("frenzy",): FRENZY_GRID,
@@ -209,6 +240,10 @@ GRIDS = {
 
 
 def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS, *, talent_file=None):
+    if grid.talent_file:
+        if talent_file is not None:
+            raise ValueError("Cannot override the grid talent file")
+        talent_file = grid.talent_file
     if talent_file is not None and not grid.native:
         raise ValueError("A talent export requires a native Slayer control")
     cache = json.loads(Path("tests/weapons.json").read_text())
@@ -260,7 +295,9 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
     bleed = grid.entries == BLEED_GRID.entries
     frenzy = grid.entries == FRENZY_GRID.entries
-    if grid.native:
+    if grid.talent_file:
+        args.append(grid.export())
+    elif grid.native:
         if bleed:
             tree = bleed_options(7)
         elif frenzy:
@@ -307,6 +344,13 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         for j, slot in ((main, "main_hand"), (1 - main, "off_hand"))
     ):
         raise ValueError("Mismatched SimC inputs")
+    if grid.talent_file:
+        if "talents=" + p["talents"] != grid.export() or not {
+            "wild_strikes",
+            "berserk",
+            "bloodborne",
+        } <= {b["name"] for b in p["buffs"] if b["uptime"] > 0}:
+            raise ValueError("Missing class effects or altered talent import")
     if grid == BERSERK_GRID:
         if p["talents"] != Path("tests/berserk.simc").read_text().strip().removeprefix(
             "talents="
@@ -362,6 +406,8 @@ def benchmark(sim, grid=BASE_GRID):
         return simulate(sim, i, n, seed, grid)
 
     data = dict(rows=grid.rows, entries=grid.entries, execute=grid.execute)
+    if grid.talent_file:
+        data.update(talents=grid.export())
     if grid.ranked_spec:
         data.update(ranked_spec=grid.ranked_args())
     if grid.native:

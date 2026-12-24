@@ -26,6 +26,8 @@ def report(data, grid=BASE_GRID):
         raise ValueError("Unexpected encounter or APL")
     if data.get("execute", False) != grid.execute:
         raise ValueError("Unexpected policy")
+    if data.get("talents") != grid.export():
+        raise ValueError("Unexpected talent export")
     if data.get("ranked_spec", []) != grid.ranked_args():
         raise ValueError("Unexpected talent ranks")
     if tuple(data.get("entries", ())) != grid.entries:
@@ -151,6 +153,7 @@ if __name__ == "__main__":
             "frenzy",
             "bleeds",
             "berserk",
+            "mid1",
         ),
     )
     parser.add_argument("--replay-model", action="store_true")
