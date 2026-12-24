@@ -78,6 +78,20 @@ fn ranked_entries_are_validated() {
     }
 }
 
+#[derive(Default)]
+struct Breakdown {
+    total: f64,
+    spells: std::collections::BTreeMap<u32, f64>,
+}
+impl retail_combat::Sink for Breakdown {
+    fn record(&mut self, _: u64, e: retail_combat::Event) {
+        if e.kind == retail_combat::Kind::Damage {
+            self.total += e.amount;
+            *self.spells.entry(e.spell).or_default() += e.amount;
+        }
+    }
+}
+
 fn main() {
     let mut args = std::env::args().skip(1);
     let workers = args.next().unwrap().parse().unwrap();
@@ -114,6 +128,8 @@ fn main() {
         .next_if(|a| a == "--approach")
         .map(|_| args.next().unwrap().parse::<f64>().unwrap());
     let diagnostics = args.next_if(|a| a == "--contact-metrics").is_some();
+    let details = args.next_if(|a| a == "--spell-dps").is_some();
+    let area_probe = args.next_if(|arg| arg == "--area-probe").is_some();
     let mid2 = args.next_if(|a| a == "--mid2").is_some();
     let trinkets = args.next_if(|arg| arg == "--trinket-effects").is_some();
     let weapons = mid2 || trinkets || args.next_if(|arg| arg == "--weapon-effects").is_some();
@@ -140,6 +156,15 @@ fn main() {
         })
     } else {
         None
+    };
+    let talents = if area_probe {
+        assert!(
+            approach.is_none() && (trinkets || mid2),
+            "Area probes require equipped MID profiles in melee"
+        );
+        talents.map(SlayerTalents::area_probe)
+    } else {
+        talents
     };
     let execute = args.next_if(|arg| arg == "--execute").is_some();
     let entries: Vec<_> = args
@@ -242,10 +267,17 @@ fn main() {
         } else {
             plan
         };
+        let mut parts = Breakdown::default();
         let mut counters = [0u64; 3];
         let score = estimate(trials, |trial| {
             let mut actor = plan.start(seed, trial);
-            let dps = fight.dps(&mut actor)?;
+            let dps = if details {
+                parts.total = 0.;
+                fight.run(&mut actor, &mut parts)?;
+                parts.total / seconds as f64
+            } else {
+                fight.dps(&mut actor)?
+            };
             if diagnostics {
                 counters[0] += u64::from(
                     actor
@@ -257,10 +289,18 @@ fn main() {
             }
             Ok(dps)
         })?;
-        Ok::<_, retail_combat::Error>((score, counters))
+        Ok::<_, retail_combat::Error>((score, counters, parts.spells))
     })
     .unwrap();
-    for (s, counters) in scores {
+    for (s, counters, parts) in scores {
+        if details {
+            print!("{:.9} {:.9} {}", s.mean, s.se, s.count);
+            for (id, amount) in parts {
+                print!(" {id}={:.9}", amount / trials as f64 / seconds as f64);
+            }
+            println!();
+            continue;
+        }
         if diagnostics {
             let [charges, swings, rampages] = counters.map(|n| n as f64 / trials as f64);
             println!(

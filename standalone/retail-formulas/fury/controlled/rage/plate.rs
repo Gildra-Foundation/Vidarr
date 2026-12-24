@@ -301,8 +301,8 @@ impl SlayerTalents {
                     0.
                 };
             let mut faster = boost(stats, 1, amount + crate::mid2::delta(1, mask / 4))?;
-            if self.0.entry(112224).is_some() {
-                faster.haste = (1. + faster.haste) * (1. + self.0.raw(112224, 1) / 100.) - 1.;
+            if self.build.entry(112224).is_some() {
+                faster.haste = (1. + faster.haste) * (1. + self.build.raw(112224, 1) / 100.) - 1.;
             }
             let speed = plan.speed.as_mut().ok_or(Error::Entry)?;
             if mask == 4 {
@@ -316,7 +316,7 @@ impl SlayerTalents {
             }
             speed
                 .clocks
-                .extend(super::speed::Plan::prepare(faster, weapons, &self.0)?.clocks);
+                .extend(super::speed::Plan::prepare(faster, weapons, &self.build)?.clocks);
         }
         plan.enchants = rules;
         if let Some(level) = effects.arcanoweave_level {

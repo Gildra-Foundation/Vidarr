@@ -120,7 +120,7 @@ def predict(keys, trials=1600, seed=7700783, full=False):
     return scores
 
 
-def sample(i, n, seed, full=False, *, gem=240900, approach=False):
+def sample(i, n, seed, full=False, *, gem=240900, approach=False, targets=1):
     args = args_for(("raid_random", *ROWS[i]))
     if full:
         args.extend(
@@ -129,6 +129,8 @@ def sample(i, n, seed, full=False, *, gem=240900, approach=False):
             if s.startswith(("trinket1=", "trinket2="))
         )
     args = [amethyst.replace(s, gem) for s in args]
+    if targets != 1:
+        args.append(f"desired_targets={targets}")
     if approach:
         args.append(movement.simc())
     d = reference(

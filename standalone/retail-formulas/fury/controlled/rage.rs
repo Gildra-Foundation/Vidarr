@@ -206,7 +206,10 @@ impl BlowPlan {
 
 /// Validated talent input for the stationary Human Slayer rotation. Gear,
 /// encounter and race must still be checked separately by the caller.
-pub struct SlayerTalents(super::Fury);
+pub struct SlayerTalents {
+    build: super::Fury,
+    area_probe: bool,
+}
 
 #[derive(Debug, PartialEq)]
 pub struct Coverage {
@@ -317,7 +320,17 @@ impl SlayerTalents {
         if !coverage.unsupported.is_empty() || !coverage.missing.is_empty() {
             return Err(crate::Error::Entry);
         }
-        Ok(Self(super::Fury(build.active)))
+        Ok(Self {
+            build: super::Fury(build.active),
+            area_probe: false,
+        })
+    }
+
+    /// Experimental comparison against native SimC. Multi-target item
+    /// effects have not passed the gear ranking gates.
+    pub fn area_probe(mut self) -> Self {
+        self.area_probe = true;
+        self
     }
 
     pub fn prepare(
@@ -358,11 +371,11 @@ impl SlayerTalents {
         {
             return Err(crate::Error::Stats);
         }
-        let (_, extra) = self.0.armor_terms(armor);
+        let (_, extra) = self.build.armor_terms(armor);
         // Preserve fractional armor contributions until all strength
         // multipliers have been applied, including each Berserk stack.
         let strength = (ap + extra) * super::super::equipped::plate_factor(full_plate);
-        let power = self.0.power_factor();
+        let power = self.build.power_factor();
         let hand = |base: f64| {
             let value = base + (strength.floor() - ap);
             if power == 1. {
@@ -373,7 +386,13 @@ impl SlayerTalents {
         };
         stats.main_ap = hand(stats.main_ap);
         stats.off_ap = hand(stats.off_ap);
-        RagePlan::with_opening(stats, strength, weapons, &self.0)
+        let mut plan = RagePlan::with_opening(stats, strength, weapons, &self.build)?;
+        if self.area_probe {
+            let mut rules = cleave::Rules::prepare(&self.build, true)?;
+            rules.cadence = (1. + stats.haste).recip();
+            plan.cleave = Some(rules);
+        }
+        Ok(plan)
     }
 }
 

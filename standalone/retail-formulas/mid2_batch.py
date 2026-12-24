@@ -93,9 +93,11 @@ def options(i):
     return args + [k + "=" + v for k, v in zip(SLOTS[-2:], hands, strict=True)]
 
 
-def sample(i, n, seed, *, gem=240900, approach=False):
+def sample(i, n, seed, *, gem=240900, approach=False, targets=1):
     args = options(i)
     args = [amethyst.replace(s, gem) for s in args]
+    if targets != 1:
+        args.append(f"desired_targets={targets}")
     if approach:
         args.append(movement.simc())
     d = reference(

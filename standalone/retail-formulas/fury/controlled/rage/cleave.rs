@@ -17,7 +17,7 @@ pub(super) struct Rules {
 }
 
 impl Rules {
-    fn prepare(build: &Fury, execute: bool) -> Result<Self, crate::Error> {
+    pub(super) fn prepare(build: &Fury, execute: bool) -> Result<Self, crate::Error> {
         let aura = spell(85739).ok_or(crate::Error::Entry)?;
         let Some(Lifetime::Finite(duration)) = aura.timing.duration else {
             return Err(crate::Error::Entry);
