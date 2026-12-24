@@ -242,6 +242,7 @@ fn sentinel_trace() {
         .chain(include_str!("marks_class_trace.txt").lines())
         .chain(include_str!("marks_hero_trace.txt").lines())
         .chain(include_str!("marks_stars_trace.txt").lines())
+        .chain(include_str!("marks_moon_trace.txt").lines())
         .chain(include_str!("volume_trace.txt").lines())
         .chain(include_str!("vision_trace.txt").lines())
         .chain(include_str!("volley_trace.txt").lines())
@@ -314,6 +315,12 @@ fn sentinel_trace() {
                 let (time, k) = x.split_once('/')?;
                 Some((time.parse::<Ms>().unwrap(), k.strip_prefix(prefix)?))
             })
+        };
+        let grants = event('e').map(|(t, _)| t).collect::<Vec<_>>();
+        let actor = if grants.is_empty() {
+            actor
+        } else {
+            actor.replay_marks(&grants)
         };
         let stars = event('g')
             .map(|(t, v)| (t, v.parse::<u16>().unwrap()))
@@ -390,7 +397,7 @@ fn sentinel_trace() {
         // Live 18428cd: launched at 19.981 with Trueshot (crit 0.3715217).
         // Stargazer reaches three stacks at 20.011, Trueshot ends at 20.546.
         // At 20.552 the critical hit is 22243.163195 from 9816.059548 raw.
-        if !stars.is_empty() && haste == 1050. && seconds == 120 {
+        if grants.is_empty() && !stars.is_empty() && haste == 1050. && seconds == 120 {
             let actual = hits
                 .0
                 .iter()
@@ -433,7 +440,7 @@ fn sentinel_trace() {
         for item in fields {
             let (time, kind) = item.split_once('/').unwrap();
             let time = time.parse::<Ms>().unwrap();
-            if kind.starts_with(['b', 'd', 'g']) {
+            if kind.starts_with(['b', 'd', 'g', 'e']) {
                 continue;
             }
             if kind.starts_with('r') {
@@ -449,6 +456,7 @@ fn sentinel_trace() {
             }
         }
         let mut actual: Vec<_> = hits.0.iter().map(|x| (x.0, x.1)).collect();
+        assert_eq!(trace.0.pending_mark_grants(), 0);
         assert_eq!(trace.2, activations, "Trueshot {haste}");
         impacts.sort_unstable();
         actual.sort_unstable();
@@ -466,7 +474,7 @@ fn sentinel_trace() {
         }
         cases += 1;
     }
-    assert_eq!(cases, 282);
+    assert_eq!(cases, 288);
 }
 
 // Keep independent sample files as separate tests. This lets cargo run
@@ -827,7 +835,16 @@ fn shared_trajectories_preserve_single_candidate_results() {
             .unwrap(),
     )
     .unwrap();
+    let moon = Sentinel::decode(
+        include_str!("marks_moon_trace.txt")
+            .split_whitespace()
+            .next()
+            .unwrap(),
+    )
+    .unwrap();
     let inputs = [
+        (moon, 40., 930., 420),
+        (moon, 40., 930., 260),
         (stars, 40., 930., 420),
         (stars, 40., 930., 260),
         (hero, 40., 930., 420),

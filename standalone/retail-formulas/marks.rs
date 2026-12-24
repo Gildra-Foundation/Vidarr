@@ -247,6 +247,7 @@ struct Aimed {
     surging: f64,
     mark_duration: Ms,
     mark_chance: f64,
+    moon_reduction: Ms,
     frenzy: f64,
     lunar: f64,
     mark_bonus: f64,
@@ -452,7 +453,15 @@ impl Plan {
                 / expected(crit);
             cost *= value(260242, 3, Op::Multiplier)?;
             // Each empowered impact supplies one independent mark opportunity.
-            // With this talent set the mark never changes the next action.
+            // Moon's Blessing changes the charge timeline on every successful mark.
+            let (moon_bonus, moon_reduction) = if build.hero.moon {
+                (
+                    value(1253825, 1, Op::Flat)? / 100.,
+                    (value(1253825, 2, Op::Seconds)? * 1000.).round() as Ms,
+                )
+            } else {
+                (0., 0)
+            };
             let cast = aimed.timing.cast_ms.ok_or(Error::Unavailable)? as f64 / haste;
             let normal = Preparation {
                 cost: amount,
@@ -519,7 +528,8 @@ impl Plan {
                     None
                 },
                 mark_duration: duration(1253601)?,
-                mark_chance: value(1219616, 1, Op::Fraction)?,
+                mark_chance: value(1219616, 1, Op::Fraction)? + moon_bonus,
+                moon_reduction,
                 lunar: hero.lunar,
                 frenzy: if build.frenzy {
                     value(470943, 1, Op::Fraction)?
@@ -763,6 +773,8 @@ impl Plan {
             charge_guard: 0,
             pool: self.aimed.as_ref().map(|a| a.charges.clone()),
             precise_until: 0,
+            moon_rng: Stream::new(1253825, 0),
+            moon_grants: None,
             mark: mark::Mark::default(),
             rapid_mark: mark::RapidMark::default(),
             second_unload: None,
@@ -812,6 +824,8 @@ pub struct Marks<'a> {
     charge_guard: Ms,
     pool: Option<Pool>,
     precise_until: Ms,
+    moon_rng: Stream,
+    moon_grants: Option<&'a [Ms]>,
     mark: mark::Mark,
     rapid_mark: mark::RapidMark,
     second_unload: Option<Ms>,
@@ -866,6 +880,7 @@ impl<'a> Marks<'a> {
     }
     /// Default SimC channel latency. Omit only for zero-lag trace controls.
     pub fn with_channel_lag(mut self, seed: u64, trial: u64) -> Self {
+        self.moon_rng = Stream::new(seed ^ 1253825, trial);
         self.quiver_proc.rng = Stream::new(seed ^ 473523, trial);
         self.surge_proc.rng = Stream::new(seed ^ 391559, trial);
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
@@ -909,6 +924,14 @@ impl<'a> Marks<'a> {
         }
         Ok(())
     }
+    /// Trace controls include forced grants and repeated timestamps.
+    pub fn replay_marks(mut self, grants: &'a [Ms]) -> Self {
+        self.moon_grants = Some(grants);
+        self
+    }
+    pub fn pending_mark_grants(&self) -> usize {
+        self.moon_grants.map_or(0, |g| g.len())
+    }
     fn roll_mark(&mut self, now: Ms, a: &Aimed) -> Result<(), Error> {
         let chance = if self.ts_end.is_some() {
             (a.mark_chance * (1. + a.frenzy) + a.lunar).min(1.)
@@ -918,6 +941,29 @@ impl<'a> Marks<'a> {
         self.apply_mark(now, a, chance)
     }
     fn apply_mark(&mut self, now: Ms, a: &Aimed, chance: f64) -> Result<(), Error> {
+        // A single success advances Aimed Shot and grants both marks.
+        // Keep the exact marginal distributions for builds without feedback.
+        let chance = if a.moon_reduction > 0 {
+            if let Some(grants) = self.moon_grants {
+                if grants.first() != Some(&now) {
+                    if chance == 1. {
+                        return Err(Error::Unavailable);
+                    }
+                    return Ok(());
+                }
+                self.moon_grants = Some(&grants[1..]);
+            } else if chance < 1. && !self.moon_rng.roll(chance) {
+                return Ok(());
+            }
+            let pool = self.pool.as_mut().ok_or(Error::Unavailable)?;
+            pool.reduce((a.moon_reduction as f64 * self.aimed_rate) as Ms)?;
+            if self.queued == Some(Queued::Aimed) && pool.available() > 0 {
+                self.ready = now;
+            }
+            1.
+        } else {
+            chance
+        };
         self.mark.roll(
             now.checked_add(a.mark_duration).ok_or(Error::Duration)?,
             chance,

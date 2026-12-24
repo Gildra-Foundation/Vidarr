@@ -95,3 +95,8 @@ fn hero_sources() {
 fn stargazer_sources() {
     compare(include_str!("marks_stars.csv"), 6)
 }
+
+#[test]
+fn moon_sources() {
+    compare(include_str!("marks_moon.csv"), 6)
+}

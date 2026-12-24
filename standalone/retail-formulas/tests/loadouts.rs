@@ -223,7 +223,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let build = decode_simc(254, code).unwrap();
     let gaps = Sentinel::coverage(&build);
     assert!(gaps.missing.is_empty());
-    assert!(gaps.unsupported.contains(&117570)); // Moon's Blessing (hero)
+    assert!(!gaps.unsupported.contains(&117570)); // Moon's Blessing (hero)
     let selected = |b: &retail_formulas::loadout::Loadout| {
         b.active
             .iter()
@@ -256,7 +256,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
     let chosen = trees(&build);
     assert_eq!(chosen, trees(&decode_simc(254, class).unwrap()));
     assert!(chosen.keys().all(|entry| !gaps.unsupported.contains(entry)));
-    let hero = include_str!("marks_stars_trace.txt")
+    let hero = include_str!("marks_moon_trace.txt")
         .split_whitespace()
         .next()
         .unwrap();
@@ -274,10 +274,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         })
         .map(|x| x.talent().entry)
         .collect::<BTreeSet<_>>();
-    assert_eq!(
-        pending,
-        BTreeSet::from([117570, 117575, 117578, 136063, 136065])
-    );
+    assert_eq!(pending, BTreeSet::from([117575, 117578, 136063, 136065]));
     assert_eq!(pending, gaps.unsupported.iter().copied().collect());
     assert!(Sentinel::decode(both).is_ok());
     assert!(Sentinel::decode(code).is_err());
@@ -291,6 +288,7 @@ fn sentinel_audit_tracks_the_combat_parser() {
         .chain(include_str!("marks_class_trace.txt").lines())
         .chain(include_str!("marks_hero_trace.txt").lines())
         .chain(include_str!("marks_stars_trace.txt").lines())
+        .chain(include_str!("marks_moon_trace.txt").lines())
     {
         let code = line.split_whitespace().next().unwrap();
         let gaps = Sentinel::coverage(&decode_simc(254, code).unwrap());
