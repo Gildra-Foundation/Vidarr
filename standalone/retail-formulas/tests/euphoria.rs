@@ -17,23 +17,35 @@ impl Sink for Log {
 
 #[test]
 fn post_bladestorm_haste() {
-    let extra: Vec<_> = [
+    compare(include_str!("euphoria.csv"), false);
+}
+
+#[test]
+fn post_bladestorm_haste_with_rage_talents() {
+    compare(include_str!("euphoria_resources.csv"), true);
+}
+
+fn compare(data: &str, combined: bool) {
+    let mut extra: Vec<_> = [
         136735, 112198, 112284, 117417, 117383, 117381, 117407, 117385, 117406, 136074, 123770,
         117398, 136076,
     ]
     .into_iter()
     .map(|id| (id, 1))
     .collect();
+    if combined {
+        extra.extend([(112245, 1), (112216, 1)]);
+    }
     let mut cases = 0;
     let mut failed = Vec::new();
-    for line in include_str!("euphoria.csv").lines().skip(1) {
+    for line in data.lines().skip(1) {
         let v: Vec<f64> = line.split(',').map(|s| s.parse().unwrap()).collect();
         let (fight, plan) = support::control(&v, &extra, true);
         let mut log = Log::default();
         let mut sums = [0.; 5];
         let trials = 10000;
         for i in 0..trials {
-            let mut a = plan.start(1970057, i);
+            let mut a = plan.start(if combined { 1980057 } else { 1970057 }, i);
             fight.run(&mut a, &mut log).unwrap();
             let metrics = [
                 a.gained,

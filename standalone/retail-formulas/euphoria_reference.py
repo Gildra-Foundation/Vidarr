@@ -7,15 +7,24 @@ from unhinged_reference import talents
 from rage_reference import reference
 
 
-def measure(case):
+def measure(case, combined=False):
     opts = [
         s + "/violent_euphoria:1" if s.startswith("hero_talents=") else s
         for s in talents(7)
     ]
+    if combined:
+        opts = [
+            (
+                s + "/overwhelming_rage:1/frothing_berserker:1"
+                if s.startswith("class_talents=")
+                else s
+            )
+            for s in opts
+        ]
     data = reference(
         case,
         extra=opts,
-        seed_offset=1040000,
+        seed_offset=1080000 if combined else 1040000,
         native=True,
         demise=True,
         unhinged=True,
@@ -46,8 +55,14 @@ def measure(case):
 
 
 if __name__ == "__main__":
+    combined = sys.argv[2:] == ["--combined"]
+    times, ratings = ((120, 175), (175, 420)) if combined else ((95, 210), (0, 550))
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(measure, [(s, r) for s in (95, 210) for r in (0, 550)]))
+        rows = list(
+            pool.map(
+                lambda c: measure(c, combined), [(s, r) for s in times for r in ratings]
+            )
+        )
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
