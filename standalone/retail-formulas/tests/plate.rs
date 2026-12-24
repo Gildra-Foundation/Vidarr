@@ -1278,3 +1278,83 @@ fn native_mid2() {
     }
     assert!(max <= 0.5 && timing <= 1. && parts < 3.);
 }
+
+#[test]
+fn moving_in_reach_preserves_mid2_events() {
+    let profile = include_str!("../../fury-poc/inputs/MID2.simc");
+    let plan = prepare(
+        &SlayerTalents::with_mid2_runes(profile).unwrap(),
+        ProbeRace::from_profile(profile).unwrap(),
+        Setup {
+            mid2: Some(true),
+            jade: true,
+            venom: true,
+            guillotine: true,
+            ulatek: true,
+            rings: Some([7967; 2]),
+            enchants: [Some(8689); 2],
+            ..Default::default()
+        },
+        4,
+        false,
+        1,
+        &[1007., 1167., 1018., 262.],
+    );
+    let phase = |duration, moving| Phase {
+        duration,
+        enemies: vec![1],
+        moving,
+        in_melee: true,
+    };
+    let stationary = Encounter::new(vec![phase(150000, false)]).unwrap();
+    let mobile = Encounter::new(vec![
+        phase(1, false),
+        phase(999, true),
+        phase(40001, false),
+        phase(47239, true),
+        phase(61760, false),
+    ])
+    .unwrap();
+    #[derive(Default)]
+    struct Trace(Vec<(Ms, u32, f64)>);
+    impl Sink for Trace {
+        fn record(&mut self, time: Ms, e: Event) {
+            self.0.push((time, e.spell, e.amount));
+        }
+    }
+    for trial in 0..128 {
+        let run = |fight: &Encounter| {
+            let mut trace = Trace::default();
+            fight
+                .run(&mut plan.start(7800000, trial), &mut trace)
+                .unwrap();
+            trace.0
+        };
+        let a = run(&stationary);
+        let b = run(&mobile);
+        assert_eq!(a.len(), b.len(), "trial {trial}");
+        for (x, y) in a.iter().zip(b) {
+            assert_eq!(x, &y, "trial {trial}");
+        }
+    }
+    for (in_melee, enemies) in [
+        (false, vec![1]),
+        (true, vec![1, 2]),
+        (true, vec![2]),
+        (true, vec![]),
+    ] {
+        let unsupported = Encounter::new(vec![
+            phase(10000, false),
+            Phase {
+                in_melee,
+                enemies,
+                ..phase(5000, true)
+            },
+        ])
+        .unwrap();
+        assert_eq!(
+            unsupported.dps(&mut plan.start(7800000, 0)),
+            Err(retail_combat::Error::Unsupported)
+        );
+    }
+}
