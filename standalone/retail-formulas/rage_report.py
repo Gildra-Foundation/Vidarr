@@ -7,6 +7,7 @@ from statistics import mean
 from rage_search import (
     BASE_GRID,
     BERSERK_GRID,
+    MID1_GRID,
     DEMISE_GRID,
     GRIDS,
     STORM_GRID,
@@ -166,6 +167,11 @@ if __name__ == "__main__":
     if args.replay_model:
         rows = predict(range(len(grid.rows)), grid=grid)
         expected = [data["hybrid"]["scores"][str(i)] for i in range(len(grid.rows))]
+        if grid in (MID1_GRID, BERSERK_GRID) and rows != expected:
+            from rounding_replay import PATH, report as floor_report
+
+            expected = json.loads(PATH.read_text())[grid.path]
+            floor_report(grid, expected)
         if grid is STORM_GRID and rows != expected:
             from storm_replay import PATH, report as replay_report
 

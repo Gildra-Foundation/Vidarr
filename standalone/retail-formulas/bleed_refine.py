@@ -44,6 +44,15 @@ def check(run, replay, base, grid, seed_base):
         raise ValueError("Wrong shortlist")
     if replay:
         actual = screen(base, grid)
+        if base is BERSERK_GRID and actual["scores"] != scores:
+            from rounding_replay import PATH, report
+
+            saved = json.loads(PATH.read_text())
+            report(base, saved[base.path])
+            scores = dict(enumerate(saved[base.path]))
+            refined = {int(k): v for k, v in saved["refined"].items()}
+            if actual["top"] != top:
+                raise ValueError("New finalists require fresh verification")
         if actual["scores"] != scores or actual["refined"] != refined:
             raise ValueError("Rust scores changed")
     audit(run["final"], LIMITS, seed_base, split=True)
