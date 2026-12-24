@@ -9,10 +9,19 @@ from rage_reference import reference
 
 def evaluate(case):
     extra = [s for s in actions(15) if "talents=" in s]
+    trials = 40000 if case[0] == 150 else 10000
     return dict(
         mask=63,
-        **reference(case, extra=extra, seed_offset=590000, demise=True, native=True),
-        extra=15
+        **reference(
+            case,
+            extra=extra,
+            seed_offset=590000,
+            demise=True,
+            native=True,
+            trials=trials,
+        ),
+        extra=15,
+        trials=trials,
     )
 
 

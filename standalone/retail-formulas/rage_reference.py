@@ -15,7 +15,9 @@ def sources(stats):
         yield from sources(s.get("children", []))
 
 
-def reference(case, *, extra=(), seed_offset=0, demise=False, native=False):
+def reference(
+    case, *, extra=(), seed_offset=0, demise=False, native=False, trials=10000
+):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
     args = (
@@ -42,7 +44,7 @@ def reference(case, *, extra=(), seed_offset=0, demise=False, native=False):
                 sys.argv[1],
                 *profile,
                 "debug=0",
-                "iterations=10001",
+                f"iterations={trials+1}",
                 f"max_time={seconds}",
                 f"seed={seed}",
                 *args,
@@ -58,7 +60,7 @@ def reference(case, *, extra=(), seed_offset=0, demise=False, native=False):
     if (
         doc["git_revision"] != "18428cd"
         or doc["sim"]["options"]["seed"] != seed
-        or d["count"] != 10000
+        or d["count"] != trials
     ):
         raise ValueError(case)
 
