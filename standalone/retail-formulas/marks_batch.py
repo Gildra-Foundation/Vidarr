@@ -18,16 +18,39 @@ RATINGS = [
 N = 5000
 
 
-def sample(sim, level, ratings, seed, n=N):
+SENTINEL = {
+    "precise": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIAAghBAAAAAAAAAAAA",
+    "critical": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIgBAMMAAAAAAAAAAAAA",
+}
+
+
+def profile(build):
+    if build is None:
+        return [
+            "tests/marks.simc",
+            "actions=auto_shot",
+            "actions+=/arcane_shot",
+            "actions+=/steady_shot",
+        ]
+    if build not in SENTINEL:
+        raise ValueError(build)
+    spec = "aimed_shot:1/precise_shots:1" + (
+        "/critical_precision:1" if build == "critical" else ""
+    )
+    return [
+        s
+        for s in Path("tests/marks.simc").read_text().splitlines()
+        if not s.startswith("actions")
+    ] + ["spec_talents=" + spec, "hero_talents=sentinel:1"]
+
+
+def sample(sim, level, ratings, seed, n=N, *, build=None):
     with tempfile.TemporaryDirectory() as tmp:
         report = Path(tmp) / "fight.json"
         subprocess.run(
             [
                 sim,
-                "tests/marks.simc",
-                "actions=auto_shot",
-                "actions+=/arcane_shot",
-                "actions+=/steady_shot",
+                *profile(build),
                 f"main_hand=rangercaptains_lethal_recurve,id=249288,ilevel={level}",
                 *[
                     f"gear_{s}_rating={v}"
@@ -63,7 +86,12 @@ def sample(sim, level, ratings, seed, n=N):
         for s in p["stats"]
         if "num_direct_results" in s
     }
-    if set(shots) != {"auto_shot", "arcane_shot", "steady_shot"}:
+    expected = {"auto_shot", "arcane_shot", "steady_shot"}
+    if build:
+        if p["talents"] != SENTINEL[build]:
+            raise ValueError("Unexpected talents")
+        expected.add("aimed_shot")
+    if set(shots) != expected:
         raise ValueError(shots)
     return (
         level,
@@ -75,6 +103,7 @@ def sample(sim, level, ratings, seed, n=N):
         shots["auto_shot"],
         shots["arcane_shot"],
         shots["steady_shot"],
+        *([shots["aimed_shot"]] if build else []),
         d["mean"],
         d["mean_std_dev"],
     )
