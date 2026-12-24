@@ -1,7 +1,4 @@
-use retail_formulas::{
-    loadout::{decode, decode_simc},
-    spec, Error,
-};
+use retail_formulas::{loadout::decode, spec, Error};
 use std::collections::{BTreeMap, BTreeSet};
 
 fn header(text: &str) -> u16 {
@@ -29,7 +26,8 @@ fn live_loadouts() {
             "{}",
             cols[0]
         );
-        let decoded = decode_simc(id, cols[1]);
+        let decoded =
+            retail_formulas::loadout::from_simc_profile(id, &format!("talents={}", cols[1]));
         let reject = cols[3] == "rejected";
         counts[usize::from(reject)] += 1;
         if reject {
@@ -174,4 +172,40 @@ fn fury_tiers_and_inactive_starter() {
             "{entry}"
         );
     }
+}
+
+#[test]
+fn archived_actor_retains_omnium_and_rejects_overrides() {
+    use retail_formulas::loadout::{from_profile, from_simc_profile};
+    let text = include_str!("loadouts.csv")
+        .lines()
+        .find(|row| row.starts_with("MID2_Hunter_Marksmanship,"))
+        .unwrap()
+        .split(',')
+        .nth(1)
+        .unwrap();
+    let actor =
+        format!("talents={text}\nomnium_talents=136822:1/136819:1/136817:1/136818:1/136814:1");
+    assert!(from_profile(254, &actor).is_err());
+    let build = from_simc_profile(254, &actor).unwrap();
+    assert!(build.padding_delta > 0);
+    let extra = build
+        .active
+        .iter()
+        .map(|s| s.talent())
+        .filter(|t| t.tree == 6)
+        .map(|t| t.entry)
+        .collect::<BTreeSet<_>>();
+    assert_eq!(
+        extra,
+        BTreeSet::from([136822, 136819, 136817, 136818, 136814])
+    );
+    for field in [
+        "talents=",
+        "spec_talents+=/rapid_fire:1",
+        "omnium_talents=136822:1",
+    ] {
+        assert!(from_simc_profile(254, &format!("{actor}\n{field}")).is_err());
+    }
+    assert!(from_simc_profile(254, &format!("talents={text}\nomnium_talents=128404:1")).is_err());
 }

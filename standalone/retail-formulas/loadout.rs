@@ -157,6 +157,20 @@ fn parse(id: u16, text: &str, legacy: bool) -> Result<Loadout, Error> {
 /// would otherwise silently change the selected build. Omnium belongs to
 /// the expansion effect system and is never part of the talent bit stream.
 pub fn from_profile(id: u16, profile: &str) -> Result<Loadout, Error> {
+    parse_profile(id, profile, decode)
+}
+
+/// Inspect an archived SimC actor with legacy zero padding. Keep all override
+/// checks and Omnium validation identical to the strict player importer.
+pub fn from_simc_profile(id: u16, profile: &str) -> Result<Loadout, Error> {
+    parse_profile(id, profile, decode_simc)
+}
+
+fn parse_profile(
+    id: u16,
+    profile: &str,
+    decoder: fn(u16, &str) -> Result<Loadout, Error>,
+) -> Result<Loadout, Error> {
     let mut encoded = None;
     let mut omnium = None;
     for line in profile.lines() {
@@ -171,7 +185,7 @@ pub fn from_profile(id: u16, profile: &str) -> Result<Loadout, Error> {
             _ => {}
         }
     }
-    let mut build = decode(id, encoded.ok_or(Error::Entry)?)?;
+    let mut build = decoder(id, encoded.ok_or(Error::Entry)?)?;
     if let Some(fields) = omnium.filter(|s| !s.is_empty()) {
         let mut extra = Vec::new();
         for field in fields.split('/') {

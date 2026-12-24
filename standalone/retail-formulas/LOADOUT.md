@@ -21,3 +21,11 @@ cargo run --release --offline --example loadout -- 72 ../fury-poc/inputs/MID2.si
 python3 probe_loadouts.py "$SIMC" "$SIMC_SOURCE" > tests/loadouts.csv
 python3 probe_grants.py "$SIMC" --loadouts > tests/exports.csv
 ```
+
+## Проверка архивного профиля целиком
+
+Для архива SimC функция loadout::from_simc_profile применяет decode_simc к строке talents и те же проверки Omnium и переопределений, что обычный импорт. Переключатель командной строки задаётся явно. Без него действует строгий режим. Стенд MID2 Hunter Marksmanship содержит шесть дополнительных нулевых битов, а также пять рун Omnium. MID1 этой специализации остаётся отклонённым. Успешный разбор полей не даёт разрешения на расчёт неподдерживаемой ротации.
+
+```sh
+cargo run --release --offline --example loadout -- --simc-archive 254 "$SIMC_SOURCE/profiles/MID2/MID2_Hunter_Marksmanship.simc"
+```
