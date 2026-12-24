@@ -691,6 +691,7 @@
       591
     ]
   },
+  "talents": null,
   "method": "model",
   "scores": {
     "0": {
@@ -880,7 +881,7 @@
       "se": 0
     },
     "31": {
-      "dps": 7259.516734273254,
+      "dps": 7259.516734273252,
       "analytic": true,
       "n": 0,
       "se": 0
@@ -1270,7 +1271,7 @@
       "se": 0
     }
   },
-  "screen_seconds": 0.007561550475656986,
+  "screen_seconds": 0.0057744225487113,
   "final": {
     "split": true,
     "shortlist": [
@@ -1436,7 +1437,7 @@
       }
     },
     "fights": 21500,
-    "seconds": 3.2896168157458305
+    "seconds": 2.3900205567479134
   },
-  "total_seconds": 3.2972350753843784
+  "total_seconds": 2.3958450481295586
 }
