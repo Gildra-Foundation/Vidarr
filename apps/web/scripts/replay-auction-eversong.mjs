@@ -308,8 +308,21 @@ async function verifyPrepared(name, { input, snapshot }, full, bare) {
 function compact(full, bare) {
   const { scores, ...header } = full;
   const rows = Object.entries(scores).map(([key, row]) => {
-    const { itemId, itemLevel, itemSubclassId, error } = row.native;
-    return JSON.stringify([key, { ...row, native: { key, itemId, itemLevel, itemSubclassId, error } }]);
+    const { itemId, itemLevel, itemSubclassId, error, metadataVersion, enhancements } = row.native;
+    return JSON.stringify([
+      key,
+      {
+        ...row,
+        native: {
+          key,
+          itemId,
+          itemLevel,
+          itemSubclassId,
+          error,
+          ...(enhancements?.socketCount ? { metadataVersion, enhancements } : {}),
+        },
+      },
+    ]);
   });
   return [JSON.stringify({ header, bare }), ...rows].join("\n") + "\n";
 }

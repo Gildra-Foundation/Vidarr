@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { validatedAuctionEnhancementMetadata } from "../../../lib/wow/auctionItemVariant.ts";
 import {
   compareNeckCoverage,
+  prepareEversong,
   readEversongEvidence,
   verifyEversong,
 } from "../../../scripts/replay-auction-eversong.mjs";
@@ -54,4 +56,55 @@ test("inconsistent evidence cannot silently narrow the full comparison", async (
   await assert.rejects(verifyEversong(name, full, bare), assert.AssertionError);
   const other = evidence("neck10000");
   await assert.rejects(verifyEversong(name, other.full, bare), assert.AssertionError);
+});
+
+test("Eversong resolves the public prismatic previews without trusting unknown tuning", () => {
+  const audit = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../../../reports/2026-11-16/auction-live-enhanced-performance/jewelry-public-socket-audit.json",
+        import.meta.url,
+      ),
+    ),
+  );
+  const unresolved = [];
+  assert.deepEqual(
+    audit.map((a) => a.slot),
+    ["neck", "finger"],
+  );
+  for (const group of audit) {
+    const name = group.slot + "10000";
+    const { input } = prepareEversong(name);
+    const { full } = evidence(name);
+    assert.equal(input.sha256, full.sha256);
+    const items = new Map(group.examples.map((row) => [row.itemId, row]));
+    const verified = new Set();
+    let lots = 0;
+    for (const variant of input.variants) {
+      const native = full.scores[variant.key].native;
+      const preview = items.get(variant.change.itemId);
+      if (!preview) continue;
+      assert.equal(variant.level, 0);
+      assert.ok(preview.rejectedReference);
+      if (native.error) {
+        assert.equal(native.error, "item_variant_unverified");
+        unresolved.push(...variant.lots);
+        continue;
+      }
+      const metadata = validatedAuctionEnhancementMetadata(native);
+      assert.equal(metadata.status, "verified");
+      assert.deepEqual(
+        metadata.socketColors.filter(Boolean),
+        preview.sockets.map((s) => {
+          assert.equal(s.socket_type.type, "PRISMATIC");
+          return 14;
+        }),
+      );
+      verified.add(native.itemId);
+      lots += variant.lots.length;
+    }
+    assert.deepEqual(verified, new Set(items.keys()));
+    assert.deepEqual([verified.size, lots], group.slot === "neck" ? [24, 63] : [34, 93]);
+  }
+  assert.deepEqual(unresolved, [1208383903]);
 });
