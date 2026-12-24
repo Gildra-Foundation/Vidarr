@@ -54,3 +54,25 @@ class MarksSearch(unittest.TestCase):
         with patch.object(m.subprocess, "check_output", return_value="9000 1.5 799\n"):
             with self.assertRaises(ValueError):
                 m.predict([0], "rapid")
+
+    def test_extended_final_keeps_earlier_fights(self):
+        from retail_search.final import verify
+        from retail_search.audit import audit
+
+        def sample(key, n, seed):
+            return dict(n=n, seed=seed, dps=10000 if key < 2 else 1000, se=100 / n**0.5)
+
+        limits = m.budgets("both")
+        run = verify(range(5), sample, limits, 700, split=True)
+        self.assertEqual(
+            [r["limit"] for r in run["rounds"]], [500, 2000, 10000, 20000, 40000]
+        )
+        self.assertEqual(run["remaining"], [0, 1])
+        self.assertFalse(run["resolved"])
+        self.assertEqual(run["fights"], 2 * 40000 + 3 * 500)
+        self.assertGreater(
+            run["z"], verify(range(5), sample, m.LIMITS, 700, split=True)["z"]
+        )
+        audit(run, limits, 700, split=True)
+        with self.assertRaises(ValueError):
+            audit(run, m.LIMITS, 700, split=True)

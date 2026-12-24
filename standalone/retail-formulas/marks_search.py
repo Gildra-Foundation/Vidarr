@@ -18,6 +18,7 @@ LEVELS = (275, 281, 292, 295)
 GRID = [(l, *r) for l in LEVELS for r in permutations((1050, 700, 400, 250))]
 CACHE = Path("tests/marks_bows.json")
 LIMITS = (500, 2000, 10000)
+EXTENDED = LIMITS + (20000, 40000)
 N = 3000
 TRIALS = 800
 SEEDS = {"hybrid": 72000000, "reference": 73000000}
@@ -34,7 +35,7 @@ def bows(sim):
 def budgets(build):
     # All looks are declared before sampling so the simultaneous threshold
     # covers later comparisons without discarding earlier finalist fights.
-    return LIMITS + (20000, 40000) if build in marks_batch.EXTRA else LIMITS
+    return EXTENDED if build in marks_batch.EXTRA else LIMITS
 
 
 def grid(build):
@@ -101,9 +102,7 @@ def path(mode, build=None):
     return Path(f"marks_{mode}.json")
 
 
-def run(sim, mode, build=None):
-    rows = grid(build)
-    data = json.loads(CACHE.read_text())
+def sampler(sim, build, rows, data):
 
     def sample(k, n, seed):
         level, *ratings = rows[k]
@@ -112,6 +111,13 @@ def run(sim, mode, build=None):
             raise ValueError("Stale bow")
         return dict(n=n, seed=seed, dps=row[-2], se=row[-1])
 
+    return sample
+
+
+def run(sim, mode, build=None):
+    rows = grid(build)
+    data = json.loads(CACHE.read_text())
+    sample = sampler(sim, build, rows, data)
     r = search(
         range(len(rows)),
         (lambda keys: predict(keys, build)) if mode == "hybrid" else None,
