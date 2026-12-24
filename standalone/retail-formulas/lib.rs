@@ -4,6 +4,7 @@ pub mod caster;
 pub mod caster_rotation;
 pub mod loadout;
 pub mod ratings;
+pub mod response;
 pub mod roster;
 pub mod stock;
 pub mod tier;
