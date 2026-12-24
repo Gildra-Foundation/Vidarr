@@ -4,14 +4,14 @@ from collections import Counter
 from hashlib import sha256
 import json
 import unittest
-from .depth import SEEDS, SCROLLS, GEMS
+from .depth import SEEDS, SCROLLS, GEMS, owned
 from .mixed import ROOT, MANIFEST
 from .test_mixed import metrics
 from .final import Sample
 
 
-def read(suffix=""):
-    return (ROOT / f"depth_hunter{suffix}.json").read_bytes()
+def read(suffix="", name="hunter"):
+    return (ROOT / f"depth_{name}{suffix}.json").read_bytes()
 
 
 def compare(data, scores):
@@ -43,10 +43,15 @@ def compare(data, scores):
 
 class DepthTest(unittest.TestCase):
     def test_domain_and_streams(self):
-        raw = read()
+        for name in SEEDS:
+            with self.subTest(name=name):
+                self.check_domain(name)
+
+    def check_domain(self, name):
+        raw = read(name=name)
         data = json.loads(raw)
         self.assertEqual(data["revision"], MANIFEST["revision"])
-        self.assertEqual(data["spec"], 254)
+        self.assertEqual(data["spec"], owned.CASES[name][0])
         rows = data["rows"]
         self.assertEqual(
             Counter(next(iter(r["purchases"]), None) for r in rows),
@@ -57,7 +62,7 @@ class DepthTest(unittest.TestCase):
 
         def check(sample, i, n):
             self.assertEqual(sample["n"], n)
-            self.assertEqual(sample["seed"], SEEDS["hunter"] + n * 1000 + i)
+            self.assertEqual(sample["seed"], SEEDS[name] + n * 1000 + i)
             self.assertNotIn(sample["seed"], seeds)
             seeds.add(sample["seed"])
             Sample.from_simc(n, sample["dps"], sample["se"])
@@ -92,7 +97,7 @@ class DepthTest(unittest.TestCase):
                 total += sum(prices[:count])
             self.assertEqual(total, row["cost"])
             self.assertLessEqual(total, data["market"]["budgetCopper"])
-        report = json.loads(read("_confirm"))
+        report = json.loads(read("_confirm", name))
         self.assertEqual(report["sourceSha256"], sha256(raw).hexdigest())
         self.assertEqual(report["finalists"][:5], metrics(data)["top"])
         runs = {750: set(), 2000: set()}
@@ -106,6 +111,8 @@ class DepthTest(unittest.TestCase):
             set(report["purchases"] + report["alternatives"])
             <= (runs[2000] or runs[750]) - {0}
         )
+        if name != "hunter":
+            return
         paired = json.loads(read("_paired"))
         self.assertEqual(paired["sourceSha256"], sha256(raw).hexdigest())
         self.assertEqual(len(paired["scores"]), len(rows))

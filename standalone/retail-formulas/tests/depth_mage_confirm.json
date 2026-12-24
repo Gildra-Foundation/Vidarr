@@ -1,0 +1,338 @@
+{
+  "sourceSha256": "3715980f425516685698a9c1babd1fb337d4f9b273b6930e250eac7b17535c83",
+  "finalists": [
+    85,
+    183,
+    120,
+    123,
+    153,
+    180,
+    252
+  ],
+  "pages": [
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 18
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 35
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 52
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 2,
+      "seen": 69
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 2,
+      "pendingEnhancements": 1,
+      "seen": 86
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "pendingEnhancements": 1,
+      "seen": 103
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "pendingEnhancements": 1,
+      "seen": 120
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "pendingEnhancements": 1,
+      "seen": 137
+    },
+    {
+      "positions": "3",
+      "processed": "3",
+      "evaluated": 2,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 142
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 159
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 176
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 193
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 210
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 227
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 244
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 261
+    },
+    {
+      "positions": "3",
+      "processed": "3",
+      "evaluated": 2,
+      "pending": 0,
+      "expanding": true,
+      "seen": 266
+    }
+  ],
+  "runs": [
+    {
+      "i": 0,
+      "n": 750,
+      "seed": 680750000,
+      "dps": 223755.73105729627,
+      "se": 334.77385594511145
+    },
+    {
+      "i": 66,
+      "n": 750,
+      "seed": 680750066,
+      "dps": 240521.43266786833,
+      "se": 329.03312855225454
+    },
+    {
+      "i": 72,
+      "n": 750,
+      "seed": 680750072,
+      "dps": 241720.5169476137,
+      "se": 323.45925492396293
+    },
+    {
+      "i": 79,
+      "n": 750,
+      "seed": 680750079,
+      "dps": 248091.2895113913,
+      "se": 344.2111717147059
+    },
+    {
+      "i": 85,
+      "n": 750,
+      "seed": 680750085,
+      "dps": 249411.8778808983,
+      "se": 341.41393711944903
+    },
+    {
+      "i": 108,
+      "n": 750,
+      "seed": 680750108,
+      "dps": 242257.56317405938,
+      "se": 317.0762249052126
+    },
+    {
+      "i": 111,
+      "n": 750,
+      "seed": 680750111,
+      "dps": 243251.47934703337,
+      "se": 326.1780675130209
+    },
+    {
+      "i": 120,
+      "n": 750,
+      "seed": 680750120,
+      "dps": 249576.26826226714,
+      "se": 345.5174631454518
+    },
+    {
+      "i": 123,
+      "n": 750,
+      "seed": 680750123,
+      "dps": 249772.13332955205,
+      "se": 343.6775076225217
+    },
+    {
+      "i": 143,
+      "n": 750,
+      "seed": 680750143,
+      "dps": 242132.40754960713,
+      "se": 330.7774038799735
+    },
+    {
+      "i": 153,
+      "n": 750,
+      "seed": 680750153,
+      "dps": 250649.88573982418,
+      "se": 338.5403705239333
+    },
+    {
+      "i": 167,
+      "n": 750,
+      "seed": 680750167,
+      "dps": 242697.3486380091,
+      "se": 336.0819061750211
+    },
+    {
+      "i": 170,
+      "n": 750,
+      "seed": 680750170,
+      "dps": 242653.73757193418,
+      "se": 327.5598440299213
+    },
+    {
+      "i": 180,
+      "n": 750,
+      "seed": 680750180,
+      "dps": 250002.91578784958,
+      "se": 355.0280269812773
+    },
+    {
+      "i": 183,
+      "n": 750,
+      "seed": 680750183,
+      "dps": 250358.5361711422,
+      "se": 346.5463818699777
+    },
+    {
+      "i": 200,
+      "n": 750,
+      "seed": 680750200,
+      "dps": 243222.3025452409,
+      "se": 330.53504933531013
+    },
+    {
+      "i": 201,
+      "n": 750,
+      "seed": 680750201,
+      "dps": 246945.03657332092,
+      "se": 336.76974986552193
+    },
+    {
+      "i": 251,
+      "n": 750,
+      "seed": 680750251,
+      "dps": 244008.54350811316,
+      "se": 339.6459919083511
+    },
+    {
+      "i": 252,
+      "n": 750,
+      "seed": 680750252,
+      "dps": 248348.6549511009,
+      "se": 360.86727738501645
+    },
+    {
+      "i": 0,
+      "n": 2000,
+      "seed": 682000000,
+      "dps": 224020.61623014798,
+      "se": 211.0901450085733
+    },
+    {
+      "i": 120,
+      "n": 2000,
+      "seed": 682000120,
+      "dps": 250432.02657692897,
+      "se": 212.1764813780568
+    },
+    {
+      "i": 123,
+      "n": 2000,
+      "seed": 682000123,
+      "dps": 250552.71150169682,
+      "se": 215.541055193162
+    },
+    {
+      "i": 153,
+      "n": 2000,
+      "seed": 682000153,
+      "dps": 250216.55847815739,
+      "se": 213.80263479291455
+    },
+    {
+      "i": 180,
+      "n": 2000,
+      "seed": 682000180,
+      "dps": 250255.2666504364,
+      "se": 208.84258244398904
+    },
+    {
+      "i": 183,
+      "n": 2000,
+      "seed": 682000183,
+      "dps": 250003.60811929993,
+      "se": 202.87943263605572
+    }
+  ],
+  "purchases": [],
+  "reasons": [
+    "purchase_unresolved"
+  ],
+  "alternatives": [
+    180,
+    123,
+    120,
+    153,
+    183
+  ],
+  "confirmationMs": 118267.14898900001
+}

@@ -1,0 +1,286 @@
+{
+  "sourceSha256": "1c573818a9449279b8afd1176738fc894dca5a20867bf4958bb4087d17ba179f",
+  "finalists": [
+    4,
+    31,
+    43,
+    52,
+    10
+  ],
+  "pages": [
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 18
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 35
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 52
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 2,
+      "seen": 69
+    },
+    {
+      "positions": "3",
+      "processed": "0",
+      "evaluated": 0,
+      "pending": 2,
+      "pendingEnhancements": 1,
+      "seen": 86
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "pendingEnhancements": 1,
+      "seen": 103
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "pendingEnhancements": 1,
+      "seen": 120
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "pendingEnhancements": 1,
+      "seen": 137
+    },
+    {
+      "positions": "3",
+      "processed": "3",
+      "evaluated": 2,
+      "pending": 0,
+      "pendingEnhancements": 1,
+      "seen": 142
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 159
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 176
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 193
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 210
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 227
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 244
+    },
+    {
+      "positions": "3",
+      "processed": "2",
+      "evaluated": 1,
+      "pending": 1,
+      "expanding": true,
+      "seen": 261
+    },
+    {
+      "positions": "3",
+      "processed": "3",
+      "evaluated": 2,
+      "pending": 0,
+      "expanding": true,
+      "seen": 266
+    }
+  ],
+  "runs": [
+    {
+      "i": 0,
+      "n": 750,
+      "seed": 690750000,
+      "dps": 271979.78217070614,
+      "se": 355.4607162039226
+    },
+    {
+      "i": 1,
+      "n": 750,
+      "seed": 690750001,
+      "dps": 275586.51524694235,
+      "se": 357.8806817308524
+    },
+    {
+      "i": 3,
+      "n": 750,
+      "seed": 690750003,
+      "dps": 273510.15926142206,
+      "se": 357.97686830682494
+    },
+    {
+      "i": 4,
+      "n": 750,
+      "seed": 690750004,
+      "dps": 277071.3435729189,
+      "se": 354.116331064538
+    },
+    {
+      "i": 9,
+      "n": 750,
+      "seed": 690750009,
+      "dps": 272310.1530992275,
+      "se": 350.10173516047917
+    },
+    {
+      "i": 10,
+      "n": 750,
+      "seed": 690750010,
+      "dps": 277079.1216362055,
+      "se": 362.17143295686833
+    },
+    {
+      "i": 30,
+      "n": 750,
+      "seed": 690750030,
+      "dps": 272084.0627137365,
+      "se": 362.6931785201146
+    },
+    {
+      "i": 31,
+      "n": 750,
+      "seed": 690750031,
+      "dps": 276853.92873325467,
+      "se": 367.2650574725553
+    },
+    {
+      "i": 42,
+      "n": 750,
+      "seed": 690750042,
+      "dps": 271603.915265947,
+      "se": 361.28019393009544
+    },
+    {
+      "i": 43,
+      "n": 750,
+      "seed": 690750043,
+      "dps": 275297.62142506125,
+      "se": 357.8287896824318
+    },
+    {
+      "i": 51,
+      "n": 750,
+      "seed": 690750051,
+      "dps": 272927.3644813432,
+      "se": 362.4811640383989
+    },
+    {
+      "i": 52,
+      "n": 750,
+      "seed": 690750052,
+      "dps": 276843.76642727375,
+      "se": 366.6469422065474
+    },
+    {
+      "i": 0,
+      "n": 2000,
+      "seed": 692000000,
+      "dps": 271735.31297528406,
+      "se": 213.46898777936318
+    },
+    {
+      "i": 1,
+      "n": 2000,
+      "seed": 692000001,
+      "dps": 275595.0961182285,
+      "se": 221.3905665874283
+    },
+    {
+      "i": 4,
+      "n": 2000,
+      "seed": 692000004,
+      "dps": 277065.59970388317,
+      "se": 222.58082751928652
+    },
+    {
+      "i": 10,
+      "n": 2000,
+      "seed": 692000010,
+      "dps": 276846.9836933463,
+      "se": 223.12693422140308
+    },
+    {
+      "i": 31,
+      "n": 2000,
+      "seed": 692000031,
+      "dps": 276192.00350270624,
+      "se": 214.03111732319837
+    },
+    {
+      "i": 52,
+      "n": 2000,
+      "seed": 692000052,
+      "dps": 276770.05522647925,
+      "se": 223.86583338583236
+    }
+  ],
+  "purchases": [],
+  "reasons": [
+    "purchase_unresolved"
+  ],
+  "alternatives": [
+    4,
+    10,
+    52,
+    31
+  ],
+  "confirmationMs": 56954.325559
+}

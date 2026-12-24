@@ -6,7 +6,7 @@ import {screenMarket} from '../../../lib/wow/auctionGearMarketFinal.ts';
 import {mixedInput,screenMixed,confirmMixed} from '../../../scripts/mixed-market.mjs';
 import {ownedRings} from '../../../scripts/owned-rings.mjs';
 
-const read=suffix=>readFileSync(new URL('../../../../../standalone/retail-formulas/tests/depth_hunter'+suffix+'.json',import.meta.url));
+const read=(suffix,name='hunter')=>readFileSync(new URL('../../../../../standalone/retail-formulas/tests/depth_'+name+suffix+'.json',import.meta.url));
 const raw=read(''),data=JSON.parse(raw);
 const inputFor=d=>mixedInput(d.market,d,undefined,ownedRings(d));
 const signal=new AbortController().signal;
@@ -123,3 +123,34 @@ test('common seeds preserve a fifth-place tie without merging physical ring edit
     assert.notDeepEqual(d.rows[a].gear,d.rows[b].gear);
   }
 });
+
+for (const name of ['mage', 'fury']) {
+  test(`replay every ring purchase and native final for ${name}`, async () => {
+    const source = read('', name);
+    const domain = JSON.parse(source);
+    const report = JSON.parse(read('_confirm', name));
+    assert.equal(report.sourceSha256, hash('sha256', source, 'hex'));
+    const input = inputFor(domain);
+    const result = await screenMixed(input, 17);
+    assert.equal(input.seen.size, domain.rows.length);
+    assert.deepEqual(result.finalists, report.finalists);
+    assert.ok(result.finalists.length <= 10);
+    const leaders = result.page.sampleLeaders.map(input.index);
+    for (const i of result.finalists.slice(5)) {
+      assert.ok(leaders.includes(i));
+      const a = domain.rows[result.finalists[0]].screen;
+      const b = domain.rows[i].screen;
+      assert.ok(a.dps - b.dps <= 2 * Math.hypot(a.se, b.se));
+    }
+    const final = await confirmMixed(input, result, async (i, n) =>
+      report.runs.find(r => r.i === i && r.n === n));
+    for (const key of ['runs', 'reasons', 'purchases', 'alternatives']) {
+      assert.deepEqual(final[key], report[key]);
+    }
+    const best = domain.rows.reduce((b, row, i) =>
+      row.reference.dps > domain.rows[b].reference.dps ? i : b, 0);
+    console.log({name, best, leaders, topFive: result.finalists.slice(0, 5).includes(best),
+      confirmed: result.finalists.includes(best),
+      retained: [...final.purchases, ...final.alternatives].includes(best)});
+  });
+}
