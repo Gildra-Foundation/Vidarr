@@ -1,0 +1,15 @@
+{
+  "revision": "18428cd",
+  "level": 344,
+  "venom_rate": 5.0,
+  "guillotine_rate": 3.0,
+  "tick": 1004.405,
+  "burst": 2636.058,
+  "hit": 50540.92,
+  "missing": 0.02,
+  "bonus": 1.0,
+  "travel": 1000,
+  "period": 1000,
+  "duration": 6000,
+  "cap": 20
+}

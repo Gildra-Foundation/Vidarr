@@ -466,3 +466,54 @@ def rite_rules(sim, dbc, mult):
     return dict(
         trigger=1297654, rate=rate, duration=duration, favor=uptime, ranks=ranks
     )
+
+
+def zuljan(sim):
+    level = 344
+    weapon, accessory, bonus, venom, burst, plain, perfected = [
+        item_spell(sim, k, level)
+        for k in (1291718, 1291728, 1291726, 1306635, 1306639, 1306604, 1306624)
+    ]
+
+    def rate(raw):
+        if "White Melee, Yellow Melee" not in raw or "Periodic," in raw:
+            raise ValueError("Check weapon trigger")
+        return float(re.search(r"Real PPM\s+: ([\d.]+) \(Haste multiplier\)", raw)[1])
+
+    def values(raw):
+        return list(
+            map(float, re.findall(r"Scaled Value: ([\d.]+) \(coefficient=", raw))
+        )
+
+    tick, explosion = values(weapon)
+    (hit,) = values(accessory)
+
+    def percent(raw):
+        _, v = re.findall(r"Base Value: ([\d.]+)", raw)
+        return float(v) / 100
+
+    if (
+        "Asynchronous Aura" not in venom
+        or "nature" not in burst.lower()
+        or any("School Damage (2): physical" not in r for r in (plain, perfected))
+    ):
+        raise ValueError("Unexpected damage rules")
+    (travel,) = {
+        int(re.search(r"Travel Time\s+: (\d+) seconds", r)[1]) * 1000
+        for r in (plain, perfected)
+    }
+    return dict(
+        revision=REVISION,
+        level=level,
+        venom_rate=rate(weapon),
+        guillotine_rate=rate(accessory),
+        tick=tick,
+        burst=explosion,
+        hit=hit,
+        missing=percent(accessory),
+        bonus=percent(bonus),
+        travel=travel,
+        period=int(re.search(r"nature every (\d+) seconds", venom)[1]) * 1000,
+        duration=int(re.search(r"Duration\s+: (\d+) seconds", venom)[1]) * 1000,
+        cap=int(re.search(r"Stacks\s+: (\d+) maximum", venom)[1]),
+    )

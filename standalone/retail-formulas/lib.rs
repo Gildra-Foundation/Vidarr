@@ -360,6 +360,7 @@ pub mod critical;
 pub mod enchants;
 pub mod fury;
 pub mod trinkets;
+pub mod zuljan;
 
 /// Compile one modifier for a group only if every attack has the same value.
 /// Reject absent effects and changed targeting instead of borrowing the first hit.

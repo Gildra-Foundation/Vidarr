@@ -211,6 +211,14 @@ def emit(out):
         print(s, file=out)
 
     emit_ratings(json.loads((ROOT / "ratings.json").read_text()), manifest, line)
+    z = json.loads((ROOT / "zuljan.json").read_text())
+    if z.pop("revision") != manifest["revision"] or min(z.values()) <= 0:
+        raise ValueError("Invalid Zuljan data")
+    line(
+        "pub const ZULJAN:zuljan::Rule=zuljan::Rule{"
+        + ",".join(f"{key}:{value}" for key, value in z.items())
+        + "};"
+    )
     trinkets = json.loads((ROOT / "mid1_trinkets.json").read_text())
     if trinkets["revision"] != manifest["revision"]:
         raise ValueError("Mixed trinket data")
