@@ -1,4 +1,5 @@
 // Offline adapter. The Python parent owns the pinned SimC process and profiles.
+import { ringUpgrades } from "./price-ring-upgrades.mjs";
 import { createInterface } from "node:readline";
 import { parseAuctionSnapshotRows } from "../lib/wow/auctionMarket.ts";
 import { auctionVariantKey } from "../lib/wow/auctionItemVariant.ts";
@@ -14,13 +15,14 @@ async function receive() {
   return JSON.parse(value);
 }
 
-const { market, specId, classId } = await receive();
+const { market, specId, classId, regional, engine } = await receive();
 const { budgetCopper } = market;
 const { offers, intake } = parseAuctionSnapshotRows(market);
 const affordable = offers.filter(o => o.buyoutCopper <= budgetCopper);
 const variants = new Map(affordable.map(o => [auctionVariantKey(o), o]));
 console.log(JSON.stringify({ variants: Object.fromEntries(variants) }));
 const { metadata, loadout } = await receive();
+const expand = regional ? ringUpgrades(market, regional, metadata, engine) : null;
 const options = affordable.flatMap(offer => {
   const key = auctionVariantKey(offer);
   const item = metadata[key];
@@ -39,13 +41,19 @@ const options = affordable.flatMap(offer => {
   });
 });
 
+async function measure(receipt) {
+  console.log(JSON.stringify({ receipt }));
+  return receive();
+}
+
 async function simulate(selection) {
   const itemsCopper = auctionPlanCost(selection);
   const result = { purchases: selection.map(auctionGearPurchase), itemsCopper, totalCopper: itemsCopper };
   const receipt = { result, budgetCopper };
   if (!replayReceipt(receipt, market, { auctions: [] }).exact) throw new Error("Receipt mismatch");
-  console.log(JSON.stringify({ receipt }));
-  return receive();
+  const bare = await measure(receipt);
+  if (expand) await expand(receipt, bare, measure);
+  return bare;
 }
 
 const { result } = await assembleAuctionGear({

@@ -1,0 +1,8 @@
+{
+  "auctions": [
+    {"id": 201, "item": {"id": 240900}, "quantity": 1, "unit_price": 15000},
+    {"id": 202, "item": {"id": 240900}, "quantity": 1, "unit_price": 19000},
+    {"id": 203, "item": {"id": 243957}, "quantity": 1, "unit_price": 23000},
+    {"id": 204, "item": {"id": 243957}, "quantity": 1, "unit_price": 30000}
+  ]
+}

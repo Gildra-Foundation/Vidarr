@@ -83,3 +83,48 @@ def check_screen(market, catalog, screens, assembly):
         raise ValueError(
             f"Different feasible purchases: {expected.items() ^ actual.items()}"
         )
+
+
+def check_upgrades(regional, catalog, screens):
+    """Independent exhaustive oracle for the two pinned commodity IDs."""
+    prices = {240900: [], 243957: []}
+    for lot in regional["auctions"]:
+        costs = prices[lot["item"]["id"]]
+        costs.extend([lot["unit_price"]] * min(lot["quantity"], 2))
+        costs.sort()
+    expected = {}
+    actual = {}
+    for entry in screens:
+        bill = entry["receipt"]["result"]
+        key = tuple(sorted(entry["gear"].items()))
+        if key in actual:
+            raise ValueError("Repeated gear")
+        actual[key] = bill["totalCopper"]
+        if "enhancement" in bill:
+            continue
+        targets = []
+        for purchase in bill["purchases"]:
+            item = catalog["metadata"][purchase["variantKey"]]
+            if item["ilevel"] == 334 and item["socket_colors"] == [7, 0, 0]:
+                targets.append("finger" + purchase["slotType"][-1])
+            elif item["ilevel"] != 48 or item["socket_colors"] != [0, 0, 0]:
+                raise ValueError("Unknown socket or level in oracle")
+        for flags in product((False, True), repeat=2 * len(targets)):
+            gear = entry["gear"].copy()
+            for i, slot in enumerate(targets):
+                if flags[i * 2]:
+                    gear[slot] += ",gem_id=240900"
+                if flags[i * 2 + 1]:
+                    gear[slot] += ",enchant_id=7967"
+            cost = bill["itemsCopper"]
+            for item, qty in ((240900, sum(flags[::2])), (243957, sum(flags[1::2]))):
+                if qty > len(prices[item]):
+                    break
+                cost += sum(prices[item][:qty])
+            else:
+                if cost <= entry["receipt"]["budgetCopper"]:
+                    expected[tuple(sorted(gear.items()))] = cost
+    if actual != expected:
+        raise ValueError(
+            f"Different upgrade selections: {len(actual)} vs {len(expected)}"
+        )

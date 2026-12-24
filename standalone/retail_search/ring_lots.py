@@ -3,7 +3,7 @@
 import argparse
 import hashlib
 from math import hypot
-from .ring_oracle import check_screen
+from .ring_oracle import check_screen, check_upgrades
 import json
 from pathlib import Path
 import subprocess
@@ -22,7 +22,7 @@ RINGS = {
     273792: "band_of_the_amani_warlord",
     268249: "vile_alchemists_band",
 }
-FIELDS = "id name inventory_type item_class item_subclass unique_equipped required_level required_profession_id unknown_bonus_count ilevel encoded_item".split()
+FIELDS = "id name inventory_type item_class item_subclass unique_equipped required_level required_profession_id unknown_bonus_count ilevel socket_colors encoded_item".split()
 
 
 def encode(offer):
@@ -60,7 +60,7 @@ def inspect(binary, path, spec, rings, variants):
     return dict(loadout=loadout, metadata=metadata)
 
 
-def run(binary, path, spec, market, n, seed, *, limits=None):
+def run(binary, path, spec, market, n, seed, *, limits=None, regional=None):
     started = perf_counter()
     cls, name = MANIFEST["specs"][str(spec)]
     if path.stem.split("_", 1)[1].upper() != name:
@@ -97,7 +97,15 @@ def run(binary, path, spec, market, n, seed, *, limits=None):
                 raise RuntimeError("Planner exited without a complete result")
             return json.loads(line)
 
-        send(dict(market=market, specId=spec, classId=cls))
+        send(
+            dict(
+                market=market,
+                specId=spec,
+                classId=cls,
+                regional=regional,
+                engine=dict(build=MANIFEST["build"], revision=MANIFEST["revision"]),
+            )
+        )
         variants = receive()["variants"]
         catalog = inspect(binary, path, spec, rings, variants)
         send(catalog)
@@ -109,6 +117,14 @@ def run(binary, path, spec, market, n, seed, *, limits=None):
             gear = rings.copy()
             for item in receipt["result"]["purchases"]:
                 gear[SLOTS[item["slotType"]]] = encode(variants[item["variantKey"]])
+            if "enhancement" in receipt["result"]:
+                config = receipt["result"]["enhancement"]["configuration"]
+                for slot in config["slots"]:
+                    key = SLOTS[slot["slotType"]]
+                    if any(slot["gemIds"]):
+                        gear[key] += ",gem_id=" + "/".join(map(str, slot["gemIds"]))
+                    if slot["enchantId"]:
+                        gear[key] += ",enchant_id=" + str(slot["enchantId"])
             row = measure(binary, path, spec, gear, n, seed + len(screens))
             screens.append(dict(receipt=receipt, gear=gear, sample=row))
             sample = Sample.from_simc(n, row["dps"], row["se"])
@@ -124,7 +140,14 @@ def run(binary, path, spec, market, n, seed, *, limits=None):
         proc.stdin.close()
         if proc.wait(timeout=10):
             raise RuntimeError("Planner failed")
-    check_screen(market, catalog, screens, message)
+    check_screen(
+        market,
+        catalog,
+        [s for s in screens if "enhancement" not in s["receipt"]["result"]],
+        message,
+    )
+    if regional is not None:
+        check_upgrades(regional, catalog, screens)
     screened = perf_counter()
     order = sorted(range(len(screens)), key=lambda i: -screens[i]["sample"]["dps"])
 
@@ -153,6 +176,7 @@ def run(binary, path, spec, market, n, seed, *, limits=None):
     )
     return dict(
         **({"limits": limits} if limits is not None else {}),
+        **({"regional": regional} if regional else {}),
         profile=path.name,
         baseline_sample=extra,
         baseline_dps=baseline.dps,
@@ -181,6 +205,7 @@ if __name__ == "__main__":
     parser.add_argument("--samples", type=int, default=50)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--limits", type=int, nargs="+")
+    parser.add_argument("--regional", type=Path)
     args = parser.parse_args()
     market = json.loads((ROOT / "ring_lots.json").read_bytes())
     report = run(
@@ -191,6 +216,7 @@ if __name__ == "__main__":
         args.samples,
         args.seed if args.seed is not None else 410000000 + args.spec * 1000,
         limits=args.limits,
+        regional=json.loads(args.regional.read_bytes()) if args.regional else None,
     )
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(
