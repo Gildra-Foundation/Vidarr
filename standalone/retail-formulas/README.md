@@ -1,5 +1,7 @@
 # Формулы Retail для 40 специализаций
 
+[«Стрельба» · Small Game Hunter, Accuracy By Volume и Feathered Frenzy](VOLUME.md)
+
 [«Стрельба» · Unerring Vision, Bulletstorm и Penetrating Shots](VISION.md)
 
 [«Стрельба» · Volley, Salvo и сравнение лимитов процессов SimC](VOLLEY.md)
