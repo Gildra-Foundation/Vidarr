@@ -168,19 +168,21 @@ impl UlatekRule {
         self.primary.floor() + (self.gain * n as f64).floor()
     }
 }
-pub struct Ulatek {
+/// The projectile payload is class-specific. Some actors resolve the
+/// critical damage multiplier only on impact.
+pub struct Ulatek<T = f64> {
     rng: Stream,
     clock: RealPpm,
     ready: Ms,
     end: Ms,
     stacks: usize,
-    shots: VecDeque<(Ms, f64)>,
+    shots: VecDeque<(Ms, T)>,
     pub uses: u32,
     pub procs: u32,
     pub uptime: Ms,
     pub stacking: Ms,
 }
-impl Ulatek {
+impl<T> Ulatek<T> {
     pub fn new(seed: u64, trial: u64) -> Self {
         Self {
             rng: Stream::new(seed ^ 1297761, trial),
@@ -206,13 +208,7 @@ impl Ulatek {
     pub fn active(&self, now: Ms) -> Option<usize> {
         (now < self.end).then_some(self.stacks)
     }
-    pub fn attempt(
-        &mut self,
-        now: Ms,
-        haste: f64,
-        damage: f64,
-        distance: f64,
-    ) -> Result<(), Error> {
+    pub fn attempt(&mut self, now: Ms, haste: f64, damage: T, distance: f64) -> Result<(), Error> {
         if now < self.end
             && self
                 .clock
@@ -228,7 +224,7 @@ impl Ulatek {
     pub fn next(&self) -> Ms {
         self.shots.front().map_or(Ms::MAX, |s| s.0)
     }
-    pub fn resolve(&mut self, now: Ms) -> Option<f64> {
+    pub fn resolve(&mut self, now: Ms) -> Option<T> {
         if self.next() == now {
             self.shots.pop_front().map(|s| s.1)
         } else {

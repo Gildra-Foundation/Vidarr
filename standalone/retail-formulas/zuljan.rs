@@ -39,7 +39,7 @@ impl Loadout {
         State {
             gear: self,
             venom: Driver::new(seed, trial, 1291718),
-            blade: Driver::new(seed, trial, 1291728),
+            blade: Guillotine::new(seed, trial),
             shots: Default::default(),
             primary: Poison::new(),
             secondary: Vec::new(),
@@ -62,10 +62,24 @@ impl Driver {
         self.timer.attempt(now, rate, 0, true, |p| self.rng.roll(p))
     }
 }
+/// Driver and launch damage shared by melee and ranged owners.
+pub(crate) struct Guillotine(Driver);
+impl Guillotine {
+    pub fn new(seed: u64, trial: u64) -> Self {
+        Self(Driver::new(seed, trial, 1291728))
+    }
+    pub fn roll(&mut self, now: Ms, haste: f64) -> Result<bool, Error> {
+        self.0.roll(now, Z.guillotine_rate * haste)
+    }
+    pub fn missing_health(hp: f64) -> f64 {
+        1. + Z.missing * (100. - hp)
+    }
+}
+
 pub struct State {
     gear: Loadout,
     venom: Driver,
-    blade: Driver,
+    blade: Guillotine,
     shots: VecDeque<(Ms, f64, Option<Unit>)>,
     primary: Poison,
     secondary: Vec<(Unit, Poison)>,
@@ -210,13 +224,13 @@ impl State {
         if self.gear.weapon && self.venom.roll(now, Z.venom_rate * haste)? {
             self.poison(now)?;
         }
-        if self.gear.accessory && self.blade.roll(now, Z.guillotine_rate * haste)? {
+        if self.gear.accessory && self.blade.roll(now, haste)? {
             self.counts[0] += 1;
             let damage = Z.hit
                 * self.gear.mitigation
                 * self.gear.versatility
                 * mul
-                * (1. + Z.missing * (100. - hp))
+                * Guillotine::missing_health(hp)
                 * if self.gear.weapon { Z.bonus } else { 1. };
             let other = if self.gear.weapon && Z.chain == 2 {
                 targets.get(1).copied()
