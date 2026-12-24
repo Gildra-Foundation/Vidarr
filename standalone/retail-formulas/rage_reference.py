@@ -113,6 +113,13 @@ def reference(
     )
 
     if export_talents:
+        pre = p["collected_data"]["buffed_stats"]
+        result.update(
+            race=p["race"],
+            strength=pre["attribute"]["strength"],
+            crit_rating=pre["stats"]["crit_rating"],
+            haste_rating=pre["stats"]["haste_rating"],
+        )
         result.update(
             rend=damage("rend_dot") if "rend_dot" in by_name else 0,
             wild=buffs.get("wild_strikes", 0),
