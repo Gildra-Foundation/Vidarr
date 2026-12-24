@@ -21,7 +21,7 @@ impl Sink for Log {
             assert_eq!(e.target, 1);
         }
         if idx < 5 {
-            assert!(e.target <= 5);
+            assert!(e.target == 1 || (e.target - 2) % 32 < 4);
         }
         self.0[idx] += e.amount;
     }
@@ -58,10 +58,19 @@ fn phase(n: u32, duration: Ms) -> Phase {
 
 #[test]
 fn live_slayer_aoe() {
+    check(include_str!("cleave.csv"), false);
+}
+
+#[test]
+fn live_slayer_waves() {
+    check(include_str!("cleave_waves.csv"), true);
+}
+
+fn check(data: &str, waves: bool) {
     let mut max = 0_f64;
     let mut part = 0_f64;
     let mut rows = 0;
-    for line in include_str!("cleave.csv").lines().skip(1) {
+    for line in data.lines().skip(1) {
         let v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
         let targets = v[0] as u32;
         let talent = v[1] as u32;
@@ -69,14 +78,33 @@ fn live_slayer_aoe() {
             (targets, talent),
             ([2, 3, 5, 6, 9, 24][rows % 6], (rows / 6) as u32)
         );
+        assert_eq!(
+            v[2],
+            (if waves { 43793090 } else { 41793090 } + rows) as f64
+        );
         rows += 1;
         let p = plan(talent);
-        let fight = Encounter::new(vec![phase(targets, 90000)]).unwrap();
+        let phases = if waves {
+            let mut phases = vec![phase(1, 10000)];
+            for wave in 0..3 {
+                let mut pack = phase(targets, 15000);
+                for id in &mut pack.enemies[1..] {
+                    *id += wave * 32;
+                }
+                phases.push(pack);
+                phases.push(phase(1, if wave == 2 { 5000 } else { 15000 }));
+            }
+            phases
+        } else {
+            vec![phase(targets, 90000)]
+        };
+        let fight = Encounter::new(phases).unwrap();
+        assert_eq!(fight.duration(), 90000);
         let mut log = Log::default();
         let mut casts = [0.; 4];
         let trials = 5000;
         for i in 0..trials {
-            let mut a = p.start(42000000, i);
+            let mut a = p.start(if waves { 44000000 } else { 42000000 }, i);
             fight.run(&mut a, &mut log).unwrap();
             casts[0] += a.spins as f64;
             casts[1] += a.rampages as f64;

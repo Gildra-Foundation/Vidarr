@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from charge_reference import talents
 from rage_reference import reference
+from slayer_reference import priorities
 
 CASES = [(n, t) for t in (0, 1, 2, 3) for n in (2, 3, 5, 6, 9, 24)]
 
@@ -38,12 +39,26 @@ def actions(t):
     return args
 
 
-def run(i, trials=3000):
+def scenario(n, t, waves):
+    args = actions(t)
+    if not waves:
+        return [*args, f"desired_targets={n}"]
+    return [
+        *args[:2],
+        "actions+=/run_action_list,name=slayer,if=active_enemies=1",
+        "actions+=/run_action_list,name=slayer_aoe,if=active_enemies>1",
+        *priorities(True)[2:],
+        *args[3:],
+        f"raid_events=/adds,count={n-1},first=10,cooldown=30,cooldown_stddev=0,duration=15,duration_stddev=0,health=1000000000",
+    ]
+
+
+def run(i, trials=3000, waves=False):
     n, t = CASES[i]
     d = reference(
         (90, 0),
-        extra=[*actions(t), f"desired_targets={n}"],
-        seed_offset=41000000 + i,
+        extra=scenario(n, t, waves),
+        seed_offset=(43000000 if waves else 41000000) + i,
         trials=trials,
     )
     return dict(
@@ -72,7 +87,11 @@ def run(i, trials=3000):
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(run, range(len(CASES))))
+        rows = list(
+            pool.map(
+                lambda i: run(i, waves=sys.argv[2:] == ["--waves"]), range(len(CASES))
+            )
+        )
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
