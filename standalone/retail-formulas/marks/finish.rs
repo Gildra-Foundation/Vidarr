@@ -1,0 +1,415 @@
+//! Sentinel execute-phase crit snapshots and Master Marksman residual damage.
+use super::*;
+
+pub const BLEED: u32 = 269576;
+// Private event headers only, stripped before publishing individual hits.
+const STACK_SHIFT: u32 = 25;
+const STACK_MASK: u32 = 31 << STACK_SHIFT;
+pub(super) fn base(id: u32) -> u32 {
+    id & !(STACK_MASK | batch::BOOSTED)
+}
+
+#[derive(Default)]
+pub(super) struct Bullseye {
+    pub stacks: u16,
+    expires: Ms,
+    ready: Ms,
+}
+
+#[derive(Clone, Copy)]
+struct Buff {
+    threshold: f64,
+    duration: Ms,
+    cooldown: Ms,
+    max: u16,
+}
+#[derive(Clone, Copy)]
+pub(super) struct Residual {
+    ticks: u32,
+    interval: Ms,
+}
+#[derive(Default, Clone, Copy)]
+struct Scale {
+    chance: f64,
+    factor: f64,
+    deposit: f64,
+}
+
+#[derive(Clone)]
+pub(super) struct Finish {
+    buff: Option<Buff>,
+    pub bleed: Option<Residual>,
+    scales: Box<[[[Scale; 32]; 2]; 2]>,
+}
+
+impl Finish {
+    pub fn new(
+        build: Sentinel,
+        crit: f64,
+        auto: f64,
+        bonus: f64,
+        t: &Trueshot,
+    ) -> Result<Self, Error> {
+        let get = |id| spell(id).ok_or(Error::Unavailable);
+        let duration = |id| match get(id)?.timing.duration {
+            Some(Lifetime::Finite(d)) => Ok(d),
+            _ => Err(Error::Unavailable),
+        };
+        let mut delta = 0.;
+        let buff = if build.bullseye {
+            let driver = get(204089)?;
+            let trigger = driver
+                .effects
+                .iter()
+                .find(|e| e.index == 1 && e.trigger == 204090)
+                .ok_or(Error::Unavailable)?;
+            let aura = get(trigger.trigger)?;
+            let effect = aura
+                .effects()
+                .find(|e| e.effect.index == 1)
+                .ok_or(Error::Unavailable)?;
+            delta = effect
+                .critical_chance_delta(AIMED)
+                .ok_or(Error::Unavailable)?;
+            for id in [
+                75,
+                ARCANE,
+                STEADY,
+                KILL,
+                257045,
+                explosive::ID,
+                volley::DAMAGE,
+            ] {
+                if effect.critical_chance_delta(id) != Some(delta) {
+                    return Err(Error::Unavailable);
+                }
+            }
+            Some(Buff {
+                threshold: trigger.value,
+                duration: duration(aura.id)?,
+                cooldown: driver.timing.internal_ms.ok_or(Error::Unavailable)?,
+                max: aura
+                    .max_stacks
+                    .filter(|&s| s > 0 && s <= 31)
+                    .ok_or(Error::Unavailable)?,
+            })
+        } else {
+            None
+        };
+        let mut fraction = 0.;
+        let bleed = if build.master {
+            fraction = get(260309)?
+                .effects
+                .iter()
+                .find(|e| e.index == 1)
+                .ok_or(Error::Unavailable)?
+                .value
+                / 100.;
+            let duration = duration(BLEED)?;
+            let interval = (get(BLEED)?
+                .effects
+                .iter()
+                .find(|e| e.index == 1)
+                .ok_or(Error::Unavailable)?
+                .period
+                * 1000.)
+                .round() as Ms;
+            if interval == 0 || duration == 0 || duration % interval != 0 {
+                return Err(Error::Duration);
+            }
+            Some(Residual {
+                interval,
+                ticks: u32::try_from(duration / interval).map_err(|_| Error::Duration)?,
+            })
+        } else {
+            None
+        };
+        // These controls do not select Critical Precision. The only separate
+        // chance is for auto shots, which do not trigger either proc.
+        let mut scales = Box::new([[[Scale::default(); 32]; 2]; 2]);
+        for (i, rows) in scales.iter_mut().enumerate() {
+            let (extra, multiplier) = t.crit_state[i];
+            for (j, row) in rows.iter_mut().enumerate() {
+                let c = crit + extra + if j == 1 { auto } else { 0. };
+                let b = multiplier * if j == 1 { 1. } else { bonus };
+                for (stacks, s) in row.iter_mut().enumerate() {
+                    let chance = (c + stacks as f64 * delta).min(1.);
+                    let expected = 1. + chance * b;
+                    *s = Scale {
+                        chance,
+                        factor: expected / (1. + c.min(1.) * b),
+                        deposit: fraction * (1. + b) / expected,
+                    };
+                }
+            }
+        }
+        Ok(Self {
+            buff,
+            bleed,
+            scales,
+        })
+    }
+    pub fn resolve(
+        &self,
+        id: u32,
+        amount: f64,
+        now: Ms,
+        bleed: Option<&mut Bleed>,
+    ) -> Result<f64, Error> {
+        let auto = base(id) == 75;
+        let s = self.scales[usize::from(id & batch::BOOSTED != 0)][usize::from(auto)]
+            [((id & STACK_MASK) >> STACK_SHIFT) as usize];
+        let adjusted = amount * s.factor;
+        if let Some(b) = bleed.filter(|_| !auto) {
+            if b.crit.roll(s.chance) {
+                let delay = b.delay.delay(30, 5, 1, Ms::MAX);
+                b.queue.schedule(
+                    now.checked_add(delay).ok_or(Error::Duration)?,
+                    adjusted * s.deposit,
+                )?;
+            }
+        }
+        Ok(adjusted)
+    }
+}
+
+impl Bullseye {
+    pub fn expire(&mut self, now: Ms) {
+        if now >= self.expires {
+            self.stacks = 0;
+        }
+    }
+    pub fn header(&self) -> u32 {
+        u32::from(self.stacks) << STACK_SHIFT
+    }
+    fn hit(&mut self, now: Ms, w: &Window<'_>, id: u32, p: &Finish) -> Result<(), Error> {
+        if let Some(buff) = p.buff {
+            if !matches!(base(id), 75 | explosive::ID)
+                && now >= self.ready
+                && w.linear_boss_percent(now) < buff.threshold
+            {
+                self.ready = now.checked_add(buff.cooldown).ok_or(Error::Duration)?;
+                self.expires = now.checked_add(buff.duration).ok_or(Error::Duration)?;
+                self.stacks = (self.stacks + 1).min(buff.max);
+            }
+        }
+        Ok(())
+    }
+}
+
+pub(super) struct Bleed {
+    config: Residual,
+    queue: Pending<f64, 8>,
+    crit: Stream,
+    delay: Stream,
+    next: Option<Ms>,
+    remaining: u32,
+    amount: f64,
+}
+impl Bleed {
+    pub fn new(config: Residual, seed: u64, trial: u64) -> Self {
+        Self {
+            config,
+            queue: Pending::default(),
+            crit: Stream::new(seed ^ 260309, trial),
+            delay: Stream::new(seed ^ BLEED as u64, trial),
+            next: None,
+            remaining: 0,
+            amount: 0.,
+        }
+    }
+    pub fn next_event(&self) -> Option<Ms> {
+        match (self.next, self.queue.next_event()) {
+            (Some(x), Some(y)) => Some(x.min(y)),
+            (a, b) => a.or(b),
+        }
+    }
+    fn apply(&mut self, now: Ms, amount: f64) -> Result<(), Error> {
+        let total = self.amount * self.remaining as f64 + amount;
+        self.remaining = self.config.ticks + u32::from(self.next.is_some());
+        self.amount = total / self.remaining as f64;
+        if self.next.is_none() {
+            self.next = Some(
+                now.checked_add(self.config.interval)
+                    .ok_or(Error::Duration)?,
+            );
+        }
+        Ok(())
+    }
+    // A batch can settle these events lazily because the residual cannot
+    // change the shot clock, stack count or any other proc in this build.
+    pub fn drain(
+        &mut self,
+        through: Ms,
+        mut emit: impl FnMut(f64) -> Result<(), Error>,
+    ) -> Result<(), Error> {
+        while let Some(at) = self.next_event().filter(|&t| t <= through) {
+            if self.next == Some(at) {
+                emit(self.amount)?;
+                self.remaining -= 1;
+                self.next = if self.remaining == 0 {
+                    None
+                } else {
+                    Some(
+                        at.checked_add(self.config.interval)
+                            .ok_or(Error::Duration)?,
+                    )
+                };
+            }
+            while let Some(amount) = self.queue.pop_due(at)? {
+                self.apply(at, amount)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+impl<'a> Marks<'a> {
+    // Sentinel trueshot_ready, outside DungeonRoute. This decision only
+    // uses deterministic stacks and cooldowns, never a candidate's damage.
+    pub(super) fn use_trueshot(&self, now: Ms, remaining: Ms, t: &Trueshot) -> bool {
+        let Some(buff) = self.plan.finish.as_ref().and_then(|p| p.buff) else {
+            return true;
+        };
+        let explosive = self.explosive_ready.saturating_sub(now);
+        now < 10000
+            || remaining < 25000
+            || ((remaining > t.cooldown.saturating_add(10000) || self.bullseye.stacks == buff.max)
+                && (explosive == 0 || explosive >= 15000))
+    }
+
+    /// Trace diagnostic. Entries are delayed residual applications in time order.
+    pub fn replay_bleed(mut self, applications: &'a [(Ms, f64)]) -> Self {
+        self.deposits = Some(applications);
+        self
+    }
+    pub fn bullseye_stacks(&self) -> u16 {
+        self.bullseye.stacks
+    }
+    pub(super) fn settle<S: Sink>(
+        &mut self,
+        now: Ms,
+        target: Unit,
+        out: &mut Output<'_, S>,
+    ) -> Result<(), Error> {
+        self.bullseye.expire(now);
+        if let Some(b) = &mut self.bleed {
+            b.drain(now, |amount| {
+                out.emit(Event {
+                    source: self.source,
+                    target,
+                    kind: Kind::Damage,
+                    spell: BLEED,
+                    amount,
+                })
+            })?;
+            if let Some(rows) = &mut self.deposits {
+                while let Some(&(t, amount)) = rows.first().filter(|x| x.0 == now) {
+                    b.apply(t, amount)?;
+                    *rows = &rows[1..];
+                }
+            }
+        }
+        Ok(())
+    }
+    pub(super) fn impact<S: Sink>(
+        &mut self,
+        now: Ms,
+        w: &Window<'_>,
+        mut event: Event,
+        out: &mut Output<'_, S>,
+    ) -> Result<(), Error> {
+        if let Some(p) = &self.plan.finish {
+            self.bullseye.hit(now, w, event.spell, p)?;
+            if !self.plan.batch {
+                let bleed = if self.deposits.is_none() {
+                    self.bleed.as_mut()
+                } else {
+                    None
+                };
+                event.amount = p.resolve(event.spell, event.amount, now, bleed)?;
+                event.spell = base(event.spell);
+            }
+        }
+        out.emit(event)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bullseye_uses_strict_threshold_and_freezes_the_release_stack() {
+        let data = include_str!("../tests/finish_trace.txt");
+        let build = Sentinel::decode(data.split_whitespace().next().unwrap()).unwrap();
+        let plan = Plan::sentinel_bow(
+            122,
+            549,
+            Ratings::secondary([700., 800., 550., 350.]),
+            40.,
+            build,
+        )
+        .unwrap();
+        let p = plan.finish.unwrap();
+        let phase = retail_combat::Phase {
+            duration: 100000,
+            moving: false,
+            in_melee: false,
+            enemies: vec![1],
+        };
+        let w = Window {
+            encounter_end: phase.duration,
+            start: 0,
+            end: phase.duration,
+            phase: &phase,
+        };
+        let mut b = Bullseye::default();
+        for (now, id) in [(80000, AIMED), (80001, 75), (80002, explosive::ID)] {
+            b.hit(now, &w, id, &p).unwrap();
+        }
+        assert_eq!(b.stacks, 0);
+        b.hit(80003, &w, AIMED, &p).unwrap();
+        let shot = b.header() | AIMED;
+        b.hit(80102, &w, shot, &p).unwrap();
+        assert_eq!(b.stacks, 1);
+        b.hit(80103, &w, shot, &p).unwrap();
+        assert_eq!(b.stacks, 2);
+        let before = p.resolve(shot, 100., 80103, None).unwrap();
+        b.expire(86102);
+        assert_eq!(b.stacks, 2);
+        b.expire(86103);
+        assert_eq!(b.stacks, 0);
+        assert!(before > 100.);
+        assert_eq!(p.resolve(shot, 100., 86103, None).unwrap(), before);
+    }
+
+    #[test]
+    fn residual_ticks_before_simultaneous_refresh_and_keeps_cadence() {
+        let mut b = Bleed::new(
+            Residual {
+                ticks: 3,
+                interval: 2000,
+            },
+            1,
+            0,
+        );
+        b.queue.schedule(30, 30.).unwrap();
+        b.queue.schedule(2030, 60.).unwrap();
+        let mut ticks = Vec::new();
+        b.drain(8029, |amount| {
+            ticks.push(amount);
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(ticks, [10., 20., 20.]);
+        assert_eq!(b.next_event(), Some(8030));
+        b.drain(10030, |amount| {
+            ticks.push(amount);
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(ticks, [10., 20., 20., 20., 20.]);
+        assert_eq!(b.next_event(), None);
+    }
+}

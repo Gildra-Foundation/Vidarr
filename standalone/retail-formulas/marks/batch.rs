@@ -1,6 +1,6 @@
 //! Reuse each channel trajectory only inside one encounter, trial range and seed.
 //! These builds never branch on damage, crit, AP, mastery or versatility.
-use super::{Plan, AIMED, ARCANE, STEADY};
+use super::{finish, Plan, AIMED, ARCANE, STEADY};
 use retail_combat::{
     batch,
     trials::{Accumulator, Estimate},
@@ -16,6 +16,7 @@ pub(super) const BOOSTED: u32 = 1 << 31;
 struct Candidate {
     index: usize,
     damage: [[f64; 10]; 2],
+    finish: Option<finish::Finish>,
     total: f64,
     stats: Accumulator,
 }
@@ -28,10 +29,11 @@ struct Group {
 struct Apply<'a> {
     candidates: &'a mut [Candidate],
     unsupported: bool,
+    bleeds: Vec<Option<finish::Bleed>>,
 }
 impl Sink for Apply<'_> {
-    fn record(&mut self, _: Ms, event: Event) {
-        let index = match (event.kind, event.spell & !BOOSTED) {
+    fn record(&mut self, now: Ms, event: Event) {
+        let index = match (event.kind, finish::base(event.spell)) {
             (Kind::Damage, 75) => 0,
             (Kind::Damage, ARCANE) => 1,
             (Kind::Damage, STEADY) => 2,
@@ -49,8 +51,29 @@ impl Sink for Apply<'_> {
         };
         // Preserve the single-candidate multiplication and summation order,
         // including the mark multiplier captured at launch.
-        for c in &mut *self.candidates {
-            c.total += c.damage[usize::from(event.spell & BOOSTED != 0)][index] * event.amount;
+        for (c, b) in self.candidates.iter_mut().zip(&mut self.bleeds) {
+            let mut amount =
+                c.damage[usize::from(event.spell & BOOSTED != 0)][index] * event.amount;
+            if let Some(p) = &c.finish {
+                if let Some(bleed) = b {
+                    if bleed
+                        .drain(now, |x| {
+                            c.total += x;
+                            Ok(())
+                        })
+                        .is_err()
+                    {
+                        self.unsupported = true;
+                        return;
+                    }
+                }
+                let Ok(adjusted) = p.resolve(event.spell, amount, now, b.as_mut()) else {
+                    self.unsupported = true;
+                    return;
+                };
+                amount = adjusted;
+            }
+            c.total += amount;
         }
     }
 }
@@ -118,6 +141,7 @@ pub fn score(
             plan.haste.to_bits(),
             plan.yards.to_bits(),
         );
+        let finish = plan.finish.clone();
         let group = groups.entry(key).or_insert_with(|| Group {
             timeline: plan,
             candidates: vec![],
@@ -125,6 +149,7 @@ pub fn score(
         group.candidates.push(Candidate {
             index,
             damage,
+            finish,
             total: 0.,
             stats: Accumulator::default(),
         });
@@ -136,14 +161,28 @@ pub fn score(
         let mut sink = Apply {
             candidates: &mut candidates,
             unsupported: false,
+            bleeds: Vec::new(),
         };
         for trial in 0..count {
+            sink.bleeds.clear();
+            sink.bleeds.extend(sink.candidates.iter().map(|c| {
+                c.finish
+                    .as_ref()
+                    .and_then(|f| f.bleed)
+                    .map(|cfg| finish::Bleed::new(cfg, seed, trial))
+            }));
             let mut actor = group.timeline.start(7).with_channel_lag(seed, trial);
             fight.run(&mut actor, &mut sink)?;
             if sink.unsupported {
                 return Err(Error::Unsupported);
             }
-            for c in &mut *sink.candidates {
+            for (c, b) in sink.candidates.iter_mut().zip(&mut sink.bleeds) {
+                if let Some(bleed) = b {
+                    bleed.drain(fight.duration() - 1, |x| {
+                        c.total += x;
+                        Ok(())
+                    })?;
+                }
                 c.stats.push(c.total / duration)?;
                 c.total = 0.;
             }

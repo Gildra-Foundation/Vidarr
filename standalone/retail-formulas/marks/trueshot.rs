@@ -39,6 +39,7 @@ pub(super) struct Trueshot {
     pub normal_interval: Ms,
     pub fast_interval: Ms,
     pub crit: [f64; 3],
+    pub crit_state: [(f64, f64); 2],
 }
 
 impl Trueshot {
@@ -111,6 +112,10 @@ impl Trueshot {
             aimed,
             normal_interval: base as Ms,
             fast_interval: (base * aimed) as Ms,
+            crit_state: [
+                (0., critical.bonus(0.)),
+                (chance, damage * critical.bonus(chance)),
+            ],
             crit: [
                 factor(crit, crit_bonus),
                 factor(crit + extra, crit_bonus),
@@ -174,6 +179,12 @@ impl Marks<'_> {
                 } else {
                     usize::from(shot.rolls_mark)
                 }];
+            }
+        }
+        if self.plan.finish.is_some() {
+            shot.spell |= self.bullseye.header();
+            if self.ts_end.is_some() {
+                shot.spell |= batch::BOOSTED;
             }
         }
         shot

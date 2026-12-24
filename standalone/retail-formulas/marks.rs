@@ -2,6 +2,7 @@
 //! No pet, equipment procs or queue latency.
 pub mod batch;
 mod explosive;
+mod finish;
 mod mark;
 mod passives;
 mod trueshot;
@@ -46,6 +47,8 @@ pub struct Sentinel {
     pierce: bool,
     volume: bool,
     frenzy: bool,
+    bullseye: bool,
+    master: bool,
     no_scope: bool,
     unload: bool,
     lock: bool,
@@ -120,6 +123,8 @@ impl Sentinel {
             pierce: take(128386),
             volume: take(132195),
             frenzy: take(128406),
+            bullseye: take(128407),
+            master: take(128396),
             rapid_mark: take(137056),
             passives,
         };
@@ -141,7 +146,8 @@ impl Sentinel {
         )
     }
     fn checked(self) -> Result<Self, Error> {
-        if (self.frenzy && !self.volume)
+        if ((self.bullseye || self.master) && !self.frenzy)
+            || (self.frenzy && !self.volume)
             || (self.volume && self.passives.small != 2)
             || (self.passives.small > 0 && !self.pierce)
             || (self.pierce && !self.bullet)
@@ -255,6 +261,7 @@ struct KillShot {
     cooldown: Ms,
 }
 pub struct Plan {
+    finish: Option<finish::Finish>,
     kill: Option<KillShot>,
     volley: Option<volley::Volley>,
     build: Option<Sentinel>,
@@ -566,8 +573,38 @@ impl Plan {
         } else {
             None
         };
+        let trueshot = if let Some(b) = build.filter(|b| b.trueshot) {
+            Some(Trueshot::new(
+                haste,
+                critical,
+                b.vision,
+                extra,
+                modifiers.auto_crit,
+                modifiers.crit_bonus,
+                if b.calling {
+                    value(260404, 1, Op::Flat)?
+                } else {
+                    0.
+                },
+            )?)
+        } else {
+            None
+        };
+        let finish = build
+            .filter(|b| b.bullseye || b.master)
+            .map(|b| {
+                finish::Finish::new(
+                    b,
+                    crit,
+                    modifiers.auto_crit,
+                    modifiers.crit_bonus,
+                    trueshot.as_ref().ok_or(Error::Unavailable)?,
+                )
+            })
+            .transpose()?;
         Ok(Self {
             build,
+            finish,
             haste,
             yards,
             rapid,
@@ -632,23 +669,7 @@ impl Plan {
                     )
                 })
                 .transpose()?,
-            trueshot: if build.is_some_and(|b| b.trueshot) {
-                Some(Trueshot::new(
-                    haste,
-                    critical,
-                    build.is_some_and(|b| b.vision),
-                    extra,
-                    modifiers.auto_crit,
-                    modifiers.crit_bonus,
-                    if build.is_some_and(|b| b.calling) {
-                        value(260404, 1, Op::Flat)?
-                    } else {
-                        0.
-                    },
-                )?)
-            } else {
-                None
-            },
+            trueshot,
             batch: false,
             aimed,
             auto,
@@ -664,9 +685,21 @@ impl Plan {
         })
     }
 
+    fn bleed(&self, seed: u64, trial: u64) -> Option<finish::Bleed> {
+        if self.batch {
+            return None;
+        }
+        self.finish
+            .as_ref()?
+            .bleed
+            .map(|cfg| finish::Bleed::new(cfg, seed, trial))
+    }
     pub fn start(&self, source: Unit) -> Marks<'_> {
         Marks {
             plan: self,
+            bullseye: finish::Bullseye::default(),
+            bleed: self.bleed(0, 0),
+            deposits: None,
             source,
             focus: 100.,
             updated: 0,
@@ -711,6 +744,9 @@ impl Plan {
 }
 
 pub struct Marks<'a> {
+    bullseye: finish::Bullseye,
+    bleed: Option<finish::Bleed>,
+    deposits: Option<&'a [(Ms, f64)]>,
     next_auto: Option<Ms>,
     plan: &'a Plan,
     source: Unit,
@@ -780,6 +816,7 @@ impl<'a> Marks<'a> {
         self.quiver_proc.rng = Stream::new(seed ^ 473523, trial);
         self.surge_proc.rng = Stream::new(seed ^ 391559, trial);
         self.lock_proc.rng = Stream::new(seed ^ 194595, trial);
+        self.bleed = self.plan.bleed(seed, trial);
         self.lag = Some(Stream::new(seed, trial));
         self
     }
@@ -977,29 +1014,40 @@ impl Actor for Marks<'_> {
                     .unwrap_or(now);
             }
         }
+        self.settle(now, target, out)?;
         if let Some(ground) = &mut self.ground {
             if ground.consume(now)? {
                 let tick = self.snapshot(p.volley.as_ref().ok_or(Error::Unavailable)?.tick);
-                out.emit(Event {
-                    source: self.source,
-                    target,
-                    kind: Kind::Damage,
-                    spell: tick.spell,
-                    amount: tick.amount,
-                })?;
+                self.impact(
+                    now,
+                    w,
+                    Event {
+                        source: self.source,
+                        target,
+                        kind: Kind::Damage,
+                        spell: tick.spell,
+                        amount: tick.amount,
+                    },
+                    out,
+                )?;
             }
         }
         // Resolve an already due tick before refreshing the same target.
         if let Some(dot) = &mut self.dot {
             if let Some(weight) = dot.consume(now)? {
                 let tick = self.snapshot(p.explosive.as_ref().ok_or(Error::Unavailable)?.tick);
-                out.emit(Event {
-                    source: self.source,
-                    target,
-                    kind: Kind::Damage,
-                    spell: tick.spell,
-                    amount: tick.amount * weight,
-                })?;
+                self.impact(
+                    now,
+                    w,
+                    Event {
+                        source: self.source,
+                        target,
+                        kind: Kind::Damage,
+                        spell: tick.spell,
+                        amount: tick.amount * weight,
+                    },
+                    out,
+                )?;
             }
         }
         while let Some(hit) = self.pending.pop_due(now)? {
@@ -1008,7 +1056,7 @@ impl Actor for Marks<'_> {
                 continue;
             }
             if let Some(a) = &p.aimed {
-                match hit.spell & !batch::BOOSTED {
+                match finish::base(hit.spell) {
                     ARCANE | KILL if hit.rolls_mark => self.roll_mark(now, a)?,
                     AIMED => self.mark.impact(),
                     75 => {
@@ -1021,13 +1069,18 @@ impl Actor for Marks<'_> {
                     _ => {}
                 }
             }
-            out.emit(Event {
-                source: self.source,
-                target,
-                kind: Kind::Damage,
-                spell: hit.spell,
-                amount: hit.amount,
-            })?;
+            self.impact(
+                now,
+                w,
+                Event {
+                    source: self.source,
+                    target,
+                    kind: Kind::Damage,
+                    spell: hit.spell,
+                    amount: hit.amount,
+                },
+                out,
+            )?;
         }
         if self.next_auto == Some(now) {
             // SimC reschedules interrupted swings. The opening shot keeps
@@ -1090,7 +1143,11 @@ impl Actor for Marks<'_> {
         }
         // The precombat Aimed Shot is released before the first Trueshot.
         if self.ready == now && self.ts_ready.saturating_sub(now) <= 250 {
-            if let Some(t) = &p.trueshot {
+            if let Some(t) = p
+                .trueshot
+                .as_ref()
+                .filter(|t| self.use_trueshot(now, w.encounter_end - now, t))
+            {
                 if self.ts_ready > now {
                     self.ready = self.ts_ready;
                 } else {
@@ -1215,6 +1272,8 @@ impl Actor for Marks<'_> {
             self.next_auto,
             self.casting.map(|(t, _)| t),
             self.pending.next_event(),
+            self.bleed.as_ref().and_then(finish::Bleed::next_event),
+            self.deposits.and_then(|rows| rows.first().map(|x| x.0)),
             self.dot.as_ref().and_then(|d| d.next_tick()),
             self.ground.as_ref().and_then(PulseTrain::next_tick),
             self.channel.as_ref().and_then(PulseTrain::next_tick),
