@@ -80,6 +80,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demise", action="store_true")
     mode.add_argument("--berserk", action="store_true")
+    mode.add_argument("--effects", action="store_true")
     mode.add_argument("--plate", action="store_true")
     mode.add_argument("--mid1", action="store_true")
     mode.add_argument("--bleeds", action="store_true")
@@ -91,16 +92,23 @@ if __name__ == "__main__":
     parser.add_argument("simc", nargs="?")
     args = parser.parse_args()
     grid = EXECUTE_GRID if args.execute else CHARGE_GRID
-    if args.plate:
-        from plate_search import OUTPUT, sample
+    equipment = args.plate or args.effects
+    if equipment:
+        from plate_search import CONTROL, EQUIPPED, sample
 
-        data = json.loads(OUTPUT.read_text())
+        grid = EQUIPPED if args.effects else CONTROL
+        data = json.loads(grid.output.read_text())
+        if (
+            list(map(tuple, data["rows"])) != grid.rows
+            or data["seconds"] != grid.seconds
+        ):
+            raise ValueError("Unexpected grid")
         ids = sorted(
             set(data["hybrid"]["final"]["remaining"]).union(
                 data["full"]["final"]["remaining"]
             )
         )
-        path = Path("plate_ties.json")
+        path = Path("effect_ties.json" if args.effects else "plate_ties.json")
     elif args.mid1:
         grid = MID1_GRID
         ids = finalists(grid)
@@ -130,14 +138,14 @@ if __name__ == "__main__":
     else:
         ids = finalists(grid)
         path = Path("execute_ties.json" if grid.execute else "charge_ties.json")
-    seed = 11700000 if args.plate else 8140000 + grid.offset
+    seed = (11700000 if equipment else 8140000) + grid.offset
     if len(ids) < 2:
         raise SystemExit("No tie")
     if args.simc:
 
         def collect(i):
-            if args.plate:
-                return dict(id=i, **sample(args.simc, i, N, seed + i))
+            if equipment:
+                return dict(id=i, **sample(args.simc, i, N, seed + i, grid))
             return dict(id=i, **simulate(args.simc, i, N, seed + i, grid))
 
         start = perf_counter()
