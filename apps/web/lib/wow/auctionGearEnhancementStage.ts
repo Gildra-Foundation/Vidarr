@@ -191,7 +191,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           ? {hasOnUseEffect:false} : {}),
         socketColors:metadata.socketColors, build:info.build, revision:info.simcRevision, engine:input.engine };
       const resolved = resolveExactEnhancements(target,{level:input.level,faction:input.faction,professions:input.professions});
-      if (!resolved.verified) { reasons.add(resolved.reason); unsupported = true; break; }
+      if (resolved.verified !== true) { reasons.add(resolved.reason); unsupported = true; break; }
       const slot: EnhancementSlot = {slotType:option.candidate.slotType,variantKey:option.variantKey,metadataKey:hash(variant.resolution?.metadataVersion===3 ? [target,metadata,3] : [target,metadata]),owned:false,
         sockets:metadata.socketColors.flatMap((color,index)=>color ? [{key:String(index),type:String(color)}] : [])};
       slots.push(slot);
@@ -231,7 +231,7 @@ export async function evaluateAuctionEnhancementStage(input: {
         const id=Number(obj(obj(socket).item).id ?? 0);
         if(!id){gems.push(null);continue;}
         const found=lookupInstalled('gem',id);
-        if(!found.verified){reasons.add(found.reason);unsupported=true;break;}
+        if (found.verified !== true){reasons.add(found.reason);unsupported=true;break;}
         gems.push(normalizedEnhancement(found.enhancement));
       }
       if(unsupported)break;
@@ -247,7 +247,7 @@ export async function evaluateAuctionEnhancementStage(input: {
         enchant = {kind:'enchant', key:'retained:rune:'+installedId, simulationId:installedId, consumableItemId:0};
       } else if (permanent.length) {
         const found = lookupInstalled('enchant', installedId);
-        if (!found.verified) { reasons.add(found.reason); unsupported=true; break; }
+        if (found.verified !== true) { reasons.add(found.reason); unsupported=true; break; }
         enchant = normalizedEnhancement(found.enhancement);
       }
       const slot:EnhancementSlot={slotType,variantKey:`owned:${hash(item)}`,metadataKey:input.profileFingerprint,owned:true,
@@ -264,7 +264,7 @@ export async function evaluateAuctionEnhancementStage(input: {
           ...(Array.isArray(item.spells) && item.spells.length === 0 ? {hasOnUseEffect:false} : {}),
           build:info.build,revision:info.simcRevision,engine:input.engine};
         const resolved = resolveExactEnhancements(target,{level:input.level,faction:input.faction,professions:input.professions});
-        if (resolved.verified) {
+        if (resolved.verified === true) {
           // Leaving an originally bare glove unchanged has the same native effect
           // and costs zero. Every purchasable scroll costs strictly positive copper.
           const unenchanted = item.enchantments === undefined || Array.isArray(item.enchantments) && !item.enchantments.length;

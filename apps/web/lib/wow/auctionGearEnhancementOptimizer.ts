@@ -565,7 +565,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     if (!slot.variantKey || !slot.metadataKey || slot.sockets.length > 8 || new Set(slot.sockets.map(s=>s.key)).size !== slot.sockets.length ||
         (slot.installed && slot.installed.gems.length !== slot.sockets.length) || (!slot.owned && slot.installed)) throw new Error("invalid_enhancement_slot");
     const resolved = catalog.resolve(slot, character); resolutions.push(resolved);
-    if (!resolved.verified) { reasons.add(resolved.reason); continue; }
+    if (resolved.verified !== true) { reasons.add(resolved.reason); continue; }
     for (const gap of resolved.coverageGaps ?? []) reasons.add(gap);
     if (!resolved.enchantApplicable && slot.installed?.enchant) throw new Error("invalid_installed_enchant");
     const addAxis = (socket: number | null, options: readonly Enhancement[], installed: Enhancement | null) => {
@@ -930,7 +930,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       signal.throwIfAborted();
       if (input.shouldYield?.()) break;
       const candidate = prepareReceipt(indicesAt(at), new Set());
-      if (!candidate.valid) {
+      if (candidate.valid !== true) {
         at = domain.skipLowDigits(at,candidate.pruneAxis);
       } else {
         if (candidate.config.status === "priced") input.onPricedScreenWitness(candidate.config);
@@ -980,7 +980,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     };
     if (!exact && !Number.isSafeInteger(checkpoint.nextConfiguration + 1)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
     const prepared: ReturnType<typeof prepare> = cached?.receipt ?? prepareReceipt(indices,reasons);
-    if (!prepared.valid) {
+    if (prepared.valid !== true) {
       if (fromSeed) { advance(); continue; }
       const next = domain.skipLowDigits(position(),prepared.pruneAxis);
       if (!exact && next > BigInt(Number.MAX_SAFE_INTEGER)) { reasons.add("configuration_limit"); checkpoint.traversalSteps = 4096; break; }
@@ -1051,7 +1051,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
               const nextIndices = indicesAt(next);
               const candidate = prepareReceipt(nextIndices, pendingReasons);
               if (ahead && ahead.size < windowSize) ahead.set(next, {indices:nextIndices, receipt:candidate, reasons:pendingReasons});
-              if (!candidate.valid) {
+              if (candidate.valid !== true) {
                 next = domain.skipLowDigits(next,candidate.pruneAxis);
                 continue;
               }
