@@ -1,0 +1,12 @@
+{
+  "allowed": [240890, 240892, 240900],
+  "budgetCopper": 120000,
+  "market": {
+    "auctions": [
+      {"id": 1, "item": {"id": 240890}, "quantity": 1, "unit_price": 40000},
+      {"id": 2, "item": {"id": 240890}, "quantity": 1, "unit_price": 85000},
+      {"id": 3, "item": {"id": 240892}, "quantity": 1, "unit_price": 50000},
+      {"id": 4, "item": {"id": 240900}, "quantity": 2, "unit_price": 60000}
+    ]
+  }
+}
