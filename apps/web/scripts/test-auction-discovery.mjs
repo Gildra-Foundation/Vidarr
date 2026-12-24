@@ -130,6 +130,9 @@ const recipe = { ...record(61001), tooltip: { blocks: [{ type: "subclass", class
 const bag = { ...record(61002), tooltip: { blocks: [{ type: "item_registry", class_id: 1, subclass_id: 0 }] } };
 const quest = { ...record(61003), tooltip: { blocks: [{ type: "subclass", class_id: 12, subclass_id: 0 }] } };
 const classified = await start([recipe, bag, quest, record(61004)], [offer(61001), offer(61002), offer(61003), offer(61004), offer(61005)]);
+assert.equal(classified.result.coverage.balanced, true);
+assert.equal(classified.result.dataComplete, false);
+assert.equal(classified.result.searchLimited, true, "Missing catalog data must limit the published search");
 assert.equal(classified.result.coverage.catalogUnmatchedItemIds, 1, "Only an absent ID is catalog-unmatched; known recipes, bags and quest items are not gear");
 assert.equal(classified.result.coverage.itemsDetailed, 1, "Known nongear must not consume expensive detail/native work");
 assert.equal(batches.catalog, 1, "All summary classes must be read once instead of separate class queries");
