@@ -156,7 +156,7 @@ export function projectRatings(domain, source, targets) {
       market: compareStreams(domain, mixed, target),
     });
   }
-  return { tests, factors };
+  return { tests, factors, mixed };
 }
 
 export function transferRatings(domain, factors) {
