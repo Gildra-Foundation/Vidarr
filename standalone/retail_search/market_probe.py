@@ -60,9 +60,6 @@ def quote(request):
 
 
 def run(args):
-    start = perf_counter()
-    encounter = PRESETS[args.encounter]
-    input_data = json.loads(args.market.read_bytes())
     if args.profiles.name not in ("MID1", "MID2") or not args.profiles.is_dir():
         raise ValueError("Expected a pinned MID1 or MID2 directory")
     profiles = {
@@ -75,9 +72,18 @@ def run(args):
             raise ValueError("Expected MID2 and sibling MID1 directory")
         for p in fallback.glob("MID1_*.simc"):
             profiles.setdefault(p.stem.split("_", 1)[1].upper(), p)
+    return probe(args, profiles)
+
+
+def probe(args, profiles, *, donors=None):
+    start = perf_counter()
+    encounter = PRESETS[args.encounter]
+    input_data = json.loads(args.market.read_bytes())
     rows = {}
     jobs = []
     for spec, (_, name) in MANIFEST["specs"].items():
+        if donors is not None and name not in donors:
+            continue
         if name not in profiles:
             rows[spec] = dict(status="missing_profile")
             continue
@@ -92,7 +98,8 @@ def run(args):
     output = dict(
         build=MANIFEST["build"],
         revision=MANIFEST["revision"],
-        tier=args.profiles.name,
+        tier="starter" if donors is not None else args.profiles.name,
+        donors=donors,
         include_mid1=args.include_mid1,
         encounter=args.encounter,
         arguments=encounter.arguments(),
@@ -179,8 +186,7 @@ def run(args):
             max_child_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
         )
         args.output.write_text(json.dumps(output, allow_nan=False, indent=2) + "\n")
-    if any(row["status"] != "measured" for row in rows.values()):
-        raise SystemExit(1)
+    return output
 
 
 if __name__ == "__main__":
@@ -192,4 +198,6 @@ if __name__ == "__main__":
     parser.add_argument("--encounter", choices=PRESETS, default="single")
     parser.add_argument("--include-mid1", action="store_true")
     parser.add_argument("--separate-baseline", action="store_true")
-    run(parser.parse_args())
+    report = run(parser.parse_args())
+    if any(row["status"] != "measured" for row in report["results"].values()):
+        raise SystemExit(1)
