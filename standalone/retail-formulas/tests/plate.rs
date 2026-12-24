@@ -1,6 +1,6 @@
 use retail_combat::{Encounter, Event, Ms, Phase, Sink};
 use retail_formulas::fury::controlled::{
-    rage::{PlateEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
+    rage::{EquipmentEffects, PlateSlots, RagePlan, SlayerTalents, Weapon},
     ProbeRace,
 };
 
@@ -48,9 +48,7 @@ fn plate() {
             let plan = prepare(
                 &tree,
                 race,
-                false,
-                false,
-                false,
+                Setup::default(),
                 v[0] as usize,
                 v[1] == 1.,
                 v[2] as usize,
@@ -107,17 +105,29 @@ fn plate() {
     assert!(max <= 0.5 && gains / 6. <= 0.2);
 }
 
-fn prepare(
-    tree: &SlayerTalents,
-    race: ProbeRace,
+#[derive(Clone, Copy, Default)]
+struct Setup {
     jade: bool,
     glove: bool,
     lining: bool,
+    rings: Option<[u32; 2]>,
+}
+
+fn prepare(
+    tree: &SlayerTalents,
+    race: ProbeRace,
+    setup: Setup,
     pieces: usize,
     reverse: bool,
     extra: usize,
     expected: &[f64],
 ) -> RagePlan {
+    let Setup {
+        jade,
+        glove,
+        lining,
+        rings,
+    } = setup;
     let mut strength = 124. + 136.;
     let mut ratings = [81., 137., 184., 0.];
     let mut armor = 0.;
@@ -126,8 +136,9 @@ fn prepare(
     for (i, row) in include_str!("equipped_items.csv")
         .lines()
         .skip(if jade { 17 } else { 1 })
-        .take(8 + 2 * extra)
+        .take(12)
         .enumerate()
+        .filter(|(i, _)| *i < 8 + 2 * extra || (*i >= 10 && rings.is_some()))
     {
         let cols: Vec<_> = row.splitn(15, ',').collect();
         assert_eq!(cols[0], if jade { "MID2" } else { "MID1" });
@@ -164,28 +175,28 @@ fn prepare(
         weapons.reverse();
     }
     let (stats, ap) = race.stats(strength, ratings, dps).unwrap();
-    if lining {
-        let options = |level| PlateEffects {
-            voidclaw_level: glove.then_some(289),
-            arcanoweave_level: Some(level),
-        };
-        assert!(tree
-            .prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), options(284))
-            .is_err());
-        return tree
-            .prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), options(285))
-            .unwrap();
-    }
+    let effects = EquipmentEffects {
+        voidclaw_level: glove.then_some(289),
+        arcanoweave_level: lining.then_some(285),
+        ring_enchants: rings.unwrap_or_default().map(|id| (id != 0).then_some(id)),
+    };
+    let plan =
+        |settings| tree.prepare_with_effects(stats, ap, weapons, armor, PlateSlots(ids), settings);
     if glove {
-        assert!(tree
-            .prepare_with_voidclaw(stats, ap, weapons, armor, PlateSlots(ids), 288)
-            .is_err());
-        return tree
-            .prepare_with_voidclaw(stats, ap, weapons, armor, PlateSlots(ids), 289)
-            .unwrap();
+        assert!(plan(EquipmentEffects {
+            voidclaw_level: Some(288),
+            ..effects
+        })
+        .is_err());
     }
-    tree.prepare_with_plate(stats, ap, weapons, armor, PlateSlots(ids))
-        .unwrap()
+    if lining {
+        assert!(plan(EquipmentEffects {
+            arcanoweave_level: Some(284),
+            ..effects
+        })
+        .is_err());
+    }
+    plan(effects).unwrap()
 }
 
 #[derive(Default)]
@@ -222,9 +233,10 @@ fn jade() {
             let plan = prepare(
                 &tree,
                 race,
-                true,
-                false,
-                false,
+                Setup {
+                    jade: true,
+                    ..Setup::default()
+                },
                 v[0] as usize,
                 v[1] == 1.,
                 0,
@@ -313,9 +325,10 @@ fn voidclaw() {
         let plan = prepare(
             &tree,
             race,
-            false,
-            true,
-            false,
+            Setup {
+                glove: true,
+                ..Setup::default()
+            },
             4,
             v[0] == 1.,
             v[1] as usize,
@@ -389,7 +402,21 @@ fn lining() {
                 .find(|b| b[0] == 4. && b[1..3] == v[..2])
                 .unwrap()[11]
         };
-        let build = |lining| prepare(&tree, race, false, glove, lining, 4, main, extra, &v[3..7]);
+        let build = |lining| {
+            prepare(
+                &tree,
+                race,
+                Setup {
+                    glove,
+                    lining,
+                    ..Setup::default()
+                },
+                4,
+                main,
+                extra,
+                &v[3..7],
+            )
+        };
         let base = build(false);
         let plan = build(true);
         let fight = Encounter::new(vec![Phase {
@@ -435,4 +462,130 @@ fn lining() {
         gain / 8.
     );
     assert!(max <= 0.5 && gain / 8. <= 0.2 && components < 1.);
+}
+
+#[derive(Default)]
+struct RingLog {
+    total: f64,
+    parts: [f64; 7],
+}
+impl Sink for RingLog {
+    fn record(&mut self, _: Ms, e: Event) {
+        self.total += e.amount;
+        let part = match e.spell {
+            0 => 0,
+            184707 | 184709 | 201363 | 201364 => 1,
+            96103 | 85384 | 335098 | 335100 => 2,
+            113344 => 3,
+            280849 => 4,
+            163558 => 5,
+            253797 => 6,
+            _ => return,
+        };
+        self.parts[part] += e.amount;
+    }
+}
+
+#[test]
+fn rings() {
+    let rows =
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/rings.csv")).unwrap();
+    let rows: Vec<_> = rows
+        .lines()
+        .skip(1)
+        .map(|s| {
+            s.split(',')
+                .map(|x| x.parse::<f64>().unwrap())
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    assert_eq!(rows.len(), 8);
+    for (season, group) in rows.chunks_exact(4).enumerate() {
+        let jade = season == 1;
+        let profile = if jade {
+            include_str!("../../fury-poc/inputs/MID2.simc")
+        } else {
+            MID1
+        };
+        let race = ProbeRace::from_profile(profile).unwrap();
+        let text = profile
+            .lines()
+            .filter(|s| !s.starts_with("omnium_talents="))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let tree = SlayerTalents::from_profile(&text).unwrap();
+        let mut baseline = None;
+        let mut gain = 0.;
+        let mut max = 0_f64;
+        let mut parts = 0_f64;
+        for (v, keys) in group
+            .iter()
+            .zip([[0, 0], [7967, 0], [7967, 7966], [7967, 7967]])
+        {
+            assert_eq!(v[0], (season + 1) as f64);
+            assert_eq!(v[1..3], keys.map(f64::from));
+            let plan = prepare(
+                &tree,
+                race,
+                Setup {
+                    jade,
+                    glove: !jade,
+                    lining: !jade,
+                    rings: Some(keys),
+                },
+                4,
+                false,
+                usize::from(!jade),
+                &v[3..7],
+            );
+            let fight = Encounter::new(vec![Phase {
+                duration: (v[7] * 1000.) as u64,
+                enemies: vec![1],
+                moving: false,
+                in_melee: true,
+            }])
+            .unwrap();
+            let n = 10000;
+            let mut log = RingLog::default();
+            let mut wild = 0;
+            let mut tier = 0;
+            for i in 0..n {
+                let mut a = plan.start(7700780, i);
+                fight.run(&mut a, &mut log).unwrap();
+                wild += a.wild_ms;
+                tier += a.rotation.jade_ms;
+            }
+            let sec = n as f64 * v[7];
+            let dps = log.total / sec;
+            let err = 100. * (dps / v[9] - 1.);
+            assert!(err.is_finite());
+            max = max.max(err.abs());
+            let mut diffs = [0.; 7];
+            for (i, (&value, reference)) in log
+                .parts
+                .iter()
+                .zip(v[11..17].iter().chain([&v[19]]))
+                .enumerate()
+            {
+                if *reference == 0. {
+                    assert_eq!(value, 0.);
+                    continue;
+                }
+                let diff = 100. * (value / sec / reference - 1.);
+                assert!(diff.is_finite());
+                parts = parts.max(diff.abs());
+                diffs[i] = diff;
+            }
+            println!("MID{} {keys:?} dps {dps:.3} err {err:.5} components {diffs:.3?} wild {:.4} jade {:.4}",season+1,wild as f64/sec/10.-v[17],tier as f64/sec/10.-v[18]);
+            if let Some((model, sim, w, t)) = baseline {
+                assert_eq!((wild, tier), (w, t));
+                let delta: f64 = 100. * (dps / model - v[9] / sim);
+                gain += delta.abs();
+            } else {
+                baseline = Some((dps, v[9], wild, tier));
+            }
+        }
+        println!("max {max:.5} gain {:.5} parts {parts:.5}", gain / 3.);
+        assert!(max <= 0.5 && gain / 3. <= 0.2 && parts < 2.);
+    }
 }
