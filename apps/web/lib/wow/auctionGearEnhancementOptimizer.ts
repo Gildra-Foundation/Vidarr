@@ -1012,7 +1012,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
     if (!fullyEnhanced) reasons.add("bare_configuration");
     if (status === "price_unknown") reasons.add("price_unknown_or_insufficient_quantity");
     // Exact metadata authorizes positional zeros. Legacy mode retains its full-fill contract.
-    if (status === "priced" && (fullyEnhanced || exact || (preview && config.consumables.length > 0))) {
+    if (status === "priced" && (fullyEnhanced || exact || (preview && (config.consumables.length > 0 || (input.onMeasured && input.itemsCopper > 0))))) {
       let simulation = checkpoint.cache[config.key];
       if (!simulation) {
         const capacity = Math.min(windowSize, simulationLimit - simulations, input.remainingScreenComparisons?.() ?? Infinity);
@@ -1124,7 +1124,7 @@ export async function optimizeAuctionGearEnhancements(input: EnhancementOptimize
       bestValueConfirmed = value; bestDpsConfirmed = dps; confirmed = preferred;
       if (lower) (checkpoint.valuePrecision ??= {}).lower = lower;
       if (upper) (checkpoint.valuePrecision ??= {}).upper = upper;
-      if (exact) input.onMeasured?.(config, simulation);
+      if (exact || preview) input.onMeasured?.(config, simulation);
       finalists.splice(0,finalists.length,...next.finalists);
     }
     advance();

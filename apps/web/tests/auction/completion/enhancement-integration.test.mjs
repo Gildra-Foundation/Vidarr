@@ -725,3 +725,12 @@ test('exact completed equipment retains measured effects across restart and reop
   assert.equal((await finish()).recommendations[0].configuration.totalCopper,109);
   assert.equal(calls.length,first+1);
 });
+
+test('market preview measures the bare purchase when the item consumes the entire budget', async () => {
+  const measured=[];
+  const {input,calls}=fixture({slots:[newSlot('FINGER_1')],preview:true,budgetCopper:100,
+    onMeasured:(config,simulation)=>measured.push([config.totalCopper,simulation.dps])});
+  await optimizeAuctionGearEnhancements(input);
+  assert.deepEqual(measured,[[100,1200]]);
+  assert.deepEqual(calls[0].consumables,[]);
+});
