@@ -25,6 +25,7 @@ def load_cache():
     cache = json.loads(w.CACHE.read_text())
     if (
         cache["revision"] != w.REVISION
+        or cache["rest"]["neck"]["item"] != w.NECK
         or set(cache["rest"]) != set(w.SLOTS)
         or tuple(x["id"] for x in cache["bows"]) != w.BOWS
     ):
@@ -66,12 +67,18 @@ def tier_ids(cache, pieces):
     return ids
 
 
-def streams(pieces):
+def streams(pieces, neck=False, close=False):
+    if close and not neck:
+        raise ValueError("Close comparison requires the neck control")
+    if neck:
+        w.control_offset(pieces, neck)
+        return {k: v + (14000000 if close else 12000000) for k, v in SEEDS.items()}
     offset = {0: 0, 2: 6000000, 5: 8000000}[pieces]
     return {k: v + offset for k, v in SEEDS.items()}
 
 
-def rust(cache, keys, n, seed, *, sources=False, pieces=0):
+def rust(cache, keys, n, seed, *, sources=False, pieces=0, neck=False):
+    w.control_offset(pieces, neck)
     lines = []
     for k in keys:
         b = cache["bows"][k]
@@ -81,6 +88,7 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0):
                     str,
                     [
                         w.venom_sources(cache, b, pieces),
+                        int(neck),
                         b["weapon_sum"],
                         *w.totals(cache, b),
                         *tier_ids(cache, pieces),
@@ -122,17 +130,17 @@ def rust(cache, keys, n, seed, *, sources=False, pieces=0):
     return records
 
 
-def run(sim, cache, method, pieces):
-    seed = streams(pieces)[method]
+def run(sim, cache, method, pieces, neck=False, close=False):
+    seed = streams(pieces, neck, close)[method]
     model = (
-        (lambda keys: rust(cache, keys, TRIALS, seed - 1, pieces=pieces))
+        (lambda keys: rust(cache, keys, TRIALS, seed - 1, pieces=pieces, neck=neck))
         if method == "model"
         else None
     )
     return search(
-        range(len(w.BOWS)),
+        range(int(close), len(w.BOWS)),
         model,
-        lambda k, n, s: w.sample(sim, cache, k, n, s, pieces),
+        lambda k, n, s: w.sample(sim, cache, k, n, s, pieces, neck),
         seed=seed,
         budgets=BUDGETS,
         reference_n=3000,
@@ -140,13 +148,18 @@ def run(sim, cache, method, pieces):
     )
 
 
-def replay(data, cache, pieces=0):
+def replay(data, cache, pieces=0, neck=False, close=False):
     data = data.copy()
-    if data["cache"] != cache or data.get("pieces", 0) != pieces:
+    if (
+        data.get("neck", False) is not neck
+        or data.get("close", False) is not close
+        or data["cache"] != cache
+        or data.get("pieces", 0) != pieces
+    ):
         raise ValueError("Different equipment")
-    for method, seed in streams(pieces).items():
+    for method, seed in streams(pieces, neck, close).items():
         r = data[method]
-        if list(r["scores"]) != list(map(str, range(len(w.BOWS)))):
+        if list(r["scores"]) != list(map(str, range(int(close), len(w.BOWS)))):
             raise ValueError("Invalid candidate order")
         scores = {int(k): v for k, v in r["scores"].items()}
         if (
@@ -163,10 +176,14 @@ def replay(data, cache, pieces=0):
             raise ValueError("Invalid screen")
         if method == "reference":
             for k, row in scores.items():
-                if (row["id"], row["seed"], row["n"]) != (w.BOWS[k], seed + k, 3000):
+                if (row["id"], row["seed"], row["n"]) != (
+                    w.BOWS[k],
+                    seed + k - int(close),
+                    3000,
+                ):
                     raise ValueError("Wrong reference sample")
         elif list(scores.values()) != rust(
-            cache, list(scores), TRIALS, seed - 1, pieces=pieces
+            cache, list(scores), TRIALS, seed - 1, pieces=pieces, neck=neck
         ):
             raise ValueError("Model changed")
         data[method] = dict(r, scores=scores)
@@ -178,14 +195,18 @@ def replay(data, cache, pieces=0):
             r["screen_seconds"],
             r["total_seconds"],
         )
-    return measure(data["model"], data["reference"], 0)
+    return measure(data["model"], data["reference"], int(close))
 
 
-def compare(actual, reference, pieces=0):
+def compare(actual, reference, pieces=0, neck=False):
     errors = []
     gains = []
     for i, (a, b, ident) in enumerate(zip(actual, reference, w.BOWS, strict=True)):
-        if (b["id"], b["n"], b["seed"]) != (ident, w.N, w.SEED + w.STREAM[pieces] + i):
+        if (b["id"], b["n"], b["seed"]) != (
+            ident,
+            w.N,
+            w.SEED + w.control_offset(pieces, neck) + i,
+        ):
             raise ValueError("Wrong control")
         for row in (a, b):
             if (
@@ -222,27 +243,44 @@ if __name__ == "__main__":
     parser.add_argument("--sim")
     parser.add_argument("--sources", action="store_true")
     parser.add_argument("--pieces", type=int, choices=w.STREAM, default=0)
+    parser.add_argument("--neck", action="store_true")
+    parser.add_argument(
+        "--close", action="store_true", help="Exclude bow 268207 in both searches"
+    )
     args = parser.parse_args()
+    neck, close = args.neck, args.close
+    if close and (args.sources or not neck):
+        parser.error("--close is for hybrid searches with --neck")
     pieces = args.pieces
     cache = load_cache()
     ref = Path(f"tests/marks_mid2_tier{pieces}.json") if pieces else w.REFERENCE
     output = Path(f"tests/marks_mid2_search{pieces}.json") if pieces else OUTPUT
+    if neck:
+        ref = Path("tests/marks_mid2_neck.json")
+        output = Path(
+            "tests/marks_mid2_close_search.json"
+            if close
+            else "tests/marks_mid2_neck_search.json"
+        )
     if args.sources:
         scores = rust(
             cache,
             range(len(w.BOWS)),
             w.N,
-            316000000 + w.STREAM[pieces],
+            316000000 + w.control_offset(pieces, neck),
             sources=True,
             pieces=pieces,
+            neck=neck,
         )
-        print(compare(scores, json.loads(ref.read_text()), pieces))
+        print(compare(scores, json.loads(ref.read_text()), pieces, neck))
         print("DPS", [round(x["dps"], 3) for x in scores])
         print("Venomcursed", scores[0]["grants"], scores[0]["uptime"])
     else:
         if args.sim:
             data = dict(cache=cache, pieces=pieces)
+            if neck:
+                data.update(neck=neck, close=close)
             for method in SEEDS:
-                data[method] = run(args.sim, cache, method, pieces)
+                data[method] = run(args.sim, cache, method, pieces, neck, close)
             output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
-        print(replay(json.loads(output.read_text()), cache, pieces))
+        print(replay(json.loads(output.read_text()), cache, pieces, neck, close))

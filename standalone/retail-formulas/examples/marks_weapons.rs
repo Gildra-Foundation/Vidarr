@@ -5,6 +5,7 @@ use damage::Sources;
 use retail_combat::{Encounter, Phase};
 use retail_formulas::{
     marks::{batch, Plan, Race, Sentinel},
+    mid2::VenomSources,
     ratings::Ratings,
 };
 use std::io::{self, BufRead};
@@ -47,15 +48,24 @@ fn main() -> Result<(), String> {
             .map(str::parse)
             .collect::<Result<_, _>>()
             .map_err(|_| "invalid number")?;
-        let [sources, weapon, agi, c, h, m, v, ref items @ ..] = row[..] else {
+        let [sources, necklace, weapon, agi, c, h, m, v, ref items @ ..] = row[..] else {
             return Err("invalid equipment".into());
         };
         let ratings = Ratings::secondary([c, h, m, v].map(f64::from));
-        let plan = match sources {
-            0 => Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf),
-            1 | 2 => {
-                Plan::venomcursed_344(agi, weapon, ratings, 40., build, Race::Dwarf, sources as u8)
-            }
+        let plan = match (sources, necklace) {
+            (0, 0) => Plan::sentinel_bow_for(agi, weapon, ratings, 40., build, Race::Dwarf),
+            (0..=2, 0..=1) => Plan::venomcursed_344(
+                agi,
+                weapon,
+                ratings,
+                40.,
+                build,
+                Race::Dwarf,
+                VenomSources {
+                    armor_and_weapon: sources as u8,
+                    necklace: necklace == 1,
+                },
+            ),
             _ => return Err("unsupported effect count".into()),
         };
         plans.push(
