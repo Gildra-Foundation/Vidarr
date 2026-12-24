@@ -57,6 +57,7 @@ fn base_amounts() {
     check(first(2061), Op::Heal, 13640.);
     check(first(17), Op::Absorb, 9276.);
     check(first(146739), Op::DamageTick, 760.21);
+    check(first(385042), Op::DamageTick, 405.);
     assert_eq!(first(146739).effect.period, 2.);
     check(first(76856), Op::Mastery, 0.28);
     assert_eq!(

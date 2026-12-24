@@ -52,6 +52,7 @@ def classify(s, e):
         return "WeaponFraction"
     amount = {2: "Damage", 10: "Heal"}.get(kind) or {
         3: "DamageTick",
+        53: "DamageTick",  # periodic leech, damage component only
         8: "HealTick",
         69: "Absorb",
     }.get(aura)
