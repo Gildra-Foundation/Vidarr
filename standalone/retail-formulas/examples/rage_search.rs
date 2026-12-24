@@ -49,6 +49,26 @@ fn prepare(
         entries,
     )
 }
+fn parse_entry(arg: &str) -> Result<(u32, u8), String> {
+    let (key, rank) = arg.split_once(':').unwrap_or((arg, "1"));
+    let id = key
+        .parse()
+        .map_err(|_| format!("Invalid talent entry {arg}"))?;
+    let rank = rank.parse().map_err(|_| format!("Invalid rank {arg}"))?;
+    retail_formulas::select(72, &[(id, rank)])
+        .map_err(|e| format!("Invalid Fury talent {arg}: {e:?}"))?;
+    Ok((id, rank))
+}
+
+#[test]
+fn ranked_entries_are_validated() {
+    assert_eq!(parse_entry("112296").unwrap(), (112296, 1));
+    assert_eq!(parse_entry("112296:2").unwrap(), (112296, 2));
+    for invalid in ["112296:0", "112296:3", "112296:2:1", "junk", "137004:2"] {
+        assert!(parse_entry(invalid).is_err());
+    }
+}
+
 fn main() {
     let mut args = std::env::args().skip(1);
     let workers = args.next().unwrap().parse().unwrap();
@@ -63,7 +83,11 @@ fn main() {
     };
     assert!((1..=3600).contains(&seconds));
     let execute = args.next_if(|arg| arg == "--execute").is_some();
-    let entries: Vec<_> = args.map(|id| (id.parse().unwrap(), 1u8)).collect();
+    let entries: Vec<_> = args
+        .map(|arg| parse_entry(&arg))
+        .collect::<Result<_, _>>()
+        .unwrap();
+    retail_formulas::select(72, &entries).expect("Incompatible talent entries");
     let fight = Encounter::new(vec![Phase {
         duration: seconds * 1000,
         enemies: vec![1],

@@ -42,6 +42,32 @@ class Grid:
     execute: bool = False
     native: bool = False
     seconds: int = 210
+    # Extra specialization nodes on top of native controls, including rank.
+    ranked_spec: tuple = ()
+
+    def __post_init__(self):
+        if not self.ranked_spec:
+            return
+        if not self.native or self.entries not in (
+            NATIVE_GRID.entries,
+            FRENZY_GRID.entries,
+            BLEED_GRID.entries,
+        ):
+            raise ValueError("Ranked extensions require a known native control")
+        seen = set(self.entries)
+        for key, rank in self.ranked_spec:
+            if (
+                type(key) is not int
+                or type(rank) is not int
+                or key in seen
+                or key <= 0
+                or rank <= 0
+            ):
+                raise ValueError("Invalid ranked extension")
+            seen.add(key)
+
+    def ranked_args(self):
+        return [f"{key}:{rank}" for key, rank in self.ranked_spec]
 
 
 BASE_GRID = Grid("rage_search.json", tuple(ROWS), SEED, 0)
@@ -188,6 +214,7 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
             else ["--execute"] if grid.execute else []
         ),
         *map(str, grid.entries),
+        *grid.ranked_args(),
     ]
     result = subprocess.check_output(
         command, input="".join(map(encode, ids)), text=True
@@ -204,10 +231,19 @@ def predict(ids, workers=WORKERS, grid=BASE_GRID, trials=TRIALS):
 def simulate(sim, i, n, seed, grid=BASE_GRID):
     main, *ratings = grid.rows[i]
     args = [f"gear_{key}_rating={v}" for key, v in zip(NAMES, ratings, strict=True)]
-    if grid is BLEED_GRID:
-        args.extend(bleed_options(7))
-    elif grid.native:
-        args.extend(frenzy_options(3) if grid is FRENZY_GRID else native_talents(7))
+    bleed = grid.entries == BLEED_GRID.entries
+    frenzy = grid.entries == FRENZY_GRID.entries
+    if grid.native:
+        if bleed:
+            tree = bleed_options(7)
+        elif frenzy:
+            tree = frenzy_options(3)
+        elif grid.entries == NATIVE_GRID.entries:
+            tree = native_talents(7)
+        else:
+            raise ValueError("Unknown native talent control")
+        suffix = "".join("/" + arg for arg in grid.ranked_args())
+        args.extend(s + suffix if s.startswith("spec_talents=") else s for s in tree)
     elif grid is DEMISE_GRID:
         args.extend(demise_actions(15))
     elif grid is STORM_GRID:
@@ -244,9 +280,9 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
         for j, slot in ((main, "main_hand"), (1 - main, "off_hand"))
     ):
         raise ValueError("Mismatched SimC inputs")
-    if grid in (FRENZY_GRID, BLEED_GRID):
+    if frenzy or bleed:
         active = {b["name"] for b in p["buffs"] if b["uptime"] > 0}
-        if grid is BLEED_GRID and "bloodborne" not in active:
+        if bleed and "bloodborne" not in active:
             raise ValueError("Missing Bloodborne")
         if (
             not {"frenzy", "enrage", "violent_euphoria"} <= active
@@ -263,10 +299,7 @@ def simulate(sim, i, n, seed, grid=BASE_GRID):
             for s in sources(p["stats"])
             if s.get("num_executes", {}).get("mean", 0) > 0
         }
-        if (
-            grid is BLEED_GRID
-            and not {"deep_wounds", "gushing_wound", "bloodbath_dot"} <= used
-        ):
+        if bleed and not {"deep_wounds", "gushing_wound", "bloodbath_dot"} <= used:
             raise ValueError("Missing bleed actions")
         if (
             grid.native
@@ -295,6 +328,8 @@ def benchmark(sim, grid=BASE_GRID):
         return simulate(sim, i, n, seed, grid)
 
     data = dict(rows=grid.rows, entries=grid.entries, execute=grid.execute)
+    if grid.ranked_spec:
+        data.update(ranked_spec=grid.ranked_args())
     if grid.native:
         data.update(native=True, seconds=grid.seconds)
     for mode, score, base, budgets in [

@@ -18,6 +18,8 @@ def report(data, grid=BASE_GRID):
         raise ValueError("Unexpected encounter or APL")
     if data.get("execute", False) != grid.execute:
         raise ValueError("Unexpected policy")
+    if data.get("ranked_spec", []) != grid.ranked_args():
+        raise ValueError("Unexpected talent ranks")
     if tuple(data.get("entries", ())) != grid.entries:
         raise ValueError("Unexpected talents")
     if data["rows"] != list(map(list, grid.rows)):
