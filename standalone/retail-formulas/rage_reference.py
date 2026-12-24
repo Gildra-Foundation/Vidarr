@@ -39,6 +39,7 @@ def reference(
     unhinged=False,
     resources=False,
     euphoria=False,
+    export_talents=False,
 ):
     seconds, rating = case
     seed = 793000 + seconds + rating + seed_offset
@@ -111,6 +112,8 @@ def reference(
         dot=damage("bloodbath_dot"),
     )
 
+    if export_talents:
+        result.update(talents=p["talents"])
     if extra:
         result.update(
             raging=by_name["raging_blow"]["num_executes"]["mean"],
