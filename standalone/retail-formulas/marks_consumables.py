@@ -17,9 +17,10 @@ WIDTH = len(w.BOWS)
 CASES = [(0, stage) for stage in range(1, 4)] + [(k, 4) for k in range(WIDTH)]
 
 
-def native(sim, bow, n, seed, stage):
+def native(sim, bow, n, seed, stage, pair):
     if stage not in range(6):
         raise ValueError("Invalid stage")
+    armor = m.gear_for(pair)
     weapon = bow["item"] + ",enchant_id=8041"
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "report.json"
@@ -28,6 +29,11 @@ def native(sim, bow, n, seed, stage):
                 sim,
                 str(PROFILE),
                 "main_hand=" + weapon,
+                *[
+                    k + "=" + armor[k]
+                    for k in ("finger1", "finger2")
+                    if armor[k] != OPTIONS[k]
+                ],
                 *[k + "=disabled" for k in KEYS[stage:]],
                 "max_time=120",
                 "distance=40",
@@ -61,19 +67,21 @@ def native(sim, bow, n, seed, stage):
     return actor
 
 
-def sample(sim, cache, k, n, seed, stage=4):
+def sample(sim, cache, k, n, seed, stage=4, pair=m.RINGS[0]):
     bow = cache["bows"][k]
-    actor = native(sim, bow, n, seed, stage)
+    actor = native(sim, bow, n, seed, stage, pair)
     gear = actor["gear"]
     actual = w.weapon(gear["main_hand"], 8041)
     if stage:
         actual["stats"] = [
             x - y for x, y in zip(actual["stats"], bonuses(load(), 1), strict=True)
         ]
-    expected = {**cache["rest"], **h.slots(2)}
-    if actual != bow or {
-        k: v["encoded_item"] for k, v in gear.items() if k != "main_hand"
-    } != {k: v["item"] for k, v in expected.items()}:
+    expected = {**m.gear_for(pair), **{k: v["item"] for k, v in h.slots(2).items()}}
+    if (
+        actual != bow
+        or {k: v["encoded_item"] for k, v in gear.items() if k != "main_hand"}
+        != expected
+    ):
         raise ValueError("Unexpected stock items or oil")
     row = m.summarize(actor, cache, bow, n, seed, 8041, h.slots(2), w.NAMES + h.EXTRA)
     b = actor["collected_data"]["buffed_stats"]

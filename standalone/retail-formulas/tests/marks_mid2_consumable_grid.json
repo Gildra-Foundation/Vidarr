@@ -1,0 +1,3491 @@
+{
+  "grid": [
+    [
+      0,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      1,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      2,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      3,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      4,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      5,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      6,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      7,
+      [
+        7967,
+        7967
+      ]
+    ],
+    [
+      0,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      1,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      2,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      3,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      4,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      5,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      6,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      7,
+      [
+        7967,
+        7966
+      ]
+    ],
+    [
+      0,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      2,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      3,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      4,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      5,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      6,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      7,
+      [
+        7967,
+        0
+      ]
+    ],
+    [
+      0,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      1,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      2,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      3,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      4,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      5,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      6,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      7,
+      [
+        7966,
+        7966
+      ]
+    ],
+    [
+      0,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      2,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      3,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      4,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      5,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      6,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      7,
+      [
+        7966,
+        0
+      ]
+    ],
+    [
+      0,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      2,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      3,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      4,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      5,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      6,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      7,
+      [
+        0,
+        0
+      ]
+    ]
+  ],
+  "cache": {
+    "revision": "18428cd",
+    "rest": {
+      "head": {
+        "item": "skulking_vipers_weeping_fangs,id=271492,bonus_id=1808/13662,ilevel=334,gem_id=240967,enchant_id=7961,redirected_base_stats=268230",
+        "stats": [
+          212,
+          136,
+          0,
+          64,
+          0
+        ]
+      },
+      "neck": {
+        "item": "aqirbane_reliquary,id=268265,bonus_id=13668/13708,ilevel=344,gem_id=240914/240898",
+        "stats": [
+          0,
+          121,
+          107,
+          123,
+          123
+        ]
+      },
+      "shoulders": {
+        "item": "jaws_of_the_skulking_viper,id=271490,bonus_id=13662,ilevel=344,redirected_base_stats=268231",
+        "stats": [
+          155,
+          48,
+          0,
+          109,
+          0
+        ]
+      },
+      "chest": {
+        "item": "skulking_vipers_scuteplate,id=271495,bonus_id=13662/13708,ilevel=344,enchant_id=7987,redirected_base_stats=271876",
+        "stats": [
+          257,
+          0,
+          0,
+          209,
+          0
+        ]
+      },
+      "waist": {
+        "item": "farstriders_trophy_belt,id=244581,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,gem_id=240908,crafted_stats=32/49",
+        "stats": [
+          138,
+          90,
+          0,
+          81,
+          0
+        ]
+      },
+      "legs": {
+        "item": "skulking_vipers_coiled_legwraps,id=271491,bonus_id=13662,ilevel=344,enchant_id=8159,redirected_base_stats=268237",
+        "stats": [
+          248,
+          0,
+          144,
+          65,
+          0
+        ]
+      },
+      "feet": {
+        "item": "ferocious_scaleboots,id=268233,ilevel=334",
+        "stats": [
+          141,
+          0,
+          47,
+          104,
+          0
+        ]
+      },
+      "wrists": {
+        "item": "farstriders_plated_bracers,id=244584,bonus_id=1808/8960/12214/12384/13751/13836/9627,ilevel=331,gem_id=240890,crafted_stats=32/49",
+        "stats": [
+          103,
+          63,
+          16,
+          56,
+          0
+        ]
+      },
+      "hands": {
+        "item": "skulking_vipers_hidepiercers,id=271493,bonus_id=13662,ilevel=334,redirected_base_stats=193752",
+        "stats": [
+          141,
+          62,
+          0,
+          88,
+          0
+        ]
+      },
+      "finger1": {
+        "item": "signet_of_snarling_servitude,id=251136,bonus_id=13668,ilevel=334,gem_id=240908,enchant_id=7967",
+        "stats": [
+          0,
+          265,
+          0,
+          163,
+          0
+        ]
+      },
+      "finger2": {
+        "item": "vile_alchemists_band,id=268249,bonus_id=13668,ilevel=334,gem_id=240908,enchant_id=7967",
+        "stats": [
+          0,
+          89,
+          0,
+          339,
+          0
+        ]
+      },
+      "back": {
+        "item": "silken_voodoo_drape,id=268253,ilevel=344",
+        "stats": [
+          116,
+          0,
+          35,
+          83,
+          0
+        ]
+      }
+    },
+    "bows": [
+      {
+        "item": "caustic_repose_greatbow,id=268207,bonus_id=13708,ilevel=344",
+        "id": 268207,
+        "stats": [
+          207,
+          209,
+          0,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 1307906
+      },
+      {
+        "item": "rangercaptains_lethal_recurve,id=249288,ilevel=344",
+        "id": 249288,
+        "stats": [
+          207,
+          148,
+          61,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "venomous_warmongers_bow,id=270396,ilevel=344",
+        "id": 270396,
+        "stats": [
+          207,
+          0,
+          100,
+          0,
+          109
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "venomous_gladiators_bow,id=270838,ilevel=344",
+        "id": 270838,
+        "stats": [
+          207,
+          0,
+          73,
+          0,
+          136
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "recurve_wispshooter,id=272278,ilevel=344",
+        "id": 272278,
+        "stats": [
+          207,
+          86,
+          123,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "voidtouched_greatbow,id=263924,ilevel=344",
+        "id": 263924,
+        "stats": [
+          207,
+          147,
+          62,
+          0,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "thorneedle,id=259462,ilevel=344",
+        "id": 259462,
+        "stats": [
+          207,
+          127,
+          0,
+          82,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      },
+      {
+        "item": "forest_sentinels_savage_longbow,id=250450,ilevel=344",
+        "id": 250450,
+        "stats": [
+          207,
+          0,
+          105,
+          104,
+          0
+        ],
+        "weapon_sum": 934,
+        "driver": 0
+      }
+    ]
+  },
+  "effects": {
+    "main_hand:thalassian_phoenix_oil_2": [
+      0,
+      16,
+      16,
+      0,
+      0
+    ],
+    "flask_of_the_shattered_sun_2": [
+      0,
+      165,
+      0,
+      0,
+      0
+    ],
+    "silvermoon_parade": [
+      50,
+      0,
+      0,
+      0,
+      0
+    ],
+    "void_touched": [
+      25,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "reference": {
+    "method": "reference",
+    "scores": {
+      "0": {
+        "id": 268207,
+        "seed": 363000000,
+        "n": 3000,
+        "dps": 186338.3940926015,
+        "se": 189.9427274220195,
+        "sources": {
+          "auto_shot": 10636.675035264063,
+          "arcane_shot": 22205.662124195565,
+          "steady_shot": 6003.454802296276,
+          "aimed_shot": 32831.18890397649,
+          "rapid_fire": 28486.603866448353,
+          "explosive_shot": 24787.88915533326,
+          "kill_shot": 8763.589855725804,
+          "volley": 7184.071076500777,
+          "master_marksman": 11872.534552791638,
+          "lunar_storm": 8259.397980635842,
+          "sanctified_armaments": 6838.529909969446,
+          "moonlight_chakram_damage": 7030.216428358156,
+          "rune_of_unleashed_fire": 880.2657104166578,
+          "rune_of_unleashed_fire_lingering": 265.8160474594011,
+          "guillotine": 7682.333088955564,
+          "devour_morsel": 2610.1655542741773
+        },
+        "uptime": 36.682160000000025,
+        "grants": 4.3646666666666665,
+        "devour_morsel_count": 15.173333333333334,
+        "guillotine_count": 7.118666666666667,
+        "devoured_strength_uptime": 32.79395166666665,
+        "voracious_heart_of_ulatek_uptime": 33.14553749999947,
+        "enchant": 8041,
+        "mastery_grants": 6.607,
+        "mastery_uptime": 55.59337611111101,
+        "lining_uptime": 48.63156111111112,
+        "lining_grants": 4.304666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1470.0,
+          365.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "1": {
+        "id": 249288,
+        "seed": 363000001,
+        "n": 3000,
+        "dps": 182665.42891082197,
+        "se": 182.09696682861147,
+        "sources": {
+          "auto_shot": 10542.799785065916,
+          "arcane_shot": 21852.8432817609,
+          "steady_shot": 5956.24080573199,
+          "aimed_shot": 32499.969115427837,
+          "rapid_fire": 27881.01411969878,
+          "explosive_shot": 24081.772095036376,
+          "kill_shot": 8558.779944844102,
+          "volley": 6984.187173657928,
+          "master_marksman": 11373.236921280588,
+          "lunar_storm": 8096.619612671546,
+          "sanctified_armaments": 6706.3642084277835,
+          "moonlight_chakram_damage": 6837.432901198622,
+          "rune_of_unleashed_fire": 872.5245901388785,
+          "rune_of_unleashed_fire_lingering": 265.47991993825923,
+          "guillotine": 7591.822787001644,
+          "devour_morsel": 2564.3416489408787
+        },
+        "uptime": 36.86015000000003,
+        "grants": 4.376666666666667,
+        "devour_morsel_count": 15.338,
+        "guillotine_count": 7.265666666666666,
+        "devoured_strength_uptime": 32.76304055555574,
+        "voracious_heart_of_ulatek_uptime": 33.15671638888835,
+        "enchant": 8041,
+        "mastery_grants": 6.513999999999999,
+        "mastery_uptime": 54.94406138888886,
+        "lining_uptime": 48.6089311111112,
+        "lining_grants": 4.321,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1406.0,
+          426.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "2": {
+        "id": 270396,
+        "seed": 363000002,
+        "n": 3000,
+        "dps": 180647.64908448185,
+        "se": 180.71953566224371,
+        "sources": {
+          "auto_shot": 10576.286507424244,
+          "arcane_shot": 21642.39767991974,
+          "steady_shot": 5970.785818913903,
+          "aimed_shot": 32161.707420431838,
+          "rapid_fire": 27529.95773647934,
+          "explosive_shot": 23798.21863178031,
+          "kill_shot": 8531.265080164634,
+          "volley": 6865.416197913129,
+          "master_marksman": 10943.371425697218,
+          "lunar_storm": 8018.253960746872,
+          "sanctified_armaments": 6614.977207113898,
+          "moonlight_chakram_damage": 6673.75553457479,
+          "rune_of_unleashed_fire": 895.1803544444439,
+          "rune_of_unleashed_fire_lingering": 270.54852524539257,
+          "guillotine": 7586.784358834216,
+          "devour_morsel": 2568.7426447979374
+        },
+        "uptime": 36.44375305555551,
+        "grants": 4.336333333333333,
+        "devour_morsel_count": 15.522333333333334,
+        "guillotine_count": 7.342666666666666,
+        "devoured_strength_uptime": 32.79648416666662,
+        "voracious_heart_of_ulatek_uptime": 33.15359527777716,
+        "enchant": 8041,
+        "mastery_grants": 6.652666666666667,
+        "mastery_uptime": 55.75466916666669,
+        "lining_uptime": 49.259033888888794,
+        "lining_grants": 4.34,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          465.0,
+          1484.0,
+          232.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "3": {
+        "id": 270838,
+        "seed": 363000003,
+        "n": 3000,
+        "dps": 180863.5333614272,
+        "se": 181.24805028394607,
+        "sources": {
+          "auto_shot": 10557.642808113418,
+          "arcane_shot": 21649.602742861854,
+          "steady_shot": 5950.110543902424,
+          "aimed_shot": 32228.940496235267,
+          "rapid_fire": 27556.86167598092,
+          "explosive_shot": 23859.34285807955,
+          "kill_shot": 8523.259659226755,
+          "volley": 6897.636778655356,
+          "master_marksman": 10968.48860886669,
+          "lunar_storm": 8021.7917177404925,
+          "sanctified_armaments": 6624.058084722221,
+          "moonlight_chakram_damage": 6762.058111659639,
+          "rune_of_unleashed_fire": 905.5640681481497,
+          "rune_of_unleashed_fire_lingering": 272.471636993922,
+          "guillotine": 7546.071339503801,
+          "devour_morsel": 2539.6322307364044
+        },
+        "uptime": 36.27255888888885,
+        "grants": 4.295333333333334,
+        "devour_morsel_count": 15.308333333333334,
+        "guillotine_count": 7.274666666666667,
+        "devoured_strength_uptime": 32.761047777777534,
+        "voracious_heart_of_ulatek_uptime": 33.15807416666617,
+        "enchant": 8041,
+        "mastery_grants": 6.605,
+        "mastery_uptime": 55.343088333333235,
+        "lining_uptime": 48.99143694444451,
+        "lining_grants": 4.324666666666666,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          438.0,
+          1484.0,
+          259.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "4": {
+        "id": 272278,
+        "seed": 363000004,
+        "n": 3000,
+        "dps": 181522.83966894913,
+        "se": 181.74725717836566,
+        "sources": {
+          "auto_shot": 10578.488161343683,
+          "arcane_shot": 21868.68232015121,
+          "steady_shot": 6039.444345207031,
+          "aimed_shot": 32509.457483596845,
+          "rapid_fire": 27558.320945502288,
+          "explosive_shot": 23753.95117425186,
+          "kill_shot": 8483.967620625808,
+          "volley": 6856.4920407375275,
+          "master_marksman": 11172.567771975007,
+          "lunar_storm": 8090.035248875098,
+          "sanctified_armaments": 6628.7328844194435,
+          "moonlight_chakram_damage": 6678.6519546706295,
+          "rune_of_unleashed_fire": 882.7526719444337,
+          "rune_of_unleashed_fire_lingering": 265.55134240263453,
+          "guillotine": 7592.041822212748,
+          "devour_morsel": 2563.701881032731
+        },
+        "uptime": 36.3004052777777,
+        "grants": 4.298666666666667,
+        "devour_morsel_count": 15.563333333333333,
+        "guillotine_count": 7.324,
+        "devoured_strength_uptime": 32.782106388888785,
+        "voracious_heart_of_ulatek_uptime": 33.15498916666606,
+        "enchant": 8041,
+        "mastery_grants": 6.623,
+        "mastery_uptime": 55.588490833333374,
+        "lining_uptime": 48.81617805555557,
+        "lining_grants": 4.337666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1342.0,
+          488.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "5": {
+        "id": 263924,
+        "seed": 363000005,
+        "n": 3000,
+        "dps": 182390.0671683911,
+        "se": 184.8610001782072,
+        "sources": {
+          "auto_shot": 10553.388634084858,
+          "arcane_shot": 21848.72546942433,
+          "steady_shot": 5988.537379546468,
+          "aimed_shot": 32515.6531311394,
+          "rapid_fire": 27810.374568471427,
+          "explosive_shot": 24076.164997518783,
+          "kill_shot": 8540.576613013187,
+          "volley": 6965.954762667716,
+          "master_marksman": 11356.902696580539,
+          "lunar_storm": 8073.305841254265,
+          "sanctified_armaments": 6681.32523923336,
+          "moonlight_chakram_damage": 6809.422240197057,
+          "rune_of_unleashed_fire": 874.5078187499882,
+          "rune_of_unleashed_fire_lingering": 265.15271962938084,
+          "guillotine": 7465.463360677678,
+          "devour_morsel": 2564.6116962026813
+        },
+        "uptime": 36.91147277777776,
+        "grants": 4.397,
+        "devour_morsel_count": 15.353666666666667,
+        "guillotine_count": 7.167333333333334,
+        "devoured_strength_uptime": 32.769107500000025,
+        "voracious_heart_of_ulatek_uptime": 33.16027416666607,
+        "enchant": 8041,
+        "mastery_grants": 6.558333333333334,
+        "mastery_uptime": 55.2237619444447,
+        "lining_uptime": 49.44491944444439,
+        "lining_grants": 4.402333333333333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1405.0,
+          427.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "6": {
+        "id": 259462,
+        "seed": 363000006,
+        "n": 3000,
+        "dps": 182184.602372262,
+        "se": 181.70908135926888,
+        "sources": {
+          "auto_shot": 10408.107678259272,
+          "arcane_shot": 21745.595173998656,
+          "steady_shot": 5949.780097327796,
+          "aimed_shot": 32297.001875614355,
+          "rapid_fire": 27895.107124545528,
+          "explosive_shot": 24370.201504763736,
+          "kill_shot": 8528.879247094234,
+          "volley": 7020.579915695887,
+          "master_marksman": 11318.046753602766,
+          "lunar_storm": 7958.773110985385,
+          "sanctified_armaments": 6701.898080524993,
+          "moonlight_chakram_damage": 6855.420388227906,
+          "rune_of_unleashed_fire": 875.3146623610999,
+          "rune_of_unleashed_fire_lingering": 265.3124964458035,
+          "guillotine": 7453.664839295447,
+          "devour_morsel": 2540.919423518684
+        },
+        "uptime": 35.77001499999996,
+        "grants": 4.2443333333333335,
+        "devour_morsel_count": 15.266666666666667,
+        "guillotine_count": 7.144333333333333,
+        "devoured_strength_uptime": 32.7728975,
+        "voracious_heart_of_ulatek_uptime": 33.144337499999445,
+        "enchant": 8041,
+        "mastery_grants": 6.587666666666666,
+        "mastery_uptime": 55.4171102777777,
+        "lining_uptime": 48.51676888888883,
+        "lining_grants": 4.302,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1384.0,
+          365.0,
+          1566.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "7": {
+        "id": 250450,
+        "seed": 363000007,
+        "n": 3000,
+        "dps": 180076.6633556272,
+        "se": 186.814470008193,
+        "sources": {
+          "auto_shot": 10369.596057463603,
+          "arcane_shot": 21704.093027575756,
+          "steady_shot": 5953.778897566822,
+          "aimed_shot": 32382.804514590905,
+          "rapid_fire": 27443.397964080814,
+          "explosive_shot": 23667.421319164332,
+          "kill_shot": 8479.82790031829,
+          "volley": 6874.864592047194,
+          "master_marksman": 10951.15261108333,
+          "lunar_storm": 7887.949697323727,
+          "sanctified_armaments": 6603.964113230534,
+          "moonlight_chakram_damage": 6685.741548393733,
+          "rune_of_unleashed_fire": 877.772352361103,
+          "rune_of_unleashed_fire_lingering": 265.3720292001156,
+          "guillotine": 7416.550590293802,
+          "devour_morsel": 2512.376140933267
+        },
+        "uptime": 36.54702888888877,
+        "grants": 4.3580000000000005,
+        "devour_morsel_count": 15.477,
+        "guillotine_count": 7.304333333333333,
+        "devoured_strength_uptime": 32.7737649999999,
+        "voracious_heart_of_ulatek_uptime": 33.143238055554995,
+        "enchant": 8041,
+        "mastery_grants": 6.560333333333333,
+        "mastery_uptime": 55.260718888888846,
+        "lining_uptime": 48.3396927777778,
+        "lining_grants": 4.284666666666666,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          470.0,
+          1588.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7967
+        ]
+      },
+      "8": {
+        "id": 268207,
+        "seed": 363000008,
+        "n": 3000,
+        "dps": 184168.72111896492,
+        "se": 189.31797732371064,
+        "sources": {
+          "auto_shot": 10533.497156284875,
+          "arcane_shot": 21895.030392305278,
+          "steady_shot": 5991.206216290185,
+          "aimed_shot": 32376.959676560215,
+          "rapid_fire": 28194.325918538674,
+          "explosive_shot": 24608.021062297314,
+          "kill_shot": 8625.417363013512,
+          "volley": 7121.352842951843,
+          "master_marksman": 11704.026656383337,
+          "lunar_storm": 8140.261849126462,
+          "sanctified_armaments": 6776.433900966652,
+          "moonlight_chakram_damage": 6890.467870349034,
+          "rune_of_unleashed_fire": 881.7590581944334,
+          "rune_of_unleashed_fire_lingering": 266.591689120454,
+          "guillotine": 7586.52103608586,
+          "devour_morsel": 2576.8484304968097
+        },
+        "uptime": 36.34728555555548,
+        "grants": 4.3053333333333335,
+        "devour_morsel_count": 15.142333333333333,
+        "guillotine_count": 7.106,
+        "devoured_strength_uptime": 32.776181944444524,
+        "voracious_heart_of_ulatek_uptime": 33.14272583333287,
+        "enchant": 8041,
+        "mastery_grants": 6.545333333333334,
+        "mastery_uptime": 55.084690555555476,
+        "lining_uptime": 49.04392111111116,
+        "lining_grants": 4.3213333333333335,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1470.0,
+          365.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "9": {
+        "id": 249288,
+        "seed": 363000009,
+        "n": 3000,
+        "dps": 181070.59149084738,
+        "se": 177.39811472615628,
+        "sources": {
+          "auto_shot": 10429.53597764633,
+          "arcane_shot": 21663.74121298712,
+          "steady_shot": 5939.127191761166,
+          "aimed_shot": 32245.257930767548,
+          "rapid_fire": 27621.05131930129,
+          "explosive_shot": 23904.6022323415,
+          "kill_shot": 8425.044237785813,
+          "volley": 6908.2462548302465,
+          "master_marksman": 11244.349503777772,
+          "lunar_storm": 8009.833420194939,
+          "sanctified_armaments": 6642.989960913868,
+          "moonlight_chakram_damage": 6788.441936636192,
+          "rune_of_unleashed_fire": 878.862879861102,
+          "rune_of_unleashed_fire_lingering": 266.03215145287754,
+          "guillotine": 7556.010190807717,
+          "devour_morsel": 2547.4650897814713
+        },
+        "uptime": 36.07674472222225,
+        "grants": 4.275,
+        "devour_morsel_count": 15.341,
+        "guillotine_count": 7.285333333333333,
+        "devoured_strength_uptime": 32.75939694444463,
+        "voracious_heart_of_ulatek_uptime": 33.15704722222167,
+        "enchant": 8041,
+        "mastery_grants": 6.596,
+        "mastery_uptime": 55.43386972222214,
+        "lining_uptime": 48.67747361111105,
+        "lining_grants": 4.312666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1406.0,
+          426.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "10": {
+        "id": 270396,
+        "seed": 363000010,
+        "n": 3000,
+        "dps": 178890.27165885307,
+        "se": 183.9521311767821,
+        "sources": {
+          "auto_shot": 10473.470395890161,
+          "arcane_shot": 21436.140444814875,
+          "steady_shot": 5936.4852196447055,
+          "aimed_shot": 31909.833483103423,
+          "rapid_fire": 27166.230300984447,
+          "explosive_shot": 23522.000413251117,
+          "kill_shot": 8424.3085349683,
+          "volley": 6803.930105858228,
+          "master_marksman": 10795.83998690278,
+          "lunar_storm": 7952.832796845431,
+          "sanctified_armaments": 6524.105369925003,
+          "moonlight_chakram_damage": 6660.093096919564,
+          "rune_of_unleashed_fire": 889.1023370370381,
+          "rune_of_unleashed_fire_lingering": 270.0271100982123,
+          "guillotine": 7589.998160900414,
+          "devour_morsel": 2535.8739017095468
+        },
+        "uptime": 36.32426555555551,
+        "grants": 4.323,
+        "devour_morsel_count": 15.488666666666667,
+        "guillotine_count": 7.362666666666667,
+        "devoured_strength_uptime": 32.78978472222227,
+        "voracious_heart_of_ulatek_uptime": 33.14390027777717,
+        "enchant": 8041,
+        "mastery_grants": 6.531333333333333,
+        "mastery_uptime": 55.16684694444439,
+        "lining_uptime": 49.174934444444325,
+        "lining_grants": 4.353666666666666,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          465.0,
+          1484.0,
+          232.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "11": {
+        "id": 270838,
+        "seed": 363000011,
+        "n": 3000,
+        "dps": 179046.85587089777,
+        "se": 177.1676576312643,
+        "sources": {
+          "auto_shot": 10470.239614513579,
+          "arcane_shot": 21516.209522746038,
+          "steady_shot": 5942.586676966823,
+          "aimed_shot": 31793.993379783085,
+          "rapid_fire": 27281.585991097818,
+          "explosive_shot": 23655.078221750402,
+          "kill_shot": 8372.517394968949,
+          "volley": 6852.351285971602,
+          "master_marksman": 10836.67449447224,
+          "lunar_storm": 7915.05967052931,
+          "sanctified_armaments": 6564.524461572236,
+          "moonlight_chakram_damage": 6646.6308929659535,
+          "rune_of_unleashed_fire": 894.699521944446,
+          "rune_of_unleashed_fire_lingering": 271.06445724729133,
+          "guillotine": 7493.008245897026,
+          "devour_morsel": 2540.632038470948
+        },
+        "uptime": 36.66505888888886,
+        "grants": 4.367,
+        "devour_morsel_count": 15.340333333333334,
+        "guillotine_count": 7.286666666666667,
+        "devoured_strength_uptime": 32.75076194444421,
+        "voracious_heart_of_ulatek_uptime": 33.141093333332755,
+        "enchant": 8041,
+        "mastery_grants": 6.5633333333333335,
+        "mastery_uptime": 55.23396444444436,
+        "lining_uptime": 48.432803333333354,
+        "lining_grants": 4.298333333333334,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          438.0,
+          1484.0,
+          259.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "12": {
+        "id": 272278,
+        "seed": 363000012,
+        "n": 3000,
+        "dps": 179994.9195294701,
+        "se": 178.40051725177568,
+        "sources": {
+          "auto_shot": 10453.754588272961,
+          "arcane_shot": 21700.05270046767,
+          "steady_shot": 5974.076390593143,
+          "aimed_shot": 32135.445521985952,
+          "rapid_fire": 27414.250978495384,
+          "explosive_shot": 23624.753816635377,
+          "kill_shot": 8405.084264768946,
+          "volley": 6828.834147315564,
+          "master_marksman": 11049.02575897775,
+          "lunar_storm": 7972.823687520612,
+          "sanctified_armaments": 6593.402979480558,
+          "moonlight_chakram_damage": 6604.165210988298,
+          "rune_of_unleashed_fire": 885.5530463888779,
+          "rune_of_unleashed_fire_lingering": 266.1707612913696,
+          "guillotine": 7536.77274386489,
+          "devour_morsel": 2550.7529324226566
+        },
+        "uptime": 36.52919722222218,
+        "grants": 4.3613333333333335,
+        "devour_morsel_count": 15.542333333333334,
+        "guillotine_count": 7.319333333333334,
+        "devoured_strength_uptime": 32.77608722222221,
+        "voracious_heart_of_ulatek_uptime": 33.15308111111045,
+        "enchant": 8041,
+        "mastery_grants": 6.657333333333334,
+        "mastery_uptime": 55.552576666666525,
+        "lining_uptime": 48.885120277777816,
+        "lining_grants": 4.335666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1342.0,
+          488.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "13": {
+        "id": 263924,
+        "seed": 363000013,
+        "n": 3000,
+        "dps": 180661.02649669358,
+        "se": 181.04264824198262,
+        "sources": {
+          "auto_shot": 10476.274493344446,
+          "arcane_shot": 21618.328412348383,
+          "steady_shot": 5980.054860109476,
+          "aimed_shot": 32123.572146415194,
+          "rapid_fire": 27488.30073648509,
+          "explosive_shot": 23898.25760396957,
+          "kill_shot": 8459.9285491186,
+          "volley": 6901.093543937444,
+          "master_marksman": 11223.050790941676,
+          "lunar_storm": 7999.589661075689,
+          "sanctified_armaments": 6606.389126172229,
+          "moonlight_chakram_damage": 6760.738932369875,
+          "rune_of_unleashed_fire": 876.9951191666573,
+          "rune_of_unleashed_fire_lingering": 264.9761915137287,
+          "guillotine": 7457.413253681643,
+          "devour_morsel": 2526.0630760435743
+        },
+        "uptime": 36.34075750000005,
+        "grants": 4.336,
+        "devour_morsel_count": 15.264333333333333,
+        "guillotine_count": 7.271,
+        "devoured_strength_uptime": 32.77140083333348,
+        "voracious_heart_of_ulatek_uptime": 33.1565549999995,
+        "enchant": 8041,
+        "mastery_grants": 6.580333333333334,
+        "mastery_uptime": 55.370688333333305,
+        "lining_uptime": 49.213981944444505,
+        "lining_grants": 4.371,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1405.0,
+          427.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "14": {
+        "id": 259462,
+        "seed": 363000014,
+        "n": 3000,
+        "dps": 180889.14977041594,
+        "se": 179.48617623378743,
+        "sources": {
+          "auto_shot": 10324.596852407209,
+          "arcane_shot": 21603.82093195145,
+          "steady_shot": 5899.952590271277,
+          "aimed_shot": 31962.35575725399,
+          "rapid_fire": 27787.82324514724,
+          "explosive_shot": 24187.675004388475,
+          "kill_shot": 8506.97362200169,
+          "volley": 6975.378673295704,
+          "master_marksman": 11235.574298747211,
+          "lunar_storm": 7876.483280530259,
+          "sanctified_armaments": 6671.1976872777705,
+          "moonlight_chakram_damage": 6810.061719893606,
+          "rune_of_unleashed_fire": 877.355874861102,
+          "rune_of_unleashed_fire_lingering": 265.4399797060402,
+          "guillotine": 7384.285178053661,
+          "devour_morsel": 2520.17507462914
+        },
+        "uptime": 36.379630555555536,
+        "grants": 4.304666666666666,
+        "devour_morsel_count": 15.228333333333333,
+        "guillotine_count": 7.137666666666667,
+        "devoured_strength_uptime": 32.770455555555486,
+        "voracious_heart_of_ulatek_uptime": 33.13885472222161,
+        "enchant": 8041,
+        "mastery_grants": 6.556666666666667,
+        "mastery_uptime": 55.249810277777726,
+        "lining_uptime": 48.45037972222222,
+        "lining_grants": 4.2796666666666665,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1384.0,
+          365.0,
+          1566.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "15": {
+        "id": 250450,
+        "seed": 363000015,
+        "n": 3000,
+        "dps": 178615.54102502315,
+        "se": 183.05468206409907,
+        "sources": {
+          "auto_shot": 10304.70660910688,
+          "arcane_shot": 21544.79294932829,
+          "steady_shot": 5901.442329343016,
+          "aimed_shot": 31988.092144532344,
+          "rapid_fire": 27355.798971391734,
+          "explosive_shot": 23570.97356291647,
+          "kill_shot": 8413.09127350826,
+          "volley": 6797.44998693577,
+          "master_marksman": 10833.599160305579,
+          "lunar_storm": 7811.7528957690865,
+          "sanctified_armaments": 6574.570349816674,
+          "moonlight_chakram_damage": 6592.334511909285,
+          "rune_of_unleashed_fire": 880.4193880555455,
+          "rune_of_unleashed_fire_lingering": 265.64549888658854,
+          "guillotine": 7277.208900302488,
+          "devour_morsel": 2503.66249291508
+        },
+        "uptime": 36.42817027777783,
+        "grants": 4.318,
+        "devour_morsel_count": 15.526333333333334,
+        "guillotine_count": 7.2443333333333335,
+        "devoured_strength_uptime": 32.7890125,
+        "voracious_heart_of_ulatek_uptime": 33.1465091666661,
+        "enchant": 8041,
+        "mastery_grants": 6.630333333333334,
+        "mastery_uptime": 55.6566566666666,
+        "lining_uptime": 48.9902155555554,
+        "lining_grants": 4.3759999999999994,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          470.0,
+          1588.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          7966
+        ]
+      },
+      "16": {
+        "id": 268207,
+        "seed": 363000016,
+        "n": 3000,
+        "dps": 182926.9009279947,
+        "se": 183.40555645045066,
+        "sources": {
+          "auto_shot": 10466.67324348322,
+          "arcane_shot": 21760.68197487339,
+          "steady_shot": 5900.640778022148,
+          "aimed_shot": 32244.98254056037,
+          "rapid_fire": 27951.148912897945,
+          "explosive_shot": 24368.411952850594,
+          "kill_shot": 8568.94324865423,
+          "volley": 7064.003229546949,
+          "master_marksman": 11608.192386019444,
+          "lunar_storm": 8093.444340186333,
+          "sanctified_armaments": 6723.112511419453,
+          "moonlight_chakram_damage": 6854.593233807165,
+          "rune_of_unleashed_fire": 877.8269643055456,
+          "rune_of_unleashed_fire_lingering": 265.5959292125598,
+          "guillotine": 7593.534196760862,
+          "devour_morsel": 2585.115485394052
+        },
+        "uptime": 36.56838694444439,
+        "grants": 4.357333333333333,
+        "devour_morsel_count": 15.236666666666666,
+        "guillotine_count": 7.105333333333333,
+        "devoured_strength_uptime": 32.783273888888935,
+        "voracious_heart_of_ulatek_uptime": 33.145973055554926,
+        "enchant": 8041,
+        "mastery_grants": 6.504333333333333,
+        "mastery_uptime": 55.043605277777736,
+        "lining_uptime": 48.75857138888899,
+        "lining_grants": 4.324333333333334,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1470.0,
+          365.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "17": {
+        "id": 249288,
+        "seed": 363000017,
+        "n": 3000,
+        "dps": 179457.69302006697,
+        "se": 178.00155264742892,
+        "sources": {
+          "auto_shot": 10349.223367788938,
+          "arcane_shot": 21450.405310685448,
+          "steady_shot": 5900.046070865278,
+          "aimed_shot": 31928.276493319227,
+          "rapid_fire": 27386.405133471875,
+          "explosive_shot": 23672.460584090488,
+          "kill_shot": 8388.558506931442,
+          "volley": 6847.089002226672,
+          "master_marksman": 11111.79822563612,
+          "lunar_storm": 7972.8195055649285,
+          "sanctified_armaments": 6586.26791015555,
+          "moonlight_chakram_damage": 6678.4898452765565,
+          "rune_of_unleashed_fire": 876.6589244444363,
+          "rune_of_unleashed_fire_lingering": 265.5389072201485,
+          "guillotine": 7518.3768764846,
+          "devour_morsel": 2525.2783559056115
+        },
+        "uptime": 36.04528527777777,
+        "grants": 4.294333333333333,
+        "devour_morsel_count": 15.311666666666667,
+        "guillotine_count": 7.322333333333333,
+        "devoured_strength_uptime": 32.75128138888902,
+        "voracious_heart_of_ulatek_uptime": 33.147743055555004,
+        "enchant": 8041,
+        "mastery_grants": 6.558,
+        "mastery_uptime": 55.49538944444444,
+        "lining_uptime": 49.01065972222236,
+        "lining_grants": 4.357333333333333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1406.0,
+          426.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "18": {
+        "id": 270396,
+        "seed": 363000018,
+        "n": 3000,
+        "dps": 177369.1395909555,
+        "se": 174.81060648313965,
+        "sources": {
+          "auto_shot": 10379.968426051466,
+          "arcane_shot": 21356.328854926873,
+          "steady_shot": 5868.441778058961,
+          "aimed_shot": 31662.54199495059,
+          "rapid_fire": 27013.561762409096,
+          "explosive_shot": 23347.12986836966,
+          "kill_shot": 8291.262835220276,
+          "volley": 6734.581067933143,
+          "master_marksman": 10697.828324977774,
+          "lunar_storm": 7857.297541646674,
+          "sanctified_armaments": 6500.817127991661,
+          "moonlight_chakram_damage": 6554.705684331701,
+          "rune_of_unleashed_fire": 889.5877558333324,
+          "rune_of_unleashed_fire_lingering": 269.8751789052067,
+          "guillotine": 7420.493046993684,
+          "devour_morsel": 2524.71834235545
+        },
+        "uptime": 35.89259694444452,
+        "grants": 4.285,
+        "devour_morsel_count": 15.532333333333334,
+        "guillotine_count": 7.281666666666666,
+        "devoured_strength_uptime": 32.79476555555537,
+        "voracious_heart_of_ulatek_uptime": 33.15668333333273,
+        "enchant": 8041,
+        "mastery_grants": 6.562666666666667,
+        "mastery_uptime": 55.08794638888878,
+        "lining_uptime": 48.831428888888894,
+        "lining_grants": 4.333333333333333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          465.0,
+          1484.0,
+          232.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "19": {
+        "id": 270838,
+        "seed": 363000019,
+        "n": 3000,
+        "dps": 177526.87149702772,
+        "se": 176.76963732265057,
+        "sources": {
+          "auto_shot": 10382.9152615008,
+          "arcane_shot": 21246.12866613293,
+          "steady_shot": 5892.338207600463,
+          "aimed_shot": 31653.597269638936,
+          "rapid_fire": 27020.15115833148,
+          "explosive_shot": 23444.726007049572,
+          "kill_shot": 8292.413732021223,
+          "volley": 6786.550500734159,
+          "master_marksman": 10702.350487769461,
+          "lunar_storm": 7887.357415037726,
+          "sanctified_armaments": 6495.246486394442,
+          "moonlight_chakram_damage": 6600.86581333593,
+          "rune_of_unleashed_fire": 901.3878104629634,
+          "rune_of_unleashed_fire_lingering": 271.8330905586147,
+          "guillotine": 7432.098332964574,
+          "devour_morsel": 2516.911257494504
+        },
+        "uptime": 36.378423055555466,
+        "grants": 4.333666666666667,
+        "devour_morsel_count": 15.381666666666666,
+        "guillotine_count": 7.250666666666667,
+        "devoured_strength_uptime": 32.76321638888871,
+        "voracious_heart_of_ulatek_uptime": 33.156452777777204,
+        "enchant": 8041,
+        "mastery_grants": 6.531333333333333,
+        "mastery_uptime": 54.93482027777778,
+        "lining_uptime": 48.875327499999976,
+        "lining_grants": 4.341666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          438.0,
+          1484.0,
+          259.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "20": {
+        "id": 272278,
+        "seed": 363000020,
+        "n": 3000,
+        "dps": 178249.56397894502,
+        "se": 178.63822502876013,
+        "sources": {
+          "auto_shot": 10369.722827203857,
+          "arcane_shot": 21437.710452385305,
+          "steady_shot": 5928.5309722401635,
+          "aimed_shot": 31755.03094715244,
+          "rapid_fire": 27171.094531412487,
+          "explosive_shot": 23381.30091697519,
+          "kill_shot": 8336.401723268702,
+          "volley": 6765.563533254781,
+          "master_marksman": 10908.062050894445,
+          "lunar_storm": 7925.836150320284,
+          "sanctified_armaments": 6527.538719275011,
+          "moonlight_chakram_damage": 6571.829841520616,
+          "rune_of_unleashed_fire": 876.5025018055444,
+          "rune_of_unleashed_fire_lingering": 265.5335314040664,
+          "guillotine": 7508.766798813767,
+          "devour_morsel": 2520.1384810181057
+        },
+        "uptime": 36.07726027777774,
+        "grants": 4.2700000000000005,
+        "devour_morsel_count": 15.589666666666666,
+        "guillotine_count": 7.381333333333333,
+        "devoured_strength_uptime": 32.783870277777766,
+        "voracious_heart_of_ulatek_uptime": 33.15819916666609,
+        "enchant": 8041,
+        "mastery_grants": 6.653666666666666,
+        "mastery_uptime": 55.6567241666669,
+        "lining_uptime": 49.20279833333335,
+        "lining_grants": 4.364333333333333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1342.0,
+          488.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "21": {
+        "id": 263924,
+        "seed": 363000021,
+        "n": 3000,
+        "dps": 179129.38585754862,
+        "se": 177.60262977885577,
+        "sources": {
+          "auto_shot": 10350.439479147522,
+          "arcane_shot": 21449.088286889804,
+          "steady_shot": 5889.098765168107,
+          "aimed_shot": 31864.175568071678,
+          "rapid_fire": 27310.508418555502,
+          "explosive_shot": 23685.366166557396,
+          "kill_shot": 8319.928075533164,
+          "volley": 6854.0624309423565,
+          "master_marksman": 11102.571882002798,
+          "lunar_storm": 7927.0056121361,
+          "sanctified_armaments": 6573.387622230553,
+          "moonlight_chakram_damage": 6684.125980961432,
+          "rune_of_unleashed_fire": 875.9852218055458,
+          "rune_of_unleashed_fire_lingering": 264.8526939092725,
+          "guillotine": 7452.300956955213,
+          "devour_morsel": 2526.4886966822332
+        },
+        "uptime": 36.59087944444444,
+        "grants": 4.342333333333333,
+        "devour_morsel_count": 15.362333333333334,
+        "guillotine_count": 7.247333333333334,
+        "devoured_strength_uptime": 32.749315277777896,
+        "voracious_heart_of_ulatek_uptime": 33.14844305555501,
+        "enchant": 8041,
+        "mastery_grants": 6.580666666666667,
+        "mastery_uptime": 55.27385805555539,
+        "lining_uptime": 48.9369269444444,
+        "lining_grants": 4.345,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1405.0,
+          427.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "22": {
+        "id": 259462,
+        "seed": 363000022,
+        "n": 3000,
+        "dps": 179367.7080098161,
+        "se": 180.15488920030924,
+        "sources": {
+          "auto_shot": 10225.441673922905,
+          "arcane_shot": 21415.309770157553,
+          "steady_shot": 5847.131419502714,
+          "aimed_shot": 31813.885437582056,
+          "rapid_fire": 27457.946901481926,
+          "explosive_shot": 23995.42895756964,
+          "kill_shot": 8403.999940995142,
+          "volley": 6922.9764854068435,
+          "master_marksman": 11121.328598424998,
+          "lunar_storm": 7809.044731242347,
+          "sanctified_armaments": 6606.3754371861,
+          "moonlight_chakram_damage": 6681.735977101769,
+          "rune_of_unleashed_fire": 880.5937379166564,
+          "rune_of_unleashed_fire_lingering": 266.0347146436803,
+          "guillotine": 7440.731909299838,
+          "devour_morsel": 2479.7423173816314
+        },
+        "uptime": 36.34997555555554,
+        "grants": 4.3406666666666665,
+        "devour_morsel_count": 15.176666666666666,
+        "guillotine_count": 7.238666666666667,
+        "devoured_strength_uptime": 32.771787499999874,
+        "voracious_heart_of_ulatek_uptime": 33.14522444444389,
+        "enchant": 8041,
+        "mastery_grants": 6.531666666666666,
+        "mastery_uptime": 55.13870472222223,
+        "lining_uptime": 48.7351069444445,
+        "lining_grants": 4.339,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1384.0,
+          365.0,
+          1566.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "23": {
+        "id": 250450,
+        "seed": 363000023,
+        "n": 3000,
+        "dps": 176874.09931231244,
+        "se": 179.22075972788178,
+        "sources": {
+          "auto_shot": 10216.435658807764,
+          "arcane_shot": 21316.331459702007,
+          "steady_shot": 5891.322634948201,
+          "aimed_shot": 31576.14217574937,
+          "rapid_fire": 27033.78743433736,
+          "explosive_shot": 23359.30412852718,
+          "kill_shot": 8296.802195232,
+          "volley": 6753.404066420738,
+          "master_marksman": 10692.390207086113,
+          "lunar_storm": 7730.565452760468,
+          "sanctified_armaments": 6502.147955366662,
+          "moonlight_chakram_damage": 6593.806069561818,
+          "rune_of_unleashed_fire": 877.0539672222127,
+          "rune_of_unleashed_fire_lingering": 265.694262002852,
+          "guillotine": 7299.064155542848,
+          "devour_morsel": 2469.847489044785
+        },
+        "uptime": 36.17055944444442,
+        "grants": 4.300333333333334,
+        "devour_morsel_count": 15.464,
+        "guillotine_count": 7.27,
+        "devoured_strength_uptime": 32.78806111111103,
+        "voracious_heart_of_ulatek_uptime": 33.1490027777772,
+        "enchant": 8041,
+        "mastery_grants": 6.582000000000001,
+        "mastery_uptime": 55.321800277777946,
+        "lining_uptime": 48.79004500000008,
+        "lining_grants": 4.325666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          470.0,
+          1588.0,
+          123.0
+        ],
+        "rings": [
+          7967,
+          0
+        ]
+      },
+      "24": {
+        "id": 268207,
+        "seed": 363000024,
+        "n": 3000,
+        "dps": 182974.27815678716,
+        "se": 180.85643326825144,
+        "sources": {
+          "auto_shot": 10438.282581795882,
+          "arcane_shot": 21807.96761571776,
+          "steady_shot": 5875.568321934717,
+          "aimed_shot": 32312.884958490646,
+          "rapid_fire": 27917.449879263906,
+          "explosive_shot": 24390.678153293335,
+          "kill_shot": 8526.400826589499,
+          "volley": 7031.028097376581,
+          "master_marksman": 11612.730771852788,
+          "lunar_storm": 8129.7149281857,
+          "sanctified_armaments": 6719.400889719448,
+          "moonlight_chakram_damage": 6858.906098919306,
+          "rune_of_unleashed_fire": 885.4535824999907,
+          "rune_of_unleashed_fire_lingering": 266.14182795122446,
+          "guillotine": 7623.550606219114,
+          "devour_morsel": 2578.119016977279
+        },
+        "uptime": 36.241858611111084,
+        "grants": 4.315666666666667,
+        "devour_morsel_count": 15.203333333333333,
+        "guillotine_count": 7.154,
+        "devoured_strength_uptime": 32.79134,
+        "voracious_heart_of_ulatek_uptime": 33.149687777777245,
+        "enchant": 8041,
+        "mastery_grants": 6.5809999999999995,
+        "mastery_uptime": 55.45337916666676,
+        "lining_uptime": 48.3983052777777,
+        "lining_grants": 4.296666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1470.0,
+          365.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "25": {
+        "id": 249288,
+        "seed": 363000025,
+        "n": 3000,
+        "dps": 179228.10010642224,
+        "se": 177.38996675573637,
+        "sources": {
+          "auto_shot": 10348.48945568063,
+          "arcane_shot": 21487.71873415007,
+          "steady_shot": 5901.782294187344,
+          "aimed_shot": 31949.946540636087,
+          "rapid_fire": 27275.43349851801,
+          "explosive_shot": 23663.968714789455,
+          "kill_shot": 8298.943282075832,
+          "volley": 6844.396659519873,
+          "master_marksman": 11107.184172841678,
+          "lunar_storm": 7983.9406418718745,
+          "sanctified_armaments": 6561.7655618444405,
+          "moonlight_chakram_damage": 6669.1383124330905,
+          "rune_of_unleashed_fire": 876.6046683333226,
+          "rune_of_unleashed_fire_lingering": 265.13240846061007,
+          "guillotine": 7477.346375780657,
+          "devour_morsel": 2516.3087852989784
+        },
+        "uptime": 36.44951250000005,
+        "grants": 4.326666666666666,
+        "devour_morsel_count": 15.258,
+        "guillotine_count": 7.285666666666667,
+        "devoured_strength_uptime": 32.75622027777797,
+        "voracious_heart_of_ulatek_uptime": 33.14920944444388,
+        "enchant": 8041,
+        "mastery_grants": 6.5713333333333335,
+        "mastery_uptime": 55.3810919444444,
+        "lining_uptime": 49.04838638888884,
+        "lining_grants": 4.362333333333334,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1406.0,
+          426.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "26": {
+        "id": 270396,
+        "seed": 363000026,
+        "n": 3000,
+        "dps": 177782.96826944794,
+        "se": 180.1639048261902,
+        "sources": {
+          "auto_shot": 10387.42971256614,
+          "arcane_shot": 21377.096536936435,
+          "steady_shot": 5845.149400494919,
+          "aimed_shot": 31812.023649365972,
+          "rapid_fire": 27161.208127647285,
+          "explosive_shot": 23313.880834477768,
+          "kill_shot": 8259.092920138412,
+          "volley": 6750.202302807008,
+          "master_marksman": 10721.837504280576,
+          "lunar_storm": 7928.700965845862,
+          "sanctified_armaments": 6532.810452802763,
+          "moonlight_chakram_damage": 6535.28682857067,
+          "rune_of_unleashed_fire": 893.499561574073,
+          "rune_of_unleashed_fire_lingering": 270.46556330308766,
+          "guillotine": 7477.927957033845,
+          "devour_morsel": 2516.3559516031482
+        },
+        "uptime": 36.33977388888892,
+        "grants": 4.344666666666667,
+        "devour_morsel_count": 15.482333333333333,
+        "guillotine_count": 7.3406666666666665,
+        "devoured_strength_uptime": 32.80047416666661,
+        "voracious_heart_of_ulatek_uptime": 33.15963499999943,
+        "enchant": 8041,
+        "mastery_grants": 6.577,
+        "mastery_uptime": 55.638026111111145,
+        "lining_uptime": 49.264252222222055,
+        "lining_grants": 4.373666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          465.0,
+          1484.0,
+          232.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "27": {
+        "id": 270838,
+        "seed": 363000027,
+        "n": 3000,
+        "dps": 177877.94382417502,
+        "se": 176.4385233307856,
+        "sources": {
+          "auto_shot": 10369.290893232135,
+          "arcane_shot": 21297.194520661236,
+          "steady_shot": 5882.528149338888,
+          "aimed_shot": 31705.292689425587,
+          "rapid_fire": 27141.94826025037,
+          "explosive_shot": 23453.34220593446,
+          "kill_shot": 8417.339772629244,
+          "volley": 6776.9511356583735,
+          "master_marksman": 10744.257671891684,
+          "lunar_storm": 7886.284153091192,
+          "sanctified_armaments": 6518.587004638892,
+          "moonlight_chakram_damage": 6614.275080932951,
+          "rune_of_unleashed_fire": 896.4363896296326,
+          "rune_of_unleashed_fire_lingering": 271.1387484729421,
+          "guillotine": 7389.718244199331,
+          "devour_morsel": 2513.3589041881187
+        },
+        "uptime": 36.31919361111111,
+        "grants": 4.324,
+        "devour_morsel_count": 15.314333333333334,
+        "guillotine_count": 7.209666666666666,
+        "devoured_strength_uptime": 32.77215749999972,
+        "voracious_heart_of_ulatek_uptime": 33.15853805555494,
+        "enchant": 8041,
+        "mastery_grants": 6.549333333333333,
+        "mastery_uptime": 55.46690472222199,
+        "lining_uptime": 48.581739444444366,
+        "lining_grants": 4.297666666666666,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          438.0,
+          1484.0,
+          259.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "28": {
+        "id": 272278,
+        "seed": 363000028,
+        "n": 3000,
+        "dps": 178588.20630083137,
+        "se": 183.22084947497305,
+        "sources": {
+          "auto_shot": 10390.08239362034,
+          "arcane_shot": 21482.476810010514,
+          "steady_shot": 5885.275820393324,
+          "aimed_shot": 31973.043077330873,
+          "rapid_fire": 27150.108784355714,
+          "explosive_shot": 23454.704977598733,
+          "kill_shot": 8353.529782313093,
+          "volley": 6761.138828570804,
+          "master_marksman": 10949.033706155522,
+          "lunar_storm": 7945.612402127909,
+          "sanctified_armaments": 6525.783097336103,
+          "moonlight_chakram_damage": 6574.266478187756,
+          "rune_of_unleashed_fire": 883.5562706944334,
+          "rune_of_unleashed_fire_lingering": 266.50082983193965,
+          "guillotine": 7482.954419599291,
+          "devour_morsel": 2510.138622704995
+        },
+        "uptime": 36.49273194444441,
+        "grants": 4.346666666666667,
+        "devour_morsel_count": 15.450666666666667,
+        "guillotine_count": 7.340333333333334,
+        "devoured_strength_uptime": 32.772878611111,
+        "voracious_heart_of_ulatek_uptime": 33.14967527777719,
+        "enchant": 8041,
+        "mastery_grants": 6.588,
+        "mastery_uptime": 55.48822638888878,
+        "lining_uptime": 49.7647252777777,
+        "lining_grants": 4.429666666666666,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1342.0,
+          488.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "29": {
+        "id": 263924,
+        "seed": 363000029,
+        "n": 3000,
+        "dps": 178945.55229688852,
+        "se": 178.60329655694827,
+        "sources": {
+          "auto_shot": 10361.526117168913,
+          "arcane_shot": 21415.668567249682,
+          "steady_shot": 5901.45363844541,
+          "aimed_shot": 31833.722024710813,
+          "rapid_fire": 27283.7838546806,
+          "explosive_shot": 23651.599485786777,
+          "kill_shot": 8356.911436612969,
+          "volley": 6855.973739076808,
+          "master_marksman": 11071.586204244453,
+          "lunar_storm": 7933.642183595398,
+          "sanctified_armaments": 6553.233470100012,
+          "moonlight_chakram_damage": 6650.924070325786,
+          "rune_of_unleashed_fire": 871.5139218055463,
+          "rune_of_unleashed_fire_lingering": 265.0239823121568,
+          "guillotine": 7428.810875819613,
+          "devour_morsel": 2510.178724953444
+        },
+        "uptime": 36.74910500000004,
+        "grants": 4.352666666666667,
+        "devour_morsel_count": 15.264,
+        "guillotine_count": 7.226333333333334,
+        "devoured_strength_uptime": 32.753824722222255,
+        "voracious_heart_of_ulatek_uptime": 33.155214444443885,
+        "enchant": 8041,
+        "mastery_grants": 6.566666666666666,
+        "mastery_uptime": 55.37674888888892,
+        "lining_uptime": 49.26324916666672,
+        "lining_grants": 4.356333333333334,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1405.0,
+          427.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "30": {
+        "id": 259462,
+        "seed": 363000030,
+        "n": 3000,
+        "dps": 179359.30047166295,
+        "se": 175.13221358908132,
+        "sources": {
+          "auto_shot": 10223.941804959388,
+          "arcane_shot": 21430.393038356706,
+          "steady_shot": 5821.595105137142,
+          "aimed_shot": 31739.73879461969,
+          "rapid_fire": 27561.261061277633,
+          "explosive_shot": 23984.274201787954,
+          "kill_shot": 8415.165528770942,
+          "volley": 6921.356480728466,
+          "master_marksman": 11094.435974697217,
+          "lunar_storm": 7832.968467963498,
+          "sanctified_armaments": 6614.442386480542,
+          "moonlight_chakram_damage": 6705.738490434633,
+          "rune_of_unleashed_fire": 875.2168505555461,
+          "rune_of_unleashed_fire_lingering": 265.3808123652925,
+          "guillotine": 7368.617790765607,
+          "devour_morsel": 2504.773682762841
+        },
+        "uptime": 36.31577055555556,
+        "grants": 4.326666666666666,
+        "devour_morsel_count": 15.264,
+        "guillotine_count": 7.118333333333333,
+        "devoured_strength_uptime": 32.76903111111098,
+        "voracious_heart_of_ulatek_uptime": 33.1357138888883,
+        "enchant": 8041,
+        "mastery_grants": 6.608333333333333,
+        "mastery_uptime": 55.41509527777774,
+        "lining_uptime": 49.0104738888889,
+        "lining_grants": 4.333333333333334,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1384.0,
+          365.0,
+          1566.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "31": {
+        "id": 250450,
+        "seed": 363000031,
+        "n": 3000,
+        "dps": 177236.67234139142,
+        "se": 180.63174280659402,
+        "sources": {
+          "auto_shot": 10227.394227971372,
+          "arcane_shot": 21430.527164782892,
+          "steady_shot": 5823.903543281879,
+          "aimed_shot": 31737.59050811402,
+          "rapid_fire": 27190.53266853301,
+          "explosive_shot": 23293.952177780564,
+          "kill_shot": 8308.454013712188,
+          "volley": 6750.296327735045,
+          "master_marksman": 10717.732583733305,
+          "lunar_storm": 7765.7605947850125,
+          "sanctified_armaments": 6539.35188613612,
+          "moonlight_chakram_damage": 6548.572935111609,
+          "rune_of_unleashed_fire": 873.4977011111022,
+          "rune_of_unleashed_fire_lingering": 265.38719492222515,
+          "guillotine": 7292.2355989861335,
+          "devour_morsel": 2471.4832146948916
+        },
+        "uptime": 36.76932583333329,
+        "grants": 4.389666666666667,
+        "devour_morsel_count": 15.467333333333332,
+        "guillotine_count": 7.261333333333333,
+        "devoured_strength_uptime": 32.78671111111108,
+        "voracious_heart_of_ulatek_uptime": 33.145242777777234,
+        "enchant": 8041,
+        "mastery_grants": 6.504,
+        "mastery_uptime": 54.901683888888876,
+        "lining_uptime": 49.02691277777771,
+        "lining_grants": 4.349333333333333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          470.0,
+          1588.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          7966
+        ]
+      },
+      "32": {
+        "id": 268207,
+        "seed": 363000032,
+        "n": 3000,
+        "dps": 181534.17888371405,
+        "se": 183.14661953669437,
+        "sources": {
+          "auto_shot": 10365.958290059321,
+          "arcane_shot": 21570.037575241753,
+          "steady_shot": 5836.217247796912,
+          "aimed_shot": 32021.184030222063,
+          "rapid_fire": 27813.702840626527,
+          "explosive_shot": 24177.317482320188,
+          "kill_shot": 8492.233315519617,
+          "volley": 7002.733163880894,
+          "master_marksman": 11496.994338822205,
+          "lunar_storm": 8065.390059370844,
+          "sanctified_armaments": 6678.936923413898,
+          "moonlight_chakram_damage": 6779.0014144167635,
+          "rune_of_unleashed_fire": 881.4650043055472,
+          "rune_of_unleashed_fire_lingering": 266.1290808432462,
+          "guillotine": 7520.399019922184,
+          "devour_morsel": 2566.479096951915
+        },
+        "uptime": 36.614304722222165,
+        "grants": 4.338666666666667,
+        "devour_morsel_count": 15.190333333333333,
+        "guillotine_count": 7.134,
+        "devoured_strength_uptime": 32.7923513888889,
+        "voracious_heart_of_ulatek_uptime": 33.1495366666661,
+        "enchant": 8041,
+        "mastery_grants": 6.596333333333334,
+        "mastery_uptime": 55.49872666666661,
+        "lining_uptime": 49.070805277777644,
+        "lining_grants": 4.357333333333333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1470.0,
+          365.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "33": {
+        "id": 249288,
+        "seed": 363000033,
+        "n": 3000,
+        "dps": 177656.3433159067,
+        "se": 175.04013723184178,
+        "sources": {
+          "auto_shot": 10269.943152711083,
+          "arcane_shot": 21237.834893459596,
+          "steady_shot": 5894.212963967959,
+          "aimed_shot": 31540.183335501533,
+          "rapid_fire": 27095.99157300418,
+          "explosive_shot": 23488.064080844382,
+          "kill_shot": 8241.240400085218,
+          "volley": 6789.956360018817,
+          "master_marksman": 10981.905408274992,
+          "lunar_storm": 7867.884683604121,
+          "sanctified_armaments": 6520.456234777782,
+          "moonlight_chakram_damage": 6619.783013069723,
+          "rune_of_unleashed_fire": 874.7916551388806,
+          "rune_of_unleashed_fire_lingering": 265.3470873411851,
+          "guillotine": 7473.804225590028,
+          "devour_morsel": 2494.9442485177346
+        },
+        "uptime": 36.19567444444442,
+        "grants": 4.3020000000000005,
+        "devour_morsel_count": 15.241666666666667,
+        "guillotine_count": 7.341666666666667,
+        "devoured_strength_uptime": 32.74858111111129,
+        "voracious_heart_of_ulatek_uptime": 33.14865499999938,
+        "enchant": 8041,
+        "mastery_grants": 6.619,
+        "mastery_uptime": 55.63691083333331,
+        "lining_uptime": 49.47498083333315,
+        "lining_grants": 4.400666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1406.0,
+          426.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "34": {
+        "id": 270396,
+        "seed": 363000034,
+        "n": 3000,
+        "dps": 176134.46805926328,
+        "se": 180.93801100645902,
+        "sources": {
+          "auto_shot": 10285.406910788086,
+          "arcane_shot": 21140.14333456144,
+          "steady_shot": 5822.713448729103,
+          "aimed_shot": 31550.314379246942,
+          "rapid_fire": 26825.72939463123,
+          "explosive_shot": 23123.952118838966,
+          "kill_shot": 8256.753550388697,
+          "volley": 6686.2892986291035,
+          "master_marksman": 10601.098384647215,
+          "lunar_storm": 7825.103761086454,
+          "sanctified_armaments": 6448.870819724987,
+          "moonlight_chakram_damage": 6453.946261817796,
+          "rune_of_unleashed_fire": 892.7422013888885,
+          "rune_of_unleashed_fire_lingering": 270.10741175915575,
+          "guillotine": 7466.39933816422,
+          "devour_morsel": 2484.8974448608383
+        },
+        "uptime": 36.59624083333331,
+        "grants": 4.359,
+        "devour_morsel_count": 15.445333333333334,
+        "guillotine_count": 7.337,
+        "devoured_strength_uptime": 32.80836000000004,
+        "voracious_heart_of_ulatek_uptime": 33.15721416666619,
+        "enchant": 8041,
+        "mastery_grants": 6.537000000000001,
+        "mastery_uptime": 55.23296111111113,
+        "lining_uptime": 49.12151277777776,
+        "lining_grants": 4.358,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          465.0,
+          1484.0,
+          232.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "35": {
+        "id": 270838,
+        "seed": 363000035,
+        "n": 3000,
+        "dps": 176225.42360486777,
+        "se": 176.53030533459977,
+        "sources": {
+          "auto_shot": 10283.705008198893,
+          "arcane_shot": 21050.3493893816,
+          "steady_shot": 5850.349455957414,
+          "aimed_shot": 31426.67619990613,
+          "rapid_fire": 26817.458004043878,
+          "explosive_shot": 23312.12359375951,
+          "kill_shot": 8267.15869457688,
+          "volley": 6727.068165326158,
+          "master_marksman": 10611.512622250017,
+          "lunar_storm": 7797.894675765432,
+          "sanctified_armaments": 6454.719347880554,
+          "moonlight_chakram_damage": 6565.755784420388,
+          "rune_of_unleashed_fire": 899.9127344444453,
+          "rune_of_unleashed_fire_lingering": 272.3873835706299,
+          "guillotine": 7386.408338639009,
+          "devour_morsel": 2501.944206746714
+        },
+        "uptime": 36.44301583333337,
+        "grants": 4.334666666666667,
+        "devour_morsel_count": 15.356,
+        "guillotine_count": 7.280666666666667,
+        "devoured_strength_uptime": 32.761325277777594,
+        "voracious_heart_of_ulatek_uptime": 33.15787638888836,
+        "enchant": 8041,
+        "mastery_grants": 6.577666666666667,
+        "mastery_uptime": 55.359735555555574,
+        "lining_uptime": 48.66417638888888,
+        "lining_grants": 4.314666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          438.0,
+          1484.0,
+          259.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "36": {
+        "id": 272278,
+        "seed": 363000036,
+        "n": 3000,
+        "dps": 176531.45939712247,
+        "se": 175.78221042632092,
+        "sources": {
+          "auto_shot": 10278.15967902524,
+          "arcane_shot": 21206.154855992907,
+          "steady_shot": 5880.700000668528,
+          "aimed_shot": 31524.202485960355,
+          "rapid_fire": 26885.406376312774,
+          "explosive_shot": 23141.54057100283,
+          "kill_shot": 8276.081491779858,
+          "volley": 6708.077953156515,
+          "master_marksman": 10786.057214791685,
+          "lunar_storm": 7825.7436520066985,
+          "sanctified_armaments": 6461.073270680572,
+          "moonlight_chakram_damage": 6500.878341830893,
+          "rune_of_unleashed_fire": 879.9647770833226,
+          "rune_of_unleashed_fire_lingering": 265.57409760560915,
+          "guillotine": 7406.718992310875,
+          "devour_morsel": 2505.125636913853
+        },
+        "uptime": 36.44113472222222,
+        "grants": 4.3260000000000005,
+        "devour_morsel_count": 15.515666666666666,
+        "guillotine_count": 7.319333333333334,
+        "devoured_strength_uptime": 32.793633611110934,
+        "voracious_heart_of_ulatek_uptime": 33.15494888888829,
+        "enchant": 8041,
+        "mastery_grants": 6.4703333333333335,
+        "mastery_uptime": 54.8220091666665,
+        "lining_uptime": 48.614246944444325,
+        "lining_grants": 4.347666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1342.0,
+          488.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "37": {
+        "id": 263924,
+        "seed": 363000037,
+        "n": 3000,
+        "dps": 177924.62910691585,
+        "se": 174.8401401762874,
+        "sources": {
+          "auto_shot": 10279.470285438443,
+          "arcane_shot": 21314.32327498017,
+          "steady_shot": 5801.083260939772,
+          "aimed_shot": 31671.478771372913,
+          "rapid_fire": 27151.406745043038,
+          "explosive_shot": 23509.874586119196,
+          "kill_shot": 8252.895779702085,
+          "volley": 6792.504717262418,
+          "master_marksman": 10998.332359552745,
+          "lunar_storm": 7874.746053745555,
+          "sanctified_armaments": 6529.406784411106,
+          "moonlight_chakram_damage": 6609.668355501919,
+          "rune_of_unleashed_fire": 878.3876644444351,
+          "rune_of_unleashed_fire_lingering": 265.45377962875324,
+          "guillotine": 7481.87514708472,
+          "devour_morsel": 2513.721541688128
+        },
+        "uptime": 36.107493055555544,
+        "grants": 4.272666666666667,
+        "devour_morsel_count": 15.386333333333333,
+        "guillotine_count": 7.353666666666666,
+        "devoured_strength_uptime": 32.756640277777876,
+        "voracious_heart_of_ulatek_uptime": 33.15232999999943,
+        "enchant": 8041,
+        "mastery_grants": 6.533666666666667,
+        "mastery_uptime": 55.258805555555476,
+        "lining_uptime": 48.57278555555558,
+        "lining_grants": 4.304666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1405.0,
+          427.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "38": {
+        "id": 259462,
+        "seed": 363000038,
+        "n": 3000,
+        "dps": 177688.3428371642,
+        "se": 176.09563471132998,
+        "sources": {
+          "auto_shot": 10129.022180603451,
+          "arcane_shot": 21267.849487950953,
+          "steady_shot": 5752.701086691274,
+          "aimed_shot": 31470.14622935,
+          "rapid_fire": 27313.72242592672,
+          "explosive_shot": 23687.741191428875,
+          "kill_shot": 8331.727820219612,
+          "volley": 6877.693003469894,
+          "master_marksman": 10974.874411566694,
+          "lunar_storm": 7756.884821046972,
+          "sanctified_armaments": 6572.526703044439,
+          "moonlight_chakram_damage": 6665.823721170942,
+          "rune_of_unleashed_fire": 882.3007636111025,
+          "rune_of_unleashed_fire_lingering": 265.9858164832746,
+          "guillotine": 7267.443102545329,
+          "devour_morsel": 2471.9000720548347
+        },
+        "uptime": 36.41405138888889,
+        "grants": 4.320333333333333,
+        "devour_morsel_count": 15.222,
+        "guillotine_count": 7.116666666666666,
+        "devoured_strength_uptime": 32.783878611111064,
+        "voracious_heart_of_ulatek_uptime": 33.15256472222162,
+        "enchant": 8041,
+        "mastery_grants": 6.589,
+        "mastery_uptime": 55.38581166666636,
+        "lining_uptime": 48.60599222222223,
+        "lining_grants": 4.300333333333334,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1384.0,
+          365.0,
+          1566.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "39": {
+        "id": 250450,
+        "seed": 363000039,
+        "n": 3000,
+        "dps": 175363.87784192374,
+        "se": 178.32386868356727,
+        "sources": {
+          "auto_shot": 10132.821555988963,
+          "arcane_shot": 21136.87275907865,
+          "steady_shot": 5853.921051448202,
+          "aimed_shot": 31293.85570220973,
+          "rapid_fire": 26814.151114716482,
+          "explosive_shot": 23111.215465226396,
+          "kill_shot": 8248.650558432146,
+          "volley": 6684.02786196081,
+          "master_marksman": 10557.852238730553,
+          "lunar_storm": 7687.539807294054,
+          "sanctified_armaments": 6453.624491933331,
+          "moonlight_chakram_damage": 6480.452211956099,
+          "rune_of_unleashed_fire": 881.0048270833252,
+          "rune_of_unleashed_fire_lingering": 266.31137243111107,
+          "guillotine": 7305.53180320122,
+          "devour_morsel": 2456.0450202325987
+        },
+        "uptime": 36.02190333333329,
+        "grants": 4.287333333333334,
+        "devour_morsel_count": 15.544666666666666,
+        "guillotine_count": 7.33,
+        "devoured_strength_uptime": 32.79307277777777,
+        "voracious_heart_of_ulatek_uptime": 33.149563055554985,
+        "enchant": 8041,
+        "mastery_grants": 6.574999999999999,
+        "mastery_uptime": 55.47769305555551,
+        "lining_uptime": 49.01324333333336,
+        "lining_grants": 4.355,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          470.0,
+          1588.0,
+          123.0
+        ],
+        "rings": [
+          7966,
+          0
+        ]
+      },
+      "40": {
+        "id": 268207,
+        "seed": 363000040,
+        "n": 3000,
+        "dps": 179726.87904352084,
+        "se": 182.4316506748936,
+        "sources": {
+          "auto_shot": 10272.365113967287,
+          "arcane_shot": 21413.697271071134,
+          "steady_shot": 5806.4033691627665,
+          "aimed_shot": 31657.83937309843,
+          "rapid_fire": 27511.990939870233,
+          "explosive_shot": 23989.339581949986,
+          "kill_shot": 8387.623748262227,
+          "volley": 6930.044013382433,
+          "master_marksman": 11360.481433877778,
+          "lunar_storm": 7973.762299275148,
+          "sanctified_armaments": 6610.496486063883,
+          "moonlight_chakram_damage": 6706.036688234415,
+          "rune_of_unleashed_fire": 883.0481915277696,
+          "rune_of_unleashed_fire_lingering": 266.2703555528373,
+          "guillotine": 7414.92089380713,
+          "devour_morsel": 2542.5592844176713
+        },
+        "uptime": 36.41501861111113,
+        "grants": 4.3213333333333335,
+        "devour_morsel_count": 15.202666666666667,
+        "guillotine_count": 7.086,
+        "devoured_strength_uptime": 32.79444638888892,
+        "voracious_heart_of_ulatek_uptime": 33.144147222221676,
+        "enchant": 8041,
+        "mastery_grants": 6.603,
+        "mastery_uptime": 55.385614166666656,
+        "lining_uptime": 48.71997111111109,
+        "lining_grants": 4.304,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1470.0,
+          365.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "41": {
+        "id": 249288,
+        "seed": 363000041,
+        "n": 3000,
+        "dps": 175709.9340827188,
+        "se": 172.56969377931063,
+        "sources": {
+          "auto_shot": 10161.183656240915,
+          "arcane_shot": 21084.846549354996,
+          "steady_shot": 5802.572204470226,
+          "aimed_shot": 31238.372470861745,
+          "rapid_fire": 26740.19412078677,
+          "explosive_shot": 23256.869787170355,
+          "kill_shot": 8199.918713917203,
+          "volley": 6717.272628318422,
+          "master_marksman": 10829.947607030565,
+          "lunar_storm": 7762.784490531901,
+          "sanctified_armaments": 6428.4701258611185,
+          "moonlight_chakram_damage": 6517.731137574419,
+          "rune_of_unleashed_fire": 872.5130170833227,
+          "rune_of_unleashed_fire_lingering": 264.6270944589597,
+          "guillotine": 7343.602786952758,
+          "devour_morsel": 2489.0276921052405
+        },
+        "uptime": 36.26922777777783,
+        "grants": 4.298333333333334,
+        "devour_morsel_count": 15.314666666666668,
+        "guillotine_count": 7.274666666666667,
+        "devoured_strength_uptime": 32.75909722222235,
+        "voracious_heart_of_ulatek_uptime": 33.14991472222173,
+        "enchant": 8041,
+        "mastery_grants": 6.574666666666667,
+        "mastery_uptime": 55.39181416666659,
+        "lining_uptime": 49.07024694444445,
+        "lining_grants": 4.356,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1406.0,
+          426.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "42": {
+        "id": 270396,
+        "seed": 363000042,
+        "n": 3000,
+        "dps": 174454.11436494233,
+        "se": 176.4478718304889,
+        "sources": {
+          "auto_shot": 10217.853384790047,
+          "arcane_shot": 20953.952737900625,
+          "steady_shot": 5809.395808455884,
+          "aimed_shot": 31076.259944308727,
+          "rapid_fire": 26544.350870216764,
+          "explosive_shot": 22967.538082495455,
+          "kill_shot": 8154.990793367122,
+          "volley": 6630.297787572143,
+          "master_marksman": 10458.988883597225,
+          "lunar_storm": 7752.453235277339,
+          "sanctified_armaments": 6387.315934797242,
+          "moonlight_chakram_damage": 6412.642723671272,
+          "rune_of_unleashed_fire": 897.4958014814823,
+          "rune_of_unleashed_fire_lingering": 270.31887500035873,
+          "guillotine": 7450.366570222441,
+          "devour_morsel": 2469.8929317882867
+        },
+        "uptime": 36.367021944444545,
+        "grants": 4.343666666666667,
+        "devour_morsel_count": 15.445666666666666,
+        "guillotine_count": 7.413666666666667,
+        "devoured_strength_uptime": 32.79528666666665,
+        "voracious_heart_of_ulatek_uptime": 33.155564444443876,
+        "enchant": 8041,
+        "mastery_grants": 6.533,
+        "mastery_uptime": 55.30374611111112,
+        "lining_uptime": 48.79850027777775,
+        "lining_grants": 4.333,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          465.0,
+          1484.0,
+          232.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "43": {
+        "id": 270838,
+        "seed": 363000043,
+        "n": 3000,
+        "dps": 174758.09707808716,
+        "se": 176.88598098628154,
+        "sources": {
+          "auto_shot": 10204.062399885044,
+          "arcane_shot": 20945.280122621243,
+          "steady_shot": 5805.0998505550315,
+          "aimed_shot": 31036.679973102033,
+          "rapid_fire": 26644.785305504236,
+          "explosive_shot": 23103.533756922934,
+          "kill_shot": 8181.492269576582,
+          "volley": 6672.91577558663,
+          "master_marksman": 10500.290193511113,
+          "lunar_storm": 7728.924350732037,
+          "sanctified_armaments": 6409.675927336098,
+          "moonlight_chakram_damage": 6453.929202392943,
+          "rune_of_unleashed_fire": 895.217892037037,
+          "rune_of_unleashed_fire_lingering": 271.4443383648196,
+          "guillotine": 7424.668366280922,
+          "devour_morsel": 2480.0973536780048
+        },
+        "uptime": 36.5230713888888,
+        "grants": 4.336333333333333,
+        "devour_morsel_count": 15.337666666666667,
+        "guillotine_count": 7.334,
+        "devoured_strength_uptime": 32.774598888888654,
+        "voracious_heart_of_ulatek_uptime": 33.16156972222159,
+        "enchant": 8041,
+        "mastery_grants": 6.6113333333333335,
+        "mastery_uptime": 55.46083361111106,
+        "lining_uptime": 49.06545749999999,
+        "lining_grants": 4.322666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          438.0,
+          1484.0,
+          259.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "44": {
+        "id": 272278,
+        "seed": 363000044,
+        "n": 3000,
+        "dps": 175210.6306550075,
+        "se": 172.26973806419699,
+        "sources": {
+          "auto_shot": 10215.115902315372,
+          "arcane_shot": 21090.095904839774,
+          "steady_shot": 5819.832405355574,
+          "aimed_shot": 31300.884947396244,
+          "rapid_fire": 26623.56981867671,
+          "explosive_shot": 23023.874512006314,
+          "kill_shot": 8143.450237367564,
+          "volley": 6658.4584537352475,
+          "master_marksman": 10686.667940636124,
+          "lunar_storm": 7780.308163353848,
+          "sanctified_armaments": 6405.056729883323,
+          "moonlight_chakram_damage": 6424.464839812929,
+          "rune_of_unleashed_fire": 882.0554165277669,
+          "rune_of_unleashed_fire_lingering": 266.576556762191,
+          "guillotine": 7402.026582721115,
+          "devour_morsel": 2488.1922436180857
+        },
+        "uptime": 36.79087194444443,
+        "grants": 4.361,
+        "devour_morsel_count": 15.519666666666666,
+        "guillotine_count": 7.350666666666666,
+        "devoured_strength_uptime": 32.772021111110995,
+        "voracious_heart_of_ulatek_uptime": 33.14569805555502,
+        "enchant": 8041,
+        "mastery_grants": 6.52,
+        "mastery_uptime": 55.367742499999906,
+        "lining_uptime": 48.49305305555553,
+        "lining_grants": 4.2956666666666665,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1342.0,
+          488.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "45": {
+        "id": 263924,
+        "seed": 363000045,
+        "n": 3000,
+        "dps": 176042.06710201147,
+        "se": 171.29660273981406,
+        "sources": {
+          "auto_shot": 10175.081350509177,
+          "arcane_shot": 21080.404141899846,
+          "steady_shot": 5841.229076375395,
+          "aimed_shot": 31195.126764590736,
+          "rapid_fire": 26843.303202737705,
+          "explosive_shot": 23290.754592311965,
+          "kill_shot": 8266.860134846418,
+          "volley": 6725.200533179015,
+          "master_marksman": 10860.597732380547,
+          "lunar_storm": 7760.642634411236,
+          "sanctified_armaments": 6450.231341127769,
+          "moonlight_chakram_damage": 6564.082536392025,
+          "rune_of_unleashed_fire": 880.6409451388804,
+          "rune_of_unleashed_fire_lingering": 266.26607650703505,
+          "guillotine": 7361.392448570134,
+          "devour_morsel": 2480.2535910335355
+        },
+        "uptime": 36.44772333333336,
+        "grants": 4.348333333333334,
+        "devour_morsel_count": 15.280333333333333,
+        "guillotine_count": 7.252,
+        "devoured_strength_uptime": 32.75002833333343,
+        "voracious_heart_of_ulatek_uptime": 33.150425277777174,
+        "enchant": 8041,
+        "mastery_grants": 6.634333333333333,
+        "mastery_uptime": 55.78869166666678,
+        "lining_uptime": 48.97984666666661,
+        "lining_grants": 4.336666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1405.0,
+          427.0,
+          1484.0,
+          123.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "46": {
+        "id": 259462,
+        "seed": 363000046,
+        "n": 3000,
+        "dps": 176012.58702131332,
+        "se": 175.75026937947524,
+        "sources": {
+          "auto_shot": 10053.024565202499,
+          "arcane_shot": 21036.330508154693,
+          "steady_shot": 5787.439379078764,
+          "aimed_shot": 31199.30508620268,
+          "rapid_fire": 26960.958623984567,
+          "explosive_shot": 23573.812210477034,
+          "kill_shot": 8242.79595929444,
+          "volley": 6818.746031790935,
+          "master_marksman": 10854.881456175017,
+          "lunar_storm": 7655.183497522638,
+          "sanctified_armaments": 6480.4084018972135,
+          "moonlight_chakram_damage": 6513.659842095247,
+          "rune_of_unleashed_fire": 879.8682361111026,
+          "rune_of_unleashed_fire_lingering": 265.9684852886045,
+          "guillotine": 7232.8439985406485,
+          "devour_morsel": 2457.3607394974247
+        },
+        "uptime": 36.54035361111112,
+        "grants": 4.317333333333334,
+        "devour_morsel_count": 15.23,
+        "guillotine_count": 7.141333333333334,
+        "devoured_strength_uptime": 32.78000583333327,
+        "voracious_heart_of_ulatek_uptime": 33.15011444444382,
+        "enchant": 8041,
+        "mastery_grants": 6.592666666666666,
+        "mastery_uptime": 55.486175555555434,
+        "lining_uptime": 48.675719722222155,
+        "lining_grants": 4.334666666666667,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1384.0,
+          365.0,
+          1566.0,
+          123.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      },
+      "47": {
+        "id": 250450,
+        "seed": 363000047,
+        "n": 3000,
+        "dps": 174193.645045654,
+        "se": 176.5950238405554,
+        "sources": {
+          "auto_shot": 10044.523738517057,
+          "arcane_shot": 21019.690340590714,
+          "steady_shot": 5778.736920540806,
+          "aimed_shot": 31230.611992619728,
+          "rapid_fire": 26591.812134994503,
+          "explosive_shot": 22987.98297544116,
+          "kill_shot": 8122.617953647952,
+          "volley": 6615.749699015001,
+          "master_marksman": 10492.726136238885,
+          "lunar_storm": 7644.603236450201,
+          "sanctified_armaments": 6402.772688605554,
+          "moonlight_chakram_damage": 6414.50227831889,
+          "rune_of_unleashed_fire": 878.0082613888776,
+          "rune_of_unleashed_fire_lingering": 265.2422295356297,
+          "guillotine": 7263.230408618614,
+          "devour_morsel": 2440.834051129932
+        },
+        "uptime": 36.6943949999999,
+        "grants": 4.3533333333333335,
+        "devour_morsel_count": 15.492333333333333,
+        "guillotine_count": 7.312,
+        "devoured_strength_uptime": 32.79104305555551,
+        "voracious_heart_of_ulatek_uptime": 33.14454083333282,
+        "enchant": 8041,
+        "mastery_grants": 6.5553333333333335,
+        "mastery_uptime": 55.40071527777774,
+        "lining_uptime": 48.79890555555552,
+        "lining_grants": 4.2989999999999995,
+        "trinkets": 2,
+        "stage": 4,
+        "stats": [
+          2820.0,
+          1252.0,
+          470.0,
+          1588.0,
+          123.0
+        ],
+        "rings": [
+          0,
+          0
+        ]
+      }
+    },
+    "screen_seconds": 71.88002188131213,
+    "final": {
+      "shortlist": [
+        0,
+        8,
+        24,
+        16,
+        1
+      ],
+      "winner": 0,
+      "resolved": true,
+      "remaining": [
+        0
+      ],
+      "z": 3.662259930887615,
+      "rounds": [
+        {
+          "limit": 500,
+          "leader": 0,
+          "remaining": [
+            0,
+            8,
+            24
+          ],
+          "batches": [
+            {
+              "key": 0,
+              "seed": 363000048,
+              "n": 500,
+              "dps": 185003.30407014047,
+              "se": 492.69447922029934
+            },
+            {
+              "key": 8,
+              "seed": 363000049,
+              "n": 500,
+              "dps": 184241.74985018437,
+              "se": 457.5160062168394
+            },
+            {
+              "key": 24,
+              "seed": 363000050,
+              "n": 500,
+              "dps": 182735.08427651427,
+              "se": 446.034011586433
+            },
+            {
+              "key": 16,
+              "seed": 363000051,
+              "n": 500,
+              "dps": 181855.21312931506,
+              "se": 453.1111692354517
+            },
+            {
+              "key": 1,
+              "seed": 363000052,
+              "n": 500,
+              "dps": 182426.20074474602,
+              "se": 437.8746333023873
+            }
+          ]
+        },
+        {
+          "limit": 2000,
+          "leader": 0,
+          "remaining": [
+            0
+          ],
+          "batches": [
+            {
+              "key": 0,
+              "seed": 363000053,
+              "n": 1500,
+              "dps": 186464.23298398778,
+              "se": 272.0194810482911
+            },
+            {
+              "key": 8,
+              "seed": 363000054,
+              "n": 1500,
+              "dps": 183942.70993888294,
+              "se": 259.26646837423954
+            },
+            {
+              "key": 24,
+              "seed": 363000055,
+              "n": 1500,
+              "dps": 183273.94508343426,
+              "se": 249.01208355155873
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "0": {
+          "n": 2000,
+          "dps": 186099.00075552595,
+          "se": 238.67170870875984
+        },
+        "8": {
+          "n": 2000,
+          "dps": 184017.4699167083,
+          "se": 225.55653358052322
+        },
+        "24": {
+          "n": 2000,
+          "dps": 183139.22988170426,
+          "se": 217.5220747097163
+        },
+        "16": {
+          "n": 500,
+          "dps": 181855.21312931506,
+          "se": 453.1111692354517
+        },
+        "1": {
+          "n": 500,
+          "dps": 182426.20074474602,
+          "se": 437.8746333023873
+        }
+      },
+      "fights": 7000,
+      "seconds": 4.046356635168195
+    },
+    "total_seconds": 75.9264273326844
+  },
+  "model": {
+    "method": "model",
+    "scores": {
+      "0": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 185349.9744387266,
+        "se": 448.00832951989906
+      },
+      "1": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 181849.73102900584,
+        "se": 388.36137792150157
+      },
+      "2": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 180128.12906786762,
+        "se": 403.80534175054044
+      },
+      "3": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 180288.93281217845,
+        "se": 402.80351905699285
+      },
+      "4": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 181421.99925910155,
+        "se": 407.1444280871898
+      },
+      "5": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 181673.0099438639,
+        "se": 391.1764508996489
+      },
+      "6": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 181572.7477456602,
+        "se": 389.5166414555713
+      },
+      "7": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 179607.92831659052,
+        "se": 385.8354486601298
+      },
+      "8": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 183691.59525709893,
+        "se": 442.9513935121183
+      },
+      "9": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 180258.4745478296,
+        "se": 384.37037559731914
+      },
+      "10": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178587.37452780278,
+        "se": 399.5588485018672
+      },
+      "11": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178747.04093264602,
+        "se": 398.6748895035094
+      },
+      "12": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 179847.54409559572,
+        "se": 402.87922593847406
+      },
+      "13": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 180083.80519167997,
+        "se": 387.15212381161615
+      },
+      "14": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 179987.28243825148,
+        "se": 385.51988143841953
+      },
+      "15": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178071.887755286,
+        "se": 381.7716848929566
+      },
+      "16": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 182033.2160754713,
+        "se": 437.90062416343295
+      },
+      "17": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178667.218066653,
+        "se": 380.3848161607999
+      },
+      "18": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 177046.61998773794,
+        "se": 395.3186829715674
+      },
+      "19": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 177205.14905311368,
+        "se": 394.5526332296975
+      },
+      "20": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178273.08893208974,
+        "se": 398.6197381502866
+      },
+      "21": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178494.60043949613,
+        "se": 383.1331519670439
+      },
+      "22": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178401.81713084292,
+        "se": 381.5283204956632
+      },
+      "23": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 176535.84719398172,
+        "se": 377.71476153968365
+      },
+      "24": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 182049.4746948988,
+        "se": 437.9501108903955
+      },
+      "25": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178682.81862039008,
+        "se": 380.4238633026317
+      },
+      "26": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 177061.7254244052,
+        "se": 395.36022185191285
+      },
+      "27": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 177220.26564016778,
+        "se": 394.59301592817883
+      },
+      "28": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178288.52476702616,
+        "se": 398.66146950753284
+      },
+      "29": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178510.18087824326,
+        "se": 383.1725271151748
+      },
+      "30": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178417.36090836645,
+        "se": 381.56742768471685
+      },
+      "31": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 176550.906415171,
+        "se": 377.7545013853757
+      },
+      "32": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 180407.3541326991,
+        "se": 432.9550841230537
+      },
+      "33": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 177107.16269295057,
+        "se": 376.4828555111161
+      },
+      "34": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175536.07632100757,
+        "se": 391.1679992233322
+      },
+      "35": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175693.49034769,
+        "se": 390.51758721606126
+      },
+      "36": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 176729.50543845684,
+        "se": 394.44949565822725
+      },
+      "37": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 176936.55656480606,
+        "se": 379.1983464773825
+      },
+      "38": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 176847.43937848136,
+        "se": 377.62023161864903
+      },
+      "39": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175029.92507505562,
+        "se": 373.74424107726423
+      },
+      "40": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 178781.49218992674,
+        "se": 428.0158913861149
+      },
+      "41": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175547.1073192481,
+        "se": 372.58646213930706
+      },
+      "42": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 174025.53265427734,
+        "se": 387.02379732337965
+      },
+      "43": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 174181.83164226604,
+        "se": 386.4890589449389
+      },
+      "44": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175185.92194482352,
+        "se": 390.2851053437143
+      },
+      "45": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175378.5126901162,
+        "se": 375.2690190160947
+      },
+      "46": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 175293.06162612015,
+        "se": 373.7174601502655
+      },
+      "47": {
+        "seed": 363999999,
+        "n": 400,
+        "dps": 173524.00295612984,
+        "se": 369.780728215849
+      }
+    },
+    "screen_seconds": 1.0019535385072231,
+    "final": {
+      "shortlist": [
+        0,
+        8,
+        24,
+        16,
+        1
+      ],
+      "winner": 0,
+      "resolved": true,
+      "remaining": [
+        0
+      ],
+      "z": 3.662259930887615,
+      "rounds": [
+        {
+          "limit": 500,
+          "leader": 0,
+          "remaining": [
+            0,
+            8
+          ],
+          "batches": [
+            {
+              "key": 0,
+              "seed": 364000048,
+              "n": 500,
+              "dps": 185769.63958962748,
+              "se": 463.1048179808917
+            },
+            {
+              "key": 8,
+              "seed": 364000049,
+              "n": 500,
+              "dps": 184058.37016917847,
+              "se": 462.89346478663947
+            },
+            {
+              "key": 24,
+              "seed": 364000050,
+              "n": 500,
+              "dps": 182587.36962271642,
+              "se": 427.9071687897084
+            },
+            {
+              "key": 16,
+              "seed": 364000051,
+              "n": 500,
+              "dps": 182746.68507554405,
+              "se": 450.7780397323117
+            },
+            {
+              "key": 1,
+              "seed": 364000052,
+              "n": 500,
+              "dps": 182456.79771765746,
+              "se": 446.60120107216306
+            }
+          ]
+        },
+        {
+          "limit": 2000,
+          "leader": 0,
+          "remaining": [
+            0
+          ],
+          "batches": [
+            {
+              "key": 0,
+              "seed": 364000053,
+              "n": 1500,
+              "dps": 186269.9300771085,
+              "se": 271.14159651627836
+            },
+            {
+              "key": 8,
+              "seed": 364000054,
+              "n": 1500,
+              "dps": 184164.94492007882,
+              "se": 266.02312053525543
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "0": {
+          "n": 2000,
+          "dps": 186144.85745523823,
+          "se": 233.9964466218836
+        },
+        "8": {
+          "n": 2000,
+          "dps": 184138.30123235373,
+          "se": 230.593573683855
+        },
+        "24": {
+          "n": 500,
+          "dps": 182587.36962271642,
+          "se": 427.9071687897084
+        },
+        "16": {
+          "n": 500,
+          "dps": 182746.68507554405,
+          "se": 450.7780397323117
+        },
+        "1": {
+          "n": 500,
+          "dps": 182456.79771765746,
+          "se": 446.60120107216306
+        }
+      },
+      "fights": 5500,
+      "seconds": 3.6823606183752418
+    },
+    "total_seconds": 4.684348802082241
+  }
+}
