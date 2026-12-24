@@ -224,6 +224,17 @@ struct Bulletstorm {
     factor: f64,
     stacks: u16,
 }
+// Keep the selected action while waiting for its cooldown. Higher-priority
+// actions entering the queue window during that wait cannot steal its slot.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Queued {
+    Aimed,
+    Kill,
+    Volley,
+    Trueshot,
+    Rapid,
+}
+
 struct Aimed {
     shot: Shot,
     preparation: [Preparation; 2],
@@ -740,7 +751,7 @@ impl Plan {
             ready: 0,
             casting: self.aimed.as_ref().map(|_| (0, Cast::Aimed)),
             next_auto: self.aimed.as_ref().map(|_| 100),
-            queued_aimed: false,
+            queued: None,
             charge_guard: 0,
             pool: self.aimed.as_ref().map(|a| a.charges.clone()),
             precise_until: 0,
@@ -756,7 +767,6 @@ impl Plan {
             volley_ready: 0,
             ground: None,
             kill_ready: 0,
-            queued_kill: false,
             free_until: 0,
             dot: self.explosive.as_ref().map(|x| x.ticks.clone()),
             rapid_react: 0,
@@ -788,7 +798,7 @@ pub struct Marks<'a> {
     updated: Ms,
     ready: Ms,
     casting: Option<(Ms, Cast)>,
-    queued_aimed: bool,
+    queued: Option<Queued>,
     charge_guard: Ms,
     pool: Option<Pool>,
     precise_until: Ms,
@@ -804,7 +814,6 @@ pub struct Marks<'a> {
     volley_ready: Ms,
     ground: Option<PulseTrain>,
     kill_ready: Ms,
-    queued_kill: bool,
     free_until: Ms,
     dot: Option<retail_combat::periodic::RefreshedTicks>,
     rapid_react: Ms,
@@ -912,7 +921,7 @@ impl<'a> Marks<'a> {
             self.pool.as_mut().ok_or(Error::Unavailable)?.refund(1);
         }
         self.lock_until = now.checked_add(duration).ok_or(Error::Duration)?;
-        if self.queued_aimed {
+        if self.queued == Some(Queued::Aimed) {
             self.ready = now;
         }
         Ok(())
@@ -1041,7 +1050,7 @@ impl Actor for Marks<'_> {
         }
         if self.ts_end == Some(now) {
             self.set_trueshot(now, p.trueshot.as_ref().ok_or(Error::Unavailable)?, false)?;
-            if self.queued_aimed {
+            if self.queued == Some(Queued::Aimed) {
                 self.ready = self
                     .pool
                     .as_ref()
@@ -1146,8 +1155,8 @@ impl Actor for Marks<'_> {
         }
         // A queued action is not yet a cast. A charge reset may release it
         // immediately, whereas a proc during a hard cast is saved.
-        if self.queued_aimed && self.ready == now {
-            self.queued_aimed = false;
+        if self.queued == Some(Queued::Aimed) && self.ready == now {
+            self.queued = None;
             let a = p.aimed.as_ref().ok_or(Error::Unavailable)?;
             let prep = a.preparation[usize::from(self.ts_end.is_some())];
             if self.lock_until > now {
@@ -1165,30 +1174,34 @@ impl Actor for Marks<'_> {
         }
         // A queued Kill Shot keeps its place even when the last Unload
         // spends Precise Shots during the queue window.
-        if self.ready == now && self.queued_kill {
-            self.queued_kill = false;
+        if self.ready == now && self.queued == Some(Queued::Kill) {
+            self.queued = None;
             self.fire_kill(now, p.kill.as_ref().ok_or(Error::Unavailable)?)?;
         }
-        if self.ready == now {
+        if self.ready == now && self.queued.is_none() {
             if let Some(shot) = &p.explosive {
                 self.try_explosive(now, shot)?;
             }
         }
-        if self.ready == now {
+        if self.ready == now && matches!(self.queued, None | Some(Queued::Volley)) {
             if let Some(v) = &p.volley {
                 self.try_volley(now, v)?;
             }
         }
         // The precombat Aimed Shot is released before the first Trueshot.
-        if self.ready == now && self.ts_ready.saturating_sub(now) <= 250 {
-            if let Some(t) = p
-                .trueshot
-                .as_ref()
-                .filter(|t| self.use_trueshot(now, w.encounter_end - now, t))
-            {
+        if self.ready == now
+            && matches!(self.queued, None | Some(Queued::Trueshot))
+            && self.ts_ready.saturating_sub(now) <= 250
+        {
+            if let Some(t) = p.trueshot.as_ref().filter(|t| {
+                self.queued == Some(Queued::Trueshot)
+                    || self.use_trueshot(now, w.encounter_end - now, t)
+            }) {
                 if self.ts_ready > now {
+                    self.queued = Some(Queued::Trueshot);
                     self.ready = self.ts_ready;
                 } else {
+                    self.queued = None;
                     self.set_trueshot(now, t, true)?;
                     let aimed = p.aimed.as_ref().ok_or(Error::Unavailable)?;
                     if aimed.frenzy > 0. {
@@ -1211,8 +1224,10 @@ impl Actor for Marks<'_> {
                 && self.rapid_ready.saturating_sub(now) <= 250
             {
                 if now < self.rapid_ready {
+                    self.queued = Some(Queued::Rapid);
                     self.ready = self.rapid_ready;
                 } else {
+                    self.queued = None;
                     let build = p.build.ok_or(Error::Unavailable)?;
                     let aimed = p.aimed.as_ref().ok_or(Error::Unavailable)?;
                     // Live bugs=1 rolls at channel start with both talents.
@@ -1251,7 +1266,7 @@ impl Actor for Marks<'_> {
                 && self.kill_ready.saturating_sub(now) <= 250
             {
                 if self.kill_ready > now {
-                    self.queued_kill = true;
+                    self.queued = Some(Queued::Kill);
                     self.ready = self.kill_ready;
                 } else {
                     self.fire_kill(now, k)?;
@@ -1296,7 +1311,7 @@ impl Actor for Marks<'_> {
                 let (kind, cast, gcd, wait) =
                     queued.unwrap_or((Cast::Steady, p.cast, p.steady.gcd, 0));
                 if wait > 0 {
-                    self.queued_aimed = true;
+                    self.queued = Some(Queued::Aimed);
                     self.ready = after(wait)?;
                 } else {
                     self.casting = Some((after(cast)?, kind));

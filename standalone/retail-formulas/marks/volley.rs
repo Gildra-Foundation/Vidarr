@@ -63,10 +63,12 @@ impl Marks<'_> {
             return Ok(());
         }
         if self.volley_ready > now {
+            self.queued = Some(Queued::Volley);
             self.ready = self.volley_ready;
             return Ok(());
         }
         let after = |ms| now.checked_add(ms).ok_or(Error::Duration);
+        self.queued = None;
         let first = after(v.interval)?;
         self.ground = Some(PulseTrain::new(first, v.interval, v.count)?);
         if v.salvo {
