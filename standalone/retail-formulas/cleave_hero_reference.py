@@ -9,7 +9,7 @@ from rage_reference import reference
 CASES = [(waves, t, n) for waves in (0, 1) for t in range(3) for n in (2, 5, 8, 12, 24)]
 
 
-def measure(i, trials=3000):
+def measure(i, trials=3000, seed_offset=47000000):
     waves, t, n = CASES[i]
     args = scenario(n, 4, waves, execute=True)
     args[0] += "/improved_execute:1/massacre:1/sudden_death:1/deep_wounds:1"
@@ -21,7 +21,7 @@ def measure(i, trials=3000):
     d = reference(
         (90, 0),
         extra=[*args, hero],
-        seed_offset=47000000 + i,
+        seed_offset=seed_offset + i,
         trials=trials,
         demise=True,
     )
@@ -56,7 +56,10 @@ def measure(i, trials=3000):
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(4) as pool:
-        rows = list(pool.map(measure, range(len(CASES))))
+        if sys.argv[2:] == ["--repeat"]:
+            rows = list(pool.map(lambda i: measure(i, 12000, 49000000), (23, 26)))
+        else:
+            rows = list(pool.map(measure, range(len(CASES))))
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)

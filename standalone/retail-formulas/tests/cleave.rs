@@ -259,12 +259,27 @@ fn live_execute_groups_and_waves() {
 
 #[test]
 fn live_hero_groups_and_waves() {
+    check_hero(include_str!("cleave_hero.csv"), false);
+}
+
+#[test]
+fn repeat_largest_hero_errors() {
+    check_hero(include_str!("cleave_repeat.csv"), true);
+}
+
+fn check_hero(data: &str, repeat: bool) {
+    let (reference_seed, model_seed, trials) = if repeat {
+        (49793090, 50000000, 20000)
+    } else {
+        (47793090, 48000000, 5000)
+    };
     let mut max = [0_f64; 8];
     let mut count = 0;
-    for (i, line) in include_str!("cleave_hero.csv").lines().skip(1).enumerate() {
-        let v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
+    for (row, line) in data.lines().skip(1).enumerate() {
+        let i = if repeat { [23, 26][row] } else { row };
+        let mut v: Vec<f64> = line.split(',').map(|x| x.parse().unwrap()).collect();
         assert_eq!(v.len(), 20);
-        let mut v = v;
+        // Both parents emit spell 446005. Sum their separate SimC buckets.
         v[7] += v[18];
         v[14] += v[19];
         let waves = i >= 15;
@@ -272,7 +287,12 @@ fn live_hero_groups_and_waves() {
         let n = [2, 5, 8, 12, 24][i % 5];
         assert_eq!(
             v[..4],
-            [f64::from(waves), t as f64, n as f64, (47793090 + i) as f64]
+            [
+                f64::from(waves),
+                t as f64,
+                n as f64,
+                (reference_seed + i) as f64
+            ]
         );
         let mut ranks = vec![
             (112298, 1),
@@ -303,11 +323,11 @@ fn live_hero_groups_and_waves() {
         .unwrap();
         let fight = encounter(n, waves);
         let mut log = Log([0.; 12], waves, [0; 4]);
-        let trials = 5000;
+
         let mut casts = 0;
         let mut uptime = [0u64; 2];
         for j in 0..trials {
-            let mut a = p.start(48000000 + i as u64, j);
+            let mut a = p.start(model_seed + i as u64, j);
             fight.run(&mut a, &mut log).unwrap();
             casts += a.execute.casts;
             uptime[0] += a.executioner_ms();
@@ -347,6 +367,6 @@ fn live_hero_groups_and_waves() {
         count += 1;
     }
     println!("hero maxima {max:?}");
-    assert_eq!(count, 30);
+    assert_eq!(count, if repeat { 2 } else { 30 });
     assert!(max[0] <= 0.5 && max[1..].iter().all(|&x| x < 2.));
 }
