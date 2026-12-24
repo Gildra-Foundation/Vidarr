@@ -21,7 +21,7 @@ const store=await import('../../../lib/wow/auctionGearSearchStore.ts');
 const persistence=await import('../../../lib/wow/auctionGearPersistence.ts');
 const missing=id=>id>=1000&&id<4500&&(id-1000)%500===450;
 let sequence=0;
-const start=(h,signal=h.signal())=>h.runner.startAuctionGearSearchFromSnapshot({characterSlug:'synthetic',budgetCopper:900,scenario:'single-target',locale:'en',selectedSlots:['WRIST']},character,h.state.armory,'warm-first-'+(++sequence),'synthetic',signal,h.progress);
+const start=(h,signal=h.signal())=>h.runner.startAuctionGearSearchFromSnapshot({characterSlug:'synthetic',budgetCopper:900,scenario:'single-target',locale:'en',selectedSlots:['WRIST']},character,h.state.armory,'warm-first-'+(++sequence),'unused-synthetic',signal,h.progress);
 
 test('first warm verified upgrade precedes expired missing-fact repair; cancellation keeps the tail and repair still joins later',async()=>{
  const directory=await mkdtemp(join(tmpdir(),'gildra-warm-first-')),originalNow=Date.now,originalSerialize=v8.serialize;
@@ -56,7 +56,7 @@ test('first warm verified upgrade precedes expired missing-fact repair; cancella
   const cursor=entry.context.discovery.itemCursor;
   const controller=new AbortController();let release;
   transport.hold=new Promise(resolve=>{release=resolve;});
-  const cancelled=h.runner.continueAuctionGearSearch(entry,controller.signal,h.progress,'synthetic');
+  const cancelled=h.runner.continueAuctionGearSearch(entry,controller.signal,h.progress,'unused-synthetic');
   await new Promise(resolve=>setImmediate(resolve));controller.abort();release();
   await assert.rejects(cancelled,/abort/i);transport.hold=null;transport.delay=0;
   assert.equal(entry.context.discovery.itemCursor,cursor,'Cancelled catalog repair must retain its queue position');
@@ -66,7 +66,7 @@ test('first warm verified upgrade precedes expired missing-fact repair; cancella
   let completed=result;
   for(let step=0;!completed.searchComplete;step++){
    assert(step<20,'The full unknown domain must eventually complete');
-   completed=await h.runner.continueAuctionGearSearch(entry,h.signal(),h.progress,'synthetic');
+   completed=await h.runner.continueAuctionGearSearch(entry,h.signal(),h.progress,'unused-synthetic');
   }
   assert.equal(completed.discoveryComplete,true);assert.equal(completed.dataComplete,true);
   assert.equal(completed.coverage.itemsScanned,3501);assert.equal(completed.coverage.catalogUnmatchedItemIds,0);
@@ -74,7 +74,7 @@ test('first warm verified upgrade precedes expired missing-fact repair; cancella
   assert.equal(entry.context.discovery.itemIds.length,3501,'Continuation must retain one position per item, without dropping or duplicating the market');
   assert.equal(persistence.readAuctionState('search',result.searchId).data.latestSearchResult.searchComplete,true);
   h.state.armory.activeTalentLoadout='changed-synthetic-talents';
-  await assert.rejects(h.runner.verifyAuctionGearSearch(entry,'synthetic',h.signal(),false),/character_snapshot_changed/);
+  await assert.rejects(h.runner.verifyAuctionGearSearch(entry,'unused-synthetic',h.signal(),false),/character_snapshot_changed/);
   const oldCalls=h.state.simulationCalls;await start(h);
   assert(h.state.simulationCalls>=oldCalls+2,'A changed profile must not inherit the previous baseline or native DPS through warm catalog facts');
   console.log(JSON.stringify({scope:'Actual Runner/Discovery/Repository/Persistence; synthetic public/native facts',firstWarm:{elapsedMs,catalogCalls:0,newDpsCalls:0,snapshots:firstSnapshots},repairedItems:7,finalDiscoveryComplete:completed.discoveryComplete}));
