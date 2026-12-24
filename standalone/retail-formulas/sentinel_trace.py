@@ -36,7 +36,11 @@ def trace(sim, build, haste, yards, seconds):
                 f"max_time={seconds}",
                 f"distance={yards}",
                 *(["channel_lag=0"] if build in CHANNELS else []),
-                *(["default_aura_delay_stddev=0"] if build == "stargazer" else []),
+                *(
+                    ["default_aura_delay_stddev=0"]
+                    if build in ("stargazer", "moons_blessing")
+                    else []
+                ),
                 "debug=1",
                 f"json2={report}",
             ],
@@ -74,13 +78,21 @@ def trace(sim, build, haste, yards, seconds):
     ):
         raise ValueError("Invalid trace")
     events = []
-    if build == "stargazer":
+    if build in ("stargazer", "moons_blessing"):
         for t, count in re.findall(
             r"^([0-9.]+) Player 'Marks' gains Buff 'stargazer' \(1253750\) \(stacks=(\d+)\)",
             log,
             re.M,
         ):
             events.append((int(Decimal(t) * 1000), "g" + count))
+    if build == "moons_blessing":
+        grants = re.findall(r"^([0-9.]+) \[PROC\] Sentinel's Mark:", log, re.M)
+        if len(grants) != sum(
+            x["count"] for x in p["procs"] if x["name"] == "Sentinel's Mark"
+        ):
+            raise ValueError("Invalid mark sequence")
+        for t in grants:
+            events.append((int(Decimal(t) * 1000), "e1"))
     if build in FINISH:
         for t, stacks in re.findall(
             r"^([0-9.]+) Player 'Marks' gains Buff 'bullseye' \(204090\) \(stacks=(\d+)\)",

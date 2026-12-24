@@ -96,8 +96,11 @@ HERO = {
 STARS = {
     "stargazer": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMIWAyMYDAAAAAAAAMjZMziZMzMmBjpZMYstMzMzMzMzMLMzygZAAAjZmxAAbbwAsxMbzYA"
 }
-FINISH = BASE_FINISH | HERO | STARS
-BLEEDS = ("master", "both_procs", "mid2_class", *HERO, *STARS)
+MOON = {
+    "moons_blessing": "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGxCQmBbAAAAAAAAgZMjZWMjZmxMYMNjBjtlZmZmZmZmZhZWGMDAAYMzMGAYbDGgNmZbGD"
+}
+FINISH = BASE_FINISH | HERO | STARS | MOON
+BLEEDS = ("master", "both_procs", "mid2_class", *HERO, *STARS, *MOON)
 
 VOLUME = {
     "small1": "C4PAAAAAAAAAAAAAAAAAAAAAAAAACABsBAAAAAAAAAAAAIMYstMzMjZegZAmlBDAAAgBAAAgZ2mxA",
@@ -193,6 +196,7 @@ BUILDS = SENTINEL | CHANNELS
 
 def controls(args):
     groups = {
+        "--moon": (MOON, 291000000),
         "--stars": (STARS, 287000000),
         "--hero-seven": (HERO, 282000000),
         "--mid2-class": ({"mid2_class": FINISH["mid2_class"]}, 280000000),
@@ -233,6 +237,11 @@ def profile(build):
         ]
     if build not in BUILDS:
         raise ValueError(build)
+    if build in MOON:
+        return [
+            s + "/moons_blessing:1" if s.startswith("hero_talents=") else s
+            for s in profile("stargazer")
+        ]
     if build in STARS:
         return [
             s + "/stargazer:1" if s.startswith("hero_talents=") else s

@@ -126,7 +126,11 @@ def cases():
 
 
 if __name__ == "__main__":
-    if "--stars" in sys.argv:
+    if "--moon" in sys.argv:
+        rows = [
+            ("moons_blessing", "", r, 292000000 + i) for i, r in enumerate(m.RATINGS)
+        ]
+    elif "--stars" in sys.argv:
         rows = [("stargazer", "", r, 288000000 + i) for i, r in enumerate(m.RATINGS)]
     elif "--hero-seven" in sys.argv:
         rows = hero_cases()
